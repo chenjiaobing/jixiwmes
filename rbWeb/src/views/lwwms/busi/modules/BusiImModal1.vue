@@ -1,0 +1,220 @@
+<template>
+  <j-modal
+    :maskClosable="false"
+    :title="title"
+    :width="1080"
+    :visible="visible"
+    :disabled="true"
+    :switchFullscreen="true"
+    :footer="null"
+    @ok="handleOk"
+    @cancel="handleCancel">
+    <a-button type="primary" class="print-button" @click="handlePrint">{{ $t('打印') }}</a-button>
+    <print-multi-modal ref="printForm" @ok="modalFormOk" />
+    <a-table
+      ref="table"
+      size="middle"
+      bordered
+      class="j-table-force-nowrap"
+      :columns="columns"
+      rowKey="id"
+      :data-source="listData"
+      :pagination="false"
+      :rowSelection="{selectedRowKeys, onChange: onSelectChange}">
+    </a-table>
+  </j-modal>
+</template>
+
+<script>
+
+import { httpAction, getAction } from '@/api/manage'
+import pick from 'lodash.pick'
+import { validateDuplicateValue } from '@/utils/util'
+import JDate from '@/components/jeecg/JDate'
+import { JeecgListMixin } from '@/mixins/JeecgListMixin'
+
+import printMultiModal from './printMultiModal'
+
+export default {
+  name: 'ReconciledRecordModal',
+  components: {
+    JDate,
+    printMultiModal
+  },
+  mixins: [JeecgListMixin],
+  props: {
+    mainId: {
+      required: false,
+      default: ''
+    }
+  },
+  data () {
+    return {
+      form: this.$form.createForm(this),
+      title: this.$t('打印'),
+      width: 1080,
+      visible: false,
+      model: {},
+      labelCol: {
+        xs: { span: 24 },
+        sm: { span: 5 }
+      },
+      disableMixinCreated: true,
+      wrapperCol: {
+        xs: { span: 24 },
+        sm: { span: 16 }
+      },
+      confirmLoading: false,
+       columns: [
+         {
+          title: this.$t('供应商代码'),
+          align: 'center',
+          dataIndex: 'suplyCode'
+        },
+        {
+          title: this.$t('供应商名称'),
+          align: 'center',
+          dataIndex: 'suplyName'
+        },
+        {
+          title: this.$t('产品名称'),
+          align: 'center',
+          dataIndex: 'goodsName'
+        },
+       {
+          title: this.$t('产品件号'),
+          align: 'center',
+          dataIndex: 'goodsNo'
+        },
+        {
+          title: this.$t('生产日期'),
+          align: 'center',
+          dataIndex: 'imBatchNo'
+        },
+        {
+          title: this.$t('生产批次'),
+          align: 'center',
+          dataIndex: 'produceBatchNo'
+        },
+        {
+          title: this.$t('载具码'),
+          align: 'center',
+          dataIndex: 'stackNo'
+        },
+        {
+          title: this.$t('完成数量'),
+          align: 'center',
+          dataIndex: 'completeNum'
+        },
+        {
+          title: this.$t('单位'),
+          align: 'center',
+          dataIndex: 'taskUnit'
+        }
+      ],
+      // data: [
+      //   {
+      //     query01: '待检区',
+      //     query02: 'T02',
+      //     query03: '20',
+      //     query04: '100',
+      //     query05: '1',
+      //     query06: '备注',
+      //     code: '123'
+      //   },
+      // ],
+      listData: [
+        {
+          goodsNo: '',
+          goodsName: '',
+          suplyCode: '',
+          suplyName: '',
+          produceBatchNo: '',
+          stackNo: '',
+          sourceStorage: '',
+          completeNum: ''
+        }
+      ],
+      url: {
+        list: '/base/webGapi/listtp'
+      }
+    }
+  },
+  created () {
+  },
+  methods: {
+    list(record) {
+          // console.log(record,'我是record')
+          getAction('/base/webGapi/listtp', {
+            linkNo: record.imNo
+          }).then(res => {
+            if (res.success) {
+              this.visible = true
+              // console.log(res,'我是获取到的数据')
+              this.listData = res.result.records
+            }
+          })
+        },
+        onSelectChange(selectedRowKeys, selectionRows) {
+        this.selectedRowKeys = selectedRowKeys
+        this.selectionRows = selectionRows
+        // console.log(this.selectedRowKeys,this.selectionRows,'我是选中的数据1222')
+        },
+        handlePrint() {
+          // console.log(this.$refs.modalPrintForm,'我是打印的模态框111')
+          //  this.$refs.printForm.list();
+          //  this.$refs.printForm.title = "打印";
+          //  this.$refs.printForm.disableSubmit = false;
+          //  console.log('打印弹出的模态框')
+          if (!this.selectionRows || this.selectionRows.length == 0) {
+            this.$message.warn('请至少选择一条数据打印')
+            return
+          }
+          this.$refs.printForm.show(this.selectionRows)
+          // console.log(record)
+        },
+    close () {
+      this.$emit('close')
+      this.visible = false
+    },
+    handleCancel () {
+      this.close()
+    },
+    handleOk () {
+      this.close()
+    }
+  }
+}
+</script>
+<style  lang="less" scoped>
+.print-button{
+  margin-left: 1090px;
+  margin-bottom: 20px;
+  color: #fff;
+}
+.ant-card1{
+  padding: 0;
+}
+.ant-alert1{
+  color: rgba(0, 0, 0, 0.65);
+  border-radius: 4px;
+  width:1150px;
+  padding: 4px 15px 4px 37px;
+}
+.ant-alert-info1 {
+  border: 1px solid color(~`colorPalette("@{primary-color}", 3)`);
+  background-color: color(~`colorPalette("@{primary-color}", 1)`);
+}
+::v-deep {
+  .ant-card-body {
+  //  background-color: red;
+   padding: 20px 0;
+  }
+}
+.print-ul {
+        display: none;
+	    width: 100%;
+	    list-style: none;
+	    border: 1px solid #e8e8e8;
+    }
+</style>

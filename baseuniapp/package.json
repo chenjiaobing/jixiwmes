@@ -1,0 +1,25 @@
+{
+  "name": "baseuniapp",
+  "version": "1.0.0",
+  "description": "WMS UNIapp项目",
+  "main": "main.js",
+  "scripts": {
+    "dev:h5": "uni build --h5",
+    "build:h5": "uni build --h5 --release",
+    "dev:app": "uni build --app",
+    "build:app": "uni build --app --release"
+  },
+  "dependencies": {
+    "vue": "^3.3.4",
+    "vue-i18n": "^9.2.2",
+    "uni-app": "^3.0.0",
+    "uview-ui": "^3.1.30"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli": "^2.0.0",
+    "@dcloudio/uni-app-plus": "^2.0.0",
+    "@dcloudio/uni-components": "^2.0.0",
+    "@dcloudio/uni-h5": "^2.0.0",
+    "@dcloudio/uni-mp-weixin": "^2.0.0"
+  }
+}

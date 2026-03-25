@@ -1,0 +1,37 @@
+<template>
+	<view class="zai-box" @click="status = false">
+		<view class="language-choose" @click.stop="status = (status ? false : true)">
+			<view class="locale-setting">{{$t(lang)}}</view>
+			<view class="img-size">
+				<image src="../../static/littlearrowdown.png" mode=""></image>
+			</view>
+		</view>
+		<view class="locale-list" v-if="status">
+			<view class="locale-item" v-for="(item, index) in locales" :key="index" @click="onLocaleChange(item)">
+				<text class="text">{{item.text}}</text>
+				<text class="icon-check" v-if="item.code == applicationLocale"></text>
+			</view>
+		</view>
+
+
+		<scroll-view scroll-y class="page">
+			<view class="text-center" :style="[{animation: 'show ' + 0.4+ 's 1'}]">
+				<image src="../../static/icon-login.png" mode='aspectFit' class="zai-logo " @click="goUpdate()">
+				</image>
+				<!-- <view class="zai-title text-shadow ">WMS睿博</view> -->
+			</view>
+			<view class="box padding-lr-xl login-paddingtop" :style="[{animation: 'show ' + 0.6+ 's 1'}]">
+				<block v-if="loginWay==1">
+					<view class="cu-form-group margin-top  shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-people margin-right-xs"></text>{{$t('login.account')}}
+						</view>
+						<input :placeholder="$t('login.account-placeholder')" name="input" v-model="userName"></input>
+					</view>
+					<view class="cu-form-group margin-top shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-lock margin-right-xs"></text>{{$t('login.password')}}
+						</view>
+						<input class="uni-input" :placeholder="$t('login.password-placeholder')"
+							:password="!showPassword" v-model="password" />
+						<view class="action text-lg">
+							<text :class="[showPassword ? 'cuIcon-attention' : 'cuIcon-attentionforbid']"
+								@click="change

@@ -1,0 +1,82 @@
+<template>
+	<view class="zai-box" @click="status = false">
+		<view class="language-choose" @click.stop="status = (status ? false : true)">
+			<view class="locale-setting">{{$t(lang)}}</view>
+			<view class="img-size">
+				<image src="../../static/littlearrowdown.png" mode=""></image>
+			</view>
+		</view>
+		<view class="locale-list" v-if="status">
+			<view class="locale-item" v-for="(item, index) in locales" :key="index" @click="onLocaleChange(item)">
+				<text class="text">{{item.text}}</text>
+				<text class="icon-check" v-if="item.code == applicationLocale"></text>
+			</view>
+		</view>
+
+
+		<scroll-view scroll-y class="page">
+			<view class="text-center" :style="[{animation: 'show ' + 0.4+ 's 1'}]">
+				<image src="../../static/icon-login.png" mode='aspectFit' class="zai-logo " @click="goUpdate()">
+				</image>
+				<!-- <view class="zai-title text-shadow ">WMS睿博</view> -->
+			</view>
+			<view class="box padding-lr-xl login-paddingtop" :style="[{animation: 'show ' + 0.6+ 's 1'}]">
+				<block v-if="loginWay==1">
+					<view class="cu-form-group margin-top  shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-people margin-right-xs"></text>{{$t('login.account')}}
+						</view>
+						<input :placeholder="$t('login.account-placeholder')" name="input" v-model="userName"></input>
+					</view>
+					<view class="cu-form-group margin-top shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-lock margin-right-xs"></text>{{$t('login.password')}}
+						</view>
+						<input class="uni-input" :placeholder="$t('login.password-placeholder')"
+							:password="!showPassword" v-model="password" />
+						<view class="action text-lg">
+							<text :class="[showPassword ? 'cuIcon-attention' : 'cuIcon-attentionforbid']"
+								@click="changePassword"></text>
+						</view>
+					</view>
+					<view class="Checkradio" @click="isCheck = !isCheck">
+						<radio color="#2DCF8C" :checked="isCheck" class="Checkradio_b"/>
+						记住密码
+					</view>
+					<view class="padding text-center margin-top">
+						<button class="cu-btn bg-blue lg margin-right shadow" :loading="loading"
+							:class="[shape=='round'?'round':'']" @tap="ConfirmLogin"><text
+								space="emsp">{{loading ? $t('login.confirming'): $t('login.confirm')}}</text>
+						</button>
+					</view>
+				</block>
+				<block v-else>
+					<view class="cu-form-group margin-top  shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-mobile margin-right-xs"></text>手机号:</view>
+						<input placeholder="请输入手机号" type="number" maxlength="11" v-model="phoneNo"></input>
+					</view>
+					<view class="cu-form-group margin-top shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-lock margin-right-xs"></text>验证码:</view>
+						<input class="uni-input" placeholder="请输入验证码" v-model="smsCode" />
+						<view class="action">
+							<button class="cu-btn line-blue sm" :disabled="!isSendSMSEnable" @click="onSMSSend">
+								{{ getSendBtnText }}</button>
+						</view>
+					</view>
+					<view class="padding text-center margin-top">
+						<button class="cu-btn bg-blue lg margin-right shadow" :loading="loading"
+							:class="[shape=='round'?'round':'']" @tap="onSMSLogin"><text
+								space="emsp">{{loading ? "登录中...":" 登录 "}}</text>
+						</button>
+						<button class="cu-btn line-blue lg margin-left shadow" :loading="loading"
+							:class="[shape=='round'?'round':'']" @tap="loginWay=1">账户登录
+						</button>
+					</view>
+				</block>
+
+				<!-- #ifdef APP-PLUS -->
+				<!-- 	<view class="padding flex flex-direction  text-center">
+					当前版本:{{version}}
+				</view> -->
+				<!-- #endif -->
+
+			</view>
+		</scroll-view

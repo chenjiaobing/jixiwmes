@@ -1,0 +1,130 @@
+.custom-form {
+	border-radius: 20upx;
+	background-color: #ffffff;
+}
+
+.custom-form-group {
+	padding: 5upx 30upx;
+	display: flex;
+	word-break: break-all;
+	flex-wrap: wrap;
+	align-items: center;
+	/* min-height: 100upx; */
+	justify-content: space-between;
+}
+
+.custom-form-group .title {
+	text-align: justify;
+	padding-right: 30upx;
+	font-size: 30upx;
+	position: relative;
+	height: 60upx;
+	line-height: 60upx;
+}
+
+.custom-form-group .value{
+	flex: 1;
+	font-size: 30upx;
+	color: #555;
+	text-align: right;
+}
+
+.custom-form-group input {
+	flex: 1;
+	text-align: right;
+	font-size: 30upx;
+	color: #555;
+	padding-right: 20upx;
+}
+.custom-form-group .icon {
+	width: 50upx;
+	height: 50upx;
+	margin-right: 10upx;
+}
+
+.custom-form-group+.custom-form-group {
+	border-top: 1upx solid #eee;
+}
+
+.custom-form-group>text[class*="cuIcon-"] {
+	font-size: 36upx;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+.custom-form-group textarea {
+	margin: 32upx 0 30upx;
+	height: 4.6em;
+	width: 100%;
+	line-height: 1.2em;
+	flex: 1;
+	font-size: 28upx;
+	padding: 0;
+}
+
+.custom-form-group.align-start .title {
+	height: 1em;
+	margin-top: 32upx;
+	line-height: 1em;
+}
+
+.custom-form-group picker {
+	flex: 1;
+	padding-right: 40upx;
+	overflow: hidden;
+	position: relative;
+}
+
+.custom-form-group picker .picker {
+	line-height: 34upx;
+	font-size: 28upx;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	width: 100%;
+	text-align: right;
+}
+
+.custom-form-group picker::after {
+	font-family: cuIcon;
+	display: block;
+	content: "\e6a3";
+	position: absolute;
+	font-size: 34upx;
+	color: #8799a3;
+	line-height: 100upx;
+	width: 60upx;
+	text-align: center;
+	top: 0;
+	bottom: 0;
+	right: -20upx;
+	margin: auto;
+}
+.custom-form-group uni-picker::after {
+    line-height: 34upx;
+}
+.custom-form-group textarea[disabled],
+.custom-form-group textarea[disabled] .placeholder {
+	color: transparent;
+}
+
+.sub-button {
+	width: 100%;
+	border-radius: 10upx;
+	padding: 10upx 0;
+	font-size: 30upx;
+	color: #fff;
+	background-color: #007AFF;
+	text-align: center;
+
+}
+.title-right {
+	display: flex;
+}
+.title-right .ppname{
+	margin-right: 20upx;
+	font-size: 24upx;
+}
+.title-right .name{
+	font-size: 24upx;
+}

@@ -1,0 +1,259 @@
+<template>
+	<view class="zai-box" @click="status = false">
+		<view class="language-choose" @click.stop="status = (status ? false : true)">
+			<view class="locale-setting">{{$t(lang)}}</view>
+			<view class="img-size">
+				<image src="../../static/littlearrowdown.png" mode=""></image>
+			</view>
+		</view>
+		<view class="locale-list" v-if="status">
+			<view class="locale-item" v-for="(item, index) in locales" :key="index" @click="onLocaleChange(item)">
+				<text class="text">{{item.text}}</text>
+				<text class="icon-check" v-if="item.code == applicationLocale"></text>
+			</view>
+		</view>
+
+
+		<scroll-view scroll-y class="page">
+			<view class="text-center" :style="[{animation: 'show ' + 0.4+ 's 1'}]">
+				<image src="../../static/icon-login.png" mode='aspectFit' class="zai-logo " @click="goUpdate()">
+				</image>
+				<!-- <view class="zai-title text-shadow ">WMS睿博</view> -->
+			</view>
+			<view class="box padding-lr-xl login-paddingtop" :style="[{animation: 'show ' + 0.6+ 's 1'}]">
+				<block v-if="loginWay==1">
+					<view class="cu-form-group margin-top  shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-people margin-right-xs"></text>{{$t('login.account')}}
+						</view>
+						<input :placeholder="$t('login.account-placeholder')" name="input" v-model="userName"></input>
+					</view>
+					<view class="cu-form-group margin-top shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-lock margin-right-xs"></text>{{$t('login.password')}}
+						</view>
+						<input class="uni-input" :placeholder="$t('login.password-placeholder')"
+							:password="!showPassword" v-model="password" />
+						<view class="action text-lg">
+							<text :class="[showPassword ? 'cuIcon-attention' : 'cuIcon-attentionforbid']"
+								@click="changePassword"></text>
+						</view>
+					</view>
+					<view class="Checkradio" @click="isCheck = !isCheck">
+						<radio color="#2DCF8C" :checked="isCheck" class="Checkradio_b"/>
+						记住密码
+					</view>
+					<view class="padding text-center margin-top">
+						<button class="cu-btn bg-blue lg margin-right shadow" :loading="loading"
+							:class="[shape=='round'?'round':'']" @tap="ConfirmLogin"><text
+								space="emsp">{{loading ? $t('login.confirming'): $t('login.confirm')}}</text>
+						</button>
+					</view>
+				</block>
+				<block v-else>
+					<view class="cu-form-group margin-top  shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-mobile margin-right-xs"></text>手机号:</view>
+						<input placeholder="请输入手机号" type="number" maxlength="11" v-model="phoneNo"></input>
+					</view>
+					<view class="cu-form-group margin-top shadow-warp" :class="[shape=='round'?'round':'']">
+						<view class="title"><text class="cuIcon-lock margin-right-xs"></text>验证码:</view>
+						<input class="uni-input" placeholder="请输入验证码" v-model="smsCode" />
+						<view class="action">
+							<button class="cu-btn line-blue sm" :disabled="!isSendSMSEnable" @click="onSMSSend">
+								{{ getSendBtnText }}</button>
+						</view>
+					</view>
+					<view class="padding text-center margin-top">
+						<button class="cu-btn bg-blue lg margin-right shadow" :loading="loading"
+							:class="[shape=='round'?'round':'']" @tap="onSMSLogin"><text
+								space="emsp">{{loading ? "登录中...":" 登录 "}}</text>
+						</button>
+						<button class="cu-btn line-blue lg margin-left shadow" :loading="loading"
+							:class="[shape=='round'?'round':'']" @tap="loginWay=1">账户登录
+						</button>
+					</view>
+				</block>
+
+				<!-- #ifdef APP-PLUS -->
+				<!-- 	<view class="padding flex flex-direction  text-center">
+					当前版本:{{version}}
+				</view> -->
+				<!-- #endif -->
+
+			</view>
+		</scroll-view>
+
+		<uni-popup type='center' animation maskClick ref="popupRef">
+			<view class="show-box-bg wx-login-box">
+				<view class="conten2">
+					<radio-group @change="radioChange">
+						<view style="flex: 1;overflow: auto;">
+							<view class="titl">
+								租户
+							</view>
+							<view class="body_item" v-for="(item,index) in TenantLsit" :key="index"
+								@click="listClick(item.id)">
+								<view class="radioBox">
+									<radio color="#2DCF8C" :value="item.id + ''" :checked="index == radioCurrent" />
+								</view>
+								<view class="popup_text">
+									{{item.name}}
+								</view>
+							</view>
+						</view>
+					</radio-group>
+					<view class="btn-box">
+						<view class="cancel" @tap="cancel()">
+							取消登录
+						</view>
+						<view class="confirm" @tap="success()">
+							确认
+						</view>
+					</view>
+				</view>
+			</view>
+		</uni-popup>
+		<SelectWhNo ref="selectWhNoRef" @checkVersion="checkVersion"></SelectWhNo>
+		<!-- 登录加载弹窗 -->
+		<view class="cu-load load-modal" v-if="loading">
+			<view class="cuIcon-emojifill text-orange"></view>
+			<!-- <image src="../../static/ruibo.png" mode="aspectFit" class="round"></image>-->
+			<view class="gray-text">{{$t('login.confirming')}}</view>
+		</view>
+	</view>
+
+  </template>
+
+  <script>
+  	import { defineComponent, ref, reactive, computed, onMounted, onUnmounted, onLoad } from 'vue'
+  	import { useStore } from 'vuex'
+  	import {
+  		ACCESS_TOKEN,
+  		USER_NAME,
+  		USER_INFO
+  	} from "@/common/util/constants"
+  	import configService from '@/common/service/config.service.js';
+	import SelectWhNo from "./SelectWhNo.vue"
+  	export default defineComponent({
+		components:{
+			SelectWhNo
+		},
+  		setup() {
+  			const store = useStore()
+  			const appContext = getApp()._context
+  			const globalProperties = appContext.config.globalProperties
+  			const SYSTEM = globalProperties.SYSTEM
+  			const $http = globalProperties.$http
+  			const $tip = globalProperties.$tip
+  			const $Router = globalProperties.$Router
+  			const $i18n = globalProperties.$i18n
+  			
+  			// 响应式数据
+  			const isCheck = ref(false)
+  			const radioCurrent = ref(null)
+  			const TenantLsit = ref([])
+  			const dataFrom = ref({})
+  			const lang = ref('locale.zh-Hans')
+  			const shape = ref('') //round 圆形
+  			const loading = ref(false)
+  			const userName = ref('')
+  			const password = ref('')
+  			const phoneNo = ref('')
+  			const smsCode = ref('')
+  			const showPassword = ref(false) //是否显示明文
+  			const loginWay = ref(1) //1: 账密，2：验证码
+  			const smsCountDown = ref(0)
+  			let smsCountInterval = null
+  			const toggleDelay = ref(false)
+  			const version = ref('')
+  			const newVersion = ref('')
+  			const systemLocale = ref('')
+  			const applicationLocale = ref('')
+  			const status = ref(false)
+  			
+  			// 组件引用
+  			const popupRef = ref(null)
+  			const selectWhNoRef = ref(null)
+  			
+  			// 初始化
+  			onLoad(() => {
+  				// #ifdef APP-PLUS
+  				plus.runtime.getProperty(plus.runtime.appid, function(wgtinfo) {
+  					version.value = wgtinfo.version
+  				});
+  				// #endif
+
+  				const systemInfo = uni.getSystemInfoSync()
+  				const savedUser = uni.getStorageSync('userName')
+  				if (savedUser && savedUser.username) {
+  					userName.value = savedUser.username
+  					password.value = savedUser.password
+  				}
+  				systemLocale.value = systemInfo.language
+  				applicationLocale.value = uni.getLocale()
+  				lang.value = 'locale.' + applicationLocale.value
+  				
+  				uni.onLocaleChange((e) => {
+  					applicationLocale.value = e.locale
+  				})
+  			})
+  			
+  			// 清理定时器
+  			onUnmounted(() => {
+  				if (smsCountInterval) {
+  					clearInterval(smsCountInterval)
+  				}
+  			})
+  			
+  			// 计算属性
+  			const isSendSMSEnable = computed(() => {
+  				return smsCountDown.value <= 0 && phoneNo.value.length > 4
+  			})
+  			
+  			const getSendBtnText = computed(() => {
+  				if (smsCountDown.value > 0) {
+  					return smsCountDown.value + '秒后发送'
+  				} else {
+  					return '发送验证码'
+  				}
+  			})
+  			
+  			const canSMSLogin = computed(() => {
+  				return userName.value.length > 4 && smsCode.value.length > 4
+  			})
+  			
+  			const canPwdLogin = computed(() => {
+  				return userName.value.length > 4 && password.value.length > 4
+  			})
+  			
+  			const locales = computed(() => {
+  				return [
+  					{ text: 'English', code: 'en' },
+  					{ text: '简体中文', code: 'zh-Hans' },
+  					{ text: '日本語', code: 'ja' },
+  					{ text: 'Magyar', code: 'hungarian' }
+  				]
+  			})
+  			
+  			// 方法
+  			const ConfirmLogin = () => {
+  				if(SYSTEM == "SXMD" || SYSTEM == "SXMDPB") {
+  					if(selectWhNoRef.value) {
+  						selectWhNoRef.value.SelectWhNoShow(userName.value)
+  					}
+  				} else {
+  					checkVersion()
+  				}
+  			}
+  			
+  			const cancel = () => {
+  				radioCurrent.value = null
+  				dataFrom.value = {}
+  				TenantLsit.value = []
+  				if(popupRef.value) {
+  					popupRef.value.close()
+  				}
+  			}
+  			
+  			const checkVersion = () => {
+  				// #ifdef APP-PLUS
+  				$http.get('/sys/dict/getDictItems/version_info').then(res => {
+  					if (res.data.success

@@ -1,0 +1,3140 @@
+{
+	"easycom": {
+			"^u-(.*)": "@/uview-ui/components/u-$1/u-$1.vue"
+		},
+	"pages": [
+		//pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/login/login",
+			"style": {}
+		},
+		{
+			"path": "pages/newPro/check/checkNum",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/check/checkNum_order",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/check/checkNum_detail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/check/checkNumLineUp",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/check/checkNumLineUpDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/tally/doubleTally",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/tally/doubleTally_detail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/tally/tallyLineUp",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/tally/tallyLineUpDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/tally/tally",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/tally/tally_detail",
+			"style": {
+		 	"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+		 "path": "pages/newPro/qualityTest/qualityTest",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+		 }
+		},
+		{
+			"path": "pages/newPro/qualityTest/qualityDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/rising/rising",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/rising/rising2",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/rising/risingDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/putAway/putAway",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/putAway/putAwayDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/sorting/sorting",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/sorting/sortingDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/packing/packing",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/packing/packingDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/weighting/weighting",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/bagging/bagging",
+		 "style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/outing/outing",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/outing/outingDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/checking/checking",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/moving/moving",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/moving/addMovingTask",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/moving/movingDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/reportAbnormal/reportAbnormal",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/valueAddService/valueAddService",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/valueAddService/valueAdd_detail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/valueAddService/ServiceAdd",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/valueAddService/ServiceSearch",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/stockInquiry/stockInquiry",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/newPro/createBox/createBox",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+		 		"titleNView": false
+				}
+			}
+
+		},
+		{
+			"path": "pages/exptReport/exptReport",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/print/printPage",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		// {
+		// 	"path": "pages/taskgroup/receive/index",
+		// 	"style": {
+		// 		// "navigationBarTitleText": "任务中心",
+		// 		"enablePullDownRefresh": true,
+		// 		"navigationStyle":"custom"
+		// 	}
+		// },
+		{
+			"path": "pages/component/list",
+			"style": {}
+		},
+		{
+			"path": "pages/taskgroup/onlinetask/onlinetaskfour1",
+			"style": {
+				"navigationBarTitleText": "上线任务",
+				"enablePullDownRefresh": true,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/print/myprint1",
+			"style": {
+				"navigationBarTitleText": "打印",
+				"navigationBarBackgroundColor": "#FFFFFF",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "选择设备",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/print/myprint3",
+			"style": {
+				"navigationBarTitleText": "打印",
+				"navigationBarBackgroundColor": "#FFFFFF",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "选择设备",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/print/myprint4",
+			"style": {
+				"navigationBarTitleText": "打印",
+				"navigationBarBackgroundColor": "#FFFFFF",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "选择设备",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+		},
+		// {
+		// 	"path" : "pages/print/bluetoothPrint",
+		// 	"style" :
+		// 	{
+		// 		"navigationBarTitleText": "蓝牙打印",
+		// 		"navigationBarBackgroundColor": "#FFFFFF",
+		// 		"enablePullDownRefresh": false,
+		// 		"app-plus": {
+		// 			"titleNView": {
+		// 				"buttons": [{
+		// 					"text": "选择设备",
+		// 					"fontSize": "15px",
+		// 					"width": "auto"
+		// 				}]
+		// 			}
+		// 		}
+		// 	}
+		// },
+		{
+			"path": "pages/component/form",
+			"style": {}
+		},
+		{
+			"path": "pages/taskgroup/my/yikuList",
+			"style": {
+				"navigationBarTitleText": "移库任务(散托)",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom",
+				"app-plus": {
+
+					"bounce": "none" // 将回弹属性关掉
+
+				}
+			}
+		}, {
+			"path": "pages/taskgroup/my/yikuListZT",
+			"style": {
+				"navigationBarTitleText": "移库任务(整托)",
+				"navigationBarBackgroundColor": "#FFFFFF",
+				"enablePullDownRefresh": false,
+				"app-plus": {}
+			}
+		},
+		{
+			"path": "pages/component/modal",
+			"style": {}
+		},
+		{
+			"path": "pages/user/userexit",
+			"style": {}
+		},
+		{
+			"path": "pages/user/userdetail",
+			"style": {}
+		},
+		{
+			"path": "pages/user/useredit",
+			"style": {}
+		},
+		{
+			"path": "pages/user/people",
+			"style": {}
+		},
+		{
+			"path": "pages/common/exit",
+			"style": {}
+		},
+		{
+			"path": "pages/common/success",
+			"style": {}
+		},
+		{
+			"path": "pages/annotation/annotationList",
+			"style": {
+				"app-plus": {
+					"bounce": "none"
+					//删除此项: mescroll-body支持iOS回弹
+				}
+			}
+		},
+		{
+			"path": "pages/annotation/annotationDetail",
+			"style": {}
+		},
+		{
+			"path": "components/taskmodule/taskmodule",
+			"style": {}
+
+		},
+		{
+			"path": "pages/taskgroup/receive/firstep",
+			"style": {
+				"navigationBarTitleText": "收货任务",
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#F5F5F5",
+				"app-plus": {
+					"titleNView": {
+						"buttons": [
+							// {
+							// 	"text": "搜索",
+							// 	"fontSize": "15px",
+							// 	"float": "left",
+							// 	"width": "auto"
+							// },
+							{
+								"text": "异常上报",
+								"fontSize": "15px",
+								"width": "auto"
+							}
+						]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/receive/secstep",
+			"style": {
+				"navigationBarTitleText": "收货任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/receive/thirstep",
+			"style": {
+				"navigationBarTitleText": "收货任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/receive/fourstep",
+			"style": {
+				"navigationBarTitleText": "收货任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/receive/receiveabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/receive/components/jobItem",
+			"style": {
+				"navigationBarTitleText": "收货任务",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/receivetwo/deliveryfir",
+			"style": {
+				"navigationBarTitleText": "归位任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/receivetwo/deliverysec",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/receivetwo/receivetwoabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "components/goodstype/goodstype",
+			"style": {
+				"navigationBarTitleText": "物料信息",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/checktask/fullcheck",
+			"style": {
+				"navigationBarTitleText": "检验任务",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "异常上报",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/checktask/allcheck",
+			"style": {
+				"navigationBarTitleText": "检验任务（全检）",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/checktask/allcheckfir",
+			"style": {
+				"navigationBarTitleText": "检验任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/checktask/allchecksec",
+			"style": {
+				"navigationBarTitleText": "检验任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+		},
+		{
+			"path": "components/goodstype/goodstype",
+			"style": {}
+		},
+		{
+			"path": "pages/taskgroup/checktask/spotcheck",
+			"style": {
+				"navigationBarTitleText": "检验任务(抽检)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/checktask/spotcheckfir",
+			"style": {
+				"navigationBarTitleText": "检验任务(抽检)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/checktask/spotchecksec",
+			"style": {
+				"navigationBarTitleText": "检验任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/checktask/spotcheckthir",
+			"style": {
+				"navigationBarTitleText": "检验任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/checktask/sendcheck",
+			"style": {
+				"navigationBarTitleText": "检验任务(送检)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/checktask/sendcheckfir",
+			"style": {
+				"navigationBarTitleText": "检验任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/checktask/sendchecksec",
+			"style": {
+				"navigationBarTitleText": "检验任务",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "异常上报",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/checktask/sendcheckthir",
+			"style": {
+				"navigationBarTitleText": "检验任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/shelftask/shelftasksec",
+			"style": {
+				"navigationBarTitleText": "上架任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/shelftask/shelftaskthir",
+			"style": {
+				"navigationBarTitleText": "上架任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "components/abnormalcondition/abnormalcondition",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/shelftask/shelfabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetaskfir",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": true,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetasksec",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetaskthir",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetaskfour",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetaskfif",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetasksix",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetaskseven",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/issuetask/issuetaskeight",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetasknin",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issuetaskten",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/issuetask/issuetaskele",
+			"style": {
+				"navigationBarTitleText": "发料任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		// 发料任务配送区域错误，是否覆盖
+		// {
+		// 	"path": "pages/taskgroup/issuetask/issueerrorarea",
+		// 	"style": {}
+
+		// },
+		{
+			"path": "pages/taskgroup/issuetask/collecttask",
+			"style": {
+				"navigationBarTitleText": "领用任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/issuetask/issueabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/turnpacktask/turnpackfir",
+			"style": {
+				"navigationBarTitleText": "翻包任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/turnpacktask/turnpacksec",
+			"style": {
+				"navigationBarTitleText": "翻包任务",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/turnpacktask/turnpackthir",
+			"style": {
+				"navigationBarTitleText": "翻包任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/turnpacktask/turnpackfour",
+			"style": {
+				"navigationBarTitleText": "翻包任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/turnpacktask/turnpackfif",
+			"style": {
+				"navigationBarTitleText": "翻包任务",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "异常上报",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		}, {
+			"path": "pages/taskgroup/turnpacktask/turnpacksix",
+			"style": {
+				"navigationBarTitleText": "翻包任务",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "异常上报",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		}, {
+			"path": "pages/taskgroup/turnpacktask/turnpackseven",
+			"style": {
+				"navigationBarTitleText": "翻包任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/turnpacktask/turnabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/settask/settaskfir",
+			"style": {
+				"navigationBarTitleText": "集配任务",
+				"enablePullDownRefresh": true,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/settask/settasksec",
+			"style": {
+				"navigationBarTitleText": "集配任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/settask/settaskthir",
+			"style": {
+				"navigationBarTitleText": "集配任务",
+				"enablePullDownRefresh": true,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/settask/settaskfour",
+			"style": {
+				"navigationBarTitleText": "集配任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/settask/settaskfif",
+			"style": {
+				"navigationBarTitleText": "集配任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/settask/setabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/onlinetask/onlinetaskfir",
+			"style": {
+				"navigationBarTitleText": "上线任务",
+				"enablePullDownRefresh": true,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/onlinetask/onlinetasksec",
+			"style": {
+				"navigationBarTitleText": "上线任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/onlinetask/onlinetasktl",
+			"style": {
+				"navigationBarTitleText": "SPS投料",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/onlinetask/onlinetaskthir",
+			"style": {
+				"navigationBarTitleText": "上线任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/onlinetask/onlinetaskfour",
+			"style": {
+				"navigationBarTitleText": "上线任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/onlinetask/onlineabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/counttask/counttaskfir",
+			"style": {
+				"navigationBarTitleText": "盘点任务",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/receiving",
+			"style": {
+				"navigationBarTitleText": "交接单",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/counttask/counttasksec",
+			"style": {
+				"navigationBarTitleText": "盘点任务",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+
+		}, {
+			"path": "pages/taskgroup/counttask/counttasklisted",
+			"style": {
+				"navigationBarTitleText": "盘点任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/counttask/counttaskblinddisk",
+			"style": {
+				"navigationBarTitleText": "盘点任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/counttask/counttaskdynamiccheck",
+			"style": {
+				"navigationBarTitleText": "盘点任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/counttask/counttaskstaticcheck",
+			"style": {
+				"navigationBarTitleText": "盘点任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/counttask/countabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/movetask/movetaskfir",
+			"style": {
+				"navigationBarTitleText": "移库任务(散箱)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/movetask/movetasksec",
+			"style": {
+				"navigationBarTitleText": "移库任务(散箱)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/movetask/movetaskthir",
+			"style": {
+				"navigationBarTitleText": "移库任务(散箱)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/movetask/movetaskfour",
+			"style": {
+				"navigationBarTitleText": "移库任务(散箱)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/movetask/movetaskfif",
+			"style": {
+				"navigationBarTitleText": "移库任务(整托)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/movetask/movetasksix",
+			"style": {
+				"navigationBarTitleText": "移库任务(整托)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/movetask/moveabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+		}, {
+			"path": "pages/taskgroup/reversetask/reversetaskfir",
+			"style": {
+				"navigationBarTitleText": "逆向任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/reversetask/reversetasksec",
+			"style": {
+				"navigationBarTitleText": "逆向任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/reversetask/reversetaskthir",
+			"style": {
+				"navigationBarTitleText": "逆向任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/reversetask/reversetaskfour",
+			"style": {
+				"navigationBarTitleText": "逆向任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/reversetask/reversetaskfif",
+			"style": {
+				"navigationBarTitleText": "逆向任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/reversetask/reversetasksix",
+			"style": {
+				"navigationBarTitleText": "逆向任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/reversetask/reversetaskseven",
+			"style": {
+				"navigationBarTitleText": "逆向任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/reversetask/reverseabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpacktaskfir",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpacktasksec",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpacktaskthir",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpacktaskfour",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+		},
+		{
+			"path": "pages/taskgroup/subpacktask/subpacktaskfif",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/subpacktask/subpacktasksix",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/subpacktask/subpackofflinefir",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpackofflinesec",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpackofflinethir",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpackofflinefour",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpackdeliveryfir",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpackdeliverysec",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpackdeliverythir",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/subpacktask/subpackdeliveryfour",
+			"style": {
+				"navigationBarTitleText": "分装任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/subpacktask/subpackabnormal",
+			"style": {
+				"navigationBarTitleText": "异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/audittask/auditlist",
+			"style": {
+				"navigationBarTitleText": "稽核任务",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+
+		}, {
+			"path": "pages/taskgroup/audittask/auditfir",
+			"style": {
+				"navigationBarTitleText": "稽核任务",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "异常上报",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		}, {
+			"path": "pages/taskgroup/audittask/auditsec",
+			"style": {
+				"navigationBarTitleText": "稽核任务",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "异常上报",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		}, {
+			"path": "pages/taskgroup/containeremptytask/emptytaskfir",
+			"style": {
+				"navigationBarTitleText": "盛具回空任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/containeremptytask/emptytasksec",
+			"style": {
+				"navigationBarTitleText": "盛具回空任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/containeremptytask/emptytaskthir",
+			"style": {
+				"navigationBarTitleText": "盛具回空任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/containeremptytask/emptytaskfour",
+			"style": {
+				"navigationBarTitleText": "盛具回空任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/repairtask/repairlist",
+			"style": {
+				"navigationBarTitleText": "设备维修任务",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/repairtask/chooseRepair",
+			"style": {
+				"navigationBarTitleText": "选择维修设备",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/repairtask/repairtaskfir",
+			"style": {
+				"navigationBarTitleText": "设备维修任务",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "异常上报",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		}, {
+			"path": "pages/taskgroup/repairtask/repairtasksec",
+			"style": {
+				"navigationBarTitleText": "设备维修任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/repairtask/repairtaskthir",
+			"style": {
+				"navigationBarTitleText": "设备维修任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/my/center",
+			"style": {
+				"navigationBarTitleText": "个人中心",
+				"enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "退出",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		}, {
+			"path": "pages/taskgroup/my/buildtask",
+			"style": {
+				"navigationBarTitleText": "新建领料任务",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/my/buildtask1",
+			"style": {
+				"navigationBarTitleText": "新建领用任务",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/my/materialInfo",
+			"style": {
+				// "navigationBarTitleText": "新建领用任务",
+				"enablePullDownRefresh": true
+			}
+
+		}, {
+			"path": "pages/taskgroup/my/materialInfo1",
+			"style": {
+				// "navigationBarTitleText": "新建领用任务",
+				"enablePullDownRefresh": true
+			}
+
+		},
+
+		{
+			"path": "pages/taskgroup/my/buildtaskfir",
+			"style": {
+				"navigationBarTitleText": "新建领用任务",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/buildtasksec",
+			"style": {
+				"navigationBarTitleText": "新建领用任务",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "返回首页",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/buildtaskthir",
+			"style": {
+				"navigationBarTitleText": "新建领用任务",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/buildtaskfour",
+			"style": {
+				"navigationBarTitleText": "新建领用任务",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/taskrecord",
+			"style": {
+				"navigationBarTitleText": "领用任务记录",
+				"enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/binbind",
+			"style": {
+				"navigationBarTitleText": "储位绑定",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/offlinescan",
+			"style": {
+				"navigationBarTitleText": "下线扫描",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/scanLogComm",
+			"style": {
+				"navigationBarTitleText": "硬件扫描",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/offlinescan1",
+			"style": {
+				"navigationBarTitleText": "分装下线扫描",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/offlinescan3",
+			"style": {
+				"navigationBarTitleText": "子件扫描页面",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/offlinescan2",
+			"style": {
+				"navigationBarTitleText": "绑定VIN",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/offlinescan4",
+			"style": {
+				"navigationBarTitleText": "agv进站",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		// {
+		// 	"path": "pages/taskgroup/my/stackcheck",
+		// 	"style": {
+		// 		"navigationBarTitleText": "库存查询",
+		// 		"enablePullDownRefresh": false
+		// 	}
+
+		// },
+		{
+			"path": "pages/taskgroup/my/afterscan",
+			"style": {
+				"navigationBarTitleText": "库存查询",
+				"enablePullDownRefresh": true,
+				"onReachBottomDistance": 50
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/sevenrecords",
+			"style": {
+				"navigationBarTitleText": "历史记录",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		// {
+		// 	"path": "pages/taskgroup/my/scancode",
+		// 	"style": {
+		// 		"navigationBarTitleText": "物料查询",
+		// 		"enablePullDownRefresh": false
+		// 	}
+		// },
+		{
+			"path": "pages/taskgroup/my/materialcodecheck",
+			"style": {
+				"navigationBarTitleText": "物料状态查询",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/materialcodeabnormal",
+			"style": {
+				"navigationBarTitleText": "物料查询",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/dailyperformance",
+			"style": {
+				"navigationBarTitleText": "我的绩效",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/autotransfertask/autotransfersca",
+			"style": {
+				"navigationBarTitleText": "自主移库(整托)",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/autotransfertask/transfernumsca",
+			"style": {
+				"navigationBarTitleText": "自主移库",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/autotransfertask/scanpalletsca",
+			"style": {
+				"navigationBarTitleText": "自主移库",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/autotransfertask/scanlocationsca",
+			"style": {
+				"navigationBarTitleText": "自主移库",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/autotransfertask/autotransferwho",
+			"style": {
+				"navigationBarTitleText": "自主移库(散托)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/autotransfertask/autotransferwho1",
+			"style": {
+				"navigationBarTitleText": "自主移库(整托)",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/autotransfertask/transfernumwho",
+			"style": {
+				"navigationBarTitleText": "自主移库",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/autotransfertask/scanlocationwho",
+			"style": {
+				"navigationBarTitleText": "自主移库",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px",
+							"width": "auto"
+						}]
+					}
+				}
+			}
+
+		}, {
+			"path": "pages/taskgroup/my/alltaskrecord",
+			"style": {
+				"navigationBarTitleText": "全部记录",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/taskgroup/abnormalcondition/abnormalcondition",
+			"style": {
+				"navigationBarTitleText": "选择异常原因",
+				"enablePullDownRefresh": false
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/macrecordlist",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+
+		}, {
+			"path": "pages/taskgroup/my/maccheckfir",
+			"style": {
+				"navigationBarTitleText": "设备点检",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"titleNView": {
+				// 		"buttons": [{
+				// 			"text": "异常上报",
+				// 			"fontSize": "15px"
+				// 		}]
+				// 	}
+				// }
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/macchecksec",
+			"style": {
+				"navigationBarTitleText": "设备点检",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/maccheckthir",
+			"style": {
+				"navigationBarTitleText": "设备点检",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": {
+						"buttons": [{
+							"text": "异常上报",
+							"fontSize": "15px"
+						}]
+					}
+				}
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/containerEmpty",
+			"style": {
+				"navigationBarTitleText": "盛具任务",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/busiWorkList",
+			"style": {
+				"navigationBarTitleText": "加工任务",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+
+		},
+		{
+			"path": "pages/taskgroup/my/taskImHis",
+			"style": {
+				"navigationBarTitleText": "历史任务",
+				"enablePullDownRefresh": true,
+				"navigationStyle": "custom"
+			}
+
+		}, {
+			"path": "components/myBluetoothPrint/myBluetoothPrint",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "index",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+		},{
+			"path": "pages/newPro/mine/mine",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		}, {
+			"path": "pages/newPro/mine/setting",
+			"style": {
+				"navigationBarTitleText": "设置",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		}, {
+			"path": "pages/newPro/mine/setProperty",
+			"style": {
+				"navigationBarTitleText": "修改信息",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},  {
+			"path": "pages/newPro/message/message",
+			"style": {
+				"navigationBarTitleText": "消息",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		}, {
+			"path": "pages/newPro/message/mesDet",
+			"style": {
+				"navigationBarTitleText": "消息详情",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		}, {
+			"path": "pages/scan/scanGoodsComm",
+			"style": {
+				"navigationBarTitleText": "扫描",
+				"enablePullDownRefresh": false
+			}
+		}, {
+			"path": "pages/newPro/linkman/linkman",
+			"style": {
+				"navigationBarTitleText": "通讯录",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		}, {
+			"path": "pages/newPro/linkman/memberDet",
+			"style": {
+				"navigationBarTitleText": "人员详情",
+				"enablePullDownRefresh": false,
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		}, {
+			"path": "pages/newPro/reportAbnormal/reportAbnormal",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}
+
+	    ,{
+            "path" : "components/returnNum/returnNum",
+            "style" :
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+
+        },
+        // WMS高级分析功能
+        {
+            "path": "pages/wmsAnalysis/comprehensiveAnalysis",
+            "style": {
+                "navigationBarTitleText": "仓储综合分析",
+                "enablePullDownRefresh": true
+            }
+        }
+        {
+            "path": "pages/wmsAnalysis/index",
+            "style": {
+                "navigationBarTitleText": "WMS高级分析",
+                "enablePullDownRefresh": true
+            }
+        },
+        {
+            "path": "pages/wmsAnalysis/stockHealth",
+            "style": {
+                "navigationBarTitleText": "库存健康度评分",
+                "enablePullDownRefresh": true
+            }
+        }
+        ,{
+            "path" : "pages/newPro/battledore/battledore",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+        }
+        ,{
+            "path" : "pages/newPro/battledore/battledoreXq",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+
+        },
+		{
+			"path": "pages/lw/freeze/freezing",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/freeze/unfreeze",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/freeze/generallw",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/freeze/SelectPrintData",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/freeze/SelectPrintData2",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/freeze/generallw1",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/generallw2",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/touliao",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+
+		{
+			"path": "pages/lw/generallw3",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/freeze/generallw4",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/generallw5",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/zzpd",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/production",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/productioncj",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/production2",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/lw/reportWorkOrder",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/home/videoPlay",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		/*SXMD菜单*/
+		{
+			"path": "pages/SXMD/income/income",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/income/FAincome",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/income/putIn",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/putOn/putOn",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/putOff/putOff",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/truckLoading/truckLoading",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/truckLoading/truckLoadingDetails",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/tallying/tallying",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/bale/bale",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/weigh",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/putOff/putOffDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/reverse/CancelTruckLoading",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/reverse/CancelBale",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/reverse/PutOffGoBack",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/reverse/GoBackPutIn",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/transfer",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/transfer2",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/transfer3",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/checking/checking",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/packingPutIn",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/shippingMark",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/shippingMark2",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/chabandayin",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/QCKC",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/income/RKjiekun",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/newPro/NBPutOff/NBPutOff",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/SerialNumberPutIn/SerialNumberPutIn",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/RCFangdai",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/weigh/xuliehaofenxiang",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/SXMD/income/putInDetail",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		},
+		{
+			"path": "pages/accordCheck/accordCheck",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false
+				}
+			}
+		}
+    ],
+	"globalStyle": {
+		"mp-alipay": {
+			/* 支付宝小程序特有相关 */
+			"transparentTitle": "always",
+			"allowsBounceVertical": "NO"
+		},
+		"navigationStyle": "default",
+		"navigationBarBackgroundColor": "#F5F5F5",
+		"navigationBarTextStyle": "black"
+	},
+	// "tabBar": {
+	// 	"color": "#333",
+	// 	"selectedColor": "deepskyblue",
+	// 	"backgroundColor": "#F5F5F5",
+	// 	"borderStyle": "white",
+	// 	"list": [{
+	// 		"pagePath": "pages/taskgroup/receive/index",
+	// 		"text": "%tabbar.home%",
+	// 		"iconPath": "/static/tabbar/taskk.png",
+	// 		"selectedIconPath": "static/tabbar/task.png"
+	// 	}, {
+	// 		"pagePath": "pages/taskgroup/my/center",
+	// 		"text": "%tabbar.my%",
+	// 		"iconPath": "/static/tabbar/myy.png",
+	// 		"selectedIconPath": "static/tabbar/my.png"
+	// 	}]
+	// },
+	"usingComponts": true,
+	"condition": {
+		//模式配置，仅开发期间生效
+		"current": 0,
+		//当前激活的模式(list 的索引项)
+		"list": [{
+			"name": "表单",
+			//模式名称
+			"path": "pages/login/login",
+			//启动页面
+			"query": ""
+			//启动参数
+		}]
+	}
+}
+// 	"globalStyle": {
+// 		"mp-alipay": {
+// 			/* 支付宝小程序特有相关 */
+// 			"transparentTitle": "always",
+// 			"allowsBounceVertical": "NO"
+// 		},
+// 		"navigationStyle": "default",
+// 		"navigationBarBackgroundColor": "#f3efeb",
+// 		"navigationBarTextStyle": "black"
+// 	},
+// 	"tabBar": {
+// 		// "list": [{
+// 		// 	"pagePath": "pages/index/index",
+// 		// 	"text": "首页"
+// 		// }, {
+// 		// 	"pagePath": "pages/user/userdetail",
+// 		// 	"text": "我的"
+// 		// }]
+// 	},
+// 	"usingComponts": true,
+// 	"condition": {
+// 		//模式配置，仅开发期间生效
+// 		"current": 0,
+// 		//当前激活的模式(list 的索引项)
+// 		"list": [{
+// 			"name": "表单",
+// 			//模式名称
+// 			"path": "pages/index/index",
+// 			//启动页面
+// 			"query": ""
+// 			//启动参数
+// 		}]
+// 	}
+// }
