@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class: { 'jee-hidden': disableSubmit } }"

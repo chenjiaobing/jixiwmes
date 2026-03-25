@@ -94,7 +94,7 @@
 
     <!-- 获取货主 -->
     <div class="hqhz">
-      <a-modal :form="formhqhz" :visible="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz">
+      <a-modal :form="formhqhz" :open="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz">
         <p>货主</p>
         <h3>确认获取货主吗？</h3>
       </a-modal>
@@ -102,7 +102,7 @@
 
     <!-- 发送验证码 -->
     <div class="fsyzm">
-      <a-modal :form="formFSYZM" :visible="visibleFSYZM" @ok="handleOkFSYZM" @cancel="handleCancelFSYZM">
+      <a-modal :form="formFSYZM" :open="visibleFSYZM" @ok="handleOkFSYZM" @cancel="handleCancelFSYZM">
         <p>发送验证码</p>
         <a-form :form="formFSYZM" :label-col="labelCol" :wrapper-col="wrapperCol">
           <a-form-item label="用户ID">
@@ -120,7 +120,7 @@
 
     <!-- 确认验证码 -->
     <!-- <div class="qryzm">
-      <a-modal :visible="visibleQRYZM" @ok="handleOkQRYZM" @cancel="handleCancelQRYZM">
+      <a-modal :open="visibleQRYZM" @ok="handleOkQRYZM" @cancel="handleCancelQRYZM">
         <p>确认验证码</p>
         <a-form :form="formQRYZM" :label-col="labelCol" :wrapper-col="wrapperCol">
           <a-form-item label="用户ID">

@@ -7,7 +7,7 @@
         placement="left"
         @close="() => this.collapsed = false"
         :closable="false"
-        :visible="collapsed"
+        :open="collapsed"
         width="200px"
       >
         <side-menu
@@ -37,7 +37,7 @@
         placement="left"
         @close="() => this.collapsed = false"
         :closable="false"
-        :visible="collapsed"
+        :open="collapsed"
         width="200px"
       >
         <side-menu

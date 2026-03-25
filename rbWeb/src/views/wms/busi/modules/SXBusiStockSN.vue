@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="$t('序列号')"
     :width="1200"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     :okButtonProps="{ class: { 'jee-hidden': disableSubmit } }"
     @cancel="close">

@@ -2,7 +2,7 @@
   <a-modal
     title="分屏"
     :width="modalWidth"
-    :visible="visible"
+    :open="visible"
     :bodyStyle="bodyStyle"
     style="top: 0px;"
     @ok="handleOk"

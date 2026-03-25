@@ -3,7 +3,7 @@
     :maskClosable="false"
     :width="1080"
     dialogClass="isFixHeight"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     @ok="handleOk"
     :disabled="true"

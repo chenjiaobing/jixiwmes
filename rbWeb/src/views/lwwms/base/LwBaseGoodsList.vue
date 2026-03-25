@@ -118,7 +118,7 @@
 
     <!-- 物料信息 -->
     <div class="hqhz">
-      <a-modal v-model:visible="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz" :confirm-loading="loadingHl">
+      <a-modal v-model:open="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz" :confirm-loading="loadingHl">
         <p>物料信息</p>
         <a-form :label-col="labelCol" :wrapper-col="wrapperCol">
           <a-form-item label="仓库代码">
@@ -132,7 +132,7 @@
     </div>
 
     <div class="hqhz">
-      <a-modal v-model:visible="visibleRemark" @ok="handleOkRemark" @cancel="handleCancelRemark" :confirm-loading="loadingRemark">
+      <a-modal v-model:open="visibleRemark" @ok="handleOkRemark" @cancel="handleCancelRemark" :confirm-loading="loadingRemark">
         <p>A5标签</p>
         <a-form :label-col="labelCol" :wrapper-col="wrapperCol">
           <a-form-item label="A5标签">

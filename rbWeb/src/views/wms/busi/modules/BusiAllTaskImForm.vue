@@ -289,7 +289,7 @@
         </a-row>
         <j-modal
           :maskClosable="false"
-          :visible="visible1"
+          :open="visible1"
           title="附件ID"
           ok-text="确认"
           cancel-text="取消"

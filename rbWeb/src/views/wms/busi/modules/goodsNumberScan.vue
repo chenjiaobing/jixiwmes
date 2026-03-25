@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     :cancelText="$t('关闭')"
     @cancel="handleCancel"

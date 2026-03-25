@@ -31,7 +31,7 @@
       :maskClosable="false"
       :title="$t('高级查询构造器')"
       :width="1000"
-      :visible="visible"
+      :open="visible"
       @cancel="handleCancel"
       :mask="false"
       :fullscreen="izMobile"
@@ -258,7 +258,7 @@
 
       <a-modal
         title="请输入保存的名称"
-        :visible="prompt.visible"
+        :open="prompt.visible"
         @cancel="prompt.visible=false"
         @ok="handlePromptOk"
       >

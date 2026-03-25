@@ -2,7 +2,7 @@
   <j-modal
     :maskClosable="false"
     :width="modalWidth"
-    :visible="visible"
+    :open="visible"
     :title="title"
     switchFullscreen
     @ok="handleSubmit"

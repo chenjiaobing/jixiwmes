@@ -4,7 +4,7 @@
     centered
     :title="$t(`${name}选择`)"
     :width="width"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     @ok="handleOk"
     @cancel="close"
@@ -255,7 +255,7 @@ export default {
   methods: {
     /** 关闭弹窗 */
     close() {
-      this.$emit('update:visible', false)
+      this.$emit('update:open', false)
     },
 
     valueWatchHandler(val) {

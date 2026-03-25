@@ -3,7 +3,7 @@
     :title="title"
     :width="800"
     :ok="false"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="confirmLoading"
     :okButtonProps="{ props: {disabled: disableSubmit} }"
     @ok="handleOk"

@@ -41,7 +41,7 @@
     </e-table>
 
     <a-modal
-      :visible="visible1"
+      :open="visible1"
       :title="$t('取消计划')"
       @ok="handelModal"
       @cancel="cancelModal"

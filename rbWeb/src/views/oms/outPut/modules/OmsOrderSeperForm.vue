@@ -98,7 +98,7 @@
     <a-modal
       title="数量拆分"
       :width="600"
-      :visible="visible2"
+      :open="visible2"
       :maskClosable="false"
       @ok="handleOk2"
       @cancel="handleCancel2"

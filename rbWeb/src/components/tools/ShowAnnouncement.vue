@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="$t(title)"
     :width="modelStyle.width"
-    :visible="visible"
+    :open="visible"
     :bodyStyle="bodyStyle"
     :switchFullscreen="switchFullscreen"
     @cancel="handleCancel"

@@ -99,7 +99,7 @@
       <a-modal
         id="yikuModal"
         :form="formYiKu"
-        :visible="visibleYiKu"
+        :open="visibleYiKu"
         @ok="handleOkYiKu"
         @cancel="handleCancelYiKu"
         :confirm-loading="loadingHl"

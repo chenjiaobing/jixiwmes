@@ -291,7 +291,7 @@
     <!-- table区域 end -->
 
     <!-- <a-modal
-      :visible="visible1"
+      :open="visible1"
       ok-text="下一步"
       cancel-text="取消"
       @ok="handleOk"

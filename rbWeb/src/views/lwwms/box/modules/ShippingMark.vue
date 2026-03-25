@@ -1,5 +1,5 @@
 <template>
-  <j-modal :title="$t('打印')" width="500px" :visible="visible" :footer="null" @cancel="conceal">
+  <j-modal :title="$t('打印')" width="500px" :open="visible" :footer="null" @cancel="conceal">
     <div class="But" v-if="typew">
       <span>份额：</span>
       <a-input v-model="bqNum" class="input" />

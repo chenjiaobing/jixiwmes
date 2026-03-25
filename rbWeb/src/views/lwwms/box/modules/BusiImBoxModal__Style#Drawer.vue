@@ -6,7 +6,7 @@
     :closable="false"
     @close="close"
     destroyOnClose
-    :visible="visible">
+    :open="visible">
     <busi-im-box-copy-form ref="realForm" @ok="submitCallback" :disabled="disableSubmit" normal></busi-im-box-copy-form>
     <div class="drawer-footer">
       <a-button @click="handleCancel" style="margin-bottom: 0;">关闭</a-button>

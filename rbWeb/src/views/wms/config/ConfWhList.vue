@@ -66,7 +66,7 @@
 
     <!-- 仓库信息 -->
     <div class="hqhz">
-      <a-modal :form="formhqhz" :visible="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz">
+      <a-modal :form="formhqhz" :open="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz">
         <p>仓库信息</p>
         <h3>确认获取仓库信息吗？</h3>
       </a-modal>

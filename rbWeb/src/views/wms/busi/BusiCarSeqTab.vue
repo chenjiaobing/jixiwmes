@@ -382,7 +382,7 @@
       </a-tab-pane>
     </a-tabs>
     <a-modal
-      :visible="visible1"
+      :open="visible1"
       :title="$t('月台信息')"
       :ok-text="$t('确认')"
       :cancel-text="$t('取消')"
@@ -404,7 +404,7 @@
       </a-form-model-item>
     </a-modal>
 
-    <a-modal :visible="visible2" :title="$t('司机信息')" @ok="handleOk1" @cancel="handleCancel">
+    <a-modal :open="visible2" :title="$t('司机信息')" @ok="handleOk1" @cancel="handleCancel">
       <a-form-model ref="ruleForm" :model="model" :rules="rules">
         <!-- prop="carNo" -->
         <a-form-model-item :label="$t('车牌号')" :labelCol="labelCol" :wrapperCol="wrapperCol" class="showLicense">

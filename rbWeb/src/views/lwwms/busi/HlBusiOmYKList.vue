@@ -163,7 +163,7 @@
       <a-modal
         id="htqsmodal"
         :form="formHCFJCKD"
-        :visible="visibleHCFJCKD"
+        :open="visibleHCFJCKD"
         @ok="handleOkHCFJCKD"
         @cancel="handleCancelHCFJCKD"
         :confirm-loading="loadingHl"

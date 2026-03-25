@@ -157,7 +157,7 @@
     <password-modal ref="passwordmodal"></password-modal>
 
     <!-- 用户回收站 -->
-    <user-recycle-bin-modal :visible="recycleBinVisible" @update:visible="recycleBinVisible = $event" @ok="modalFormOk" />
+    <user-recycle-bin-modal :open="recycleBinVisible" @update:open="recycleBinVisible = $event" @ok="modalFormOk" />
   </a-card>
 </template>
 

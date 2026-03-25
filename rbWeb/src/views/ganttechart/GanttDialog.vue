@@ -1,6 +1,6 @@
 <template>
   <a-modal
-    :visible.sync="visible"
+    :open.sync="visible"
     title="Basic Modal"
     @ok="handleOk"
     width="80%"

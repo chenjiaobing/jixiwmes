@@ -2,7 +2,7 @@
   <j-modal
     :title="$t('打印')"
     :width="1200"
-    :visible="visible"
+    :open="visible"
     :maskClosable="false"
     :switchFullscreen="true"
     @ok="handleOk"

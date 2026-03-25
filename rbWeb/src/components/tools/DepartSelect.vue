@@ -2,7 +2,7 @@
   <a-modal
     :title="currTitle"
     :width="450"
-    :visible="visible"
+    :open="visible"
     :closable="false"
     :mask-closable="closable">
     <template #footer>

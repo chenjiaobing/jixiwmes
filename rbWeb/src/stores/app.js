@@ -60,7 +60,7 @@ const useAppStore = defineStore('app', {
   },
 
   actions: {
-    toggleSideBar ({ commit }) {
+    toggleSideBar () {
       this.sidebar.opened = !this.sidebar.opened
       this.sidebar.withoutAnimation = false
       if (this.sidebar.opened) {
@@ -69,82 +69,82 @@ const useAppStore = defineStore('app', {
         localStorage.setItem(SIDEBAR_TYPE, 'false')
       }
     },
-    closeSideBar ({ commit }, withoutAnimation) {
+    closeSideBar (withoutAnimation) {
       localStorage.setItem(SIDEBAR_TYPE, 'false')
       this.sidebar.opened = false
       this.sidebar.withoutAnimation = withoutAnimation
     },
-    toggleDevice ({ commit }, device) {
+    toggleDevice (device) {
       this.device = device
     },
-    toggleTheme ({ commit }, theme) {
+    toggleTheme (theme) {
       localStorage.setItem(DEFAULT_THEME, theme)
       this.theme = theme
     },
-    toggleLayoutMode ({ commit }, mode) {
+    toggleLayoutMode (mode) {
       localStorage.setItem(DEFAULT_LAYOUT_MODE, mode)
       this.layout = mode
     },
-    toggleColorWeak ({ commit }, colorWeak) {
+    toggleColorWeak (colorWeak) {
       localStorage.setItem(DEFAULT_COLOR_WEAK, colorWeak)
       this.colorWeak = colorWeak
     },
-    toggleFixedHeader ({ commit }, fixedHeader) {
+    toggleFixedHeader (fixedHeader) {
       localStorage.setItem(DEFAULT_FIXED_HEADER, fixedHeader)
       this.fixedHeader = fixedHeader
     },
-    toggleFixedHeaderHidden ({ commit }, show) {
+    toggleFixedHeaderHidden (show) {
       localStorage.setItem(DEFAULT_FIXED_HEADER_HIDDEN, show)
       this.fixedHeaderHidden = show
     },
-    toggleFixedSiderbar ({ commit }, fixedSiderbar) {
+    toggleFixedSiderbar (fixedSiderbar) {
       localStorage.setItem(DEFAULT_FIXED_SIDEMENU, fixedSiderbar)
       this.fixedSiderbar = fixedSiderbar
     },
-    toggleContentWidth ({ commit }, type) {
+    toggleContentWidth (type) {
       localStorage.setItem(DEFAULT_CONTENT_WIDTH_TYPE, type)
       this.contentWidth = type
     },
-    toggleColor ({ commit }, color) {
+    toggleColor (color) {
       localStorage.setItem(DEFAULT_COLOR, color)
       this.color = color
     },
-    toggleMultiPage ({ commit }, multiPage) {
+    toggleMultiPage (multiPage) {
       localStorage.setItem(DEFAULT_MULTI_PAGE, multiPage)
       this.multiPage = multiPage
     },
-    setLanguage ({ commit }, lang) {
+    setLanguage (lang) {
       localStorage.setItem('Language', lang)
       this.lang = lang
     },
-    setSystemPattern ({ commit }, pattern) {
+    setSystemPattern (pattern) {
       localStorage.setItem('SystemPattern', pattern)
       this.systemPattern = pattern
     },
-    setLogoName ({ commit }, name) {
+    setLogoName (name) {
       localStorage.setItem('logoName', name)
       this.logoName = name
     },
-    setLogoImg ({ commit }, img) {
+    setLogoImg (img) {
       localStorage.setItem('loginLogoImg', img)
       this.logoImg = img
     },
-    setLogoIco ({ commit }, ico) {
+    setLogoIco (ico) {
       localStorage.setItem('logoIco', ico)
       this.logoIco = ico
     },
-    UnitItem ({ commit }, unit) {
+    UnitItem (unit) {
       this.unitItem = unit
     },
-    ToggleLengthUnit ({ commit }, unit) {
+    ToggleLengthUnit (unit) {
       localStorage.setItem('lengthUnit', unit)
       this.lengthUnit = unit
     },
-    ToggleWeightUnit ({ commit }, unit) {
+    ToggleWeightUnit (unit) {
       localStorage.setItem('weightUnit', unit)
       this.weightUnit = unit
     },
-    setSystemName ({ commit }, name) {
+    setSystemName (name) {
       this.systemName = name
     },
     // 开始加载

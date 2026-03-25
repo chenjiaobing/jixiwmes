@@ -336,7 +336,7 @@
     <busi-plan-modal ref="modalForm" @ok="modalFormOk"></busi-plan-modal>
     <busi-mes-join-epc-modal-list ref="modalList" @ok="modalFormOk"></busi-mes-join-epc-modal-list>
     <a-modal
-      :visible="visible1"
+      :open="visible1"
       :title="$t('取消计划')"
       :ok-text="$t('确认')"
       :cancel-text="$t('取消')"

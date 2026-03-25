@@ -3,7 +3,7 @@
     :title="title"
     :width="drawerWidth"
     @close="handleCancel"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="confirmLoading"
   >
     <div

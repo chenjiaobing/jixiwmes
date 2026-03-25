@@ -508,7 +508,7 @@
     </div>
 
     <a-modal
-      :visible="visible1"
+      :open="visible1"
       title="取消计划"
       ok-text="确认"
       cancel-text="取消"
@@ -529,7 +529,7 @@
       </a-row>
     </a-modal>
     <a-modal
-      :visible="visibleGenerate"
+      :open="visibleGenerate"
       title="选择波次"
       @ok="handelGenerate"
       @cancel="cancelGenerate"

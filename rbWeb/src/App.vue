@@ -100,7 +100,7 @@ const initLogo = () => {
   const cachedLogoIco = window.localStorage.getItem('logoIco')
   
   if (cachedLogoName) {
-    appStore.setLoginLogoImg(cachedLogoImg)
+    appStore.setLogoImg(cachedLogoImg)
     appStore.setLogoName(cachedLogoName)
     appStore.setLogoIco(cachedLogoIco)
   } else if (!appStore.logoName) {
@@ -112,7 +112,7 @@ const initLogo = () => {
   setTimeout(() => {
     getAction('/sys/common/loginLogo').then((res) => {
       if (res.success) {
-        appStore.setLoginLogoImg(res.result ? res.result.loginLogoImg : null)
+        appStore.setLogoImg(res.result ? res.result.loginLogoImg : null)
         window.localStorage.setItem('loginLogoImg', res.result ? res.result.loginLogoImg : null)
         appStore.setLogoName(res.result ? res.result.logoName : 'JixiWMS')
         window.localStorage.setItem('logoName', res.result ? res.result.logoName : 'JixiWMS')
@@ -123,7 +123,7 @@ const initLogo = () => {
       console.error('获取Logo失败:', error)
       // 使用默认值，避免应用崩溃
       if (!appStore.logoName) {
-        appStore.setLoginLogoImg(null)
+        appStore.setLogoImg(null)
         appStore.setLogoName('JixiWMS')
         appStore.setLogoIco(null)
       }

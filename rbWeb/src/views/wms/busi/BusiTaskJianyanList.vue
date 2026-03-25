@@ -241,7 +241,7 @@
     ></busi-pick-user-modal>
 
     <a-modal
-      :visible="visible1"
+      :open="visible1"
       :title="$t('检验操作')"
       @ok="handelModal"
       @cancel="closeModal"

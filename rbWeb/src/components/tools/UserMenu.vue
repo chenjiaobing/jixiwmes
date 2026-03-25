@@ -10,7 +10,7 @@
       :is="searchMenuComp"
       v-show="searchMenuVisible || isMobile()"
       class="borders"
-      :visible="searchMenuVisible"
+      :open="searchMenuVisible"
       :title="$t('搜索菜单')"
       :footer="null"
       @cancel="searchMenuVisible=false">

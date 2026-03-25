@@ -4,7 +4,7 @@
     width="365"
     :closable="false"
     @close="onClose"
-    :visible="visible"
+    :open="visible"
   >
 
     <a-tabs defaultActiveKey="1">

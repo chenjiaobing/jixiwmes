@@ -2,7 +2,7 @@
   <div>
     <a-modal
       :width="modalWidth"
-      :visible="visible"
+      :open="visible"
       :title="$t('数据对比窗口')"
       :confirmLoading="confirmLoading"
       @ok="handleOk"

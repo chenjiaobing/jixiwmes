@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="1200"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel">

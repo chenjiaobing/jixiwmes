@@ -296,7 +296,7 @@
         </a-row>
         <j-modal
           :maskClosable="false"
-          :visible="visible1"
+          :open="visible1"
           :title="$t('附件ID')"
           :ok-text="$t('确认')"
           :cancel-text="$t('取消')"

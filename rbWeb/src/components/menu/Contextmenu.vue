@@ -45,7 +45,7 @@ export default {
   methods: {
     closeMenu (e) {
       if (this.visible === true && ['menuitemicon', 'menuitem'].indexOf(e.target.getAttribute('role')) < 0) {
-        this.$emit('update:visible', false)
+        this.$emit('update:open', false)
       }
     },
     setPosition (e) {
@@ -55,7 +55,7 @@ export default {
     },
     handleClick ({ key }) {
       this.$emit('select', key, this.target)
-      this.$emit('update:visible', false)
+      this.$emit('update:open', false)
     }
   }
 }

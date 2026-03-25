@@ -7,7 +7,7 @@
     v-if="visible"
     :closable="true"
     @close="handleCancel"
-    :visible="visible"
+    :open="visible"
     style="overflow: auto;padding-bottom: 53px;">
     <a-form-model ref="form" :layout="layout" :label-col="labelCol" :wrapper-col="wrapperCol" :model="router">
       <a-form-model-item :label="$t('路由ID')">

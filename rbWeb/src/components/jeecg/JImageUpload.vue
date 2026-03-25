@@ -22,7 +22,7 @@
           <div class="ant-upload-text">{{ $t(text) }}</div>
         </div>
       </div>
-      <a-modal :visible="previewVisible" :footer="null" @cancel="handleCancel()">
+      <a-modal :open="previewVisible" :footer="null" @cancel="handleCancel()">
         <img alt="example" style="width: 100%" :src="previewImage"/>
       </a-modal>
     </a-upload>

@@ -3,7 +3,7 @@
     :maskClosable="false"
     title="打印"
     :width="1080"
-    :visible="visible"
+    :open="visible"
     :switchFullscreen="true"
     :footer="null"
     @cancel="handleCancel"

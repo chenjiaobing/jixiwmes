@@ -93,7 +93,7 @@
     <!-- table区域-end -->
     <a-modal
       :title="$t('创建模型')"
-      :visible="createObj.visible"
+      :open="createObj.visible"
       @ok="createObjOk"
       :confirmLoading="createObj.confirmLoading"
       @cancel="createObj.visible = false"
@@ -109,7 +109,7 @@
     </a-modal>
     <a-modal
       :title="$t('设计模型')"
-      :visible="updateObj.visible"
+      :open="updateObj.visible"
       :footer="null"
       :maskClosable="false"
       width="90%"

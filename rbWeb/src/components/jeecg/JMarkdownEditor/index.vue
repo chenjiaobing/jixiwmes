@@ -5,7 +5,7 @@
       <j-modal
         :maskClosable="false"
         title="图片上传"
-        :visible.sync="dialogVisible"
+        :open.sync="dialogVisible"
         width="30%"
         :before-close="handleClose"
         @ok="handleOk">

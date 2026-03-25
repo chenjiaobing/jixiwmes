@@ -1,7 +1,7 @@
 <template>
   <j-modal
     :width="1200"
-    :visible="visible"
+    :open="visible"
     :maskClosable="false"
     switchFullscreen
     @ok="handleOk"

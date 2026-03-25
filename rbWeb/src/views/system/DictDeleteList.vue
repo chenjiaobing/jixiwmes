@@ -2,7 +2,7 @@
   <a-modal
     :width="modalWidth"
     :style="modalStyle"
-    :visible="visible"
+    :open="visible"
     :maskClosable="false"
     @cancel="handleCancel">
     <template slot="footer">

@@ -2,7 +2,7 @@
   <j-modal
     :maskClosable="false"
     :width="980"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     :footer="null"
     @cancel="close"

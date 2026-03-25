@@ -2,7 +2,7 @@
   <j-modal
     :maskClosable="false"
     :width="880"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     dialogClass="isFixHeight"
     @ok="handleOk"

@@ -4,7 +4,7 @@
     :maskClosable="false"
     :width="1280"
     dialogClass="isFixHeight"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"

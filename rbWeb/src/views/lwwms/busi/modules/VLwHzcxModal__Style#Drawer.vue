@@ -6,7 +6,7 @@
     :closable="false"
     @close="close"
     destroyOnClose
-    :visible="visible">
+    :open="visible">
     <v-lw-hzcx-form ref="realForm" @ok="submitCallback" :disabled="disableSubmit" normal></v-lw-hzcx-form>
     <div class="drawer-footer">
       <a-button @click="handleCancel" style="margin-bottom: 0;">关闭</a-button>

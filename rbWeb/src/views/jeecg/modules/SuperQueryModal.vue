@@ -2,7 +2,7 @@
   <a-modal
     :title="$t('高级查询构造器')"
     :width="800"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     :mask="false"

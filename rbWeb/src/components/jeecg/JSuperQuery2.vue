@@ -336,7 +336,7 @@
 
     <!-- <a-modal
         title="请输入保存的名称"
-        :visible="prompt.visible"
+        :open="prompt.visible"
         @cancel="prompt.visible=false"
         @ok="handlePromptOk"
       >

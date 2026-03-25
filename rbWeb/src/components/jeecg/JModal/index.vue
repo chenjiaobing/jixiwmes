@@ -3,7 +3,7 @@
     ref="modal"
     :class="getClass(modalClass)"
     :style="getStyle(modalStyle)"
-    :visible="visible"
+    :open="visible"
     v-bind="_attrs"
     v-on="$listeners"
     @ok="handleOk"
@@ -136,7 +136,7 @@
       },
 
       close() {
-        this.$emit('update:visible', false)
+        this.$emit('update:open', false)
       },
 
       handleOk() {

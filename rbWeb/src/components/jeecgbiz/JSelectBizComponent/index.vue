@@ -28,7 +28,7 @@
 
     <j-select-biz-component-modal
       v-model="selectValue"
-      :visible.sync="visible"
+      :open.sync="visible"
       v-bind="modalProps"
       @options="handleOptions"
     />

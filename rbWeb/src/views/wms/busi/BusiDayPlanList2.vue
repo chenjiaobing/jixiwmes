@@ -409,7 +409,7 @@
     </div>
 
     <a-modal
-      :visible="visible1"
+      :open="visible1"
       :key="$t('取消计划')"
       :keyok-text="$t('确认')"
       :keycancel-text="$t('取消')"
@@ -429,7 +429,7 @@
         </a-col>
       </a-row>
     </a-modal>
-    <a-modal :visible="visibleGenerate" :title="$t('选择波次')" @cancel="cancelGenerate">
+    <a-modal :open="visibleGenerate" :title="$t('选择波次')" @cancel="cancelGenerate">
       <a-row>
         <a-col :span="24">
           <a-form-model-item :label="$t('波次')" :labelCol="labelCol2" :wrapperCol="wrapperCol2">

@@ -555,7 +555,7 @@ export default {
       if (this.currentRoleId == '') {
         this.$message.error('请选择一个角色!')
       } else {
-        this.$refs.selectUserModal.visible = true
+        this.$refs.selectUserModal.add()
       }
     },
     handleOpen(record) {

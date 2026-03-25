@@ -2,7 +2,7 @@
   <a-modal
     title="corn表达式"
     :width="modalWidth"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
     @cancel="close"

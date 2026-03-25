@@ -133,7 +133,7 @@
         id="htqsmodal"
         width="40%"
         :form="formCJHT"
-        :visible="visibleCJHT"
+        :open="visibleCJHT"
         @ok="handleOkCJHT"
         @cancel="handleCancelCJHT"
       >

@@ -1,5 +1,5 @@
 <template>
-  <a-card :visible="visible">
+  <a-card :open="visible">
     <a-form :form="form">
       <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('机构名称')">
         <a-input style="border:0px;" placeholder v-decorator="['departName', {}]" />

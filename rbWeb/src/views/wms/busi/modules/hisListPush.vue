@@ -1,5 +1,5 @@
 <template>
-  <j-modal :title="$t('推送SAP')" width="500px" :visible="visible" @cancel="conceal" @ok="handleOk">
+  <j-modal :title="$t('推送SAP')" width="500px" :open="visible" @cancel="conceal" @ok="handleOk">
     <div>
       <a-form>
         <a-form-item :label="$t('ruleno')" :labelCol="labelCol" :wrapperCol="wrapperCol">

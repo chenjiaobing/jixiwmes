@@ -3,7 +3,7 @@
     <!-- update-begin- author:sunjianlei --- date:20191009 --- for: 提升右键菜单的层级 -->
     <contextmenu
       :itemList="menuItemList"
-      v-model:visible="menuVisible"
+      v-model:open="menuVisible"
       style="z-index: 9999;"
       @select="onMenuSelect"
     />

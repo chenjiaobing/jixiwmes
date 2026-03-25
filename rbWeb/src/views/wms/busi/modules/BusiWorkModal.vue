@@ -1,7 +1,7 @@
 <template>
   <j-modal
     :width="1080"
-    :visible="visible"
+    :open="visible"
     :maskClosable="false"
     dialogClass="isFixHeight"
     switchFullscreen

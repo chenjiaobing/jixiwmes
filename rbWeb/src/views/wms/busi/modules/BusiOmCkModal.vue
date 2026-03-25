@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="1080"
-    :visible="visible"
+    :open="visible"
     :disabled="true"
     :switchFullscreen="true"
     @ok="handleOk"

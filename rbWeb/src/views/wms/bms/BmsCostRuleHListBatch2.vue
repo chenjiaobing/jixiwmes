@@ -177,7 +177,7 @@
       :maskClosable="false"
       title="金额"
       :width="300"
-      :visible="visible"
+      :open="visible"
       switchFullscreen
       @ok="handleOk2"
       @cancel="handleCancel">

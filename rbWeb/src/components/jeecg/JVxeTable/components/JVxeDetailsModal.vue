@@ -3,7 +3,7 @@
     :maskClosable="false"
     title="详细信息"
     :width="1200"
-    :visible="visible"
+    :open="visible"
     @ok="handleOk"
     @cancel="close"
     switch-fullscreen

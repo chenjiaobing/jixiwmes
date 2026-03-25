@@ -1,7 +1,7 @@
 <template>
   <a-card :bordered="false">
     <!-- 抽屉 -->
-    <a-drawer :title="$t('字典列表')" :width="screenWidth" @close="onClose" :visible="visible">
+    <a-drawer :title="$t('字典列表')" :width="screenWidth" @close="onClose" :open="visible">
       <!-- 抽屉内容的border -->
       <div
         :style="{

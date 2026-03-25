@@ -4,7 +4,7 @@
     width="365"
     :closable="false"
     @close="onClose"
-    :visible="visible"
+    :open="visible"
   >
     <a-tabs defaultActiveKey="1">
       <a-tab-pane tab="数据规则" key="1">

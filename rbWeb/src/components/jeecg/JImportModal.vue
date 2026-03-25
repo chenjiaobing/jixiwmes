@@ -2,7 +2,7 @@
   <a-modal
     title="导入EXCEL"
     :width="600"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="uploading"
     @cancel="handleClose">
 

@@ -6,7 +6,7 @@
     placement="right"
     :closable="true"
     @close="handleCancel"
-    :visible="visible"
+    :open="visible"
     style="height: 100%;overflow: auto;padding-bottom: 53px;"
   >
     <template slot="title">

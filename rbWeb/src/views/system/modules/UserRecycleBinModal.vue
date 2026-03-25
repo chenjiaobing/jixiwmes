@@ -2,7 +2,7 @@
   <a-modal
     :width="1000"
     :title="title"
-    :visible="innerVisible"
+    :open="innerVisible"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
     :okButtonProps="{style:{display:'none'}}"
@@ -120,7 +120,7 @@ export default {
       }
     },
     innerVisible(val) {
-      this.$emit('update:visible', val)
+      this.$emit('update:open', val)
     }
   },
   methods: {

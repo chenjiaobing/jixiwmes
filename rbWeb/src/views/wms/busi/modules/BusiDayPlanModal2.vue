@@ -2,7 +2,7 @@
   <j-modal
     :maskClosable="false"
     :width="width"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"

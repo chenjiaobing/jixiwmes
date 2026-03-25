@@ -179,7 +179,7 @@
       width="900px"
       :confirmLoading="confirmLoading"
       :title="$t('编辑流程')"
-      :visible="editObj.visible"
+      :open="editObj.visible"
       @ok="editObjOk"
       @cancel="editObj.visible = false"
     >
@@ -259,7 +259,7 @@
       width="900px"
       :maskClosable="false"
       :confirmLoading="confirmLoading"
-      :visible="showProcessNodeEdit"
+      :open="showProcessNodeEdit"
       :footer="null"
       @cancel="closeNode"
     >
@@ -389,7 +389,7 @@
     <a-modal
       :title="viewTitle"
       width="90%"
-      :visible="viewImage"
+      :open="viewImage"
       :footer="null"
       @cancel="viewImage = false"
     >

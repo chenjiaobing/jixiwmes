@@ -2,7 +2,7 @@
   <j-modal
     :title="title"
     :width="width"
-    :visible="visible"
+    :open="visible"
     :maskClosable="false"
     switchFullscreen
     @ok="handleOk"

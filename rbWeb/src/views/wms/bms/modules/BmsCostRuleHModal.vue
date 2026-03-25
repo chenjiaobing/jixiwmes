@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="780"
-    :visible="visible"
+    :open="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"

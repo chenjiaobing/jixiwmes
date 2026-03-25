@@ -5,15 +5,6 @@ import { UserLayout, TabLayout, RouteView, BlankLayout, PageView } from '@/compo
  * @type {[null,null]}
  */
 export const asyncRouterMap = [
-
-  {
-    path: '/',
-    name: 'dashboard',
-    component: TabLayout,
-    meta: { title: '首页' },
-    redirect: '/test/home',
-    children: []
-  },
   {
     path: '*', redirect: '/404', hidden: true
   }
@@ -24,6 +15,11 @@ export const asyncRouterMap = [
  * @type { *[] }
  */
 export const constantRouterMap = [
+  {
+    path: '/',
+    redirect: '/user/login',
+    hidden: true
+  },
   {
     path: '/user',
     component: UserLayout,

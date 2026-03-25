@@ -1,7 +1,7 @@
 <template>
   <a-modal
     :width="modalWidth"
-    :visible="visible"
+    :open="visible"
     :title="$t('部门搜索')"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"

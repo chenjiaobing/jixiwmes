@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :visible="visible"
+    :open="visible"
     :okButtonProps="{ props: {disabled: disableSubmit} }"
     :confirmLoading="confirmLoading"
     @ok="handleOk"

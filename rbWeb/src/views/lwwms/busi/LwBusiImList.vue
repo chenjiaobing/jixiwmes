@@ -415,7 +415,7 @@
     <printSHD ref='printshdRef' />
 
     <!--提交申请表单-->
-    <a-modal :title="$t('提交申请')" v-model:visible='modalVisible' :mask-closable='false' :width='500' :footer='null'>
+    <a-modal :title="$t('提交申请')" v-model:open='modalVisible' :mask-closable='false' :width='500' :footer='null'>
       <div v-if='modalVisible'>
         <a-form-item :label="$t('下一环节')" v-show='showAssign'>
           <a-input v-model='form.title' disabled='disabled' />

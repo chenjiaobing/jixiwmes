@@ -59,7 +59,7 @@
 
     <!--分拣订单信息 -->
     <div class="hqhz">
-      <a-modal :form="formhqhz" :visible="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz">
+      <a-modal :form="formhqhz" :open="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz">
         <p>分拣订单信息</p>
         <a-form :form="formhqhz" :label-col="labelCol" :wrapper-col="wrapperCol">
           <a-form-item label="仓库代码">

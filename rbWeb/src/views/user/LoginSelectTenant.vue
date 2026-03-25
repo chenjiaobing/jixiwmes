@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="450"
-    :visible="visible"
+    :open="visible"
     :closable="false"
     :maskClosable="false">
 

@@ -6,7 +6,7 @@
     :closable="false"
     @close="close"
     destroyOnClose
-    :visible="visible">
+    :open="visible">
     <base-goods-change-log-form ref="realForm" @ok="submitCallback" :disabled="disableSubmit" normal></base-goods-change-log-form>
     <div class="drawer-footer">
       <a-button @click="handleCancel" style="margin-bottom: 0;">关闭</a-button>

@@ -218,7 +218,7 @@
     <!-- 两步验证码 -->
     <two-step-captcha
       v-if="requiredTwoStepCaptcha"
-      :visible="stepCaptchaVisible"
+      :open="stepCaptchaVisible"
       @success="stepCaptchaSuccess"
       @cancel="stepCaptchaCancel"
     ></two-step-captcha>

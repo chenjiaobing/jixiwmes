@@ -2,7 +2,7 @@
   <a-modal
     :title="$t('重新设定密码')"
     :width="800"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
     @cancel="handleCancel"

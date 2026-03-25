@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="modalWidth"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="confirmLoading"
     switchFullscreen
     wrapClassName="j-popup-modal"

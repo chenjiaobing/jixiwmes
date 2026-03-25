@@ -4,7 +4,7 @@
       centered
       :title="title"
       :width="1000"
-      :open="visible"
+      v-model:open="open"
       @ok="handleOk"
       @cancel="handleCancel"
       :cancelText="$t('关闭')"
@@ -62,7 +62,7 @@ export default {
     return {
       title: this.$t('添加已有用户'),
       names: [],
-      visible: false,
+      open: false,
       placement: 'right',
       description: '',
       // 查询条件
@@ -168,16 +168,16 @@ export default {
       this.loadData(1)
     },
     handleCancel() {
-      this.visible = false
+      this.open = false
     },
     handleOk() {
       this.dataSource2 = this.selectedRowKeys
       console.log('data:' + this.dataSource2)
       this.$emit('selectFinished', this.dataSource2)
-      this.visible = false
+      this.open = false
     },
     add() {
-      this.visible = true
+      this.open = true
     },
     loadData(arg) {
       // 加载数据 若传入参数1则加载第一页的内容

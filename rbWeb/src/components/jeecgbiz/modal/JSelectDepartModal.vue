@@ -3,7 +3,7 @@
     :maskClosable="false"
     title="选择部门"
     :width="modalWidth"
-    :visible="visible"
+    :open="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
     @cancel="handleCancel"

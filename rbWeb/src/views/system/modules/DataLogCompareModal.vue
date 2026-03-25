@@ -1,7 +1,7 @@
 <template>
   <a-modal
     :width="modalWidth"
-    :visible="visible"
+    :open="visible"
     :footer="null"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"

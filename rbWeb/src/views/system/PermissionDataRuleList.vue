@@ -1,5 +1,5 @@
 <template>
-  <a-drawer :title="$t('数据权限规则')" :width="drawerWidth" @close="onClose" :visible="visible">
+  <a-drawer :title="$t('数据权限规则')" :width="drawerWidth" @close="onClose" :open="visible">
     <!-- 抽屉内容的border -->
     <div
       :style="{

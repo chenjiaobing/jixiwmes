@@ -2,7 +2,7 @@
   <a-modal
     title="功能测试"
     :width="800"
-    :visible="visible"
+    :open="visible"
     @ok="visible=false"
     @cancel="visible=false"
   >

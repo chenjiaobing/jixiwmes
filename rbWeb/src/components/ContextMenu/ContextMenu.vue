@@ -49,7 +49,7 @@
         >
           <context-menu
             :menu-items="item.children"
-            :visible="true"
+            :open="true"
             :position="{
               x: $el.offsetWidth,
               y: $el.offsetTop
@@ -100,7 +100,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['menu-item-click', 'update:visible'])
+const emit = defineEmits(['menu-item-click', 'update:open'])
 
 // 响应式数据
 const hoverItemKey = ref(null)
@@ -150,14 +150,14 @@ const handleItemClick = (item) => {
   } else {
     // 触发点击事件
     emit('menu-item-click', item)
-    emit('update:visible', false)
+    emit('update:open', false)
   }
 }
 
 // 处理子菜单项点击
 const handleSubMenuItemClick = (item) => {
   emit('menu-item-click', item)
-  emit('update:visible', false)
+  emit('update:open', false)
 }
 
 // 处理菜单项鼠标进入
@@ -189,7 +189,7 @@ const handleClickOutside = (event) => {
     const isClickOnTrigger = triggerElement && triggerElement.contains(event.target)
 
     if (!isClickInsideMenu && !isClickOnTrigger) {
-      emit('update:visible', false)
+      emit('update:open', false)
     }
   }
 }
@@ -198,7 +198,7 @@ const handleClickOutside = (event) => {
 const handleKeyDown = (event) => {
   // ESC键关闭菜单
   if (event.key === 'Escape' && props.visible) {
-    emit('update:visible', false)
+    emit('update:open', false)
   }
 }
 

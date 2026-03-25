@@ -6,7 +6,7 @@
     placement="right"
     :closable="true"
     @close="close"
-    :visible="visible"
+    :open="visible"
     style="overflow: auto;padding-bottom: 53px;"
   >
     <a-form>

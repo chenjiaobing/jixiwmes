@@ -208,7 +208,7 @@
     <busi-im-om-log-modal ref="modalForm" @ok="modalFormOk"></busi-im-om-log-modal>
 
     <a-modal
-      :visible="showH"
+      :open="showH"
       title="出库"
       ok-text="确认"
       cancel-text="取消"
