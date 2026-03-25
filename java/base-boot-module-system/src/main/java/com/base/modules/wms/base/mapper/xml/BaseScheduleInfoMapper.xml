@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.base.mapper.BaseScheduleInfoMapper">
+
+    <delete id="deleteByUserName">
+        DELETE
+        A
+        FROM base_schedule_info A
+        inner join (
+        SELECT
+        d.depart_name,
+        d.org_code,
+        su.WORK_NO
+        FROM
+        sys_user su
+        LEFT JOIN sys_user_depart ud on su.id = ud.user_id
+        LEFT JOIN  sys_depart d ON d.id = ud.dep_id
+        ) B on A.USER_NO = B.WORK_NO
+        WHERE
+        tenant_id = 0
+        <if test="tarDate != null and tarDate != ''">
+            AND plan_date LIKE concat(#{tarDate},'%')
+        </if>
+        <if test="userName != null and userName != ''">
+            AND ( user_name LIKE concat('%',#{userName},'%') OR B.depart_name LIKE concat('%',#{userName},'%') )
+        </if>
+    </delete>
+
+    <delete id="deleteByUserNameOracle">
+        DELETE FROM base_schedule_info A
+        WHERE EXISTS (
+        SELECT 1
+        FROM sys_user su
+        LEFT JOIN sys_user_depart ud ON su.id = ud.user_id
+        LEFT JOIN sys_depart d ON d.id = ud.dep_id
+        WHERE A.USER_NO = su.WORK_NO
+        AND A.tenant_id = 0
+        <if test="tarDate != null and tarDate != ''">
+            AND plan_date LIKE concat(#{tarDate},'%')
+        </if>
+        <if test="userName != null and userName != ''">
+            AND ( user_name LIKE concat('%',#{userName},'%') OR B.depart_name LIKE concat('%',#{userName},'%') )
+        </if>
+        );
+
+    </delete>
+</mapper>

@@ -1,0 +1,4 @@
+1,本地安装SAP连接JAR包
+安装命令
+sapjco3.dll   复制到java.exe 同一目录
+mvn install:install-file -DgroupId=com.sap -DartifactId=sapjco -Dversion=1.0 -Dpackaging=jar -Dfile=D:/lib/sapjco3.jar

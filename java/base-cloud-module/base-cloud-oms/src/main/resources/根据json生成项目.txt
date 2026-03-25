@@ -1,0 +1,9 @@
+java -jar swagger-codegen-cli-2.4.13.jar generate -i sellers.json -l java -t selling-partner-api-models\clients\sellingpartner-api-aa-java\resources\swagger-codegen\templates\ -o amiazonApi\sellers
+
+java -jar swagger-codegen-cli-2.4.13.jar generate -i reports_2020-09-04.json -l java -t selling-partner-api-models\clients\sellingpartner-api-aa-java\resources\swagger-codegen\templates\ -o amiazonApi\reports
+
+java -jar swagger-codegen-cli-2.4.13.jar generate -i ordersV0.json -l java -t selling-partner-api-models\clients\sellingpartner-api-aa-java\resources\swagger-codegen\templates\ -o amiazonApi\ordersV0
+
+
+
+

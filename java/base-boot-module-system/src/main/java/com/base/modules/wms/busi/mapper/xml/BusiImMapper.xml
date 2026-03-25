@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiImMapper">
+
+    <select id="getGyscssh" resultType="java.util.Map">
+        SELECT
+        b.SUPLY_CODE as supply_name,
+        b.GOODS_NO as goods_no,
+        b.GOODS_NAME as goods_name,
+        b.BATCH_NO as batch,
+        CONVERT(varchar(19),a.EXPECT_TIME,20) as pre_send_time,
+        CONVERT(varchar(19),a.ACT_TIME,20) as actual_send_time
+
+        FROM
+        busi_im a,busi_im_info b
+        where
+        a.IM_NO = b.IM_NO
+        and a.is_del = 0
+        and a.EXPECT_TIME &lt; a.ACT_TIME
+    </select>
+    <select id="getStatusTotal" resultType="java.util.Map">
+        SELECT
+        SUM(CASE WHEN a.status in ('未完成','已入厂','卸货中','在途') THEN 1 ELSE 0 END) as wwc,
+        SUM(CASE WHEN a.status = '已完成' THEN 1 ELSE 0 END) as ywc,
+        SUM(CASE WHEN a.status = '已取消' THEN 1 ELSE 0 END) as yqx
+        FROM
+        busi_im a
+        <where>
+            <if test="list !=null  and list.size() > 0">
+                and a.SUPLY_CODE in
+                <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="orderType !=null  and orderType != ''">
+                and a.order_type in
+                <foreach collection="orderType.split(',')" index="index" item="id" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="shPlace != null and shPlace != ''">
+                and a.sh_Place =  #{shPlace}
+            </if>
+            <if test="auth != null  and auth != '' ">
+                ${auth}
+            </if>
+
+        </where>
+    </select>
+
+    <select id="getUserName" resultType="com.base.modules.wms.busi.entity.BusiIm">
+        SELECT
+	        bu.USER_NAME
+        FROM
+	        base_user bu
+	    LEFT JOIN base_user_conf buc ON bu.USER_NO = buc.USER_NO
+        WHERE
+	        buc.wh_no = #{whNo}
+        GROUP BY
+	        buc.USER_NO;
+    </select>
+    <select id="getImInfoList" resultType="com.base.modules.wms.busi.entity.BusiImInfo">
+        SELECT
+        TOP ${pageSize}
+        A.ID,
+        F.USER_NAME,
+        ISNULL(B.ACT_TIME, GETDATE()) AS CREATE_TIME,
+        B.sh_place AS ATTR1,
+        B.ATTR2 AS ATTR2,
+        A.ATTR3,
+        A.ATTR4,
+        A.ATTR5,
+        A.TENANT_ID,
+        A.IM_NO,
+        A.GOODS_NO,
+        A.GOODS_NAME,
+        A.UNIT,
+        A.PLAN_NUM,
+        A.ACT_NUM,
+        A.MIANJIAN_TYPE,
+        A.REMARK,
+        A.BATCH_NO,
+        A.LINE_ITEM_NO,
+        A.SONGJIAN_NUM,
+        A.SONGJIAN_BL,
+        A.specs,
+        A.box_num,
+        A.box_no,
+        A.status,
+        A.is_return,
+        A.IS_SONGJIAN,
+        A.SUPLY_CODE,
+        A.SUPLY_NAME,
+        A.box_num_unit,
+        A.im_goods_type,
+        A.ys_num,
+        A.ws_num,
+        A.fx_flag,
+        A.im_sta,
+        A.box_count,
+        A.stock_count,
+        A.stock_num,
+        A.production_time,
+        A.is_sync
+        FROM
+        BUSI_IM_INFO A
+        LEFT JOIN BUSI_IM B ON A.IM_NO = B.IM_NO
+        LEFT JOIN BASE_USER F ON A.CREATE_BY = F.USER_NO
+        WHERE A.IM_NO = B.IM_NO AND B.status = '已完成'
+        <if test="isSync != null and isSync != ''">
+            AND (A.is_sync = '0' OR A.is_sync IS NULL)
+            AND (B.sh_place != 'dsf' AND (A.REMARK != 'TYCK' OR A.REMARK IS NULL))
+        </if>
+        <if test="isSync1 != null and isSync1 != ''">
+            AND (A.is_sync = '0' OR A.is_sync IS NULL)
+            AND (A.REMARK = 'TYCK' OR B.sh_place = 'dsf')
+        </if>
+        <if test="shPlace != null and shPlace != ''">
+            AND B.sh_place = #{shPlace}
+        </if>
+    </select>
+</mapper>

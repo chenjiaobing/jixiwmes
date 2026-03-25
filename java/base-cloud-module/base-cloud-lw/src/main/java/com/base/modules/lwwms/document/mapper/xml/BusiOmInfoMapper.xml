@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.lwwms.document.mapper.BusiOmInfoMapper">
+    <delete id="deleteByMainId" parameterType="java.lang.String">
+
+        DELETE buc  from  busi_om_info buc
+            inner join busi_om bu on  buc.om_no = bu.om_no
+         where   bu.id = #{mainId};
+				 DELETE bu  from busi_om bu where   bu.id = #{mainId}
+    </delete>
+
+
+    <delete id="deleteOmInfos" parameterType="java.lang.String">
+
+        DELETE buc  from  busi_om_info buc
+         where   buc.om_no = #{mainId} and buc.line_item_no = #{lineItemNo};
+    </delete>
+
+    <delete id="deleteOm" parameterType="java.lang.String">
+        DELETE bu  from busi_om bu where   bu.om_no = #{mainId}
+    </delete>
+</mapper>

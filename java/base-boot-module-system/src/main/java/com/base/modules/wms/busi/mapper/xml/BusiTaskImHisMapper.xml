@@ -1,0 +1,1294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiTaskImHisMapper">
+    <delete id="deleteByImNo">
+        delete from busi_task_im_his where LINK_NO = #{imNo}
+    </delete>
+
+    <select id="countCompleteNumByTaskNo" resultType="java.math.BigDecimal">
+        SELECT SUM
+        ( COMPLETE_NUM )
+        FROM
+        busi_task_im_his
+        WHERE
+        IS_DEL = 0
+        AND TASK_NO = #{taskNo}
+        AND LINK_LINE_ITEM_NO = #{linkLineItemNo}
+    </select>
+
+    <select id="ShujuNaruList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        A.SUPLY_CODE  AS query01, -- 供应商代码
+        A.SUPLY_NAME  AS query02, -- 供应商名
+        A.GOODS_NO  AS query03, -- 物料件号
+        A.GOODS_NAME  AS query04, -- 物料名称
+        ''  AS query06 -- 检验类型
+        ,''  AS query07 -- 状态
+        ,MAX ( ISNULL(B.maxNum, 0) )  AS query08 -- 历史最大库存 1
+        ,MIN ( ISNULL(B.minNum, 0) )  AS query09 -- 历史最小库存 1
+        ,MAX( ISNULL(C.STOCK_NUM, 0) ) AS query10 -- 期初总数
+        ,MAX( ISNULL(D.lpnum, 0) ) AS query11 -- 正常入库
+        ,MAX( ISNULL(D.ngnum, 0) ) AS query12 -- 不良品入库
+        ,MAX( ISNULL(D.fxlpnum, 0) ) AS query13 -- 返修良品入库
+        ,MAX( ISNULL(D.fxblpnum, 0) ) AS query14 -- 返修不良品入库
+        ,MAX( ISNULL(D.sjcknum, 0) ) AS query15 -- 送检出库
+        ,MAX( ISNULL(D.sjtknum, 0) ) AS query16 -- 送检退库
+        ,MAX( ISNULL(E.lpnum, 0) ) AS query17 -- 期末良品入库
+        ,MAX( ISNULL(E.ngnum, 0) ) AS query18 -- 期末不良品入库
+        ,MAX( ISNULL(E.ngnum, 0) / (CASE WHEN (E.lpnum+E.ngnum) = 0 THEN 1 ELSE (E.lpnum+E.ngnum)  END) ) AS query19 -- 不良品率
+        ,MAX((ISNULL(E.lpnum, 0)+ISNULL(E.ngnum, 0)) /  case when DATEDIFF(day, E.minTime, E.maxTime) = 0 then 1 else DATEDIFF(day, E.minTime, E.maxTime) end)  AS query20--历史平均收货，需要除以总天数
+        ,MAX(ISNULL(F.ywc_need_num, 0) /  case when DATEDIFF(day, F.minTimels, F.maxTimels) = 0 then 1 else DATEDIFF(day, F.minTimels, F.maxTimels) end)  AS query21--历史平均需求，需要除以总天数
+        ,MAX(ISNULL(E.rkycs, 0)) AS query22 -- 异常数量
+        ,MAX(ISNULL(J.ztnum, 0)) AS query23 -- 在途数量
+        ,MAX(ISNULL(F.wl_need_num, 0)) AS query24 -- 未来需求
+        ,MAX(ISNULL(F.wl_need_num, 0) / case when DATEDIFF(day, F.minTimewl, F.maxTimewl) = 0 then 1 else DATEDIFF(day, F.minTimewl, F.maxTimewl) end) AS query25 -- 未来平均需求
+
+
+        from getmergestock A
+        -- ------------
+        LEFT JOIN (
+        SELECT AA.wh_no,AA.GOODS_NO,AA.SUPLY_CODE,MAX(AA.STOCK_NUM) maxNum,MIN(AA.STOCK_NUM) minNum FROM v_busi_stock_his_day_totalnum AA WHERE AA.STOCK_NUM > 0 and  AA.BAK_DATE &lt;= #{param.endTime}  GROUP BY AA.wh_no,AA.GOODS_NO,AA.SUPLY_CODE
+        ) B ON A.GOODS_NO = B.GOODS_NO AND A.wh_no = B.wh_no AND A.SUPLY_CODE = B.SUPLY_CODE
+        -- -----------
+        LEFT JOIN (
+        SELECT AA.wh_no,AA.GOODS_NO,AA.SUPLY_CODE,AA.STOCK_NUM FROM v_busi_stock_his_day_totalnum AA WHERE AA.STOCK_NUM > 0 AND AA.BAK_DATE = CONVERT(varchar(100), DATEADD(day,-1,#{param.startTime}), 23)
+        ) C ON A.GOODS_NO = C.GOODS_NO AND A.wh_no = C.wh_no AND A.SUPLY_CODE = C.SUPLY_CODE
+        -- ------------
+        LEFT JOIN (
+        SELECT
+        AA.WH_NO,
+        AA.goods_no,
+        AA.SUPLY_CODE,
+        SUM(CASE WHEN (AA.fx_flag IS NULL OR AA.fx_flag IN('2','9')) and aa.TASK_TYPE = 'naru' THEN AA.COMPLETE_NUM ELSE 0 END) - SUM(CASE WHEN AA.fx_flag IS NULL and AA.TASK_TYPE = 'jianyan' THEN AA.ng_num ELSE 0 END) AS lpnum,
+        SUM(CASE WHEN (AA.fx_flag IN('4','blpthck') ) THEN AA.COMPLETE_NUM ELSE 0 END) + SUM(CASE WHEN AA.fx_flag IS NULL and AA.TASK_TYPE = 'jianyan' THEN AA.ng_num ELSE 0 END) AS ngnum,
+        SUM(CASE WHEN AA.fx_flag IN('2','9') THEN AA.COMPLETE_NUM ELSE 0 END) AS fxlpnum,
+        SUM(CASE WHEN AA.fx_flag IN('4','blpthck') THEN AA.COMPLETE_NUM ELSE 0 END) AS fxblpnum,
+        SUM(CASE WHEN AA.TASK_TYPE = 'peisong' AND AA.TAR_TYPE = '400' THEN AA.COMPLETE_NUM ELSE 0 END) AS sjcknum,
+        SUM(CASE WHEN AA.SOURCE_TYPE = '400' AND AA.TASK_TYPE != 'jianyan' THEN AA.COMPLETE_NUM ELSE 0 END) AS sjtknum
+        FROM
+        busi_task_im_his AA
+        WHERE
+        AA.TASK_TYPE IN ( 'naru', 'jianyan' )
+        AND AA.SOURCE_TYPE != 'zw' AND CONVERT(VARCHAR(20),AA.create_time,23) >= #{param.startTime} AND CONVERT(VARCHAR(20),AA.create_time,23) &lt;= #{param.endTime}
+        GROUP BY
+        AA.WH_NO,
+        AA.goods_no,
+        AA.SUPLY_CODE
+        ) D ON A.wh_no = D.WH_NO AND A.GOODS_NO = D.GOODS_NO AND A.SUPLY_CODE = D.SUPLY_CODE
+        -- ---------------
+        LEFT JOIN (
+        SELECT
+        AA.WH_NO,
+        AA.goods_no,
+        AA.SUPLY_CODE,
+        SUM(CASE WHEN (AA.fx_flag IS NULL OR AA.fx_flag IN('2','9')) and aa.TASK_TYPE = 'naru' THEN AA.COMPLETE_NUM ELSE 0 END) - SUM(CASE WHEN AA.fx_flag IS NULL and AA.TASK_TYPE = 'jianyan' THEN AA.ng_num ELSE 0 END) AS lpnum,
+        SUM(CASE WHEN (AA.fx_flag IN('4','blpthck') ) AND AA.SOURCE_TYPE != 'zw' THEN AA.COMPLETE_NUM ELSE 0 END) + SUM(CASE WHEN AA.fx_flag IS NULL and AA.TASK_TYPE = 'jianyan' THEN AA.ng_num ELSE 0 END) AS ngnum,
+        SUM(CASE WHEN (AA.IS_UNNORMAL = '1' AND AA.TASK_TYPE = 'naru' AND AA.SOURCE_TYPE != 'zw' ) THEN AA.COMPLETE_NUM ELSE 0 END) AS rkycs,
+        MAX(AA.CREATE_TIME) maxTime,
+        MIN(AA.CREATE_TIME) minTime
+        FROM
+        busi_task_im_his AA
+        WHERE
+        AA.TASK_TYPE IN ( 'naru', 'jianyan' )
+        AND AA.create_time &lt;= #{param.endTime} -- END
+        GROUP BY
+        AA.WH_NO,
+        AA.goods_no,
+        AA.SUPLY_CODE
+        ) E ON A.wh_no = E.WH_NO AND A.GOODS_NO = E.GOODS_NO AND A.SUPLY_CODE = E.SUPLY_CODE
+        -- ----------
+        LEFT JOIN(
+        SELECT
+        a.wh_cus_code AS wh_no,
+        a.sup_cus_code AS SUPLY_CODE,
+        a.part_code AS GOODS_NO,
+        MAX(CASE WHEN a.is_generate = '1' THEN a.need_time ELSE null END) maxTimels,
+        MIN(CASE WHEN a.is_generate = '1' THEN a.need_time ELSE null END) minTimels,
+        MAX(CASE WHEN a.is_generate = '0' THEN a.need_time ELSE null END) maxTimewl,
+        MIN(CASE WHEN a.is_generate = '0' THEN a.need_time ELSE null END) minTimewl,
+        SUM ( CASE WHEN a.is_generate = '1' THEN CAST(a.num AS DECIMAL( 10, 2 )) ELSE 0 END) AS ywc_need_num ,
+        SUM ( CASE WHEN a.is_generate = '0' THEN CAST(a.num AS DECIMAL( 10, 2 )) ELSE 0 END) AS wl_need_num
+        FROM
+        busi_day_plan a
+        GROUP BY
+        a.sup_cus_code,
+        a.part_code,
+        a.wh_cus_code
+        ) F ON A.wh_no = F.wh_no AND A.GOODS_NO = F.GOODS_NO AND A.SUPLY_CODE = F.SUPLY_CODE
+        -- ----------------
+        LEFT JOIN(
+        SELECT
+        AA.wh_no
+        ,AA.GOODS_NO
+        ,AA.SUPLY_CODE
+        ,SUM(CASE WHEN AA.STORAGE_TYPE = 'zt' THEN AA.STOCK_NUM ELSE 0 END ) AS ztnum
+        FROM
+        getmergestock AA
+        GROUP BY
+        AA.wh_no
+        ,AA.GOODS_NO
+        ,AA.SUPLY_CODE
+        ) J ON A.wh_no = J.wh_no AND A.GOODS_NO = J.GOODS_NO AND A.SUPLY_CODE = J.SUPLY_CODE
+        WHERE  A.STORAGE_TYPE  IN ('zt','zy','lp','blp','jy','jgz')
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        A.SUPLY_CODE, -- 供应商代码
+        A.SUPLY_NAME, -- 供应商名
+        A.GOODS_NO, -- 物料件号
+        A.GOODS_NAME -- 物料名称
+    </select>
+    <select id="ShujuShangxianList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        A.SUPLY_CODE  AS query01, -- 供应商代码
+        A.SUPLY_NAME  AS query02, -- 供应商名
+        A.GOODS_NO  AS query03, -- 物料件号
+        A.GOODS_NAME  AS query04, -- 物料名称
+        A.SUPLY_GOODS_CODE  AS query05, -- 供应商物料件号
+        D.MIANJIAN_TYPE  AS query06, -- 检验类型
+        A.STATUS  AS query07, -- 状态
+        SUM ( CASE WHEN E.HIS_DATE> #{param.startTime} THEN A.FLS ELSE 0 END )  AS query08, -- 发料数 1
+        SUM ( CASE WHEN E.HIS_DATE> #{param.startTime} THEN A.FBS ELSE 0 END )  AS query09, -- 翻包数 1
+        SUM ( CASE WHEN E.HIS_DATE> #{param.startTime} THEN A.JPS ELSE 0 END )  AS query10, -- 集配数
+        SUM ( CASE WHEN A.HIS_dATE> #{param.startTime} THEN A.FZS ELSE 0 END )  AS query11, -- 分装数
+        SUM ( CASE WHEN A.HIS_dATE> #{param.startTime} THEN A.SXS ELSE 0 END )  AS query12, -- 上线数
+        SUM ( CASE WHEN A.HIS_dATE> #{param.startTime} THEN A.GFS ELSE 0 END )  AS query13, -- 工废数
+        SUM ( CASE WHEN A.HIS_dATE> #{param.startTime} THEN A.LFS ELSE 0 END )  AS query14, -- 料废数
+        SUM ( CASE WHEN A.HIS_dATE> #{param.startTime} THEN A.FXLLS ELSE 0 END )  AS query15, -- 领用数
+        max(E.YXX)  AS query16, -- 下线数
+        SUM ( CASE WHEN A.HIS_dATE> #{param.startTime} THEN A.SXS ELSE 0 END ) - max(E.YXX)  AS query17, -- 差异
+        SUM ( CASE WHEN A.HIS_DATE> #{param.startTime} THEN A.FLS ELSE 0 END ) / CASE WHEN ISNULL(DATEDIFF(dd, #{param.startTime}, #{param.endTime}), 0) = 0 THEN 1
+        ELSE ISNULL(DATEDIFF(dd, #{param.startTime}, #{param.endTime}), 0) END   AS query18, -- 平均发料
+
+        0 AS query19,-- 历史平均需求，需要在java计算
+        SUM ( CASE WHEN E.HIS_dATE > #{param.startTime} THEN A.SXYCS ELSE 0 END ) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END   AS query20,-- 上线异常
+        SUM(CASE WHEN E.HIS_dATE= #{param.endTime} THEN E.KYKC ELSE 0 END ) AS query21, -- 可用库存
+        0  AS query22, --未来需求
+        0  AS query23 -- 需求日平均
+
+        FROM
+        BUSI_TASK_HIS_TOTAL A
+        LEFT JOIN v_his_maxandmin_stock B ON A.SUPLY_CODE = B.SUPLY_CODE
+        AND A.GOODS_NO = B.GOODS_NO
+        LEFT JOIN base_goods_supply D ON A.SUPLY_CODE = D.SUPPLY_NO
+        AND A.GOODS_NO = D.GOODS_NO
+        LEFT JOIN BUSI_STOCK_HIS_TOTAL E ON A.SUPLY_CODE = E.SUPLY_CODE
+        AND A.GOODS_NO = E.GOODS_NO
+        AND A.HIS_DATE = E.HIS_DATE
+        LEFT JOIN (
+        SELECT A.SUPLY_CODE,A.GOODS_NO,MAX(A.HIS_DATE) AS HIS_DATE FROM BUSI_TASK_HIS_TOTAL A
+        LEFT JOIN BUSI_STOCK_HIS_TOTAL B ON A.SUPLY_CODE = B.SUPLY_CODE AND A.GOODS_NO = B.GOODS_NO AND A.HIS_DATE = B.HIS_DATE
+        GROUP BY
+        A.SUPLY_CODE,
+        A.SUPLY_NAME,
+        A.GOODS_NO,
+        A.GOODS_NAME,
+        A.SUPLY_GOODS_CODE
+        ) F ON A.SUPLY_CODE = F.SUPLY_CODE AND A.GOODS_NO = F.GOODS_NO AND E.HIS_DATE = F.HIS_DATE
+        WHERE
+        A.HIS_DATE>= #{param.startTime}
+        AND A.HIS_DATE  &lt;=  #{param.endTime}
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        A.SUPLY_CODE,
+        A.SUPLY_NAME,
+        A.GOODS_NO,
+        A.GOODS_NAME,
+        A.SUPLY_GOODS_CODE,
+        D.MIANJIAN_TYPE,
+        A.STATUS
+    </select>
+
+    <select id="zuoyeShouhuolist"  resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        B.USER_NAME query01,
+        SUM(A.car_im_num) AS query02,
+        CEILING((SUM(A.car_im_num) + 0.0) / count(DISTINCT work_class_date )) AS query03,
+        MAX(A.car_im_num) AS query04,
+        SUM(A.IM_NUM) AS query05,
+        SUM(A.STACK_NUM) AS query06,
+        CEILING(CONVERT(DECIMAL(10,2),(SUM(A.STACK_NUM) + 0.0)) / count(DISTINCT work_class_date )) AS query07,
+        SUM(A.YCSL) AS query08,
+        SUM(A.GOODS_TYPE_NUM) AS query09,
+        SUM(A.rg_box_num) AS query10,
+        SUM(A.cc_tp_num) AS query11,
+        SUM(A.im_box_num_all) AS query12,
+        SUM(A.HS) AS query13,
+        CEILING(CONVERT(DECIMAL(10,2),(SUM(A.im_box_num_all) + 0.0)) /   count(DISTINCT work_class_date))    AS query14,
+        C.WH_NAME AS query15
+        FROM
+        v_report_zy_im A
+        LEFT JOIN BASE_USER B ON A.OPER_USER = B.USER_NO
+        LEFT JOIN CONF_WH C ON C.WH_NO = A.wh_no
+        WHERE
+        A.task_type = 'naru'
+        AND A.SOURCE_TYPE != 'zw'
+        AND A.work_class_date >= #{param.startTime}
+        AND A.work_class_date &lt;= #{param.endTime}
+
+        <if test="param.userName != null and param.userName != ''">
+            AND B.USER_NAME LIKE CONCAT('%',#{param.userName},'%')
+        </if>
+        <if test="param.whName != null and param.whName != ''">
+            AND B.WH_NAME LIKE CONCAT('%',#{param.whName},'%')
+        </if>
+        <if test="param.orderType != null and param.orderType != ''">
+            AND B.ORDER_TYPE = #{param.orderType}
+        </if>
+
+        GROUP BY
+        B.USER_NAME,
+        A.wh_no,
+        C.WH_NAME
+
+    </select>
+    <select id="zuoyeShangjialist" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        B.USER_NAME AS query01 -- 操作人
+        ,COUNT(DISTINCT CASE WHEN A.task_status = 'ywc' THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) AS query02 -- 上架总托盘数
+        ,COUNT(DISTINCT CASE WHEN A.task_status = 'ywc' and A.TAR_TYPE = '500' THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) AS query03 -- 高架
+        ,COUNT(DISTINCT CASE WHEN A.task_status = 'ywc' and A.TAR_TYPE in ('510','520') THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) AS query04 -- 平库
+        ,COUNT(DISTINCT CASE WHEN A.task_status = 'ywc' THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END  AS query05 -- 日平均
+        ,COUNT(DISTINCT CASE WHEN A.task_status = 'ywc' THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) / CASE WHEN DATEDIFF(mm, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(mm, #{param.startTime}, #{param.endTime}) END  AS query06 -- 月平均
+        ,COUNT(DISTINCT CASE WHEN A.task_status = 'ywc' THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) / CASE WHEN DATEDIFF(yy, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(yy, #{param.startTime}, #{param.endTime}) END  AS query07 -- 年平均
+        ,COUNT(DISTINCT CASE WHEN A.task_status = 'ywc' THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) as query08
+        ,COUNT(DISTINCT CASE WHEN A.task_status = 'wwc' THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) as query09
+        ,CONVERT(DECIMAL(10,2),(COUNT(DISTINCT CASE WHEN A.task_status = 'ywc' THEN CONCAT(A.STACK_NO,A.LINK_NO ) ELSE NULL END) + 0.0) / COUNT(DISTINCT CONCAT(A.STACK_NO,A.LINK_NO ))) as query10
+        ,A.wh_no  AS query11-- 仓库
+
+        FROM
+        busi_task_im A
+        LEFT JOIN BASE_USER B ON A.OPER_USER = B.USER_NO
+        LEFT JOIN CONF_WH C ON C.WH_NO = A.wh_no
+        WHERE A.TAR_TYPE in ('500','510','520')
+        AND A.REQ_TIME >= #{param.startTime}
+        AND A.REQ_TIME &lt;= #{param.endTime}
+        <if test="param.userName != null and param.userName != ''">
+            AND B.USER_NAME LIKE CONCAT('%',#{param.userName},'%')
+        </if>
+        <if test="param.whName != null and param.whName != ''">
+            AND C.WH_NAME LIKE CONCAT('%',#{param.whName},'%')
+        </if>
+        GROUP BY
+        A.wh_no, B.USER_NAME
+
+    </select>
+    <select id="zuoyeFaliaolist" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        H.USER_NAME AS query01,
+        SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE 0 END) AS query02, -- 总条数
+        SUM(CASE WHEN A.TASK_STATUS = 'ywc' AND A.SOURCE_TYPE = '500' THEN 1 ELSE 0 END) AS query03, -- 高架条数
+        SUM(CASE WHEN  A.TASK_STATUS = 'ywc' AND A.SOURCE_TYPE &lt;&gt; '500' THEN 1 ELSE 0 END) AS query04, -- 平库条数
+        COUNT(DISTINCT CASE WHEN A.TASK_STATUS = 'ywc' THEN CONCAT(A.STACK_NO,A.LINK_NO) ELSE NULL END) AS query05, -- 组单条数
+        SUM(CASE WHEN  A.TASK_STATUS = 'ywc' THEN CEILING(A.COMPLETE_NUM / (CASE WHEN A.BOX_NUM = 0 THEN 1 ELSE A.BOX_NUM END)) ELSE 0 END) AS query06, -- 发料箱数
+        SUM(CASE WHEN A.TASK_STATUS = 'ywc' and (A.TASK_NUM % (CASE WHEN A.BOX_NUM = 0 THEN 1 ELSE A.BOX_NUM END)) > 0 THEN 1 ELSE 0 END) AS query07, -- 拆零条数
+        SUM(CASE WHEN A.TASK_STATUS = 'ywc' and (A.TASK_NUM % (CASE WHEN A.BOX_NUM = 0 THEN 1 ELSE A.BOX_NUM END)) = 0 THEN 1 ELSE 0 END) AS query08, -- 整箱条数
+        COUNT(DISTINCT CASE WHEN A.TASK_STATUS = 'ywc' THEN A.goods_no ELSE NULL END) AS query09, -- 分类条数
+        CONVERT(DECIMAL(10,2),SUM((CASE WHEN A.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, A.REQ_TIME, ISNULL(A.OPER_TIME, A.REQ_TIME)) + 0.0 ELSE 0 END) / 60) / SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE NULL END)) AS query10, -- 每单速率
+        SUM(CASE WHEN A.TASK_STATUS = 'wwc' THEN 1 ELSE 0 END) AS query11, -- 未完成
+        COUNT(*) AS query12, -- 总条数
+        CONVERT(DECIMAL(10,2),((SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE 0 END)+0.0) / COUNT(*))) AS query13, -- 完成率
+        SUM((CASE WHEN A.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, A.REQ_TIME, ISNULL(A.OPER_TIME, A.REQ_TIME)) ELSE 0 END) / 60) AS query14, -- 总耗时
+        CONVERT(DECIMAL(10,2),SUM((CASE WHEN A.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, A.REQ_TIME, ISNULL(A.OPER_TIME, A.REQ_TIME)) + 0.0 ELSE 0 END) / 60) / SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE NULL END)) AS query15, -- 每条任务耗时
+        CONVERT(DECIMAL(10,2),( SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE 0 END)+0.0) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END ) AS query16, -- 日平均工作条数
+        I.wh_name AS query18 -- 仓库
+        FROM
+        busi_task_im A
+        LEFT JOIN BASE_USER H ON A.OPER_USER = H.USER_NO
+        LEFT JOIN CONF_WH I ON A.WH_NO = I.wh_no
+        where
+        CONVERT ( VARCHAR ( 11 ), A.OPER_TIME, 23 ) >= #{param.startTime}
+        AND CONVERT ( VARCHAR ( 11 ), A.OPER_TIME, 23 ) &lt;= #{param.endTime}
+        AND A.TASK_TYPE = 'faliao'
+        <if test="param.userName != null and param.userName != ''">
+            AND H.USER_NAME LIKE CONCAT('%',#{param.userName},'%')
+        </if>
+        <if test="param.whName != null and param.whName != ''">
+            AND I.WH_NAME LIKE CONCAT('%',#{param.whName},'%')
+        </if>
+
+        GROUP BY
+        H.USER_NAME,
+        I.wh_name
+    </select>
+    <select id="zuoyeFanbaolist" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        F.USER_NAME AS query01,-- 操作人
+        COUNT(DISTINCT CASE WHEN A.TASK_STATUS = 'ywc' THEN A.LINK_NO ELSE NULL END) AS query03, -- 单数
+        COUNT(DISTINCT CASE WHEN A.TASK_STATUS = 'ywc' AND c.container_lb = '2' THEN A.LINK_NO ELSE NULL END) AS query04,  -- 料架单数
+        COUNT(DISTINCT CASE WHEN A.TASK_STATUS = 'ywc' AND c.container_lb = '1' THEN A.LINK_NO ELSE NULL END) AS query05, -- 料箱单数
+        COUNT(DISTINCT A.LINK_NO) AS query06, -- 总单数
+        count (DISTINCT CASE WHEN  c.container_lb = '1' THEN A.TASK_NO  ELSE NULL END )  AS query07,-- 拆包箱数
+        count( DISTINCT CASE WHEN  c.container_lb = '2' THEN A.TASK_NO ELSE NULL END )  AS query08,-- 拆包架数
+        SUM(CASE WHEN D.TASK_STATUS = 'ywc' and (D.TASK_NUM % ISNULL(D.BOX_NUM, 1)) = 0 THEN 1 ELSE 0 END)AS query09, -- 整箱任务条数
+        COUNT(DISTINCT CASE WHEN D.TASK_STATUS = 'ywc' THEN D.goods_no ELSE NULL END) query10, -- 物料种类
+        CONVERT(DECIMAL(10,2),SUM((CASE WHEN D.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, D.REQ_TIME, ISNULL(D.OPER_TIME, D.REQ_TIME)) + 0.0 ELSE 0 END) / 60) / SUM(CASE WHEN D.TASK_STATUS = 'ywc' THEN 1 ELSE NULL END)) query11, -- 每单速率
+        COUNT(DISTINCT CASE WHEN A.TASK_STATUS = 'wwc' THEN A.TASK_NO ELSE NULL END) AS query12, -- 未完成数量
+        COUNT(DISTINCT A.TASK_NO) query13, -- 总任务条数
+        CONVERT(DECIMAL(10,2),((SUM(CASE WHEN D.TASK_STATUS = 'ywc' THEN 1 ELSE 0 END)+0.0) / COUNT(DISTINCT A.TASK_NO))) AS query14, -- 完成率
+        SUM((CASE WHEN D.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, D.REQ_TIME, ISNULL(D.OPER_TIME, D.REQ_TIME)) ELSE 0 END) / 60) AS query15, -- 耗时
+        CONVERT(DECIMAL(10,2),SUM((CASE WHEN D.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, D.REQ_TIME, ISNULL(D.OPER_TIME, D.REQ_TIME)) + 0.0 ELSE 0 END) / 60) / SUM(CASE WHEN D.TASK_STATUS = 'ywc' THEN 1 ELSE NULL END)) AS query16, -- 每条任务平均耗时
+        CONVERT(DECIMAL(10,2),( SUM(CASE WHEN D.TASK_STATUS = 'ywc' THEN 1 ELSE 0 END)+0.0) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END ) AS query17, -- 日平均工作条数
+        G.WH_NAME AS query02 -- 仓库
+        FROM
+        busi_task_im_his A
+        LEFT JOIN busi_task_im D on A.TASK_NO = D.TASK_NO AND A.LINE_ITEM_NO = D.LINE_ITEM_NO
+        LEFT JOIN BASE_CONTAINER_TYPE B on D.STACK_NO in (B.CONTAINER_NO,B.RFID)
+        LEFT JOIN base_container C on B.CONTAINER_TYPE = C.CONTAINER_TYPE
+        LEFT JOIN BASE_USER F ON A.req_USER = F.USER_NO
+        LEFT JOIN CONF_WH G ON A.WH_NO = G.wh_no
+        WHERE A.TASK_TYPE = 'jipei' and a.SOURCE_type='600'
+        AND A.create_Time >= #{param.startTime}
+        AND A.create_Time &lt;= #{param.endTime}
+
+        <if test="param.userName != null and param.userName != ''">
+            AND F.USER_NAME LIKE CONCAT('%',#{param.userName},'%')
+        </if>
+        <if test="param.whName != null and param.whName != ''">
+            AND G.WH_NAME LIKE CONCAT('%',#{param.whName},'%')
+        </if>
+        GROUP BY
+        F.USER_NAME,
+        G.WH_NAME
+    </select>
+    <select id="zuoyeJipeilist" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        select
+        F.USER_NAME AS query01,-- 操作人
+        SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE 0 END) AS query03, -- 单数
+        SUM(CASE WHEN A.TASK_STATUS = 'ywc' AND c.container_lb = '2' THEN 1 ELSE 0 END) AS query04, -- 料架完成单数
+        SUM(CASE WHEN A.TASK_STATUS = 'ywc' AND c.container_lb = '1' THEN 1 ELSE 0 END) AS query05, -- 料箱完成单数
+        0 AS query06, -- 每班次占用储位
+        SUM(CASE WHEN A.TASK_STATUS in ('wwc','dsx') AND c.container_lb = '2' THEN 1 ELSE 0 END) AS query07, -- 料架未完成单数
+        SUM(CASE WHEN A.TASK_STATUS in ('wwc','dsx') AND c.container_lb = '1' THEN 1 ELSE 0 END) AS query08, -- 料箱未完成单数
+        SUM((CASE WHEN A.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, A.REQ_TIME, ISNULL(A.OPER_TIME, A.REQ_TIME)) ELSE 0 END) / 60) / SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE NULL END) AS query09, -- 每单速率
+        SUM(CASE WHEN A.TASK_STATUS in ('wwc','dsx') THEN 1 ELSE 0 END) AS query10, -- 未完成数量
+        COUNT(*) query11, -- 总任务条数
+        CONVERT(DECIMAL(10,2),SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE 0 END) / (COUNT(*)+0.0)) AS query12, -- 完成率
+        SUM((CASE WHEN A.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, A.REQ_TIME, ISNULL(A.OPER_TIME, A.REQ_TIME)) ELSE 0 END) / 60) AS query13, -- 耗时
+        SUM((CASE WHEN A.TASK_STATUS = 'ywc' THEN DATEDIFF(mi, A.REQ_TIME, ISNULL(A.OPER_TIME, A.REQ_TIME)) ELSE 0 END) / 60) / SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE NULL END) AS query14, -- 每条任务平均耗时
+        CONVERT(DECIMAL(10,2),(SUM(CASE WHEN A.TASK_STATUS = 'ywc' THEN 1 ELSE 0 END) + 0.0) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END ) AS query15, -- 日平均工作条数
+        --         A.OPER_USER AS query17,-- 操作人
+        --         G.WH_NO AS query18 -- 仓库
+        G.WH_NAME AS query02-- 仓库
+        FROM
+        busi_task_im A
+        LEFT JOIN BASE_CONTAINER_TYPE B on A.STACK_NO=B.RFID
+        LEFT JOIN base_container C on B.CONTAINER_TYPE = C.CONTAINER_TYPE
+        LEFT JOIN BASE_USER F ON A.OPER_USER = F.USER_NO
+        LEFT JOIN CONF_WH G ON A.WH_NO = G.wh_no
+
+        WHERE A.TASK_TYPE = #{param.taskType}
+        AND A.REQ_TIME >= #{param.startTime}
+        AND A.REQ_TIME &lt;= #{param.endTime}
+        <if test="param.userNo != null and param.userNo != ''">
+            AND F.USER_NO = #{param.userNo}
+        </if>
+        <if test="param.userName != null and param.userName != ''">
+            AND F.USER_NAME LIKE CONCAT('%',#{param.userName},'%')
+        </if>
+        <if test="param.whName != null and param.whName != ''">
+            AND G.WH_NAME LIKE CONCAT('%',#{param.whName},'%')
+        </if>
+        GROUP BY
+        F.USER_NAME,
+        G.WH_NAME,
+        G.WH_NO,
+        A.OPER_USER
+    </select>
+
+    <select id="zuoyeJipeilist1" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        select
+        A.OPER_USER AS query01,-- 操作人
+        A.WH_NO AS query02,-- 仓库
+        SUM(A.DAN_NUM) AS query03, -- 单数
+        SUM(A.DAN_NUM) AS query04, -- 料架完成单数
+        SUM(A.DAN_NUM) AS query05, -- 料箱完成单数
+        CONVERT(DECIMAL(10,2),((SUM(A.count_num) + 0.0) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END )) AS query06, -- 每班次占用储位
+        SUM(A.DAN_NUM) AS query07, -- 料架未完成单数
+        SUM(A.DAN_NUM) AS query08, -- 料箱未完成单数
+        CONVERT(DECIMAL(10,2),(SUM(A.hs) / SUM(A.DAN_NUM))) query09, -- 每单速率
+        SUM(A.count_num) AS query10, -- 未完成数量
+        SUM(A.count_num) query11, -- 总任务条数
+        0 AS query12, -- 完成率
+        SUM(A.hs) AS query13, -- 耗时
+        CONVERT(DECIMAL(10,2),(SUM(A.hs) / SUM(A.count_num))) AS query14, -- 每条任务平均耗时
+        CONVERT(DECIMAL(10,2),(SUM(A.count_num) + 0.0) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END ) AS query15, -- 日平均工作条数
+        A.work_class AS query16, -- 班次
+        A.OPER_USER AS query17,-- 操作人
+        A.WH_NO AS query18, -- 仓库
+        A.lb AS query19, -- 仓库
+        A.task_status AS query20
+        FROM
+        v_report_zy_jp A
+        WHERE A.TASK_TYPE = #{param.taskType}
+        AND A.REQ_TIME &gt;= #{param.startTime}
+        AND A.REQ_TIME &lt;= #{param.endTime}
+        <if test="param.lb != null and param.lb != ''">
+            AND A.lb = #{param.lb}
+        </if>
+        <if test="param.taskStatus != null and param.taskStatus != ''">
+            AND A.TASK_STATUS = #{param.taskStatus}
+        </if>
+        <if test="param.whNo != null and param.whNo != ''">
+            AND A.WH_NO = #{param.whNo}
+        </if>
+        <if test="param.userNo != null and param.userNo != ''">
+            AND A.USER_NO = #{param.userNo}
+        </if>
+        <if test="param.workClass != null and param.workClass != ''">
+            AND A.work_class = #{param.workClass}
+        </if>
+
+        GROUP BY
+        A.WH_NO,
+        A.OPER_USER,
+        A.work_class,
+        A.TASK_STATUS,
+        A.lb
+    </select>
+    <select id="zuoyeJipeilist2" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        select
+        A.OPER_USER AS query01,-- 操作人
+        A.WH_NO AS query02,-- 仓库
+        SUM(A.DAN_NUM) AS query03, -- 单数
+        SUM(A.DAN_NUM) AS query04, -- 料架完成单数
+        SUM(A.DAN_NUM) AS query05, -- 料箱完成单数
+        CONVERT(DECIMAL(10,2),((SUM(A.count_num) + 0.0) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END )) AS query06, -- 每班次占用储位
+        SUM(A.DAN_NUM) AS query07, -- 料架未完成单数
+        SUM(A.DAN_NUM) AS query08, -- 料箱未完成单数
+        CONVERT(DECIMAL(10,2),(SUM(A.hs) / SUM(A.DAN_NUM))) query09, -- 每单速率
+        SUM(A.count_num) AS query10, -- 未完成数量
+        SUM(A.count_num) query11, -- 总任务条数
+        0 AS query12, -- 完成率
+        SUM(A.hs) AS query13, -- 耗时
+        CONVERT(DECIMAL(10,2),(SUM(A.hs) / SUM(A.count_num))) AS query14, -- 每条任务平均耗时
+        CONVERT(DECIMAL(10,2),(SUM(A.count_num) + 0.0) / CASE WHEN DATEDIFF(dd, #{param.startTime}, #{param.endTime}) = 0 THEN 1 ELSE DATEDIFF(dd, #{param.startTime}, #{param.endTime}) END ) AS query15, -- 日平均工作条数
+        A.work_class AS query16, -- 班次
+        A.OPER_USER AS query17,-- 操作人
+        A.WH_NO AS query18, -- 仓库
+        A.task_status AS query20
+        FROM
+        v_report_zy_jp A
+        WHERE A.TASK_TYPE = #{param.taskType}
+        AND A.REQ_TIME &gt;= #{param.startTime}
+        AND A.REQ_TIME &lt;= #{param.endTime}
+        <if test="param.taskStatus != null and param.taskStatus != ''">
+            AND A.TASK_STATUS = #{param.taskStatus}
+        </if>
+        <if test="param.whNo != null and param.whNo != ''">
+            AND A.WH_NO = #{param.whNo}
+        </if>
+        <if test="param.userNo != null and param.userNo != ''">
+            AND A.USER_NO = #{param.userNo}
+        </if>
+        <if test="param.workClass != null and param.workClass != ''">
+            AND A.work_class = #{param.workClass}
+        </if>
+
+        GROUP BY
+        A.WH_NO,
+        A.OPER_USER,
+        A.work_class,
+        A.TASK_STATUS
+    </select>
+<!--    在途库存-->
+    <select id="ShujuNaruZTList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        SUM ( STOCK_NUM ) AS query01,
+        GOODS_NO AS query02,
+        SUPLY_CODE AS query03
+
+        FROM
+        v_busi_stock a
+        WHERE
+        STOCK_NUM > 0
+        AND STORAGE_TYPE = #{param.storageType}
+        <if test="param.suply != null and param.suply != ''">
+            AND SUPLY_CODE = #{param.suply}
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND GOODS_NO = #{param.goods}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        GOODS_NO,
+        SUPLY_CODE
+    </select>
+<!--    送检报表-->
+    <select id="ShujuSongjianList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        A.goods_no AS query01, -- 物料件号
+        A.goods_name AS query02, -- 物料名称
+        A.SUPLY_CODE AS query03, -- 供应商编码
+        A.SUPLY_NAME AS query04, -- 供应商名称
+        SUM(CASE WHEN A.songjian_flag = '1'  THEN A.TASK_NUM ELSE 0 END) AS query05,-- 送检数量
+        SUM(CASE WHEN A.songjian_flag = '1'  THEN 1 ELSE 0 END) AS query06,-- 送检次数
+        SUM(CASE WHEN A.songjian_flag = '1'  THEN A.TASK_NUM - ISNULL(A.ng_num, 0) ELSE 0 END) AS query07,-- 良品返库数量
+        SUM(CASE WHEN A.songjian_flag = '1'  THEN ISNULL(A.ng_num, 0) ELSE 0 END) AS query08,-- 不良品数量
+        SUM(CASE WHEN A.songjian_flag = '1'  THEN CAST(A.IS_UNNORMAL as  DECIMAL (10, 0)) ELSE 0 END) AS query09-- 异常数量
+        FROM
+        busi_task_im_his A
+        where A.task_type = 'jianyan' and A.songjian_flag = '1'
+        AND A.create_Time >= #{param.startTime}
+        AND A.create_Time &lt;= #{param.endTime}
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO LIKE CONCAT('%',#{param.goods},'%')
+        </if>
+        GROUP BY
+        A.goods_no,
+        A.goods_name,
+        A.SUPLY_CODE,
+        A.SUPLY_NAME
+    </select>
+<!--    逆向报表-->
+    <select id="ShujuNixiangList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        A.goods_no AS query01, -- 物料件号
+        A.goods_name AS query02, -- 物料名称
+        A.SUPLY_CODE AS query03, -- 供应商编码
+        A.SUPLY_NAME AS query04, -- 供应商名称
+        SUM(CASE WHEN A.TAR_TYPE != '90'  THEN A.TASK_NUM ELSE 0 END) AS query05,-- 良品数量
+        SUM(CASE WHEN A.TAR_TYPE = '90'  THEN A.TASK_NUM ELSE 0 END) AS query06,-- 不良品数量
+        SUM(A.TASK_NUM) AS query07-- 总数量
+        FROM
+        busi_task_yiku_his A
+        where A.SOURCE_TYPE = '1000'
+        and A.TASK_TYPE = 'styiku'
+        and  CONVERT ( VARCHAR ( 11 ), A.CREATE_TIME, 23 ) >= #{param.startTime}
+        AND  CONVERT ( VARCHAR ( 11 ), A.CREATE_TIME, 23 ) &lt;= #{param.endTime}
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        A.goods_no,
+        A.goods_name,
+        A.SUPLY_CODE,
+        A.SUPLY_NAME
+    </select>
+<!--    盘点报表-->
+    <select id="ShujuPandianList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        A.goods_no AS query01, -- 物料件号
+        A.goods_name AS query02, -- 物料名称
+        A.SUPLY_CODE AS query03, -- 供应商编码
+        A.SUPLY_NAME AS query04, -- 供应商名称
+        SUM(A.TASK_NUM) AS query05, -- 盘点前库存
+        COUNT(A.goods_no) AS query06, -- 盘点次数
+        MAX(A.CREATE_TIME) AS query07, -- 上次盘点时间
+        SUM(A.COMPLETE_NUM) AS query08, -- 盘点数量
+        SUM(A.TASK_NUM) - SUM(A.COMPLETE_NUM) AS query09, -- 盘点总差异
+        0 AS query11 -- 调账
+        FROM
+        busi_task_pandian A
+        where
+        A.TASK_STATUS = 'ywc'
+        and  CONVERT ( VARCHAR ( 11 ), A.CREATE_TIME, 23 ) >= #{param.startTime}
+        AND  CONVERT ( VARCHAR ( 11 ), A.CREATE_TIME, 23 ) &lt;= #{param.endTime}
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        A.goods_no,
+        A.goods_name,
+        A.SUPLY_CODE,
+        A.SUPLY_NAME
+    </select>
+<!--    区间内调账数量-->
+    <select id="ShujuPandianTZList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        SUM(trim_stock_num) AS query01,
+        A.GOODS_NO AS query02,
+        A.SUPLY_CODE AS query03
+        FROM
+        busi_stock_trim_log A
+        where
+         CONVERT ( VARCHAR ( 11 ), A.CREATE_TIME, 23 ) >= #{param.startTime}
+        AND  CONVERT ( VARCHAR ( 11 ), A.CREATE_TIME, 23 ) &lt;= #{param.endTime}
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        A.GOODS_NO,
+        A.SUPLY_CODE
+    </select>
+<!--    上次盘点差异-->
+<!--    <select id="ShujuPandianList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">-->
+<!--        SELECT-->
+<!--        TOP 1-->
+<!--        A.TASK_NUM - A.COMPLETE_NUM AS query01-->
+<!--        FROM-->
+<!--        BUSI_TASK_PANDIAN A-->
+<!--        WHERE A.GOODS_NO = #{param.goodsNo}-->
+<!--        AND A.SUPLY_CODE = #{param.suplyCode}-->
+<!--        order by A.create_time desc-->
+<!--    </select>-->
+<!--    未来需求 日计划-->
+    <select id="ShujuNaruXQList" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        SUM ( CAST(num as  DECIMAL (10, 0)) ) AS query01, -- 未来需求
+        part_code AS query02,
+        sup_cus_code AS query03,
+        SUM ( CAST(num as  DECIMAL (10, 0)) ) / CASE WHEN ISNULL(DATEDIFF(dd, MIN(faliao_date), MAX(faliao_date)), 0) = 0 THEN 1
+        ELSE ISNULL(DATEDIFF(dd, MIN(faliao_date), MAX(faliao_date)), 1) -- 日平均需求
+        END  AS query04
+        FROM
+        busi_day_plan
+        WHERE 1=1
+        <if test="param.isGenerate != null and param.isGenerate != ''">
+            AND is_generate = #{param.isGenerate}
+        </if>
+        <if test="param.startTime != null and param.startTime != ''">
+            AND faliao_date &gt;= #{param.startTime}
+        </if>
+        <if test="param.endTime != null and param.endTime != ''">
+            AND faliao_date &lt;= #{param.endTime}
+        </if>
+        GROUP BY
+        part_code,
+        sup_cus_code
+    </select>
+    <select id="shujuzongbiaolist" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        A.SUPLY_CODE  AS query01, -- 供应商代码
+        A.SUPLY_NAME  AS query02, -- 供应商名
+        A.GOODS_NO  AS query03, -- 物料件号
+        A.GOODS_NAME  AS query04, -- 物料名称
+        A.SUPLY_GOODS_CODE  AS query05, -- 供应商物料件号
+        D.MIANJIAN_TYPE  AS query06, -- 检验类型
+        SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.BLPKC ELSE 0 END )  AS query08, -- 不良品库存
+        SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.DJPKC ELSE 0 END )  AS query09, -- 待检品库存
+        SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.DXP ELSE 0 END )  AS query10, -- 待修品
+        SUM ( CASE WHEN A.HIS_dATE= #{param.startTime} THEN A.SJPKC ELSE 0 END )  AS query11, -- 送检品
+        SUM ( CASE WHEN A.HIS_dATE= #{param.startTime} THEN A.DJKC ELSE 0 END )  AS query12, -- 报检品
+        SUM ( CASE WHEN A.HIS_dATE= #{param.startTime} THEN A.GFZLYKC ELSE 0 END )  AS query13, -- 工废再利用
+        SUM ( CASE WHEN A.HIS_dATE= #{param.startTime} THEN A.LPKC ELSE 0 END )  AS query14, -- 良品库存
+        -- 以上为历史库存总表
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and E.HIS_dATE&lt;= #{param.endTime} THEN E.LPRK ELSE 0 END )  AS query15, -- 良品入库数
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and E.HIS_dATE&lt;= #{param.endTime} THEN E.BLPRK ELSE 0 END )  AS query16, -- 不良品入库数
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.ZCKS ELSE 0 END ) AS query17, -- 总出库
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and E.HIS_dATE&lt;= #{param.endTime} THEN E.ZTHS ELSE 0 END ) AS query18, -- 总退货
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.DJPKC ELSE 0 END )  AS query19, -- 待检品结存
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.DXP ELSE 0 END )  AS query20, -- 待修品结存
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_dATE&lt;= #{param.endTime} THEN A.SJPKC ELSE 0 END )  AS query21, -- 送检品结存
+        SUM ( CASE WHEN A.HIS_dATE= #{param.endTime} THEN A.LPKC ELSE 0 END )  AS query22, -- 良品结存
+        SUM ( CASE WHEN A.HIS_dATE= #{param.endTime} THEN A.ZYKC ELSE 0 END )  AS query75, -- 占用结存
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.BLPKC ELSE 0 END )  AS query23, -- 不良品结存
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN E.CJRKS ELSE 0 END )  AS query24, --  厂家入库
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN E.SFRKS ELSE 0 END )  AS query25,       --  三方入库
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN E.GYSFXLPRKS ELSE 0 END )  AS query26,  --  供应商返修良品入库
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN E.GYSFXBLPRKS ELSE 0 END )  AS query27, --  供应商返修不良品入库
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN E.ZJCFXLPRKS ELSE 0 END )  AS query28,  --  主机厂返修良品入库
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN E.ZJCFXBLPRKS ELSE 0 END )  AS query29, --  主机厂返修不良品入库
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN E.LFZLYS ELSE 0 END )  AS query30,      --  料废再利用
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN E.GFZLYS ELSE 0 END )  AS query31,      --  工废再利用
+        -- 以上为其它入库
+
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN 0 ELSE 0 END )  AS query32, --  生产出库汇总
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.YXX ELSE 0 END )  AS query33, --  正常下线
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.GFS ELSE 0 END )  AS query34, --  工废数
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.LFS ELSE 0 END )  AS query35, --  料废数
+        -- 以上生产出库
+
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.FSCCKHZS ELSE 0 END )  AS query36, --  非生产出库汇总
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.ZZFSCLLS ELSE 0 END )  AS query37, --  总装领料
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.TZFSCLLS ELSE 0 END )  AS query38, --  涂装领料
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.HZFSCLLS ELSE 0 END )  AS query39, --  焊装领料
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.ZCWLFSCLLS ELSE 0 END )  AS query40, --  整车物流领料
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.BJFSCLLS ELSE 0 END )  AS query41, --  备件领料
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.FXFSCLLS ELSE 0 END )  AS query42, --  返修领料
+        SUM ( CASE WHEN A.HIS_DATE&lt;= #{param.endTime} THEN E.C3FSCLLS ELSE 0 END )  AS query43, --  3c领料
+        -- 以上非生产领料
+
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.THHJ ELSE 0 END )  AS query44, --  退货出库汇总供应商
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.LPTH ELSE 0 END )  AS query45, --  供应商良品退货
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.BLPTH ELSE 0 END )  AS query46, --  料废退三方
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.BLPTHCKGYS ELSE 0 END )  AS query47, --  料废退供应商
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.LPFXCK ELSE 0 END )  AS query48, --  良品返修供应商
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.BLPFXCK ELSE 0 END )  AS query49, --  不良品返修供应商
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.THHJZJC ELSE 0 END )  AS query50, --  EGT借出汇总
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.LPFXCKZJC ELSE 0 END )  AS query51, --  良品返修主机厂
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.BLPFXCKZJC ELSE 0 END )  AS query52, --  不良品返修主机厂
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.WWFZCKZJC ELSE 0 END )  AS query53, --  委外分装出库
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.DZJCKZJC ELSE 0 END )  AS query54, --  呆滞件退货
+        -- 以上为出库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.BLPKC ELSE 0 END )  AS query55, --  不良品汇总
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.GYSZCLFS ELSE 0 END )  AS query56, --  供应商制程料废
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.BLPRK ELSE 0 END )  AS query57, --  来料料废
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.RBWLZCLFS ELSE 0 END )  AS query58, --  睿博物流制程料废
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.FZZCLFS ELSE 0 END )  AS query59, --  分装制程料废
+        -- 以上为不良品
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.DHCKHZS ELSE 0 END )  AS query60, --  调货出库汇总
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.XTDHS ELSE 0 END )  AS query61, --  线体调货
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.FZDHS ELSE 0 END )  AS query62, --  分装调货
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.JPDHS ELSE 0 END )  AS query63, --  集配调货
+        SUM ( CASE WHEN E.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.CBDHS ELSE 0 END )  AS query64, --  拆包调货
+        -- 以上为调货
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.YHHJ ELSE 0 END )  AS query65, --  良品退库汇总
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.XBTJP ELSE 0 END )  AS query66, --  线边退集配
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.XBTLP ELSE 0 END )  AS query67, --  线边退良品
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.FZTJP ELSE 0 END )  AS query68, --  分装退集配
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.FZTLP ELSE 0 END )  AS query69, --  分装退良品
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.JPTLP ELSE 0 END )  AS query70, --  集配退良品
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.CBTLP ELSE 0 END )  AS query71, --  拆包退良品
+        -- 以上为移库
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.LPTZ ELSE 0 END )  AS query72, --  良品调账
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN A.BLPTZ ELSE 0 END )  AS query73, --  不良品调账
+        SUM ( CASE WHEN A.HIS_DATE>= #{param.startTime} and A.HIS_DATE&lt;= #{param.endTime} THEN E.FXLLS ELSE 0 END )  AS query74 --  领用数
+        FROM
+        busi_stock_his_total A
+        LEFT JOIN v_his_maxandmin_stock B ON A.SUPLY_CODE = B.SUPLY_CODE
+        AND A.GOODS_NO = B.GOODS_NO
+        LEFT JOIN base_goods_supply D ON A.SUPLY_CODE = D.SUPPLY_NO
+        AND A.GOODS_NO = D.GOODS_NO
+        LEFT JOIN BUSI_TASK_HIS_TOTAL E ON A.SUPLY_CODE = E.SUPLY_CODE
+        AND A.GOODS_NO = E.GOODS_NO
+        AND A.HIS_DATE = E.HIS_DATE
+        WHERE
+        A.HIS_DATE>= #{param.startTime}
+        AND A.HIS_DATE &lt;= #{param.endTime}
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO LIKE CONCAT('%',#{param.goods},'%')
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        A.SUPLY_CODE,
+        A.SUPLY_NAME,
+        A.GOODS_NO,
+        A.GOODS_NAME,
+        A.SUPLY_GOODS_CODE,
+        D.MIANJIAN_TYPE
+    </select>
+    <select id="getTaskImHisByDPP" resultType="com.base.modules.wms.busi.entity.BusiTaskImHis">
+        SELECT
+        a.*
+        FROM
+        busi_task_im_his a
+        LEFT JOIN base_goods b on a.goods_no = b.GOODS_NO
+        where b.is_dpp = 1
+        <if test="whNo != null and whNo != ''">
+            and a.wh_no = #{whNo}
+        </if>
+        <if test="storTypeNo != null and storTypeNo != ''">
+            and (a.SOURCE_TYPE = #{storTypeNo} or a.TAR_TYPE = #{storTypeNo})
+        </if>
+    </select>
+    <select id="zuoyeJihualist" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        E.item_text AS query01, -- 计划类型
+        C.SUPPLY_ZH_NAME AS query02,
+        A.suply_code AS query03,
+        A.GOODS_NO AS query04,
+        D.GOODS_NAME AS query05,
+        0 AS query06, -- 总数量
+        CONVERT(VARCHAR(11),B.PLAN_TIME,23) AS query07, -- 发料日期
+        CONVERT(VARCHAR(11),isnull(B.END_TIME,B.PLAN_TIME),23) AS query22, -- 计划需求时间
+        SUM(CASE WHEN G.TASK_TYPE = 'faliao' AND G.TASK_STATUS = 'ywc' THEN G.COMPLETE_NUM ELSE 0 END) AS query08, -- 已发料
+        SUM(CASE WHEN G.TASK_TYPE = 'faliao' AND G.TASK_STATUS = 'wwc' THEN G.TASK_NUM ELSE 0 END) AS query09, -- 未发料
+        SUM(CASE WHEN G.TASK_TYPE = 'fanbao' AND G.TASK_STATUS = 'ywc' THEN G.COMPLETE_NUM ELSE 0 END) AS query10, -- 已翻包
+        SUM(CASE WHEN G.TASK_TYPE = 'fanbao' AND G.TASK_STATUS = 'wwc' THEN G.TASK_NUM ELSE 0 END) AS query11, -- 未翻包
+        SUM(CASE WHEN G.TASK_TYPE = 'jipei' AND G.TASK_STATUS = 'ywc' THEN G.COMPLETE_NUM ELSE 0 END) AS query12, -- 已集配
+        SUM(CASE WHEN G.TASK_TYPE = 'jipei' AND G.TASK_STATUS = 'wwc' THEN G.TASK_NUM ELSE 0 END) AS query13, -- 未集配
+        L.shift_name AS query14, -- 班次
+        B.OM_TYPE AS query15,
+        SUM(CASE WHEN G.TASK_TYPE = 'yueku' THEN G.TASK_NUM ELSE 0 END) AS query16, -- 越库数量
+        SUM(CASE WHEN G.TASK_TYPE = 'yueku' THEN G.COMPLETE_NUM ELSE 0 END) AS query23, -- 越库已完成数量
+        B.WORK_CLASS AS query21 -- 班次
+        FROM
+        busi_om_info A
+        LEFT JOIN busi_om B ON A.OM_NO = B.OM_NO
+        LEFT JOIN BASE_SUPPLY C ON A.suply_code = C.SUPPLY_NO
+        LEFT JOIN base_goods D ON A.GOODS_NO = D.GOODS_NO
+        LEFT JOIN (
+        select s.item_text,s.item_value from sys_dict_item s
+        where s.dict_id = (select id from sys_dict where dict_code = 'order_type_all')
+        ) E on E.item_value = B.OM_TYPE
+        LEFT JOIN comconf_shift L ON B.WORK_CLASS = L.shift_code
+        LEFT JOIN v_report_zy_task_group G ON A.OM_NO = G.LINK_NO AND A.LINE_ITEM_NO = G.LINK_LINE_ITEM_NO
+        WHERE
+        CONVERT(VARCHAR(11),B.PLAN_TIME,23) >= #{param.startTime}
+        AND CONVERT(VARCHAR(11),B.PLAN_TIME,23) &lt;= #{param.endTime}
+        AND B.OM_TYPE  not in ('sxck','spsck','spssx')
+        AND A.is_generate = '1'
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="param.workClass != null and param.workClass != ''">
+            AND B.WORK_CLASS = #{param.workClass}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+
+        GROUP BY E.item_text,C.SUPPLY_ZH_NAME,A.suply_code,A.GOODS_NO,D.GOODS_NAME,CONVERT(VARCHAR(11),B.PLAN_TIME,23),CONVERT(VARCHAR(11),isnull(B.END_TIME,B.PLAN_TIME),23),B.OM_TYPE,L.shift_name,B.WORK_CLASS
+    </select>
+    <select id="zuoyeJihualist1" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        E.item_text AS query01, -- 计划类型
+        A.SUPLY_NAME AS query02,
+        A.suply_code AS query03,
+        A.GOODS_NO AS query04,
+        A.GOODS_NAME AS query05,
+        SUM(A.PLAN_NUM) AS query06, -- 总数量
+        CONVERT(VARCHAR(11),B.PLAN_TIME,23) AS query07, -- 发料日期
+        CONVERT(VARCHAR(20),isnull(B.END_TIME,B.PLAN_TIME),20) AS query22, -- 计划需求时间
+        L.shift_name AS query14, -- 班次
+        B.OM_TYPE AS query15,
+        B.WORK_CLASS AS query21 -- 班次
+        FROM
+        busi_om_info A
+        LEFT JOIN busi_om B ON A.OM_NO = B.OM_NO
+        LEFT JOIN (
+        select s.item_text,s.item_value from sys_dict_item s
+        where s.dict_id = (select id from sys_dict where dict_code = 'order_type_all')
+        ) E on E.item_value = B.OM_TYPE
+        LEFT JOIN comconf_shift L ON B.WORK_CLASS = L.shift_code
+        WHERE
+        CONVERT(VARCHAR(11),B.PLAN_TIME,23) >= #{param.startTime}
+        AND CONVERT(VARCHAR(11),B.PLAN_TIME,23) &lt;= #{param.endTime}
+        AND B.OM_TYPE  not in ('sxck','spsck','spssx')
+        AND A.is_generate = '1'
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="param.workClass != null and param.workClass != ''">
+            AND B.WORK_CLASS = #{param.workClass}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+
+        GROUP BY E.item_text,A.SUPLY_NAME,A.suply_code,A.GOODS_NO,A.GOODS_NAME,CONVERT(VARCHAR(11),B.PLAN_TIME,23),CONVERT(VARCHAR(20),isnull(B.END_TIME,B.PLAN_TIME),20),B.OM_TYPE,L.shift_name,B.WORK_CLASS
+    </select>
+    <select id="stockhislist" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        a.wh_no as query01,
+        a.SUPLY_NAME  as query02,
+        a.SUPLY_CODE  as query03,
+        a.GOODS_NO  as query04,
+        a.GOODS_NAME  as query05,
+        SUM( stock_num )  as query06,
+        a.USE_TYPE as query07,
+        a.UNIT as query08,
+        a.im_batch_no  as query20
+        FROM
+        busi_stock a
+        where
+        a.storage_type IN ('lp','zy')
+        AND a.storage_code !=  ''
+        AND a.stor_type_no !=  ''
+        AND a.stor_type_no IS NOT NULL
+        AND a.storage_code IS NOT NULL
+        <if test="param.startTime != null and param.startTime != ''">
+            and a.CREATE_TIME &gt; #{param.startTime}  and a.CREATE_TIME &lt; #{param.endTime}
+        </if>
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE = #{param.suply}
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="param.whNo != null and param.whNo != ''">
+            AND A.wh_no = #{param.whNo}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        a.im_batch_no,
+        a.GOODS_NAME,
+        a.GOODS_NO,
+        a.USE_TYPE,
+        a.UNIT,
+        a.SUPLY_CODE,
+        a.SUPLY_NAME,
+        a.wh_no
+        HAVING sUM (stock_num) > 0
+    </select>
+    <select id="stockhislwlist" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        *
+        FROM
+        busi_report_lw a
+        where
+        A.query80 = #{param.type}
+        <if test="param.goods != null and param.goods != ''">
+            AND A.query01 = #{param.query01}
+        </if>
+        <if test="param.whNo != null and param.whNo != ''">
+            AND A.query02 = #{param.query02}
+        </if>
+
+
+    </select>
+
+
+
+    <select id="zuoyeJihualist2" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        select * from (
+        SELECT
+        E.item_text AS query01, -- 计划类型
+        A.SUPLY_NAME AS query02,
+        A.suply_code AS query03,
+        A.GOODS_NO AS query04,
+        A.GOODS_NAME AS query05,
+        SUM(A.PLAN_NUM) AS query06, -- 总数量
+        CONVERT(VARCHAR(11),B.PLAN_TIME,23) AS query07, -- 发料日期
+        CONVERT(VARCHAR(20),isnull(B.END_TIME,B.PLAN_TIME),20) AS query22, -- 计划需求时间
+        L.shift_name AS query14, -- 班次
+        B.OM_TYPE AS query15,
+        B.WORK_CLASS AS query21 -- 班次
+        ,SUM(c.qls) query16 -- 越库数量
+        ,SUM(c.qlwcs) query23 -- 已完成越库数量
+        ,SUM(CASE WHEN c.flkzxs > 0 THEN c.flkzxs ELSE c.jpkzxs END) query24 -- 发料可执行数
+        ,SUM(A.COMPLETE_NUM) query08 -- 可执行已发料
+        ,SUM(CASE WHEN c.flkzxs > 0 THEN c.flkzxs ELSE c.jpkzxs END)-SUM(A.COMPLETE_NUM) query09 -- 可执行未发料
+        ,SUM(A.PLAN_NUM) query17 -- 翻包应执行数量
+        ,SUM(c.fbkzxs) query18 -- 翻包可执行数量
+        ,SUM(c.fbywcs) query10 -- 可执行已翻包
+        ,SUM(c.fbwwc) query11 -- 可执行未翻包
+        ,SUM(A.PLAN_NUM) query19 -- 集配应执行数量
+        ,SUM(c.jpkzxs) query20 -- 集配可执行数量
+        ,SUM(c.jpywcs) query12 -- 可执行已集配
+        ,SUM(c.jpwwcs) query13 -- 可执行未集配
+        FROM
+        busi_om_info A
+        LEFT JOIN busi_om B ON A.OM_NO = B.OM_NO
+        LEFT JOIN (
+        select s.item_text,s.item_value from sys_dict_item s
+        where s.dict_id = (select id from sys_dict where dict_code = 'order_type_all')
+        ) E on E.item_value = B.OM_TYPE
+        LEFT JOIN comconf_shift L ON B.WORK_CLASS = L.shift_code
+        LEFT JOIN (
+        SELECT
+        SUM(CASE WHEN a.TASK_TYPE = 'yueku' THEN a.TASK_NUM ELSE 0 END) qls
+        ,SUM(CASE WHEN a.TASK_TYPE = 'yueku' THEN a.COMPLETE_NUM ELSE 0 END) qlwcs
+        ,SUM(CASE WHEN a.TASK_TYPE = 'faliao' THEN a.TASK_NUM ELSE 0 END) flkzxs
+        ,SUM(CASE WHEN a.TASK_TYPE = 'jipei' THEN a.TASK_NUM ELSE 0 END) jpkzxs
+        ,SUM(CASE WHEN a.TASK_TYPE = 'jipei' THEN a.COMPLETE_NUM ELSE 0 END) jpywcs
+        ,SUM(CASE WHEN a.TASK_TYPE = 'jipei' THEN a.TASK_NUM-a.COMPLETE_NUM ELSE 0 END) jpwwcs
+        ,SUM(CASE WHEN a.TASK_TYPE = 'fanbao' THEN a.TASK_NUM ELSE 0 END) fbkzxs
+        ,SUM(CASE WHEN a.TASK_TYPE = 'fanbao' THEN a.COMPLETE_NUM ELSE 0 END) fbywcs
+        ,SUM(CASE WHEN a.TASK_TYPE = 'fanbao' THEN a.TASK_NUM-a.COMPLETE_NUM ELSE 0 END) fbwwc
+        ,a.LINK_NO
+        ,a.LINK_LINE_ITEM_NO
+        FROM
+        BUSI_TASK_IM a
+        where a.TASK_TYPE in ('faliao','fanbao','jipei','yueku')
+        GROUP BY a.LINK_NO,a.LINK_LINE_ITEM_NO
+        ) c on a.OM_NO = c.LINK_NO and a.LINE_ITEM_NO = c.LINK_LINE_ITEM_NO
+        WHERE
+        CONVERT(VARCHAR(11),B.END_TIME,23) >= #{param.startTime}
+        AND CONVERT(VARCHAR(11),B.END_TIME,23) &lt;= #{param.endTime}
+        AND B.OM_TYPE  not in ('sxck','spsck','spssx')
+        AND A.is_generate = '1'
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="param.workClass != null and param.workClass != ''">
+            AND B.WORK_CLASS = #{param.workClass}
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY E.item_text,A.SUPLY_NAME,A.suply_code,A.GOODS_NO,A.GOODS_NAME,CONVERT(VARCHAR(11),B.PLAN_TIME,23),CONVERT(VARCHAR(20),isnull(B.END_TIME,B.PLAN_TIME),20),B.OM_TYPE,L.shift_name,B.WORK_CLASS
+        ) a
+        order by query22
+    </select>
+    <select id="ShujuNaruListDesc" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        A.LINK_NO AS query01, -- 收货单号
+        A.SUPLY_CODE AS query02, -- 供应商编码
+        B.SUPPLY_ZH_NAME AS query03, -- 供应商名称
+        A.goods_no AS query04, -- 物料件号
+        C.GOODS_NAME AS query05, -- 物料名称
+        CASE WHEN D.MIANJIAN_TYPE = 'mianjian' THEN '是' ELSE '否' END AS query06, -- 是否免检
+        CASE WHEN A.PRIORITY > '0' THEN '加急' ELSE '正常' END AS query07, -- 加急状态
+        CASE WHEN A.is_yueku = '1' THEN '是' ELSE '否' END AS query08,   -- 是否越库
+        SUM(CASE WHEN A.TASK_TYPE = 'naru' THEN A.COMPLETE_NUM ELSE 0 END) AS query09,  -- 收货数量
+        SUM(CASE WHEN A.TASK_TYPE = 'jianyan' THEN ISNULL(A.ng_num,0) ELSE 0 END) AS query10,  -- 不良品数量
+        E.item_text AS query11,  -- 入库类型
+        SUM(CASE WHEN A.TASK_TYPE = 'jianyan' AND A.songjian_flag = '1' THEN A.TASK_NUM ELSE 0 END) AS query12,  -- 送检数量
+        SUM(CASE WHEN A.TASK_TYPE = 'jianyan' AND A.songjian_flag = '1' THEN A.TASK_NUM-A.ng_num ELSE 0 END) AS query13,  -- 送检返库数量
+        SUM(CASE WHEN A.TASK_TYPE = 'naru' THEN A.COMPLETE_NUM ELSE 0 END) - SUM(CASE WHEN A.TASK_TYPE = 'jianyan' THEN ISNULL(A.ng_num,0) ELSE 0 END) AS query14,  -- 良品入库数量
+--        // CONVERT(DECIMAL(10,2),SUM(CASE WHEN A.TASK_TYPE = 'jianyan' THEN ISNULL(A.ng_num,0) ELSE 0 END) / SUM(CASE WHEN A.TASK_TYPE = 'naru' THEN A.COMPLETE_NUM ELSE 0 END))  AS query15,  -- 不良率
+        SUM(CASE WHEN A.IS_UNNORMAL = '1' THEN 1 ELSE 0 END) AS query16  -- 异常数
+        FROM
+        busi_task_im_his A
+        LEFT JOIN BASE_SUPPLY B ON A.SUPLY_CODE = B.SUPPLY_NO
+        LEFT JOIN base_goods C ON A.goods_no = C.GOODS_NO
+        LEFT JOIN busi_im_info D ON A.LINK_NO = D.IM_NO AND A.LINK_LINE_ITEM_NO = D.LINE_ITEM_NO
+        LEFT JOIN (
+        select s.item_text,s.item_value from sys_dict_item s
+        where s.dict_id = (select id from sys_dict where dict_code = 'order_type')
+        ) E on E.item_value = ISNULL(A.fx_flag, 'naru')
+        where
+        A.TASK_TYPE IN ('naru','jianyan')
+        AND A.SOURCE_TYPE != 'ZW'
+        AND CONVERT(VARCHAR(11),A.CREATE_TIME,23) >= #{param.startTime}
+        AND CONVERT(VARCHAR(11),A.CREATE_TIME,23) &lt;= #{param.endTime}
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO = #{param.goods}
+        </if>
+        <if test="param.workClass != null and param.workClass != ''">
+            AND A.WORK_CLASS = #{param.workClass}
+        </if>
+        GROUP BY
+        A.LINK_NO,
+        A.SUPLY_CODE,
+        B.SUPPLY_ZH_NAME,
+        A.goods_no,
+        C.GOODS_NAME,
+        A.PRIORITY,
+        A.is_yueku,
+        E.item_text,
+        CASE WHEN D.MIANJIAN_TYPE = 'mianjian' THEN '是' ELSE '否' END
+    </select>
+    <select id="getListJoinIm" resultType="com.base.modules.wms.busi.entity.BusiTaskImHis">
+        SELECT
+        a.*
+        FROM
+        busi_task_im_his a,busi_im_info b,busi_im c
+        where a.LINK_NO = b.IM_NO and b.IM_NO = c.IM_NO
+        AND A.source_type != 'zw'
+        <if test="taskIm.goodsNo != null and taskIm.goodsNo != ''">
+            AND A.goods_no = #{taskIm.goodsNo}
+        </if>
+        <if test="taskIm.suplyCode != null and taskIm.suplyCode != ''">
+            AND A.suply_code = #{taskIm.suplyCode}
+        </if>
+        <if test="taskIm.goodsNo != null and taskIm.goodsNo != ''">
+            AND c.sh_place = #{taskIm.attr1}
+        </if>
+        <if test="taskIm.tarType != null and taskIm.tarType != ''">
+            AND a.tar_type = #{taskIm.tarType}
+        </if>
+        <if test="taskIm.tarType != null and taskIm.tarType != ''">
+            AND a.tar_storage = #{taskIm.tarStorage}
+        </if>
+        <if test="taskIm.tarType != null and taskIm.tarType != ''">
+            AND a.source_storage = #{taskIm.sourceStorage}
+        </if>
+        <if test="taskIm.tarType != null and taskIm.tarType != ''">
+            AND a.source_type = #{taskIm.sourceType}
+        </if>
+        <if test="taskIm.attr2 != null and taskIm.attr2 != ''">
+            AND a.oper_time >= CONVERT (datetime,#{taskIm.attr2},20)
+        </if>
+        <if test="taskIm.attr3 != null and taskIm.attr3 != ''">
+            AND a.oper_time &lt;= CONVERT (datetime,#{taskIm.attr3},20)
+        </if>
+        <if test="taskIm.attr4 != null and taskIm.attr4 != ''">
+            AND c.ORDER_TYPE = #{taskIm.attr4}
+        </if>
+    </select>
+    <select id="getListJoinOm" resultType="com.base.modules.wms.busi.entity.BusiTaskImHis">
+        SELECT
+        a.*
+        FROM
+        busi_task_im a,busi_om_info b,busi_om c
+        where a.LINK_NO = c.OM_NO and a.LINK_LINE_ITEM_NO = b.LINE_ITEM_NO
+        <if test="taskIm.goodsNo != null and taskIm.goodsNo != ''">
+            AND A.goods_no = #{taskIm.goodsNo}
+        </if>
+        <if test="taskIm.suplyCode != null and taskIm.suplyCode != ''">
+            AND A.suply_code = #{taskIm.suplyCode}
+        </if>
+        <if test="taskIm.goodsNo != null and taskIm.goodsNo != ''">
+            AND c.need_dept in (${taskIm.attr1})
+        </if>
+        <if test="taskIm.tarType != null and taskIm.tarType != ''">
+            AND a.tar_type = #{taskIm.tarType}
+        </if>
+        <if test="taskIm.tarType != null and taskIm.tarType != ''">
+            AND a.tar_storage = #{taskIm.tarStorage}
+        </if>
+        <if test="taskIm.tarType != null and taskIm.tarType != ''">
+            AND a.source_storage = #{taskIm.sourceStorage}
+        </if>
+        <if test="taskIm.tarType != null and taskIm.tarType != ''">
+            AND a.source_type = #{taskIm.sourceType}
+        </if>
+        <if test="taskIm.taskType != null and taskIm.taskType != ''">
+            AND a.task_type in (${taskIm.taskType})
+        </if>
+        <if test="taskIm.attr2 != null and taskIm.attr2 != ''">
+            AND CONVERT ( VARCHAR ( 100 ), a.oper_time, 23 ) >= #{taskIm.attr2}
+        </if>
+        <if test="taskIm.attr3 != null and taskIm.attr3 != ''">
+            AND CONVERT ( VARCHAR ( 100 ), a.oper_time, 23 ) &lt;= #{taskIm.attr3}
+        </if>
+        <if test="taskIm.attr4 != null and taskIm.attr4 != ''">
+            AND c.om_type = #{taskIm.attr4}
+        </if>
+        <if test="taskIm.attr5 != null and taskIm.attr5 != ''">
+            AND c.outm_type = #{taskIm.attr5}
+        </if>
+    </select>
+
+    <select id="shujuzongbiaolist2" resultType="com.base.modules.wms.busi.vo.ShujuReportVo">
+        SELECT
+        A.SUPLY_CODE  AS query01, -- 供应商代码
+        D.SUPPLY_ZH_NAME  AS query02, -- 供应商名
+        A.GOODS_NO  AS query03, -- 物料件号
+        B.GOODS_NAME  AS query04, -- 物料名称
+        SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN E.BLPKC ELSE 0 END )  AS query08, -- 期初不良品库存
+        SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN E.DJPKC ELSE 0 END )  AS query09, -- 期初待检品库存
+        SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN E.DXPKC ELSE 0 END )  AS query10,   -- 期初待修品库存
+        SUM ( CASE WHEN A.HIS_dATE= #{param.startTime} THEN E.SJPKC ELSE 0 END )  AS query11, -- 期初送检品库存
+        SUM ( CASE WHEN A.HIS_dATE= #{param.startTime} THEN E.BJPKC ELSE 0 END )  AS query12,  -- 期初报检品库存
+        SUM ( CASE WHEN A.HIS_dATE= #{param.startTime} THEN E.LPKC ELSE 0 END )  AS query14,    -- 期初良品库存
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN E.DJPKC ELSE 0 END )  AS query19, -- 待检品结存
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN E.DXPKC ELSE 0 END )  AS query20, -- 待修品结存
+        SUM ( CASE WHEN A.HIS_dATE= #{param.endTime} THEN E.SJPKC ELSE 0 END )  AS query21, -- 送检品结存
+        SUM ( CASE WHEN A.HIS_dATE= #{param.endTime} THEN E.LPKC ELSE 0 END )  AS query22, -- 良品结存
+        SUM ( CASE WHEN A.HIS_dATE= #{param.endTime} THEN E.ZYKC ELSE 0 END )  AS query75, -- 占用结存
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN E.BLPKC ELSE 0 END )  AS query23, -- 不良品结存
+        -- 以上为历史库存总表
+        SUM ( CASE WHEN A.HIS_dATE= #{param.endTime} THEN A.LPRK ELSE 0 END )-SUM ( CASE WHEN E.HIS_dATE= #{param.startTime} THEN A.LPRK ELSE 0 END )  AS query15, -- 良品入库数
+        SUM ( CASE WHEN A.HIS_dATE= #{param.endTime} THEN A.BLPRK ELSE 0 END )-SUM ( CASE WHEN E.HIS_dATE= #{param.startTime} THEN A.BLPRK ELSE 0 END )  AS query16, -- 不良品入库数
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.ZCK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.ZCK ELSE 0 END ) AS query17, -- 总出库
+        SUM ( CASE WHEN A.HIS_dATE= #{param.endTime} THEN A.ZTH ELSE 0 END )-SUM ( CASE WHEN A.HIS_dATE= #{param.startTime} THEN A.ZTH ELSE 0 END ) AS query18, -- 总退货
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.CJRK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.CJRK ELSE 0 END )  AS query24, --  厂家入库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.SFRK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.SFRK ELSE 0 END )  AS query25,       --  三方入库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.GYSFXLPRK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.GYSFXLPRK ELSE 0 END )  AS query26,  --  供应商返修良品入库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.GYSFXBLPRK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.GYSFXBLPRK ELSE 0 END )  AS query27, --  供应商返修不良品入库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.ZJCFXLPRK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.ZJCFXLPRK ELSE 0 END )  AS query28,  --  主机厂返修良品入库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.ZJCFXBLPRK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.ZJCFXBLPRK ELSE 0 END )  AS query29, --  主机厂返修不良品入库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.LFZLY ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.LFZLY ELSE 0 END )  AS query30,      --  料废再利用
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.GFZLY ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.GFZLY ELSE 0 END )  AS query31,      --  工废再利用
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.SCCKHZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.SCCKHZ ELSE 0 END )  AS query32, --  生产出库汇总
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.SCCKZCCK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.SCCKZCCK ELSE 0 END )  AS query33, --  生产正常出库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.GFS ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.GFS ELSE 0 END )  AS query34, --  工废数
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.LFS ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.LFS ELSE 0 END )  AS query35, --  料废数
+        -- 以上生产出库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.FSCCKHZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.FSCCKHZ ELSE 0 END )  AS query36, --  非生产出库汇总
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.ZZLL ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.ZZLL ELSE 0 END )  AS query37, --  总装领料
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.TZLL ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.TZLL ELSE 0 END )  AS query38, --  涂装领料
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.HZLL ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.HZLL ELSE 0 END )  AS query39, --  焊装领料
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.ZCWLLL ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.ZCWLLL ELSE 0 END )  AS query40, --  整车物流领料
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.BJLL ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.BJLL ELSE 0 END )  AS query41, --  备件领料
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.FXLL ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.FXLL ELSE 0 END )  AS query42, --  返修领料
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.C3LL ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.C3LL ELSE 0 END )  AS query43, --  3c领料
+        -- 以上非生产领料
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.THCKHZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.THCKHZ ELSE 0 END )  AS query44, --  退货出库汇总供应商
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.GYSLPTH ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.GYSLPTH ELSE 0 END )  AS query45, --  供应商良品退货
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.LFTSF ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.LFTSF ELSE 0 END )  AS query46, --  料废退三方
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.LFTGYS ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.LFTGYS ELSE 0 END )  AS query47, --  料废退供应商
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.LPFXGYS ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.LPFXGYS ELSE 0 END )  AS query48, --  良品返修供应商
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.BLPFXGYS ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.BLPFXGYS ELSE 0 END )  AS query49, --  不良品返修供应商
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.EGTJCHZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.EGTJCHZ ELSE 0 END )  AS query50, --  EGT借出汇总
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.LPFXZJC ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.LPFXZJC ELSE 0 END )  AS query51, --  良品返修主机厂
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.BLPFXZJC ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.BLPFXZJC ELSE 0 END )  AS query52, --  不良品返修主机厂
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.WWFZCK ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.WWFZCK ELSE 0 END )  AS query53, --  委外分装出库
+        SUM ( CASE WHEN A.HIS_DATE = #{param.endTime} THEN A.DZJTH ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE = #{param.startTime} THEN A.DZJTH ELSE 0 END )  AS query54, --  呆滞件退货
+        -- 以上为出库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.LFBLPHZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.LFBLPHZ ELSE 0 END )  AS query55, --  料废不良品汇总
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.GYSZCLF ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.GYSZCLF ELSE 0 END )  AS query56, --  供应商制程料废
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.LLLF ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.LLLF ELSE 0 END )  AS query57, --  来料料废
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.RBWLZCLF ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.RBWLZCLF ELSE 0 END )  AS query58, --  睿博物流制程料废
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.FZZCLF ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.FZZCLF ELSE 0 END )  AS query59, --  分装制程料废
+        -- 以上为不良品
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.DHCKHZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.DHCKHZ ELSE 0 END )  AS query60, --  调货出库汇总
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.XTDH ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.XTDH ELSE 0 END )  AS query61, --  线体调货
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.FZDH ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.FZDH ELSE 0 END )  AS query62, --  分装调货
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.JPDH ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.JPDH ELSE 0 END )  AS query63, --  集配调货
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.CBDH ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.CBDH ELSE 0 END )  AS query64, --  拆包调货
+        -- 以上为调货
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.LPTKHZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.LPTKHZ ELSE 0 END )  AS query65, --  良品退库汇总
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.XBTJP ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.XBTJP ELSE 0 END )  AS query66, --  线边退集配
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.XBTLP ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.XBTLP ELSE 0 END )  AS query67, --  线边退良品
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.FZTJP ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.FZTJP ELSE 0 END )  AS query68, --  分装退集配
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.FZTLP ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.FZTLP ELSE 0 END )  AS query69, --  分装退良品
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.JPTLP ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.JPTLP ELSE 0 END )  AS query70, --  集配退良品
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.CBTLP ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.CBTLP ELSE 0 END )  AS query71, --  拆包退良品
+        -- 以上为移库
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.LPTZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.LPTZ ELSE 0 END )  AS query72, --  良品调账
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.BLPTZ ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.BLPTZ ELSE 0 END )  AS query73, --  不良品调账
+        SUM ( CASE WHEN A.HIS_DATE= #{param.endTime} THEN A.LYS ELSE 0 END )-SUM ( CASE WHEN A.HIS_DATE= #{param.startTime} THEN A.LYS ELSE 0 END )  AS query74 --  领用数
+        FROM
+        BUSI_TASK_DAY_HIS_TOTAL A
+        LEFT JOIN BUSI_STOCK_DAY_HIS_TOTAL E ON A.SUPLY_CODE = E.SUPLY_CODE AND A.GOODS_NO = E.GOODS_NO AND A.HIS_DATE = E.HIS_DATE
+        LEFT JOIN BASE_SUPPLY D ON A.SUPLY_CODE = D.SUPPLY_NO
+        LEFT JOIN BASE_GOODS B ON A.GOODS_NO = B.GOODS_NO
+        WHERE
+        A.HIS_DATE>= #{param.startTime}
+        AND A.HIS_DATE &lt;= #{param.endTime}
+        <if test="param.suply != null and param.suply != ''">
+            AND A.SUPLY_CODE LIKE CONCAT('%',#{param.suply},'%')
+        </if>
+        <if test="param.goods != null and param.goods != ''">
+            AND A.GOODS_NO LIKE CONCAT('%',#{param.goods},'%')
+        </if>
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+        GROUP BY
+        A.SUPLY_CODE,
+        D.SUPPLY_ZH_NAME,
+        A.GOODS_NO,
+        B.GOODS_NAME
+    </select>
+    <select id="pageNolock" resultType="com.base.modules.wms.busi.entity.BusiTaskImHis">
+        SELECT * FROM BUSI_TASK_IM_HIS WITH(NOLOCK)
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="pageNolockOracle" resultType="com.base.modules.wms.busi.entity.BusiTaskImHis">
+        SELECT COUNT(*) FROM BUSI_TASK_IM_HIS
+            ${ew.customSqlSegment}
+    </select>
+
+    <select id="listNolock" resultType="com.base.modules.wms.busi.entity.BusiTaskImHis">
+        SELECT * FROM BUSI_TASK_IM_HIS WITH(NOLOCK)
+        ${ew.customSqlSegment}
+    </select>
+</mapper>

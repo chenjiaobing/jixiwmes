@@ -1,0 +1,18 @@
+server:
+  #微服务端口
+  port: 9009
+spring:
+  application:
+    name: base-oms
+#  profiles:
+#    active: oms
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        file-extension: yml
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+        shared-dataids: base-oms.yaml
+
+

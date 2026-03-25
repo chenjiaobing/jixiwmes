@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.comconf.mapper.ComconfShiftMapper">
+
+    <select id="getOneByTime" resultType="com.base.modules.wms.comconf.entity.ComconfShift">
+        select
+        *
+        from comconf_shift cs where
+        CONVERT(datetime,#{expectTime},101)
+        &gt;
+        concat(CONVERT(VARCHAR ( 11 ),CONVERT(datetime,#{expectTime},101),120),cs.shift_begin)
+        AND
+        CONVERT(datetime,#{expectTime},101)
+        &lt;
+        DATEADD(day, CAST(cs.shift_is_next_day as  DECIMAL (10, 0)), concat(CONVERT(VARCHAR ( 11 ),CONVERT(datetime,#{expectTime},101),120),cs.shift_end))
+    </select>
+</mapper>

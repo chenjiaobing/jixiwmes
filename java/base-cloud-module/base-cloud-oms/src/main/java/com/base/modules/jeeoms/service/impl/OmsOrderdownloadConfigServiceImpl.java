@@ -1,0 +1,77 @@
+package com.base.modules.jeeoms.service.impl;
+
+import com.base.modules.jeeoms.entity.OmsOrderdownloadConfig;
+import com.base.modules.jeeoms.entity.OmsOrderdownloadConfigDetail;
+import com.base.modules.jeeoms.mapper.OmsOrderdownloadConfigDetailMapper;
+import com.base.modules.jeeoms.mapper.OmsOrderdownloadConfigMapper;
+import com.base.modules.jeeoms.service.IOmsOrderdownloadConfigService;
+import org.springframework.stereotype.Service;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
+import java.io.Serializable;
+import java.util.List;
+import java.util.Collection;
+
+/**
+ * @Description: oms_orderdownload_config
+ * @Author: base-boot
+ * @Date:   2022-06-30
+ * @Version: V1.0
+ */
+@Service
+public class OmsOrderdownloadConfigServiceImpl extends ServiceImpl<OmsOrderdownloadConfigMapper, OmsOrderdownloadConfig> implements IOmsOrderdownloadConfigService {
+
+	@Autowired
+	private OmsOrderdownloadConfigMapper omsOrderdownloadConfigMapper;
+	@Autowired
+	private OmsOrderdownloadConfigDetailMapper omsOrderdownloadConfigDetailMapper;
+
+	@Override
+	@Transactional
+	public void saveMain(OmsOrderdownloadConfig omsOrderdownloadConfig, List<OmsOrderdownloadConfigDetail> omsOrderdownloadConfigDetailList) {
+		omsOrderdownloadConfigMapper.insert(omsOrderdownloadConfig);
+		if(omsOrderdownloadConfigDetailList!=null && omsOrderdownloadConfigDetailList.size()>0) {
+			for(OmsOrderdownloadConfigDetail entity:omsOrderdownloadConfigDetailList) {
+				//外键设置
+				entity.setOmsConfigId(omsOrderdownloadConfig.getId());
+				omsOrderdownloadConfigDetailMapper.insert(entity);
+			}
+		}
+	}
+
+	@Override
+	@Transactional
+	public void updateMain(OmsOrderdownloadConfig omsOrderdownloadConfig,List<OmsOrderdownloadConfigDetail> omsOrderdownloadConfigDetailList) {
+		omsOrderdownloadConfigMapper.updateById(omsOrderdownloadConfig);
+
+		//1.先删除子表数据
+		omsOrderdownloadConfigDetailMapper.deleteByMainId(omsOrderdownloadConfig.getId());
+
+		//2.子表数据重新插入
+		if(omsOrderdownloadConfigDetailList!=null && omsOrderdownloadConfigDetailList.size()>0) {
+			for(OmsOrderdownloadConfigDetail entity:omsOrderdownloadConfigDetailList) {
+				//外键设置
+				entity.setOmsConfigId(omsOrderdownloadConfig.getId());
+				omsOrderdownloadConfigDetailMapper.insert(entity);
+			}
+		}
+	}
+
+	@Override
+	@Transactional
+	public void delMain(String id) {
+		omsOrderdownloadConfigDetailMapper.deleteByMainId(id);
+		omsOrderdownloadConfigMapper.deleteById(id);
+	}
+
+	@Override
+	@Transactional
+	public void delBatchMain(Collection<? extends Serializable> idList) {
+		for(Serializable id:idList) {
+			omsOrderdownloadConfigDetailMapper.deleteByMainId(id.toString());
+			omsOrderdownloadConfigMapper.deleteById(id);
+		}
+	}
+
+}

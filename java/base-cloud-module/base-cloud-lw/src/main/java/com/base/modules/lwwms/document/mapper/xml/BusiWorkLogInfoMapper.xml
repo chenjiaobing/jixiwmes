@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.lwwms.document.mapper.BusiWorkLogInfoMapper">
+
+
+    <delete id="deletelogInfos" parameterType="java.lang.String">
+
+        DELETE buc  from  busi_work_log_info buc
+         where   buc.work_no = #{mainId} and buc.work_seq = #{seq};
+    </delete>
+    <delete id="deletelogInfo" parameterType="java.lang.String">
+        DELETE buc  from  busi_work_log_info buc
+         where   buc.work_no = #{mainId};
+    </delete>
+</mapper>

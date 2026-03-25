@@ -1,0 +1,18 @@
+server:
+  #微服务端口
+  port: 9003
+spring:
+  application:
+    name: base-bi
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        file-extension: yml
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+        shared-dataids: base-bi.yaml
+jeecg:
+  uploadType:
+  path:
+    upload:

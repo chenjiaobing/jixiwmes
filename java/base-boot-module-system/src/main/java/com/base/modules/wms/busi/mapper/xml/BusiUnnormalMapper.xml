@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiUnnormalMapper">
+
+    <select id="getByyc" resultType="java.util.Map">
+        SELECT
+        top 3
+        Row_Number() OVER (partition by a.IS_DEL ORDER BY a.IS_DEL desc) as seq,
+        a.UNNARMAL_DESC as abnormal_type,
+        COUNT(*) as abnornal_times
+
+        FROM
+        busi_unnormal a
+        where DATEDIFF(mm, a.CREATE_TIME, GETDATE()) = 0
+        and a.IS_DEL = 0
+        GROUP BY a.UNNARMAL_DESC,a.IS_DEL
+
+    </select>
+    <select id="getStatusTotal" resultType="java.util.Map">
+        SELECT
+         SUM(CASE WHEN a.STATUS = '未处理' THEN 1 ELSE 0 END)  as wcl,
+         SUM(CASE WHEN a.STATUS = '已处理' THEN 1 ELSE 0 END)  as ycl
+        FROM
+        busi_unnormal a
+    </select>
+</mapper>

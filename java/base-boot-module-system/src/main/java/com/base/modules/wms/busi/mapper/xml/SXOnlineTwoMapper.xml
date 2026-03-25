@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.SXOnlineTwoMapper">
+
+    <select id="selectListAll" resultType="com.base.modules.wms.busi.entity.SXOnlineTwo">
+        SELECT *
+        FROM v_online_two
+        ORDER BY
+            CAST(SUBSTRING(query03, 1, 8) AS INT), -- 按照 query03 的前八位数字排序
+            CAST(query01 AS INT), -- 按照 query01 数字大小排序
+            query05; -- 按照 query05 排序
+    </select>
+
+</mapper>

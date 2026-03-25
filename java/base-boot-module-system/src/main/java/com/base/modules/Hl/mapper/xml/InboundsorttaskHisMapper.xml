@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.Hl.mapper.InboundsorttaskHisMapper">
+
+    <resultMap id="BaseResultMap" type="com.base.modules.Hl.entity.InboundsorttaskHis">
+            <id property="id" column="ID" jdbcType="VARCHAR"/>
+            <result property="inbounddate" column="INBOUNDDATE" jdbcType="VARCHAR"/>
+            <result property="docktype" column="DOCKTYPE" jdbcType="VARCHAR"/>
+            <result property="inboundarea" column="INBOUNDAREA" jdbcType="VARCHAR"/>
+            <result property="ordernum" column="ORDERNUM" jdbcType="VARCHAR"/>
+            <result property="planno" column="PLANNO" jdbcType="DECIMAL"/>
+            <result property="onecode" column="ONECODE" jdbcType="VARCHAR"/>
+            <result property="mtrrateqty" column="MTRRATEQTY" jdbcType="DECIMAL"/>
+            <result property="trayProp" column="TRAY_PROP" jdbcType="VARCHAR"/>
+            <result property="trayType" column="TRAY_TYPE" jdbcType="VARCHAR"/>
+            <result property="itemid" column="ITEMID" jdbcType="VARCHAR"/>
+            <result property="itemname" column="ITEMNAME" jdbcType="VARCHAR"/>
+            <result property="itemtotalqty" column="ITEMTOTALQTY" jdbcType="VARCHAR"/>
+            <result property="qty" column="QTY" jdbcType="VARCHAR"/>
+            <result property="plength" column="PLENGTH" jdbcType="VARCHAR"/>
+            <result property="pwidth" column="PWIDTH" jdbcType="VARCHAR"/>
+            <result property="pheigth" column="PHEIGTH" jdbcType="VARCHAR"/>
+            <result property="pweight" column="PWEIGHT" jdbcType="VARCHAR"/>
+            <result property="scaned" column="SCANED" jdbcType="VARCHAR"/>
+            <result property="scantime" column="SCANTIME" jdbcType="TIMESTAMP"/>
+            <result property="createtime" column="CREATETIME" jdbcType="TIMESTAMP"/>
+            <result property="finishtime" column="FINISHTIME" jdbcType="TIMESTAMP"/>
+            <result property="status" column="STATUS" jdbcType="VARCHAR"/>
+            <result property="field1" column="FIELD1" jdbcType="VARCHAR"/>
+            <result property="field2" column="FIELD2" jdbcType="VARCHAR"/>
+            <result property="field3" column="FIELD3" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,INBOUNDDATE,DOCKTYPE,
+        INBOUNDAREA,ORDERNUM,PLANNO,
+        ONECODE,MTRRATEQTY,TRAY_PROP,
+        TRAY_TYPE,ITEMID,ITEMNAME,
+        ITEMTOTALQTY,QTY,PLENGTH,
+        PWIDTH,PHEIGTH,PWEIGHT,
+        SCANED,SCANTIME,CREATETIME,
+        FINISHTIME,STATUS,FIELD1,
+        FIELD2,FIELD3
+    </sql>
+</mapper>

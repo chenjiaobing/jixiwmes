@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>base-cloud-module</artifactId>
+        <groupId>com.base.boot</groupId>
+        <version>2.4.6</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>base-cloud-cfca</artifactId>
+
+    <dependencies>
+        <!-- base 微服务基础依赖-->
+        <dependency>
+            <groupId>com.base.boot</groupId>
+            <artifactId>base-boot-base-core</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-quartz</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.base.boot</groupId>
+            <artifactId>base-boot-starter-cloud</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.common.tsvo</groupId>
+            <artifactId>common-3.7.7.3-tsvo</artifactId>
+            <version>3.7.7.3</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/common-3.7.7.3-tsvo.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.commons.io</groupId>
+            <artifactId>commons-io-2.11.0</artifactId>
+            <version>2.11.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/commons-io-2.11.0.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.DeviceTLS</groupId>
+            <artifactId>DeviceTLS-3.4.2.0</artifactId>
+            <version>3.4.2.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/DeviceTLS-3.4.2.0.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.icu4j</groupId>
+            <artifactId>icu4j-65.1</artifactId>
+            <version>65.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/icu4j-65.1.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.icu4j.charset</groupId>
+            <artifactId>icu4j-charset-65.1</artifactId>
+            <version>65.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/icu4j-charset-65.1.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.jackson.annotations</groupId>
+            <artifactId>jackson-annotations-2.13.2</artifactId>
+            <version>2.13.2</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/jackson-annotations-2.13.2.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.jackson.core</groupId>
+            <artifactId>jackson-core-2.13.2</artifactId>
+            <version>2.13.2</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/jackson-core-2.13.2.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.jackson.databind</groupId>
+            <artifactId>jackson-databind-2.13.2.2</artifactId>
+            <version>2.13.2.2</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/jackson-databind-2.13.2.2.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.jackson.dataformat.cbor</groupId>
+            <artifactId>jackson-dataformat-cbor-2.12.6</artifactId>
+            <version>2.12.6</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/jackson-dataformat-cbor-2.12.6.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.logback.cfca.jdk1.6</groupId>
+            <artifactId>logback-cfca-jdk1.6-4.2.1.0</artifactId>
+            <version>4.2.1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/logback-cfca-jdk1.6-4.2.1.0.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.paperless.sadk.ext</groupId>
+            <artifactId>paperless-sadk-ext-3.0.2.1</artifactId>
+            <version>3.0.2.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/paperless-sadk-ext-3.0.2.1.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.sadk</groupId>
+            <artifactId>sadk-3.7.1.0</artifactId>
+            <version>3.7.1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/sadk-3.7.1.0.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.SealSADK7</groupId>
+            <artifactId>SealSADK7-5.9.0.1</artifactId>
+            <version>5.9.0.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/SealSADK7-5.9.0.1.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.SealSADK</groupId>
+            <artifactId>SealSADK-3.1.4.0</artifactId>
+            <version>3.1.4.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/SealSADK-3.1.4.0.jar</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cfca.timestampAPI</groupId>
+            <artifactId>timestampAPI-4.2.2.0</artifactId>
+            <version>4.2.2.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/resources/lib/timestampAPI-4.2.2.0.jar</systemPath>
+        </dependency>
+<!--        timestampAPI-4.2.2.0-->
+<!--        logback-cfca-jdk1.6-4.2.1.0-->
+<!--        common-3.7.7.3-tsvo-->
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <includeSystemScope>true</includeSystemScope>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

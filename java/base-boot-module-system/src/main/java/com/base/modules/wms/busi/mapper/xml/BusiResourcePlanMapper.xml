@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiResourcePlanMapper">
+
+    <delete id="deleteByImNo">
+        delete from busi_resource_plan
+        where
+        LINK_NO = #{imNo}
+        <if test="lineItemNo != null and lineItemNo != ''">
+            AND LINK_LINE_ITEM_NO = #{lineItemNo}
+        </if>
+    </delete>
+    <select id="getFanbaoResPlan" resultType="com.base.modules.wms.busi.entity.BusiResourcePlan">
+        SELECT
+        brp.RESOURCE_TYPE RESOURCE_TYPE,
+        sum( brp.PLAN_NUM ) PLAN_NUM,
+        bc.storage_area attr1,
+        brp.LINK_NO,
+        brp.LINK_TYPE,
+        max(brp.LINK_LINE_ITEM_NO) LINK_LINE_ITEM_NO
+        FROM
+        busi_resource_plan brp
+        JOIN base_container bc ON bc.CONTAINER_TYPE = brp.RESOURCE_TYPE
+        JOIN busi_task_im bti ON bti.LINK_NO = brp.LINK_NO
+        AND bti.LINK_TYPE = brp.LINK_TYPE
+        AND bti.LINE_ITEM_NO = brp.LINK_LINE_ITEM_NO
+        WHERE
+        1 = 1
+        AND bti.task_type = 'fanbao'
+        AND bti.link_no = #{linkNo}
+        AND bti.link_type = #{linkType}
+        <if test="resourceType != null and resourceType != ''">
+            AND brp.RESOURCE_TYPE = #{resourceType}
+        </if>
+        <if test="storageArea != null and storageArea != ''">
+            AND bc.storage_area = #{storageArea}
+        </if>
+        group by brp.RESOURCE_TYPE,bc.storage_area,brp.LINK_NO,brp.LINK_TYPE
+    </select>
+    <select id="getFanbaoResPlan1" resultType="com.base.modules.wms.busi.entity.BusiResourcePlan">
+        SELECT
+        brp.RESOURCE_TYPE RESOURCE_TYPE,
+        sum( brp.PLAN_NUM ) PLAN_NUM,
+        bc.storage_area attr1,
+        brp.LINK_NO,
+        brp.LINK_TYPE,
+        max(brp.LINK_LINE_ITEM_NO) LINK_LINE_ITEM_NO,
+        brp.LINK_LINE_ITEM_NO
+        FROM
+        busi_resource_plan brp
+        JOIN base_container bc ON bc.CONTAINER_TYPE = brp.RESOURCE_TYPE
+        JOIN busi_task_im bti ON bti.LINK_NO = brp.LINK_NO
+        AND bti.LINK_TYPE = brp.LINK_TYPE
+        AND bti.LINE_ITEM_NO = brp.LINK_LINE_ITEM_NO
+        WHERE
+        1 = 1
+        AND bti.task_type = 'fanbao'
+        AND bti.link_no = #{linkNo}
+        AND bti.link_type = #{linkType}
+        <if test="resourceType != null and resourceType != ''">
+            AND brp.RESOURCE_TYPE = #{resourceType}
+        </if>
+        <if test="storageArea != null and storageArea != ''">
+            AND bc.storage_area = #{storageArea}
+        </if>
+        group by brp.RESOURCE_TYPE,bc.storage_area,brp.LINK_NO,brp.LINK_TYPE,brp.LINK_LINE_ITEM_NO
+    </select>
+
+
+    <select id="getFanbaoResPlan2" resultType="com.base.modules.wms.busi.entity.BusiResourcePlan">
+        SELECT
+        brp.RESOURCE_TYPE RESOURCE_TYPE,
+        sum( brp.PLAN_NUM ) PLAN_NUM,
+        bc.storage_area attr1,
+        brp.LINK_NO,
+        brp.LINK_TYPE,
+        max(brp.LINK_LINE_ITEM_NO) LINK_LINE_ITEM_NO,
+        brp.LINK_LINE_ITEM_NO
+        FROM
+        busi_resource_plan brp
+        JOIN base_container bc ON bc.CONTAINER_TYPE = brp.RESOURCE_TYPE
+        JOIN busi_task_im bti ON bti.LINK_NO = brp.LINK_NO
+        AND bti.LINK_TYPE = brp.LINK_TYPE
+        AND bti.LINE_ITEM_NO = brp.LINK_LINE_ITEM_NO
+        WHERE
+        1 = 1
+        AND bti.task_type = 'fanbao'
+        AND bti.link_no = #{linkNo}
+        AND bti.link_type = #{linkType}
+        group by brp.RESOURCE_TYPE,bc.storage_area,brp.LINK_NO,brp.LINK_TYPE,brp.LINK_LINE_ITEM_NO
+    </select>
+    <select id="getPlanByLinkNo" resultType="com.base.modules.wms.busi.entity.BusiResourcePlan">
+        SELECT
+        a.goods_no attr2
+        ,a.TRANSPORT_NAME1 resourceType
+        ,SUM(a.PLAN_NUM) PLAN_NUM
+        FROM
+        (
+        SELECT
+        a.goods_no
+        ,a.IM_BATCH_NO
+        ,a.PRODUCE_BATCH_NO
+        ,b.TRANSPORT_NAME1
+        ,SUM ( TASK_NUM ) AS TASK_NUM
+        ,CEILING( SUM ( TASK_NUM ) / b.TRANSPORT_NUM1 ) PLAN_NUM
+        FROM
+        busi_task_im a
+        LEFT JOIN base_goods_transport_stor b ON a.wh_no = b.wh_no
+        AND a.goods_no = b.GOODS_NO
+        AND a.SUPLY_CODE = b.SUPPLY_NO
+        AND b.STOR_TYPE_NO = '600'
+        WHERE
+        1=1
+        <if test="userNO != null and userNO != ''">
+            and (a.task_type = 'fanbao' AND a.OPER_USER = #{userNO})
+        </if>
+        <if test="userNO == null or userNO == ''">
+            and (a.task_type = 'faliao' and a.TASK_STATUS = 'wwc' and a.tar_type = '600')
+        </if>
+
+        AND a.LINK_NO = #{linkNo}
+        GROUP BY
+        a.goods_no
+        ,b.TRANSPORT_NUM1
+        ,b.TRANSPORT_NAME1
+        ,a.IM_BATCH_NO
+        ,a.PRODUCE_BATCH_NO
+        ) a
+        <where>
+            <if test="resType != null and resType != ''">
+                and a.TRANSPORT_NAME1 = #{resType}
+            </if>
+            <if test="goodsNo != null and goodsNo != ''">
+                and a.goods_no = #{goodsNo}
+            </if>
+        </where>
+        GROUP BY
+        a.goods_no
+        ,a.TRANSPORT_NAME1
+    </select>
+    <select id="getPlanByLinkNo1" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT
+        a.goods_no
+        ,a.IM_BATCH_NO
+        ,a.PRODUCE_BATCH_NO
+        ,b.TRANSPORT_NAME1 AS GOODS_NAME
+        ,SUM ( TASK_NUM - COMPLETE_NUM ) AS TASK_NUM
+        ,b.TRANSPORT_NUM1 AS COMPLETE_NUM
+        FROM
+        busi_task_im a
+        LEFT JOIN base_goods_TRANSPORT_STOR b ON a.wh_no = b.wh_no
+        AND a.goods_no = b.GOODS_NO
+        AND a.SUPLY_CODE = b.SUPPLY_NO
+        AND b.STOR_TYPE_NO = a.TAR_TYPE
+        WHERE
+        a.task_type = #{taskType}
+        AND a.LINK_NO = #{linkNo}
+        <if test="userNO != null and userNO != ''">
+            AND a.OPER_USER = #{userNO}
+        </if>
+        <if test="taskStatus != null and taskStatus != ''">
+            AND a.task_status = #{taskStatus}
+        </if>
+        GROUP BY
+        a.goods_no
+        ,b.TRANSPORT_NUM1
+        ,b.TRANSPORT_NAME1
+        ,a.IM_BATCH_NO
+        ,a.PRODUCE_BATCH_NO
+    </select>
+</mapper>

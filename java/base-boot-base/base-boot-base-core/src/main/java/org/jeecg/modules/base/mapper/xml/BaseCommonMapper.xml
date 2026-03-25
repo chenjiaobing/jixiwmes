@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.base.mapper.BaseCommonMapper">
+
+    <!-- 保存日志11 -->
+    <insert id="saveLog" parameterType="Object">
+        insert into sys_log (id, log_type, log_content, method, operate_type, request_param, ip, userid, username, cost_time, create_time)
+        values(
+            #{dto.id,jdbcType=VARCHAR},
+            #{dto.logType,jdbcType=INTEGER},
+            #{dto.logContent,jdbcType=VARCHAR},
+            #{dto.method,jdbcType=VARCHAR},
+            #{dto.operateType,jdbcType=INTEGER},
+            #{dto.requestParam,jdbcType=VARCHAR},
+            #{dto.ip,jdbcType=VARCHAR},
+            #{dto.userid,jdbcType=VARCHAR},
+            #{dto.username,jdbcType=VARCHAR},
+            #{dto.costTime,jdbcType=BIGINT},
+            #{dto.createTime,jdbcType=TIMESTAMP}
+        )
+    </insert>
+    <insert id="saveDataLog" parameterType="Object">
+        insert into sys_data_log (id, data_table, data_content, method, operate_type, data_id,request_url,data_version,create_time)
+        values(
+        #{dto.id,jdbcType=VARCHAR},
+        #{dto.dataTable,jdbcType=INTEGER},
+        #{dto.logContent,jdbcType=VARCHAR},
+        #{dto.method,jdbcType=VARCHAR},
+        #{dto.operateType,jdbcType=INTEGER},
+        #{dto.dataId,jdbcType=VARCHAR},
+        #{dto.requestUrl,jdbcType=VARCHAR},
+        #{dto.ip,jdbcType=VARCHAR},
+        #{dto.createTime,jdbcType=TIMESTAMP}
+        )
+    </insert>
+
+    <insert id="addDiLog" parameterType="Object">
+        insert into DI_IT_LOG (id, ATTR1, ATTR2, ATTR3, ATTR4, ATTR5,DI_SDATA,METHOD,TYPE,DI_BACK,STIME,ETIME,create_time,create_by)
+        values(
+        #{dto.id,jdbcType=VARCHAR},
+        #{dto.attr1,jdbcType=INTEGER},
+        #{dto.attr2,jdbcType=VARCHAR},
+        #{dto.attr3,jdbcType=VARCHAR},
+        #{dto.attr4,jdbcType=INTEGER},
+        #{dto.attr5,jdbcType=VARCHAR},
+        #{dto.diSdata,jdbcType=VARCHAR},
+        #{dto.method,jdbcType=VARCHAR},
+        #{dto.type,jdbcType=VARCHAR},
+        #{dto.diBack,jdbcType=VARCHAR},
+        #{dto.stime,jdbcType=VARCHAR},
+        #{dto.etime,jdbcType=VARCHAR},
+        #{dto.createTime,jdbcType=TIMESTAMP},
+        #{dto.createBy,jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <!-- 通过表名及数据Id获取最大版本 -->
+    <select id="queryMaxDataVer" parameterType="String"  resultType="String">
+        select max(data_version) as mvn from sys_data_log
+        where data_table = #{tableName} and data_id =#{dataId}
+    </select>
+    <select id="queryMapByCodeValue" resultType="java.util.Map">
+        SELECT
+            item_text itemText
+        FROM
+        sys_dict a,
+        sys_dict_item b
+        WHERE
+        a.id = b.dict_id
+        AND a.dict_code = #{code}
+        AND b.item_value = #{value}
+    </select>
+
+</mapper>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="base-boot-starter-cloud" />
+        <module name="base-boot-module-system" />
+        <module name="base-cloud-cus" />
+        <module name="base-cloud-lw" />
+        <module name="base-cloud-system-start" />
+        <module name="base-boot-starter-job" />
+        <module name="base-boot-module-activiti" />
+        <module name="base-boot-base-core" />
+        <module name="base-boot-base-tools" />
+        <module name="base-system-cloud-api" />
+        <module name="base-boot-module-demo" />
+        <module name="base-cloud-supplier" />
+        <module name="base-cloud-gateway" />
+        <module name="base-system-local-api" />
+        <module name="base-boot-starter-lock" />
+        <module name="base-cloud-nacos" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="base-boot-base" options="-parameters" />
+      <module name="base-boot-base-api" options="-parameters" />
+      <module name="base-boot-base-core" options="-parameters" />
+      <module name="base-boot-base-tools" options="-parameters" />
+      <module name="base-boot-module-activiti" options="-parameters" />
+      <module name="base-boot-module-demo" options="-parameters" />
+      <module name="base-boot-module-system" options="-parameters" />
+      <module name="base-boot-parent" options="-parameters" />
+      <module name="base-boot-starter" options="-parameters" />
+      <module name="base-boot-starter-cloud" options="-parameters" />
+      <module name="base-boot-starter-job" options="-parameters" />
+      <module name="base-boot-starter-lock" options="-parameters" />
+      <module name="base-cloud-cus" options="-parameters" />
+      <module name="base-cloud-gateway" options="-parameters" />
+      <module name="base-cloud-lw" options="-parameters" />
+      <module name="base-cloud-module" options="-parameters" />
+      <module name="base-cloud-nacos" options="-parameters" />
+      <module name="base-cloud-supplier" options="-parameters" />
+      <module name="base-cloud-system-start" options="-parameters" />
+      <module name="base-system-cloud-api" options="-parameters" />
+      <module name="base-system-local-api" options="-parameters" />
+    </option>
+  </component>
+</project>

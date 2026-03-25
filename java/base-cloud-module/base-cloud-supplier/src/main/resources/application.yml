@@ -1,0 +1,27 @@
+server:
+  #微服务端口
+  port: 9014
+spring:
+  application:
+    name: base-supplier
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        file-extension: yml
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+#        shared-dataids: base-dev-mssql.yaml
+        shared-dataids: rbwlwms-dev.yaml
+#  profiles:
+#    active: api
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 80000
+        readTimeout: 800000
+jeecg:
+  path:
+    upload:
+  uploadType:

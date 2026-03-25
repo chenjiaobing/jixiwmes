@@ -1,0 +1,9 @@
+server:
+  #微服务端口
+  port: 9003
+spring:
+  application:
+    name: base-busin
+
+
+

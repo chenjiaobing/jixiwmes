@@ -1,0 +1,5 @@
+<root>
+    <item name='org.springframework.scheduling.quartz.LocalDataSourceJobStore'>
+        <annotation name='java.lang.Deprecated'/>
+    </item>
+</root>

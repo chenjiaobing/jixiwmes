@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.jeeoms.mapper.OmsOrderDealMapper">
+
+    <select id="listOrderNum" parameterType="java.lang.String" resultType="com.base.modules.jeeoms.entity.OmsOrderDeal">
+        select * from oms_order_deal a
+        where CONVERT(VARCHAR,a.create_time,120)
+        like concat(concat('%',#{datetoday}),'%')
+    </select>
+
+</mapper>

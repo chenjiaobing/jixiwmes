@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/base-boot-base/base-boot-base-api/base-system-cloud-api/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-base/base-boot-base-api/base-system-local-api/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-base/base-boot-base-api/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-base/base-boot-base-core/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-base/base-boot-base-tools/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-base/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-module-activiti/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-module-demo/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-module-system/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-starter/base-boot-starter-cloud/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-starter/base-boot-starter-job/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-starter/base-boot-starter-lock/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-boot-starter/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-cloud-module/base-cloud-cus/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-cloud-module/base-cloud-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-cloud-module/base-cloud-lw/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-cloud-module/base-cloud-nacos/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-cloud-module/base-cloud-supplier/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-cloud-module/base-cloud-system-start/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/base-cloud-module/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+  </component>
+</project>

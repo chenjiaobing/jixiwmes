@@ -1,0 +1,28 @@
+package com.base.modules.wms.base.service;
+
+import com.base.modules.wms.base.entity.BaseBin;
+import com.baomidou.mybatisplus.extension.service.IService;
+
+import java.util.List;
+
+/**
+ * @Description: 仓位定义
+ * @Author: base-boot
+ * @Date:   2022-03-13
+ * @Version: V1.0
+ */
+public interface IBaseBinService extends IService<BaseBin> {
+
+    BaseBin getByBinNoOrRfid(String binNo);
+    BaseBin getByBinNoOrRfid(String binNo,String WhNo);
+
+    String getOverflowBinNumBySupplyNo(String suplyCode);
+
+    BaseBin getByMacNo(String macNo);
+
+    List<BaseBin> getBinsByStorTypeNo(String storTypeNo,String whNo);
+
+    List<BaseBin> getBlankBinListXYZOrderBy(String whNo, String storeType, List<String> excBinNos, String roadWay, List<String> binArea, String goodsNo, String row);
+
+    void updateAttr2ByBinNo(String binNo, String status);
+}

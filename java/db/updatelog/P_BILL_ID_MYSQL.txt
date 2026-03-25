@@ -1,0 +1,17 @@
+CREATE DEFINER=`root`@`localhost` PROCEDURE `P_BILL_ID_MYSQL`(IN `PTABLENAME` VARCHAR(45),IN `PKEY` VARCHAR(45), OUT `FSEQUENCE` VARCHAR(20))
+BEGIN
+declare countnum int  default 0;
+declare tmp int  default 0;
+set sql_safe_updates=0;
+SELECT COUNT(1) INTO countnum FROM BILL_SEQ A WHERE A.ID1 = PTABLENAME AND A.ID2 = PKEY;
+	IF countnum = 0 then    
+		begin
+			insert into BILL_SEQ (ID1, ID2, SEQ, id,CREATE_BY,CREATE_TIME,SYS_ORG_CODE) values (PTABLENAME,PKEY, 1,replace(convert(uuid() using utf8mb4),'-',''), 'ADMIN',SYSDATE(),'A01');
+		end;
+	ELSE
+		begin
+			UPDATE BILL_SEQ  b SET b.SEQ = b.SEQ + 1 WHERE b.ID1 = PTABLENAME AND b.ID2 = PKEY;
+		end;
+	end if;
+	SELECT  SEQ into FSEQUENCE FROM BILL_SEQ A WHERE A.ID1=PTABLENAME  AND A.ID2 = PKEY;
+end
