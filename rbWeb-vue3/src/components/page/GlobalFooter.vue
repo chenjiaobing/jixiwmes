@@ -1,0 +1,52 @@
+<template>
+  <div class="footer">
+    <!--<div class="links">-->
+      <!--<a href="http://www.jeecg.com" target="_blank">首页</a>-->
+      <!--<a href="https://github.com/zhangdaiscott/jeecg-boot" target="_blank">-->
+        <!--<a-icon type="github"/>-->
+      <!--</a>-->
+      <!--<a href="https://ant.design/">Ant Design</a>-->
+      <!--<a href="https://vuecomponent.github.io/ant-design-vue/docs/vue/introduce-cn/">Vue Antd</a>-->
+    <!--</div>-->
+   <!-- <div class="copyright">
+     Copyright
+     <a-icon type="copyright"/>
+     2019 <span></span>
+   </div> -->
+  </div>
+</template>
+
+<script>
+  export default {
+    name: "LayoutFooter"
+  }
+</script>
+
+<style scoped>
+  .footer {
+    padding: 0 16px;
+    margin: 48px 0 24px;
+    text-align: center;
+  }
+
+  .footer .links {
+    margin-bottom: 8px;
+  }
+
+  .footer .links a {
+    color: rgba(0, 0, 0, .45);
+  }
+
+  .footer .links a:hover {
+    color: rgba(0, 0, 0, .65);
+  }
+
+  .footer .links a:not(:last-child) {
+    margin-right: 40px;
+  }
+
+  .footer .copyright {
+    color: rgba(0, 0, 0, .45);
+    font-size: 14px;
+  }
+</style>

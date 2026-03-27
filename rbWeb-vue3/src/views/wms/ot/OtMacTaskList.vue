@@ -1,0 +1,517 @@
+﻿<template>
+  <a-card :bordered="false">
+    <!-- 查询区域 -->
+    <div class="table-page-search-wrapper">
+      <a-form layout="inline" @keyup.enter="searchQuery">
+        <a-row :gutter="24">
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('任务单号')">
+              <a-input :placeholder="$t('请输入任务单号')" v-model="queryParam.taskNo"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('任务类型')">
+              <a-input :placeholder="$t('请输入任务类型')" v-model="queryParam.taskType"></a-input>
+            </a-form-item>
+          </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('子任务单号')">
+                <a-input :placeholder="$t('请输入子任务单号')" v-model="queryParam.itemTaskNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <template v-if="toggleSearchStatus">
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('子任务类型')">
+                <a-input :placeholder="$t('请输入子任务类型')" v-model="queryParam.itemTaskType"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('关联单号')">
+                <a-input :placeholder="$t('请输入关联单号')" v-model="queryParam.linkNo"></a-input>
+              </a-form-item>
+            </a-col>
+          </template>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
+              <a @click="handleToggleSearch" style="margin-left: 8px">
+                {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
+                <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
+              </a>
+            </span>
+          </a-col>
+        </a-row>
+      </a-form>
+    </div>
+    <!-- 查询区域-END -->
+
+    <!-- 操作按钮区域 -->
+    <div class="table-operator">
+      <a-button @click="handleAdd" v-has="'admin:sbwxAdd'" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" v-has="'admin:sbwxExp'" icon="download" @click="handleExportXls('设备任务')">{{$t('导出')}}</a-button>
+      <a-upload name="file"
+:showUploadList="false"
+:multiple="false"
+:headers="tokenHeader"
+:action="importExcelUrl"
+@change="handleImportExcel">
+        <a-button type="primary" v-has="'admin:sbwxImp'" icon="import">{{$t('导入')}}</a-button>
+      </a-upload>
+      <!-- 高级查询区域 -->
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>
+      <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
+        <a-menu slot="overlay">
+          <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{$t('删除')}}</a-menu-item>
+        </a-menu>
+        <a-button style="margin-left: 8px"> {{$t('批量操作')}} <a-icon type="down" /></a-button>
+      </a-dropdown> -->
+    </div>
+
+    <!-- table区域-begin -->
+    <div>
+      <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:sbwxClear'">{{$t('清空')}}</a>
+      </div>
+
+      <a-tabs @change="tabChange" defaultActiveKey="未完成">
+        <a-tab-pane :tab="this.$t('未完成')+'('+total1+')'" key="未完成" >
+        <e-table headingCode="OtMacTaskList"
+        ref="table"
+        size="middle"
+
+        bordered
+        rowKey="id"
+        class="j-table-force-nowrap"
+        :loading="loading"
+        :columns="columns"
+        :dataSource="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+        @expand="handleExpand"
+        @change="handleTableChange"
+      >
+
+        <template v-slot:htmlSlot="text" >
+          <div v-html="text"></div>
+        </template>
+        <template v-slot:imgSlot="text" >
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
+          <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
+        </template>
+        <template v-slot:fileSlot="text" >
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
+          <a-button
+            v-else
+            :ghost="true"
+            type="primary"
+            icon="download"
+            size="small"
+            @click="downloadFile(text)"
+            v-has="'admin:sbwxDwLoad'">
+            {{$t('下载')}}
+          </a-button>
+        </template>
+
+        <template v-slot:action="text, record">
+<span  >
+          <a @click="handleEdit(record)" v-has="'admin:sbwxEdit'">{{$t('编辑')}}</a>
+
+          <a-divider type="vertical" v-has="'admin:sbwxEdit'"/>
+          <!-- <a-dropdown>
+            <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
+            <a-menu slot="overlay">
+              <a-menu-item>
+                <a @click="handleDetail(record)">{{$t('详情')}}</a>
+              </a-menu-item>
+              <a-menu-item>
+                <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
+                  <a>{{$t('删除')}}</a>
+                </a-popconfirm>
+              </a-menu-item>
+            </a-menu>
+          </a-dropdown> -->
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
+            <a-divider type="vertical" v-has="'admin:sbwxCt'"/>
+            <a-popconfirm :title="$t('确定取消任务吗?')" @confirm="() => handleDelete(record.id)">
+             <a v-has="'admin:sbwxCt'">{{$t('取消任务')}}</a>
+          </a-popconfirm>
+        </span>
+</template>
+        </e-table>
+      </a-tab-pane>
+
+      <a-tab-pane :tab="this.$t('已完成')+'('+total2+')'" key="已完成" >
+        <e-table headingCode="OtMacTaskList"
+        ref="table"
+        size="middle"
+
+        bordered
+        rowKey="id"
+        class="j-table-force-nowrap"
+        :loading="loading"
+        :columns="columns"
+        :dataSource="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+        @expand="handleExpand"
+        @change="handleTableChange"
+      >
+
+        <template v-slot:htmlSlot="text" >
+          <div v-html="text"></div>
+        </template>
+        <template v-slot:imgSlot="text" >
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
+          <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
+        </template>
+        <template v-slot:fileSlot="text" >
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
+          <a-button
+            v-else
+            :ghost="true"
+            type="primary"
+            icon="download"
+            size="small"
+            @click="downloadFile(text)">
+            {{$t('下载')}}
+          </a-button>
+        </template>
+
+        <template v-slot:action="text, record">
+<span  >
+          <!-- <a @click="handleEdit(record)">{{$t('编辑')}}</a>
+
+          <a-divider type="vertical" /> -->
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
+        </span>
+</template>
+        </e-table>
+      </a-tab-pane>
+
+      <a-tab-pane :tab="this.$t('已取消')+'('+total3+')'" key="已取消" >
+        <e-table headingCode="OtMacTaskList"
+        ref="table"
+        size="middle"
+
+        bordered
+        rowKey="id"
+        class="j-table-force-nowrap"
+        :loading="loading"
+        :columns="columns"
+        :dataSource="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+        @expand="handleExpand"
+        @change="handleTableChange"
+      >
+
+        <template v-slot:htmlSlot="text" >
+          <div v-html="text"></div>
+        </template>
+        <template v-slot:imgSlot="text" >
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
+          <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
+        </template>
+        <template v-slot:fileSlot="text" >
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
+          <a-button
+            v-else
+            :ghost="true"
+            type="primary"
+            icon="download"
+            size="small"
+            @click="downloadFile(text)">
+            {{$t('下载')}}
+          </a-button>
+        </template>
+
+        <template v-slot:action="text, record">
+<span  >
+          <!-- <a @click="handleEdit(record)">{{$t('编辑')}}</a>
+
+          <a-divider type="vertical" /> -->
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
+        </span>
+</template>
+        </e-table>
+      </a-tab-pane>
+      </a-tabs>
+    </div>
+
+    <ot-mac-task-modal ref="modalForm" @ok="modalFormOk"></ot-mac-task-modal>
+  </a-card>
+</template>
+
+<script>
+
+  import '@/assets/less/TableExpand.less'
+  import { mixinDevice } from '@/utils/mixin'
+  import { JeecgListMixin } from '@/mixins/JeecgListMixin'
+  import OtMacTaskModal from './modules/OtMacTaskModal'
+    import { getAction} from '@/api/manage'
+
+  export default {
+    name: 'OtMacTaskList',
+    mixins:[JeecgListMixin, mixinDevice],
+    components: {
+      OtMacTaskModal
+    },
+    data () {
+      return {
+        description: '设备任务管理页面',
+        total1:'0',
+        total2:'0',
+        total3:'0',
+        disableMixinCreated:true,
+        imStatus:'未完成',
+        // 表头
+        columns: [
+          // {
+          //   title: '#',
+          //   dataIndex: '',
+          //   key:'rowIndex',
+          //   width:60,
+          //   align:"center",
+          //   customRender:function (t,r,index) {
+          //     return parseInt(index)+1;
+          //   }
+          // },
+          {
+            title: this.$t('操作'),
+            dataIndex: 'action',
+            align:"center",
+            fixed: "left",
+            scopedSlots: { customRender: 'action' }
+          },
+          {
+            title: this.$t('任务单号'),
+            align:"center",
+            dataIndex: 'taskNo'
+          },
+          {
+            title: this.$t('任务类型'),
+            align:"center",
+            dataIndex: 'taskType_dictText'
+          },
+          {
+            title: this.$t('子任务单号'),
+            align:"center",
+            dataIndex: 'itemTaskNo'
+          },
+          {
+            title: this.$t('子任务类型'),
+            align:"center",
+            dataIndex: 'itemTaskType_dictText'
+          },
+          {
+            title: this.$t('关联单号'),
+            align:"center",
+            dataIndex: 'linkNo'
+          },
+          {
+            title: this.$t('关联类型'),
+            align:"center",
+            dataIndex: 'linkType_dictText'
+          },
+          {
+            title: this.$t('关联行项目号'),
+            align:"center",
+            dataIndex: 'linkLineItemNo'
+          },
+          {
+            title: this.$t('请求人'),
+            align:"center",
+            dataIndex: 'reqUser'
+          },
+          {
+            title: this.$t('请求人名称'),
+            align:"center",
+            dataIndex: 'reqUserName'
+          },
+          {
+            title: this.$t('操作人'),
+            align:"center",
+            dataIndex: 'operUser'
+          },
+          {
+            title: this.$t('操作人名称'),
+            align:"center",
+            dataIndex: 'operUserName'
+          },
+          {
+            title: this.$t('计划开始时间'),
+            align:"center",
+            dataIndex: 'taskStartTime'
+          },
+          {
+            title: this.$t('计划结束时间'),
+            align:"center",
+            dataIndex: 'taskEndTime'
+          },
+          {
+            title: this.$t('维修区编码'),
+            align:"center",
+            dataIndex: 'rpAreaNo'
+          },
+          {
+            title: this.$t('维修区名称'),
+            align:"center",
+            dataIndex: 'rpAreaName'
+          },
+          {
+            title: this.$t('设备编码'),
+            align:"center",
+            dataIndex: 'macNo'
+          },
+          {
+            title: this.$t('设备名称'),
+            align:"center",
+            dataIndex: 'macName'
+          },
+          {
+            title: this.$t('预计完成时长'),
+            align:"center",
+            dataIndex: 'taskStdTime'
+          },
+          {
+            title: this.$t('故障原因编码'),
+            align:"center",
+            dataIndex: 'macNgNo'
+          },
+          {
+            title: this.$t('故障原因描述'),
+            align:"center",
+            dataIndex: 'macNgDesc'
+          },
+          {
+            title: this.$t('状态'),
+            align:"center",
+            dataIndex: 'status'
+          },
+          {
+            title:this.$t('审批状态'),
+            align:"center",
+            dataIndex: 'actStatus'
+          },
+          {
+            title:this.$t('创建人'),
+            align:"center",
+            dataIndex: 'createBy_dictText'
+          },
+          {
+            title:this.$t('创建日期'),
+            align:"center",
+            dataIndex: 'createTime'
+          },
+          {
+            title: this.$t('备注'),
+            align:"center",
+            dataIndex: 'remark'
+          },
+        ],
+        url: {
+          list: "/ot/otMacTask/list",
+          delete: "/ot/otMacTask/delete",
+          deleteBatch: "/ot/otMacTask/deleteBatch",
+          exportXlsUrl: "/ot/otMacTask/exportXls",
+          importExcelUrl: "ot/otMacTask/importExcel",
+
+        },
+        expandedRowKeys:[],
+        dictOptions:{},
+        superFieldList:[],
+      }
+    },
+    created() {
+    this.getSuperFieldList();
+    this.loadData()
+    },
+    computed: {
+      importExcelUrl: function() {
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
+    },
+    methods: {
+       tabChange(active) {
+        this.imStatus = active
+        this.loadData()
+      },
+     loadData(arg) {
+      if(!this.url.list) {
+        this.$message.error("请设置url.list属性!")
+        return
+      }
+      //加载数据 若传入参数1则加载第一页的内容
+      if (arg === 1) {
+        this.ipagination.current = 1;
+      }
+      var params = this.getQueryParams();//查询条件
+      params.status = this.imStatus
+      this.loading = true;
+      getAction(this.url.list, params).then((res) => {
+        if (res.success) {
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records||res.result;
+          if(this.imStatus == '未完成') {
+            this.total1 = res.result.total;
+          }else if(this.imStatus == '已完成') {
+            this.total2 = res.result.total;
+          }else if(this.imStatus == '已取消') {
+            this.total3 = res.result.total;
+          }
+          if(res.result.total) {
+            this.ipagination.total = res.result.total;
+          }
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+        }
+        if(res.code===510) {
+          this.$message.warning(res.message)
+        }
+        this.loading = false;
+      })
+    },
+     handleExpand(expanded, record) {
+        this.expandedRowKeys = []
+        if (expanded === true) {
+          this.expandedRowKeys.push(record.id)
+        }
+      },
+      initDictConfig() {
+      },
+      getSuperFieldList() {
+        let fieldList=[];
+        fieldList.push({type:'string',value:'taskNo',text:'任务单号',dictCode:''})
+        fieldList.push({type:'string',value:'taskType',text:'任务类型',dictCode:''})
+        fieldList.push({type:'string',value:'itemTaskNo',text:'子任务单号',dictCode:''})
+        fieldList.push({type:'string',value:'itemTaskType',text:'子任务类型',dictCode:''})
+        fieldList.push({type:'string',value:'linkNo',text:'关联单号',dictCode:''})
+        fieldList.push({type:'string',value:'linkType',text:'关联类型',dictCode:''})
+        fieldList.push({type:'string',value:'linkLineItemNo',text:'关联行项目号',dictCode:''})
+        fieldList.push({type:'string',value:'reqUser',text:'请求人',dictCode:''})
+        fieldList.push({type:'string',value:'reqUserName',text:'请求人名称',dictCode:''})
+        fieldList.push({type:'string',value:'operUser',text:'操作人',dictCode:''})
+        fieldList.push({type:'string',value:'operUserName',text:'操作人名称',dictCode:''})
+        fieldList.push({type:'datetime',value:'taskStartTime',text:'计划开始时间'})
+        fieldList.push({type:'datetime',value:'taskEndTime',text:'计划结束时间'})
+        fieldList.push({type:'popup',value:'rpAreaNo',text:'维修区编码', popup:{code:'ot_mac_area',field:'rp_area_no',orgFields:'rp_area_no',destFields:'rpAreaNo'}})
+        fieldList.push({type:'string',value:'rpAreaName',text:'维修区名称',dictCode:''})
+        fieldList.push({type:'popup',value:'macNo',text:'设备编码', popup:{code:'base_device',field:'mac_no',orgFields:'mac_no',destFields:'macNo'}})
+        fieldList.push({type:'string',value:'macName',text:'设备名称',dictCode:''})
+        fieldList.push({type:'string',value:'taskStdTime',text:'预计完成时长',dictCode:''})
+        fieldList.push({type:'popup',value:'macNgNo',text:'故障原因编码', popup:{code:'ot_mac_ngreason',field:'mac_ng_no',orgFields:'mac_ng_no',destFields:'macNgNo'}})
+        fieldList.push({type:'string',value:'macNgDesc',text:'故障原因描述',dictCode:''})
+        fieldList.push({type:'Text',value:'remark',text:'备注',dictCode:''})
+        fieldList.push({type:'string',value:'status',text:'状态',dictCode:''})
+        this.superFieldList = fieldList
+      }
+    }
+  }
+</script>
+<style scoped>
+  @import '~@assets/less/common.less';
+</style>
