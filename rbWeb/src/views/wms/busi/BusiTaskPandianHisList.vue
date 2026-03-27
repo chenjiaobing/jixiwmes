@@ -20,33 +20,33 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('物料名称')">
-                <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
-              </a-form-item>
-            </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('供应商代码')">
-                <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
-              </a-form-item>
-            </a-col>
-            <a-col :xl="9" :lg="14" :md="12" :sm="24">
-              <a-form-item :label="$t('创建时间')">
-                <j-date
-                  :placeholder="$t('请选择开始日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD"
-                  v-model="queryParam.createTime_begin"
-                ></j-date>
-                <span class="query-group-split-cust"></span>
-                <j-date
-                  :placeholder="$t('请选择结束日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD"
-                  v-model="queryParam.createTime_end"
-                ></j-date>
-              </a-form-item>
-            </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('物料名称')">
+              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('供应商代码')">
+              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="9" :lg="14" :md="12" :sm="24">
+            <a-form-item :label="$t('创建时间')">
+              <j-date
+                :placeholder="$t('请选择开始日期')"
+                class="query-group-cust"
+                dateFormat="YYYY-MM-DD"
+                v-model="queryParam.createTime_begin"
+              ></j-date>
+              <span class="query-group-split-cust"></span>
+              <j-date
+                :placeholder="$t('请选择结束日期')"
+                class="query-group-cust"
+                dateFormat="YYYY-MM-DD"
+                v-model="queryParam.createTime_end"
+              ></j-date>
+            </a-form-item>
+          </a-col>
 
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('载具码')">
@@ -58,20 +58,20 @@
                 <j-dict-select-tag type="list" v-model="queryParam.workClass" dictCode="bc" :placeholder="$t('请选择')" />
               </a-form-item>
             </a-col>
-            <!--            <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
-            <!--              <a-form-item :label="$t('班次')">-->
-            <!--                <a-input :placeholder="$t('请输入班次')" v-model="queryParam.workClass"></a-input>-->
-            <!--              </a-form-item>-->
-            <!--            </a-col>-->
-            <!--            <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
-            <!--              <a-form-item :label="$t('操作人')">-->
-            <!--                <j-search-select-tag-->
-            <!--                  v-model="queryParam.operUser"-->
-            <!--                  dict="base_user,user_no,user_name"-->
-            <!--                  :placeholder="$t('请选择操作人')"-->
-            <!--                ></j-search-select-tag>-->
-            <!--              </a-form-item>-->
-            <!--            </a-col>-->
+<!--            <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
+<!--              <a-form-item :label="$t('班次')">-->
+<!--                <a-input :placeholder="$t('请输入班次')" v-model="queryParam.workClass"></a-input>-->
+<!--              </a-form-item>-->
+<!--            </a-col>-->
+<!--            <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
+<!--              <a-form-item :label="$t('操作人')">-->
+<!--                <j-search-select-tag-->
+<!--                  v-model="queryParam.operUser"-->
+<!--                  dict="base_user,user_no,user_name"-->
+<!--                  :placeholder="$t('请选择操作人')"-->
+<!--                ></j-search-select-tag>-->
+<!--              </a-form-item>-->
+<!--            </a-col>-->
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('操作人')">
                 <j-popup
@@ -152,8 +152,7 @@
         <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:pdTkClear'">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="BusiTaskPandianHisList"
+      <e-table headingCode="BusiTaskPandianHisList"
         ref="table"
         size="middle"
         bordered
@@ -191,11 +190,11 @@
             size="small"
             @click="downloadFile(text)"
             v-has="'admin:pdTkDwLoad'"
-          >{{ $t('下载') }}</a-button
+            >{{ $t('下载') }}</a-button
           >
         </template>
 
-        <span slot="action" slot-scope="text, record" v-show="record.id != '合计'">
+        <span slot="action" slot-scope="text, record"  v-show="record.id != '合计'">
           <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
 
           <a-divider type="vertical" />
@@ -252,18 +251,18 @@ export default {
   data() {
     return {
         /* 分页参数 */
-        ipagination: {
+        ipagination:{
           current: 1,
           pageSize: 10,
           pageSizeOptions: ['10', '30', '50', '100'],
           showTotal: (total, range) => {
-            return range[0] + '-' + range[1] + this.$t(' 共 ') + total + this.$t(' 条')
+            return range[0] + "-" + range[1] + this.$t(' 共 ') + total + this.$t(' 条')
           },
           showQuickJumper: true,
           showSizeChanger: true,
           total: 0
         },
-        initPageSize: 10,
+        initPageSize:10,
       description: '历史任务-盘点管理页面',
       // 表头
       columns: [
@@ -281,48 +280,48 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          fixed: "left",
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('任务单号'),
           align: 'center',
-          dataIndex: 'taskNo'
+          dataIndex: 'taskNo',
         },
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'whNo',
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('载具码'),
           align: 'center',
-          dataIndex: 'stackNo'
+          dataIndex: 'stackNo',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         {
           title: this.$t('任务类型'),
           align: 'center',
-          dataIndex: 'taskType_dictText'
+          dataIndex: 'taskType_dictText',
         },
         // {
         //   title: this.$t('关联单号名称'),
@@ -332,43 +331,43 @@ export default {
         {
           title: this.$t('源类型'),
           align: 'center',
-          dataIndex: 'sourceType_dictText'
+          dataIndex: 'sourceType_dictText',
         },
         {
           title: this.$t('当前仓位'),
           align: 'center',
-          dataIndex: 'sourceStorage'
+          dataIndex: 'sourceStorage',
         },
         {
           title: this.$t('目标类型'),
           align: 'center',
-          dataIndex: 'tarType_dictText'
+          dataIndex: 'tarType_dictText',
         },
         {
           title: this.$t('目标仓位'),
           align: 'center',
-          dataIndex: 'tarStorage'
+          dataIndex: 'tarStorage',
         },
         {
           title: this.$t('账面库存'),
           align: 'center',
-          dataIndex: 'taskNum'
+          dataIndex: 'taskNum',
         },
         {
           title: this.$t('特殊库存'),
           align: 'center',
-          dataIndex: 'useType'
+          dataIndex: 'useType',
         },
         {
           title: this.$t('任务单位'),
           align: 'center',
-          dataIndex: 'taskUnit'
+          dataIndex: 'taskUnit',
         },
         {
           title: this.$t('已完成数量'),
           title: this.$t('盘点库存'),
           align: 'center',
-          dataIndex: 'completeNum'
+          dataIndex: 'completeNum',
         },
         // {
         //   title: this.$t('单位是否转换'),
@@ -383,12 +382,12 @@ export default {
         {
           title: this.$t('请求人'),
           align: 'center',
-          dataIndex: 'reportUser_dictText'
+          dataIndex: 'reportUser_dictText',
         },
         {
           title: this.$t('请求时间'),
           align: 'center',
-          dataIndex: 'reqTime'
+          dataIndex: 'reqTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -396,12 +395,12 @@ export default {
         {
           title: this.$t('操作人'),
           align: 'center',
-          dataIndex: 'operUser_dictText'
+          dataIndex: 'operUser_dictText',
         },
         {
           title: this.$t('最后操作时间'),
           align: 'center',
-          dataIndex: 'operTime'
+          dataIndex: 'operTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -447,12 +446,12 @@ export default {
         {
           title: this.$t('生产批次'),
           align: 'center',
-          dataIndex: 'produceBatchNo'
+          dataIndex: 'produceBatchNo',
         },
         {
           title: this.$t('生产日期'),
           align: 'center',
-          dataIndex: 'imBatchNo'
+          dataIndex: 'imBatchNo',
         },
         // {
         //   title: this.$t('附件ID'),
@@ -462,7 +461,7 @@ export default {
         {
           title: this.$t('任务状态'),
           align: 'center',
-          dataIndex: 'taskStatus_dictText'
+          dataIndex: 'taskStatus_dictText',
         },
         // {
         //   title: this.$t('关联单号'),
@@ -490,105 +489,106 @@ export default {
         {
           title: this.$t('创建人'),
           align: 'center',
-          dataIndex: 'createBy_dictText'
+          dataIndex: 'createBy_dictText',
         },
         {
           title: this.$t('创建日期'),
           align: 'center',
-          dataIndex: 'createTime'
+          dataIndex: 'createTime',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
-        }
+          dataIndex: 'remark',
+        },
       ],
       url: {
         list: '/busi/busiTaskPandianHis/list',
         delete: '/busi/busiTaskPandianHis/delete',
         deleteBatch: '/busi/busiTaskPandianHis/deleteBatch',
         exportXlsUrl: '/busi/busiTaskPandianHis/exportXls',
-        importExcelUrl: 'busi/busiTaskPandianHis/importExcel'
+        importExcelUrl: 'busi/busiTaskPandianHis/importExcel',
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
-    // 初始化每页条数
+    //初始化每页条数
     this.initPageSize = this.ipagination.pageSize
     this.getSuperFieldList()
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
     // 分页改变时调用组件里的方法
     onShowSizeChange(current, pageSize) {
       this.ipagination.current = current
       this.ipagination.pageSize = pageSize
-      // 调整每页请求数值
+      //调整每页请求数值
       this.initPageSize = this.ipagination.pageSize
       this.loadData()
     },
-    dataHandling() {
-      // 动态新增每页条数
+    dataHandling(){
+      //动态新增每页条数
       this.ipagination.pageSize = this.initPageSize + 1
       let completeNum = 0
       let taskNum = 0
-      this.dataSource.map((item, index) => {
-        completeNum = Number(completeNum) + Number(item.completeNum)
-        taskNum = Number(taskNum) + Number(item.taskNum)
+      this.dataSource.map((item,index)=>{
+        completeNum=Number(completeNum)  + Number(item.completeNum)
+        taskNum= Number(taskNum) + Number(item.taskNum)
       })
-      const obj = { completeNum, taskNum, id: '合计' }
+      let obj = {completeNum,taskNum,id:'合计'}
       this.dataSource.push(obj)
     },
     loadData(arg) {
-      if (!this.url.list) {
+      if(!this.url.list){
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 设置请求的条数为初始值
+      //设置请求的条数为初始值
       this.ipagination.pageSize = this.initPageSize
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
-      this.loading = true
+      var params = this.getQueryParams();//查询条件
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
           this.dataHandling()
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     initDictConfig() {},
     tableRowClass(record) {
-      const chkBoxNum1 = record.completeNum
+      let chkBoxNum1 = record.completeNum
       if (record.taskNum !== chkBoxNum1 || chkBoxNum1 == '') {
         return 'rowClass'
       }
       return ''
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'taskNo', text: '任务单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'stackNo', text: '载具码', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'useType', text: '特殊库存', dictCode: '' })
+      fieldList.push({type:'string',value:'useType',text:'特殊库存',dictCode:''})
       fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'taskType', text: '任务类型', dictCode: '' })
@@ -624,8 +624,8 @@ export default {
       // fieldList.push({ type: 'date', value: 'bakTime', text: '备份时间' })
       fieldList.push({ type: 'Text', value: 'remark', text: '备注', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped lang="less">

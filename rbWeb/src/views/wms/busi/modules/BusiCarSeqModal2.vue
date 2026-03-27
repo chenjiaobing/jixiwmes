@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     :switchFullscreen="true"
     :footer="null"
@@ -19,35 +19,33 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset" style="margin-left: 8px">{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
       </a-form>
     </div>
-    <a-table
-      ref="table"
-      size="middle"
-      :scroll="{x:true}"
-      bordered
-      rowKey="index"
-      :columns="columns"
-      :dataSource="dataSource"
-      :pagination="ipagination"
-      :expandedRowKeys="expandedRowKeys"
-      @expand="handleExpand"
-      :loading="loading"
-      :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
-      class="j-table-force-nowrap"
-      @change="handleTableChange">
+      <a-table
+        ref="table"
+        size="middle"
+        :scroll="{x:true}"
+        bordered
+        rowKey="index"
+        :columns="columns"
+        :dataSource="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        @expand="handleExpand"
+        :loading="loading"
+        :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
+        class="j-table-force-nowrap"
+        @change="handleTableChange">
       <template slot="editSlot" slot-scope="text, record">
-        <div style="font-size: 12px;font-style: italic;">
-          <input
-            v-model="record.cwqplanNum"
-            alt=""
-            style="max-width:80px;height:25px;" />
-        </div>
+            <div style="font-size: 12px;font-style: italic;">
+              <input v-model="record.cwqplanNum"
+              alt="" style="max-width:80px;height:25px;" />
+            </div>
       </template>
     </a-table>
   </j-modal>
@@ -57,37 +55,37 @@
 
 import { validateDuplicateValue } from '@/utils/util'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-import { getAction, postAction } from '@/api/manage'
+import { getAction,postAction} from "@/api/manage"
 
 export default {
-  name: 'BusiCarSeqModal2',
+  name: "BusiCarSeqModal2",
   // components: {
   //   JDate,
   // },
   mixins: [JeecgListMixin],
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '月台详情',
-      width: 800,
+      title:"月台详情",
+      width:800,
       visible: false,
       model: {},
-      isAddPoint: false,
-      pdTypee: '',
-      status: 0,
+      isAddPoint:false,
+      pdTypee:'',
+      status:0,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
        columns: [
@@ -190,18 +188,18 @@ export default {
           title: '冻结状态',
           align: 'center',
           dataIndex: 'freezeStatus'
-        }
+        },
       ],
       expandedRowKeys: [],
-      dictOptions: {},
+      dictOptions:{},
       url: {
-        list: '/base/webGapi/listkc'
+        list: '/base/webGapi/listkc',
       },
       /* 排序参数 */
-      isorter: {
+      isorter:{
         column: 'createTime,id',
-        order: 'desc,desc'
-      }
+        order: 'desc,desc',
+      },
     }
   },
   created () {
@@ -214,68 +212,69 @@ export default {
           this.expandedRowKeys.push(record.id)
         }
       },
-    list() {
-      this.loadData()
-      this.visible = true
+    list(){
+      this.loadData();
+      this.visible = true;
         },
         onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
         // console.log(this.selectedRowKeys,this.selectionRows,'我是数据')
         },
-        chooseMingPan(id, type) {
+        chooseMingPan(id,type){
           this.status = id
           this.generateJgInfo(type)
         },
-        chooseAnPan(id, type) {
+        chooseAnPan(id,type){
           this.status = id
           this.generateJgInfo(type)
         },
-        generateJgInfo(type) {
-          console.log(type, '777888')
-            if (!this.selectionRows || this.selectionRows.length == 0) {
+        generateJgInfo(type){
+          console.log(type,'777888')
+            if(!this.selectionRows || this.selectionRows.length == 0){
             this.$message.warn('请至少选择一条数据')
             return
           }
-          const that = this
+          var that = this;
           that.$confirm({
-          title: '确认操作',
-          content: '是否生成?',
-          onOk: function() {
-            postAction('/base/webPapi/postpddata', {
-            list01: that.selectionRows,
-            pdType: type
-          }).then(res => {
-            if (res.success) {
+          title:"确认操作",
+          content:"是否生成?",
+          onOk: function(){
+            postAction(`/base/webPapi/postpddata`,{
+            list01:that.selectionRows,
+            pdType:type
+          }).then(res =>{
+            if(res.success){
               that.selectedRowKeys = []
-              that.selectionRows = []
+              that.selectionRows = [];
               that.status = 0
               that.visible = false
               return that.$message.success('生成成功了')
-            } else {
+            }else{
               that.$message.error(res.message)
             }
           })
           }
-        })
+        });
+
         },
       handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
-      this.loadData()
+      this.ipagination = pagination;
+      this.loadData();
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     close () {
-      this.$emit('close')
+      this.$emit('close');
       this.selectedRowKeys = []
       this.loadData(1)
-      this.visible = false
+      this.visible = false;
       this.queryParam = {}
     },
     handleCancel () {
@@ -283,7 +282,7 @@ export default {
     },
     handleOk () {
       this.close()
-    }
+    },
   }
 }
 </script>

@@ -17,13 +17,13 @@
                 @click="searchQuery"
                 icon="search"
                 style="margin-left: 18px"
-              >{{ $t('查询') }}</a-button>
+              >{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </a-col>
           </span>
         </a-row>
@@ -31,16 +31,16 @@
     </div>
     <!-- 操作按钮区域 -->
     <div class="table-operator" :md="24" :sm="24">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新建部门角色') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新建部门角色')}}</a-button>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            {{ $t('删除') }}
+            {{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
-          {{ $t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -49,10 +49,10 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i>
-        {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>
-        {{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        {{$t('已选择')}}
+        <a style="font-weight: 600">{{selectedRowKeys.length }}</a>
+        {{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
       <a-table
         ref="table"
@@ -67,7 +67,7 @@
         @change="handleTableChange"
       >
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">
@@ -88,7 +88,7 @@
           <a @click="handlePerssion(record)">授权</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
           </a-popconfirm>
         </span>
       </a-table>
@@ -120,7 +120,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           scopedSlots: { customRender: 'action' },
-          fixed: 'left',
+          fixed:'left',
           align: 'center',
           width: 170
         },
@@ -143,7 +143,7 @@ export default {
           title: this.$t('备注'),
           align: 'center',
           dataIndex: 'description'
-        }
+        },
       ],
       url: {
         list: '/sys/sysDepartRole/list',
@@ -163,11 +163,11 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      let params = this.getQueryParams() //查询条件
       params.deptId = this.currentDeptId
       getAction(this.url.list, params).then(res => {
         if (res.success && res.result) {

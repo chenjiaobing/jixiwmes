@@ -5,7 +5,7 @@
         <a-row>
           <a-col :span="span">
             <a-form-model-item :label="$t('任务单号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="taskNo">
-              <a-input v-model="model.taskNo" :placeholder="$t('请输入任务单号')" :disabled="flag"></a-input>
+              <a-input v-model="model.taskNo" :placeholder="$t('请输入任务单号')"  :disabled="flag"></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -88,7 +88,7 @@
                 :multi="true"
                 :disabled="flag"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -98,7 +98,7 @@
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('单位')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="unit">
-              <a-input v-model="model.unit" :placeholder="$t('请输入单位')" :disabled="flag"></a-input>
+              <a-input v-model="model.unit" :placeholder="$t('请输入单位')"  :disabled="flag"></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -142,12 +142,12 @@
                 :multi="true"
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('责任单位名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="relDepName">
-              <a-input v-model="model.relDepName" :placeholder="$t('请输入责任单位名称')" ></a-input>
+              <a-input v-model="model.relDepName" :placeholder="$t('请输入责任单位名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -157,7 +157,7 @@
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('不良原因名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="ngDesc">
-              <a-input v-model="model.ngDesc" :placeholder="$t('请输入不良原因名称')" ></a-input>
+              <a-input v-model="model.ngDesc" :placeholder="$t('请输入不良原因名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -171,7 +171,7 @@
                 :multi="true"
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -226,7 +226,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -240,75 +240,76 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
-        span: 12,
+        span:12,
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 8 }
+          sm: { span: 8 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         confirmLoading: false,
         validatorRules: {
         },
         url: {
-          add: '/ot/otLyTask/add',
-          edit: '/ot/otLyTask/edit',
-          queryById: '/ot/otLyTask/queryById'
+          add: "/ot/otLyTask/add",
+          edit: "/ot/otLyTask/edit",
+          queryById: "/ot/otLyTask/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
       },
-      popupCallback(value, row) {
-         this.model = Object.assign(this.model, row)
-      }
+      popupCallback(value,row){
+         this.model = Object.assign(this.model, row);
+      },
     }
   }
 </script>

@@ -126,7 +126,7 @@
 		},
 		onLoad:function(options){
 			this.title = options.orderId
-			return
+
 		},
 		onShow() {
 			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo

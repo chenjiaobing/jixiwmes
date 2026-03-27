@@ -140,7 +140,7 @@
 				if(start>end){
 					initstartDate=new Date(end.toString());
 					endDate=new Date(start.toString());
-				};
+				}
 				let startYear=initstartDate.getFullYear();
 				let startMonth=initstartDate.getMonth()+1;
 				let endYear=endDate.getFullYear();
@@ -151,32 +151,32 @@
 				let totalDays1=new Date(value[4],value[5],0).getDate();
 				for(let s=startYear;s<=endYear;s++){
 					fyears.push(this.formatNum(s));
-				};
+				}
 				for(let m=1;m<=12;m++){
 					fmonths.push(this.formatNum(m));
-				};
+				}
 				for(let d=1;d<=totalDays;d++){
 					fdays.push(this.formatNum(d));
-				};
+				}
 				for(let s=value[0]*1;s<=endYear;s++){
 					tyears.push(this.formatNum(s));
-				};
+				}
 				
 				if(value[4]*1>value[0]*1){
 					for(let m=1;m<=12;m++){
 						tmonths.push(this.formatNum(m));
-					};
+					}
 					for(let d=1;d<=totalDays1;d++){
 						tdays.push(this.formatNum(d));
-					};
+					}
 				}else{
 					for(let m=value[1]*1;m<=12;m++){
 						tmonths.push(this.formatNum(m));
-					};
+					}
 					for(let d=value[2]*1;d<=totalDays1;d++){
 						tdays.push(this.formatNum(d));
-					};
-				};
+					}
+				}
 				
 				pickVal=[
 					fyears.indexOf(value[0])==-1?0:fyears.indexOf(value[0]),
@@ -301,7 +301,7 @@
 				}
 				if(fyear!=checkObj.fyear||fmonth!=checkObj.fmonth){
 					range.fdays=resetData.fdays;
-				};
+				}
 				if(tyear!=checkObj.tyear){
 					arr[5]=0;
 					arr[6]=0;
@@ -312,14 +312,14 @@
 					checkObj.tmonths=range.tmonths[0];
 					tday=range.tdays[0];
 					checkObj.tdays=range.tdays[0];
-				};
+				}
 				if(tmonth!=checkObj.tmonth){
 					arr[6]=0;
 					let toData=this.resetToData(fmonth,fday,tyear,tmonth);
 					range.tdays=toData.tdays;
 					tday=range.tdays[0];
 					checkObj.tdays=range.tdays[0];
-				};
+				}
 				result=`${fyear+'-'+fmonth+'-'+fday+'至'+tyear+'-'+tmonth+'-'+tday}`;
 				obj={
 					fyear,fmonth,fday,tyear,tmonth,tday

@@ -267,7 +267,7 @@
 							this.form['query' +e] = ""
 							this.resetFocus('query' +e);
 						}
-						return
+
 					}
 					
 				})

@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
@@ -71,7 +71,7 @@ export default {
             {
               validator: (rule, value, callback) => {
                 try {
-                  const json = JSON.parse(value)
+                  let json = JSON.parse(value)
                   if (json instanceof Array) {
                     callback('只能传递JSON对象，不能传递JSON数组')
                   } else if (json instanceof Object) {
@@ -121,14 +121,14 @@ export default {
       this.form.validateFields((err, values) => {
         if (!err) {
           that.confirmLoading = true
-          let httpUrl = this.url.add
-            let method = 'post'
+          let httpUrl = this.url.add,
+            method = 'post'
           if (this.model.id) {
             httpUrl = this.url.edit
             method = 'put'
           }
 
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           httpAction(httpUrl, formData, method)
             .then(res => {
               if (res.success) {
@@ -152,5 +152,5 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 </style>

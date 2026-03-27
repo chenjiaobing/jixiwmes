@@ -14,13 +14,13 @@
               <a-input :placeholder="$t('请输入处理子单号')" v-model="queryParam.operITaskNo"></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('项目类型')">
-              <!-- <j-popup :placeholder="$t('请选择项目类型')" v-model="queryParam.itemTypeNo" code="ot_mac_oper_item" org-fields="item_type_no,item_type_name" dest-fields="itemTypeNo,itemTypeName" :field="getPopupField('itemTypeNo,itemTypeName')" :multi="true"/> -->
-              <a-input :placeholder="$t('请输入项目类型')" v-model="queryParam.itemTypeNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <template v-if="toggleSearchStatus">
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('项目类型')">
+                <!-- <j-popup :placeholder="$t('请选择项目类型')" v-model="queryParam.itemTypeNo" code="ot_mac_oper_item" org-fields="item_type_no,item_type_name" dest-fields="itemTypeNo,itemTypeName" :field="getPopupField('itemTypeNo,itemTypeName')" :multi="true"/> -->
+                <a-input :placeholder="$t('请输入项目类型')" v-model="queryParam.itemTypeNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <template v-if="toggleSearchStatus">
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('项目名称')">
                 <a-input :placeholder="$t('请输入项目名称')" v-model="queryParam.itemTypeName"></a-input>
@@ -29,8 +29,8 @@
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -44,16 +44,10 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" v-has="'admin:sbwxclAdd'" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" v-has="'admin:sbwxclExp'" icon="download" @click="handleExportXls('设备任务处理')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
-        <a-button type="primary" v-has="'admin:sbwxclImp'" icon="import">{{ $t('导入') }}</a-button>
+      <a-button @click="handleAdd" v-has="'admin:sbwxclAdd'" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" v-has="'admin:sbwxclExp'" icon="download" @click="handleExportXls('设备任务处理')">{{$t('导出')}}</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
+        <a-button type="primary" v-has="'admin:sbwxclImp'" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>
@@ -68,12 +62,11 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:sbwxclClear'" >{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:sbwxclClear'" >{{$t('清空')}}</a>
       </div>
 
-      <e-table
-        headingCode="OtMacTaskOperList"
+      <e-table headingCode="OtMacTaskOperList"
         ref="table"
         size="middle"
 
@@ -90,11 +83,11 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -103,12 +96,12 @@
             size="small"
             @click="downloadFile(text)"
             v-has="'admin:sbwxclDwLoad'">
-            {{ $t('下载') }}
+            {{$t('下载')}}
           </a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)" v-has="'admin:sbwxclEdit'">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)" v-has="'admin:sbwxclEdit'">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" v-has="'admin:sbwxclEdit'"/>
           <!-- <a-dropdown>
@@ -124,8 +117,8 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown> -->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
-          <!-- <a-divider type="vertical" />
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
+            <!-- <a-divider type="vertical" />
             <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
              <a>{{$t('删除')}}</a>
           </a-popconfirm> -->
@@ -147,7 +140,7 @@
 
   export default {
     name: 'OtMacTaskOperList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       OtMacTaskOperModal
     },
@@ -169,121 +162,121 @@
           {
             title: this.$t('操作'),
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'left',
+            align:"center",
+            fixed: "left",
             scopedSlots: { customRender: 'action' }
           },
           {
             title: this.$t('处理单号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'operTaskNo'
           },
           {
             title: this.$t('处理子单号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'operITaskNo'
           },
           {
             title: this.$t('项目类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'itemTypeNo'
           },
           {
             title: this.$t('项目名称'),
-            align: 'center',
+            align:"center",
             dataIndex: 'itemTypeName'
           },
           {
             title: this.$t('项目费用'),
-            align: 'center',
+            align:"center",
             dataIndex: 'itemTypeCost'
           },
           {
             title: this.$t('任务单号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskNo'
           },
           {
             title: this.$t('任务类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskType_dictText'
           },
           {
             title: this.$t('子任务单号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'itemTaskNo'
           },
           {
             title: this.$t('子任务类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'itemTaskType_dictText'
           },
           {
-            title: this.$t('创建人'),
-            align: 'center',
+            title:this.$t('创建人'),
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
-            title: this.$t('创建日期'),
-            align: 'center',
+            title:this.$t('创建日期'),
+            align:"center",
             dataIndex: 'createTime'
           },
           {
             title: this.$t('备注'),
-            align: 'center',
+            align:"center",
             dataIndex: 'remark'
           },
           {
             title: this.$t('图片'),
-            align: 'center',
-            dataIndex: 'attr1',
-            scopedSlots: { customRender: 'imgSlot' }
-          }
+            align:"center",
+            dataIndex: "attr1",
+            scopedSlots: {customRender: 'imgSlot'},
+          },
         ],
         url: {
-          list: '/ot/otMacTaskOper/list',
-          delete: '/ot/otMacTaskOper/delete',
-          deleteBatch: '/ot/otMacTaskOper/deleteBatch',
-          exportXlsUrl: '/ot/otMacTaskOper/exportXls',
-          importExcelUrl: 'ot/otMacTaskOper/importExcel'
+          list: "/ot/otMacTaskOper/list",
+          delete: "/ot/otMacTaskOper/delete",
+          deleteBatch: "/ot/otMacTaskOper/deleteBatch",
+          exportXlsUrl: "/ot/otMacTaskOper/exportXls",
+          importExcelUrl: "ot/otMacTaskOper/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'operTaskNo', text: '处理单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'operITaskNo', text: '处理子单号', dictCode: '' })
-        fieldList.push({ type: 'popup', value: 'itemTypeNo', text: '项目类型', popup: { code: 'ot_mac_oper_item', field: 'item_type_no', orgFields: 'item_type_no', destFields: 'itemTypeNo' } })
-        fieldList.push({ type: 'string', value: 'itemTypeName', text: '项目名称', dictCode: '' })
-        fieldList.push({ type: 'BigDecimal', value: 'itemTypeCost', text: '项目费用', dictCode: '' })
-        fieldList.push({ type: 'Text', value: 'remark', text: '备注', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'taskNo', text: '任务单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'taskType', text: '任务类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'itemTaskNo', text: '子任务单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'itemTaskType', text: '子任务类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr1', text: '图片', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'operTaskNo',text:'处理单号',dictCode:''})
+        fieldList.push({type:'string',value:'operITaskNo',text:'处理子单号',dictCode:''})
+        fieldList.push({type:'popup',value:'itemTypeNo',text:'项目类型', popup:{code:'ot_mac_oper_item',field:'item_type_no',orgFields:'item_type_no',destFields:'itemTypeNo'}})
+        fieldList.push({type:'string',value:'itemTypeName',text:'项目名称',dictCode:''})
+        fieldList.push({type:'BigDecimal',value:'itemTypeCost',text:'项目费用',dictCode:''})
+        fieldList.push({type:'Text',value:'remark',text:'备注',dictCode:''})
+        fieldList.push({type:'string',value:'taskNo',text:'任务单号',dictCode:''})
+        fieldList.push({type:'string',value:'taskType',text:'任务类型',dictCode:''})
+        fieldList.push({type:'string',value:'itemTaskNo',text:'子任务单号',dictCode:''})
+        fieldList.push({type:'string',value:'itemTaskType',text:'子任务类型',dictCode:''})
+        fieldList.push({type:'string',value:'attr1',text:'图片',dictCode:''})
         this.superFieldList = fieldList
       },
       handleEdit: function (record) {
-      this.$refs.modalForm.edit(record)
-      this.$refs.modalForm.title = '编辑'
-      this.$refs.modalForm.disableSubmit = false
-      this.$refs.modalForm.getFlagInfo = true
-    }
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title = "编辑";
+      this.$refs.modalForm.disableSubmit = false;
+      this.$refs.modalForm.getFlagInfo= true;
+    },
     }
   }
 </script>

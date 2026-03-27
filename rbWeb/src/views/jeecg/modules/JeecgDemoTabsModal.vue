@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -32,7 +32,7 @@
               <a-form-item label="执行人">
                 <a-select
                   placeholder="请选择执行人"
-                  v-decorator="['task.executor',{rules: [{ required: true, message: '请选择执行人'}]} ]"
+                  v-decorator="['task.executor',{rules: [{ required: true, message: '请选择执行人'}]}  ]"
                 >
                   <a-select-option value="黄丽丽">黄丽丽</a-select-option>
                   <a-select-option value="李大刀">李大刀</a-select-option>
@@ -45,7 +45,7 @@
               <a-form-item label="责任人">
                 <a-select
                   placeholder="请选择责任人"
-                  v-decorator="['task.manager', {rules: [{ required: true, message: '请选择责任人'}]} ]"
+                  v-decorator="['task.manager',  {rules: [{ required: true, message: '请选择责任人'}]} ]"
                 >
                   <a-select-option value="王伟">王伟</a-select-option>
                   <a-select-option value="李红军">李红军</a-select-option>
@@ -100,7 +100,7 @@
                     <a @click="saveRow(record.key)">添加</a>
                     <a-divider type="vertical" />
                     <a-popconfirm title="是否要删除此行？" @confirm="removeRow(record.key)">
-                      <a>{{ $t('删除') }}</a>
+                      <a>{{$t('删除')}}</a>
                     </a-popconfirm>
                   </span>
                   <span v-else>
@@ -110,10 +110,10 @@
                   </span>
                 </template>
                 <span v-else>
-                  <a @click="editRow(record.key)">{{ $t('编辑') }}</a>
+                  <a @click="editRow(record.key)">{{$t('编辑')}}</a>
                   <a-divider type="vertical" />
                   <a-popconfirm title="是否要删除此行？" @confirm="removeRow(record.key)">
-                    <a>{{ $t('删除') }}</a>
+                    <a>{{$t('删除')}}</a>
                   </a-popconfirm>
                 </span>
               </template>
@@ -219,7 +219,7 @@ export default {
       this.visible = true
       this.$nextTick(() => {
         this.form.setFieldsValue(pick(this.model, 'name', 'keyWord', 'sex', 'age', 'email', 'content'))
-        // 时间格式化
+        //时间格式化
         this.form.setFieldsValue({
           punchTime: this.model.punchTime ? moment(this.model.punchTime, 'YYYY-MM-DD HH:mm:ss') : null
         })
@@ -245,8 +245,8 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
-          // 时间格式化
+          let formData = Object.assign(this.model, values)
+          //时间格式化
           formData.punchTime = formData.punchTime ? formData.punchTime.format('YYYY-MM-DD HH:mm:ss') : null
           formData.birthday = formData.birthday ? formData.birthday.format() : null
 
@@ -272,7 +272,7 @@ export default {
     },
     newRow() {
       // 通过时间戳生成 UUID
-      const uuid = Math.round(new Date().getTime()).toString()
+      let uuid = Math.round(new Date().getTime()).toString()
       console.log('uuid: ' + uuid)
       this.data.push({
         key: uuid,
@@ -288,7 +288,7 @@ export default {
       this.data = newData
     },
     saveRow(key) {
-      const target = this.data.filter(item => item.key === key)[0]
+      let target = this.data.filter(item => item.key === key)[0]
       target.editable = false
       target.isNew = false
     },
@@ -301,11 +301,11 @@ export default {
       }
     },
     editRow(key) {
-      const target = this.data.filter(item => item.key === key)[0]
+      let target = this.data.filter(item => item.key === key)[0]
       target.editable = !target.editable
     },
     cancelEditRow(key) {
-      const target = this.data.filter(item => item.key === key)[0]
+      let target = this.data.filter(item => item.key === key)[0]
       target.editable = false
     }
   }

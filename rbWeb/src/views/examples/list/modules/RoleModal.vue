@@ -2,7 +2,7 @@
   <a-modal
     title="操作"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -83,16 +83,16 @@
   import pick from 'lodash.pick'
 
   export default {
-    name: 'RoleModal',
+    name: "RoleModal",
     data () {
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 5 }
+          sm: { span: 5 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         visible: false,
         confirmLoading: false,
@@ -130,6 +130,7 @@
           this.form.setFieldsValue(pick(this.mdl, 'id', 'name', 'status', 'describe'))
         })
         console.log('this.mdl', this.mdl)
+
       },
       close () {
         this.$emit('close')
@@ -176,7 +177,7 @@
       },
       loadPermissions () {
         getPermissions().then(res => {
-          const result = res.result
+          let result = res.result
           this.permissions = result.map(permission => {
             const options = actionToObject(permission.actionData)
             permission.checkedAll = false

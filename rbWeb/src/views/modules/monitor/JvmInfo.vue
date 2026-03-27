@@ -4,9 +4,9 @@
 
       <a-alert type="info" :showIcon="true">
         <div slot="message">
-          {{ $t('上次更新时间：') }}{{ this.time }}
+          {{$t('上次更新时间：')}}{{ this.time }}
           <a-divider type="vertical"/>
-          <a @click="handleClickUpdate">{{ $t('立即更新') }}</a>
+          <a @click="handleClickUpdate">{{$t('立即更新')}}</a>
         </div>
       </a-alert>
 
@@ -118,24 +118,25 @@
           getAction('actuator/metrics/jvm.gc.live.data.size'),
           getAction('actuator/metrics/jvm.gc.pause')
         ]).then((res) => {
-          const info = []
+
+          let info = []
           res.forEach((value, id) => {
             let more = this.moreInfo[value.name]
             if (!(more instanceof Array)) {
               more = ['']
             }
             more.forEach((item, idx) => {
-              const param = value.name + item
+              let param = value.name + item
               let val = value.measurements[idx].value
 
-              if (param === 'jvm.memory.max' ||
-                param === 'jvm.memory.committed' ||
-                param === 'jvm.memory.used' ||
-                param === 'jvm.buffer.memory.used' ||
-                param === 'jvm.gc.memory.allocated' ||
-                param === 'jvm.gc.memory.promoted' ||
-                param === 'jvm.gc.max.data.size' ||
-                param === 'jvm.gc.live.data.size'
+              if (param === 'jvm.memory.max'
+                || param === 'jvm.memory.committed'
+                || param === 'jvm.memory.used'
+                || param === 'jvm.buffer.memory.used'
+                || param === 'jvm.gc.memory.allocated'
+                || param === 'jvm.gc.memory.promoted'
+                || param === 'jvm.gc.max.data.size'
+                || param === 'jvm.gc.live.data.size'
               ) {
                 val = this.convert(val, Number)
               }
@@ -143,6 +144,8 @@
             })
           })
           this.dataSource = info
+
+
         }).catch((e) => {
           console.error(e)
           this.$message.error(this.$t('获取JVM信息失败'))

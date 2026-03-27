@@ -1,5 +1,7 @@
 package com.base.common.excel;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
 import org.apache.poi.hssf.usermodel.HSSFClientAnchor;
@@ -34,70 +36,86 @@ import java.security.SecureRandom;
 import java.text.DecimalFormat;
 import java.util.*;
 
-public class MyExcelExportBase extends MyExportBase {
+public abstract class MyExcelExportBase extends MyExportBase {
     private static final Logger LOGGER = LoggerFactory.getLogger(MyExcelExportBase.class);
+
+    @Setter
     private int currentIndex = 0;
     protected ExcelType type;
     private final Map<Integer, Double> statistics;
     private static final DecimalFormat DOUBLE_FORMAT = new DecimalFormat("######0.00");
+    @Setter
+    @Getter
     private IExcelExportStyler excelExportStyler;
 
     public MyExcelExportBase() {
         this.type = ExcelType.HSSF;
-        this.statistics = new HashMap();
+        this.statistics = new HashMap<>();
     }
 
-    public int createCells(Drawing patriarch, int index, Object t, List<ExcelExportEntity> excelParams, Sheet sheet, Workbook workbook, short rowHeight) throws Exception {
+    public int createCells(Drawing<?> patriarch, int index, Object t, List<ExcelExportEntity> excelParams,
+                           Sheet sheet, Workbook workbook, short rowHeight) {
         Row row = sheet.createRow(index);
         row.setHeight(rowHeight);
         int maxHeight = 1;
         int cellNum = 0;
-        int indexKey = this.createIndexCell(row, index, excelParams.get(0));
-        cellNum = cellNum + indexKey;
-        int k = indexKey;
 
-        ExcelExportEntity entity;
-        int paramSize;
-        for(paramSize = excelParams.size(); k < paramSize; ++k) {
-            entity = excelParams.get(k);
+        int indexKey = createIndexCell(row, index, excelParams.get(0));
+        cellNum += indexKey;
+
+        for (int k = indexKey; k < excelParams.size(); k++) {
+            ExcelExportEntity entity = excelParams.get(k);
             if (!entity.isSubColumn()) {
-                Iterator var17;
                 if (entity.isMergeColumn()) {
-                    Map<String, Object> subColumnMap = new HashMap();
+                    Map<String, Object> subColumnMap = new HashMap<>();
                     List<String> mapKeys = entity.getSubColumnList();
 
-                    Object subKeyValue;
-                    String subKey;
-                    for(var17 = mapKeys.iterator(); var17.hasNext(); subColumnMap.put(subKey, subKeyValue)) {
-                        subKey = (String)var17.next();
-                        subKeyValue = null;
+                    for (String subKey : mapKeys) {
+                        Object subKeyValue;
                         if (t instanceof Map) {
-                            subKeyValue = ((Map)t).get(subKey);
+                            subKeyValue = ((Map<?, ?>) t).get(subKey);
                         } else {
-                            subKeyValue = PoiPublicUtil.getParamsValue(subKey, t);
+                            try {
+                                subKeyValue = PoiPublicUtil.getParamsValue(subKey, t);
+                            } catch (Exception e) {
+                                throw new RuntimeException(e);
+                            }
                         }
+                        subColumnMap.put(subKey, subKeyValue);
+                    }
+                    createListCells(patriarch, index, cellNum, subColumnMap, entity.getList(), sheet, workbook);
+                    cellNum += entity.getSubColumnList().size();
+
+                } else if (entity.getList() == null) {
+                    Object value = null;
+                    try {
+                        value = getCellValue(entity, t);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                    CellStyle style = (index % 2 == 0) ? getStyles(false, entity) : getStyles(true, entity);
+
+                    if (entity.getType() == 1) {
+                        createStringCell(row, cellNum++, value == null ? "" : value.toString(), style, entity);
+                    } else if (entity.getType() == 4) {
+                        createNumericCell(row, cellNum++, value == null ? "" : value.toString(), style, entity);
+                    } else {
+                        createImageCell(patriarch, entity, row, cellNum++, value == null ? "" : value.toString(), t);
                     }
 
-                    this.createListCells(patriarch, index, cellNum, subColumnMap, entity.getList(), sheet, workbook);
-                    cellNum += entity.getSubColumnList().size();
-                } else if (entity.getList() == null) {
-                    Object value = this.getCellValue(entity, t);
-                    if (entity.getType() == 1) {
-                        this.createStringCell(row, cellNum++, value == null ? "" : value.toString(), index % 2 == 0 ? this.getStyles(false, entity) : this.getStyles(true, entity), entity);
-                    } else if (entity.getType() == 4) {
-                        this.createNumericCell(row, cellNum++, value == null ? "" : value.toString(), index % 2 == 0 ? this.getStyles(false, entity) : this.getStyles(true, entity), entity);
-                    } else {
-                        this.createImageCell(patriarch, entity, row, cellNum++, value == null ? "" : value.toString(), t);
-                    }
                 } else {
-                    Collection<?> list = this.getListCellValue(entity, t);
+                    Collection<?> list = null;
+                    try {
+                        list = getListCellValue(entity, t);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
                     int listC = 0;
 
-                    for(var17 = list.iterator(); var17.hasNext(); ++listC) {
-                        Object obj = var17.next();
-                        this.createListCells(patriarch, index + listC, cellNum, obj, entity.getList(), sheet, workbook);
+                    for (Object obj : list) {
+                        createListCells(patriarch, index + listC, cellNum, obj, entity.getList(), sheet, workbook);
+                        listC++;
                     }
-
                     cellNum += entity.getList().size();
                     if (list != null && list.size() > maxHeight) {
                         maxHeight = list.size();
@@ -107,471 +125,388 @@ public class MyExcelExportBase extends MyExportBase {
         }
 
         cellNum = 0;
-        k = indexKey;
-
-        for(paramSize = excelParams.size(); k < paramSize; ++k) {
-            entity = excelParams.get(k);
+        for (int k = indexKey; k < excelParams.size(); k++) {
+            ExcelExportEntity entity = excelParams.get(k);
             if (entity.getList() != null) {
                 cellNum += entity.getList().size();
             } else if (entity.isNeedMerge()) {
-                for(int i = index + 1; i < index + maxHeight; ++i) {
-                    sheet.getRow(i).createCell(cellNum);
-                    sheet.getRow(i).getCell(cellNum).setCellStyle(this.getStyles(false, entity));
+                for (int i = index + 1; i < index + maxHeight; i++) {
+                    Row tempRow = sheet.getRow(i);
+                    if (tempRow == null) tempRow = sheet.createRow(i);
+                    Cell cell = tempRow.createCell(cellNum);
+                    cell.setCellStyle(getStyles(false, entity));
                 }
-
                 try {
                     sheet.addMergedRegion(new CellRangeAddress(index, index + maxHeight - 1, cellNum, cellNum));
-                } catch (IllegalArgumentException var20) {
-                    LOGGER.error("合并单元格错误日志：" + var20.getMessage());
-                    var20.fillInStackTrace();
+                } catch (Exception e) {
+                    LOGGER.error("合并单元格错误：{}", e.getMessage());
                 }
-
-                ++cellNum;
+                cellNum++;
             }
         }
-
         return maxHeight;
     }
 
     private byte[] getImageDataByHttps(String imagePath) throws Exception {
         SSLContext sslcontext = SSLContext.getInstance("SSL", "SunJSSE");
-        sslcontext.init((KeyManager[])null, new TrustManager[]{new MyX509TrustManager()}, new SecureRandom());
+        sslcontext.init((KeyManager[]) null, new TrustManager[]{new MyX509TrustManager()}, new SecureRandom());
         URL url = new URL(imagePath);
-        HttpsURLConnection conn = (HttpsURLConnection)url.openConnection();
+        HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
         conn.setSSLSocketFactory(sslcontext.getSocketFactory());
         conn.setRequestMethod("GET");
         conn.setConnectTimeout(5000);
-        InputStream inStream = conn.getInputStream();
-        byte[] value = this.readInputStream(inStream);
-        return value;
+
+        try (InputStream inStream = conn.getInputStream()) {
+            return readInputStream(inStream);
+        }
     }
 
     private byte[] getImageDataByHttp(String imagePath) throws Exception {
         URL url = new URL(imagePath);
-        HttpURLConnection conn = (HttpURLConnection)url.openConnection();
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod("GET");
         conn.setConnectTimeout(5000);
-        InputStream inStream = conn.getInputStream();
-        byte[] value = this.readInputStream(inStream);
-        return value;
+
+        try (InputStream inStream = conn.getInputStream()) {
+            return readInputStream(inStream);
+        }
     }
 
-    public void createImageCell(Drawing patriarch, ExcelExportEntity entity, Row row, int i, String imagePath, Object obj) throws Exception {
-        row.setHeight((short)((int)(50.0D * entity.getHeight())));
+    public void createImageCell(Drawing<?> patriarch, ExcelExportEntity entity, Row row,
+                                int i, String imagePath, Object obj) {
+        row.setHeight((short) (50 * entity.getHeight()));
         row.createCell(i);
-        Object anchor;
-        if (this.type.equals(ExcelType.HSSF)) {
-            anchor = new HSSFClientAnchor(0, 0, 0, 0, (short)i, row.getRowNum(), (short)(i + 1), row.getRowNum() + 1);
+
+        ClientAnchor anchor;
+        if (type.equals(ExcelType.HSSF)) {
+            anchor = new HSSFClientAnchor(0, 0, 0, 0, (short) i, row.getRowNum(), (short) (i + 1), row.getRowNum() + 1);
         } else {
-            anchor = new XSSFClientAnchor(0, 0, 0, 0, (short)i, row.getRowNum(), (short)(i + 1), row.getRowNum() + 1);
+            anchor = new XSSFClientAnchor(0, 0, 0, 0, (short) i, row.getRowNum(), (short) (i + 1), row.getRowNum() + 1);
         }
 
-        if (!StringUtils.isEmpty(imagePath)) {
+        if (StringUtils.isNotEmpty(imagePath)) {
             int imageType = entity.getExportImageType();
             byte[] value = null;
-            if (imageType == 2) {
-                value = (byte[]) (entity.getMethods() != null ? this.getFieldBySomeMethod(entity.getMethods(), obj) : entity.getMethod().invoke(obj));
-            } else if (imageType != 4 && !imagePath.startsWith("http")) {
-                ByteArrayOutputStream byteArrayOut = new ByteArrayOutputStream();
-                String path = null;
-                if (imageType == 1) {
-                    path = PoiPublicUtil.getWebRootPath(imagePath);
-                    LOGGER.debug("--- createImageCell getWebRootPath ----filePath--- " + path);
-                    path = path.replace("WEB-INF/classes/", "");
-                    path = path.replace("file:/", "");
-                } else if (imageType == 3) {
-                    if (StringUtils.isNotBlank(entity.getImageBasePath())) {
-                        if (!entity.getImageBasePath().endsWith(File.separator) && !imagePath.startsWith(File.separator)) {
-                            path = entity.getImageBasePath() + File.separator + imagePath;
-                        } else {
-                            path = entity.getImageBasePath() + imagePath;
-                        }
+
+            try {
+                if (imageType == 2) {
+                    if (entity.getMethods() != null) {
+                        value = (byte[]) getFieldBySomeMethod(entity.getMethods(), obj);
                     } else {
-                        path = imagePath;
+                        value = (byte[]) entity.getMethod().invoke(obj);
                     }
-                }
-
-                try {
-                    BufferedImage bufferImg = ImageIO.read(new File(path));
-                    ImageIO.write(bufferImg, imagePath.substring(imagePath.lastIndexOf(".") + 1), byteArrayOut);
-                    value = byteArrayOut.toByteArray();
-                } catch (Exception var14) {
-                    LOGGER.error(var14.getMessage());
-                }
-            } else {
-                try {
-                    if (imagePath.indexOf(",") != -1) {
-                        if (imagePath.startsWith(",")) {
-                            imagePath = imagePath.substring(1);
+                } else if (!imagePath.startsWith("http")) {
+                    try (ByteArrayOutputStream byteArrayOut = new ByteArrayOutputStream()) {
+                        String path = null;
+                        if (imageType == 1) {
+                            path = PoiPublicUtil.getWebRootPath(imagePath)
+                                    .replace("WEB-INF/classes/", "")
+                                    .replace("file:/", "");
+                        } else if (imageType == 3) {
+                            if (StringUtils.isNotBlank(entity.getImageBasePath())) {
+                                if (!entity.getImageBasePath().endsWith(File.separator) && !imagePath.startsWith(File.separator)) {
+                                    path = entity.getImageBasePath() + File.separator + imagePath;
+                                } else {
+                                    path = entity.getImageBasePath() + imagePath;
+                                }
+                            } else {
+                                path = imagePath;
+                            }
                         }
-
-                        String[] images = imagePath.split(",");
-                        imagePath = images[0];
+                        BufferedImage bufferImg = ImageIO.read(new File(path));
+                        ImageIO.write(bufferImg, imagePath.substring(imagePath.lastIndexOf(".") + 1), byteArrayOut);
+                        value = byteArrayOut.toByteArray();
                     }
-
+                } else {
+                    if (imagePath.contains(",")) {
+                        imagePath = imagePath.startsWith(",") ? imagePath.substring(1) : imagePath;
+                        imagePath = imagePath.split(",")[0];
+                    }
                     if (imagePath.startsWith("https")) {
-                        value = this.getImageDataByHttps(imagePath);
+                        value = getImageDataByHttps(imagePath);
                     } else {
-                        value = this.getImageDataByHttp(imagePath);
+                        value = getImageDataByHttp(imagePath);
                     }
-                } catch (Exception var15) {
-                    LOGGER.warn(var15.getMessage());
                 }
+            } catch (Exception e) {
+                LOGGER.warn("图片加载失败：{}", e.getMessage());
             }
 
             if (value != null) {
-                patriarch.createPicture((ClientAnchor)anchor, row.getSheet().getWorkbook().addPicture(value, this.getImageType(value)));
+                patriarch.createPicture(anchor, row.getSheet().getWorkbook().addPicture(value, getImageType(value)));
             }
-
         }
     }
 
     private byte[] readInputStream(InputStream inStream) throws Exception {
-        if (inStream == null) {
-            return null;
-        } else {
-            ByteArrayOutputStream outStream = new ByteArrayOutputStream();
-            byte[] buffer = new byte[1024];
-            boolean var4 = false;
+        if (inStream == null) return null;
 
+        try (ByteArrayOutputStream outStream = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[1024];
             int len;
-            while((len = inStream.read(buffer)) != -1) {
+            while ((len = inStream.read(buffer)) != -1) {
                 outStream.write(buffer, 0, len);
             }
-
-            inStream.close();
             return outStream.toByteArray();
         }
     }
 
     private int createIndexCell(Row row, int index, ExcelExportEntity excelExportEntity) {
-        if (excelExportEntity.getName().equals("序号") && "isAddIndex".equals(excelExportEntity.getFormat())) {
-            this.createStringCell(row, 0, this.currentIndex + "", index % 2 == 0 ? this.getStyles(false, null) : this.getStyles(true, null), null);
-            ++this.currentIndex;
+        if ("序号".equals(excelExportEntity.getName()) && "isAddIndex".equals(excelExportEntity.getFormat())) {
+            CellStyle style = (index % 2 == 0) ? getStyles(false, null) : getStyles(true, null);
+            createStringCell(row, 0, String.valueOf(currentIndex), style, null);
+            currentIndex++;
             return 1;
-        } else {
-            return 0;
         }
+        return 0;
     }
 
-    public void createListCells(Drawing patriarch, int index, int cellNum, Object obj, List<ExcelExportEntity> excelParams, Sheet sheet, Workbook workbook) throws Exception {
-        Row row;
-        if (sheet.getRow(index) == null) {
-            row = sheet.createRow(index);
-            row.setHeight(this.getRowHeight(excelParams));
-        } else {
-            row = sheet.getRow(index);
-        }
+    public void createListCells(Drawing<?> patriarch, int index, int cellNum, Object obj,
+                                List<ExcelExportEntity> excelParams, Sheet sheet, Workbook workbook) {
+        Row row = (sheet.getRow(index) == null) ? sheet.createRow(index) : sheet.getRow(index);
+        row.setHeight(getRowHeight(excelParams));
 
-        int k = 0;
+        for (ExcelExportEntity entity : excelParams) {
+            Object value = null;
+            try {
+                value = getCellValue(entity, obj);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+            CellStyle style = (row.getRowNum() % 2 == 0) ? getStyles(false, entity) : getStyles(true, entity);
 
-        for(int paramSize = excelParams.size(); k < paramSize; ++k) {
-            ExcelExportEntity entity = excelParams.get(k);
-            Object value = this.getCellValue(entity, obj);
             if (entity.getType() == 1) {
-                this.createStringCell(row, cellNum++, value == null ? "" : value.toString(), row.getRowNum() % 2 == 0 ? this.getStyles(false, entity) : this.getStyles(true, entity), entity);
+                createStringCell(row, cellNum++, value == null ? "" : value.toString(), style, entity);
             } else if (entity.getType() == 4) {
-                this.createNumericCell(row, cellNum++, value == null ? "" : value.toString(), index % 2 == 0 ? this.getStyles(false, entity) : this.getStyles(true, entity), entity);
+                createNumericCell(row, cellNum++, value == null ? "" : value.toString(), style, entity);
             } else {
-                this.createImageCell(patriarch, entity, row, cellNum++, value == null ? "" : value.toString(), obj);
+                createImageCell(patriarch, entity, row, cellNum++, value == null ? "" : value.toString(), obj);
             }
         }
-
     }
 
     public void createNumericCell(Row row, int index, String text, CellStyle style, ExcelExportEntity entity) {
         Cell cell = row.createCell(index);
         if (StringUtils.isEmpty(text)) {
-            cell.setCellValue("");
             cell.setCellType(CellType.BLANK);
         } else {
-            cell.setCellValue(Double.parseDouble(text));
-            cell.setCellType(CellType.NUMERIC);
+            try {
+                cell.setCellValue(Double.parseDouble(text));
+                cell.setCellType(CellType.NUMERIC);
+            } catch (Exception e) {
+                cell.setCellValue(text);
+            }
         }
-
-        if (style != null) {
-            cell.setCellStyle(style);
-        }
-
-        this.addStatisticsData(index, text, entity);
+        if (style != null) cell.setCellStyle(style);
+        addStatisticsData(index, text, entity);
     }
 
     public void createStringCell(Row row, int index, String text, CellStyle style, ExcelExportEntity entity) {
         Cell cell = row.createCell(index);
         if (style != null && style.getDataFormat() > 0 && style.getDataFormat() < 12) {
-            cell.setCellValue(Double.parseDouble(text));
-            cell.setCellType(CellType.NUMERIC);
-        } else {
-            Object Rtext;
-            if (this.type.equals(ExcelType.HSSF)) {
-                Rtext = new HSSFRichTextString(text);
-            } else {
-                Rtext = new XSSFRichTextString(text);
+            try {
+                cell.setCellValue(Double.parseDouble(text));
+                cell.setCellType(CellType.NUMERIC);
+            } catch (Exception e) {
+                cell.setCellValue(text);
             }
-
-            cell.setCellValue((RichTextString)Rtext);
+        } else {
+            RichTextString richText;
+            if (type.equals(ExcelType.HSSF)) {
+                richText = new HSSFRichTextString(text);
+            } else {
+                richText = new XSSFRichTextString(text);
+            }
+            cell.setCellValue(richText);
         }
-
-        if (style != null) {
-            cell.setCellStyle(style);
-        }
-
-        this.addStatisticsData(index, text, entity);
+        if (style != null) cell.setCellStyle(style);
+        addStatisticsData(index, text, entity);
     }
 
     public void addStatisticsRow(CellStyle styles, Sheet sheet) {
-        if (this.statistics.size() > 0) {
+        if (!statistics.isEmpty()) {
             Row row = sheet.createRow(sheet.getLastRowNum() + 1);
-            Set<Integer> keys = this.statistics.keySet();
-            this.createStringCell(row, 0, "合计", styles, null);
-            Iterator var5 = keys.iterator();
-
-            while(var5.hasNext()) {
-                Integer key = (Integer)var5.next();
-                this.createStringCell(row, key, DOUBLE_FORMAT.format(this.statistics.get(key)), styles, null);
+            createStringCell(row, 0, "合计", styles, null);
+            for (Map.Entry<Integer, Double> entry : statistics.entrySet()) {
+                createStringCell(row, entry.getKey(), DOUBLE_FORMAT.format(entry.getValue()), styles, null);
             }
-
-            this.statistics.clear();
+            statistics.clear();
         }
-
     }
 
     private void addStatisticsData(Integer index, String text, ExcelExportEntity entity) {
         if (entity != null && entity.isStatistics()) {
-            Double temp = 0.0D;
-            if (!this.statistics.containsKey(index)) {
-                this.statistics.put(index, temp);
-            }
-
+            double temp = 0.0;
             try {
-                temp = Double.valueOf(text);
-            } catch (NumberFormatException var6) {
+                temp = Double.parseDouble(text);
+            } catch (Exception ignored) {
             }
-
-            this.statistics.put(index, this.statistics.get(index) + temp);
+            statistics.put(index, statistics.getOrDefault(index, 0.0) + temp);
         }
-
     }
 
     public int getFieldWidth(List<ExcelExportEntity> excelParams) {
         int length = -1;
-        Iterator var3 = excelParams.iterator();
-
-        while(true) {
-            while(true) {
-                ExcelExportEntity entity;
-                do {
-                    if (!var3.hasNext()) {
-                        return length;
-                    }
-
-                    entity = (ExcelExportEntity)var3.next();
-                } while(entity.getGroupName() != null);
-
-                if (entity.getSubColumnList() != null && entity.getSubColumnList().size() > 0) {
-                    length += entity.getSubColumnList().size();
-                } else {
-                    length += entity.getList() != null ? entity.getList().size() : 1;
-                }
+        for (ExcelExportEntity entity : excelParams) {
+            if (entity.getGroupName() != null) continue;
+            if (entity.getSubColumnList() != null && !entity.getSubColumnList().isEmpty()) {
+                length += entity.getSubColumnList().size();
+            } else {
+                length += (entity.getList() != null) ? entity.getList().size() : 1;
             }
         }
+        return length;
     }
 
     public int getImageType(byte[] value) {
         String type = PoiPublicUtil.getFileExtendName(value);
         if (type.equalsIgnoreCase("JPG")) {
-            return 5;
+            return Workbook.PICTURE_TYPE_JPEG;
+        } else if (type.equalsIgnoreCase("PNG")) {
+            return Workbook.PICTURE_TYPE_PNG;
         } else {
-            return type.equalsIgnoreCase("PNG") ? 6 : 5;
+            return Workbook.PICTURE_TYPE_JPEG;
         }
     }
 
     private Map<Integer, int[]> getMergeDataMap(List<ExcelExportEntity> excelParams) {
-        Map<Integer, int[]> mergeMap = new HashMap();
+        Map<Integer, int[]> mergeMap = new HashMap<>();
         int i = 0;
-        Iterator var4 = excelParams.iterator();
-
-        while(true) {
-            while(var4.hasNext()) {
-                ExcelExportEntity entity = (ExcelExportEntity)var4.next();
-                if (entity.isMergeVertical()) {
-                    mergeMap.put(i, entity.getMergeRely());
-                }
-
-                if (entity.getList() != null) {
-                    for(Iterator var6 = entity.getList().iterator(); var6.hasNext(); ++i) {
-                        ExcelExportEntity inner = (ExcelExportEntity)var6.next();
-                        if (inner.isMergeVertical()) {
-                            mergeMap.put(i, inner.getMergeRely());
-                        }
-                    }
-                } else {
-                    ++i;
-                }
+        for (ExcelExportEntity entity : excelParams) {
+            if (entity.isMergeVertical()) {
+                mergeMap.put(i, entity.getMergeRely());
             }
-
-            return mergeMap;
+            if (entity.getList() != null) {
+                for (ExcelExportEntity inner : entity.getList()) {
+                    if (inner.isMergeVertical()) {
+                        mergeMap.put(i, inner.getMergeRely());
+                    }
+                    i++;
+                }
+            } else {
+                i++;
+            }
         }
+        return mergeMap;
     }
 
     public CellStyle getStyles(boolean needOne, ExcelExportEntity entity) {
-        return this.excelExportStyler.getStyles(needOne, entity);
+        return excelExportStyler.getStyles(needOne, entity);
     }
 
     public void mergeCells(Sheet sheet, List<ExcelExportEntity> excelParams, int titleHeight) {
-        Map<Integer, int[]> mergeMap = this.getMergeDataMap(excelParams);
+        Map<Integer, int[]> mergeMap = getMergeDataMap(excelParams);
         PoiMergeCellUtil.mergeCells(sheet, mergeMap, titleHeight);
     }
 
     public void setCellWith(List<ExcelExportEntity> excelParams, Sheet sheet) {
         int index = 0;
-
-        for(int i = 0; i < excelParams.size(); ++i) {
-            if (excelParams.get(i).getList() != null) {
-                List<ExcelExportEntity> list = excelParams.get(i).getList();
-
-                for(int j = 0; j < list.size(); ++j) {
-                    sheet.setColumnWidth(index, (int)(256.0D * list.get(j).getWidth()));
-                    ++index;
+        for (ExcelExportEntity entity : excelParams) {
+            if (entity.getList() != null) {
+                for (ExcelExportEntity e : entity.getList()) {
+                    sheet.setColumnWidth(index++, (int) (256 * e.getWidth()));
                 }
             } else {
-                sheet.setColumnWidth(index, (int)(256.0D * excelParams.get(i).getWidth()));
-                ++index;
+                sheet.setColumnWidth(index++, (int) (256 * entity.getWidth()));
             }
         }
-
     }
 
     public void setColumnHidden(List<ExcelExportEntity> excelParams, Sheet sheet) {
         int index = 0;
-
-        for(int i = 0; i < excelParams.size(); ++i) {
-            if (excelParams.get(i).getList() != null) {
-                List<ExcelExportEntity> list = excelParams.get(i).getList();
-
-                for(int j = 0; j < list.size(); ++j) {
-                    sheet.setColumnHidden(index, list.get(j).isColumnHidden());
-                    ++index;
+        for (ExcelExportEntity entity : excelParams) {
+            if (entity.getList() != null) {
+                for (ExcelExportEntity e : entity.getList()) {
+                    sheet.setColumnHidden(index++, e.isColumnHidden());
                 }
             } else {
-                sheet.setColumnHidden(index, excelParams.get(i).isColumnHidden());
-                ++index;
+                sheet.setColumnHidden(index++, entity.isColumnHidden());
             }
         }
-
     }
 
-    public void setCurrentIndex(int currentIndex) {
-        this.currentIndex = currentIndex;
-    }
-
-    public void setExcelExportStyler(IExcelExportStyler excelExportStyler) {
-        this.excelExportStyler = excelExportStyler;
-    }
-
-    public IExcelExportStyler getExcelExportStyler() {
-        return this.excelExportStyler;
-    }
-
-    public int[] createCells(Drawing patriarch, int index, Object t, List<ExcelExportEntity> excelParams, Sheet sheet, Workbook workbook, short rowHeight, int cellNum) {
+    public int[] createCells(Drawing<?> patriarch, int index, Object t, List<ExcelExportEntity> excelParams,
+                             Sheet sheet, Workbook workbook, short rowHeight, int cellNum) {
         try {
-            Row row = sheet.getRow(index) == null ? sheet.createRow(index) : sheet.getRow(index);
-            if (rowHeight != -1) {
-                row.setHeight(rowHeight);
-            }
+            Row row = (sheet.getRow(index) == null) ? sheet.createRow(index) : sheet.getRow(index);
+            if (rowHeight != -1) row.setHeight(rowHeight);
 
             int maxHeight = 1;
             int listMaxHeight = 1;
             int margeCellNum = cellNum;
             int indexKey = 0;
+
             if (excelParams != null && !excelParams.isEmpty()) {
-                indexKey = this.createIndexCell(row, index, excelParams.get(0));
+                indexKey = createIndexCell(row, index, excelParams.get(0));
             }
-
             cellNum += indexKey;
-            int k = indexKey;
 
-            ExcelExportEntity entity;
-            int paramSize;
-            for(paramSize = excelParams.size(); k < paramSize; ++k) {
-                entity = excelParams.get(k);
+            for (int k = indexKey; k < excelParams.size(); k++) {
+                ExcelExportEntity entity = excelParams.get(k);
                 if (entity.getList() == null) {
-                    Object value = this.getCellValue(entity, t);
+                    Object value = getCellValue(entity, t);
+                    CellStyle style = (index % 2 == 0) ? getStyles(false, entity) : getStyles(true, entity);
+
                     if (entity.getType() == 1) {
-                        this.createStringCell(row, cellNum++, value == null ? "" : value.toString(), index % 2 == 0 ? this.getStyles(false, entity) : this.getStyles(true, entity), entity);
+                        createStringCell(row, cellNum++, value == null ? "" : value.toString(), style, entity);
                     } else if (entity.getType() == 4) {
-                        this.createNumericCell(row, cellNum++, value == null ? "" : value.toString(), index % 2 == 0 ? this.getStyles(false, entity) : this.getStyles(true, entity), entity);
+                        createNumericCell(row, cellNum++, value == null ? "" : value.toString(), style, entity);
                     } else {
-                        this.createImageCell(patriarch, entity, row, cellNum++, value == null ? "" : value.toString(), t);
+                        createImageCell(patriarch, entity, row, cellNum++, value == null ? "" : value.toString(), t);
                     }
                 } else {
-                    Collection<?> list = this.getListCellValue(entity, t);
+                    Collection<?> list = getListCellValue(entity, t);
                     int tmpListHeight = 0;
-                    if (list != null && list.size() > 0) {
-                        int tempCellNum = 0;
 
-                        int[] temp;
-                        for(Iterator var20 = list.iterator(); var20.hasNext(); tmpListHeight += temp[0]) {
-                            Object obj = var20.next();
-                            temp = this.createCells(patriarch, index + tmpListHeight, obj, entity.getList(), sheet, workbook, rowHeight, cellNum);
+                    if (list != null && !list.isEmpty()) {
+                        int tempCellNum = 0;
+                        for (Object obj : list) {
+                            int[] temp = createCells(patriarch, index + tmpListHeight, obj, entity.getList(), sheet, workbook, rowHeight, cellNum);
+                            tmpListHeight += temp[0];
                             tempCellNum = temp[1];
                         }
-
                         cellNum = tempCellNum;
                         listMaxHeight = Math.max(listMaxHeight, tmpListHeight);
                     } else {
-                        cellNum += this.getListCellSize(entity.getList());
+                        cellNum += getListCellSize(entity.getList());
                     }
                 }
             }
 
-            maxHeight = maxHeight + (listMaxHeight - 1);
+            maxHeight += (listMaxHeight - 1);
             if (indexKey == 1 && excelParams.get(1).isNeedMerge()) {
                 excelParams.get(0).setNeedMerge(true);
             }
 
-            k = indexKey;
-
-            for(paramSize = excelParams.size(); k < paramSize; ++k) {
-                entity = excelParams.get(k);
+            for (int k = indexKey; k < excelParams.size(); k++) {
+                ExcelExportEntity entity = excelParams.get(k);
                 if (entity.getList() != null) {
                     margeCellNum += entity.getList().size();
                 } else if (entity.isNeedMerge() && maxHeight > 1) {
-                    for(int i = index + 1; i < index + maxHeight; ++i) {
-                        if (sheet.getRow(i) == null) {
-                            sheet.createRow(i);
-                        }
-
-                        sheet.getRow(i).createCell(margeCellNum);
-                        sheet.getRow(i).getCell(margeCellNum).setCellStyle(this.getStyles(false, entity));
+                    for (int i = index + 1; i < index + maxHeight; i++) {
+                        Row tempRow = sheet.getRow(i);
+                        if (tempRow == null) tempRow = sheet.createRow(i);
+                        tempRow.createCell(margeCellNum).setCellStyle(getStyles(false, entity));
                     }
-
                     PoiMergeCellUtil.addMergedRegion(sheet, index, index + maxHeight - 1, margeCellNum, margeCellNum);
-                    ++margeCellNum;
+                    margeCellNum++;
                 }
             }
-
             return new int[]{maxHeight, cellNum};
-        } catch (Exception var23) {
-            LOGGER.error("excel cell export error ,data is :{}", ReflectionToStringBuilder.toString(t));
-            LOGGER.error(var23.getMessage(), var23);
-            throw new ExcelExportException(ExcelExportEnum.EXPORT_ERROR, var23);
+        } catch (Exception e) {
+            LOGGER.error("Excel 单元格导出错误，数据：{}", ReflectionToStringBuilder.toString(t));
+            LOGGER.error(e.getMessage(), e);
+            throw new ExcelExportException(ExcelExportEnum.EXPORT_ERROR, e);
         }
     }
 
     protected int getListCellSize(List<ExcelExportEntity> list) {
         int cellSize = 0;
-        Iterator var3 = list.iterator();
-
-        while(var3.hasNext()) {
-            ExcelExportEntity ee = (ExcelExportEntity)var3.next();
-            if (ee.getList() != null) {
-                cellSize += this.getListCellSize(ee.getList());
-            } else {
-                ++cellSize;
-            }
+        for (ExcelExportEntity ee : list) {
+            cellSize += (ee.getList() != null) ? getListCellSize(ee.getList()) : 1;
         }
-
         return cellSize;
     }
+
+    public abstract MyExcelBatchExportServer write(Collection<?> data);
 }

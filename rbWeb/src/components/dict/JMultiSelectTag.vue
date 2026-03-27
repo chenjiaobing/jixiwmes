@@ -1,10 +1,10 @@
 <template>
-  <a-checkbox-group v-if="tagType === 'checkbox'" @change="onChange" :value="arrayValue" :disabled="disabled">
+  <a-checkbox-group v-if="tagType=='checkbox'" @change="onChange" :value="arrayValue" :disabled="disabled">
     <a-checkbox v-for="(item, key) in dictOptions" :key="key" :value="item.value">{{ item.text || item.label }}</a-checkbox>
   </a-checkbox-group>
 
   <a-select
-    v-else-if="tagType === 'select'"
+    v-else-if="tagType=='select'"
     :value="arrayValue"
     @change="onChange"
     :disabled="disabled"
@@ -15,131 +15,100 @@
     :filterOption="filterOption"
     allowClear>
     <a-select-option
-      v-for="(item, index) in dictOptions"
+      v-for="(item,index) in dictOptions"
       :key="index"
       :value="item.value">
-      <span style="display: inline-block;width: 100%" :title="item.text || item.label">
+      <span style="display: inline-block;width: 100%" :title=" item.text || item.label ">
         {{ item.text || item.label }}
       </span>
     </a-select-option>
   </a-select>
+
 </template>
 
-<script setup>
-import { ref, watch, onMounted, defineExpose } from 'vue'
-import { ajaxGetDictItems, getDictItemsFromCache } from '@/api/api'
-
-// 定义属性
-const props = defineProps({
-  dictCode: String,
-  placeholder: String,
-  disabled: Boolean,
-  modelValue: String,
-  type: String,
-  options: Array
-})
-
-// 定义事件
-const emit = defineEmits(['update:modelValue', 'change'])
-
-// 响应式数据
-const dictOptions = ref([])
-const tagType = ref('')
-const arrayValue = ref([])
-
-// 初始化字典数据
-const initDictData = () => {
-  if (props.options && props.options.length > 0) {
-    dictOptions.value = [...props.options]
-  } else {
-    if (!props.dictCode) return
-    
-    // 优先从缓存中读取字典配置
-    if (getDictItemsFromCache(props.dictCode)) {
-      dictOptions.value = getDictItemsFromCache(props.dictCode)
-      return
-    }
-    // 根据字典Code, 初始化字典数组
-    ajaxGetDictItems(props.dictCode, null).then((res) => {
-      if (res.success) {
-        dictOptions.value = res.result
+<script>
+  import {ajaxGetDictItems,getDictItemsFromCache} from '@/api/api'
+  export default {
+    name: 'JMultiSelectTag',
+    props: {
+      dictCode: String,
+      placeholder: String,
+      disabled: Boolean,
+      value: String,
+      type: String,
+      options:Array
+    },
+    data() {
+      return {
+        dictOptions: [],
+        tagType:"",
+        arrayValue:!this.value?[]:this.value.split(",")
       }
-    })
-  }
-}
+    },
+    created() {
+      if(!this.type || this.type==="list_multi"){
+        this.tagType = "select"
+      }else{
+        this.tagType = this.type
+      }
+      //获取字典数据
+      //this.initDictData();
+    },
+    watch:{
+      options: function(val){
+        this.setCurrentDictOptions(val);
+      },
+      dictCode:{
+        immediate:true,
+        handler() {
+          this.initDictData()
+        },
+      },
+      value (val) {
+        if(!val){
+          this.arrayValue = []
+        }else{
+          this.arrayValue = this.value.split(",")
+        }
+      }
+    },
+    methods: {
+      initDictData() {
+        if(this.options && this.options.length>0){
+          this.dictOptions = [...this.options]
+        }else{
+          //优先从缓存中读取字典配置
+          if(getDictItemsFromCache(this.dictCode)){
+            this.dictOptions = getDictItemsFromCache(this.dictCode);
+            return
+          }
+          //根据字典Code, 初始化字典数组
+          ajaxGetDictItems(this.dictCode, null).then((res) => {
+            if (res.success) {
+              this.dictOptions = res.result;
+            }
+          })
+        }
 
-// 处理选择变化
-const onChange = (selectedValue) => {
-  const joinedValue = selectedValue.join(',')
-  emit('change', joinedValue)
-  emit('update:modelValue', joinedValue)
-}
-
-// 设置当前字典选项
-const setCurrentDictOptions = (newDictOptions) => {
-  dictOptions.value = newDictOptions
-}
-
-// 获取当前字典选项
-const getCurrentDictOptions = () => {
-  return dictOptions.value
-}
-
-// 过滤选项
-const filterOption = (input, option) => {
-  // Vue 3 中 option 结构不同，直接从 text 内容判断
-  const optionText = option.text.trim().toLowerCase()
-  return optionText.indexOf(input.toLowerCase()) >= 0
-}
-
-// 更新数组值
-const updateArrayValue = (value) => {
-  arrayValue.value = !value ? [] : value.split(',')
-}
-
-// 监听props变化
-watch(
-  () => props.options,
-  (newOptions) => {
-    if (newOptions && newOptions.length > 0) {
-      setCurrentDictOptions(newOptions)
+      },
+      onChange (selectedValue) {
+        this.$emit('change', selectedValue.join(","));
+      },
+      setCurrentDictOptions(dictOptions){
+        this.dictOptions = dictOptions
+      },
+      getCurrentDictOptions(){
+        return this.dictOptions
+      },
+      // update--begin--autor:lvdandan-----date:20201120------for：LOWCOD-1086 下拉多选框,搜索时只字典code进行搜索不能通过字典text搜索
+      filterOption(input, option) {
+        return option.componentOptions.children[0].children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+      }
+      // update--end--autor:lvdandan-----date:20201120------for：LOWCOD-1086 下拉多选框,搜索时只字典code进行搜索不能通过字典text搜索
+    },
+    model: {
+      prop: 'value',
+      event: 'change'
     }
-  },
-  { immediate: true }
-)
-
-watch(
-  () => props.dictCode,
-  (newDictCode) => {
-    initDictData()
-  },
-  { immediate: true }
-)
-
-watch(
-  () => props.modelValue,
-  (newValue) => {
-    updateArrayValue(newValue)
-  },
-  { immediate: true }
-)
-
-// 生命周期钩子
-onMounted(() => {
-  // 设置tagType
-  if (!props.type || props.type === 'list_multi') {
-    tagType.value = 'select'
-  } else {
-    tagType.value = props.type
   }
-  
-  // 初始化数组值
-  updateArrayValue(props.modelValue)
-})
-
-// 暴露方法给父组件
-defineExpose({
-  setCurrentDictOptions,
-  getCurrentDictOptions
-})
 </script>

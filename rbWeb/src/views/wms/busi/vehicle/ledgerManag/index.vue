@@ -46,12 +46,8 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
-      <a-button
-        type="primary"
-        v-has="'admin:rukuExp'"
-        icon="download"
-        @click="handleExportXls()"
-      >{{ $t('导出模板') }}
+      <a-button type="primary" v-has="'admin:rukuExp'" icon="download" @click="handleExportXls()"
+        >{{ $t('导出模板') }}
       </a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('盛具管理')">导出</a-button>
       <a-upload
@@ -130,106 +126,106 @@ const columns = [
   {
     title: '盛具编码',
     dataIndex: 'containerNo',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '盛具类型',
     dataIndex: 'containerType',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '电子标签ID',
     dataIndex: 'rfid',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '流转区域',
     dataIndex: 'flowArea',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '启用时间',
     dataIndex: 'starrDate',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '所有者编码',
     dataIndex: 'ownerNo',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '所有者名称',
     dataIndex: 'ownerName',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '存放区域',
     dataIndex: 'storageArea',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '长(cm)',
     align: 'center',
-    dataIndex: 'longs'
+    dataIndex: 'longs',
   },
   {
     title: '宽(cm)',
     align: 'center',
-    dataIndex: 'widths'
+    dataIndex: 'widths',
   },
   {
     title: '高(cm)',
     align: 'center',
-    dataIndex: 'heighs'
+    dataIndex: 'heighs',
   },
   {
     title: '最大体积',
     align: 'center',
-    dataIndex: 'useLimit'
+    dataIndex: 'useLimit',
   },
   {
     title: '存储类型',
     align: 'center',
-    dataIndex: 'storeType'
+    dataIndex: 'storeType',
   },
   {
     title: '盛具类型',
     align: 'center',
-    dataIndex: 'containerLb'
+    dataIndex: 'containerLb',
   },
   {
     title: '价值',
     align: 'center',
-    dataIndex: 'price'
+    dataIndex: 'price',
   },
   {
     title: '是否启用',
     align: 'center',
-    dataIndex: 'isUse'
+    dataIndex: 'isUse',
   },
 
   {
     title: '当前地址',
     align: 'center',
-    dataIndex: 'nowAddr'
+    dataIndex: 'nowAddr',
   },
   {
     title: '库存数量',
     align: 'center',
-    dataIndex: 'stock'
+    dataIndex: 'stock',
   },
   {
     title: '使用状态',
     align: 'center',
-    dataIndex: 'status'
+    dataIndex: 'status',
   },
   {
     title: '操作',
     dataIndex: 'action',
     align: 'center',
     fixed: 'right',
-    scopedSlots: { customRender: 'action' }
-  }
+    scopedSlots: { customRender: 'action' },
+  },
 ]
 export default {
   name: '',
@@ -246,16 +242,16 @@ export default {
         deleteBatch: '/components/base-container/deleteById',
         exportXlsUrl: '/components/base-container/downloadTemplate',
         exportUrl: '/components/base-container/export',
-        importExcelUrl: '/components/base-container/import'
+        importExcelUrl: '/components/base-container/import',
       },
-      superFieldList: []
+      superFieldList: [],
     }
   },
   // 计算属性
   computed: {
     importExcelUrl() {
       return process.env.VUE_APP_API_BASE_URLS + this.url.importExcelUrl
-    }
+    },
   },
   watch: {},
   mounted() {
@@ -267,11 +263,11 @@ export default {
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.queryParam // 查询条件
+      var params = this.queryParam //查询条件
 
       getActions(this.url.list, params).then((res) => {
         if (res.code === 200) {
@@ -291,7 +287,7 @@ export default {
         this.$message.error(this.$t('请设置url.delete属性!'))
         return
       }
-      const that = this
+      var that = this
       deleteActions(that.url.delete, id).then((res) => {
         if (res.code === 200) {
           that.$message.success(res.message)
@@ -312,8 +308,8 @@ export default {
     onSelectChange(selectedRowKeys) {
       console.log('selectedRowKeys changed: ', selectedRowKeys)
       this.selectedRowKeys = selectedRowKeys
-    }
-  }
+    },
+  },
 }
 </script>
 <style lang="scss" scoped></style>

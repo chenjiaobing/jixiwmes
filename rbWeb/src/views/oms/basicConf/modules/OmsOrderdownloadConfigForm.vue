@@ -51,10 +51,10 @@
               :wrapperCol="wrapperCol"
               prop="omsKeyOverwrites"
             >
-              <j-dict-select-tag type="radio" v-model="model.omsKeyOverwrites" dictCode="is_select" :placeholder="$t('请输入主键重复是否覆盖')"/>
+            <j-dict-select-tag type="radio" v-model="model.omsKeyOverwrites" dictCode="is_select" :placeholder="$t('请输入主键重复是否覆盖')"/>
             </a-form-model-item>
           </a-col>
-
+          
           <a-col :span="8">
             <a-form-model-item
               :label="$t('主表名')"
@@ -65,7 +65,7 @@
               <a-input v-model="model.primarySurface" :placeholder="$t('请输入主表名')"></a-input>
             </a-form-model-item>
           </a-col>
-
+          
           <a-col :span="8">
             <a-form-model-item
               :label="$t('子表名')"
@@ -123,7 +123,7 @@ export default {
         sm: { span: 20 }
       },
       model: {
-        omsKeyOverwrites: 1
+        omsKeyOverwrites:1
       },
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
@@ -144,7 +144,7 @@ export default {
               // 下拉选项
               { title: this.$t('主表'), value: '1' },
               { title: this.$t('子表'), value: '2' },
-              { title: this.$t('子表列表KEY'), value: '3' }
+              { title: this.$t('子表列表KEY'), value: '3' },
             ],
             defaultValue: '1',
             width: '200px',
@@ -191,7 +191,7 @@ export default {
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
@@ -209,7 +209,7 @@ export default {
       this.omsOrderdownloadConfigDetailTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map(key => getRefPromise(this, key))
+      let values = this.tableKeys.map(key => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -217,7 +217,7 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.id }
+        let params = { id: this.model.id }
         this.requestSubTableData(
           this.url.omsOrderdownloadConfigDetail.list,
           params,
@@ -225,7 +225,7 @@ export default {
         )
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -244,7 +244,7 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
       return {
         ...main, // 展开
         omsOrderdownloadConfigDetailList: allValues.tablesValue[0].values

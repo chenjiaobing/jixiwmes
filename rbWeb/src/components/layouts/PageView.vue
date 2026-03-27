@@ -9,11 +9,11 @@
 </template>
 
 <script>
-  import PageLayout from '../page/PageLayout.vue'
-  import RouteView from './RouteView.vue'
+  import PageLayout from '../page/PageLayout'
+  import RouteView from './RouteView'
 
   export default {
-    name: 'PageContent',
+    name: "PageContent",
     components: {
       RouteView,
       PageLayout
@@ -52,7 +52,7 @@
           this.description = content.description
           this.linkList = content.linkList
           this.extraImage = content.extraImage
-          this.search = content.search == true
+          this.search = content.search == true ? true : false
           this.tabs = content.tabs
         }
       }
@@ -60,7 +60,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .extra-img {
     margin-top: -60px;
     text-align: center;

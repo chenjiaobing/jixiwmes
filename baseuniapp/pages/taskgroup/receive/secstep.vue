@@ -212,7 +212,7 @@
 						nextTick(() => {
 							registerFocus.value = true;
 						});
-						return;
+
 					}
 				}
 			};
@@ -501,13 +501,13 @@
 									nextTick(() => {
 										registerFocus.value = true;
 									});
-									return;
+
 								} else {
 									SNPFocus.value = false;
 									nextTick(() => {
 										SNPFocus.value = true;
 									});
-									return;
+
 								}
 							}
 						}, 0);
@@ -521,7 +521,7 @@
 						if (res.data.code === 500) {
 							tip.confirm('每箱数量不符，请联系当班管理人员！');
 							music.error();
-							return;
+
 						}
 					}
 				});
@@ -589,13 +589,13 @@
 						nextTick(() => {
 							registerFocus.value = true;
 						});
-						return;
+
 					} else {
 						SNPFocus.value = false;
 						nextTick(() => {
 							SNPFocus.value = true;
 						});
-						return;
+
 					}
 				} else {
 					if (taskItem.imBatchNo == '') {
@@ -613,7 +613,7 @@
 						nextTick(() => {
 							batchNo.value = true;
 						});
-						return;
+
 					}
 				}
 			};

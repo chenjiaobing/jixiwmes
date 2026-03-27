@@ -244,7 +244,7 @@
 				if(itr == -1){
 					this.music.error()
 					uni.showToast({title:"找不到序列号" + e,icon: 'none'})
-					return
+
 				}else{
 					this.music.success()
 					this.XLHlist.push({...obj})

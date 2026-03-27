@@ -15,22 +15,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -47,7 +47,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -60,22 +60,22 @@
           {
             title: this.$t('检验编码'),
             align: 'center',
-            dataIndex: 'checkCode'
+            dataIndex: 'checkCode',
           },
           {
             title: this.$t('不良原因'),
             align: 'center',
-            dataIndex: 'checkName'
+            dataIndex: 'checkName',
           },
           {
             title: this.$t('备注'),
             align: 'center',
-            dataIndex: 'remark'
-          }
+            dataIndex: 'remark',
+          },
         ],
         url: {
-          listByMainId: '/base/baseCheckitem/queryBaseCheckDescByMainId'
-        }
+          listByMainId: '/base/baseCheckitem/queryBaseCheckDescByMainId',
+        },
       }
     },
     watch: {
@@ -102,9 +102,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

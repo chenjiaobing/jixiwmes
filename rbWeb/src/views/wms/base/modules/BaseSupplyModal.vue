@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     switchFullscreen
     @ok="handleOk"
@@ -32,7 +32,7 @@
               />
             </a-form-model-item>
           </a-col>
-          <a-col :span="span" v-if="model.nowType == 'supply'" >
+          <a-col :span="span"  v-if="model.nowType == 'supply'" >
             <a-form-model-item
               :label="$t('主机厂名称')"
               :labelCol="labelCol"
@@ -238,6 +238,7 @@
             </a-form-model-item>
           </a-col>
 
+
           <a-col :span="span">
             <a-form-model-item label="用户ID" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr2">
               <a-input v-model="model.attr2" placeholder="请输入用户ID" disabled ></a-input>
@@ -245,12 +246,12 @@
           </a-col>
           <a-col :span="span">
             <a-form-model-item label="项目编号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr3">
-              <a-input v-model="model.attr3" placeholder="请输入项目编号" disabled></a-input>
+              <a-input v-model="model.attr3" placeholder="请输入项目编号"  disabled></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item label="合同签署验证码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr4">
-              <a-input v-model="model.attr4" placeholder="请输入合同签署验证码" ></a-input>
+              <a-input v-model="model.attr4" placeholder="请输入合同签署验证码"  ></a-input>
             </a-form-model-item>
           </a-col>
 
@@ -274,7 +275,7 @@ export default {
       visible: false,
       model: {
         nowType: 'supply',
-        attr3: '001'
+        attr3: '001',
       },
       span: '6',
       labelCol: {
@@ -290,32 +291,32 @@ export default {
 
       validatorRules: {
       attr1: [
-                    { required: true, message: '请选择!' }
+                    { required: true, message: '请选择!'},
                   ],
         supplyAttr: [
-            { required: true, message: '请输入供应商属性!' }
+            { required: true, message: '请输入供应商属性!'},
           ],
           supplyNo: [
-            { required: true, message: '请输入供应商代码!' },
-            { validator: (rule, value, callback) => validateDuplicateValue('base_supply', 'SUPPLY_NO', value, this.model.id, callback) }
+            { required: true, message: '请输入供应商代码!'},
+            { validator: (rule, value, callback) => validateDuplicateValue('base_supply', 'SUPPLY_NO', value, this.model.id, callback)},
 
           ],
           supplyZhName: [
-            { required: true, message: '请输入供应商名称!' }
+            { required: true, message: '请输入供应商名称!'},
           ],
           contractNo: [
-            { required: true, message: '请输入合同号!' },
-            { validator: (rule, value, callback) => validateDuplicateValue('base_supply', 'contract_NO', value, this.model.id, callback) }
+            { required: true, message: '请输入合同号!'},
+            { validator: (rule, value, callback) => validateDuplicateValue('base_supply', 'contract_NO', value, this.model.id, callback)},
 
           ],
           addr: [
-            { required: true, message: '请输入地址!' }
+            { required: true, message: '请输入地址!'},
           ],
           contacts1: [
-            { required: true, message: '请输入联系人1' }
+            { required: true, message: '请输入联系人1'},
           ],
           phoneNum1: [
-            { required: true, message: '请输入手机1' }
+            { required: true, message: '请输入手机1'},
           ],
         //  landlineNum1: [
         //     { required: true, message: '请输入座机1'},
@@ -330,7 +331,7 @@ export default {
         //     { required: true, message: '请输入座机2'},
         //  ],
           email: [
-            { required: true, message: '请输入邮箱' }
+            { required: true, message: '请输入邮箱'},
           ]
       },
       url: {
@@ -341,7 +342,7 @@ export default {
     }
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {

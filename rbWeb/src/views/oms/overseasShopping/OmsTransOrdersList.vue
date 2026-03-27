@@ -213,10 +213,10 @@
           </template>
           <a-col :xl="4" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
-                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' ) }}
+                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
               </a>
             </span>
@@ -225,25 +225,19 @@
       </a-form>
     </div>
     <!-- 查询区域-END -->
-
+    
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('oms_trans_orders')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('oms_trans_orders')">{{$t('导出')}}</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
-          <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{ $t('删除') }}</a-menu-item>
+          <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{$t('删除')}}</a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px"> 批量操作 <a-icon type="down" /></a-button>
       </a-dropdown>
@@ -252,8 +246,8 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -274,11 +268,11 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -291,18 +285,18 @@
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <a-dropdown>
             <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
             <a-menu slot="overlay">
               <a-menu-item>
-                <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+                <a @click="handleDetail(record)">{{$t('详情')}}</a>
               </a-menu-item>
               <a-menu-item>
                 <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-popconfirm>
               </a-menu-item>
             </a-menu>
@@ -323,8 +317,8 @@
   import '@/assets/less/TableExpand.less'
 
   export default {
-    name: 'OmsTransOrdersList',
-    mixins: [JeecgListMixin],
+    name: "OmsTransOrdersList",
+    mixins:[JeecgListMixin],
     components: {
       OmsTransOrdersModal
     },
@@ -336,293 +330,293 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '订单编号',
-            align: 'center',
+            title:'订单编号',
+            align:"center",
             dataIndex: 'omsOrderCode'
           },
           {
-            title: '电商平台',
-            align: 'center',
+            title:'电商平台',
+            align:"center",
             dataIndex: 'omsCommercePlatform'
           },
           {
-            title: '三方订单号',
-            align: 'center',
+            title:'三方订单号',
+            align:"center",
             dataIndex: 'omsThirdpartyorderCode'
           },
           {
-            title: '订单类型',
-            align: 'center',
+            title:'订单类型',
+            align:"center",
             dataIndex: 'omsOrderType'
           },
           {
-            title: '下单时间',
-            align: 'center',
+            title:'下单时间',
+            align:"center",
             dataIndex: 'omsOrderTime'
           },
           {
-            title: '下载时间',
-            align: 'center',
+            title:'下载时间',
+            align:"center",
             dataIndex: 'omsDownloadTime'
           },
           {
-            title: '处理人账号',
-            align: 'center',
+            title:'处理人账号',
+            align:"center",
             dataIndex: 'omsHandlerAccount'
           },
           {
-            title: '处理人',
-            align: 'center',
+            title:'处理人',
+            align:"center",
             dataIndex: 'omsHandlerName'
           },
           {
-            title: '分派人账号',
-            align: 'center',
+            title:'分派人账号',
+            align:"center",
             dataIndex: 'omsTaskAccount'
           },
           {
-            title: '分派人',
-            align: 'center',
+            title:'分派人',
+            align:"center",
             dataIndex: 'omsTaskName'
           },
           {
-            title: '客户编码',
-            align: 'center',
+            title:'客户编码',
+            align:"center",
             dataIndex: 'omsCustomerCode'
           },
           {
-            title: '供应商名称',
-            align: 'center',
+            title:'供应商名称',
+            align:"center",
             dataIndex: 'omsCustomerName'
           },
           {
-            title: '客户账号',
-            align: 'center',
+            title:'客户账号',
+            align:"center",
             dataIndex: 'omsCustomerAccount'
           },
           {
-            title: '收件人',
-            align: 'center',
+            title:'收件人',
+            align:"center",
             dataIndex: 'omsReceiverName'
           },
           {
-            title: '收件人电话',
-            align: 'center',
+            title:'收件人电话',
+            align:"center",
             dataIndex: 'omsReceiverPhone'
           },
           {
-            title: '收件人详细地址',
-            align: 'center',
+            title:'收件人详细地址',
+            align:"center",
             dataIndex: 'omsReceiverAddr'
           },
           {
-            title: '收货人国家',
-            align: 'center',
+            title:'收货人国家',
+            align:"center",
             dataIndex: 'omsReceiverCountry'
           },
           {
-            title: '收货人省份',
-            align: 'center',
+            title:'收货人省份',
+            align:"center",
             dataIndex: 'omsReceiverProvince'
           },
           {
-            title: '收货人城市',
-            align: 'center',
+            title:'收货人城市',
+            align:"center",
             dataIndex: 'omsReceiverCity'
           },
           {
-            title: '收货人地区',
-            align: 'center',
+            title:'收货人地区',
+            align:"center",
             dataIndex: 'omsReceiverArea'
           },
           {
-            title: '原订单号',
-            align: 'center',
+            title:'原订单号',
+            align:"center",
             dataIndex: 'omsOriginalorderNumber'
           },
           {
-            title: '订单总数',
-            align: 'center',
+            title:'订单总数',
+            align:"center",
             dataIndex: 'omsOrderTotal'
           },
           {
-            title: '订单总额',
-            align: 'center',
+            title:'订单总额',
+            align:"center",
             dataIndex: 'omsOrderAmount'
           },
           {
-            title: '订单状态',
-            align: 'center',
+            title:'订单状态',
+            align:"center",
             dataIndex: 'omsOrderStatus'
           },
           {
-            title: '付款状态',
-            align: 'center',
+            title:'付款状态',
+            align:"center",
             dataIndex: 'omsPaymentStatus'
           },
           {
-            title: '付款金额',
-            align: 'center',
+            title:'付款金额',
+            align:"center",
             dataIndex: 'omsPaymentAmount'
           },
           {
-            title: '退款状态',
-            align: 'center',
+            title:'退款状态',
+            align:"center",
             dataIndex: 'omsRefundStatus'
           },
           {
-            title: '退款金额',
-            align: 'center',
+            title:'退款金额',
+            align:"center",
             dataIndex: 'omsRefundAmount'
           },
           {
-            title: '退货状态',
-            align: 'center',
+            title:'退货状态',
+            align:"center",
             dataIndex: 'omsSalereturnStatus'
           },
           {
-            title: '退货快递单号',
-            align: 'center',
+            title:'退货快递单号',
+            align:"center",
             dataIndex: 'omsSalereturnTrackingNumber'
           },
           {
-            title: '退货快递商',
-            align: 'center',
+            title:'退货快递商',
+            align:"center",
             dataIndex: 'omsSalereturnTrackingName'
           },
           {
-            title: '结算币种',
-            align: 'center',
+            title:'结算币种',
+            align:"center",
             dataIndex: 'omsSettlementCurrency'
           },
           {
-            title: '发货状态',
-            align: 'center',
+            title:'发货状态',
+            align:"center",
             dataIndex: 'omsShipmentsStatus'
           },
           {
-            title: '发货时间',
-            align: 'center',
+            title:'发货时间',
+            align:"center",
             dataIndex: 'omsShipmentsTime'
           },
           {
-            title: '发货人',
-            align: 'center',
+            title:'发货人',
+            align:"center",
             dataIndex: 'omsShipmentsPerson'
           },
           {
-            title: '发货快递单号',
-            align: 'center',
+            title:'发货快递单号',
+            align:"center",
             dataIndex: 'omsShipmentsTrackingNumber'
           },
           {
-            title: '发货快递商',
-            align: 'center',
+            title:'发货快递商',
+            align:"center",
             dataIndex: 'omsShipmentsTrackingName'
           },
           {
-            title: '合单标志',
-            align: 'center',
+            title:'合单标志',
+            align:"center",
             dataIndex: 'omsMergeorderMark'
           },
           {
-            title: '拆单标志',
-            align: 'center',
+            title:'拆单标志',
+            align:"center",
             dataIndex: 'omsApartorderMark'
           },
           {
-            title: '快递备注',
-            align: 'center',
+            title:'快递备注',
+            align:"center",
             dataIndex: 'omsExpressRemark'
           },
           {
-            title: '单据备注',
-            align: 'center',
+            title:'单据备注',
+            align:"center",
             dataIndex: 'omsOrderRemark'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
-            scopedSlots: { customRender: 'action' }
+            align:"center",
+            fixed:"right",
+            width:147,
+            scopedSlots: { customRender: 'action' },
           }
         ],
         url: {
-          list: '/jeeoms/omsTransOrders/list',
-          delete: '/jeeoms/omsTransOrders/delete',
-          deleteBatch: '/jeeoms/omsTransOrders/deleteBatch',
-          exportXlsUrl: '/jeeoms/omsTransOrders/exportXls',
-          importExcelUrl: 'jeeoms/omsTransOrders/importExcel'
-
+          list: "/jeeoms/omsTransOrders/list",
+          delete: "/jeeoms/omsTransOrders/delete",
+          deleteBatch: "/jeeoms/omsTransOrders/deleteBatch",
+          exportXlsUrl: "/jeeoms/omsTransOrders/exportXls",
+          importExcelUrl: "jeeoms/omsTransOrders/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-      this.getSuperFieldList()
+      this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
       }
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-         fieldList.push({ type: 'string', value: 'omsOrderCode', text: '订单编号', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsCommercePlatform', text: '电商平台', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsThirdpartyorderCode', text: '三方订单号', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsOrderType', text: '订单类型', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsOrderTime', text: '下单时间', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsDownloadTime', text: '下载时间', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsHandlerAccount', text: '处理人账号', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsHandlerName', text: '处理人', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsTaskAccount', text: '分派人账号', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsTaskName', text: '分派人', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsCustomerCode', text: '客户编码', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsCustomerName', text: '供应商名称', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsCustomerAccount', text: '客户账号', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsReceiverName', text: '收件人', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsReceiverPhone', text: '收件人电话', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsReceiverAddr', text: '收件人详细地址', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsReceiverCountry', text: '收货人国家', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsReceiverProvince', text: '收货人省份', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsReceiverCity', text: '收货人城市', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsReceiverArea', text: '收货人地区', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsOriginalorderNumber', text: '原订单号', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsOrderTotal', text: '订单总数', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsOrderAmount', text: '订单总额', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsOrderStatus', text: '订单状态', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsPaymentStatus', text: '付款状态', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsPaymentAmount', text: '付款金额', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsRefundStatus', text: '退款状态', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsRefundAmount', text: '退款金额', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsSalereturnStatus', text: '退货状态', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsSalereturnTrackingNumber', text: '退货快递单号', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsSalereturnTrackingName', text: '退货快递商', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsSettlementCurrency', text: '结算币种', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsShipmentsStatus', text: '发货状态', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsShipmentsTime', text: '发货时间', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsShipmentsPerson', text: '发货人', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsShipmentsTrackingNumber', text: '发货快递单号', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsShipmentsTrackingName', text: '发货快递商', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsMergeorderMark', text: '合单标志', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsApartorderMark', text: '拆单标志', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsExpressRemark', text: '快递备注', dictCode: '' })
-         fieldList.push({ type: 'string', value: 'omsOrderRemark', text: '单据备注', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+         fieldList.push({type:'string',value:'omsOrderCode',text:'订单编号',dictCode:''})
+         fieldList.push({type:'string',value:'omsCommercePlatform',text:'电商平台',dictCode:''})
+         fieldList.push({type:'string',value:'omsThirdpartyorderCode',text:'三方订单号',dictCode:''})
+         fieldList.push({type:'string',value:'omsOrderType',text:'订单类型',dictCode:''})
+         fieldList.push({type:'string',value:'omsOrderTime',text:'下单时间',dictCode:''})
+         fieldList.push({type:'string',value:'omsDownloadTime',text:'下载时间',dictCode:''})
+         fieldList.push({type:'string',value:'omsHandlerAccount',text:'处理人账号',dictCode:''})
+         fieldList.push({type:'string',value:'omsHandlerName',text:'处理人',dictCode:''})
+         fieldList.push({type:'string',value:'omsTaskAccount',text:'分派人账号',dictCode:''})
+         fieldList.push({type:'string',value:'omsTaskName',text:'分派人',dictCode:''})
+         fieldList.push({type:'string',value:'omsCustomerCode',text:'客户编码',dictCode:''})
+         fieldList.push({type:'string',value:'omsCustomerName',text:'供应商名称',dictCode:''})
+         fieldList.push({type:'string',value:'omsCustomerAccount',text:'客户账号',dictCode:''})
+         fieldList.push({type:'string',value:'omsReceiverName',text:'收件人',dictCode:''})
+         fieldList.push({type:'string',value:'omsReceiverPhone',text:'收件人电话',dictCode:''})
+         fieldList.push({type:'string',value:'omsReceiverAddr',text:'收件人详细地址',dictCode:''})
+         fieldList.push({type:'string',value:'omsReceiverCountry',text:'收货人国家',dictCode:''})
+         fieldList.push({type:'string',value:'omsReceiverProvince',text:'收货人省份',dictCode:''})
+         fieldList.push({type:'string',value:'omsReceiverCity',text:'收货人城市',dictCode:''})
+         fieldList.push({type:'string',value:'omsReceiverArea',text:'收货人地区',dictCode:''})
+         fieldList.push({type:'string',value:'omsOriginalorderNumber',text:'原订单号',dictCode:''})
+         fieldList.push({type:'string',value:'omsOrderTotal',text:'订单总数',dictCode:''})
+         fieldList.push({type:'string',value:'omsOrderAmount',text:'订单总额',dictCode:''})
+         fieldList.push({type:'string',value:'omsOrderStatus',text:'订单状态',dictCode:''})
+         fieldList.push({type:'string',value:'omsPaymentStatus',text:'付款状态',dictCode:''})
+         fieldList.push({type:'string',value:'omsPaymentAmount',text:'付款金额',dictCode:''})
+         fieldList.push({type:'string',value:'omsRefundStatus',text:'退款状态',dictCode:''})
+         fieldList.push({type:'string',value:'omsRefundAmount',text:'退款金额',dictCode:''})
+         fieldList.push({type:'string',value:'omsSalereturnStatus',text:'退货状态',dictCode:''})
+         fieldList.push({type:'string',value:'omsSalereturnTrackingNumber',text:'退货快递单号',dictCode:''})
+         fieldList.push({type:'string',value:'omsSalereturnTrackingName',text:'退货快递商',dictCode:''})
+         fieldList.push({type:'string',value:'omsSettlementCurrency',text:'结算币种',dictCode:''})
+         fieldList.push({type:'string',value:'omsShipmentsStatus',text:'发货状态',dictCode:''})
+         fieldList.push({type:'string',value:'omsShipmentsTime',text:'发货时间',dictCode:''})
+         fieldList.push({type:'string',value:'omsShipmentsPerson',text:'发货人',dictCode:''})
+         fieldList.push({type:'string',value:'omsShipmentsTrackingNumber',text:'发货快递单号',dictCode:''})
+         fieldList.push({type:'string',value:'omsShipmentsTrackingName',text:'发货快递商',dictCode:''})
+         fieldList.push({type:'string',value:'omsMergeorderMark',text:'合单标志',dictCode:''})
+         fieldList.push({type:'string',value:'omsApartorderMark',text:'拆单标志',dictCode:''})
+         fieldList.push({type:'string',value:'omsExpressRemark',text:'快递备注',dictCode:''})
+         fieldList.push({type:'string',value:'omsOrderRemark',text:'单据备注',dictCode:''})
         this.superFieldList = fieldList
       }
     }

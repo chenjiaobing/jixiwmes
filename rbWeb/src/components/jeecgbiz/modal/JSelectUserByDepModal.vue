@@ -2,7 +2,7 @@
   <j-modal
     :maskClosable="false"
     :width="modalWidth"
-    :open="visible"
+    :visible="visible"
     :title="title"
     switchFullscreen
     @ok="handleSubmit"
@@ -28,14 +28,14 @@
       </a-col>
       <a-col :md="18" :sm="24">
         <a-card :bordered="false">
-          {{ $t('用户账号') }}:
+          {{$t('用户账号')}}:
           <a-input-search
             :style="{width:'150px',marginBottom:'15px'}"
             :placeholder="$t('请输入账号')"
             v-model="queryParam.username"
             @search="onSearch"
           ></a-input-search>
-          <a-button @click="searchReset(1)" style="margin-left: 20px" icon="redo">{{ $t('重置') }}</a-button>
+          <a-button @click="searchReset(1)" style="margin-left: 20px" icon="redo">{{$t('重置')}}</a-button>
           <!--用户列表-->
           <a-table
             ref="table"
@@ -156,18 +156,18 @@ export default {
     initUserNames() {
       if (this.userIds) {
         // 这里最后加一个 , 的原因是因为无论如何都要使用 in 查询，防止后台进行了模糊匹配，导致查询结果不准确
-        const values = this.userIds.split(',') + ','
+        let values = this.userIds.split(',') + ','
         getUserList({
           username: values,
           pageNo: 1,
           pageSize: values.length
         }).then(res => {
           if (res.success) {
-            const selectedRowKeys = []
-            const realNames = []
+            let selectedRowKeys = []
+            let realNames = []
             res.result.records.forEach(user => {
-              realNames.push(user.realname)
-              selectedRowKeys.push(user.id)
+              realNames.push(user['realname'])
+              selectedRowKeys.push(user['id'])
             })
             this.selectedRowKeys = selectedRowKeys
             this.$emit('initComp', realNames.join(','))
@@ -186,7 +186,7 @@ export default {
         await this.initQueryUserByDepId(this.selectedDepIds)
       } else {
         this.loading = true
-        const params = this.getQueryParams() // 查询条件
+        let params = this.getQueryParams() //查询条件
         await getUserList(params)
           .then(res => {
             if (res.success) {
@@ -201,7 +201,7 @@ export default {
     },
     // 触发屏幕自适应
     resetScreenSize() {
-      const screenWidth = document.body.clientWidth
+      let screenWidth = document.body.clientWidth
       if (screenWidth < 500) {
         this.scrollTrigger = { x: 800 }
       } else {
@@ -216,7 +216,7 @@ export default {
       this.form.resetFields()
     },
     getQueryParams() {
-      const param = Object.assign({}, this.queryParam, this.isorter)
+      let param = Object.assign({}, this.queryParam, this.isorter)
       param.field = this.getQueryField()
       param.pageNo = this.ipagination.current
       param.pageSize = this.ipagination.pageSize
@@ -230,7 +230,7 @@ export default {
       return str
     },
     searchReset(num) {
-      const that = this
+      let that = this
       if (num !== 0) {
         that.queryParam = {}
         that.loadData(1)
@@ -244,24 +244,24 @@ export default {
       this.visible = false
     },
     handleTableChange(pagination, filters, sorter) {
-      // TODO 筛选
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order === 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' === sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       this.loadData()
     },
     handleSubmit() {
-      const that = this
+      let that = this
       this.getSelectUserRows()
       that.$emit('ok', that.selectUserRows, that.selectUserIds)
       that.searchReset(0)
       that.close()
     },
-    // 获取选择用户信息
+    //获取选择用户信息
     getSelectUserRows(rowId) {
-      const dataSource = this.dataSource
+      let dataSource = this.dataSource
       let userIds = ''
       this.selectUserRows = []
       for (let i = 0, len = dataSource.length; i < len; i++) {

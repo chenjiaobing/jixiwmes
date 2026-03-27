@@ -104,7 +104,7 @@
 			async openSettings() {
 				if (this.networkType == "none") {
 					this.openSystemSettings();
-					return;
+
 				}
 			},
 			openAppSettings() {

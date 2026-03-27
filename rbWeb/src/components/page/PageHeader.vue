@@ -40,63 +40,67 @@
   </div>
 </template>
 
-<script setup>
-  import { ref, computed, watch, onMounted } from 'vue'
-  import { useRoute } from 'vue-router'
+<script>
+  import Breadcrumb from '@/components/tools/Breadcrumb'
 
-  // 定义属性
-  const props = defineProps({
-    title: {
-      type: String,
-      default: '',
-      required: false
+  export default {
+    name: "PageHeader",
+    components: {
+      "s-breadcrumb": Breadcrumb
     },
-    breadcrumb: {
-      type: Array,
-      default: null,
-      required: false
+    props: {
+      title: {
+        type: String,
+        default: '',
+        required: false
+      },
+      breadcrumb: {
+        type: Array,
+        default: null,
+        required: false
+      },
+      logo: {
+        type: String,
+        default: '',
+        required: false
+      },
+      avatar: {
+        type: String,
+        default: '',
+        required: false
+      }
     },
-    logo: {
-      type: String,
-      default: '',
-      required: false
+    data() {
+      return {
+        name: '',
+        breadList: [],
+      }
     },
-    avatar: {
-      type: String,
-      default: '',
-      required: false
+    created() {
+      this.getBreadcrumb()
+    },
+    methods: {
+      getBreadcrumb() {
+
+        this.breadList = []
+        // this.breadList.push({name: 'index', path: '/dashboard/', meta: {title: '首页'}})
+
+        this.name = this.$route.name
+        this.$route.matched.forEach((item) => {
+          // item.name !== 'index' && this.breadList.push(item)
+          this.breadList.push(item)
+        })
+      }
+    },
+    watch: {
+      $route() {
+        this.getBreadcrumb()
+      }
     }
-  })
-
-  // 获取route实例
-  const route = useRoute()
-
-  // 使用ref创建响应式数据
-  const name = ref('')
-  const breadList = ref([])
-
-  // 方法定义
-  const getBreadcrumb = () => {
-    breadList.value = []
-    
-    name.value = route.name
-    route.matched.forEach((item) => {
-      breadList.value.push(item)
-    })
   }
-
-  // 生命周期钩子
-  onMounted(() => {
-    getBreadcrumb()
-  })
-
-  // 监听route变化
-  watch(() => route.path, () => {
-    getBreadcrumb()
-  })
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 
   .page-header {
     background: #fff;

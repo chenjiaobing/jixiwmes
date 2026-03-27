@@ -10,7 +10,6 @@ import com.base.common.aspect.annotation.AutoLog;
 import com.base.common.aspect.annotation.PermissionData;
 import com.base.common.system.query.QueryGenerator;
 import com.base.common.util.DateUtils;
-import com.base.modules.wms.busi.entity.BusiIm;
 import com.base.modules.wms.busi.service.IBusiTaskImHisService;
 import com.base.modules.wms.busi.vo.ReportParamsVo;
 import com.base.modules.wms.busi.vo.ShujuReportVo;
@@ -51,7 +50,7 @@ public class ReportApi<T> {
     @GetMapping(value = "/shujulist")
     @PermissionData(pageComponent="wms/datareport/DataReportNaruList")
     public Result<?> shujulist(ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);
@@ -83,7 +82,7 @@ public class ReportApi<T> {
     @RequestMapping(value = "/shujuExport")
     @PermissionData(pageComponent="wms/datareport/DataReportNaruList")
     public ModelAndView shujuExport(@RequestBody ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);
@@ -163,7 +162,7 @@ public class ReportApi<T> {
     @GetMapping(value = "/shujuzongbiaolist")
     @PermissionData(pageComponent="wms/repo/ReportTotalList")
     public Result<?> shujuzongbiaolist(ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);
@@ -196,7 +195,7 @@ public class ReportApi<T> {
     @GetMapping(value = "/shujuzongbiaolist2")
     @PermissionData(pageComponent="wms/repo/ReportTotalList")
     public Result<?> shujuzongbiaolist2(ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);
@@ -228,7 +227,7 @@ public class ReportApi<T> {
     @RequestMapping(value = "/shujuzongbiaoExport")
     @PermissionData(pageComponent="wms/repo/ReportTotalList")
     public ModelAndView shujuzongbiaoExport(@RequestBody ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);
@@ -276,7 +275,7 @@ public class ReportApi<T> {
     @RequestMapping(value = "/shujuzongbiaoExport2")
     @PermissionData(pageComponent="wms/repo/ReportTotalList")
     public ModelAndView shujuzongbiaoExport2(@RequestBody ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);
@@ -355,7 +354,7 @@ public class ReportApi<T> {
     @GetMapping(value = "/shujuzongbiaolist1")
     @PermissionData(pageComponent="wms/repo/ReportTotalList")
     public ResponseEntity<?> shujuzongbiaolist1(ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);
@@ -393,7 +392,7 @@ public class ReportApi<T> {
     @GetMapping(value = "/zuoyeguochenglist")
     @PermissionData(pageComponent="wms/repo/ReportjihuaList")
     public Result<?> zuoyeguochenglist(ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);
@@ -428,7 +427,7 @@ public class ReportApi<T> {
     @RequestMapping(value = "/zuoyeguochengExport")
     @PermissionData(pageComponent="wms/repo/ReportjihuaList")
     public ModelAndView zuoyeguochengExport(@RequestBody ReportParamsVo reportParamsVo) throws Exception {
-        String auth = QueryGenerator.installAuthJdbc(BusiIm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***"+auth);
         if(reportParamsVo.getPageNo()==null){
             reportParamsVo.setPageNo(1);

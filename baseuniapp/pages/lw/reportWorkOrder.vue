@@ -257,7 +257,7 @@
 				console.log(123123)
 				if (this.params.pageNo >= this.allNum) {
 					this.status = "noMore"
-					return
+
 				} else {
 					this.status = "loading"
 				}

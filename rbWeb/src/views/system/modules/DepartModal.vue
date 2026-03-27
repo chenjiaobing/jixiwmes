@@ -3,7 +3,7 @@
     :title="title"
     :width="800"
     :ok="false"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     :okButtonProps="{ props: {disabled: disableSubmit} }"
     @ok="handleOk"
@@ -47,7 +47,7 @@
               v-decorator="['orgCategory',validatorRules.orgCategory]"
               placeholder="请选择机构类型"
             >
-              <a-radio value="1">{{ $t('公司') }}</a-radio>
+              <a-radio value="1">{{$t('公司')}}</a-radio>
             </a-radio-group>
           </template>
           <template v-else>
@@ -55,8 +55,8 @@
               v-decorator="['orgCategory',validatorRules.orgCategory]"
               placeholder="请选择机构类型"
             >
-              <a-radio value="2">{{ $t('部门') }}</a-radio>
-              <a-radio value="3">{{ $t('岗位') }}</a-radio>
+              <a-radio value="2">{{$t('部门')}}</a-radio>
+              <a-radio value="3">{{$t('岗位')}}</a-radio>
             </a-radio-group>
           </template>
         </a-form-item>
@@ -127,12 +127,12 @@ export default {
   created() {},
   methods: {
     loadTreeData() {
-      const that = this
+      var that = this
       queryIdTree().then(res => {
         if (res.success) {
           that.departTree = []
           for (let i = 0; i < res.result.length; i++) {
-            const temp = res.result[i]
+            let temp = res.result[i]
             that.departTree.push(temp)
           }
         }
@@ -192,8 +192,8 @@ export default {
       this.form.validateFields((err, values) => {
         if (!err) {
           that.confirmLoading = true
-          const formData = Object.assign(this.model, values)
-          // 时间格式化
+          let formData = Object.assign(this.model, values)
+          //时间格式化
           console.log(formData)
           httpAction(this.url.add, formData, 'post')
             .then(res => {

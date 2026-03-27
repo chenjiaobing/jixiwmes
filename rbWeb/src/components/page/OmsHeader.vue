@@ -16,7 +16,7 @@
           v-for="(site,index) in searchMenuOptions"
           :key="index"
           :value="site.id"
-        >{{ site.meta.title }}</a-select-option>
+        >{{site.meta.title}}</a-select-option>
       </a-select>
     </div>
     <div class="header_right">
@@ -57,28 +57,28 @@
           <a-menu-item key="3" @click="systemSetting">
             <a-icon type="tool" />
             <!-- <span>系统设置</span> -->
-            <span>{{ $t('setting') }}</span>
+            <span>{{$t('setting')}}</span>
           </a-menu-item>
           <a-menu-item key="4" @click="updatePassword">
             <a-icon type="setting" />
             <!-- <span>密码修改</span> -->
-            <span>{{ $t('changePassword') }}</span>
+            <span>{{$t('changePassword')}}</span>
           </a-menu-item>
           <a-menu-item key="5" @click="updateCurrentDepart">
             <a-icon type="cluster" />
             <!-- <span>切换部门</span> -->
-            <span>{{ $t('switchDepart') }}</span>
+            <span>{{$t('switchDepart')}}</span>
           </a-menu-item>
           <a-menu-item key="6" @click="clearCache">
             <a-icon type="sync" />
             <!-- <span>清理缓存</span> -->
-            <span>{{ $t('clean') }}</span>
+            <span>{{$t('clean')}}</span>
           </a-menu-item>
           <a-menu-item key="7">
-            <a href="javascript:;" @click="handleLogout">
+            <a href="javascript:" @click="handleLogout">
               <a-icon type="logout" />
               <!-- <span>退出登录</span> -->
-              <span>{{ $t('login-out') }}</span>
+              <span>{{$t('login-out')}}</span>
             </a>
           </a-menu-item>
         </a-menu>
@@ -90,182 +90,187 @@
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted, onBeforeMount, computed } from 'vue'
-import { useRouter } from 'vue-router'
-import { message, Modal } from 'ant-design-vue'
-import UserPassword from '../tools/UserPassword.vue'
-import HeaderNotice from '../tools/HeaderNotice.vue'
-import UserMenu from '../tools/UserMenu.vue'
-import SettingDrawer from '@/components/setting/SettingDrawer.vue'
-import SMenu from '../menu/index.js'
-import Logo from '../tools/Logo.vue'
-import DepartSelect from '../tools/DepartSelect.vue'
+<script>
+import UserMenu from '../tools/UserMenu'
+import HeaderNotice from '../tools/HeaderNotice'
+import UserPassword from '../tools/UserPassword'
+import SettingDrawer from "@/components/setting/SettingDrawer";
+import SMenu from '../menu/'
+import Logo from '../tools/Logo'
+import { mapActions, mapGetters, mapState } from 'vuex'
+import DepartSelect from '../tools/DepartSelect'
 import { getFileAccessHttpUrl, getAction } from '@/api/manage'
-import { useUserStore } from '@/stores/user'
-import { usePermissionStore } from '@/stores/permission'
+import { mixin } from '@/utils/mixin.js'
+import { initDictOptions } from '@comp/dict/JDictSelectUtil'
 
-// 获取store实例
-const userStore = useUserStore()
-const permissionStore = usePermissionStore()
-
-// 获取路由实例
-const router = useRouter()
-
-// 定义组件引用
-const userPassword = ref(null)
-const departSelect = ref(null)
-const settingDrawer = ref(null)
-
-// 定义属性
-const props = defineProps({
-  menus: {
-    type: Array,
-    required: true
+export default {
+  name: 'GlobalHeader',
+  components: {
+    DepartSelect,
+    HeaderNotice,
+    UserPassword,
+    SettingDrawer,
+    UserMenu,
+    SMenu,
+    Logo
   },
-  theme: {
-    type: String,
-    required: false,
-    default: 'dark'
-  },
-  collapsed: {
-    type: Boolean,
-    required: false,
-    default: false
-  },
-  device: {
-    type: String,
-    required: false,
-    default: 'desktop'
-  }
-})
-
-// 定义响应式变量
-const searchMenuOptions = ref([])
-const BDTurl = ref('')
-const dowFlag = ref(false)
-const dowFlagImg = ref('')
-
-// 计算属性
-const permissionMenuList = computed(() => userStore.permissionList)
-
-// 方法定义
-const init = () => {
-  getAction(`/sys/dict/getDictText/${'version_info'}/${'path'}`).then(res => {
-    console.log(res.result, '----')
-    dowFlagImg.value = res.result
-  })
-}
-
-const mouseenteDow = () => {
-  dowFlag.value = true
-}
-
-const mouseleaveDow = () => {
-  dowFlag.value = false
-}
-
-const getAvatar = () => {
-  return getFileAccessHttpUrl(userStore.avatar)
-}
-
-const filterOption = (input, option) => {
-  return option.label.toLowerCase().indexOf(input.toLowerCase()) >= 0
-}
-
-const searchMethods = (value) => {
-  const route = searchMenuOptions.value.filter(item => item.id === value)[0]
-  if (route && (route.meta.internalOrExternal === true || route.component.includes('layouts/IframePageView'))) {
-    window.open(route.meta.url, '_blank')
-  } else if (route) {
-    router.push({ path: route.path })
-  }
-}
-
-const searchMenus = (arr, menus) => {
-  for (const i of menus) {
-    if (!i.hidden && i.component !== 'layouts/RouteView') {
-      arr.push(i)
+  mixins: [mixin],
+  props: {
+    menus: {
+      type: Array,
+      required: true
+    },
+    theme: {
+      type: String,
+      required: false,
+      default: 'dark'
+    },
+    collapsed: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    device: {
+      type: String,
+      required: false,
+      default: 'desktop'
     }
-    if (i.children && i.children.length > 0) {
-      searchMenus(arr, i.children)
+  },
+  data() {
+    return {
+      searchMenuOptions: [],
+      searchMenuComp: 'span',
+      searchMenuVisible: false,
+      BDTurl: '',
+      dowFlag: false,
+      dowFlagImg:"",
     }
-  }
-}
-
-const handleLogout = () => {
-  Modal.confirm({
-    title: '退出登录',
-    content: '真的要注销登录吗？',
-    onOk() {
-      return userStore.Logout({})
-        .then(() => {
-          router.push({ path: '/user/login' })
+  },
+  watch: {},
+  computed: {
+    ...mapState({
+      // 后台菜单
+      permissionMenuList: state => state.user.permissionList
+    })
+  },
+  created() {
+    let lists = []
+    this.searchMenus(lists, this.permissionMenuList)
+    this.searchMenuOptions = [...lists]
+  },
+  mounted() {
+    this.init()
+    console.log(1232222222222222222222222222222)
+    if (process.env.VUE_APP_SSO == 'true') {
+      let depart = this.userInfo().orgCode
+      if (!depart) {
+        this.updateCurrentDepart()
+      }
+    }
+  },
+  methods: {
+    ...mapActions(['Logout']),
+    ...mapGetters(['nickname', 'avatar', 'userInfo']),
+    init() {
+      getAction(`/sys/dict/getDictText/${'version_info'}/${'path'}`).then(res=>{
+        console.log(res.result,'----');
+        this.dowFlagImg = res.result
+      })
+    },
+    mouseenteDow() {
+      // console.log('鼠标移入了')
+      this.dowFlag = true
+    },
+    mouseleaveDow() {
+      // console.log('鼠标移出了')
+      this.dowFlag = false
+    },
+    getAvatar() {
+      return getFileAccessHttpUrl(this.avatar())
+    },
+    filterOption(input, option) {
+      return option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+    },
+    searchMethods(value) {
+      let route = this.searchMenuOptions.filter(item => item.id === value)[0]
+      if (route.meta.internalOrExternal === true || route.component.includes('layouts/IframePageView')) {
+        window.open(route.meta.url, '_blank')
+      } else {
+        this.$router.push({ path: route.path })
+      }
+    },
+    searchMenus(arr, menus) {
+      for (let i of menus) {
+        if (!i.hidden && 'layouts/RouteView' !== i.component) {
+          arr.push(i)
+        }
+        if (i.children && i.children.length > 0) {
+          this.searchMenus(arr, i.children)
+        }
+      }
+    },
+    handleLogout() {
+      const that = this
+      this.$confirm({
+        // title: '提示',
+        title: this.$t('login-out-title'),
+        // content: '真的要注销登录吗 ?',
+        content: this.$t('login-out-message') + '?',
+        onOk() {
+          return that
+            .Logout({})
+            .then(() => {
+              // update-begin author:wangshuai date:20200601 for: 退出登录跳转登录页面
+              that.$router.push({ path: '/user/login' })
+              // update-end author:wangshuai date:20200601 for: 退出登录跳转登录页面
+              //window.location.reload()
+            })
+            .catch(err => {
+              that.$message.error({
+                title: '错误',
+                description: err.message
+              })
+            })
+        },
+        onCancel() {}
+      })
+    },
+    clearCache() {
+      getAction('sys/dict/refleshCache')
+        .then(res => {
+          if (res.success) {
+            //重新加载缓存
+            getAction('sys/dict/queryAllDictItems').then(res => {
+              if (res.success) {
+                Vue.ls.remove(UI_CACHE_DB_DICT_DATA)
+                Vue.ls.set(UI_CACHE_DB_DICT_DATA, res.result, 7 * 24 * 60 * 60 * 1000)
+              }
+            })
+            // this.$message.success("刷新缓存完成！");
+            this.$message.success(this.$t('cache-success') + '!')
+          }
         })
-        .catch(err => {
-          message.error({
-            title: '错误',
-            description: err.message
-          })
+        .catch(e => {
+          // this.$message.warn("刷新缓存失败！");
+          this.$message.warn(this.$t('cache-fail') + '!')
+          console.log('刷新失败', e)
         })
     },
-    onCancel() {}
-  })
-}
-
-const clearCache = () => {
-  // 简化实现，移除Vuex相关的缓存处理
-  getAction('sys/dict/refleshCache')
-    .then(res => {
-      if (res.success) {
-        message.success('刷新缓存完成！')
-      }
-    })
-    .catch(e => {
-      message.warn('刷新缓存失败！')
-      console.log('刷新失败', e)
-    })
-}
-
-const updatePassword = () => {
-  const username = userStore.info.username
-  if (userPassword.value) {
-    userPassword.value.show(username)
+    updatePassword(){
+        let username = this.userInfo().username
+        this.$refs.userPassword.show(username)
+    },
+    updateCurrentDepart() {
+      this.$refs.departSelect.show()
+    },
+    systemSetting(){
+      this.$refs.settingDrawer.showDrawer()
+    },
   }
 }
-
-const updateCurrentDepart = () => {
-  if (departSelect.value) {
-    departSelect.value.show()
-  }
-}
-
-const systemSetting = () => {
-  if (settingDrawer.value) {
-    settingDrawer.value.showDrawer()
-  }
-}
-
-// 生命周期钩子
-onBeforeMount(() => {
-  const lists = []
-  searchMenus(lists, permissionMenuList.value)
-  searchMenuOptions.value = [...lists]
-})
-
-onMounted(() => {
-  init()
-  console.log(1232222222222222222222222222222)
-  if (import.meta.env.VITE_SSO == 'true') {
-    const depart = userStore.info.orgCode
-    if (!depart) {
-      updateCurrentDepart()
-    }
-  }
-})
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .header {
   width: 100%;
   height: 100%;

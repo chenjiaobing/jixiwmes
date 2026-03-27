@@ -1,9 +1,8 @@
 package com.base.modules.demo.test.controller;
 
-import java.util.Arrays;
-
-import javax.servlet.http.HttpServletRequest;
-
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.base.common.api.vo.Result;
 import com.base.common.system.query.QueryGenerator;
 import com.base.modules.demo.test.entity.BaseOrderCustomer;
@@ -13,22 +12,13 @@ import com.base.modules.demo.test.service.IBaseOrderCustomerService;
 import com.base.modules.demo.test.service.IBaseOrderMainService;
 import com.base.modules.demo.test.service.IBaseOrderTicketService;
 import com.base.modules.demo.test.vo.BaseOrderMainPage;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-
-import lombok.extern.slf4j.Slf4j;
+import javax.servlet.http.HttpServletRequest;
+import java.util.Arrays;
 
 /**
  * @Description: 一对多示例（ERP TAB风格）
@@ -65,7 +55,7 @@ public class BaseOrderTabMainController {
         QueryWrapper<BaseOrderMain> queryWrapper = QueryGenerator.initQueryWrapper(baseOrderMain, req.getParameterMap());
         Page<BaseOrderMain> page = new Page<BaseOrderMain>(pageNo, pageSize);
         IPage<BaseOrderMain> pageList = baseOrderMainService.page(page, queryWrapper);
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
     /**
@@ -129,7 +119,7 @@ public class BaseOrderTabMainController {
     @GetMapping(value = "/queryById")
     public Result<?> queryById(@RequestParam(name = "id", required = true) String id) {
         BaseOrderMain baseOrderMain = baseOrderMainService.getById(id);
-        return Result.ok(baseOrderMain);
+        return Result.ok(String.valueOf(baseOrderMain));
     }
 
 
@@ -147,7 +137,7 @@ public class BaseOrderTabMainController {
         QueryWrapper<BaseOrderCustomer> queryWrapper = QueryGenerator.initQueryWrapper(baseOrderCustomer, req.getParameterMap());
         Page<BaseOrderCustomer> page = new Page<BaseOrderCustomer>(pageNo, pageSize);
         IPage<BaseOrderCustomer> pageList = baseOrderCustomerService.page(page, queryWrapper);
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
     /**
@@ -164,7 +154,7 @@ public class BaseOrderTabMainController {
         QueryWrapper<BaseOrderTicket> queryWrapper = QueryGenerator.initQueryWrapper(baseOrderTicket, req.getParameterMap());
         Page<BaseOrderTicket> page = new Page<BaseOrderTicket>(pageNo, pageSize);
         IPage<BaseOrderTicket> pageList = baseOrderTicketService.page(page, queryWrapper);
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
     /**

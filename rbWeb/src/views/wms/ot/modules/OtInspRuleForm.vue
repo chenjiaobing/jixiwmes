@@ -15,7 +15,7 @@
                 code="base_device"
                 :multi="false"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span" >
@@ -26,7 +26,7 @@
           <a-col :span="span" >
             <a-form-model-item :label="$t('点检规则')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="macInspRule">
               <!-- <a-input v-model="model.macInspRule" :placeholder="$t('请输入点检规则')" ></a-input> -->
-              <j-dict-select-tag type="list" v-model="model.macInspRule" dictCode="insp_rule" :placeholder="$t('请选择点检规则')" />
+               <j-dict-select-tag type="list" v-model="model.macInspRule"  dictCode="insp_rule" :placeholder="$t('请选择点检规则')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="span" >
@@ -52,7 +52,7 @@
         </a-row>
       </a-form-model>
     </j-form-container>
-    <!-- 子表单区域 -->
+      <!-- 子表单区域 -->
     <a-tabs v-model="activeKey" @change="handleChangeTabs">
       <a-tab-pane :tab="$t('点检项目')" :key="refKeys[0]" :forceRender="true">
         <j-editable-table
@@ -74,7 +74,7 @@
 <script>
 
   import { getAction } from '@/api/manage'
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
 
@@ -85,40 +85,40 @@
     },
     data() {
       return {
-        span: 12,
+        span:12,
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 3 }
+          sm: { span: 3 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 20 }
+          sm: { span: 20 },
         },
-        model: {
+        model:{
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
         validatorRules: {
            macNo: [
-              { required: true, message: '请输入设备编号!' }
+              { required: true, message: '请输入设备编号!'},
            ],
            macName: [
-              { required: true, message: '请输入设备名称!' }
+              { required: true, message: '请输入设备名称!'},
            ],
            macInspRule: [
-              { required: true, message: '请输入点检规则!' }
-           ]
+              { required: true, message: '请输入点检规则!'},
+           ],
         },
-        refKeys: ['otInspRuleSon'],
-        tableKeys: ['otInspRuleSon'],
+        refKeys: ['otInspRuleSon', ],
+        tableKeys:['otInspRuleSon', ],
         activeKey: 'otInspRuleSon',
         // 点检项目
         otInspRuleSonTable: {
@@ -137,44 +137,44 @@
               title: this.$t('点检项目编号'),
               key: 'routItemNo',
               type: FormTypes.popup,
-              popupCode: 'ot_mac_oper_item',
-              destFields: 'routItemNo,routItem',
-              orgFields: 'item_type_no,item_type_name',
-              width: '200px',
+              popupCode:"ot_mac_oper_item",
+              destFields:"routItemNo,routItem",
+              orgFields:"item_type_no,item_type_name",
+              width:"200px",
               placeholder: this.$t('请输入点检项目编号'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('点检项目'),
               key: 'routItem',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入点检项目'),
-              defaultValue: '',
-              disabled: true
+              defaultValue:'',
+              disabled:true
             },
             {
               title: this.$t('备注'),
               key: 'remark',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入备注'),
-              defaultValue: ''
-            }
+              defaultValue:'',
+            },
           ]
         },
         url: {
-          add: '/ot/otInspRule/add',
-          edit: '/ot/otInspRule/edit',
-          queryById: '/ot/otInspRule/queryById',
+          add: "/ot/otInspRule/add",
+          edit: "/ot/otInspRule/edit",
+          queryById: "/ot/otInspRule/queryById",
           otInspRuleSon: {
             list: '/ot/otInspRule/queryOtInspRuleSonByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -182,21 +182,21 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-      addBefore() {
-        this.otInspRuleSonTable.dataSource = []
+      addBefore(){
+        this.otInspRuleSonTable.dataSource=[]
       },
-      goodsChange(item) {
-        console.log(item, '我变了')
+      goodsChange(item){
+        console.log(item,'我变了')
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -205,13 +205,13 @@
         })
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.id }
+          let params = { id: this.model.id }
           this.requestSubTableData(this.url.otInspRuleSon.list, params, this.otInspRuleSonTable)
         }
       },
-      // 校验所有一对一子表表单
-      validateSubForm(allValues) {
-          return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+      validateSubForm(allValues){
+          return new Promise((resolve,reject)=>{
             Promise.all([
             ]).then(() => {
               resolve(allValues)
@@ -227,18 +227,18 @@
       },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
         return {
           ...main, // 展开
-          otInspRuleSonList: allValues.tablesValue[0].values
+          otInspRuleSonList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
       },
-      popupCallback(value, row) {
-        this.model = Object.assign(this.model, row)
-     }
+      popupCallback(value,row){
+        this.model = Object.assign(this.model, row);
+     },
 
     }
   }

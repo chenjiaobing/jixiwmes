@@ -22,7 +22,7 @@
       </div>
     </div> -->
     <a-form layout="inline">
-      <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('仓库')">
+      <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol"  :label="$t('仓库')">
         <j-search-select-tag v-model="queryParam.cangku" dict="conf_wh,wh_name,wh_no" style="width: 120px; height: 30px;" />
       </a-form-item>
       <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('仓位')">
@@ -39,12 +39,12 @@
       </a-form-item>
       <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol">
         <div style="display: flex;">
-          <a-button @click="chaxun('0')" style="margin-left: 10px">{{ $t('正向排列查询') }}</a-button>
-          <a-button @click="chaxun('1')" style="margin-left: 10px">{{ $t('反向排列查询') }}</a-button>
-          <a-button @click="open()" style="margin-left: 10px">{{ $t('3D仓位图') }}</a-button>
+          <a-button @click="chaxun('0')" style="margin-left: 10px">{{$t('正向排列查询')}}</a-button>
+          <a-button @click="chaxun('1')" style="margin-left: 10px">{{$t('反向排列查询')}}</a-button>
+          <a-button @click="open()" style="margin-left: 10px">{{$t('3D仓位图')}}</a-button>
         </div>
       </a-form-item>
-    </a-form>
+      </a-form>
     <div id="bottom" style="margin-top:10px;border:2px"></div>
   </div>
 </template>
@@ -57,63 +57,63 @@ export default {
   data() {
     return {
       cangku: '',
-      queryParam: {
-        cengshu: 1,
-        hangshu: 42,
-        lieshu: 34
+      queryParam:{
+        cengshu:1,
+        hangshu:42,
+        lieshu:34
       },
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 10 }
+        sm: { span: 10 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 14 }
-      }
+        sm: { span: 14 },
+      },
     }
   },
-  components: {
+  components:{
   },
   created() {
     // this.getSuperFieldList();
   },
   mounted() {
-    const that = this
+    let that = this
     $(document).ready(() => {
       // that.chaxun()
     })
     window.addtab = this.addtab
   },
   methods: {
-    open() {
-      if (!this.queryParam.cangku) {
+    open(){
+      if(!this.queryParam.cangku){
         return this.$message.error(this.$t('请选择仓库'))
       }
-      const newpage = this.$router.resolve({
+      let newpage = this.$router.resolve({
         name: 'modeling',
-        query: {
-          cangku: this.queryParam.cangku
+        query:{
+          cangku:this.queryParam.cangku
         }
       })
-      window.open(newpage.href, '_blank')
+      window.open(newpage.href, '_blank');
     },
     addtab(name) {
-      const str = name.replace('|', '\n')
+      var str = name.replace('|', '\n')
       alert(str)
     },
     print(id) {
       if (begindate == '' || enddate == '') {
         alert(this.$t('开始或者结束日期不能为空'))
       } else {
-        const url = 'mvCusCostController.do?doPrint&id=' + id + '&begindate=' + begindate + '&enddate=' + enddate
+        var url = 'mvCusCostController.do?doPrint&id=' + id + '&begindate=' + begindate + '&enddate=' + enddate
         window.open(url)
       }
     },
     chaxun(type) {
-      const taht = this
+      let taht = this
       // var cangku
-      let chuwei
-      let des
+      var chuwei
+      var des
       // cangku = $('input[name="cangku"]').val()
       // chuwei = $('input[name="chuwei"]').val()
       // var hangshu = $('input[name="hangshu"]').val() * 1
@@ -134,15 +134,15 @@ export default {
       //   (hangshu ? hangshu : '') +
       //   '&type=' +
       //   (type ? type : '')
-      getAction('/base/baseBin/getKwPicData', this.queryParam).then(res => {
+      getAction('/base/baseBin/getKwPicData',this.queryParam).then(res=>{
         if (res.success) {
-          const messageList = res.result.dataList
+          var messageList = res.result.dataList
 
-          let messageContent = ''
-          const tincount = 0
+          var messageContent = ''
+          var tincount = 0
           if (messageList.length > 0) {
-            const num = this.queryParam.hangshu * this.queryParam.lieshu + 1 // 行数乘以列数  计算一共有多少格子
-            const obj = {
+            let num = this.queryParam.hangshu * this.queryParam.lieshu + 1 // 行数乘以列数  计算一共有多少格子
+            let obj = {
               bin_store: '',
               binid: '',
               colour: 'white',
@@ -152,8 +152,8 @@ export default {
               ynode: '',
               znode: ''
             } // 创建一个空数字 用于填充空格子(因为空格子后台不返回 前端循环渲染需要填充数据)
-            const list = [] // 创建数组填充所有格子
-            // 循环填充数组
+            let list = [] // 创建数组填充所有格子
+            //循环填充数组
             for (let s = 0; s < num; s++) {
               list.push(obj)
             }
@@ -164,16 +164,16 @@ export default {
                 list[(messageList[o].ynode * 1 - 1) * this.queryParam.hangshu * 1 + messageList[o].xnode * 1] = messageList[o]
               }
             }
-            // 计算宽度
-            const width = 17.5 * this.queryParam.hangshu * 1
+            //计算宽度
+            var width = 17.5 * this.queryParam.hangshu * 1
             $('#bottom').css('width', width)
             console.log(list)
             for (let i = 1; i < list.length; i++) {
-              console.log(list[i].colour)
+              console.log(list[i].colour);
               messageContent +=
                 " <div class='all' href='javascript:void(0);' style='background:" +
                 list[i].colour +
-                "' onclick='javascript:addtab(\"" +
+                "' onclick='addtab(\"" +
                 list[i].des +
                 "\")';return false;'>"
               messageContent += list[i].tincount + ' </div> '
@@ -185,7 +185,7 @@ export default {
       })
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({
         type: 'sel_search',
         value: 'whNo',

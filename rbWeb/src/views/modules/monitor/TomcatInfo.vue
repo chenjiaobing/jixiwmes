@@ -4,9 +4,9 @@
 
       <a-alert type="info" :showIcon="true">
         <div slot="message">
-          {{ $t('上次更新时间：') }}{{ this.time }}
+          {{$t('上次更新时间：')}}{{ this.time }}
           <a-divider type="vertical"/>
-          <a @click="handleClickUpdate">{{ $t('立即更新') }}</a>
+          <a @click="handleClickUpdate">{{$t('立即更新')}}</a>
         </div>
       </a-alert>
 
@@ -109,7 +109,7 @@
           getAction('actuator/metrics/tomcat.sessions.expired'),
           getAction('actuator/metrics/tomcat.sessions.active.current'),
           getAction('actuator/metrics/tomcat.sessions.active.max'),
-          getAction('actuator/metrics/tomcat.sessions.rejected')
+          getAction('actuator/metrics/tomcat.sessions.rejected'),
           // 2.3.5.RELEASE 无此API
           // getAction('actuator/metrics/tomcat.global.sent'),
           // getAction('actuator/metrics/tomcat.global.request.max'),
@@ -117,20 +117,19 @@
           // getAction('actuator/metrics/tomcat.threads.current'),
           // getAction('actuator/metrics/tomcat.threads.config.max')
           // 2.1.3.RELEASE 无此API
-          // getAction('actuator/metrics/tomcat.servlet.request'),
+          //getAction('actuator/metrics/tomcat.servlet.request'),
           // getAction('actuator/metrics/tomcat.servlet.request.max'),
         ]).then((res) => {
-          const tomcatInfo = []
+          let tomcatInfo = []
           res.forEach((value, id) => {
             let more = this.moreInfo[value.name]
             if (!(more instanceof Array)) {
               more = ['']
             }
             more.forEach((item, idx) => {
-              const param = value.name + item
+              let param = value.name + item
               tomcatInfo.push({
-                id: param + id,
-param,
+                id: param + id, param,
                 text: 'false value',
                 value: value.measurements[idx].value
               })

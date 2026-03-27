@@ -58,17 +58,9 @@
       <!-- <a-button type="primary"
       v-has="'admin:rukuExp'"
       icon="download" @click="handleExportXls1('入库主表')">{{$t('导出')}}</a-button> -->
-      <a-button
-        type="primary"
-        v-has="'admin:rukuExp'"
-        icon="download"
+      <a-button type="primary" v-has="'admin:rukuExp'" icon="download"
         @click="handleExportXls1('入库模板')">{{ $t('导出模板') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <a-button type="primary" v-has="'admin:rukuImp'" icon="import">{{ $t('导入') }}</a-button>
       </a-upload>
@@ -78,9 +70,7 @@
       <a-button type="primary" icon @click="returnRepair('9')" v-has="'admin:rukuLpThRk'">{{ $t('良品退货入库') }}</a-button>
       <a-button type="primary" icon @click="returnRepair('10')" v-has="'admin:rukuBlpThRk'">{{ $t('不良品退货入库') }}</a-button>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -111,20 +101,10 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未完成">
         <a-tab-pane :tab="$t('未完成') + '(' + statusTotal1.wwc + ')'" key="未完成">
-          <e-table
-            headingCode="BusiImListdsf"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BusiImListdsf" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
             <!-- 内嵌table区域 begin    -->
             <!--  -->
@@ -154,13 +134,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span v-has="'admin:rukuDwLoad'">{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -224,20 +198,10 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成') + '(' + statusTotal1.ywc + ')'" key="已完成">
-          <e-table
-            headingCode="BusiImListdsf"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BusiImListdsf" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
             <!-- 内嵌table区域 begin    -->
             <!--  -->
@@ -266,13 +230,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span v-has="'admin:rukuDwLoad'">{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -318,20 +276,10 @@
           </e-table>
         </a-tab-pane>
         <a-tab-pane :tab="$t('已取消') + '(' + statusTotal1.yqx + ')'" key="已取消">
-          <e-table
-            headingCode="BusiImListdsf"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BusiImListdsf" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
             <!-- 内嵌table区域 begin    -->
             <!--  -->
@@ -361,13 +309,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span>{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -398,23 +340,17 @@
           <a-input v-model="form.title" disabled="disabled" />
         </a-form-item>
         <a-form-item :label="$t('选择审批人')" v-show="showAssign">
-          <a-select
-            style="width: 100%"
-            v-model="form.assignees"
-            mode="multiple"
-            :placeholder="$t('请选择')"
+          <a-select style="width: 100%" v-model="form.assignees" mode="multiple" :placeholder="$t('请选择')"
             :allowClear="true">
             <a-select-option v-for="(item, i) in assigneeList" :key="i" :value="item.username">
               {{
-                item.realname
-              }}
+    item.realname
+  }}
             </a-select-option>
           </a-select>
         </a-form-item>
         <a-form-item :label="$t('下一审批人')" v-show="isGateway">
-          <a-alert
-            type="info"
-            showIcon
+          <a-alert type="info" showIcon
             :message="$t('分支网关处不支持自定义选择下一审批人，将自动下发给所有可审批人。')">，{{ $t('将发送给下一节点所有人') }}</a-alert>
         </a-form-item>
         <a-form-item :label="$t('优先级')" prop="priority">
@@ -487,33 +423,33 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          fixed:'left',
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: '预约单号',
           align: 'center',
-          dataIndex: 'imNo'
+          dataIndex: 'imNo',
         },
         {
           title: '预约类型',
           align: 'center',
-          dataIndex: 'orderType_dictText'
+          dataIndex: 'orderType_dictText',
         },
         {
           title: this.$t('货物来源'),
           align: 'center',
-          dataIndex: 'shPlace_dictText'
+          dataIndex: 'shPlace_dictText',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         // {
         //   title: this.$t('采购订单'),
@@ -523,43 +459,43 @@ export default {
         {
           title: this.$t('预计到货时间'),
           align: 'center',
-          dataIndex: 'expectTime'
+          dataIndex: 'expectTime',
         },
         {
           title: this.$t('实际到货时间'),
           align: 'center',
-          dataIndex: 'actTime'
+          dataIndex: 'actTime',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('月台编码'),
           align: 'center',
-          dataIndex: 'platformCode'
+          dataIndex: 'platformCode',
         },
         {
           title: this.$t('是否预约'),
           align: 'center',
-          dataIndex: 'isYuyue_dictText'
+          dataIndex: 'isYuyue_dictText',
         },
-
+        
         {
           title: '送货人姓名',
           align: 'center',
-          dataIndex: 'driver'
+          dataIndex: 'driver',
         },
         {
           title: '送货人电话',
           align: 'center',
-          dataIndex: 'driverTel'
+          dataIndex: 'driverTel',
         },
         {
           title: this.$t('车牌号'),
           align: 'center',
-          dataIndex: 'carNo'
+          dataIndex: 'carNo',
         },
         // {
         //   title: this.$t('是否盛具回空'),
@@ -569,29 +505,29 @@ export default {
         {
           title: this.$t('优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: '预约人',
-          align: 'center',
+          align: "center",
           dataIndex: 'createBy_dictText'
         },
         {
           title: '预约时间',
-          align: 'center',
+          align: "center",
           dataIndex: 'createTime'
         },
         {
           title: this.$t('附件'),
-          align: 'center',
+          align: "center",
           dataIndex: 'fileId',
-          scopedSlots: { customRender: 'fileSlot' }
+          scopedSlots: { customRender: 'fileSlot' },
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
-        }
+          dataIndex: 'remark',
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -607,7 +543,7 @@ export default {
         getProcessDataList: '/activiti_process/listData',
         getFirstNode: '/actProcessIns/getFirstNodeTob',
         applyBusinessTob: '/actProcessIns/applyTob',
-        getBusinessByTableIdAndName: '/actBusiness/getBusinessByTableIdAndName'
+        getBusinessByTableIdAndName: '/actBusiness/getBusinessByTableIdAndName',
 
       },
       superFieldList: [],
@@ -630,7 +566,7 @@ export default {
   },
   created() {
     this.loadData()
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     getOperateList('wms/busi/BusiImList').then(res => {
       // console.log(res,'aoaoaoaoao')
       this.imgUrl = res
@@ -638,7 +574,7 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     }
   },
   methods: {
@@ -650,11 +586,11 @@ export default {
       })
     },
     printIm1(record) {
-      const url = window._CONFIG.domianURL + '/jmreport/view/818344224361271296?dataId=' + record.imNo + '&token=' + this.tokenHeader['X-Access-Token']
+      let url = window._CONFIG['domianURL'] + "/jmreport/view/818344224361271296?dataId=" + record.imNo + "&token=" + this.tokenHeader['X-Access-Token']
       window.open(url)
     },
     printIm2(record) {
-      const url = window._CONFIG.domianURL + '/jmreport/view/818656809027620864?dataId=' + record.imNo + '&token=' + this.tokenHeader['X-Access-Token']
+      let url = window._CONFIG['domianURL'] + "/jmreport/view/818656809027620864?dataId=" + record.imNo + "&token=" + this.tokenHeader['X-Access-Token']
       window.open(url)
     },
     handleExportXls1(type) {
@@ -668,29 +604,29 @@ export default {
     },
     initDictConfig() { },
     handleAdd: function () {
-      this.$refs.modalForm.add()
-      this.$refs.modalForm.title = this.$t('新增')
-      this.$refs.modalForm.disableSubmit = false
-      this.$refs.modalForm.status = 0
+      this.$refs.modalForm.add();
+      this.$refs.modalForm.title = this.$t('新增');
+      this.$refs.modalForm.disableSubmit = false;
+      this.$refs.modalForm.status = 0;
     },
     handleEdit: function (record) {
-      this.$refs.modalForm.edit(record)
-      this.$refs.modalForm.title = this.$t('编辑')
-      this.$refs.modalForm.disableSubmit = false
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title = this.$t('编辑');
+      this.$refs.modalForm.disableSubmit = false;
       this.$refs.modalForm.status = 1
     },
     close() {
       this.loadData()
     },
     openList(record) {
-      this.$refs.modalForm1.list(record)
-      this.$refs.modalForm1.title = this.$t('打印')
-      this.$refs.modalForm1.disableSubmit = false
+      this.$refs.modalForm1.list(record);
+      this.$refs.modalForm1.title = this.$t('打印');
+      this.$refs.modalForm1.disableSubmit = false;
     },
     openList1(record, type) {
-      this.$refs.modalForm4.list(record, type)
-      this.$refs.modalForm4.title = this.$t('打印')
-      this.$refs.modalForm4.disableSubmit = false
+      this.$refs.modalForm4.list(record, type);
+      this.$refs.modalForm4.title = this.$t('打印');
+      this.$refs.modalForm4.disableSubmit = false;
     },
     tabChange(active) {
       this.imStatus = active
@@ -702,18 +638,18 @@ export default {
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       params.shPlace = this.shPlace
 
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未完成') {
             this.total4 = res.result.total
@@ -725,7 +661,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -740,7 +676,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'imNo', text: '收货计划单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'orderType', text: '订单类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
@@ -766,8 +702,8 @@ export default {
       this.$refs.print.show('ruku', record.imNo)
     },
     quxiaoyuyue(imNo) {
-      getAction('/busi/busiTaskIm/updateTaskStatus', {
-        imNo
+      getAction(`/busi/busiTaskIm/updateTaskStatus`, {
+        imNo: imNo
       }).then(res => {
         if (res.success) {
           this.imNo = ''
@@ -779,8 +715,8 @@ export default {
       })
     },
     wanchengyuyue(imNo) {
-      getAction('/busi/busiTaskIm/fulfilIm', {
-        imNo
+      getAction(`/busi/busiTaskIm/fulfilIm`, {
+        imNo: imNo
       }).then(res => {
         if (res.success) {
           this.imNo = ''
@@ -801,6 +737,8 @@ export default {
       this.$refs.modalForm6.disableSubmit = false
     },
     returnRepair(type) {
+
+
       // <a-button type="primary" icon @click="returnRepair('2')">良品返修入库</a-button>
       // <a-button type="primary" icon @click="returnRepair('4')">不良品返修入库</a-button>
       // <a-button type="primary" icon @click="returnRepair('9')">良品退货入库</a-button>
@@ -840,19 +778,19 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach(item => {
-          const choseId = {
+          let choseId = {
             id: item.id
           }
           this.Ids.push(choseId)
         })
         // console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否生成计划任务?'),
         onOk: function () {
-          postAction('/base/webPapi/postdata', {
+          postAction(`/base/webPapi/postdata`, {
             list01: that.Ids,
             sourceType: 'jihua'
           }).then(res => {
@@ -872,7 +810,7 @@ export default {
       v.lckey = this.lckey
       this.getAction(this.url.getProcessDataList, { lckey: v.lckey, status: 1, roles: true }).then(res => {
         if (res.success) {
-          const result = res.result || []
+          let result = res.result || []
           if (result.length > 0) {
             this.processData = result[0]
             if (!this.processData.id || this.processData.id == 'null') {
@@ -904,7 +842,7 @@ export default {
                   this.error = ''
                   this.assigneeList = res.result.users
                   // 默认勾选
-                  const ids = []
+                  let ids = []
                   res.result.users.forEach(e => {
                     ids.push(e.username)
                   })
@@ -943,7 +881,7 @@ export default {
         return
       }
       this.submitLoading = true
-      const params = Object.assign({}, this.form)
+      let params = Object.assign({}, this.form)
       params.assignees = params.assignees.join(',')
       params.tableName = this.processData.businessTable
       params.tableId = this.selectedMainId
@@ -967,6 +905,6 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

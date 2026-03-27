@@ -2,21 +2,44 @@ package com.base.common.system.query;
 
 import java.io.Serializable;
 
+/**
+ * 动态查询条件模型
+ * <p>
+ * 用于接收前端传递的查询参数，配合 QueryGenerator 使用
+ *
+ * @author base-boot
+ */
 public class QueryCondition implements Serializable {
 
 	private static final long serialVersionUID = 4740166316629191651L;
-	
-	private String field;
-	/** 组件的类型（例如：input、select、radio） */
-	private String type;
+
 	/**
-	 * 对应的数据库字段的类型
+	 * 字段名（Java 属性名）
+	 */
+	private String field;
+
+	/**
+	 * 组件类型（input/select/radio 等）
+	 */
+	private String type;
+
+	/**
+	 * 数据库字段类型
 	 * 支持：int、bigDecimal、short、long、float、double、boolean
 	 */
 	private String dbType;
+
+	/**
+	 * 查询规则（eq、ne、like、gt 等）
+	 */
 	private String rule;
+
+	/**
+	 * 查询值
+	 */
 	private String val;
-	
+
+	// ==================== GETTER / SETTER ====================
 	public String getField() {
 		return field;
 	}
@@ -58,12 +81,10 @@ public class QueryCondition implements Serializable {
 	}
 
 	@Override
-	public String toString(){
-		StringBuffer sb =new StringBuffer();
-		if(field == null || "".equals(field)){
+	public String toString() {
+		if (field == null || field.isEmpty()) {
 			return "";
 		}
-		sb.append(this.field).append(" ").append(this.rule).append(" ").append(this.type).append(" ").append(this.dbType).append(" ").append(this.val);
-		return sb.toString();
+		return field + " " + rule + " " + type + " " + dbType + " " + val;
 	}
 }

@@ -102,7 +102,7 @@
         style="text-align: center"
       >
         <a-button htmlType="submit" type="primary">提交</a-button>
-        <a-button style="margin-left: 8px">{{ $t('保存') }}</a-button>
+        <a-button style="margin-left: 8px">{{$t('保存')}}</a-button>
       </a-form-item>
     </a-form>
   </a-card>
@@ -117,7 +117,7 @@
         value: 1,
 
         // form
-        form: this.$form.createForm(this)
+        form: this.$form.createForm(this),
 
       }
     },

@@ -1,315 +1,242 @@
-<template>
-  <div class="w-table" v-if="isfiltershow">
-    <!-- 虚拟滚动容器 -->
-    <div
-      ref="virtualContainerRef"
-      style="overflow: auto; height: 600px;"
-      @scroll="onScroll"
-    >
-      <div
-        :style="{
-          height: `${itemHeight * dataSource.length}px`,
-          width: '100%',
-          position: 'relative'
-        }"
-      >
-        <div
-          :style="{
-            transform: `translateY(${offsetTop}px)`,
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%'
-          }"
-        >
-          <a-table
-            :components="components"
-            bordered
-            v-bind="{ ...$props, ...$attrs }"
-            :scroll="{ x: true, y: 'auto' }"
-            :data-source="visibleData"
-            :columns="filterColumn"
-            :pagination="false"
-            @click="handleTableClick"
-          >
-            <template #filterIcon>
-              <a-icon type="setting" style="font-size: 16px; color: #108ee9" />
-            </template>
-            <template #filterDropdown>
-              <a-card style="width: 400px">
-                <a-row>
-                  <a-checkbox-group @change="onColSettingsChange" :default-value="settingColumns">
-                    <draggable group="people" @end="onDraggableend">
-                      <a-col
-                        :key="item.dataIndex"
-                        span="12"
-                        v-for="item in defColumns"
-                        v-show="item.key != 'rowIndex' && item.dataIndex != 'action'"
-                      >
-                        <a-checkbox :value="item.dataIndex">
-                          {{ item.title }}
-                        </a-checkbox>
-                      </a-col>
-                    </draggable>
-                  </a-checkbox-group>
-                </a-row>
-              </a-card>
-            </template>
+  <!-- <a-table<template></template>
+    :components="components"
+    bordered
+    v-bind="{ ...$props, ...$attrs }"
+    :scroll="{ x: true, y: 600 }"
+    v-on="on"
+    :dataSource="dataSource"
+    :columns="filterColumn"
+  >
+    <a-icon slot="filterIcon" type="setting" style="font-size: 16px; color: #108ee9" />
+    <a-card slot="filterDropdown" style="width: 400px">
+      <a-row>
+        <a-checkbox-group @change="onColSettingsChange" :defaultValue="settingColumns">
+          <draggable group="people" @end="onDraggableend">
+            <a-col
+              :key="item.dataIndex"
+              span="12"
+              v-for="item in defColumns"
+              v-show="item.key != 'rowIndex' && item.dataIndex != 'action'"
+            >
+              <a-checkbox :value="item.dataIndex">
+                {{ item.title }}
+              </a-checkbox>
+            </a-col>
+          </draggable>
+        </a-checkbox-group>
+      </a-row>
+    </a-card>
 
-            <template v-for="(_, name) in $slots" #[name]>
-              <slot :name="name" />
-            </template>
-            <template v-for="(_, name) in $scopedSlots" #[name]="scope">
-              <slot :name="name" v-bind="scope" />
-            </template>
-          </a-table>
+    <template v-for="(index, name) in $slots" v-slot:[name]>
+      <slot :name="name" />
+    </template>
+      <template v-for="(slot, name) in $scopedSlots" :slot="name" slot-scope="text,record,index">
+        <slot :name="name" v-bind="{text,record,index}"/> 
+      </template>
+  </a-table> -->
 
-          <!-- 加载更多指示器 -->
-          <div v-if="isLoading" class="virtual-loading-more">
-            <a-spin size="small" />
-            <span style="margin-left: 8px">加载中...</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="w-table" v-else></div>
-</template>
 
-<script setup>
-import { ref, reactive, onMounted, onBeforeMount, watch, computed } from 'vue'
+<script>
+import Vue from 'vue'
 import draggable from 'vuedraggable'
 import { USER_NAME } from '@/store/mutation-types'
 import { getAction, putAction } from '@/api/manage'
-import { useRoute } from 'vue-router'
-import { useVirtualizer } from '@tanstack/vue-virtual'
-
-// 定义组件属性
-const props = defineProps({
-  columns: {
-    type: Array,
-    default: () => []
+export default {
+  components: {
+    draggable,
   },
-  dataSource: {
-    type: Array,
-    default: () => []
+  name: 'Etable',
+  data() {
+    return {
+      components: { header: { cell: this.changeTitle } },
+      settingColumns: [],
+      filterColumn: [],
+      defColumns: this.columns,
+      isdrag: false,
+      username: Vue.ls.get(USER_NAME),
+      confNo: 'CDLB',
+      confItem: this.$route.name + ':colsettings' + this.headingCode,
+      isfiltershow: false,
+      key: this.$route.name,
+      on: {},
+      slots: [],
+      scopedSlots: [],
+    }
   },
-  headingCode: {
-    type: String,
-    default: '' // 需要给每个table都添加一个标识，这样读取表头才不会读错
-  }
-})
-
-// 定义事件
-const emit = defineEmits(['update:defaultValue', 'setChange', 'load-more'])
-
-// 获取路由信息
-const route = useRoute()
-
-// 响应式数据
-const components = reactive({
-  header: { cell: changeTitle }
-})
-const settingColumns = ref([])
-const filterColumn = ref([])
-const defColumns = ref([...props.columns])
-const isdrag = ref(false)
-const username = ref(localStorage.getItem(USER_NAME))
-const confNo = ref('CDLB')
-const confItem = computed(() => route.name + ':colsettings' + props.headingCode)
-const isfiltershow = ref(false)
-const thDomRefs = ref({})
-const draggingState = ref({})
-
-// 虚拟滚动相关数据
-const virtualContainerRef = ref(null)
-const itemHeight = ref(50) // 默认行高
-const overscan = ref(5) // 额外渲染的行数
-const offsetTop = ref(0) // 滚动偏移量
-const visibleStartIndex = ref(0) // 可见区域起始索引
-const visibleEndIndex = ref(0) // 可见区域结束索引
-const rowHeights = ref(new Map()) // 动态行高映射
-const isLoading = ref(false) // 加载更多状态
-const loadMoreThreshold = ref(100) // 距离底部多少像素时触发加载更多
-
-// 计算可见数据
-const visibleData = computed(() => {
-  return props.dataSource.slice(visibleStartIndex.value, visibleEndIndex.value + 1)
-})
-
-// 虚拟滚动数据
-const virtualItems = computed(() => {
-  return visibleData.value
-})
-
-// 生命周期钩子
-onBeforeMount(() => {
-  renderColumns(props.columns)
-})
-
-onMounted(() => {
-  initColumns()
-})
-
-// 监听dataSource变化
-watch(() => props.dataSource, (newVal) => {
-  Totalize(props.columns, newVal)
-  renderColumns(props.columns)
-}, { deep: true })
-
-// 监听columns变化
-watch(() => props.columns, (newVal) => {
-  defColumns.value = [...newVal]
-  renderColumns(newVal)
-}, { deep: true })
-
-// 表格点击事件处理
-const handleTableClick = (e) => {
-  if (!isdrag.value) {
-    // 处理表格点击事件
-  } else {
-    isdrag.value = false
-  }
-}
-
-// 滚动事件处理（添加防抖）
-let scrollTimeout = null
-const onScroll = () => {
-  if (!virtualContainerRef.value) return
-
-  // 防抖处理，减少计算频率
-  if (scrollTimeout) {
-    clearTimeout(scrollTimeout)
-  }
-
-  scrollTimeout = setTimeout(() => {
-    const container = virtualContainerRef.value
-    const scrollTop = container.scrollTop
-    const containerHeight = container.clientHeight
-    const scrollHeight = container.scrollHeight
-
-    // 计算可见区域起始索引
-    visibleStartIndex.value = Math.max(0, Math.floor(scrollTop / itemHeight.value) - overscan.value)
-
-    // 计算可见区域结束索引
-    visibleEndIndex.value = Math.min(
-      props.dataSource.length - 1,
-      Math.ceil((scrollTop + containerHeight) / itemHeight.value) + overscan.value
-    )
-
-    // 计算偏移量
-    offsetTop.value = visibleStartIndex.value * itemHeight.value
-
-    // 触发加载更多
-    if (scrollHeight - scrollTop - containerHeight < loadMoreThreshold.value && !isLoading.value) {
-      emit('load-more')
-      isLoading.value = true
+  props: {
+    columns: Array,
+    dataSource: Array,
+    headingCode: String, // 需要给每个table都添加一个标识，这样读取表头才不会读错
+  },
+  created() {
+    this.on = {
+      ...this.$listeners,
     }
-
-    scrollTimeout = null
-  }, 16) // 约60fps
-}
-
-// 动态计算行高
-const calculateRowHeight = (index, content) => {
-  // 简单实现：根据内容长度动态调整行高
-  const baseHeight = 50
-  const lineHeight = 20
-  const contentLength = content?.toString().length || 0
-  const lines = Math.ceil(contentLength / 50) // 假设每行50个字符
-  return Math.max(baseHeight, lines * lineHeight)
-}
-
-// 设置行高
-const setRowHeight = (index, height) => {
-  rowHeights.value.set(index, height)
-}
-
-// 获取行高
-const getRowHeight = (index) => {
-  return rowHeights.value.get(index) || itemHeight.value
-}
-
-// 重置加载状态
-const resetLoading = () => {
-  isLoading.value = false
-}
-
-// 表头拖拽调整宽度和顺序
-function changeTitle(h, props, children) {
-  const { key, ...restProps } = props
-  const col = filterColumn.value.find(col => {
-    const k = col.dataIndex || col.key
-    return k === key
-  })
-
-  if (!col || col.key == 'rowIndex') {
-    return h('th', restProps, children)
-  }
-
-  const colIndex = filterColumn.value.findIndex(c => c.dataIndex === col.dataIndex && c.key !== 'rowIndex' && c.dataIndex !== 'action')
-
-  const onDrag = (x) => {
-    draggingState.value[key] = 0
-    col.width = Math.max(x, 1)
-    if (col.width < 160) {
-      col.width = 160
-    }
-  }
-
-  const onDragstop = () => {
-    isdrag.value = true
-    draggingState.value[key] = thDomRefs.value[key]?.getBoundingClientRect().width || col.width
-    filterColumn.value = filterColumn.value.map(item => {
-      if (item.dataIndex == col.dataIndex) {
-        return col
-      }
-      return item
+    let arr = []
+    Object.keys(this.$slots).map((slot) => {
+      arr.push([slot, this.$slots[slot]])
     })
-
-    const data = {
-      userNo: username.value,
-      confNo: confNo.value,
-      confItem: confItem.value,
-      confVal: JSON.stringify(filterColumn.value)
+    this.slots = arr
+    this.initColumns()
+    this.renderColumns(this.columns)
+  },
+  mounted() {
+    // this.$children[0].$scopedSlots = {...this.$children[0].$scopedSlots,...this.$scopedSlots}
+    // this.$nextTick(()=>{
+    //   this.$set(this.$children[0],'$scopedSlots',{...this.$children[0].$scopedSlots,...this.$scopedSlots})
+    // })
+  },
+  render() {
+    const on = {
+      ...this.$listeners,
     }
-    putAction('/base/baseUser/userconfedit', data).then(() => {})
-  }
-
-  // 列头拖拽开始
-  const onColumnDragStart = (e) => {
-    e.dataTransfer.effectAllowed = 'move'
-    e.dataTransfer.setData('text/plain', colIndex)
-  }
-
-  // 列头拖拽进入
-  const onColumnDragEnter = (e) => {
-    e.preventDefault()
-    e.dataTransfer.dropEffect = 'move'
-  }
-
-  // 列头拖拽放下
-  const onColumnDrop = (e) => {
-    e.preventDefault()
-    const oldIndex = parseInt(e.dataTransfer.getData('text/plain'))
-    if (oldIndex !== colIndex) {
-      const arr = []
-      const arr2 = []
-
-      filterColumn.value.forEach(v => {
+    const props = {
+      ...this.$attrs,
+      ...this.$props,
+      ...{
+        dataSource: this.dataSource,
+        columns: this.filterColumn,
+      },
+    }
+    if (props.rowSelection && !props.rowSelection.columnWidth) {
+      props.rowSelection.columnWidth = 50
+    }
+    const slots = Object.keys(this.$slots).map((slot) => {
+      return <template slot={slot}>{this.$slots[slot]}</template>
+    })
+    if(this.isfiltershow){
+      return (
+      <div class="w-table">
+        <a-table
+          components={this.components}
+          bordered
+          props={props}
+          scroll={{ x: true, y: 600 }}
+          scopedSlots={this.$scopedSlots}
+          on={on}
+        >
+          <a-icon slot="filterIcon" type="setting" style="font-size:16px;color:#108ee9" />
+          <a-card slot="filterDropdown" style="width:400px">
+            <a-row key={this.key}>
+              <a-checkbox-group onChange={this.onColSettingsChange} defaultValue={this.settingColumns}>
+                <draggable group="people" onEnd={this.onDraggableend}>
+                  {this.defColumns.map((item, index) => {
+                    return (
+                      <a-col
+                        key={item.dataIndex}
+                        span={12}
+                        v-show={item.key != 'rowIndex' && item.dataIndex != 'action'}
+                      >
+                        <a-checkbox value={item.dataIndex}>
+                          {item.title}
+                        </a-checkbox>
+                      </a-col>
+                    )
+                  })}
+                </draggable>
+              </a-checkbox-group>
+            </a-row>
+          </a-card>
+          {slots}
+          
+        </a-table>
+      </div>
+    )
+    }else{
+      return  <div class="w-table"></div>
+    }
+    
+  },
+  watch: {
+    dataSource: {
+      handler(newVal, oldVal) {
+        this.Totalize(this.columns, newVal)
+        this.renderColumns(this.columns)
+      },
+      deep: true, // 加这个属性，深度监听
+    },
+  },
+  methods: {
+    changeTitle(h, props, children) {
+      let draggingState = {}
+      this.filterColumn.forEach((col) => {
+        draggingState[col.key] = col.width
+      })
+      const { key, ...restProps } = props
+      let thDom = null
+      const col = this.filterColumn.find((col) => {
+        const k = col.dataIndex || col.key
+        return k === key
+      })
+      if (!col || !col.width || col.key == 'rowIndex') {
+        return <th {...restProps}>{children}</th>
+      }
+      const onDrag = (x) => {
+        draggingState[key] = 0
+        col.width = Math.max(x, 1)
+        if (col.width < 160) {
+          col.width = 160
+        }
+        this.$forceUpdate()
+      }
+      const onDragstop = () => {
+        this.isdrag = true
+        draggingState[key] = thDom.getBoundingClientRect().width
+        this.filterColumn.map((item, index) => {
+          if (item.dataIndex == col.dataIndex) {
+            this.filterColumn.splice(index, 1, col)
+          }
+        })
+        let data = {
+          userNo: this.username,
+          confNo: this.confNo,
+          confItem: this.confItem,
+          confVal: JSON.stringify(this.filterColumn),
+        }
+        putAction('/base/baseUser/userconfedit', data).then((res) => {})
+      }
+      let click = () => {
+        if (!this.isdrag) {
+          console.log()
+          arguments[1].on && arguments[1].on.click()
+        } else {
+          this.isdrag = false
+        }
+      }
+      restProps.on = { click }
+      return (
+        <th {...restProps} v-ant-ref={(r) => (thDom = r)} width={col.width} class="resize-table-th" ref={key}>
+          {children}
+          <vue-draggable-resizable
+            key={col.key}
+            class="table-draggable-handle"
+            w={10}
+            x={draggingState[key] || col.width}
+            z={1}
+            axis="x"
+            draggable={true}
+            resizable={false}
+            onDragging={onDrag}
+            onDragstop={onDragstop}
+          ></vue-draggable-resizable>
+        </th>
+      )
+    },
+    onDraggableend(e) {
+      let arr = []
+      let arr2 = []
+      this.filterColumn.map((v) => {
         if (v.key == 'rowIndex' || v.dataIndex == 'action') {
           arr2.push(v)
         } else {
           arr.push(v)
         }
       })
-
-      const currRow = arr.splice(oldIndex, 1)[0]
-      const arr3 = [...arr]
-      arr3.splice(colIndex, 0, currRow)
-      const arr4 = [...arr2, ...arr3]
-
-      arr4.forEach(item => {
+      const currRow = arr.splice(e.oldIndex - 1, 1)[0]
+      let arr3 = JSON.parse(JSON.stringify(arr))
+      arr3.splice(e.newIndex - 1, 0, currRow)
+      let arr4 = [...arr2, ...arr3]
+      arr4.map((item) => {
         if (item.key != 'rowIndex') {
           item.customCell = () => {
             return {
@@ -318,372 +245,131 @@ function changeTitle(h, props, children) {
                 wordBreak: 'break-all',
                 whiteSpace: 'normal',
                 minHeight: '50px',
-                width: '160px'
-              }
+                width: '160px',
+              },
             }
           }
           item.customHeaderCell = () => {
             return {
               style: {
-                whiteSpace: 'pre-wrap'
-              }
+                whiteSpace: 'pre-wrap',
+              },
             }
           }
         }
       })
-
-      filterColumn.value = arr4
-
-      const data = {
-        userNo: username.value,
-        confNo: confNo.value,
-        confItem: confItem.value,
-        confVal: JSON.stringify(arr4)
+      this.filterColumn = arr4
+      let data = {
+        userNo: this.username,
+        confNo: this.confNo,
+        confItem: this.confItem,
+        confVal: JSON.stringify(this.filterColumn),
       }
-      putAction('/base/baseUser/userconfedit', data).then(() => {})
-    }
-  }
-
-  return h('th', {
-    ...restProps,
-    ref: (r) => { thDomRefs.value[key] = r },
-    width: col.width,
-    class: 'resize-table-th',
-    onClick: handleTableClick,
-    draggable: col.key !== 'rowIndex' && col.dataIndex !== 'action',
-    ondragstart: onColumnDragStart,
-    ondragover: (e) => e.preventDefault(),
-    ondragenter: onColumnDragEnter,
-    ondrop: onColumnDrop
-  }, [
-    // 拖拽图标
-    h('span', {
-      class: 'table-column-drag-icon'
-    }, [
-      h('a-icon', {
-        type: 'drag'
-      })
-    ]),
-    children,
-    h('vue-draggable-resizable', {
-      class: 'table-draggable-handle',
-      w: 10,
-      x: draggingState.value[key] || col.width,
-      z: 1,
-      axis: 'x',
-      draggable: true,
-      resizable: false,
-      onDragging: onDrag,
-      onDragstop
-    })
-  ])
-}
-
-// 列拖拽结束事件
-const onDraggableend = (e) => {
-  const arr = []
-  const arr2 = []
-
-  filterColumn.value.forEach(v => {
-    if (v.key == 'rowIndex' || v.dataIndex == 'action') {
-      arr2.push(v)
-    } else {
-      arr.push(v)
-    }
-  })
-
-  const currRow = arr.splice(e.oldIndex - 1, 1)[0]
-  const arr3 = [...arr]
-  arr3.splice(e.newIndex - 1, 0, currRow)
-  const arr4 = [...arr2, ...arr3]
-
-  arr4.forEach(item => {
-    if (item.key != 'rowIndex') {
-      item.customCell = () => {
-        return {
-          style: {
-            wordWrap: 'break-word',
-            wordBreak: 'break-all',
-            whiteSpace: 'normal',
-            minHeight: '50px',
-            width: '160px'
+      putAction('/base/baseUser/userconfedit', data).then((res) => {})
+    },
+    renderColumns(columns) {
+      columns.map((item, index) => {
+        if (!item.width) {
+          item.width = 160
+        }
+        // 在哪里做列显示隐藏
+        if (item.dataIndex == 'action') {
+          item.scopedSlots.filterDropdown = 'filterDropdown'
+          // item.onFilterDropdownVisibleChange = (visible) => {
+          //   this.isfiltershow = visible
+          //   this.$forceUpdate()
+          // }
+          item.scopedSlots.filterIcon = 'filterIcon'
+        } else {
+          if (item.key != 'rowIndex') {
+            item.sorter = true
           }
         }
-      }
-      item.customHeaderCell = () => {
-        return {
-          style: {
-            whiteSpace: 'pre-wrap'
+        if (item.key != 'rowIndex') {
+          item.customCell = () => {
+            return {
+              style: {
+                wordWrap: 'break-word',
+                wordBreak: 'break-all',
+                whiteSpace: 'normal',
+                minHeight: '50px',
+                width: '160px',
+              },
+            }
           }
-        }
-      }
-    }
-  })
-
-  filterColumn.value = arr4
-
-  const data = {
-    userNo: username.value,
-    confNo: confNo.value,
-    confItem: confItem.value,
-    confVal: JSON.stringify(arr4)
-  }
-  putAction('/base/baseUser/userconfedit', data).then(() => {})
-}
-
-// 表格列头拖拽开始事件
-const onColumnDragStart = (e, index) => {
-  draggingState.value.draggingColumnIndex = index
-  e.dataTransfer.effectAllowed = 'move'
-  e.dataTransfer.setData('text/plain', index)
-}
-
-// 表格列头拖拽进入事件
-const onColumnDragEnter = (e) => {
-  e.preventDefault()
-  e.dataTransfer.dropEffect = 'move'
-}
-
-// 表格列头拖拽结束事件
-const onColumnDragEnd = (e, newIndex) => {
-  const oldIndex = draggingState.value.draggingColumnIndex
-  if (oldIndex === undefined || oldIndex === newIndex) return
-
-  const arr = []
-  const arr2 = []
-
-  filterColumn.value.forEach(v => {
-    if (v.key == 'rowIndex' || v.dataIndex == 'action') {
-      arr2.push(v)
-    } else {
-      arr.push(v)
-    }
-  })
-
-  const currRow = arr.splice(oldIndex, 1)[0]
-  const arr3 = [...arr]
-  arr3.splice(newIndex, 0, currRow)
-  const arr4 = [...arr2, ...arr3]
-
-  arr4.forEach(item => {
-    if (item.key != 'rowIndex') {
-      item.customCell = () => {
-        return {
-          style: {
-            wordWrap: 'break-word',
-            wordBreak: 'break-all',
-            whiteSpace: 'normal',
-            minHeight: '50px',
-            width: '160px'
+          item.customHeaderCell = () => {
+            return {
+              style: {
+                whiteSpace: 'pre-wrap',
+              },
+            }
           }
-        }
-      }
-      item.customHeaderCell = () => {
-        return {
-          style: {
-            whiteSpace: 'pre-wrap'
-          }
-        }
-      }
-    }
-  })
-
-  filterColumn.value = arr4
-
-  const data = {
-    userNo: username.value,
-    confNo: confNo.value,
-    confItem: confItem.value,
-    confVal: JSON.stringify(arr4)
-  }
-  putAction('/base/baseUser/userconfedit', data).then(() => {})
-
-  draggingState.value.draggingColumnIndex = undefined
-}
-
-// 表格列头拖拽放下事件
-const onColumnDrop = (e, newIndex) => {
-  e.preventDefault()
-  onColumnDragEnd(e, newIndex)
-}
-
-// 渲染列
-const renderColumns = (columns) => {
-  const updatedColumns = [...columns].map(item => {
-    const updatedItem = { ...item }
-    if (!updatedItem.width) {
-      updatedItem.width = 160
-    }
-
-    if (updatedItem.dataIndex == 'action') {
-      updatedItem.filterDropdown = true
-      updatedItem.filterIcon = true
-    } else {
-      if (updatedItem.key != 'rowIndex') {
-        updatedItem.sorter = true
-      }
-    }
-
-    if (updatedItem.key != 'rowIndex') {
-      updatedItem.customCell = () => {
-        return {
-          style: {
-            wordWrap: 'break-word',
-            wordBreak: 'break-all',
-            whiteSpace: 'normal',
-            minHeight: '50px',
-            width: '160px'
-          }
-        }
-      }
-      updatedItem.customHeaderCell = () => {
-        return {
-          style: {
-            whiteSpace: 'pre-wrap'
-          }
-        }
-      }
-    }
-
-    return updatedItem
-  })
-
-  filterColumn.value = updatedColumns
-}
-
-// 计算列总计
-const Totalize = (columns, dataSource) => {
-  const updatedColumns = [...columns].map(item => {
-    const updatedItem = { ...item }
-    // 通过isTotalize字段判断是否计算总数
-    if (updatedItem.isTotalize === true) {
-      let total = 0
-      const dataIndex = updatedItem.dataIndex
-
-      dataSource.forEach(row => {
-        if (row[dataIndex]) {
-          total += Number(row[dataIndex])
         }
       })
-
-      if (updatedItem.title.indexOf('(') != -1) {
-        updatedItem.title = updatedItem.title.substring(0, updatedItem.title.indexOf('(') + 1)
-        updatedItem.title = updatedItem.title + total + ')'
-      } else {
-        updatedItem.title = updatedItem.title + `(${total})`
-      }
-    }
-
-    return updatedItem
-  })
-
-  defColumns.value = updatedColumns
-}
-
-// 表头展示隐藏变化时触发
-const onColSettingsChange = (checkedValues) => {
-  const arr = []
-  defColumns.value.forEach(item => {
-    if (item.key != 'rowIndex' && item.dataIndex != 'action') {
-      checkedValues.forEach(v => {
-        if (item.key == v || v == item.dataIndex) {
-          arr.push(item.dataIndex)
-        }
-      })
-    }
-  })
-
-  const arr2 = []
-  props.columns.forEach(v => {
-    if (v.key == 'rowIndex' || v.dataIndex == 'action') {
-      arr2.push(v)
-    }
-    arr.forEach(item => {
-      if (item == v.key || v.dataIndex == item) {
-        arr2.push(v)
-      }
-    })
-  })
-
-  settingColumns.value = arr
-
-  // 保留之前的列宽设置
-  arr2.forEach(v => {
-    const existingCol = filterColumn.value.find(item => item.dataIndex == v.dataIndex)
-    if (existingCol && existingCol.width) {
-      v.width = existingCol.width
-    }
-  })
-
-  const data = {
-    userNo: username.value,
-    confNo: confNo.value,
-    confItem: confItem.value,
-    confVal: JSON.stringify(arr2)
-  }
-  putAction('/base/baseUser/userconfedit', data).then(() => {})
-
-  emit('update:defaultValue', settingColumns.value)
-
-  arr2.forEach(item => {
-    if (item.key != 'rowIndex') {
-      item.customCell = () => {
-        return {
-          style: {
-            wordWrap: 'break-word',
-            wordBreak: 'break-all',
-            whiteSpace: 'normal',
-            minHeight: '50px',
-            width: '160px'
+      console.log(columns)
+      this.columns = columns
+    },
+    Totalize(columns, dataSource) {
+      columns.map((item, index) => {
+        // 通过isTotalize字段判断是否计算总数
+        let total = 0
+        if (item.isTotalize === true) {
+          let dataIndex = item.dataIndex
+          dataSource.map((item, index) => {
+            if (item[dataIndex]) {
+              total += Number(item[dataIndex])
+            }
+          })
+          if (item.title.indexOf('(') != -1) {
+            item.title = item.title.substring(0, item.title.indexOf('(') + 1)
+            item.title = item.title + total + ')'
+          } else {
+            item.title = item.title + `(${total})`
           }
         }
-      }
-      item.customHeaderCell = () => {
-        return {
-          style: {
-            whiteSpace: 'pre-wrap'
-          }
-        }
-      }
-    }
-  })
-
-  filterColumn.value = arr2
-  emit('setChange', filterColumn.value)
-}
-
-// 初始化表头展示的字段
-const initColumns = () => {
-  const data = {
-    userNo: username.value,
-    confNo: confNo.value,
-    confItem: confItem.value
-  }
-
-  getAction('/base/baseUser/userconflist', data).then((res) => {
-    if (res.result.records.length == 0) {
-      // 查不到默认展示传递过来的
-      const allSettingColumns = []
-      defColumns.value.forEach(item => {
-        allSettingColumns.push(item.dataIndex)
       })
-      settingColumns.value = [...allSettingColumns]
-      filterColumn.value = [...defColumns.value]
-      isfiltershow.value = true
-    } else {
-      const arr3 = []
-      const colSettings = JSON.parse(res.result.records[0].confVal)
-
-      colSettings.forEach(item => {
+      this.columns = columns
+    },
+    // 表头展示隐藏变化时触发
+    onColSettingsChange(checkedValues) {
+      let arr = []
+      this.defColumns.map((item) => {
         if (item.key != 'rowIndex' && item.dataIndex != 'action') {
-          arr3.push(item.dataIndex)
+          checkedValues.map((v) => {
+            if (item.key == v || v == item.dataIndex) {
+              arr.push(item.dataIndex)
+            }
+          })
         }
       })
-
-      settingColumns.value = [...arr3]
-      isfiltershow.value = true
-
-      colSettings.forEach(item => {
+      let arr2 = []
+      this.columns.map((v) => {
+        if (v.key == 'rowIndex' || v.dataIndex == 'action') {
+          arr2.push(v)
+        }
+        arr.map((item) => {
+          if (item == v.key || v.dataIndex == item) {
+            arr2.push(v)
+          }
+        })
+      })
+      this.settingColumns = arr
+      this.filterColumn.map((item) => {
+        arr2.map((v) => {
+          if (v.dataIndex == item.dataIndex) {
+            v.width = item.width
+          }
+        })
+      })
+      let data = {
+        userNo: this.username,
+        confNo: this.confNo,
+        confItem: this.confItem,
+        confVal: JSON.stringify(arr2),
+      }
+      putAction('/base/baseUser/userconfedit', data).then((res) => {})
+      this.$emit('update:defaultValue', this.settingColumns)
+      arr2.map((item) => {
         if (item.key != 'rowIndex') {
           item.customCell = () => {
             return {
@@ -692,39 +378,97 @@ const initColumns = () => {
                 wordBreak: 'break-all',
                 whiteSpace: 'normal',
                 minHeight: '50px',
-                width: '160px'
-              }
+                width: '160px',
+              },
             }
           }
           item.customHeaderCell = () => {
             return {
               style: {
-                whiteSpace: 'pre-wrap'
-              }
+                whiteSpace: 'pre-wrap',
+              },
             }
           }
         }
       })
-
-      filterColumn.value = colSettings
-    }
-
-    emit('setChange', filterColumn.value)
-  }).catch(() => {
-    // 查不到默认展示传递过来的
-    const allSettingColumns = []
-    defColumns.value.forEach(item => {
-      allSettingColumns.push(item.dataIndex)
-    })
-    settingColumns.value = [...allSettingColumns]
-    filterColumn.value = [...defColumns.value]
-    isfiltershow.value = true
-  })
+      this.filterColumn = arr2
+      this.$emit('setChange', this.filterColumn)
+    },
+    // 初始化表头展示的字段
+    initColumns() {
+      let data = {
+        userNo: this.username,
+        confNo: this.confNo,
+        confItem: this.confItem,
+      }
+      // let allSettingColumns = []
+      // this.defColumns.forEach(function (item, i, array) {
+      //   allSettingColumns.push(item.dataIndex)
+      // })
+      // this.settingColumns = JSON.parse(JSON.stringify(allSettingColumns))
+      // this.filterColumn = this.defColumns
+      getAction('/base/baseUser/userconflist', data).then((res) => {
+        if (res.result.records.length == 0) {
+          // 查不到默认展示传递过来的
+          let allSettingColumns = []
+          this.defColumns.forEach(function (item, i, array) {
+            allSettingColumns.push(item.dataIndex)
+          })
+          this.settingColumns = JSON.parse(JSON.stringify(allSettingColumns))
+          this.filterColumn = this.defColumns
+          this.isfiltershow = true
+        } else {
+          let arr3 = []
+          let colSettings = JSON.parse(res.result.records[0].confVal)
+          colSettings.map((item) => {
+            if (item.key != 'rowIndex' && item.dataIndex != 'action') {
+              arr3.push(item.dataIndex)
+            }
+          })
+          this.settingColumns = JSON.parse(JSON.stringify(arr3))
+          this.isfiltershow = true
+          colSettings.map((item) => {
+            if (item.key != 'rowIndex') {
+              item.customCell = () => {
+                return {
+                  style: {
+                    wordWrap: 'break-word',
+                    wordBreak: 'break-all',
+                    whiteSpace: 'normal',
+                    minHeight: '50px',
+                    width: '160px',
+                  },
+                }
+              }
+              item.customHeaderCell = () => {
+                return {
+                  style: {
+                    whiteSpace: 'pre-wrap',
+                  },
+                }
+              }
+            }
+          })
+          this.filterColumn = colSettings
+        }
+        this.$emit('setChange', this.filterColumn)
+      }).catch(()=>{
+          // 查不到默认展示传递过来的
+          let allSettingColumns = []
+          this.defColumns.forEach(function (item, i, array) {
+            allSettingColumns.push(item.dataIndex)
+          })
+          this.settingColumns = JSON.parse(JSON.stringify(allSettingColumns))
+          this.filterColumn = this.defColumns
+          this.isfiltershow = true
+      })
+    },
+  },
 }
 </script>
-
 <style lang="scss">
 .table-draggable-handle {
+  /* width: 10px !important; */
   height: 100% !important;
   left: auto !important;
   right: -5px;
@@ -738,39 +482,5 @@ const initColumns = () => {
 .resize-table-th {
   position: relative;
   overflow-wrap: break-word;
-  cursor: move;
-  user-select: none;
-  transition: all 0.2s ease;
-}
-.resize-table-th:hover {
-  background-color: #f0f2f5;
-}
-.resize-table-th:active {
-  cursor: grabbing;
-  background-color: #e6f7ff;
-}
-.table-column-drag-icon {
-  display: inline-block;
-  margin-right: 4px;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  cursor: move;
-  color: #108ee9;
-}
-.resize-table-th:hover .table-column-drag-icon {
-  opacity: 1;
-}
-
-// 加载更多样式
-.virtual-loading-more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background-color: #fafafa;
-  border-top: 1px solid #e8e8e8;
-  color: rgba(0, 0, 0, 0.65);
-  font-size: 14px;
-  transition: all 0.3s ease;
 }
 </style>

@@ -5,17 +5,17 @@
         <a-row>
           <a-col :span="24">
             <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择仓库代码')" />
+              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择仓库代码')"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
             <a-form-model-item :label="$t('门编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="doorNo">
-              <a-input v-model="model.doorNo" :placeholder="$t('请输入门编号')" ></a-input>
+              <a-input v-model="model.doorNo" :placeholder="$t('请输入门编号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
             <a-form-model-item :label="$t('门')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="doorName">
-              <a-input v-model="model.doorName" :placeholder="$t('请输入门')" ></a-input>
+              <a-input v-model="model.doorName" :placeholder="$t('请输入门')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
@@ -35,17 +35,17 @@
           </a-col>
           <a-col :span="24">
             <a-form-model-item :label="$t('IP1')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="doorIp1">
-              <a-input v-model="model.doorIp1" :placeholder="$t('请输入IP1')" ></a-input>
+              <a-input v-model="model.doorIp1" :placeholder="$t('请输入IP1')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
             <a-form-model-item :label="$t('IP2')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="doorIp2">
-              <a-input v-model="model.doorIp2" :placeholder="$t('请输入IP2')" ></a-input>
+              <a-input v-model="model.doorIp2" :placeholder="$t('请输入IP2')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
             <a-form-model-item :label="$t('IP3')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="doorIp3">
-              <a-input v-model="model.doorIp3" :placeholder="$t('请输入IP3')" ></a-input>
+              <a-input v-model="model.doorIp3" :placeholder="$t('请输入IP3')"  ></a-input>
             </a-form-model-item>
           </a-col>
         </a-row>
@@ -64,7 +64,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -73,82 +73,83 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 5 }
+          sm: { span: 5 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         confirmLoading: false,
         validatorRules: {
            whNo: [
-              { required: true, message: '请输入仓库代码!' }
+              { required: true, message: '请输入仓库代码!'},
            ],
            doorNo: [
-              { required: true, message: '请输入门编号!' },
-             { validator: (rule, value, callback) => validateDuplicateValue('conf_door', 'DOOR_NO', value, this.model.id, callback) }
+              { required: true, message: '请输入门编号!'},
+             { validator: (rule, value, callback) => validateDuplicateValue('conf_door', 'DOOR_NO', value, this.model.id, callback)},
 
            ],
            doorName: [
-              { required: true, message: '请输入门!' }
-           ]
+              { required: true, message: '请输入门!'},
+           ],
         },
         url: {
-          add: '/wmsConfig/confDoor/add',
-          edit: '/wmsConfig/confDoor/edit',
-          queryById: '/wmsConfig/confDoor/queryById'
+          add: "/wmsConfig/confDoor/add",
+          edit: "/wmsConfig/confDoor/edit",
+          queryById: "/wmsConfig/confDoor/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
-      }
+      },
     }
   }
 </script>

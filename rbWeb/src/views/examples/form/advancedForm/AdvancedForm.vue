@@ -32,20 +32,20 @@
                 <a @click="saveRow(record.key)">添加</a>
                 <a-divider type="vertical" />
                 <a-popconfirm title="是否要删除此行？" @confirm="remove(record.key)">
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-popconfirm>
               </span>
               <span v-else>
-                <a @click="saveRow(record.key)">{{ $t('保存') }}</a>
+                <a @click="saveRow(record.key)">{{$t('保存')}}</a>
                 <a-divider type="vertical" />
-                <a @click="cancel(record.key)">{{ $t('取消') }}</a>
+                <a @click="cancel(record.key)">{{$t('取消')}}</a>
               </span>
             </template>
             <span v-else>
-              <a @click="toggle(record.key)">{{ $t('编辑') }}</a>
+              <a @click="toggle(record.key)">{{$t('编辑')}}</a>
               <a-divider type="vertical" />
               <a-popconfirm title="是否要删除此行？" @confirm="remove(record.key)">
-                <a>{{ $t('删除') }}</a>
+                <a>{{$t('删除')}}</a>
               </a-popconfirm>
             </span>
           </template>
@@ -156,12 +156,12 @@ export default {
       this.data = newData
     },
     saveRow(key) {
-      const target = this.data.filter(item => item.key === key)[0]
+      let target = this.data.filter(item => item.key === key)[0]
       target.editable = false
       target.isNew = false
     },
     toggle(key) {
-      const target = this.data.filter(item => item.key === key)[0]
+      let target = this.data.filter(item => item.key === key)[0]
       target.editable = !target.editable
     },
     getRowByKey(key, newData) {
@@ -169,7 +169,7 @@ export default {
       return (newData || data).filter(item => item.key === key)[0]
     },
     cancel(key) {
-      const target = this.data.filter(item => item.key === key)[0]
+      let target = this.data.filter(item => item.key === key)[0]
       target.editable = false
     },
     handleChange(value, key, column) {
@@ -185,7 +185,7 @@ export default {
     validate() {
       this.$refs.repository.form.validateFields((err, values) => {
         if (!err) {
-          this.$notification.error({
+          this.$notification['error']({
             message: 'Received values of form:',
             description: values
           })
@@ -193,7 +193,7 @@ export default {
       })
       this.$refs.task.form.validateFields((err, values) => {
         if (!err) {
-          this.$notification.error({
+          this.$notification['error']({
             message: 'Received values of form:',
             description: values
           })
@@ -204,7 +204,7 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .card {
   margin-bottom: 24px;
 }

@@ -40,13 +40,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('sps通知表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -66,11 +60,10 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="SpsMessageList"
+      <e-table headingCode="SpsMessageList"
         ref="table"
         size="middle"
-
+        
         bordered
         rowKey="id"
         :columns="columns"
@@ -136,7 +129,7 @@
 
   export default {
     name: 'SpsMessageList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       SpsMessageModal
     },
@@ -148,131 +141,131 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '接口路径',
-            align: 'center',
+            title:'接口路径',
+            align:"center",
             dataIndex: 'interfacePath'
           },
           {
-            title: '任务编码',
-            align: 'center',
+            title:'任务编码',
+            align:"center",
             dataIndex: 'taskCode'
           },
           {
-            title: '任务类型',
-            align: 'center',
+            title:'任务类型',
+            align:"center",
             dataIndex: 'mainTaskType'
           },
           {
-            title: 'AGV小车号',
-            align: 'center',
+            title:'AGV小车号',
+            align:"center",
             dataIndex: 'agvCode'
           },
           {
-            title: 'AGV绑定的产品编号',
-            align: 'center',
+            title:'AGV绑定的产品编号',
+            align:"center",
             dataIndex: 'productCode'
           },
           {
-            title: '产品类型',
-            align: 'center',
+            title:'产品类型',
+            align:"center",
             dataIndex: 'productType'
           },
           {
-            title: '绑定/解绑',
-            align: 'center',
+            title:'绑定/解绑',
+            align:"center",
             dataIndex: 'bindingType'
           },
           {
-            title: '放行类型',
-            align: 'center',
+            title:'放行类型',
+            align:"center",
             dataIndex: 'releaseType'
           },
           {
-            title: '站点编号',
-            align: 'center',
+            title:'站点编号',
+            align:"center",
             dataIndex: 'stationName'
           },
           {
-            title: '放行的目标站点',
-            align: 'center',
+            title:'放行的目标站点',
+            align:"center",
             dataIndex: 'targetstation'
           },
           {
-            title: '小车当前地标',
-            align: 'center',
+            title:'小车当前地标',
+            align:"center",
             dataIndex: 'currentNodeCode'
           },
           {
-            title: '任务线路',
-            align: 'center',
+            title:'任务线路',
+            align:"center",
             dataIndex: 'taskLine'
           },
           {
-            title: 'AGV到站时间',
-            align: 'center',
+            title:'AGV到站时间',
+            align:"center",
             dataIndex: 'time'
           },
           {
-            title: '请求内容',
-            align: 'center',
+            title:'请求内容',
+            align:"center",
             dataIndex: 'jsonContent'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-
+            align:"center",
+            fixed:"right",
+            
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/sps/spsMessage/list',
-          delete: '/sps/spsMessage/delete',
-          deleteBatch: '/sps/spsMessage/deleteBatch',
-          exportXlsUrl: '/sps/spsMessage/exportXls',
-          importExcelUrl: 'sps/spsMessage/importExcel'
-
+          list: "/sps/spsMessage/list",
+          delete: "/sps/spsMessage/delete",
+          deleteBatch: "/sps/spsMessage/deleteBatch",
+          exportXlsUrl: "/sps/spsMessage/exportXls",
+          importExcelUrl: "sps/spsMessage/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'interfacePath', text: '接口路径', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'taskCode', text: '任务编码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'mainTaskType', text: '任务类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'agvCode', text: 'AGV小车号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'productCode', text: 'AGV绑定的产品编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'productType', text: '产品类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'bindingType', text: '绑定/解绑', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'releaseType', text: '放行类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'stationName', text: '站点编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'targetstation', text: '放行的目标站点', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'currentNodeCode', text: '小车当前地标', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'taskLine', text: '任务线路', dictCode: '' })
-        fieldList.push({ type: 'datetime', value: 'time', text: 'AGV到站时间' })
-        fieldList.push({ type: 'Text', value: 'jsonContent', text: '请求内容', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'interfacePath',text:'接口路径',dictCode:''})
+        fieldList.push({type:'string',value:'taskCode',text:'任务编码',dictCode:''})
+        fieldList.push({type:'string',value:'mainTaskType',text:'任务类型',dictCode:''})
+        fieldList.push({type:'string',value:'agvCode',text:'AGV小车号',dictCode:''})
+        fieldList.push({type:'string',value:'productCode',text:'AGV绑定的产品编号',dictCode:''})
+        fieldList.push({type:'string',value:'productType',text:'产品类型',dictCode:''})
+        fieldList.push({type:'string',value:'bindingType',text:'绑定/解绑',dictCode:''})
+        fieldList.push({type:'string',value:'releaseType',text:'放行类型',dictCode:''})
+        fieldList.push({type:'string',value:'stationName',text:'站点编号',dictCode:''})
+        fieldList.push({type:'string',value:'targetstation',text:'放行的目标站点',dictCode:''})
+        fieldList.push({type:'string',value:'currentNodeCode',text:'小车当前地标',dictCode:''})
+        fieldList.push({type:'string',value:'taskLine',text:'任务线路',dictCode:''})
+        fieldList.push({type:'datetime',value:'time',text:'AGV到站时间'})
+        fieldList.push({type:'Text',value:'jsonContent',text:'请求内容',dictCode:''})
         this.superFieldList = fieldList
       }
     }

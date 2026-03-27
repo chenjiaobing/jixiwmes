@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     switchFullscreen
     @ok="handleOk"
@@ -26,13 +26,13 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 icon="reload"
                 @click="searchReset"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -206,11 +206,11 @@ export default {
         this.$message.warn(this.$t('请选择用户'))
         return
       }
-      const userId = this.selectedRowKeys[0]
-      const that = this
+      let userId = this.selectedRowKeys[0]
+      var that = this
       getAction(this.pickTaskUrl, {
         taskIds: that.taskIds,
-        userId
+        userId: userId
       }).then(res => {
         if (res.success) {
           that.selectedRowKeys = []
@@ -224,11 +224,11 @@ export default {
       })
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       this.loadData()
@@ -239,7 +239,7 @@ export default {
       return {
         on: {
           click: () => {
-            const data = []
+            let data = []
             data.push(record.id)
             this.onSelectChange(data, [record])
           }

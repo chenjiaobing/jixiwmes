@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     @cancel="close"
@@ -21,7 +21,7 @@
               style="position: absolute;padding:5px;box-sizing: content-box;"
               @click="pClick(item,item.id)"
             >
-              {{ item.bqUse == 'text'?item.title + ': ' + item.printKey:'' }}
+              {{item.bqUse == 'text'?item.title + ': ' + item.printKey:''}}
               <vue-qr
                 v-if="item.bqUse == 'qrCode'"
                 :text="item.printKey"
@@ -68,7 +68,7 @@
       </a-row>
     </div>
     <template #footer>
-      <a-button @click="close">取消</a-button>
+      <a-button  @click="close">取消</a-button>
       <a-button type="primary" v-print="'#print_item'">预览</a-button>
       <a-button type="primary" @click="handleOk">保存</a-button>
     </template>
@@ -96,7 +96,7 @@ export default {
   watch: {
     pitchOn: {
       handler: function(n, y) {
-        const cla = n[0]
+        let cla = n[0]
         this.styleObj = {
           fontSize: $(cla).css('font-size'),
           lineHeight: $(cla).css('line-height'),
@@ -113,8 +113,8 @@ export default {
     styleObj: {
       handler: function(n, y) {
         this.pitchOn.map((v, i) => {
-          const top = $(v).css('top')
-          $(v).css({ ...n, top })
+          let top = $(v).css('top')
+          $(v).css({...n,top})
         })
       },
       deep: true // 开启深度监控
@@ -133,13 +133,13 @@ export default {
   // },
   directives: {
     drag: function(el) {
-      const dragBox = el
+      let dragBox = el
       dragBox.onmousedown = e => {
-        const disX = e.clientX - dragBox.offsetLeft
-        const disY = e.clientY - dragBox.offsetTop
+        let disX = e.clientX - dragBox.offsetLeft
+        let disY = e.clientY - dragBox.offsetTop
         document.onmousemove = e => {
-          const left = e.clientX - disX
-          const top = e.clientY - disY
+          let left = e.clientX - disX
+          let top = e.clientY - disY
           dragBox.style.left = left + 'px'
           dragBox.style.top = top + 'px'
         }
@@ -173,9 +173,9 @@ export default {
     },
     pClick(item, id) {
       if (this.onShfit) {
-        const index = this.pitchOn.indexOf('.p_' + item.id)
+        let index = this.pitchOn.indexOf('.p_' + item.id)
         if (index > -1) {
-          this.pitchOn.splice(index, 1, '.p_' + item.id)
+          this.pitchOn.splice(index, 1,'.p_' + item.id)
         } else {
           this.pitchOn.push('.p_' + id)
         }
@@ -184,7 +184,7 @@ export default {
         this.pitchOn.push('.p_' + id)
       }
       this.domList.map((item, index) => {
-        const cla = '.p_' + item.id
+        let cla = '.p_' + item.id
         $(cla).css('background', '#ececec')
         this.pitchOn.map((v, i) => {
           $(v).css('background', '#fff')
@@ -211,16 +211,16 @@ export default {
       this.pitchOn = []
     },
     handleOk() {
-      const printTempDetailList = []
+      let printTempDetailList = []
       this.domList.map((item, index) => {
-        const cla = '.p_' + item.id
-        const sty = $(cla).attr('style')
+        let cla = '.p_' + item.id
+        let sty = $(cla).attr('style')
         printTempDetailList.push({
           ...item,
           vueStyle: sty
         })
       })
-      const prom = { ...this.model, printTempDetailList }
+      let prom = { ...this.model, printTempDetailList }
       putAction('/print/printTemp/edit', prom).then(res => {
         this.close()
         console.log(res)

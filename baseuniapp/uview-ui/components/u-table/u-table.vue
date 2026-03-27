@@ -67,7 +67,7 @@
 				let style = {};
 				style.borderLeft = `solid 1px ${this.borderColor}`;
 				style.borderTop = `solid 1px ${this.borderColor}`;
-				style.backgroundColor = this.bgColor;;
+				style.backgroundColor = this.bgColor;
 				return style;
 			}
 		}

@@ -20,11 +20,11 @@
 
   export default {
     name: 'JVXETableDemo',
-    components: { JVxeDemo2, JVxeDemo1 },
+    components: {JVxeDemo2, JVxeDemo1},
     data() {
       return {}
     },
-    methods: {}
+    methods: {},
   }
 </script>
 

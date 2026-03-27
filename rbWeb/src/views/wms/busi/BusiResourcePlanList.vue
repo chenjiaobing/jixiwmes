@@ -41,13 +41,13 @@
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -62,11 +62,9 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:zyjhExp'"
-        @click="handleExportSetXls('资源计划表')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="download"
+      v-has="'admin:zyjhExp'"
+      @click="handleExportSetXls('资源计划表')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -94,13 +92,12 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:zyjhClear'">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:zyjhClear'">{{$t('清空')}}</a>
       </div>
 
-      <e-table
-        headingCode="BusiResourcePlanList"
+      <e-table headingCode="BusiResourcePlanList"
         ref="table"
         size="middle"
 
@@ -119,7 +116,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -129,7 +126,7 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -138,7 +135,7 @@
             size="small"
             @click="downloadFile(text)"
             v-has="'admin:zyjhDwLoad'"
-          >{{ $t('下载') }}</a-button>
+          >{{$t('下载')}}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
@@ -159,10 +156,10 @@
             </a-menu>
           </a-dropdown>-->
           <a-popconfirm :title="$t('确定取消计划吗?')" @confirm="() => handleDelete(record.id)">
-            <a v-has="'admin:zyjhCp'">{{ $t('取消计划') }}</a>
+            <a v-has="'admin:zyjhCp'">{{$t('取消计划')}}</a>
           </a-popconfirm>
           <a-divider type="vertical"/>
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
         </span>
       </e-table>
     </div>
@@ -206,7 +203,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
 
@@ -218,7 +215,7 @@ export default {
         {
           title: this.$t('计划时间'),
           align: 'center',
-          dataIndex: 'beginTime'
+          dataIndex: 'beginTime',
           // customRender: function(text) {
           //   return !text ? '' : text.length > 10 ? text.substr(0, 10) : text
           // }
@@ -257,13 +254,13 @@ export default {
         //   dataIndex: 'linkLineItemNo'
         // },
         {
-            title: this.$t('创建人'),
-            align: 'center',
+            title:this.$t('创建人'),
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
-            title: this.$t('创建日期'),
-            align: 'center',
+            title:this.$t('创建日期'),
+            align:"center",
             dataIndex: 'createTime'
           },
         {
@@ -292,13 +289,13 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'tenantId', text: '租户字段', dictCode: '' })
       fieldList.push({ type: 'string', value: 'resourceType', text: '资源类型', dictCode: '' })
       fieldList.push({ type: 'date', value: 'beginTime', text: '计划开始时间' })

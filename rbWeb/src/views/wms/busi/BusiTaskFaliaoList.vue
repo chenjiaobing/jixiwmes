@@ -25,27 +25,27 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('物料名称')">
-                <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
-              </a-form-item>
-            </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('供应商代码')">
-                <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
-              </a-form-item>
-            </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('出库类型')">
-                <j-dict-select-tag
-                  type="list"
-                  v-model="queryParam.linkType"
-                  dictCode="order_types"
-                  :placeholder="$t('请选择出库类型')"
-                />
-              </a-form-item>
-            </a-col>
-            <!-- <a-col :span="span">
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('物料名称')">
+              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('供应商代码')">
+              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('出库类型')">
+              <j-dict-select-tag
+                type="list"
+                v-model="queryParam.linkType"
+                dictCode="order_types"
+                :placeholder="$t('请选择出库类型')"
+              />
+            </a-form-item>
+          </a-col>
+          <!-- <a-col :span="span">
                 <a-form-model-item
                   :label="$t('出库类型')"
                   :labelCol="labelCol"
@@ -60,37 +60,37 @@
                   />
                 </a-form-model-item>
               </a-col> -->
-            <a-col :xl="10" :lg="14" :md="12" :sm="24">
-              <a-form-item :label="$t('要求上线时间')">
-                <j-date
-                  :placeholder="$t('请选择开始日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD"
-                  v-model="queryParam.approTime_begin"
-                ></j-date>
-                <span class="query-group-split-cust"></span>
-                <j-date
-                  :placeholder="$t('请选择结束日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD"
-                  v-model="queryParam.approTime_end"
-                ></j-date>
-              </a-form-item>
-            </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('操作人')">
-                <j-popup
-                  v-model="queryParam.operUser_t"
-                  field="operUser_t"
-                  org-fields="username,realname"
-                  dest-fields="operUser,operUser_t"
-                  code="sys_user"
-                  :multi="false"
-                  @input="popupCallback"
-                />
+          <a-col :xl="10" :lg="14" :md="12" :sm="24">
+            <a-form-item :label="$t('要求上线时间')">
+              <j-date
+                :placeholder="$t('请选择开始日期')"
+                class="query-group-cust"
+                dateFormat="YYYY-MM-DD"
+                v-model="queryParam.approTime_begin"
+              ></j-date>
+              <span class="query-group-split-cust"></span>
+              <j-date
+                :placeholder="$t('请选择结束日期')"
+                class="query-group-cust"
+                dateFormat="YYYY-MM-DD"
+                v-model="queryParam.approTime_end"
+              ></j-date>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('操作人')">
+              <j-popup
+                v-model="queryParam.operUser_t"
+                field="operUser_t"
+                org-fields="username,realname"
+                dest-fields="operUser,operUser_t"
+                code="sys_user"
+                :multi="false"
+                @input="popupCallback"
+              />
               <!-- <a-input :placeholder="$t('请输入操作人')" v-model="queryParam.operUser"></a-input> -->
-              </a-form-item>
-            </a-col>
+            </a-form-item>
+          </a-col>
 
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('班次')">
@@ -231,7 +231,7 @@
             size="small"
             @click="downloadFile(text)"
             v-has="'admin:flTkDwLoad'"
-          >{{ $t('下载') }}</a-button
+            >{{ $t('下载') }}</a-button
           >
         </template>
 
@@ -285,7 +285,7 @@ export default {
   mixins: [JeecgListMixin, mixinDevice],
   components: {
     BusiTaskFaliaoModal,
-    BusiPickUserModal
+    BusiPickUserModal,
   },
   data() {
     return {
@@ -306,98 +306,98 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          fixed: "left",
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('关联单号'),
           align: 'center',
-          dataIndex: 'linkNo'
+          dataIndex: 'linkNo',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('操作人'),
           align: 'center',
-          dataIndex: 'operUser_dictText'
+          dataIndex: 'operUser_dictText',
         },
         {
           title: this.$t('上线时间'),
           align: 'center',
-          dataIndex: 'approTime'
+          dataIndex: 'approTime',
         },
         {
           title: this.$t('任务优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: this.$t('出库类型'),
           align: 'center',
-          dataIndex: 'approUser'
+          dataIndex: 'approUser',
         },
         {
           title: this.$t('源仓位'),
           align: 'center',
-          dataIndex: 'sourceStorage'
+          dataIndex: 'sourceStorage',
         },
         {
           title: this.$t('任务数量'),
           align: 'center',
-          dataIndex: 'taskNum'
+          dataIndex: 'taskNum',
         },
         {
           title: this.$t('拣选已完成未交付数量'),
           align: 'center',
-          dataIndex: 'completeNum'
+          dataIndex: 'completeNum',
         },
         {
           title: this.$t('班次'),
           align: 'center',
-          dataIndex: 'workClass_dictText'
+          dataIndex: 'workClass_dictText',
         },
         {
           title: this.$t('当前载具码'),
           align: 'center',
-          dataIndex: 'stackNo'
+          dataIndex: 'stackNo',
         },
         {
           title: this.$t('源载具码'),
           align: 'center',
-          dataIndex: 'sourceStackNo'
+          dataIndex: 'sourceStackNo',
         },
         {
           title: '源储位',
           align: 'center',
-          dataIndex: 'sourceType_dictText'
+          dataIndex: 'sourceType_dictText',
         },
         {
           title: this.$t('目标类型'),
           align: 'center',
-          dataIndex: 'tarType_dictText'
+          dataIndex: 'tarType_dictText',
         },
         {
           title: this.$t('目标仓位'),
           align: 'center',
-          dataIndex: 'tarStorage'
+          dataIndex: 'tarStorage',
         },
         // {
         //   title: this.$t('任务单位'),
@@ -407,12 +407,12 @@ export default {
         {
           title: this.$t('请求人'),
           align: 'center',
-          dataIndex: 'reqUser_dictText'
+          dataIndex: 'reqUser_dictText',
         },
         {
           title: this.$t('请求时间'),
           align: 'center',
-          dataIndex: 'reqTime'
+          dataIndex: 'reqTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -420,7 +420,7 @@ export default {
         {
           title: this.$t('最后操作时间'),
           align: 'center',
-          dataIndex: 'operTime'
+          dataIndex: 'operTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -428,27 +428,27 @@ export default {
         {
           title: this.$t('任务单号'),
           align: 'center',
-          dataIndex: 'taskNo'
+          dataIndex: 'taskNo',
         },
         {
           title: this.$t('生产批次'),
           align: 'center',
-          dataIndex: 'produceBatchNo'
+          dataIndex: 'produceBatchNo',
         },
         {
           title: this.$t('生产日期'),
           align: 'center',
-          dataIndex: 'imBatchNo'
+          dataIndex: 'imBatchNo',
         },
         {
           title: this.$t('任务状态'),
           align: 'center',
-          dataIndex: 'taskStatus_dictText'
+          dataIndex: 'taskStatus_dictText',
         },
         {
           title: this.$t('任务类型'),
           align: 'center',
-          dataIndex: 'taskType_dictText'
+          dataIndex: 'taskType_dictText',
         },
         // {
         //   title: this.$t('关联单号名称'),
@@ -463,7 +463,7 @@ export default {
         {
           title: this.$t('要求发料班次时间'),
           align: 'center',
-          dataIndex: 'workClassDate'
+          dataIndex: 'workClassDate',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -489,12 +489,12 @@ export default {
         {
           title: this.$t('处理状态'),
           align: 'center',
-          dataIndex: 'dealStatus_dictText'
+          dataIndex: 'dealStatus_dictText',
         },
         {
           title: this.$t('是否异常单'),
           align: 'center',
-          dataIndex: 'isUnnormal_dictText'
+          dataIndex: 'isUnnormal_dictText',
         },
         // {
         //   title: this.$t('附件ID'),
@@ -513,14 +513,14 @@ export default {
         // },
         {
           title: this.$t('创建人'),
-          align: 'center',
+          align:"center",
           dataIndex: 'createBy_dictText'
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
-        }
+          dataIndex: 'remark',
+        },
       ],
       url: {
         // list: "/busi/busiTaskFaliao/list",
@@ -531,12 +531,12 @@ export default {
         exportXlsUrl: '/busi/busiTaskIm/exportXls',
         importExcelUrl: 'busi/busiTaskFaliao/importExcel',
         // pickTaskUrl: '/busi/busiTaskFaliao/pickTask'
-        pickTaskUrl: '/busi/busiTaskIm/pickTask'
+        pickTaskUrl: '/busi/busiTaskIm/pickTask',
       },
       dictOptions: {},
       superFieldList: [],
       taskIds: '',
-      taskType: 'faliao'
+      taskType: 'faliao',
     }
   },
   created() {
@@ -545,8 +545,8 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   // add 2024-11-22
   mounted() {
@@ -563,7 +563,7 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
@@ -572,8 +572,8 @@ export default {
       }
       this.queryParam.taskType = this.taskType + '_nlike'
       this.queryParam.taskStatus = 'dcl,wwc_nlike'
-      const params = this.getQueryParams() // 查询条件
-      console.log(params, 'params')
+      var params = this.getQueryParams() //查询条件
+      console.log(params,'params')
       params.taskType = this.taskType
       this.loading = true
       getAction(this.url.list, params).then((res) => {
@@ -582,14 +582,14 @@ export default {
           this.dataSource = this.dataSource.filter((item) => item.taskNum !== 0)
           // add wujunyang 2024-6-20
           for (const item of this.dataSource) {
-            if (item.completeNum > 0) {
-              item.taskStatus_dictText = '进行中'
+            if(item.completeNum>0){
+              item.taskStatus_dictText = "进行中"
             }
           }
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -625,7 +625,7 @@ export default {
       this.queryParam = Object.assign(this.queryParam, row)
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'taskNo', text: '任务单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
@@ -664,8 +664,8 @@ export default {
       fieldList.push({ type: 'string', value: 'linkLineItemNo', text: '关联行项目号', dictCode: '' })
       fieldList.push({ type: 'Text', value: 'remark', text: '备注', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped lang="less">

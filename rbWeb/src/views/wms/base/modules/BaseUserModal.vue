@@ -2,7 +2,7 @@
   <j-modal
     :maskClosable="false"
     :width="880"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     dialogClass="isFixHeight"
     @ok="handleOk"
@@ -21,37 +21,37 @@
     },
     data() {
       return {
-        title: '',
+        title:'',
         visible: false,
         disableSubmit: false
       }
     },
-    methods: {
+    methods:{
       add () {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.add()
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.add();
         })
       },
       edit (record) {
-        this.visible = true
-        this.$nextTick(() => {
-          if (!record.selectedRole) { // 如果返回的值为空，为了不让它显示一个空块，将空值改为undefined
+        this.visible=true
+        this.$nextTick(()=>{
+          if(!record.selectedRole) { // 如果返回的值为空，为了不让它显示一个空块，将空值改为undefined
             record.selectedRole = undefined
           }
-          this.$refs.realForm.edit(record)
+          this.$refs.realForm.edit(record);
         })
       },
       close () {
-        this.$refs.realForm.close()
-        this.visible = false
+        this.$refs.realForm.close();
+        this.visible = false;
       },
       handleOk () {
-        this.$refs.realForm.handleOk()
+        this.$refs.realForm.handleOk();
       },
-      submitCallback() {
-        this.$emit('ok')
-        this.visible = false
+      submitCallback(){
+        this.$emit('ok');
+        this.visible = false;
       },
       handleCancel () {
         this.close()

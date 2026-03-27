@@ -1,13 +1,37 @@
-// Vue 3 中不再需要 VueAxios 插件，直接使用 axios 实例即可
-// 此文件仅用于保持兼容性，建议直接导入 request.js 中的 axios 实例
+const VueAxios = {
+    vm: {},
+    // eslint-disable-next-line no-unused-vars
+    install(Vue, router = {}, instance) {
+        if (this.installed) {
+            return;
+        }
+        this.installed = true;
 
-import request from './request'
+        if (!instance) {
+            // eslint-disable-next-line no-console
+            console.error('You have to install axios');
+            return;
+        }
 
-export const VueAxios = {
-  install: (app, router = {}, instance = request) => {
-    app.config.globalProperties.axios = instance
-    app.config.globalProperties.$http = instance
-  }
+        Vue.axios = instance;
+
+        Object.defineProperties(Vue.prototype, {
+            axios: {
+                get: function get() {
+                    return instance;
+                }
+            },
+            $http: {
+                get: function get() {
+                    return instance;
+                }
+            }
+        });
+    }
+};
+
+export {
+    VueAxios,
+    // eslint-disable-next-line no-undef
+    //instance as axios
 }
-
-export default request

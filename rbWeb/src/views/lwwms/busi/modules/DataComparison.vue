@@ -2,7 +2,7 @@
   <j-modal
     :maskClosable="false"
     :width="1380"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="close"
     dialogClass="isFixHeight"
@@ -41,27 +41,27 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           width: 147,
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('收货计划单号'),
           align: 'center',
-          dataIndex: 'imNo'
+          dataIndex: 'imNo',
         },
         {
           title: this.$t('订单类型'),
           align: 'center',
-          dataIndex: 'orderType_dictText'
-        }
+          dataIndex: 'orderType_dictText',
+        },
       ],
       baocai: [],
       title: this.$t('数据对比'),
       visible: false,
       disableSubmit: false,
       status: 0,
-      loading: false
+      loading: false,
     }
   },
   methods: {
@@ -72,17 +72,17 @@ export default {
     },
     getList() {
       getAction('/sys/dataLog/listlogByid', { id: this.order }).then((res) => {
-        const objMap = res.result
+        let objMap = res.result
         for (const key in objMap) {
           if (Object.hasOwnProperty.call(objMap, key)) {
             if (key == 'objectmain') {
               this.activeKey = key
               this.refKeys.unshift(key)
-              const objdata = this.dataProcessing(objMap[key])
+              let objdata = this.dataProcessing(objMap[key])
               this.dataItem.unshift(objdata)
             } else {
               this.refKeys.push(key)
-              const objdata = this.dataProcessing(objMap[key])
+              let objdata = this.dataProcessing(objMap[key])
               this.dataItem.push(objdata)
             }
           }
@@ -91,12 +91,12 @@ export default {
       })
     },
     dataProcessing(obj) {
-      const list = JSON.parse(JSON.stringify(obj.list))
+      let list = JSON.parse(JSON.stringify(obj.list))
       // json转成对象
-      const arr = []
+      let arr = []
       list.map((item, index) => {
-        const dataContent = JSON.parse(item.dataContent)
-        const obj = {}
+        let dataContent = JSON.parse(item.dataContent)
+        let obj = {}
         if (dataContent.length > 0) {
           // arr.push(Object.assign(item, dataContent[0]))
         } else {
@@ -113,14 +113,14 @@ export default {
               align: 'center',
               width: 150,
               title: this.$t(obj.titlemap[key]),
-              dataIndex: key
+              dataIndex: key,
             })
           } else {
             obj.columns.push({
               align: 'center',
               width: 150,
               title: this.$t(obj.titlemap[key]),
-              dataIndex: key
+              dataIndex: key,
             })
           }
         }
@@ -131,8 +131,8 @@ export default {
     close() {
       this.visible = false
       this.dataItem = []
-    }
-  }
+    },
+  },
 }
 </script>
 

@@ -262,7 +262,7 @@
 				if(itr == -1){
 					this.music.error()
 					uni.showToast({title:"找不到当前仓位中" + value,icon: 'none'})
-					return
+
 				}else{
 					this.XLHlist.push({...obj,query03:itr.query04,query04:itr.query05})
 					this.music.success()
@@ -373,7 +373,7 @@
 			},
 			ScanConfirm(e){
 				if(e == 6){
-					return
+
 				}else{
 					if(e == 4){
 						if (!this.form.query1) return uni.showToast({title: "请先选择系统柜号！",icon: 'none'})

@@ -1,14 +1,14 @@
 <template>
   <div class="footer">
     <!--<div class="links">-->
-    <!--<a href="http://www.jeecg.com" target="_blank">首页</a>-->
-    <!--<a href="https://github.com/zhangdaiscott/jeecg-boot" target="_blank">-->
-    <!--<a-icon type="github"/>-->
-    <!--</a>-->
-    <!--<a href="https://ant.design/">Ant Design</a>-->
-    <!--<a href="https://vuecomponent.github.io/ant-design-vue/docs/vue/introduce-cn/">Vue Antd</a>-->
+      <!--<a href="http://www.jeecg.com" target="_blank">首页</a>-->
+      <!--<a href="https://github.com/zhangdaiscott/jeecg-boot" target="_blank">-->
+        <!--<a-icon type="github"/>-->
+      <!--</a>-->
+      <!--<a href="https://ant.design/">Ant Design</a>-->
+      <!--<a href="https://vuecomponent.github.io/ant-design-vue/docs/vue/introduce-cn/">Vue Antd</a>-->
     <!--</div>-->
-    <!-- <div class="copyright">
+   <!-- <div class="copyright">
      Copyright
      <a-icon type="copyright"/>
      2019 <span></span>
@@ -18,11 +18,11 @@
 
 <script>
   export default {
-    name: 'LayoutFooter'
+    name: "LayoutFooter"
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .footer {
     padding: 0 16px;
     margin: 48px 0 24px;

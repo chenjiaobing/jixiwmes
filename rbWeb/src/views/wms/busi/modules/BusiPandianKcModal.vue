@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     :switchFullscreen="true"
     :footer="null"
@@ -17,11 +17,11 @@
               <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsNo"></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('物料名称')">
-              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
-            </a-form-item>
-          </a-col>
+  <a-col :xl="6" :lg="7" :md="8" :sm="24">
+  <a-form-item :label="$t('物料名称')">
+  <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+  </a-form-item>
+  </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('入库单号')">
               <a-input :placeholder="$t('请输入入库单号')" v-model="queryParam.imNo"></a-input>
@@ -33,26 +33,26 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('仓库代码')">
-                <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.whNo"></a-input>
-              </a-form-item>
-            </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('库位编码')">
-                <a-input :placeholder="$t('请输入库位编码')" v-model="queryParam.storageCode"></a-input>
-              </a-form-item>
-            </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('存储类型编码')">
-                <a-input :placeholder="$t('请输入存储类型编码')" v-model="queryParam.storTypeNo"></a-input>
-              </a-form-item>
-            </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('仓库代码')">
+              <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.whNo"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('库位编码')">
+              <a-input :placeholder="$t('请输入库位编码')" v-model="queryParam.storageCode"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('存储类型编码')">
+              <a-input :placeholder="$t('请输入存储类型编码')" v-model="queryParam.storTypeNo"></a-input>
+            </a-form-item>
+          </a-col>
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -64,33 +64,31 @@
     </div>
     <!-- <a-button type="primary" class="print-button" @click="generateJgInfo">生成</a-button> -->
 
-    <a-table
-      ref="table"
-      size="middle"
-      :scroll="{x:true}"
-      bordered
-      rowKey="index"
-      :columns="columns"
-      :dataSource="dataSource"
-      :pagination="ipagination"
-      :expandedRowKeys="expandedRowKeys"
-      @expand="handleExpand"
-      :loading="loading"
-      :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
-      class="j-table-force-nowrap"
-      @change="handleTableChange">
+      <a-table
+        ref="table"
+        size="middle"
+        :scroll="{x:true}"
+        bordered
+        rowKey="index"
+        :columns="columns"
+        :dataSource="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        @expand="handleExpand"
+        :loading="loading"
+        :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
+        class="j-table-force-nowrap"
+        @change="handleTableChange">
       <template slot="editSlot" slot-scope="text, record">
-        <div style="font-size: 12px;font-style: italic;">
-          <input
-            v-model="record.remark"
-            alt=""
-            style="max-width:80px;height:25px;" />
-        </div>
+            <div style="font-size: 12px;font-style: italic;">
+              <input v-model="record.remark"
+              alt="" style="max-width:80px;height:25px;" />
+            </div>
       </template>
     </a-table>
     <a-row class="pandian-btn">
-      <a-button type="primary" @click="chooseMingPan(1,'mingpan')" :class="status == 1 ? 'orange' : 'blue'">{{ $t('明盘任务') }}</a-button>
-      <a-button type="primary" @click="chooseAnPan(2,'anpan')" :class="status == 2 ? 'orange' : 'blue'">{{ $t('暗盘任务') }}</a-button>
+      <a-button type="primary" @click="chooseMingPan(1,'mingpan')"  :class="status == 1 ? 'orange' : 'blue'">{{$t('明盘任务')}}</a-button>
+      <a-button type="primary" @click="chooseAnPan(2,'anpan')" :class="status == 2 ? 'orange' : 'blue'">{{$t('暗盘任务')}}</a-button>
     </a-row>
   </j-modal>
 </template>
@@ -101,37 +99,37 @@ import pick from 'lodash.pick'
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-import { getAction, postAction } from '@/api/manage'
+import { getAction,postAction} from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
-    JDate
+    JDate,
   },
   mixins: [JeecgListMixin],
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: this.$t('库存表'),
-      width: 1080,
+      title:this.$t('库存表'),
+      width:1080,
       visible: false,
       model: {},
-      isAddPoint: false,
-      pdTypee: '',
-      status: 0,
+      isAddPoint:false,
+      pdTypee:'',
+      status:0,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
        columns: [
@@ -153,13 +151,13 @@ export default {
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
          {
           title: this.$t('备注'),
           align: 'center',
           dataIndex: 'remark',
-          scopedSlots: { customRender: 'editSlot' }
+          scopedSlots: {customRender: 'editSlot'},
 
         },
         {
@@ -246,18 +244,18 @@ export default {
           title: this.$t('冻结状态'),
           align: 'center',
           dataIndex: 'freezeStatus'
-        }
+        },
       ],
       expandedRowKeys: [],
-      dictOptions: {},
+      dictOptions:{},
       url: {
-        list: '/base/webGapi/listkc1'
+        list: '/base/webGapi/listkc1',
       },
       /* 排序参数 */
-      isorter: {
+      isorter:{
         column: 'createTime,id',
-        order: 'desc,desc'
-      }
+        order: 'desc,desc',
+      },
     }
   },
   created () {
@@ -270,83 +268,84 @@ export default {
           this.expandedRowKeys.push(record.id)
         }
       },
-    list() {
-      this.loadData()
-      this.visible = true
+    list(){
+      this.loadData();
+      this.visible = true;
         },
         onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
         // console.log(this.selectedRowKeys,this.selectionRows,'我是数据')
         },
-        chooseMingPan(id, type) {
+        chooseMingPan(id,type){
           this.status = id
           this.generateJgInfo(type)
         },
-        chooseAnPan(id, type) {
+        chooseAnPan(id,type){
           this.status = id
           this.generateJgInfo(type)
         },
-        generateJgInfo(type) {
-          const params = this.getQueryParams()// 查询条件
-          console.log(params)
+        generateJgInfo(type){
+          var params = this.getQueryParams();//查询条件
+          console.log(params);
 
-            if (params.goodsNo == '' && params.imNo == '' &&
-              params.suplyCode == '' &&
-              params.whNo == '' &&
-              params.storageCode == '' &&
-              params.storTypeNo == '' && (!this.selectionRows || this.selectionRows.length == 0)
-            ) {
+            if(params.goodsNo==''&&params.imNo==''
+              &&params.suplyCode==''
+              &&params.whNo==''
+              &&params.storageCode==''
+              &&params.storTypeNo==''&&(!this.selectionRows || this.selectionRows.length == 0)
+            ){
               this.$message.warn('请至少选择一条数据或输入选择')
               return
             }
 
-          const that = this
+          var that = this;
           that.$confirm({
-          title: '确认操作',
-          content: '是否生成?',
-          onOk: function() {
-            postAction('/base/webPapi/postpddata', {
-            list01: that.selectionRows,
-            pdType: type,
-              query01: params.goodsNo,
-              query02: params.imNo,
-              query03: params.suplyCode,
-              query04: params.whNo,
-              query05: params.storageCode,
-              query06: params.storTypeNo
+          title:"确认操作",
+          content:"是否生成?",
+          onOk: function(){
+            postAction(`/base/webPapi/postpddata`,{
+            list01:that.selectionRows,
+            pdType:type,
+              query01:params.goodsNo,
+              query02:params.imNo,
+              query03:params.suplyCode,
+              query04:params.whNo,
+              query05:params.storageCode,
+              query06:params.storTypeNo
 
-          }).then(res => {
-            if (res.success) {
+          }).then(res =>{
+            if(res.success){
               that.selectedRowKeys = []
-              that.selectionRows = []
+              that.selectionRows = [];
               that.status = 0
               that.visible = false
               that.close()
-            } else {
+            }else{
               that.$message.error(res.message)
             }
           })
           }
-        })
+        });
+
         },
       handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
-      this.loadData()
+      this.ipagination = pagination;
+      this.loadData();
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     close () {
-      this.$emit('close')
+      this.$emit('close');
       this.selectedRowKeys = []
       this.loadData(1)
-      this.visible = false
+      this.visible = false;
       this.queryParam = {}
     },
     handleCancel () {
@@ -354,7 +353,7 @@ export default {
     },
     handleOk () {
       this.close()
-    }
+    },
   }
 }
 </script>

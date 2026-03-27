@@ -69,7 +69,7 @@
         v-has="'admin:caigouExpMain'"
         icon="download"
         @click="handleExportXls1('完整信息模板')"
-      >{{ $t('完整信息模板') }}</a-button
+        >{{ $t('完整信息模板') }}</a-button
       >
       <a-button type="primary" v-has="'admin:caigouExpMain'" icon="download" @click="handleExportXls1('采购订单主')">{{
         $t('导出主表')
@@ -79,7 +79,7 @@
         v-has="'admin:caigouExpSche'"
         icon="download"
         @click="handleExportXls1('采购订单明细')"
-      >{{ $t('导出附表') }}</a-button
+        >{{ $t('导出附表') }}</a-button
       >
       <a-upload
         name="file"
@@ -145,8 +145,7 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未完成">
         <a-tab-pane :tab="$t('未完成') + '(' + statusTotal1.wwc + ')'" key="未完成">
-          <e-table
-            headingCode="BusiPoHList"
+          <e-table headingCode="BusiPoHList"
             ref="table"
             size="middle"
             bordered
@@ -210,8 +209,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成') + '(' + statusTotal1.ywc + ')'" key="已完成">
-          <e-table
-            headingCode="BusiPoHList"
+          <e-table headingCode="BusiPoHList"
             ref="table"
             size="middle"
             bordered
@@ -275,8 +273,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已取消') + '(' + statusTotal1.yqx + ')'" key="已取消">
-          <e-table
-            headingCode="BusiPoHList"
+          <e-table headingCode="BusiPoHList"
             ref="table"
             size="middle"
             bordered
@@ -364,7 +361,7 @@ export default {
     BusiPoHModal,
     BusiPoISubTable,
     JDate,
-    OperateGuidance
+    OperateGuidance,
   },
   data() {
     return {
@@ -389,37 +386,37 @@ export default {
         {
           title: this.$t('采购单号'),
           align: 'center',
-          dataIndex: 'poNo'
+          dataIndex: 'poNo',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'supplyNo'
+          dataIndex: 'supplyNo',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'supplyName'
+          dataIndex: 'supplyName',
         },
         {
           title: this.$t('联系人'),
           align: 'center',
-          dataIndex: 'contacts'
+          dataIndex: 'contacts',
         },
         {
           title: this.$t('手机'),
           align: 'center',
-          dataIndex: 'phoneNum'
+          dataIndex: 'phoneNum',
         },
         {
           title: this.$t('地址'),
           align: 'center',
-          dataIndex: 'addr'
+          dataIndex: 'addr',
         },
         {
           title: this.$t('计划到货时间'),
           align: 'center',
-          dataIndex: 'planTime'
+          dataIndex: 'planTime',
         },
         // {
         //   title: '采购组织',
@@ -434,41 +431,41 @@ export default {
         {
           title: this.$t('采购员'),
           align: 'center',
-          dataIndex: 'poCgy'
+          dataIndex: 'poCgy',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('创建人'),
           align: 'center',
-          dataIndex: 'createBy_dictText'
+          dataIndex: 'createBy_dictText',
         },
         {
           title: this.$t('创建日期'),
           align: 'center',
-          dataIndex: 'createTime'
+          dataIndex: 'createTime',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('附件'),
           align: 'center',
           dataIndex: 'poFileId',
-          scopedSlots: { customRender: 'fileSlot' }
+          scopedSlots: { customRender: 'fileSlot' },
         },
         {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'right',
-          scopedSlots: { customRender: 'action' }
-        }
+          fixed:"right",
+          scopedSlots: { customRender: 'action' },
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -482,10 +479,10 @@ export default {
         exportXlsUrl: '/busi/busiPoH/exportXls',
         importExcelUrl: '/busi/busiPoH/importExcel',
         importExcelUrl1: '/busi/busiPoH/importExcel1',
-        importExcelUrl2: '/busi/busiPoH/importExcel2'
+        importExcelUrl2: '/busi/busiPoH/importExcel2',
       },
       superFieldList: [],
-      statusTotal1: {}
+      statusTotal1: {},
     }
   },
   created() {
@@ -499,14 +496,14 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     },
     importExcelUrl1() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl1
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl1
     },
     importExcelUrl2() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl2
-    }
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl2
+    },
   },
   methods: {
     statusTotal() {
@@ -539,16 +536,16 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未完成') {
             this.total2 = res.result.total
@@ -560,7 +557,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -575,13 +572,13 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'poNo', text: '采购单号', dictCode: '' })
       fieldList.push({
         type: 'popup',
         value: 'supplyNo',
         text: '供应商代码',
-        popup: { code: 'base_supply_pop', field: 'supply_no', orgFields: 'supply_no', destFields: 'supply_no' }
+        popup: { code: 'base_supply_pop', field: 'supply_no', orgFields: 'supply_no', destFields: 'supply_no' },
       })
       fieldList.push({ type: 'string', value: 'supplyName', text: '供应商名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'contacts', text: '联系人', dictCode: '' })
@@ -595,10 +592,10 @@ export default {
       fieldList.push({ type: 'string', value: 'poCgy', text: '采购员', dictCode: 'PO_cgy' })
       fieldList.push({ type: 'string', value: 'status', text: '状态', dictCode: 'po_status' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

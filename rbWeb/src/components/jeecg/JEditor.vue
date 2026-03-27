@@ -25,7 +25,7 @@
   import 'tinymce/plugins/textcolor'
   import 'tinymce/plugins/fullscreen'
   import 'tinymce/icons/default'
-  import { uploadAction, getFileAccessHttpUrl } from '@/api/manage'
+  import { uploadAction,getFileAccessHttpUrl } from '@/api/manage'
   import { getVmParentByName } from '@/utils/util'
   export default {
     components: {
@@ -34,12 +34,12 @@
     props: {
       value: {
         type: String,
-        required: false
+        required:false
       },
-      triggerChange: {
+      triggerChange:{
         type: Boolean,
         default: false,
-        required: false
+        required:false
       },
       disabled: {
         type: Boolean,
@@ -52,12 +52,12 @@
       toolbar: {
         type: [String, Array],
         default: 'undo redo |  formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | lists link unlink image media table | removeformat | fullscreen',
-        branding: false
+        branding:false
       }
     },
     data() {
       return {
-        // 初始化配置
+        //初始化配置
         init: {
           language_url: '/tinymce/langs/zh_CN.js',
           language: 'zh_CN',
@@ -69,17 +69,17 @@
           menubar: false,
           toolbar_drawer: false,
           images_upload_handler: (blobInfo, success) => {
-            const formData = new FormData()
-            formData.append('file', blobInfo.blob(), blobInfo.filename())
-            formData.append('biz', 'jeditor')
-            formData.append('jeditor', '1')
-            uploadAction(window._CONFIG.domianURL + '/sys/common/upload', formData).then((res) => {
+            let formData = new FormData()
+            formData.append('file', blobInfo.blob(), blobInfo.filename());
+            formData.append('biz', "jeditor");
+            formData.append("jeditor","1");
+            uploadAction(window._CONFIG['domianURL']+"/sys/common/upload", formData).then((res) => {
               if (res.success) {
-                if (res.message == 'local') {
+                if(res.message == 'local'){
                   const img = 'data:image/jpeg;base64,' + blobInfo.base64()
                   success(img)
-                } else {
-                  const img = getFileAccessHttpUrl(res.message)
+                }else{
+                  let img = getFileAccessHttpUrl(res.message)
                   success(img)
                 }
               }
@@ -87,7 +87,7 @@
           }
         },
         myValue: this.value,
-        reloading: false
+        reloading: false,
       }
     },
     mounted() {
@@ -103,7 +103,7 @@
       onClick(e) {
         this.$emit('onClick', e, tinymce)
       },
-      // 可以添加一些自己的自定义事件，如清空内容
+      //可以添加一些自己的自定义事件，如清空内容
       clear() {
         this.myValue = ''
       },
@@ -116,11 +116,11 @@
        */
       initATabsChangeAutoReload() {
         // 获取父级
-        const tabs = getVmParentByName(this, 'ATabs')
-        const tabPane = getVmParentByName(this, 'ATabPane')
+        let tabs = getVmParentByName(this, 'ATabs')
+        let tabPane = getVmParentByName(this, 'ATabPane')
         if (tabs && tabPane) {
           // 用户自定义的 key
-          const currentKey = tabPane.$vnode.key
+          let currentKey = tabPane.$vnode.key
           // 添加事件监听
           tabs.$on('change', (key) => {
             // 切换到自己时执行reload
@@ -128,15 +128,15 @@
               this.reload()
             }
           })
-        } else {
-          // update--begin--autor:wangshuai-----date:20200724------for：富文本编辑器切换tab无法修改------
-          const tabLayout = getVmParentByName(this, 'TabLayout')
-          tabLayout.excuteCallback(() => {
+        }else{
+          //update--begin--autor:wangshuai-----date:20200724------for：富文本编辑器切换tab无法修改------
+          let tabLayout = getVmParentByName(this, 'TabLayout')
+          tabLayout.excuteCallback(()=>{
             this.reload()
           })
-          // update--begin--autor:wangshuai-----date:20200724------for：文本编辑器切换tab无法修改------
+          //update--begin--autor:wangshuai-----date:20200724------for：文本编辑器切换tab无法修改------
         }
-      }
+      },
 
     },
     watch: {
@@ -144,9 +144,9 @@
         this.myValue = (newValue == null ? '' : newValue)
       },
       myValue(newValue) {
-        if (this.triggerChange) {
+        if(this.triggerChange){
           this.$emit('change', newValue)
-        } else {
+        }else{
           this.$emit('input', newValue)
         }
       }

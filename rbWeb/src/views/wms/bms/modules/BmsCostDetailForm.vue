@@ -13,17 +13,17 @@
                 code="bms_cost"
                 :multi="true"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('费用名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costName">
-              <a-input v-model="model.costName" :placeholder="$t('请输入费用名称')" ></a-input>
+              <a-input v-model="model.costName" :placeholder="$t('请输入费用名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('费用描述')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costDesc">
-              <a-input v-model="model.costDesc" :placeholder="$t('请输入费用描述')" ></a-input>
+              <a-input v-model="model.costDesc" :placeholder="$t('请输入费用描述')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -36,12 +36,12 @@
                 code="bms_cost_source"
                 :multi="true"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('来源名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costSoName">
-              <a-input v-model="model.costSoName" :placeholder="$t('请输入来源名称')" ></a-input>
+              <a-input v-model="model.costSoName" :placeholder="$t('请输入来源名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -54,17 +54,17 @@
                 code="bms_cost_source"
                 :multi="true"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('计费对象编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costObjNo">
-              <a-input v-model="model.costObjNo" :placeholder="$t('请输入计费对象编号')" ></a-input>
+              <a-input v-model="model.costObjNo" :placeholder="$t('请输入计费对象编号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('计费对象名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costObjName">
-              <a-input v-model="model.costObjName" :placeholder="$t('请输入计费对象名称')" ></a-input>
+              <a-input v-model="model.costObjName" :placeholder="$t('请输入计费对象名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -75,15 +75,14 @@
           <a-col :span="span">
             <a-form-model-item :label="$t('来源单位')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costSoUnit">
               <!-- <a-input v-model="model.costSoUnit" :placeholder="$t('请输入来源单位')"  ></a-input> -->
-              <j-search-select-tag
-                v-model="model.costSoUnit"
-                dict="bms_cost_type,cost_type_unit,cost_type_no"
-                :placeholder="$t('请选择来源单位')"></j-search-select-tag>
+              <j-search-select-tag v-model="model.costSoUnit" 
+               dict="bms_cost_type,cost_type_unit,cost_type_no" 
+               :placeholder="$t('请选择来源单位')"></j-search-select-tag>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('来源日期')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costSoDate">
-              <j-date :placeholder="$t('请选择来源日期')" v-model="model.costSoDate" :show-time="true" date-format="YYYY-MM-DD HH:mm:ss" style="width: 100%" />
+              <j-date :placeholder="$t('请选择来源日期')"  v-model="model.costSoDate" :show-time="true" date-format="YYYY-MM-DD HH:mm:ss" style="width: 100%" />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -96,17 +95,17 @@
                 code="bms_cost_rule_h"
                 :multi="true"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('规则名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costRuleName">
-              <a-input v-model="model.costRuleName" :placeholder="$t('请输入规则名称')" ></a-input>
+              <a-input v-model="model.costRuleName" :placeholder="$t('请输入规则名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('计费规则行项目号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costRuleItemNo">
-              <a-input v-model="model.costRuleItemNo" :placeholder="$t('请输入计费规则行项目号')" ></a-input>
+              <a-input v-model="model.costRuleItemNo" :placeholder="$t('请输入计费规则行项目号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -119,7 +118,7 @@
                 code="bms_cost_type"
                 :multi="true"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -132,37 +131,36 @@
               <a-input-number v-model="model.endSum" :placeholder="$t('请输入结束数量')" style="width: 100%" />
             </a-form-model-item>
           </a-col>
-
+          
           <a-col :span="span">
             <a-form-model-item :label="$t('折扣率')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="zhekouLv">
-              <a-input v-model="model.zhekouLv" :placeholder="$t('请输入折扣率')" ></a-input>
+              <a-input v-model="model.zhekouLv" :placeholder="$t('请输入折扣率')"  ></a-input>
             </a-form-model-item>
           </a-col>
-
+          
           <a-col :span="span">
             <a-form-model-item :label="$t('折扣时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="zhekouTime">
-              <a-input v-model="model.zhekouTime" :placeholder="$t('请输入折扣时间')" ></a-input>
+              <a-input v-model="model.zhekouTime" :placeholder="$t('请输入折扣时间')"  ></a-input>
             </a-form-model-item>
           </a-col>
-
+          
           <a-col :span="span">
             <a-form-model-item :label="$t('折扣类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="zhekouType">
-              <a-input v-model="model.zhekouType" :placeholder="$t('请输入折扣类型')" ></a-input>
+              <a-input v-model="model.zhekouType" :placeholder="$t('请输入折扣类型')"  ></a-input>
             </a-form-model-item>
           </a-col>
-
+          
           <a-col :span="span">
             <a-form-model-item :label="$t('计费折扣后不含税价')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costZhekouCoBhsj">
-              <a-input v-model="model.costZhekouCoBhsj" :placeholder="$t('请输入计费折扣后不含税价')" ></a-input>
+              <a-input v-model="model.costZhekouCoBhsj" :placeholder="$t('请输入计费折扣后不含税价')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('计费单位')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costUnit">
               <!-- <a-input v-model="model.costUnit" :placeholder="$t('请输入计费单位')"  ></a-input> -->
-              <j-search-select-tag
-                v-model="model.costUnit"
-                dict="bms_cost_type,cost_type_unit,cost_type_no"
-                :placeholder="$t('请输入计费单位')"></j-search-select-tag>
+              <j-search-select-tag v-model="model.costUnit" 
+               dict="bms_cost_type,cost_type_unit,cost_type_no" 
+               :placeholder="$t('请输入计费单位')"></j-search-select-tag>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -183,7 +181,7 @@
           <a-col :span="span">
             <a-form-model-item :label="$t('货币')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costHb">
               <!-- <a-input v-model="model.costHb" :placeholder="$t('请输入货币')"  ></a-input> -->
-              <j-dict-select-tag type="list" v-model="model.costHb" dictCode="currency_hb" :placeholder="$t('请选择货币')" />
+             <j-dict-select-tag type="list" v-model="model.costHb" dictCode="currency_hb" :placeholder="$t('请选择货币')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -218,7 +216,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -227,75 +225,76 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
-        span: '8',
+        span:'8',
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 9 }
+          sm: { span: 9 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 13 }
+          sm: { span: 13 },
         },
         confirmLoading: false,
         validatorRules: {
         },
         url: {
-          add: '/bms/bmsCostDetail/add',
-          edit: '/bms/bmsCostDetail/edit',
-          queryById: '/bms/bmsCostDetail/queryById'
+          add: "/bms/bmsCostDetail/add",
+          edit: "/bms/bmsCostDetail/edit",
+          queryById: "/bms/bmsCostDetail/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+         
         })
       },
-      popupCallback(value, row) {
-         this.model = Object.assign(this.model, row)
-      }
+      popupCallback(value,row){
+         this.model = Object.assign(this.model, row);
+      },
     }
   }
 </script>

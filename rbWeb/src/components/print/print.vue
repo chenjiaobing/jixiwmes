@@ -2,7 +2,7 @@
   <j-modal
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     :switchFullscreen="true"
     @ok="handleOk"
@@ -72,7 +72,7 @@
       </div>
     </footer>
     <footer class="footer" v-else>
-      <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
+        <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
     </footer>
   </j-modal>
 </template>
@@ -88,67 +88,67 @@ export default {
     return {
       ifShowBar: false,
       title: '',
-      docStatus: '', // 优先级
+      docStatus: '', //优先级
       visible: false,
       disableSubmit: false,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 8 }
+        sm: { span: 8 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       columns: [
         {
           title: this.$t('仓位'),
           align: 'center',
-          dataIndex: 'query01'
+          dataIndex: 'query01',
         },
         {
           title: this.$t('托盘'),
           align: 'center',
-          dataIndex: 'query02'
+          dataIndex: 'query02',
         },
         {
           title: this.$t('送检数量'),
           align: 'center',
-          dataIndex: 'query03'
+          dataIndex: 'query03',
         },
         {
           title: this.$t('返库数量'),
           align: 'center',
-          dataIndex: 'query04'
+          dataIndex: 'query04',
         },
         {
           title: this.$t('不合格数量'),
           align: 'center',
-          dataIndex: 'query05'
+          dataIndex: 'query05',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'query06'
+          dataIndex: 'query06',
         },
         {
           title: this.$t('物料编号'),
           align: 'center',
-          scopedSlots: { customRender: 'code' }
-        }
+          scopedSlots: { customRender: 'code' },
+        },
       ],
       data: [],
-      listData: {}
+      listData: {},
     }
   },
   props: {
     printType: {
       type: String,
-      default: ''
+      default: '',
     },
     dataId: {
       type: String,
-      default: ''
-    }
+      default: '',
+    },
   },
   created() {
   },
@@ -162,7 +162,7 @@ export default {
           fontSize: 28,
           padding: 0,
           fontOptions: 'bold',
-          margin: 0
+          margin: 0,
         })
       })
     },
@@ -179,17 +179,17 @@ export default {
                 fontSize: 28,
                 padding: 0,
                 fontOptions: 'bold',
-                margin: 0
+                margin: 0,
               })
             })
           })
         }
       })
     },
-    GetDictItems(Code, printType, dataId) {
+    GetDictItems(Code,printType, dataId) {
       getAction('/sys/dict/getDictItems/' + Code).then((res) => {
         if (res.result.length > 0) {
-          const arr = res.result
+          let arr = res.result
           if (arr.length > 0) {
             this.ifShowBar = true
           } else {
@@ -205,16 +205,16 @@ export default {
           this.listData = res.result
           this.title = this.listData.docTitle
           this.docStatus = this.listData.docStatus
-          const tableHeaderList = this.listData.tableHeaderList
-          const tableRowList = this.listData.tableRowList
+          let tableHeaderList = this.listData.tableHeaderList
+          let tableRowList = this.listData.tableRowList
           console.log(tableHeaderList, tableRowList, '===========')
           // 表头数据格式
-          const columns = tableHeaderList.map((item, i) => {
-            const obj = {
+          let columns = tableHeaderList.map((item, i) => {
+            let obj = {
               title: item.headerContent,
               align: 'center',
               dataIndex: item.dataIndex,
-              isQrcode: item.isQrcode
+              isQrcode:item.isQrcode
             }
             if (item.isQrcode === '是') {
               obj.scopedSlots = { customRender: 'code' }
@@ -222,11 +222,11 @@ export default {
             return obj
           })
           // tab数据格式
-          const data = []
+          let data = []
           tableRowList.forEach((item, i) => {
-            const obj = { index: i }
+            let obj = { index: i }
             item.tableContentList.forEach((e) => {
-              obj[e.dataIndex] = e.tableContent
+              obj[e['dataIndex']] = e.tableContent
             })
             data.push(obj)
           })
@@ -241,7 +241,7 @@ export default {
     },
     show(printType, dataId) {
       this.visible = true
-      this.GetDictItems('printCode', printType, dataId)
+      this.GetDictItems('printCode',printType, dataId)
     },
     handleOk() {},
     handleCancel() {
@@ -253,11 +253,11 @@ export default {
     },
     openPage(url) {
       window.open(url)
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .priority {
   position: absolute;
   top: -35px;

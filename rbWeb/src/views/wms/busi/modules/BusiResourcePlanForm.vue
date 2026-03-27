@@ -10,12 +10,8 @@
           </a-col> -->
           <a-col :span="12">
             <a-form-model-item :label="$t('计划时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="beginTime">
-              <j-date
-                :placeholder="$t('请选择计划时间')"
-                v-model="model.beginTime"
-                style="width: 100%"
-                :show-time="false"
-                date-format="YYYY-MM-DD HH:mm:ss"/>
+              <j-date :placeholder="$t('请选择计划时间')" v-model="model.beginTime"  style="width: 100%"
+              :show-time="false" date-format="YYYY-MM-DD HH:mm:ss"/>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="12">
@@ -36,18 +32,18 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('关联单号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="linkNo">
-              <a-input v-model="model.linkNo" :placeholder="$t('请输入关联单号')" ></a-input>
+              <a-input v-model="model.linkNo" :placeholder="$t('请输入关联单号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="12"> -->
-          <!-- <a-form-model-item :label="$t('关联类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="linkType"> -->
-          <!-- <a-input v-model="model.linkType" :placeholder="$t('请输入关联类型')"  ></a-input> -->
-          <!-- <j-dict-select-tag type="list" v-model="model.linkType" dictCode="link_type" :placeholder="$t('请选择关联类型')" />
+            <!-- <a-form-model-item :label="$t('关联类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="linkType"> -->
+              <!-- <a-input v-model="model.linkType" :placeholder="$t('请输入关联类型')"  ></a-input> -->
+              <!-- <j-dict-select-tag type="list" v-model="model.linkType" dictCode="link_type" :placeholder="$t('请选择关联类型')" />
             </a-form-model-item>
           </a-col> -->
           <a-col :span="12">
             <a-form-model-item :label="$t('关联行项目号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="linkLineItemNo">
-              <a-input v-model="model.linkLineItemNo" :placeholder="$t('请输入关联行项目号')" ></a-input>
+              <a-input v-model="model.linkLineItemNo" :placeholder="$t('请输入关联行项目号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -81,7 +77,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -90,95 +86,96 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         confirmLoading: false,
         validatorRules: {
           resourceType: [
-              { required: true, message: '请选择资源类型!' }
+              { required: true, message: '请选择资源类型!'},
            ],
            beginTime: [
-              { required: true, message: '请选择计划开始时间!' }
+              { required: true, message: '请选择计划开始时间!'},
            ],
            endTime: [
-              { required: true, message: '请选择计划结束时间!' }
+              { required: true, message: '请选择计划结束时间!'},
            ],
            planNum: [
-              { required: true, message: '请输入计划使用数量!' }
+              { required: true, message: '请输入计划使用数量!'},
            ],
            status: [
-              { required: true, message: '请选择状态!' }
+              { required: true, message: '请选择状态!'},
            ],
            linkNo: [
-              { required: true, message: '请输入关联单号!' }
+              { required: true, message: '请输入关联单号!'},
            ],
            linkType: [
-              { required: true, message: '请选择关联类型!' }
+              { required: true, message: '请选择关联类型!'},
            ],
            linkLineItemNo: [
-              { required: true, message: '请选择关联行项目号!' }
-           ]
+              { required: true, message: '请选择关联行项目号!'},
+           ],
         },
         url: {
-          add: '/busi/busiResourcePlan/add',
-          edit: '/busi/busiResourcePlan/edit',
-          queryById: '/busi/busiResourcePlan/queryById'
+          add: "/busi/busiResourcePlan/add",
+          edit: "/busi/busiResourcePlan/edit",
+          queryById: "/busi/busiResourcePlan/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
-      }
+      },
     }
   }
 </script>

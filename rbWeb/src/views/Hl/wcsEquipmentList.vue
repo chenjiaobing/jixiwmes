@@ -128,94 +128,94 @@
   import wcsEquipmentModal from './modules/wcsEquipmentModal'
 
   export default {
-    name: 'WcsEquipmentList',
-    mixins: [JeecgListMixin, mixinDevice],
+    name: 'wcsEquipmentList',
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       wcsEquipmentModal
     },
     data () {
       return {
         description: '设备信息管理页面',
-        isorter: {
+        isorter:{
           column: '',
-          order: ''
+          order: '',
         },
         // 表头
         columns: [
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-              title: '设备编码',
-              align: 'center',
-              dataIndex: 'equipmentnumber'
+              title:'设备编码',
+              align:"center",
+              dataIndex: 'equipmentnumber',
           },
           {
-              title: '设备名称',
-              align: 'center',
-              dataIndex: 'description'
+              title:'设备名称',
+              align:"center",
+              dataIndex: 'description',
           },
           {
-              title: '设备分类',
-              align: 'center',
-              dataIndex: 'typecode'
+              title:'设备分类',
+              align:"center",
+              dataIndex: 'typecode',
           },
           {
-              title: '运行状态',
-              align: 'center',
-              dataIndex: 'statecode'
+              title:'运行状态',
+              align:"center",
+              dataIndex: 'statecode',
           },
           {
-              title: '启用状态',
-              align: 'center',
-              dataIndex: 'equipmentstatus_dictText'
+              title:'启用状态',
+              align:"center",
+              dataIndex: 'equipmentstatus_dictText',
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
+            align:"center",
+            fixed:"right",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/Hl/wcsEquipment/list',
-          delete: '/Hl/wcsEquipment/delete',
-          deleteBatch: '/Hl/wcsEquipment/deleteBatch',
-          exportXlsUrl: '/Hl/wcsEquipment/exportXls',
-          importExcelUrl: 'Hl/wcsEquipment/importExcel'
+          list: "/Hl/wcsEquipment/list",
+          delete: "/Hl/wcsEquipment/delete",
+          deleteBatch: "/Hl/wcsEquipment/deleteBatch",
+          exportXlsUrl: "/Hl/wcsEquipment/exportXls",
+          importExcelUrl: "Hl/wcsEquipment/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'equipmentnumber', text: '设备编码' })
-        fieldList.push({ type: 'string', value: 'description', text: '设备名称' })
-        fieldList.push({ type: 'string', value: 'typecode', text: '设备分类' })
-        fieldList.push({ type: 'string', value: 'statecode', text: '设备状态' })
-        fieldList.push({ type: 'string', value: 'equipmentstatus', text: '上游状态', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'equipmentnumber',text:'设备编码'})
+        fieldList.push({type:'string',value:'description',text:'设备名称'})
+        fieldList.push({type:'string',value:'typecode',text:'设备分类'})
+        fieldList.push({type:'string',value:'statecode',text:'设备状态'})
+        fieldList.push({type:'string',value:'equipmentstatus',text:'上游状态',dictCode : ''})
         this.superFieldList = fieldList
       }
     }

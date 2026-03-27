@@ -19,8 +19,8 @@
           </a-col>
           <a-col :md="8" :sm="24">
             <span class="table-page-search-submitButtons">
-              <a-button type="primary">{{ $t('查询') }}</a-button>
-              <a-button style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary">{{$t('查询')}}</a-button>
+              <a-button style="margin-left: 8px">{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -51,7 +51,7 @@
         </a-row>
       </div>
       <span slot="action" slot-scope="text, record">
-        <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+        <a @click="handleEdit(record)">{{$t('编辑')}}</a>
         <a-divider type="vertical" />
         <a-dropdown>
           <a class="ant-dropdown-link">
@@ -60,13 +60,13 @@
           </a>
           <a-menu slot="overlay">
             <a-menu-item>
-              <a href="javascript:;">{{ $t('详情') }}</a>
+              <a href="javascript:">{{$t('详情')}}</a>
             </a-menu-item>
             <a-menu-item>
-              <a href="javascript:;">禁用</a>
+              <a href="javascript:">禁用</a>
             </a-menu-item>
             <a-menu-item>
-              <a href="javascript:;">{{ $t('删除') }}</a>
+              <a href="javascript:">{{$t('删除')}}</a>
             </a-menu-item>
           </a-menu>
         </a-dropdown>

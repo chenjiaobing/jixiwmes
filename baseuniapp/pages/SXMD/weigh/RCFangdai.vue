@@ -176,7 +176,7 @@
 											this.music.error()
 											this.resetFocus('Focus1')
 											this.$refs.uToast.show({title: '当前叉板已被校验',type: 'error',})
-											return
+
 										}
 									})
 								}else{
@@ -184,14 +184,14 @@
 									this.music.error()
 									this.resetFocus('Focus1')
 									this.$refs.uToast.show({title: '物料类型不正确',type: 'error',})
-									return
+
 								}
 				  		}else{
 							this.form["query1"] = ""
 							this.music.error()
 							this.resetFocus('Focus1')
 							this.$refs.uToast.show({title: '查询不到数据',type: 'error',})
-							return
+
 						}
 				  		
 				  	})
@@ -292,14 +292,14 @@
 								this.music.error()
 								this.resetFocus('Focus2')
 								this.$refs.uToast.show({title: '客户铭板和机种铭板信息不匹配',type: 'error',})
-								return
+
 							}
 						}else{
 							this.form["query2"] = ""
 							this.music.error()
 							this.resetFocus('Focus2')
 							this.$refs.uToast.show({title: '客户物料主数据查询不到',type: 'error',})
-							return
+
 						}
 						
 					})

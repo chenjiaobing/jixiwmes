@@ -3,66 +3,66 @@
     :maskClosable="false"
     :title="title"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     :switchFullscreen="true"
     :footer="null"
     @ok="handleOk"
     @cancel="handleCancel">
-    <a-button type="primary" class="print-button" @click="handlePrint">{{ $t('打印') }}</a-button>
+    <a-button type="primary" class="print-button" @click="handlePrint">{{$t('打印')}}</a-button>
     <print-multi-modal ref="printForm" @ok="modalFormOk" />
     <a-table
-      ref="table"
-      size="middle"
-      bordered
-      class="j-table-force-nowrap"
-      :columns="columns"
-      rowKey="id"
-      :data-source="listData"
-      :pagination="false"
-      :rowSelection="{selectedRowKeys, onChange: onSelectChange}">
+        ref="table"
+        size="middle"
+        bordered
+        class="j-table-force-nowrap"
+        :columns="columns"
+         rowKey="id"
+        :data-source="listData"
+        :pagination="false"
+        :rowSelection="{selectedRowKeys, onChange: onSelectChange}">
     </a-table>
   </j-modal>
 </template>
 
 <script>
 
-import { httpAction, getAction } from '@/api/manage'
+import { httpAction } from '@/api/manage'
 import pick from 'lodash.pick'
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-
+import { getAction} from "@/api/manage"
 import printMultiModal from './printMultiModal'
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
     JDate,
     printMultiModal
   },
   mixins: [JeecgListMixin],
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: this.$t('打印'),
-      width: 1080,
+      title:this.$t('打印'),
+      width:1080,
       visible: false,
       model: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       disableMixinCreated: true,
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
        columns: [
@@ -110,7 +110,7 @@ export default {
           title: this.$t('单位'),
           align: 'center',
           dataIndex: 'taskUnit'
-        }
+        },
       ],
       // data: [
       //   {
@@ -129,60 +129,61 @@ export default {
           goodsName: '',
           suplyCode: '',
           suplyName: '',
-          produceBatchNo: '',
+          produceBatchNo:'',
           stackNo: '',
           sourceStorage: '',
-          completeNum: ''
+          completeNum:'',
         }
       ],
       url: {
-        list: '/base/webGapi/listtp'
-      }
+        list: '/base/webGapi/listtp',
+      },
     }
   },
   created () {
   },
   methods: {
-    list(record) {
+    list(record){
           // console.log(record,'我是record')
-          getAction('/base/webGapi/listtp', {
-            linkNo: record.imNo
-          }).then(res => {
-            if (res.success) {
-              this.visible = true
+          getAction(`/base/webGapi/listtp`,{
+            linkNo:record.imNo
+          }).then(res =>{
+            if(res.success){
+              this.visible = true;
               // console.log(res,'我是获取到的数据')
               this.listData = res.result.records
             }
           })
         },
         onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
         // console.log(this.selectedRowKeys,this.selectionRows,'我是选中的数据1222')
         },
-        handlePrint() {
+        handlePrint(){
           // console.log(this.$refs.modalPrintForm,'我是打印的模态框111')
           //  this.$refs.printForm.list();
           //  this.$refs.printForm.title = "打印";
           //  this.$refs.printForm.disableSubmit = false;
           //  console.log('打印弹出的模态框')
-          if (!this.selectionRows || this.selectionRows.length == 0) {
+          if(!this.selectionRows || this.selectionRows.length == 0){
             this.$message.warn('请至少选择一条数据打印')
             return
           }
           this.$refs.printForm.show(this.selectionRows)
           // console.log(record)
+
         },
     close () {
-      this.$emit('close')
-      this.visible = false
+      this.$emit('close');
+      this.visible = false;
     },
     handleCancel () {
       this.close()
     },
     handleOk () {
       this.close()
-    }
+    },
   }
 }
 </script>

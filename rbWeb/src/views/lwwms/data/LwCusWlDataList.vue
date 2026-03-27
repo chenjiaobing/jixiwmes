@@ -21,10 +21,10 @@
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item label="客户物料名称">
-                <a-input placeholder="请输入客户物料名称" v-model="queryParam.query01"></a-input>
-              </a-form-item>
-            </a-col>
+            <a-form-item label="客户物料名称">
+              <a-input placeholder="请输入客户物料名称" v-model="queryParam.query01"></a-input>
+            </a-form-item>
+          </a-col>
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
@@ -45,13 +45,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('客户物料数据')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -140,7 +134,7 @@
 
   export default {
     name: 'LwCusWlDataList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       LwCusWlDataModal
     },
@@ -152,95 +146,95 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '客户编号',
-            align: 'center',
+            title:'客户编号',
+            align:"center",
             dataIndex: 'kunnr'
           },
           {
-            title: '销售组织',
-            align: 'center',
+            title:'销售组织',
+            align:"center",
             dataIndex: 'vkorg'
           },
           {
-            title: '分销渠道',
-            align: 'center',
+            title:'分销渠道',
+            align:"center",
             dataIndex: 'vtweg'
           },
           {
-            title: '物料编号',
-            align: 'center',
+            title:'物料编号',
+            align:"center",
             dataIndex: 'matnr'
           },
           {
-            title: '客户物料',
-            align: 'center',
+            title:'客户物料',
+            align:"center",
             dataIndex: 'kdmat'
           },
           {
-            title: '客户物料名称',
-            align: 'center',
+            title:'客户物料名称',
+            align:"center",
             dataIndex: 'query01'
           },
           {
-            title: '参考的描述',
-            align: 'center',
+            title:'参考的描述',
+            align:"center",
             dataIndex: 'postx'
           },
           {
-            title: '删除标识',
-            align: 'center',
+            title:'删除标识',
+            align:"center",
             dataIndex: 'zdel'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
+            align:"center",
+            fixed:"right",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/data/lwCusWlData/list',
-          delete: '/data/lwCusWlData/delete',
-          deleteBatch: '/data/lwCusWlData/deleteBatch',
-          exportXlsUrl: '/data/lwCusWlData/exportXls',
-          importExcelUrl: 'data/lwCusWlData/importExcel'
-
+          list: "/data/lwCusWlData/list",
+          delete: "/data/lwCusWlData/delete",
+          deleteBatch: "/data/lwCusWlData/deleteBatch",
+          exportXlsUrl: "/data/lwCusWlData/exportXls",
+          importExcelUrl: "data/lwCusWlData/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'kunnr', text: '客户编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'vkorg', text: '销售组织', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'vtweg', text: '分销渠道', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'matnr', text: '物料编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'kdmat', text: '客户物料', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'query01', text: '客户物料名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'postx', text: '参考的描述', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'zdel', text: '删除标识', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'kunnr',text:'客户编号',dictCode:''})
+        fieldList.push({type:'string',value:'vkorg',text:'销售组织',dictCode:''})
+        fieldList.push({type:'string',value:'vtweg',text:'分销渠道',dictCode:''})
+        fieldList.push({type:'string',value:'matnr',text:'物料编号',dictCode:''})
+        fieldList.push({type:'string',value:'kdmat',text:'客户物料',dictCode:''})
+        fieldList.push({type:'string',value:'query01',text:'客户物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'postx',text:'参考的描述',dictCode:''})
+        fieldList.push({type:'string',value:'zdel',text:'删除标识',dictCode:''})
         this.superFieldList = fieldList
       }
     }

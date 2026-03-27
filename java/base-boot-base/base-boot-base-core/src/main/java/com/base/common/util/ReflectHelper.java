@@ -9,81 +9,97 @@ import java.util.Map.Entry;
 import java.util.regex.Pattern;
 
 /**
+ * 反射工具类
+ * 动态调用对象的 getter/setter 方法，实现 Map 与实体类的互相转换、属性获取/设置
+ *
  * @author 张代浩
- * @desc 通过反射来动态调用get 和 set 方法
  */
 @Slf4j
 public class ReflectHelper {
 
-    private Class cls;
+    /**
+     * 目标对象的 Class 类型
+     */
+    private Class<?> cls;
 
     /**
-     * 传过来的对象
+     * 被反射操作的目标对象
      */
     private final Object obj;
 
     /**
-     * 存放get方法
+     * 缓存目标对象的所有 getter 方法（key：属性名小写，value：get 方法）
      */
     private Hashtable<String, Method> getMethods = null;
+
     /**
-     * 存放set方法
+     * 缓存目标对象的所有 setter 方法（key：属性名小写，value：set 方法）
      */
     private Hashtable<String, Method> setMethods = null;
 
     /**
-     * 定义构造方法 -- 一般来说是个pojo
+     * 构造方法：传入需要反射操作的实体对象
      *
-     * @param o 目标对象
+     * @param o 目标实体对象
      */
     public ReflectHelper(Object o) {
         obj = o;
+        // 初始化方法缓存
         initMethods();
     }
 
     /**
-     * @desc 初始化
+     * 初始化方法：扫描对象的所有方法，提取 getter/setter 并缓存
+     * 使用正则匹配 getXXX / setXXX 方法
      */
     public void initMethods() {
-        getMethods = new Hashtable<String, Method>();
-        setMethods = new Hashtable<String, Method>();
+        getMethods = new Hashtable<>();
+        setMethods = new Hashtable<>();
         cls = obj.getClass();
         Method[] methods = cls.getMethods();
-        // 定义正则表达式，从方法中过滤出getter / setter 函数.
+
+        // 正则匹配 getter 方法：getXxx
         String gs = "get(\\w+)";
-        Pattern getM = Pattern.compile(gs);
+        Pattern getPattern = Pattern.compile(gs);
+        // 正则匹配 setter 方法：setXxx
         String ss = "set(\\w+)";
-        Pattern setM = Pattern.compile(ss);
-        // 把方法中的"set" 或者 "get" 去掉
-        String rapl = "$1";
-        String param;
-        for (int i = 0; i < methods.length; ++i) {
-            Method m = methods[i];
-            String methodName = m.getName();
+        Pattern setPattern = Pattern.compile(ss);
+
+        // 替换规则：去掉 get/set 前缀，剩余部分转小写作为 key
+        String replaceRule = "$1";
+        String propertyName;
+
+        for (Method method : methods) {
+            String methodName = method.getName();
+            // 匹配并缓存 getter 方法
             if (Pattern.matches(gs, methodName)) {
-                param = getM.matcher(methodName).replaceAll(rapl).toLowerCase();
-                getMethods.put(param, m);
-            } else if (Pattern.matches(ss, methodName)) {
-                param = setM.matcher(methodName).replaceAll(rapl).toLowerCase();
-                setMethods.put(param, m);
-            } else {
-                // logger.info(methodName + " 不是getter,setter方法！");
+                propertyName = getPattern.matcher(methodName).replaceAll(replaceRule).toLowerCase();
+                getMethods.put(propertyName, method);
+            }
+            // 匹配并缓存 setter 方法
+            else if (Pattern.matches(ss, methodName)) {
+                propertyName = setPattern.matcher(methodName).replaceAll(replaceRule).toLowerCase();
+                setMethods.put(propertyName, method);
             }
         }
     }
 
     /**
-     * @desc 调用set方法
+     * 调用对象的 setter 方法，为指定属性赋值
+     *
+     * @param property 属性名（不区分大小写）
+     * @param value    要设置的值
+     * @return 赋值成功返回 true，失败返回 false
      */
-    public boolean setMethodValue(String property, Object object) {
-        Method m = setMethods.get(property.toLowerCase());
-        if (m != null) {
+    public boolean setMethodValue(String property, Object value) {
+        Method method = setMethods.get(property.toLowerCase());
+        if (method != null) {
             try {
-                // 调用目标类的setter函数
-                m.invoke(obj, object);
+                // 反射调用 set 方法
+                method.invoke(obj, value);
                 return true;
             } catch (Exception ex) {
-                log.info("invoke getter on " + property + " error: " + ex);
+                log.info("invoke setter on [{}] error: {}", property, ex);
                 return false;
             }
         }
@@ -91,33 +107,33 @@ public class ReflectHelper {
     }
 
     /**
-     * @desc 调用set方法
+     * 调用对象的 getter 方法，获取指定属性的值
+     *
+     * @param property 属性名（不区分大小写）
+     * @return 属性值，获取失败返回 null
      */
     public Object getMethodValue(String property) {
         Object value = null;
-        Method m = getMethods.get(property.toLowerCase());
-        if (m != null) {
+        Method method = getMethods.get(property.toLowerCase());
+        if (method != null) {
             try {
-                /*
-                 * 调用obj类的setter函数
-                 */
-                value = m.invoke(obj);
-
+                // 反射调用 get 方法
+                value = method.invoke(obj);
             } catch (Exception ex) {
-                log.info("invoke getter on " + property + " error: " + ex);
+                log.info("invoke getter on [{}] error: {}", property, ex);
             }
         }
         return value;
     }
 
     /**
-     * 把map中的内容全部注入到obj中
+     * 将 Map 中的所有键值对，批量注入到当前对象中
      *
-     * @param data
-     * @return
+     * @param data 键值对数据（key=属性名，value=属性值）
+     * @return 赋值后的目标对象
      */
     public Object setAll(Map<String, Object> data) {
-        if (data == null || data.size() <= 0) {
+        if (data == null || data.isEmpty()) {
             return null;
         }
         for (Entry<String, Object> entry : data.entrySet()) {
@@ -127,65 +143,66 @@ public class ReflectHelper {
     }
 
     /**
-     * 把map中的内容全部注入到obj中
+     * 静态方法：将 Map 数据批量注入到指定对象中
      *
-     * @param o
-     * @param data
-     * @return
+     * @param obj  目标对象
+     * @param data 键值对数据
+     * @return 赋值后的对象
      */
-    public static Object setAll(Object o, Map<String, Object> data) {
-        ReflectHelper reflectHelper = new ReflectHelper(o);
+    public static Object setAll(Object obj, Map<String, Object> data) {
+        ReflectHelper reflectHelper = new ReflectHelper(obj);
         reflectHelper.setAll(data);
-        return o;
+        return obj;
     }
 
     /**
-     * 把map中的内容全部注入到新实例中
+     * 静态方法：根据 Class 创建实例，并将 Map 数据注入到新实例中
      *
-     * @param clazz
-     * @param data
-     * @return
+     * @param clazz 目标实体类
+     * @param data  键值对数据
+     * @return 填充后的实体对象
      */
-    @SuppressWarnings("unchecked")
     public static <T> T setAll(Class<T> clazz, Map<String, Object> data) {
-        T o = null;
+        T instance = null;
         try {
-            o = clazz.newInstance();
+            instance = clazz.newInstance();
         } catch (Exception e) {
             e.printStackTrace();
-            o = null;
-            return o;
+            return null;
         }
-        return (T) setAll(o, data);
+        return (T) setAll(instance, data);
     }
 
     /**
-     * 根据传入的class将mapList转换为实体类list
+     * 将 Map 列表转换为指定实体类的列表
      *
-     * @param mapist
-     * @param clazz
-     * @return
+     * @param mapList Map 数据列表
+     * @param clazz   目标实体类型
+     * @return 实体对象列表
      */
-    public static <T> List<T> transList2Entrys(List<Map<String, Object>> mapist, Class<T> clazz) {
-        List<T> list = new ArrayList<T>();
-        if (mapist != null && mapist.size() > 0) {
-            for (Map<String, Object> data : mapist) {
-                list.add(ReflectHelper.setAll(clazz, data));
+    public static <T> List<T> transList2Entrys(List<Map<String, Object>> mapList, Class<T> clazz) {
+        List<T> resultList = new ArrayList<>();
+        if (mapList != null && !mapList.isEmpty()) {
+            for (Map<String, Object> dataMap : mapList) {
+                resultList.add(ReflectHelper.setAll(clazz, dataMap));
             }
         }
-        return list;
+        return resultList;
     }
 
     /**
-     * 根据属性名获取属性值
+     * 根据属性名，调用 getter 方法获取属性值
+     *
+     * @param fieldName 属性名
+     * @param obj       目标对象
+     * @return 属性值
      */
-    public static Object getFieldValueByName(String fieldName, Object o) {
+    public static Object getFieldValueByName(String fieldName, Object obj) {
         try {
             String firstLetter = fieldName.substring(0, 1).toUpperCase();
-            String getter = "get" + firstLetter + fieldName.substring(1);
-            Method method = o.getClass().getMethod(getter);
-            Object value = method.invoke(o);
-            return value;
+            String getterMethodName = "get" + firstLetter + fieldName.substring(1);
+            Method method = obj.getClass().getMethod(getterMethodName);
+            return method.invoke(obj);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -193,16 +210,19 @@ public class ReflectHelper {
     }
 
     /**
-     * 获取属性值
+     * 暴力反射：直接获取对象的属性值（绕过 private 限制）
+     * 不需要 getter 方法
+     *
+     * @param fieldName 属性名
+     * @param obj       目标对象
+     * @return 属性值
      */
-    public static Object getFieldVal(String fieldName, Object o) {
+    public static Object getFieldVal(String fieldName, Object obj) {
         try {
-            // 暴力反射获取属性
-            Field filed = o.getClass().getDeclaredField(fieldName);
-            // 设置反射时取消Java的访问检查，暴力访问
-            filed.setAccessible(true);
-            Object val = filed.get(o);
-            return val;
+            Field field = obj.getClass().getDeclaredField(fieldName);
+            // 取消访问检查，允许访问私有属性
+            field.setAccessible(true);
+            return field.get(obj);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -210,46 +230,55 @@ public class ReflectHelper {
     }
 
     /**
-     * 获取属性名数组
+     * 获取对象的所有属性名称（包括私有属性）
+     *
+     * @param obj 目标对象
+     * @return 属性名数组
      */
-    public static String[] getFiledName(Object o) {
-        Field[] fields = o.getClass().getDeclaredFields();
+    public static String[] getFiledName(Object obj) {
+        Field[] fields = obj.getClass().getDeclaredFields();
         String[] fieldNames = new String[fields.length];
         for (int i = 0; i < fields.length; i++) {
-            //log.info(fields[i].getType());
             fieldNames[i] = fields[i].getName();
         }
         return fieldNames;
     }
 
     /**
-     * 获取属性类型(type)，属性名(name)，属性值(value)的map组成的list
+     * 获取对象所有属性的详细信息：
+     * 属性类型、属性名、属性值，封装为 Map 列表返回
+     *
+     * @param obj 目标对象
+     * @return 属性信息列表
      */
-    public static List<Map> getFiledsInfo(Object o) {
-        Field[] fields = o.getClass().getDeclaredFields();
-        String[] fieldNames = new String[fields.length];
-        List<Map> list = new ArrayList<Map>();
-        Map<String, Object> infoMap = null;
-        for (int i = 0; i < fields.length; i++) {
-            infoMap = new HashMap<String, Object>();
-            infoMap.put("type", fields[i].getType().toString());
-            infoMap.put("name", fields[i].getName());
-            infoMap.put("value", getFieldValueByName(fields[i].getName(), o));
-            list.add(infoMap);
+    public static List<Map> getFiledsInfo(Object obj) {
+        Field[] fields = obj.getClass().getDeclaredFields();
+        List<Map> infoList = new ArrayList<>();
+        Map<String, Object> infoMap;
+
+        for (Field field : fields) {
+            infoMap = new HashMap<>();
+            infoMap.put("type", field.getType().toString());
+            infoMap.put("name", field.getName());
+            infoMap.put("value", getFieldValueByName(field.getName(), obj));
+            infoList.add(infoMap);
         }
-        return list;
+        return infoList;
     }
 
     /**
-     * 获取对象的所有属性值，返回一个对象数组
+     * 获取对象所有属性的值，返回对象数组
+     *
+     * @param obj 目标对象
+     * @return 属性值数组
      */
-    public static Object[] getFiledValues(Object o) {
-        String[] fieldNames = getFiledName(o);
-        Object[] value = new Object[fieldNames.length];
+    public static Object[] getFiledValues(Object obj) {
+        String[] fieldNames = getFiledName(obj);
+        Object[] valueArray = new Object[fieldNames.length];
         for (int i = 0; i < fieldNames.length; i++) {
-            value[i] = getFieldValueByName(fieldNames[i], o);
+            valueArray[i] = getFieldValueByName(fieldNames[i], obj);
         }
-        return value;
+        return valueArray;
     }
 
 }

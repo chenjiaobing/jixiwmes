@@ -40,11 +40,11 @@
           <td
             v-for="(item, index) in dates"
             :key="index"
-            :class="{notCurMonth: !item.isCurMonth,
-                     currentDay: item.date === curDate,
-                     selectDay: item.isSelected,
-                     rangeSelectd: item.isRangeSelected,
-                     weekend: item.isWeekend}"
+            :class="{notCurMonth: !item.isCurMonth, 
+             currentDay: item.date === curDate,
+             selectDay: item.isSelected,
+             rangeSelectd: item.isRangeSelected, 
+             weekend: item.isWeekend}"
             @click="handleItemClick(item, i, index)"
             @mouseover="handleItemMove(item, i, index)"
           >
@@ -313,3 +313,4 @@ export default {
   color: #f73131;
 }
 </style>
+

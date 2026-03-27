@@ -3,9 +3,8 @@ package com.base.common.util;
 import com.jcraft.jsch.*;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.nio.file.Files;
 import java.util.*;
 
 public class SftpUtils {
@@ -43,7 +42,7 @@ public class SftpUtils {
     public static boolean upload(String directory, String uploadFile,String uploadname, ChannelSftp sftp,Session sshSession) {
         try {
             File file = new File(uploadFile);
-            upload(directory, new FileInputStream(file), uploadname, sftp, sshSession);
+            upload(directory, Files.newInputStream(file.toPath()), uploadname, sftp, sshSession);
         }catch (Exception e) {
             //e.printStackTrace();
             return false;
@@ -76,7 +75,7 @@ public class SftpUtils {
         try {
             sftp.cd(directory);
             File file = new File(saveFile);
-            sftp.get(downloadFile, new FileOutputStream(file));
+            sftp.get(downloadFile, Files.newOutputStream(file.toPath()));
         } catch (Exception e) {
             e.printStackTrace();
             return false;
@@ -111,7 +110,7 @@ public class SftpUtils {
                 String localname = filepre+uuid+"."+filehz;
                 String localsavepath = savepath + localname;
                 File file = new File(localsavepath);
-                sftp.get(sftpname, new FileOutputStream(file));
+                sftp.get(sftpname, Files.newOutputStream(file.toPath()));
                 sftplist.add(sftpname);
                 locallist.add(localname);
             }
@@ -161,9 +160,8 @@ public class SftpUtils {
         List<String> fileList = new ArrayList<>();
         try {
             sftp.cd(directory);
-            ListIterator a = sftp.ls(directory).listIterator();
-            while (a.hasNext()) {
-                fileList.add((String) a.next());
+            for (Object o : sftp.ls(directory)) {
+                fileList.add((String) o);
             }
 
         } catch (Exception e) {
@@ -185,10 +183,9 @@ public class SftpUtils {
         String findfile = "";
         try {
             sftp.cd(directory);
-            ListIterator a = sftp.ls(directory).listIterator();
-            while (a.hasNext()) {
-                String file = (String)a.next();
-                if(file!=null && file.startsWith(filename)){
+            for (Object o : sftp.ls(directory)) {
+                String file = (String) o;
+                if (file != null && file.startsWith(filename)) {
                     findfile = file;
                     break;
                 }
@@ -236,12 +233,12 @@ public class SftpUtils {
                 return;
             }
             String[] pathArry = createpath.split("/");
-            StringBuffer filePath = new StringBuffer("/");
+            StringBuilder filePath = new StringBuilder("/");
             for (String path : pathArry) {
                 if (path.equals("")) {
                     continue;
                 }
-                filePath.append(path + "/");
+                filePath.append(path).append("/");
                 if (isDirExist(filePath.toString(),sftp)) {
                     sftp.cd(filePath.toString());
                 } else {

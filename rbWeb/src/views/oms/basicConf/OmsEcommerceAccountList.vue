@@ -6,7 +6,7 @@
         <a-row :gutter="24">
           <a-col :xl="4" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('平台类型')">
-              <j-dict-select-tag v-model="queryParam.omsPlatformType" :placeholder="$t('请选择')" dictCode="shopping_website"/>
+              <j-dict-select-tag  v-model="queryParam.omsPlatformType" :placeholder="$t('请选择')" dictCode="shopping_website"/>
             </a-form-item>
           </a-col>
           <a-col :xl="4" :lg="7" :md="8" :sm="24">
@@ -19,7 +19,7 @@
               <a-input :placeholder="$t('请输入')" v-model="queryParam.omsEcommerceType"></a-input>
             </a-form-item>
           </a-col>
-          <!-- <a-col :xl="4" :lg="7" :md="8" :sm="24">
+            <!-- <a-col :xl="4" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('appkey')">
                 <a-input :placeholder="$t('请输入')" v-model="queryParam.omsAppkey"></a-input>
               </a-form-item>
@@ -34,25 +34,25 @@
                   <j-date :placeholder="$t('请选择')" v-model="queryParam.omsExpireTime"></j-date>
               </a-form-item>
             </a-col> -->
-          <a-col :xl="4" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('责任人')">
-              <a-input :placeholder="$t('请输入')" v-model="queryParam.omsDuty"></a-input>
-            </a-form-item>
-          </a-col>
-          <!-- <a-col :xl="4" :lg="7" :md="8" :sm="24">
+            <a-col :xl="4" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('责任人')">
+                <a-input :placeholder="$t('请输入')" v-model="queryParam.omsDuty"></a-input>
+              </a-form-item>
+            </a-col>
+            <!-- <a-col :xl="4" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('联系方式')">
                 <a-input :placeholder="$t('请输入')" v-model="queryParam.omsDutyTel"></a-input>
               </a-form-item>
             </a-col> -->
           <a-col :xl="4" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -62,18 +62,18 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('oms_ecommerce_account')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel"
-      >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
-      </a-upload>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+       <a-button type="primary" icon="download" @click="handleExportXls('oms_ecommerce_account')">{{$t('导出')}}</a-button>
+       <a-upload
+         name="file"
+         :showUploadList="false"
+         :multiple="false"
+         :headers="tokenHeader"
+         :action="importExcelUrl"
+         @change="handleImportExcel"
+       >
+         <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
+       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
         :fieldList="superFieldList"
@@ -83,11 +83,11 @@
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
-            <a-icon type="delete" />{{ $t('删除') }}
+            <a-icon type="delete" />{{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
-          {{ $t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -96,9 +96,9 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -119,7 +119,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -129,7 +129,7 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -137,25 +137,25 @@
             icon="download"
             size="small"
             @click="downloadFile(text)"
-          >{{ $t('下载') }}</a-button>
+          >{{$t('下载')}}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <a-dropdown>
             <a class="ant-dropdown-link">
-              {{ $t('更多') }}
+              {{$t('更多')}}
               <a-icon type="down" />
             </a>
             <a-menu slot="overlay">
               <a-menu-item>
-                <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+                <a @click="handleDetail(record)">{{$t('详情')}}</a>
               </a-menu-item>
               <a-menu-item>
                 <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-popconfirm>
               </a-menu-item>
             </a-menu>
@@ -201,7 +201,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           width: 147,
           scopedSlots: { customRender: 'action' }
         },
@@ -289,7 +289,7 @@ export default {
           title: this.$t('联系方式'),
           align: 'center',
           dataIndex: 'omsDutyTel'
-        }
+        },
       ],
       url: {
         list: '/jeeoms/omsEcommerceAccount/list',
@@ -307,13 +307,13 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'omsPlatformType', text: '平台类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsEcommerceCode', text: '账号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsEcommerceType', text: '账号类型', dictCode: '' })

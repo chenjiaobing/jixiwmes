@@ -1,9 +1,9 @@
 <template>
-  <a-spin :spinning="confirmLoading">
-    <j-form-container :disabled="formDisabled">
-      <!-- 主表单区域 -->
-      <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
-        <a-row>
+   <a-spin :spinning="confirmLoading">
+     <j-form-container :disabled="formDisabled">
+       <!-- 主表单区域 -->
+       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
+         <a-row>
           <a-col :xs="24" :sm="12">
             <a-form-model-item :label="$t('账单编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="billNo">
               <a-input v-model="model.billNo" :placeholder="$t('请输入账单编号')" ></a-input>
@@ -64,28 +64,28 @@
           </a-col>
         </a-row>
       </a-form-model>
-    </j-form-container>
-    <!-- 子表单区域 -->
-    <a-tabs v-model="activeKey" @change="handleChangeTabs">
-      <a-tab-pane tab="账单详情子" :key="refKeys[0]" :forceRender="true">
-        <j-editable-table
-          :ref="refKeys[0]"
-          :loading="bmsBillITable.loading"
-          :columns="bmsBillITable.columns"
-          :dataSource="bmsBillITable.dataSource"
-          :maxHeight="300"
-          :disabled="formDisabled"
-          :rowNumber="true"
-          :rowSelection="true"
-          :actionButton="true"/>
-      </a-tab-pane>
-    </a-tabs>
-  </a-spin>
+     </j-form-container>
+      <!-- 子表单区域 -->
+      <a-tabs v-model="activeKey" @change="handleChangeTabs">
+        <a-tab-pane tab="账单详情子" :key="refKeys[0]" :forceRender="true">
+          <j-editable-table
+            :ref="refKeys[0]"
+            :loading="bmsBillITable.loading"
+            :columns="bmsBillITable.columns"
+            :dataSource="bmsBillITable.dataSource"
+            :maxHeight="300"
+            :disabled="formDisabled"
+            :rowNumber="true"
+            :rowSelection="true"
+            :actionButton="true"/>
+        </a-tab-pane>
+      </a-tabs>
+    </a-spin>
 </template>
 
 <script>
 
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
 
@@ -98,28 +98,28 @@
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 3 }
+          sm: { span: 3 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 20 }
+          sm: { span: 20 },
         },
-        model: {
+        model:{
         },
         validatorRules: {
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
-        refKeys: ['bmsBillI'],
-        tableKeys: ['bmsBillI'],
+        refKeys: ['bmsBillI', ],
+        tableKeys:['bmsBillI', ],
         activeKey: 'bmsBillI',
         // 账单详情子
         bmsBillITable: {
@@ -135,99 +135,100 @@
             //   defaultValue:'',
             // },
 
+
                {
               title: '费用编号',
               key: 'costNo',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '费用名称',
               key: 'costName',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
              {
               title: '费用描述',
               key: 'costDesc',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '来源编号',
               key: 'costSoNo',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '来源名称',
               key: 'costSoName',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '来源日期',
               key: 'costSoDate',
               type: FormTypes.datetime,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '计费税率',
               key: 'costSl',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '货币',
               key: 'costHb',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '计费不含税价',
               key: 'costCoBhsj',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '计费原含税价',
               key: 'costCoYhsj',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
-            }
+              defaultValue:'',
+            },
           ]
         },
         url: {
-          add: '/bms/bmsBillH/add',
-          edit: '/bms/bmsBillH/edit',
+          add: "/bms/bmsBillH/add",
+          edit: "/bms/bmsBillH/edit",
           bmsBillI: {
             list: '/bms/bmsBillH/queryBmsBillIByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -235,18 +236,18 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-     addBefore() {
-            this.bmsBillITable.dataSource = []
+     addBefore(){
+            this.bmsBillITable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -255,13 +256,13 @@
         })
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.id }
+          let params = { id: this.model.id }
           this.requestSubTableData(this.url.bmsBillI.list, params, this.bmsBillITable)
         }
       },
-      // 校验所有一对一子表表单
-    validateSubForm(allValues) {
-        return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+    validateSubForm(allValues){
+        return new Promise((resolve,reject)=>{
           Promise.all([
           ]).then(() => {
             resolve(allValues)
@@ -277,21 +278,21 @@
     },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
 
         return {
           ...main, // 展开
-          bmsBillIList: allValues.tablesValue[0].values
+          bmsBillIList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
       },
      close() {
         this.visible = false
         this.$emit('close')
-        this.$refs.form.clearValidate()
-      }
+        this.$refs.form.clearValidate();
+      },
 
     }
   }

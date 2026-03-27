@@ -133,7 +133,7 @@ public class PrintTempController {
 	@AutoLog(value = "print_temp-通过id删除")
 	@ApiOperation(value="print_temp-通过id删除", notes="print_temp-通过id删除")
 	@DeleteMapping(value = "/delete")
-	public Result<?> delete(@RequestParam(name="id",required=true) String id) {
+	public Result<?> delete(@RequestParam(name="id") String id) {
 		printTempService.delMain(id);
 		return Result.OK("删除成功!");
 	}
@@ -147,7 +147,7 @@ public class PrintTempController {
 	@AutoLog(value = "print_temp-批量删除")
 	@ApiOperation(value="print_temp-批量删除", notes="print_temp-批量删除")
 	@DeleteMapping(value = "/deleteBatch")
-	public Result<?> deleteBatch(@RequestParam(name="ids",required=true) String ids) {
+	public Result<?> deleteBatch(@RequestParam(name="ids") String ids) {
 		this.printTempService.delBatchMain(Arrays.asList(ids.split(",")));
 		return Result.OK("批量删除成功！");
 	}
@@ -161,7 +161,7 @@ public class PrintTempController {
 	@AutoLog(value = "print_temp-通过id查询")
 	@ApiOperation(value="print_temp-通过id查询", notes="print_temp-通过id查询")
 	@GetMapping(value = "/queryById")
-	public Result<?> queryById(@RequestParam(name="id",required=true) String id) {
+	public Result<?> queryById(@RequestParam(name="id") String id) {
 		PrintTemp printTemp = printTempService.getById(id);
 		if(printTemp==null) {
 			return Result.error("C199(02):[id:%s]未找到对应数据",id);
@@ -179,7 +179,7 @@ public class PrintTempController {
 	@AutoLog(value = "打印子表通过主表ID查询")
 	@ApiOperation(value="打印子表主表ID查询", notes="打印子表-通主表ID查询")
 	@GetMapping(value = "/queryPrintTempDetailByMainId")
-	public Result<?> queryPrintTempDetailListByMainId(@RequestParam(name="id",required=true) String id) {
+	public Result<?> queryPrintTempDetailListByMainId(@RequestParam(name="id") String id) {
 		List<PrintTempDetail> printTempDetailList = printTempDetailService.selectByMainId(id);
 		return Result.OK(printTempDetailList);
 	}
@@ -335,7 +335,7 @@ public class PrintTempController {
 
 
 
-		 return Result.ok(split);
+		 return Result.ok(Arrays.toString(split));
 	 }
 
 

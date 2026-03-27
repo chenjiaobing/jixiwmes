@@ -24,7 +24,7 @@
 
 <script>
   export default {
-    name: 'ChartCard',
+    name: "ChartCard",
     props: {
       title: {
         type: String,
@@ -42,7 +42,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .chart-card-header {
     position: relative;
     overflow: hidden;

@@ -17,13 +17,13 @@
 
           <a-col :span="8">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -32,8 +32,8 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('系统通告')">{{ $t('导出') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('系统通告')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -42,16 +42,16 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
-            <a-icon type="delete" />{{ $t('删除') }}
+            <a-icon type="delete" />{{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
-          {{ $t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -61,10 +61,10 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i>
-        {{ $t('已选择') }}
+        {{$t('已选择')}}
         <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>
-        {{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        {{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -80,7 +80,7 @@
         @change="handleTableChange"
       >
         <span slot="action" slot-scope="text, record">
-          <a v-if="record.sendStatus == 0" @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a v-if="record.sendStatus == 0" @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" v-if="record.sendStatus == 0" />
           <!-- <a-dropdown>
@@ -110,18 +110,18 @@
             </a-menu>
           </a-dropdown> -->
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)" v-if="record.sendStatus != 1">
-            <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
           </a-popconfirm>
           <a-divider type="vertical" v-if="record.sendStatus != 1" />
           <a-popconfirm :title="$t('确定发布吗?')" @confirm="() => releaseData(record.id)" v-if="record.sendStatus == 0">
-            <a>{{ $t('发布') }}</a>
+                  <a>{{$t('发布')}}</a>
           </a-popconfirm>
           <a-divider type="vertical" v-if="record.sendStatus == 0" />
           <a-popconfirm title="确定撤销吗?" @confirm="() => reovkeData(record.id)" v-if="record.sendStatus == 1">
-            <a>{{ $t('撤销') }}</a>
+                  <a>{{$t('撤销')}}</a>
           </a-popconfirm>
           <a-divider type="vertical" v-if="record.sendStatus == 1" />
-          <a @click="handleDetail(record)">{{ $t('查看') }}</a>
+          <a @click="handleDetail(record)">{{$t('查看')}}</a>
         </span>
       </a-table>
     </div>
@@ -165,7 +165,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -187,7 +187,7 @@ export default {
             }
           }
         },
-        /* {
+        /*{
             title: this.$t('开始时间'),
             align: "center",
             dataIndex: 'startTime'
@@ -196,7 +196,7 @@ export default {
             title: this.$t('结束时间'),
             align: "center",
             dataIndex: 'endTime'
-          }, */
+          },*/
         {
           title: this.$t('发布人'),
           align: 'center',
@@ -257,12 +257,12 @@ export default {
           title: this.$t('撤销时间'),
           align: 'center',
           dataIndex: 'cancelTime'
-        }
-        /* {
+        },
+        /*{
                 title: this.$t('删除状态（0，正常，1已删除）'),
                 align:"center",
                 dataIndex: 'delFlag'
-              }, */
+              },*/
       ],
       url: {
         list: '/sys/annountCement/list',
@@ -277,15 +277,15 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
-    // 执行发布操作
+    //执行发布操作
     releaseData: function(id) {
       console.log(id)
-      const that = this
-      doReleaseData({ id }).then(res => {
+      var that = this
+      doReleaseData({ id: id }).then(res => {
         if (res.success) {
           that.$message.success(res.message)
           that.loadData(1)
@@ -294,10 +294,10 @@ export default {
         }
       })
     },
-    // 执行撤销操作
+    //执行撤销操作
     reovkeData: function(id) {
-      const that = this
-      doReovkeData({ id }).then(res => {
+      var that = this
+      doReovkeData({ id: id }).then(res => {
         if (res.success) {
           that.$message.success(res.message)
           that.loadData(1)
@@ -308,7 +308,7 @@ export default {
       })
     },
     syncHeadNotic(anntId) {
-      getAction('sys/annountCement/syncNotic', { anntId })
+      getAction('sys/annountCement/syncNotic', { anntId: anntId })
     }
   }
 }

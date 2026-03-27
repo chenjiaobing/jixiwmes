@@ -22,13 +22,13 @@
                 @click="searchQuery"
                 icon="search"
                 style="margin-left: 18px"
-              >{{ $t('查询') }}</a-button>
+              >{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </a-col>
           </span>
         </a-row>
@@ -37,22 +37,22 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator" :md="24" :sm="24" style="margin-top: -15px">
       <!--<a-button @click="handleEdit" type="primary" icon="edit" style="margin-top: 16px">用户编辑</a-button>-->
-      <a-button @click="handleAddUserDepart" type="primary" icon="plus">{{ $t('添加已有用户') }}</a-button>
+      <a-button @click="handleAddUserDepart" type="primary" icon="plus">{{$t('添加已有用户')}}</a-button>
       <a-button
         @click="handleAdd"
         type="primary"
         icon="plus"
         style="margin-top: 16px"
-      >{{ $t('新建用户') }}</a-button>
+      >{{$t('新建用户')}}</a-button>
 
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
-            <a-icon type="delete" />{{ $t('取消关联') }}
+            <a-icon type="delete" />{{$t('取消关联')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
-          {{ $t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -62,13 +62,13 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i>
-        {{ $t('已选择') }}
+        {{$t('已选择')}}
         <a style="font-weight: 600">
           {{
-            selectedRowKeys.length }}
+          selectedRowKeys.length }}
         </a>
-        {{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        {{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -84,7 +84,7 @@
         @change="handleTableChange"
       >
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
 
@@ -109,12 +109,12 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown> -->
-          <a href="javascript:;" @click="handleDeptRole(record)">{{ $t('分配部门角色') }}</a>
+          <a href="javascript:" @click="handleDeptRole(record)">{{$t('分配部门角色')}}</a>
           <a-divider type="vertical" />
-          <a href="javascript:;" @click="handleDetail(record)">{{ $t('用户详情') }}</a>
+          <a href="javascript:" @click="handleDetail(record)">{{$t('用户详情')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定取消与选中部门关联吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('取消关联') }}</a>
+                  <a>{{$t('取消关联')}}</a>
           </a-popconfirm>
         </span>
       </a-table>
@@ -154,7 +154,7 @@ export default {
           dataIndex: 'action',
           scopedSlots: { customRender: 'action' },
           align: 'center',
-          fixed: 'left',
+          fixed:'left',
           width: 160
         },
         {
@@ -181,7 +181,7 @@ export default {
           title: this.$t('电话'),
           align: 'center',
           dataIndex: 'phone'
-        }
+        },
       ],
       url: {
         list: '/sys/user/departUserList',
@@ -203,12 +203,12 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      // if (this.currentDeptId === '') return;
-      const params = this.getQueryParams() // 查询条件
+      //if (this.currentDeptId === '') return;
+      let params = this.getQueryParams() //查询条件
       params.depId = this.currentDeptId
       getAction(this.url.list, params).then(res => {
         if (res.success && res.result) {
@@ -229,12 +229,13 @@ export default {
 
       if (this.selectedRowKeys.length <= 0) {
         this.$message.warning('请选择一条记录！')
+
       } else {
-        let ids = ''
-        for (let a = 0; a < this.selectedRowKeys.length; a++) {
+        var ids = ''
+        for (var a = 0; a < this.selectedRowKeys.length; a++) {
           ids += this.selectedRowKeys[a] + ','
         }
-        const that = this
+        var that = this
         console.log(this.currentDeptId)
         this.$confirm({
           title: '确认取消',
@@ -263,7 +264,7 @@ export default {
         return
       }
 
-      const that = this
+      var that = this
       deleteAction(that.url.delete, { depId: this.currentDeptId, userId: id }).then(res => {
         if (res.success) {
           that.$message.success('删除用户与选中部门关系成功！')
@@ -282,7 +283,7 @@ export default {
       })
     },
     open(record) {
-      // console.log(record);
+      //console.log(record);
       this.currentDeptId = record.id
       this.loadData(1)
     },
@@ -301,7 +302,7 @@ export default {
       if (this.currentDeptId == '') {
         this.$message.error('请选择一个部门!')
       } else {
-        this.$refs.selectUserModal.add()
+        this.$refs.selectUserModal.visible = true
       }
     },
     handleEdit: function(record) {
@@ -315,16 +316,16 @@ export default {
         this.$message.error('请选择一个部门!')
       } else {
         this.$refs.modalForm.departDisabled = true
-        this.$refs.modalForm.userDepartModel.departIdList = [this.currentDeptId] // 传入一个部门id
+        this.$refs.modalForm.userDepartModel.departIdList = [this.currentDeptId] //传入一个部门id
         this.$refs.modalForm.add()
         this.$refs.modalForm.title = '新增'
       }
     },
     selectOK(data) {
-      const params = {}
+      let params = {}
       params.depId = this.currentDeptId
       params.userIdList = []
-      for (let a = 0; a < data.length; a++) {
+      for (var a = 0; a < data.length; a++) {
         params.userIdList.push(data[a])
       }
       console.log(params)

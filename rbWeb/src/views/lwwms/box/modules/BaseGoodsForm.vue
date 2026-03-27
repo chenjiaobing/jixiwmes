@@ -44,7 +44,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -53,64 +53,64 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 9 }
+          sm: { span: 9 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 15 }
+          sm: { span: 15 },
         },
-        span: '8',
+        span:'8',
         confirmLoading: false,
         validatorRules: {
           whNo: [
-              { required: true, message: '请选择仓库!' }
+              { required: true, message: '请选择仓库!'},
            ],
            goodsStorTypeNo: [
-              { required: true, message: '请选择存储类型!' }
+              { required: true, message: '请选择存储类型!'},
            ],
            binNo: [
-              { required: true, message: '请输入库位编码!' },
-             { validator: (rule, value, callback) => validateDuplicateValue('base_bin', 'bin_No', value, this.model.id, callback) }
+              { required: true, message: '请输入库位编码!'},
+             { validator: (rule, value, callback) => validateDuplicateValue('base_bin', 'bin_No', value, this.model.id, callback)},
 
            ],
            binBarCode: [
-              { required: true, message: '请输入库位条码!' },
-             { validator: (rule, value, callback) => validateDuplicateValue('base_bin', 'bin_Bar_Code', value, this.model.id, callback) }
+              { required: true, message: '请输入库位条码!'},
+             { validator: (rule, value, callback) => validateDuplicateValue('base_bin', 'bin_Bar_Code', value, this.model.id, callback)},
 
            ],
            binType: [
-              { required: true, message: '请选择库位类型!' }
+              { required: true, message: '请选择库位类型!'},
            ],
            binAttr: [
-              { required: true, message: '请输入库位属性!' }
+              { required: true, message: '请输入库位属性!'},
            ],
             prodAttr: [
-              { required: true, message: '请输入产品属性!' }
+              { required: true, message: '请输入产品属性!'},
            ],
            maxWeight: [
-              { required: true, message: '请输入最大重量!' }
+              { required: true, message: '请输入最大重量!'},
            ],
            maxTray: [
-              { required: true, message: '请输入最大托盘数!' }
+              { required: true, message: '请输入最大托盘数!'},
            ],
            longs: [
-              { required: true, message: '请输入长(cm)!' }
+              { required: true, message: '请输入长(cm)!'},
            ],
            widths: [
-              { required: true, message: '请输入宽(cm)!' }
+              { required: true, message: '请输入宽(cm)!'},
            ],
            heighs: [
-              { required: true, message: '请输入高(cm)!' }
+              { required: true, message: '请输入高(cm)!'},
            ],
            maxVolume: [
-              { required: true, message: '请输入最大体积!' }
+              { required: true, message: '请输入最大体积!'},
            ],
            stopUsing: [
-              { required: true, message: '请选择是否停用!' }
+              { required: true, message: '请选择是否停用!'},
            ],
           //  moveLine: [
           //     { required: true, message: '请输入动线!'},
@@ -121,106 +121,107 @@
 
           //  ],
            minBatch: [
-              { required: false, message: '请输入最小批量!' }
+              { required: false, message: '请输入最小批量!'},
            ],
            maxBatch: [
-              { required: false, message: '请输入最大批量!' }
+              { required: false, message: '请输入最大批量!'},
            ],
            grEntrance: [
-              { required: false, message: '请输入入库口!' }
+              { required: false, message: '请输入入库口!'},
            ],
            giExit: [
-              { required: false, message: '请输入出库口!' }
+              { required: false, message: '请输入出库口!'},
            ],
            binGroup: [
-              { required: false, message: '请输入仓位组别!' }
+              { required: false, message: '请输入仓位组别!'},
            ],
            axisX: [
-              { required: false, message: '请输入X坐标!' }
+              { required: false, message: '请输入X坐标!'},
            ],
            axisY: [
-              { required: false, message: '请输入Y坐标!' }
+              { required: false, message: '请输入Y坐标!'},
            ],
            axisZ: [
-              { required: false, message: '请输入Z坐标!' }
+              { required: false, message: '请输入Z坐标!'},
            ],
            axisZ: [
-              { required: false, message: '请输入Z坐标!' }
+              { required: false, message: '请输入Z坐标!'},
            ],
            gpsId: [
-              { required: false, message: '请输入定位id!' }
+              { required: false, message: '请输入定位id!'},
            ],
            axisX0: [
-              { required: false, message: '请输入X0坐标!' }
+              { required: false, message: '请输入X0坐标!'},
            ],
            axisY0: [
-              { required: false, message: '请输入Y0坐标!' }
+              { required: false, message: '请输入Y0坐标!'},
            ],
            axisZ0: [
-              { required: false, message: '请输入Z0坐标!' }
+              { required: false, message: '请输入Z0坐标!'},
            ],
            axisX1: [
-              { required: false, message: '请输入X1坐标!' }
+              { required: false, message: '请输入X1坐标!'},
            ],
            axisY1: [
-              { required: false, message: '请输入Y1坐标!' }
+              { required: false, message: '请输入Y1坐标!'},
            ],
            axisZ1: [
-              { required: false, message: '请输入Z1坐标!' }
-           ]
+              { required: false, message: '请输入Z1坐标!'},
+           ],
         },
         url: {
-          add: '/base/baseBin/add',
-          edit: '/base/baseBin/edit',
-          queryById: '/base/baseBin/queryById'
+          add: "/base/baseBin/add",
+          edit: "/base/baseBin/edit",
+          queryById: "/base/baseBin/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
-      }
+      },
     }
   }
 </script>

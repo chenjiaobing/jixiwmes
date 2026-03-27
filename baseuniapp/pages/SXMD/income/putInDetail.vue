@@ -254,13 +254,13 @@
 						 this.KHCB = ""
 						 this.music.error()
 						 this.$refs.uToast.show({title: '叉板和客户叉板数据不一致',type: 'error',})
-						 return
+
 			  		}
 			  	}else{
 			  		this.KHCB = ""
 			  		this.music.error()
 			  		this.$refs.uToast.show({title: '叉板和客户叉板数据不一致',type: 'error',})
-			  		return
+
 			  	}
 			  	
 			  })

@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
@@ -240,16 +240,17 @@
 
         this.$nextTick(() => {
           this.form.setFieldsValue(pick(this.model, 'orderCode', 'ctype', 'orderMoney', 'content'))
-          // 时间格式化
+          //时间格式化
           this.form.setFieldsValue({ orderDate: this.model.orderDate ? moment(this.model.orderDate) : null })
         })
 
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.id }
+          let params = { id: this.model.id }
           this.requestTableData(this.url.orderCustomerList, params, this.table1)
           this.requestTableData(this.url.orderTicketList, params, this.table2)
         }
+
       },
       close() {
         this.visible = false
@@ -287,7 +288,7 @@
           /** 一次性验证主表和所有的次表 */
           return validateFormAndTables(this.form, tables)
         }).then(allValues => {
-          const formData = this.classifyIntoFormData(allValues)
+          let formData = this.classifyIntoFormData(allValues)
           // 发起请求
           return this.requestAddOrEdit(formData)
         }).catch(e => {
@@ -301,8 +302,8 @@
       },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const orderMain = Object.assign(this.model, allValues.formValue)
-        // 时间格式化
+        let orderMain = Object.assign(this.model, allValues.formValue)
+        //时间格式化
         orderMain.orderDate = orderMain.orderDate ? orderMain.orderDate.format('YYYY-MM-DD HH:mm:ss') : null
         return {
           ...orderMain, // 展开
@@ -312,7 +313,7 @@
       },
       /** 发起新增或修改的请求 */
       requestAddOrEdit(formData) {
-        let url = this.url.add; let method = 'post'
+        let url = this.url.add, method = 'post'
         if (this.model.id) {
           url = this.url.edit
           method = 'put'

@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     switchFullscreen
     @ok="handleOk"
@@ -100,7 +100,7 @@ export default {
     }
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {
@@ -131,7 +131,7 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          this.model.macNo = this.mainId
+          this.model['macNo'] = this.mainId
           httpAction(httpurl, this.model, method)
             .then(res => {
               if (res.success) {

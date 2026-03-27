@@ -22,13 +22,13 @@
                 @click="searchQuery"
                 icon="search"
                 style="margin-left: 18px"
-              >{{ $t('查询') }}</a-button>
+              >{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </a-col>
           </span>
         </a-row>
@@ -161,7 +161,7 @@ export default {
           })
         // update-end- --- author:wangshuai ------ date:20200102 ---- for:传过来的部门编码为空全查
       } else {
-        // 加载数据 若传入参数1则加载第一页的内容
+        //加载数据 若传入参数1则加载第一页的内容
         getAction(this.url.list, {
           orgCode,
           ...this.getQueryParams()
@@ -190,7 +190,7 @@ export default {
     handleTableChange(pagination, filters, sorter) {
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order === 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' === sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       this.loadData(null, this.value)
@@ -200,9 +200,9 @@ export default {
     queryPositionInfo() {
       getAction(this.url.listByPosition, { pageSize: 99999 }).then(res => {
         if (res.success) {
-          const positionInfo = {}
+          let positionInfo = {}
           res.result.records.forEach(record => {
-            positionInfo[record.code] = record.name
+            positionInfo[record['code']] = record['name']
           })
           this.positionInfo = positionInfo
         }

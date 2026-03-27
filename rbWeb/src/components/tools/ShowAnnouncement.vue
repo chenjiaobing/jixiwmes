@@ -3,13 +3,13 @@
     :maskClosable="false"
     :title="$t(title)"
     :width="modelStyle.width"
-    :open="visible"
-    :bodyStyle="bodyStyle"
+    :visible="visible"
+    :bodyStyle ="bodyStyle"
     :switchFullscreen="switchFullscreen"
     @cancel="handleCancel"
-  >
+   >
     <template slot="footer">
-      <a-button key="back" @click="handleCancel">{{ $t('关闭') }}</a-button>
+      <a-button key="back" @click="handleCancel">{{$t('关闭')}}</a-button>
       <!-- <a-button v-if="record.openType==='url'" type="primary" @click="toHandle">{{$t('去处理')}}</a-button> -->
     </template>
     <a-card class="daily-article" :loading="loading">
@@ -25,31 +25,31 @@
 
 <script>
   export default {
-    name: 'SysAnnouncementModal',
+    name: "SysAnnouncementModal",
     components: {
     },
     data () {
       return {
-        title: this.$t('通知消息'),
+        title:this.$t('通知消息'),
         record: {},
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 5 }
+          sm: { span: 5 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         visible: false,
         switchFullscreen: true,
         loading: false,
-        bodyStyle: {
-          padding: '0',
-          height: (window.innerHeight * 0.8) + 'px',
-          'overflow-y': 'auto'
+        bodyStyle:{
+          padding: "0",
+          height:(window.innerHeight*0.8)+"px",
+          "overflow-y":"auto",
 
         },
-        modelStyle: {
+        modelStyle:{
           width: '60%',
           style: { top: '20px' },
           fullScreen: false
@@ -60,15 +60,15 @@
     },
     methods: {
       detail (record) {
-        this.visible = true
-        this.record = record
+        this.visible = true;
+        this.record = record;
       },
       handleCancel () {
-        this.visible = false
+        this.visible = false;
       },
       /** 切换全屏显示 */
       handleClickToggleFullScreen() {
-        const mode = !this.modelStyle.fullScreen
+        let mode = !this.modelStyle.fullScreen
         if (mode) {
           this.modelStyle.width = '100%'
           this.modelStyle.style.top = '20px'
@@ -78,14 +78,14 @@
         }
         this.modelStyle.fullScreen = mode
       },
-      toHandle() {
-        if (this.record.openType === 'url') {
-          this.visible = false
-          // 链接跳转
+      toHandle(){
+        if(this.record.openType==='url'){
+          this.visible = false;
+          //链接跳转
           console.log(this.record.openPage)
-          this.$router.push({ path: this.record.openPage })
+          this.$router.push({path: this.record.openPage})
         }
-      }
+      },
     }
   }
 </script>
@@ -113,7 +113,7 @@
     }
   }
 </style>
-<style lang="less">
+<style scoped lang="less">
   .daily-article {
     .article-button {
       font-size: 1.2rem !important;

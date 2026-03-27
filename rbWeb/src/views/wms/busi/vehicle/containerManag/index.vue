@@ -46,12 +46,8 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
-      <a-button
-        type="primary"
-        v-has="'admin:rukuExp'"
-        icon="download"
-        @click="handleExportXls()"
-      >{{ $t('导出模板') }}
+      <a-button type="primary" v-has="'admin:rukuExp'" icon="download" @click="handleExportXls()"
+        >{{ $t('导出模板') }}
       </a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('仓位定义')">导出</a-button>
       <a-upload
@@ -131,70 +127,70 @@ const columns = [
   {
     title: '单号',
     dataIndex: 'orderId',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '类型',
     dataIndex: 'type',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '客户类型',
     dataIndex: 'custType',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '客户编码',
     dataIndex: 'custNo',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '制单人',
     dataIndex: 'creator',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '审核人',
     dataIndex: 'auditor',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '审核时间',
     dataIndex: 'audiTime',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '盛具类型',
     dataIndex: 'containerType',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '盛具编码',
     dataIndex: 'containerNo',
-    align: 'center'
+    align: 'center',
   },
   {
     title: '数量',
     align: 'center',
-    dataIndex: 'num'
+    dataIndex: 'num',
   },
   {
     title: '盛具状态',
     align: 'center',
-    dataIndex: 'containerStatus'
+    dataIndex: 'containerStatus',
   },
   {
     title: '使用状态',
     align: 'center',
-    dataIndex: 'status'
+    dataIndex: 'status',
   },
   {
     title: '操作',
     dataIndex: 'action',
     align: 'center',
     fixed: 'right',
-    scopedSlots: { customRender: 'action' }
-  }
+    scopedSlots: { customRender: 'action' },
+  },
 ]
 export default {
   name: '',
@@ -210,9 +206,9 @@ export default {
         delete: '/components/base-container-record/deleteById',
         exportXlsUrl: '/components/base-container-record/downloadTemplate',
         exportUrl: '/components/base-container-record/export',
-        importExcelUrl: '/components/base-container-record/import'
+        importExcelUrl: '/components/base-container-record/import',
       },
-      superFieldList: []
+      superFieldList: [],
     }
   },
   // 计算属性
@@ -231,20 +227,20 @@ export default {
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.queryParam // 查询条件
+      var params = this.queryParam //查询条件
       //   this.loading = true
       getActions(this.url.list, params).then((res) => {
         if (res.code === 200) {
-          // update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
           this.dataSource = res.data.records || res.data
           if (res.data.total) {
             this.ipagination.total = res.data.total
           }
-          // update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -257,7 +253,7 @@ export default {
         this.$message.error(this.$t('请设置url.delete属性!'))
         return
       }
-      const that = this
+      var that = this
       deleteActions(that.url.delete, id).then((res) => {
         if (res.code === 200) {
           that.$message.success(res.message)
@@ -279,8 +275,8 @@ export default {
     onSelectChange(selectedRowKeys) {
       console.log('selectedRowKeys changed: ', selectedRowKeys)
       this.selectedRowKeys = selectedRowKeys
-    }
-  }
+    },
+  },
 }
 </script>
 <style lang="scss" scoped></style>

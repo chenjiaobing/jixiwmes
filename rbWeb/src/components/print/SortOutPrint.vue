@@ -2,7 +2,7 @@
   <j-modal
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     :switchFullscreen="true"
     @ok="handleOk"
@@ -83,67 +83,67 @@ export default {
     return {
       ifShowBar: false,
       title: '',
-      docStatus: '', // 优先级
+      docStatus: '', //优先级
       visible: false,
       disableSubmit: false,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 8 }
+        sm: { span: 8 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       columns: [
         {
           title: this.$t('仓位'),
           align: 'center',
-          dataIndex: 'query01'
+          dataIndex: 'query01',
         },
         {
           title: this.$t('托盘'),
           align: 'center',
-          dataIndex: 'query02'
+          dataIndex: 'query02',
         },
         {
           title: this.$t('送检数量'),
           align: 'center',
-          dataIndex: 'query03'
+          dataIndex: 'query03',
         },
         {
           title: this.$t('返库数量'),
           align: 'center',
-          dataIndex: 'query04'
+          dataIndex: 'query04',
         },
         {
           title: this.$t('不合格数量'),
           align: 'center',
-          dataIndex: 'query05'
+          dataIndex: 'query05',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'query06'
+          dataIndex: 'query06',
         },
         {
           title: this.$t('物料编号'),
           align: 'center',
-          scopedSlots: { customRender: 'code' }
-        }
+          scopedSlots: { customRender: 'code' },
+        },
       ],
       data: [],
-      listData: {}
+      listData: {},
     }
   },
   props: {
     printType: {
       type: String,
-      default: ''
+      default: '',
     },
     dataId: {
       type: String,
-      default: ''
-    }
+      default: '',
+    },
   },
   created() {},
   methods: {
@@ -157,7 +157,7 @@ export default {
             fontSize: 28,
             padding: 0,
             fontOptions: 'bold',
-            margin: 0
+            margin: 0,
           })
         })
       })
@@ -166,8 +166,8 @@ export default {
       this.columns.map((v, i) => {
         if (v.isQrcode === '是') {
           this.listData.map((item, index) => {
-            item.data.map((y, u) => {
-              console.log(`barcode${index + '' + u}`)
+            item.data.map((y,u) => {
+              console.log(`barcode${index + '' + u}`);
               this.$nextTick(() => {
                 JsBarcode(`#barcode${index + '' + u}`, y[v.dataIndex], {
                   width: '3px',
@@ -176,7 +176,7 @@ export default {
                   fontSize: 28,
                   padding: 0,
                   fontOptions: 'bold',
-                  margin: 0
+                  margin: 0,
                 })
               })
             })
@@ -187,7 +187,7 @@ export default {
     GetDictItems(Code, printType, dataId) {
       getAction('/sys/dict/getDictItems/' + Code).then((res) => {
         if (res.result.length > 0) {
-          const arr = res.result
+          let arr = res.result
           if (arr.length > 0) {
             this.ifShowBar = true
           } else {
@@ -201,23 +201,23 @@ export default {
       getAction(`/base/print/getPrintData?printType=${printType}&dataId=${dataId}`).then((res) => {
         if (res.success) {
           res.result.map((item, index) => {
-            const data = []
+            let data = []
             item.tableRowList.forEach((item, i) => {
-              const obj = { index: i }
+              let obj = { index: i }
               item.tableContentList.forEach((e) => {
-                obj[e.dataIndex] = e.tableContent
+                obj[e['dataIndex']] = e.tableContent
               })
               data.push(obj)
             })
             item.data = data
           })
           this.listData = res.result
-          const columns = res.result[0].tableHeaderList.map((item, i) => {
-            const obj = {
+          let columns = res.result[0].tableHeaderList.map((item, i) => {
+            let obj = {
               title: item.headerContent,
               align: 'center',
               dataIndex: item.dataIndex,
-              isQrcode: item.isQrcode
+              isQrcode: item.isQrcode,
             }
             if (item.isQrcode === '是') {
               obj.scopedSlots = { customRender: 'code' }
@@ -247,11 +247,11 @@ export default {
     },
     openPage(url) {
       window.open(url)
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .print {
   margin-bottom: 40px;
 }

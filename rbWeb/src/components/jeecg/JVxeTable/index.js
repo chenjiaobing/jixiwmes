@@ -50,7 +50,7 @@ export const JVXETypes = {
 
   slot: 'slot',
   normal: 'normal',
-  hidden: 'hidden'
+  hidden: 'hidden',
 }
 
 // 注册自定义组件
@@ -60,8 +60,8 @@ export const AllCells = {
   ...mapCell(JVXETypes.inputNumber, JVxeInputCell),
   ...mapCell(JVXETypes.checkbox, JVxeCheckboxCell),
   ...mapCell(JVXETypes.select, JVxeSelectCell),
-  ...mapCell(JVXETypes.selectSearch, JVxeSelectCell), // 下拉搜索
-  ...mapCell(JVXETypes.selectMultiple, JVxeSelectCell), // 下拉多选
+  ...mapCell(JVXETypes.selectSearch, JVxeSelectCell),  // 下拉搜索
+  ...mapCell(JVXETypes.selectMultiple, JVxeSelectCell),  // 下拉多选
   ...mapCell(JVXETypes.date, JVxeDateCell),
   ...mapCell(JVXETypes.datetime, JVxeDateCell),
   ...mapCell(JVXETypes.upload, JVxeUploadCell),
@@ -71,7 +71,7 @@ export const AllCells = {
   ...mapCell(JVXETypes.progress, JVxeProgressCell),
 
   ...mapCell(JVXETypes.rowDragSort, JVxeDragSortCell),
-  ...mapCell(JVXETypes.slot, JVxeSlotCell)
+  ...mapCell(JVXETypes.slot, JVxeSlotCell),
 
   /* hidden 是特殊的组件，不在这里注册 */
 }

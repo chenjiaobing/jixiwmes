@@ -1,115 +1,133 @@
 package com.base.common.util;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.servlet.http.HttpServletRequest;
-
 /**
- * 
- * @Author 张代浩
- * 
+ * 浏览器识别工具类
+ * 功能：判断浏览器类型、版本、是否移动端、是否IE、获取语言等
+ *
+ * @author 张代浩
  */
 public class BrowserUtils {
-	
-	// 判断是否是IE
-	public static boolean isIE(HttpServletRequest request) {
-		return request.getHeader("USER-AGENT").toLowerCase().indexOf("msie") > 0 || request
-                .getHeader("USER-AGENT").toLowerCase().indexOf("rv:11.0") > 0;
+
+	// IE 浏览器标识
+	private static final String IE11 = "rv:11.0";
+	private static final String IE10 = "MSIE 10.0";
+	private static final String IE9 = "MSIE 9.0";
+	private static final String IE8 = "MSIE 8.0";
+	private static final String IE7 = "MSIE 7.0";
+	private static final String IE6 = "MSIE 6.0";
+
+	// 其他浏览器标识
+	private static final String MAXTHON = "Maxthon";
+	private static final String QQ = "QQBrowser";
+	private static final String GREEN = "GreenBrowser";
+	private static final String SE360 = "360SE";
+	private static final String FIREFOX = "Firefox";
+	private static final String OPERA = "Opera";
+	private static final String CHROME = "Chrome";
+	private static final String SAFARI = "Safari";
+	private static final String OTHER = "其它";
+
+	// 语言映射
+	private static final Map<String, String> LANG_MAP = new HashMap<>();
+	private static final String ZH = "zh";
+	private static final String ZH_CN = "zh-cn";
+	private static final String EN = "en";
+	private static final String EN_US = "en";
+
+	static {
+		LANG_MAP.put(ZH, ZH_CN);
+		LANG_MAP.put(EN, EN_US);
 	}
 
 	/**
-	 * 获取IE版本
-	 * 
-	 * @param request
-	 * @return
+	 * 判断是否为IE浏览器
+	 */
+	public static boolean isIE(HttpServletRequest request) {
+		String ua = request.getHeader("USER-AGENT").toLowerCase();
+		return ua.contains("msie") || ua.contains("rv:11.0");
+	}
+
+	/**
+	 * 获取IE浏览器版本
 	 */
 	public static Double getIEversion(HttpServletRequest request) {
-		Double version = 0.0;
 		if (getBrowserType(request, IE11)) {
-			version = 11.0;
-		} else if (getBrowserType(request, IE10)) {
-			version = 10.0;
-		} else if (getBrowserType(request, IE9)) {
-			version = 9.0;
-		} else if (getBrowserType(request, IE8)) {
-			version = 8.0;
-		} else if (getBrowserType(request, IE7)) {
-			version = 7.0;
-		} else if (getBrowserType(request, IE6)) {
-			version = 6.0;
+			return 11.0;
 		}
-		return version;
+		if (getBrowserType(request, IE10)) {
+			return 10.0;
+		}
+		if (getBrowserType(request, IE9)) {
+			return 9.0;
+		}
+		if (getBrowserType(request, IE8)) {
+			return 8.0;
+		}
+		if (getBrowserType(request, IE7)) {
+			return 7.0;
+		}
+		if (getBrowserType(request, IE6)) {
+			return 6.0;
+		}
+		return 0.0;
 	}
 
 	/**
-	 * 获取浏览器类型
-	 * 
-	 * @param request
-	 * @return
+	 * 获取浏览器类型枚举
 	 */
 	public static BrowserType getBrowserType(HttpServletRequest request) {
-		BrowserType browserType = null;
 		if (getBrowserType(request, IE11)) {
-			browserType = BrowserType.IE11;
+			return BrowserType.IE11;
 		}
 		if (getBrowserType(request, IE10)) {
-			browserType = BrowserType.IE10;
+			return BrowserType.IE10;
 		}
 		if (getBrowserType(request, IE9)) {
-			browserType = BrowserType.IE9;
+			return BrowserType.IE9;
 		}
 		if (getBrowserType(request, IE8)) {
-			browserType = BrowserType.IE8;
+			return BrowserType.IE8;
 		}
 		if (getBrowserType(request, IE7)) {
-			browserType = BrowserType.IE7;
+			return BrowserType.IE7;
 		}
 		if (getBrowserType(request, IE6)) {
-			browserType = BrowserType.IE6;
+			return BrowserType.IE6;
 		}
 		if (getBrowserType(request, FIREFOX)) {
-			browserType = BrowserType.Firefox;
+			return BrowserType.Firefox;
 		}
 		if (getBrowserType(request, SAFARI)) {
-			browserType = BrowserType.Safari;
+			return BrowserType.Safari;
 		}
 		if (getBrowserType(request, CHROME)) {
-			browserType = BrowserType.Chrome;
+			return BrowserType.Chrome;
 		}
 		if (getBrowserType(request, OPERA)) {
-			browserType = BrowserType.Opera;
+			return BrowserType.Opera;
 		}
 		if (getBrowserType(request, "Camino")) {
-			browserType = BrowserType.Camino;
+			return BrowserType.Camino;
 		}
-		return browserType;
+		return null;
 	}
 
-	private static boolean getBrowserType(HttpServletRequest request,
-			String brosertype) {
-		return request.getHeader("USER-AGENT").toLowerCase()
-                .indexOf(brosertype) > 0;
+	/**
+	 * 内部判断浏览器类型
+	 */
+	private static boolean getBrowserType(HttpServletRequest request, String browserType) {
+		return request.getHeader("USER-AGENT").toLowerCase().contains(browserType);
 	}
 
-	private final static String IE11 = "rv:11.0";
-	private final static String IE10 = "MSIE 10.0";
-	private final static String IE9 = "MSIE 9.0";
-	private final static String IE8 = "MSIE 8.0";
-	private final static String IE7 = "MSIE 7.0";
-	private final static String IE6 = "MSIE 6.0";
-	private final static String MAXTHON = "Maxthon";
-	private final static String QQ = "QQBrowser";
-	private final static String GREEN = "GreenBrowser";
-	private final static String SE360 = "360SE";
-	private final static String FIREFOX = "Firefox";
-	private final static String OPERA = "Opera";
-	private final static String CHROME = "Chrome";
-	private final static String SAFARI = "Safari";
-	private final static String OTHER = "其它";
-
+	/**
+	 * 检测浏览器名称
+	 */
 	public static String checkBrowse(HttpServletRequest request) {
 		String userAgent = request.getHeader("USER-AGENT");
 		if (regex(OPERA, userAgent)) {
@@ -157,49 +175,36 @@ public class BrowserUtils {
 		return OTHER;
 	}
 
+	/**
+	 * 正则匹配
+	 */
 	public static boolean regex(String regex, String str) {
-		Pattern p = Pattern.compile(regex, Pattern.MULTILINE);
-		Matcher m = p.matcher(str);
-		return m.find();
+		Pattern pattern = Pattern.compile(regex, Pattern.MULTILINE);
+		Matcher matcher = pattern.matcher(str);
+		return matcher.find();
 	}
 
-	
-	private static final Map<String, String> langMap = new HashMap<String, String>();
-	private final static String ZH = "zh";
-	private final static String ZH_CN = "zh-cn";
-	
-	private final static String EN = "en";
-	private final static String EN_US = "en";
-	
-	
-	static 
-	{
-		langMap.put(ZH, ZH_CN);
-		langMap.put(EN, EN_US);
-	}
-	
+	/**
+	 * 获取浏览器语言
+	 */
 	public static String getBrowserLanguage(HttpServletRequest request) {
-		
 		String browserLang = request.getLocale().getLanguage();
-		String browserLangCode = langMap.get(browserLang);
-		
-		if(browserLangCode == null)
-		{
-			browserLangCode = EN_US;
-		}
-		return browserLangCode;
+		return LANG_MAP.getOrDefault(browserLang, EN_US);
 	}
 
-    /** 判断请求是否来自电脑端 */
-    public static boolean isDesktop(HttpServletRequest request) {
-        return !isMobile(request);
-    }
+	/**
+	 * 判断是否为电脑端
+	 */
+	public static boolean isDesktop(HttpServletRequest request) {
+		return !isMobile(request);
+	}
 
-    /** 判断请求是否来自移动端 */
-    public static boolean isMobile(HttpServletRequest request) {
-        String ua = request.getHeader("User-Agent").toLowerCase();
-        Pattern pattern = Pattern.compile("(phone|pad|pod|iphone|ipod|ios|ipad|android|mobile|blackberry|iemobile|mqqbrowser|juc|fennec|wosbrowser|browserng|webos|symbian|windows phone)");
-        return pattern.matcher(ua).find();
-    }
-
+	/**
+	 * 判断是否为移动端
+	 */
+	public static boolean isMobile(HttpServletRequest request) {
+		String ua = request.getHeader("User-Agent").toLowerCase();
+		Pattern pattern = Pattern.compile("(phone|pad|pod|iphone|ipod|ios|ipad|android|mobile|blackberry|iemobile|mqqbrowser|juc|fennec|wosbrowser|browserng|webos|symbian|windows phone)");
+		return pattern.matcher(ua).find();
+	}
 }

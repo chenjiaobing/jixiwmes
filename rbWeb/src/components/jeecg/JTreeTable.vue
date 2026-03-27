@@ -61,10 +61,10 @@
         type: Boolean,
         default: true
       },
-      condition: {
-        type: String,
-        default: '',
-        required: false
+      condition:{
+        type:String,
+        default:'',
+        required:false
       }
     },
     data() {
@@ -82,8 +82,8 @@
         }
       },
       slots() {
-        const slots = []
-        for (const column of this.columns) {
+        let slots = []
+        for (let column of this.columns) {
           if (column.scopedSlots && column.scopedSlots.customRender) {
             slots.push(column.scopedSlots.customRender)
           }
@@ -107,7 +107,7 @@
     },
     methods: {
 
-      /** 加载数据 */
+      /** 加载数据*/
       loadData(id = this.topValue, first = true, url = this.url) {
         this.$emit('requestBefore', { first })
 
@@ -115,10 +115,10 @@
           this.expandedRowKeys = []
         }
 
-        const params = Object.assign({}, this.queryParams || {})
+        let params = Object.assign({}, this.queryParams || {})
         params[this.queryKey] = id
-        if (this.condition && this.condition.length > 0) {
-          params.condition = this.condition
+        if(this.condition && this.condition.length>0){
+          params['condition'] = this.condition
         }
 
         return getAction(url, params).then(res => {
@@ -130,17 +130,17 @@
           } else {
             throw '返回数据类型不识别'
           }
-          const dataSource = list.map(item => {
+          let dataSource = list.map(item => {
             // 判断是否标记了带有子级
             if (item.hasChildren === true) {
               // 查找第一个带有dataIndex的值的列
               let firstColumn
-              for (const column of this.columns) {
+              for (let column of this.columns) {
                 firstColumn = column.dataIndex
                 if (firstColumn) break
               }
               // 定义默认展开时显示的loading子级，实际子级数据只在展开时加载
-              const loadChild = { id: `${item.id}_loadChild`, [firstColumn]: 'loading...', isLoading: true }
+              let loadChild = { id: `${item.id}_loadChild`, [firstColumn]: 'loading...', isLoading: true }
               item.children = [loadChild]
             }
             return item

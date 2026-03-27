@@ -1,11 +1,11 @@
 <template>
-  <a-card :bordered="false">
-    <OperateGuidance :wfUrl="imgUrl"></OperateGuidance>
+  <a-card :bordered='false'>
+    <OperateGuidance :wfUrl='imgUrl'></OperateGuidance>
     <!-- 查询区域 -->
-    <div class="table-page-search-wrapper">
-      <a-form layout="inline" @keyup.enter.native="searchQuery">
-        <a-row :gutter="24">
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+    <div class='table-page-search-wrapper'>
+      <a-form layout='inline' @keyup.enter.native='searchQuery'>
+        <a-row :gutter='24'>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('物料件号')">
               <!-- <j-popup
                 :placeholder="$t('请选择物料件号')"
@@ -16,23 +16,23 @@
                 :field="getPopupField('goodsNo,goodsName')"
                 :multi="true"
               /> -->
-              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsNo"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model='queryParam.goodsNo'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('物料名称')">
-              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+              <a-input :placeholder="$t('请输入物料名称')" v-model='queryParam.goodsName'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('供应商代码')">
-              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
+              <a-input :placeholder="$t('请输入供应商代码')" v-model='queryParam.suplyCode'></a-input>
             </a-form-item>
           </a-col>
-          <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <template v-if='toggleSearchStatus'>
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
               <a-form-item :label="$t('供应商名称')">
-                <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.suplyName"></a-input>
+                <a-input :placeholder="$t('请输入供应商名称')" v-model='queryParam.suplyName'></a-input>
               </a-form-item>
             </a-col>
             <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -44,37 +44,37 @@
                 />
               </a-form-item>
             </a-col> -->
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
               <a-form-item :label="$t('存储类型代码')">
-                <a-input :placeholder="$t('请输入存储类型代码')" v-model="queryParam.storTypeNo"></a-input>
+                <a-input :placeholder="$t('请输入存储类型代码')" v-model='queryParam.storTypeNo'></a-input>
               </a-form-item>
             </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
               <a-form-item :label="$t('存储类型名称')">
-                <a-input :placeholder="$t('请输入存储类型名称')" v-model="queryParam.storTypeName"></a-input>
+                <a-input :placeholder="$t('请输入存储类型名称')" v-model='queryParam.storTypeName'></a-input>
               </a-form-item>
             </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
               <a-form-item :label="$t('库位编码')">
-                <a-input :placeholder="$t('请输入库位编码')" v-model="queryParam.storageCode"></a-input>
+                <a-input :placeholder="$t('请输入库位编码')" v-model='queryParam.storageCode'></a-input>
               </a-form-item>
             </a-col>
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
               <a-form-item :label="$t('冻结单号')">
-                <a-input :placeholder="$t('请输入冻结单号')" v-model="queryParam.attr1"></a-input>
+                <a-input :placeholder="$t('请输入冻结单号')" v-model='queryParam.attr1'></a-input>
               </a-form-item>
             </a-col>
           </template>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <span style='float: left;overflow: hidden;' class='table-page-search-submitButtons'>
+              <a-button type='primary' @click='searchQuery' icon='search'>{{ $t('查询') }}</a-button>
               <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
-                style="margin-left: 8px"
+                type='primary'
+                @click='searchReset'
+                icon='reload'
+                style='margin-left: 8px'
               >{{ $t('重置') }}</a-button>
-              <a @click="handleToggleSearch" style="margin-left: 8px">
+              <a @click='handleToggleSearch' style='margin-left: 8px'>
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
               </a>
@@ -86,7 +86,7 @@
     <!-- 查询区域-END -->
 
     <!-- 操作按钮区域 -->
-    <div class="table-operator">
+    <div class='table-operator'>
       <!-- <div class="reason-btn"> -->
       <!-- <a-button type="primary">全部</a-button> -->
       <!-- <a-button type="primary" @click="qualityReason">品质原因</a-button>
@@ -99,114 +99,105 @@
       <!-- <a-button type="primary">查询异常</a-button> -->
       <!-- <a-button type="primary">{{$t('冻结')}}</a-button> -->
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button type="primary" @click="validReason" v-has="'admin:djkcXqyj'">{{ $t('效期预警') }}</a-button>
-      <a-button type="primary" @click="freezeBtn" v-has="'admin:djkcFro'">{{ $t('冻结') }}</a-button>
-      <a-button type="primary" @click="stockThaw" v-has="'admin:djkcUnFro'">{{ $t('解冻') }}</a-button>
-      <a-button type="primary" @click="freezeRequest" v-has="'admin:djkcFro'">{{ $t('冻结申请') }}</a-button>
-      <a-button type="primary" icon="download" v-has="'admin:djkcExp'" @click="handleExportXls('冻结库存')">
+      <a-button type='primary' @click='validReason' v-has="'admin:djkcXqyj'">{{ $t('效期预警') }}</a-button>
+      <a-button type='primary' @click='freezeBtn' v-has="'admin:djkcFro'">{{ $t('冻结') }}</a-button>
+      <a-button type='primary' @click='stockThaw' v-has="'admin:djkcUnFro'">{{ $t('解冻') }}</a-button>
+      <a-button type='primary' @click='freezeRequest' v-has="'admin:djkcFro'">{{ $t('冻结申请') }}</a-button>
+      <a-button type='primary' icon='download' v-has="'admin:djkcExp'" @click="handleExportXls('冻结库存')">
         {{ $t('导出') }}
       </a-button>
       <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel"
+        name='file'
+        :showUploadList='false'
+        :multiple='false'
+        :headers='tokenHeader'
+        :action='importExcelUrl'
+        @change='handleImportExcel'
       >
         <!-- <a-button type="primary" icon="import">{{$t('导入')}}</a-button> -->
       </a-upload>
 
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl2"
-        @change="handleImportExcel" >
-        <a-button type="primary" icon="import">{{ $t('导入序列号冻结') }}</a-button>
+
+
+
+      <a-upload name='file' :showUploadList='false' :multiple='false' :headers='tokenHeader' :action='importExcelUrl2' @change='handleImportExcel' >
+        <a-button type="primary" icon="import">{{$t('导入序列号冻结')}}</a-button>
       </a-upload>
 
-      <a-button type="primary" icon="download" v-has="'admin:djkcExp'" @click="handleExportXls2('序列号冻结模板')">
+      <a-button type='primary' icon='download' v-has="'admin:djkcExp'" @click="handleExportXls2('序列号冻结模板')">
         {{ $t('导出序列号冻结模板') }}
       </a-button>
 
+
       <!-- 高级查询区域 -->
       <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
-        @handleSuperQuery="handleSuperQuery"
+        :fieldList='superFieldList'
+        ref='superQueryModal'
+        @handleSuperQuery='handleSuperQuery'
       ></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0"> -->
-      <a-dropdown v-if="selectedRowKeys.length > 0">
-        <a-menu slot="overlay">
-          <a-menu-item key="1" @click="batchDel"> {{ $t('删除') }}</a-menu-item>
+      <a-dropdown v-if='selectedRowKeys.length > 0'>
+        <a-menu slot='overlay'>
+          <a-menu-item key='1' @click='batchDel'> {{ $t('删除') }}</a-menu-item>
         </a-menu>
-        <a-button style="margin-left: 8px"> 批量操作</a-button>
+        <a-button style='margin-left: 8px'> 批量操作</a-button>
       </a-dropdown>
-      <a-button type="primary" icon @click="pushtosap" :loading="loading1">{{
-        $t('推送SAP')
-      }}
+      <a-button type='primary' icon @click='pushtosap' :loading='loading1'>{{
+          $t('推送SAP')
+        }}
       </a-button>
     </div>
 
     <!-- table区域-begin -->
     <div>
-      <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:djkcClear'">{{ $t('清空') }}</a>
+      <div class='ant-alert ant-alert-info' style='margin-bottom: 16px;'>
+        <i class='anticon anticon-info-circle ant-alert-icon'></i> {{ $t('已选择') }}
+        <a style='font-weight: 600'>{{ selectedRowKeys.length }}</a>{{ $t('项') }}
+        <a style='margin-left: 24px' @click='onClearSelected' v-has="'admin:djkcClear'">{{ $t('清空') }}</a>
       </div>
 
-      <a-tabs @change="tabChange" defaultActiveKey="已冻结">
-        <a-tab-pane :tab="$t('已冻结')+'('+statusTotal1.ydj+')'" key="已冻结">
-          <e-table
-            headingCode="BusiStockFreezeList"
-            ref="table"
-            size="middle"
+      <a-tabs @change='tabChange' defaultActiveKey='已冻结'>
+        <a-tab-pane :tab="$t('已冻结')+'('+statusTotal1.ydj+')'" key='已冻结'>
+          <e-table headingCode="BusiStockFreezeList"
+            ref='table'
+            size='middle'
             bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-            @expand="handleExpand"
-            @change="handleTableChange"
+            rowKey='id'
+            class='j-table-force-nowrap'
+            :loading='loading'
+            :columns='columns'
+            :dataSource='dataSource'
+            :pagination='ipagination'
+            :expandedRowKeys='expandedRowKeys'
+            :rowSelection='{selectedRowKeys, onChange: onSelectChange}'
+            @expand='handleExpand'
+            @change='handleTableChange'
           >
-            <template slot="htmlSlot" slot-scope="text">
-              <div v-html="text"></div>
+            <template slot='htmlSlot' slot-scope='text'>
+              <div v-html='text'></div>
             </template>
-            <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+            <template slot='imgSlot' slot-scope='text'>
+              <span v-if='!text' style='font-size: 12px;font-style: italic;'>{{ $t('无图片') }}</span>
               <img
                 v-else
-                :src="getImgView(text)"
-                height="25px"
+                :src='getImgView(text)'
+                height='25px'
                 alt
-                style="max-width:80px;font-size: 12px;font-style: italic;"
+                style='max-width:80px;font-size: 12px;font-style: italic;'
               />
             </template>
-            <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
-                下载
-              </a-button>
-            </template>
+          <template slot="fileSlot" slot-scope="text">
+            <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
+            <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
+              下载
+            </a-button>
+          </template>
 
-            <template slot="action" slot-scope="text, record">
+            <template slot='action' slot-scope='text, record'>
               <!-- <a @click="handleEdit(record)">{{$t('编辑')}}</a> -->
-              <a @click="jiedongshenpi(record)" v-has="'admin:jdspBtn'" >      {{ $t('解冻审批') }}</a>
+<a @click='jiedongshenpi(record)' v-has="'admin:jdspBtn'" >      {{ $t('解冻审批') }}</a>
 
-              <a-divider type="vertical" />
+                <a-divider type="vertical" />
               <!-- <a-dropdown>
             <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
             <a-menu slot="overlay">
@@ -220,7 +211,7 @@
               </a-menu-item>
             </a-menu>
               </a-dropdown>-->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click='handleDetail(record)'>{{ $t('详情') }}</a>
               <!-- <a-divider type="vertical" v-has="'admin:djkcZs'"/>
               <a @click="traceBack(record)" v-has="'admin:djkcZs'">追溯</a> -->
               <!-- <a-divider type="vertical" />
@@ -231,51 +222,44 @@
           </e-table>
         </a-tab-pane>
 
-        <a-tab-pane :tab="$t('已解冻')+'('+statusTotal1.yjd+')'" key="已解冻">
-          <e-table
-            headingCode="BusiStockFreezeList"
-            ref="table"
-            size="middle"
+        <a-tab-pane :tab="$t('已解冻')+'('+statusTotal1.yjd+')'" key='已解冻'>
+          <e-table headingCode="BusiStockFreezeList"
+            ref='table'
+            size='middle'
             bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-            @expand="handleExpand"
-            @change="handleTableChange"
+            rowKey='id'
+            class='j-table-force-nowrap'
+            :loading='loading'
+            :columns='columns'
+            :dataSource='dataSource'
+            :pagination='ipagination'
+            :expandedRowKeys='expandedRowKeys'
+            :rowSelection='{selectedRowKeys, onChange: onSelectChange}'
+            @expand='handleExpand'
+            @change='handleTableChange'
           >
-            <template slot="htmlSlot" slot-scope="text">
-              <div v-html="text"></div>
+            <template slot='htmlSlot' slot-scope='text'>
+              <div v-html='text'></div>
             </template>
-            <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+            <template slot='imgSlot' slot-scope='text'>
+              <span v-if='!text' style='font-size: 12px;font-style: italic;'>{{ $t('无图片') }}</span>
               <img
                 v-else
-                :src="getImgView(text)"
-                height="25px"
+                :src='getImgView(text)'
+                height='25px'
                 alt
-                style="max-width:80px;font-size: 12px;font-style: italic;"
+                style='max-width:80px;font-size: 12px;font-style: italic;'
               />
             </template>
-            <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
-                下载
-              </a-button>
-            </template>
+          <template slot="fileSlot" slot-scope="text">
+            <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
+            <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
+              下载
+            </a-button>
+          </template>
 
-            <template slot="action" slot-scope="text, record">
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+            <template slot='action' slot-scope='text, record'>
+              <a @click='handleDetail(record)'>{{ $t('详情') }}</a>
 
               <!-- <a-divider type="vertical" v-has="'admin:djkcZs'"/>
               <a @click="traceBack(record)" v-has="'admin:djkcZs'">追溯</a> -->
@@ -283,57 +267,50 @@
           </e-table>
         </a-tab-pane>
 
-        <a-tab-pane :tab="$t('申请中')+'('+statusTotal1.sqz+')'" key="申请中">
-          <e-table
-            headingCode="BusiStockFreezeList"
-            ref="table"
-            size="middle"
+        <a-tab-pane :tab="$t('申请中')+'('+statusTotal1.sqz+')'" key='申请中'>
+          <e-table headingCode="BusiStockFreezeList"
+            ref='table'
+            size='middle'
             bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-            @expand="handleExpand"
-            @change="handleTableChange"
+            rowKey='id'
+            class='j-table-force-nowrap'
+            :loading='loading'
+            :columns='columns'
+            :dataSource='dataSource'
+            :pagination='ipagination'
+            :expandedRowKeys='expandedRowKeys'
+            :rowSelection='{selectedRowKeys, onChange: onSelectChange}'
+            @expand='handleExpand'
+            @change='handleTableChange'
           >
-            <template slot="htmlSlot" slot-scope="text">
-              <div v-html="text"></div>
+            <template slot='htmlSlot' slot-scope='text'>
+              <div v-html='text'></div>
             </template>
-            <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+            <template slot='imgSlot' slot-scope='text'>
+              <span v-if='!text' style='font-size: 12px;font-style: italic;'>{{ $t('无图片') }}</span>
               <img
                 v-else
-                :src="getImgView(text)"
-                height="25px"
+                :src='getImgView(text)'
+                height='25px'
                 alt
-                style="max-width:80px;font-size: 12px;font-style: italic;"
+                style='max-width:80px;font-size: 12px;font-style: italic;'
               />
             </template>
-            <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
-                下载
-              </a-button>
-            </template>
+          <template slot="fileSlot" slot-scope="text">
+            <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
+            <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
+              下载
+            </a-button>
+          </template>
 
-            <template slot="action" slot-scope="text, record">
+            <template slot='action' slot-scope='text, record'>
               <!-- <a @click="handleEdit(record)">{{$t('编辑')}}</a> -->
 
-              <a @click="dongjieshenpi(record)" v-has="'admin:djspBtn'" >       {{ $t('冻结审批') }}</a>
-              <a-popconfirm :title="$t('确定取消吗?')" @confirm="() => handleDelete(record.id)">
-                <a style="margin-left:15px">{{ $t('取消') }}</a>
-              </a-popconfirm>
-              <a-divider type="vertical" />
+<a @click='dongjieshenpi(record)' v-has="'admin:djspBtn'" >       {{ $t('冻结审批') }}</a>
+        <a-popconfirm :title="$t('确定取消吗?')" @confirm="() => handleDelete(record.id)">
+            <a style="margin-left:15px">{{ $t('取消') }}</a>
+          </a-popconfirm>
+<a-divider type="vertical" />
 
               <!-- <a-dropdown>
             <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
@@ -348,7 +325,7 @@
               </a-menu-item>
             </a-menu>
               </a-dropdown>-->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click='handleDetail(record)'>{{ $t('详情') }}</a>
               <!-- <a-divider type="vertical" v-has="'admin:djkcZs'"/>
               <a @click="traceBack(record)" v-has="'admin:djkcZs'">追溯</a> -->
               <!-- <a-divider type="vertical" />
@@ -359,50 +336,43 @@
           </e-table>
         </a-tab-pane>
 
-        <a-tab-pane :tab="$t('冻结汇总表')+'('+statusTotal1.djjdtotal+')'" key="冻结汇总表">
-          <e-table
-            headingCode="BusiStockFreezeList"
-            ref="table"
-            size="middle"
+        <a-tab-pane :tab="$t('冻结汇总表')+'('+statusTotal1.djjdtotal+')'" key='冻结汇总表'>
+          <e-table headingCode="BusiStockFreezeList"
+            ref='table'
+            size='middle'
             bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-            @expand="handleExpand"
-            @change="handleTableChange"
+            rowKey='id'
+            class='j-table-force-nowrap'
+            :loading='loading'
+            :columns='columns'
+            :dataSource='dataSource'
+            :pagination='ipagination'
+            :expandedRowKeys='expandedRowKeys'
+            :rowSelection='{selectedRowKeys, onChange: onSelectChange}'
+            @expand='handleExpand'
+            @change='handleTableChange'
           >
-            <template slot="htmlSlot" slot-scope="text">
-              <div v-html="text"></div>
+            <template slot='htmlSlot' slot-scope='text'>
+              <div v-html='text'></div>
             </template>
-            <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+            <template slot='imgSlot' slot-scope='text'>
+              <span v-if='!text' style='font-size: 12px;font-style: italic;'>{{ $t('无图片') }}</span>
               <img
                 v-else
-                :src="getImgView(text)"
-                height="25px"
+                :src='getImgView(text)'
+                height='25px'
                 alt
-                style="max-width:80px;font-size: 12px;font-style: italic;"
+                style='max-width:80px;font-size: 12px;font-style: italic;'
               />
             </template>
-            <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
-                下载
-              </a-button>
-            </template>
+          <template slot="fileSlot" slot-scope="text">
+            <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
+            <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
+              下载
+            </a-button>
+          </template>
 
-            <template slot="action" slot-scope="text, record">
+            <template slot='action' slot-scope='text, record'>
               <!-- <a @click="handleEdit(record)">{{$t('编辑')}}</a> -->
 
               <!-- <a-divider type="vertical" /> -->
@@ -419,7 +389,7 @@
               </a-menu-item>
             </a-menu>
               </a-dropdown>-->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click='handleDetail(record)'>{{ $t('详情') }}</a>
               <!-- <a-divider type="vertical" v-has="'admin:djkcZs'"/>
               <a @click="traceBack(record)" v-has="'admin:djkcZs'">追溯</a> -->
               <!-- <a-divider type="vertical" />
@@ -432,12 +402,12 @@
 
       </a-tabs>
     </div>
-    <BusiStockFreezeModallwpda ref="modalForm4" @close="close" @ok="modalFormOk"></BusiStockFreezeModallwpda>
-    <busi-stock-freeze-modal ref="modalForm" @ok="modalFormOk"></busi-stock-freeze-modal>
-    <busi-stock-freeze-modal1 ref="modalForm1" @close="close" @ok="modalFormOk"></busi-stock-freeze-modal1>
-    <busi-stock-freeze-modal2 ref="modalForm2" @close="close" @ok="modalFormOk"></busi-stock-freeze-modal2>
-    <busi-stock-thaw-modal ref="modalForm3" @close="close" @ok="modalFormOk"></busi-stock-thaw-modal>
-    <print ref="print" />
+    <BusiStockFreezeModallwpda ref='modalForm4' @close='close' @ok='modalFormOk'></BusiStockFreezeModallwpda>
+    <busi-stock-freeze-modal ref='modalForm' @ok='modalFormOk'></busi-stock-freeze-modal>
+    <busi-stock-freeze-modal1 ref='modalForm1' @close='close' @ok='modalFormOk'></busi-stock-freeze-modal1>
+    <busi-stock-freeze-modal2 ref='modalForm2' @close='close' @ok='modalFormOk'></busi-stock-freeze-modal2>
+    <busi-stock-thaw-modal ref='modalForm3' @close='close' @ok='modalFormOk'></busi-stock-thaw-modal>
+    <print ref='print' />
   </a-card>
 </template>
 
@@ -452,7 +422,7 @@ import BusiStockFreezeModallwpda from './modules/BusiStockFreezeModallwpda'
 import BusiStockThawModal from './modules/BusiStockThawModal'
 import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
 import print from '@/components/print/print'
-import { getAction, postAction, getOperateList, downFile } from '@/api/manage'
+import { getAction, postAction, getOperateList ,downFile} from '@/api/manage'
 import OperateGuidance from '@/views/wms/lc/OperateGuidance'
 
 export default {
@@ -469,15 +439,15 @@ export default {
   },
   data() {
     return {
-      dj: {},
-      jd: {},
-      busiStockFreeze: {
-        id: ''
+      dj:{},
+      jd:{},
+      busiStockFreeze:{
+        id:''
       },
       statusTotal1: {},
       description: '冻结库存管理页面',
       imgUrl: '',
-      total: '0',
+      total:'0',
       total1: '0',
       total2: '0',
       total3: '0',
@@ -507,7 +477,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -659,7 +629,7 @@ export default {
         //   title: this.$t('解冻原因'),
         //   align: 'center',
         //   dataIndex: 'attr4'
-        // },
+        // }, 
         {
           title: this.$t('冻结凭证'),
           align: 'center',
@@ -697,8 +667,8 @@ export default {
         exportXlsUrl2: '/busi/busiStockFreeze/xlhexportXls',
         importExcelUrl: 'busi/busiStockFreeze/importExcel',
         importExcelUrl2: 'busi/busiStockFreeze/xlhimportExcel',
-        DJSP: '/busi/busiStockFreeze/DJSP',
-        JDSP: '/busi/busiStockFreeze/JDSP'
+        DJSP:'/busi/busiStockFreeze/DJSP',
+        JDSP:'/busi/busiStockFreeze/JDSP'
       },
       // 展开的行test
       expandedRowKeys: [],
@@ -716,67 +686,73 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     },
     importExcelUrl2: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl2}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl2}`
     }
   },
   methods: {
-    handleExportXls2(fileName) {
-      if (!fileName || typeof fileName !== 'string') {
-        fileName = '导出文件'
+    handleExportXls2(fileName){
+      if(!fileName || typeof fileName != "string"){
+        fileName = "导出文件"
       }
-      const myparam = {}
-      Object.assign(myparam, this.queryParam)
-      for (const mkey in myparam) {
-        if (myparam[mkey] != null && myparam[mkey] != '' && (myparam[mkey].indexOf('_nlike') == -1) && myparam[mkey].indexOf('*') == -1 && mkey != ('workClassDate') && mkey.indexOf('Time') == -1) {
-          if (this.isAddPoint) {
-            myparam[mkey] = '*' + myparam[mkey] + '*'
-          } else {
-            myparam[mkey] = myparam[mkey]
+      let myparam = {};
+      Object.assign(myparam,this.queryParam);
+      for(var mkey in myparam){
+        if(myparam[mkey]!=null && myparam[mkey]!=''  && (myparam[mkey].indexOf("_nlike") == -1)  && myparam[mkey].indexOf("*") == -1  && mkey != ("workClassDate") && mkey.indexOf('Time') == -1){
+          if (this.isAddPoint){
+            myparam[mkey] = '*'+myparam[mkey]+'*';
+          }else{
+            myparam[mkey] = myparam[mkey];
           }
         }
-        if (myparam[mkey].indexOf('_nlike') != -1) {
-          myparam[mkey] = myparam[mkey].split('_')[0]
+        if(myparam[mkey].indexOf("_nlike") != -1){
+          myparam[mkey] = myparam[mkey].split("_")[0]
         }
       }
 
-      const param = { ...myparam }
-      if (this.selectedRowKeys && this.selectedRowKeys.length > 0) {
-        param.selections = this.selectedRowKeys.join(',')
+      let param = {...myparam};
+      if(this.selectedRowKeys && this.selectedRowKeys.length>0){
+        param['selections'] = this.selectedRowKeys.join(",")
       }
-      console.log('导出参数', param)
-      downFile(this.url.exportXlsUrl2, param).then((data) => {
+      console.log("导出参数",param)
+      downFile(this.url.exportXlsUrl2,param).then((data)=>{
         if (!data) {
           this.$message.warning(this.$t('文件下载失败'))
           return
         }
         if (typeof window.navigator.msSaveBlob !== 'undefined') {
-          window.navigator.msSaveBlob(new Blob([data], { type: 'application/vnd.ms-excel' }), fileName + '.xls')
-        } else {
-          const url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
-          const link = document.createElement('a')
+          window.navigator.msSaveBlob(new Blob([data],{type: 'application/vnd.ms-excel'}), fileName+'.xls')
+        }else{
+          let url = window.URL.createObjectURL(new Blob([data],{type: 'application/vnd.ms-excel'}))
+          let link = document.createElement('a')
           link.style.display = 'none'
           link.href = url
-          link.setAttribute('download', fileName + '.xls')
+          link.setAttribute('download', fileName+'.xls')
           document.body.appendChild(link)
           link.click()
-          document.body.removeChild(link) // 下载完成移除元素
-          window.URL.revokeObjectURL(url) // 释放掉blob对象
+          document.body.removeChild(link); //下载完成移除元素
+          window.URL.revokeObjectURL(url); //释放掉blob对象
         }
       })
     },
 
+
+
+
+
+
+
     dongjieshenpi(e) {
-      this.dj = e
-       const that = this
+      this.dj=e;
+       var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否冻结审批?'),
         onOk: function() {
           that.loading1 = true
-          postAction('/busi/busiStockFreeze/stockDJlw', {
+          postAction(`/busi/busiStockFreeze/stockDJlw`, {
             id: that.dj.id
           }).then((res) => {
             if (res.success) {
@@ -792,19 +768,25 @@ export default {
       })
     },
 
+
+
+
+
+
+
     jiedongshenpi(e) {
       if (e.attr3 == null || e.attr3 == '') {
         this.$message.error(this.$t('暂无法解冻，请先申请解冻'))
         return
       }
-      this.jd = e
-      const that = this
+      this.jd=e
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否解冻审批?'),
         onOk: function() {
           that.loading1 = true
-          postAction('/busi/busiStockFreeze/stockThawlw', {
+          postAction(`/busi/busiStockFreeze/stockThawlw`, {
             id: that.jd.id
           }).then((res) => {
             if (res.success) {
@@ -820,6 +802,11 @@ export default {
       })
     },
 
+
+
+
+
+
     statusTotal() {
       getAction(this.url.getStatusTotal).then(res => {
         if (res.success) {
@@ -832,12 +819,13 @@ export default {
         this.$message.error(this.$t('请选中需要冻结审批的库存'))
         return
       }
-      const that = this
-      this.busiStockFreeze.id = this.selectedRowKeys[0]
-      const param = this.busiStockFreeze
-      getAction(this.url.DJSP, param).then(res => {
+      let that = this;
+      this.busiStockFreeze.id = this.selectedRowKeys[0];
+      let param = this.busiStockFreeze;
+      getAction(this.url.DJSP,param).then(res => {
         if (res.success) {
           that.$message.success(res.message)
+
         }
       })
     },
@@ -846,10 +834,10 @@ export default {
         this.$message.error(this.$t('请选中需要解冻审批的库存'))
         return
       }
-      const that = this
-      this.busiStockFreeze.id = this.selectedRowKeys[0]
-      const param = this.busiStockFreeze
-      getAction(this.url.JDSP, param).then(res => {
+      let that = this;
+      this.busiStockFreeze.id = this.selectedRowKeys[0];
+      let param = this.busiStockFreeze;
+      getAction(this.url.JDSP,param).then(res => {
         if (res.success) {
           that.$message.success(res.message)
         }
@@ -875,11 +863,11 @@ export default {
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
 
       let status = null
       if (this.imStatus == '全部') {
@@ -895,11 +883,11 @@ export default {
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
-          if (this.imStatus == '全部') {
+          if(this.imStatus == '全部'){
             this.total = res.result.total
-          } else if (this.imStatus == '已冻结') {
+          }else if (this.imStatus == '已冻结') {
             this.total1 = res.result.total
           } else if (this.imStatus == '已解冻') {
             this.total2 = res.result.total
@@ -909,7 +897,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -924,20 +912,20 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
+          let choseId = {
             id: item.id
           }
           this.Ids.push(choseId)
         })
         console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否推送SAP?'),
         onOk: function() {
           that.loading1 = true
-          postAction('/push/lwPushItem/postdata', {
+          postAction(`/push/lwPushItem/postdata`, {
             list01: that.Ids,
             sourceType: 'djdjdd'
           }).then((res) => {
@@ -1000,7 +988,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({
         type: 'popup',
         value: 'goodsNo',

@@ -31,16 +31,16 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('状态')">
-                <a-input v-model="queryParam.status" :placeholder="$t('请输入状态')" />
-              </a-form-item>
-            </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('状态')">
+              <a-input v-model="queryParam.status" :placeholder="$t('请输入状态')" />
+            </a-form-item>
+          </a-col>
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span class="table-page-search-submitButtons table-operator">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 <span>{{ toggleSearchStatus ? $t('收起') : $t('展开') }}</span>
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -54,19 +54,15 @@
 
     <!-- 操作按钮区域 begin -->
     <div class="table-operator">
-      <a-button
-        type="primary"
-        v-has="'admin:rukuAdd'"
-        icon="plus"
-        @click="handleAdd">{{ $t('新增') }}</a-button>
+      <a-button type="primary"
+      v-has="'admin:rukuAdd'"
+      icon="plus" @click="handleAdd">{{$t('新增')}}</a-button>
       <!-- <a-button type="primary"
       v-has="'admin:rukuExp'"
       icon="download" @click="handleExportXls1('入库主表')">{{$t('导出')}}</a-button> -->
-      <a-button
-        type="primary"
-        v-has="'admin:rukuExp'"
-        icon="download"
-        @click="handleExportXls1('入库模板')">{{ $t('导出模板') }}</a-button>
+      <a-button type="primary"
+      v-has="'admin:rukuExp'"
+      icon="download" @click="handleExportXls1('入库模板')">{{$t('导出模板')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -75,7 +71,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" v-has="'admin:rukuImp'" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" v-has="'admin:rukuImp'" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <a-button type="primary" icon @click="getBuyOrder" v-has="'admin:rukuCgo'">采购订单</a-button>
       <a-button type="primary" icon @click="getWorkInfo" v-has="'admin:rukuJg'">加工信息</a-button>
@@ -109,17 +105,16 @@
     <div>
       <a-alert type="info" showIcon style="margin-bottom: 16px;">
         <template slot="message">
-          <span>{{ $t('已选择') }}</span>
+          <span>{{$t('已选择')}}</span>
           <a style="font-weight: 600;padding: 0 4px;">{{ selectedRowKeys.length }}</a>
-          <span>{{ $t('项') }}</span>
-          <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:rukuClear'">{{ $t('清空') }}</a>
+          <span>{{$t('项')}}</span>
+          <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:rukuClear'">{{$t('清空')}}</a>
         </template>
       </a-alert>
 
       <a-tabs @change="tabChange" defaultActiveKey="未完成">
         <a-tab-pane :tab="$t('未完成')+'('+statusTotal1.wwc+')'" key="未完成">
-          <e-table
-            headingCode="BusiImGysList"
+          <e-table headingCode="BusiImGysList"
             ref="table"
             size="middle"
             bordered
@@ -154,13 +149,13 @@
 
             <template slot="imgSlot" slot-scope="text">
               <div style="font-size: 12px;font-style: italic;">
-                <span v-if="!text">{{ $t('无图片') }}</span>
+                <span v-if="!text">{{$t('无图片')}}</span>
                 <img v-else :src="getImgView(text)" alt style="max-width:80px;height:25px;" />
               </div>
             </template>
 
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 ghost
@@ -169,35 +164,35 @@
                 size="small"
                 @click="downloadFile(text)"
               >
-                <span v-has="'admin:rukuDwLoad'">{{ $t('下载') }}</span>
+                <span v-has="'admin:rukuDwLoad'">{{$t('下载')}}</span>
               </a-button>
             </template>
 
             <template slot="action" slot-scope="text, record">
               <template v-if="record.status == '已入厂' || record.status == '在途' || record.status == '未完成'">
-                <a @click="apply(record)" v-has="'admin:rukuCoRe'">{{ $t('完成收货') }}</a>
-                <a-divider type="vertical" v-has="'admin:rukuCoRe'"/>
+                <a @click="apply(record)" v-has="'admin:rukuCoRe'">{{$t('完成收货')}}</a>
+              <a-divider type="vertical" v-has="'admin:rukuCoRe'"/>
               </template>
               <a-dropdown>
                 <a class="ant-dropdown-link" v-has="'admin:rukuPr'">
-                  {{ $t('打印') }}
+                  {{$t('打印')}}
                   <a-icon type="down" v-has="'admin:rukuPr'"/>
                 </a>
                 <a-menu slot="overlay">
                   <a-menu-item>
-                    <a @click="printIm(record)" v-has="'admin:rukuPrRko'">{{ $t('打印入库单') }}</a>
+                    <a @click="printIm(record)" v-has="'admin:rukuPrRko'">{{$t('打印入库单')}}</a>
                   </a-menu-item>
                   <a-menu-item>
-                    <a @click="printImBack(record)" v-has="'admin:rukuPrHz'">{{ $t('打印回执') }}</a>
+                    <a @click="printImBack(record)" v-has="'admin:rukuPrHz'">{{$t('打印回执')}}</a>
                   </a-menu-item>
                   <!-- <a-menu-item>
                     <a @click="openList(record)">打印标签</a>
                   </a-menu-item> -->
                   <a-menu-item>
-                    <a @click="openList1(record,'xh')" v-has="'admin:rukuPrXb'">{{ $t('打印箱标') }}</a>
+                    <a @click="openList1(record,'xh')" v-has="'admin:rukuPrXb'">{{$t('打印箱标')}}</a>
                   </a-menu-item>
                   <a-menu-item>
-                    <a @click="openList1(record,'tp')" v-has="'admin:rukuPrTpb'">{{ $t('打印托盘标') }}</a>
+                    <a @click="openList1(record,'tp')" v-has="'admin:rukuPrTpb'">{{$t('打印托盘标')}}</a>
                   </a-menu-item>
                 </a-menu>
               </a-dropdown>
@@ -211,22 +206,21 @@
                    <a-divider type="vertical"/>
               <a @click="openList1(record,'tp')">{{$t('打印托盘标')}}</a>-->
               <a-divider type="vertical" v-has="'admin:rukuPr'"/>
-              <a @click="handleEdit(record)" v-has="'admin:rukuEdit'">{{ $t('编辑') }}</a>
+              <a @click="handleEdit(record)" v-has="'admin:rukuEdit'">{{$t('编辑')}}</a>
               <a-divider type="vertical" v-has="'admin:rukuEdit'"/>
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
               <template v-if="record.status !== '已入厂' && record.status !== '已离厂'">
                 <a-divider type="vertical" v-has="'admin:rukuCyy'"/>
-                <a-popconfirm title="确定取消预约吗?" @confirm="quxiaoyuyue(record.imNo)">
-                  <a v-has="'admin:rukuCyy'">{{ $t('取消预约') }}</a>
-                </a-popconfirm>
+                 <a-popconfirm title="确定取消预约吗?" @confirm="quxiaoyuyue(record.imNo)">
+                <a v-has="'admin:rukuCyy'">{{$t('取消预约')}}</a>
+              </a-popconfirm>
               </template>
             </template>
           </e-table>
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成')+'('+statusTotal1.ywc+')'" key="已完成">
-          <e-table
-            headingCode="BusiImGysList"
+          <e-table headingCode="BusiImGysList"
             ref="table"
             size="middle"
             bordered
@@ -254,18 +248,18 @@
               </a-tabs>
             </template>
             <!-- 内嵌table区域 end -->
-            <!-- slot-scope="text, record" -->
-            <!-- <a @click="apply(record)" >完成收货</a>
+         <!-- slot-scope="text, record" -->
+          <!-- <a @click="apply(record)" >完成收货</a>
           <a-divider type="vertical"/> -->
             <template slot="imgSlot" slot-scope="text">
               <div style="font-size: 12px;font-style: italic;">
-                <span v-if="!text">{{ $t('无图片') }}</span>
+                <span v-if="!text">{{$t('无图片')}}</span>
                 <img v-else :src="getImgView(text)" alt style="max-width:80px;height:25px;" />
               </div>
             </template>
 
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 ghost
@@ -274,7 +268,7 @@
                 size="small"
                 @click="downloadFile(text)"
               >
-                <span v-has="'admin:rukuDwLoad'">{{ $t('下载') }}</span>
+                <span v-has="'admin:rukuDwLoad'">{{$t('下载')}}</span>
               </a-button>
             </template>
 
@@ -285,30 +279,29 @@
                 <a class="ant-dropdown-link" v-has="'admin:rukuPr'"> 打印 <a-icon type="down" />  </a>
                 <a-menu slot="overlay">
                   <a-menu-item>
-                    <a @click="printIm(record)" v-has="'admin:rukuPrRko'">{{ $t('打印入库单') }}</a>
+                    <a @click="printIm(record)" v-has="'admin:rukuPrRko'">{{$t('打印入库单')}}</a>
                   </a-menu-item>
                   <a-menu-item>
-                    <a @click="printImBack(record)" v-has="'admin:rukuPrHz'">{{ $t('打印回执') }}</a>
+                    <a @click="printImBack(record)" v-has="'admin:rukuPrHz'">{{$t('打印回执')}}</a>
                   </a-menu-item>
                   <!-- <a-menu-item>
                     <a @click="openList(record)">{{$t('打印标签')}}</a>
                   </a-menu-item> -->
                   <a-menu-item>
-                    <a @click="openList1(record,'xh')" v-has="'admin:rukuPrXb'">{{ $t('打印箱标') }}</a>
+                    <a @click="openList1(record,'xh')" v-has="'admin:rukuPrXb'">{{$t('打印箱标')}}</a>
                   </a-menu-item>
                   <a-menu-item>
-                    <a @click="openList1(record,'tp')" v-has="'admin:rukuPrTpb'">{{ $t('打印托盘标') }}</a>
+                    <a @click="openList1(record,'tp')" v-has="'admin:rukuPrTpb'">{{$t('打印托盘标')}}</a>
                   </a-menu-item>
                 </a-menu>
               </a-dropdown>
               <a-divider type="vertical"/>
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
             </template>
           </e-table>
         </a-tab-pane>
         <a-tab-pane :tab="$t('已取消')+'('+statusTotal1.yqx+')'" key="已取消">
-          <e-table
-            headingCode="BusiImGysList"
+          <e-table headingCode="BusiImGysList"
             ref="table"
             size="middle"
             bordered
@@ -343,27 +336,27 @@
 
             <template slot="imgSlot" slot-scope="text">
               <div style="font-size: 12px;font-style: italic;">
-                <span v-if="!text">{{ $t('无图片') }}</span>
+                <span v-if="!text">{{$t('无图片')}}</span>
                 <img v-else :src="getImgView(text)" alt style="max-width:80px;height:25px;" />
               </div>
             </template>
 
-            <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
-              >
-                <span>{{ $t('下载') }}</span>
-              </a-button>
-            </template>
+          <template slot="fileSlot" slot-scope="text">
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
+          <a-button
+            v-else
+            ghost
+            type="primary"
+            icon="download"
+            size="small"
+            @click="downloadFile(text)"
+          >
+            <span>{{$t('下载')}}</span>
+          </a-button>
+        </template>
 
             <template slot="action" slot-scope="text, record">
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
             </template>
           </e-table>
         </a-tab-pane>
@@ -372,11 +365,11 @@
     <!-- table区域 end -->
 
     <!-- 表单区域 -->
-    <busi-im-modal ref="modalForm" @close="close()" @ok="modalFormOk" />
+    <busi-im-modal ref="modalForm" @close="close()"  @ok="modalFormOk" />
     <busi-im-modal1 ref="modalForm1" @close="close()" @ok="modalFormOk" />
     <busi-im-po-modal ref="modalForm2" @close="close()" @ok="modalFormOk" />
-    <busi-im-repair-modal ref="modalForm5" @close="close()" @ok="modalFormOk" />
-    <busi-im-work-modal ref="modalForm3" @close="close()" @ok="modalFormOk" />
+    <busi-im-repair-modal ref="modalForm5"  @close="close()" @ok="modalFormOk" />
+    <busi-im-work-modal ref="modalForm3" @close="close()"  @ok="modalFormOk" />
     <busi-im-modal4 ref="modalForm4" @close="close()" @ok="modalFormOk" />
     <print ref="print" />
 
@@ -396,7 +389,7 @@
           >
             <a-select-option v-for="(item, i) in assigneeList" :key="i" :value="item.username">
               {{
-                item.realname
+              item.realname
               }}
             </a-select-option>
           </a-select>
@@ -464,48 +457,48 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
     data() {
       return {
         description: '入库主表列表管理页面',
-        printType: '',
-        dataId: '',
-        item: {},
-        Ids: [],
-        imgUrl: '',
-        total5: '0',
-        total4: '0',
-        total6: '0',
-        disableMixinCreated: true,
+        printType:'',
+        dataId:'',
+        item:{},
+        Ids:[],
+        imgUrl:'',
+        total5:'0',
+        total4:'0',
+        total6:'0',
+        disableMixinCreated:true,
         // 表头
         columns: [
           {
             title: this.$t('操作'),
             dataIndex: 'action',
             align: 'center',
-            fixed: 'left',
-            scopedSlots: { customRender: 'action' }
+            fixed:'left',
+            scopedSlots: { customRender: 'action' },
           },
           {
             title: this.$t('收货计划单号'),
             align: 'center',
-            dataIndex: 'imNo'
+            dataIndex: 'imNo',
           },
           {
             title: this.$t('订单类型'),
             align: 'center',
-            dataIndex: 'orderType_dictText'
+            dataIndex: 'orderType_dictText',
           },
           {
             title: this.$t('货物来源'),
             align: 'center',
-            dataIndex: 'shPlace_dictText'
+            dataIndex: 'shPlace_dictText',
           },
           {
             title: this.$t('供应商代码'),
             align: 'center',
-            dataIndex: 'suplyCode'
+            dataIndex: 'suplyCode',
           },
           {
             title: this.$t('供应商名称'),
             align: 'center',
-            dataIndex: 'suplyName'
+            dataIndex: 'suplyName',
           },
           // {
           //   title: this.$t('采购订单'),
@@ -515,42 +508,42 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
           {
             title: this.$t('预计到货时间'),
             align: 'center',
-            dataIndex: 'expectTime'
+            dataIndex: 'expectTime',
           },
           {
             title: this.$t('状态'),
             align: 'center',
-            dataIndex: 'status'
+            dataIndex: 'status',
           },
           {
             title: this.$t('月台编码'),
             align: 'center',
-            dataIndex: 'platformCode'
+            dataIndex: 'platformCode',
           },
           {
             title: this.$t('是否预约'),
             align: 'center',
-            dataIndex: 'isYuyue_dictText'
+            dataIndex: 'isYuyue_dictText',
           },
           {
             title: this.$t('实际到货时间'),
             align: 'center',
-            dataIndex: 'actTime'
+            dataIndex: 'actTime',
           },
           {
             title: this.$t('司机姓名'),
             align: 'center',
-            dataIndex: 'driver'
+            dataIndex: 'driver',
           },
           {
             title: this.$t('司机电话'),
             align: 'center',
-            dataIndex: 'driverTel'
+            dataIndex: 'driverTel',
           },
           {
             title: this.$t('车牌号'),
             align: 'center',
-            dataIndex: 'carNo'
+            dataIndex: 'carNo',
           },
           // {
           //   title: this.$t('是否盛具回空'),
@@ -560,29 +553,29 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
           {
             title: this.$t('优先级'),
             align: 'center',
-            dataIndex: 'priority_dictText'
+            dataIndex: 'priority_dictText',
           },
           {
-            title: this.$t('创建人'),
-            align: 'center',
+            title:this.$t('创建人'),
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
-            title: this.$t('创建日期'),
-            align: 'center',
+            title:this.$t('创建日期'),
+            align:"center",
             dataIndex: 'createTime'
           },
           {
-            title: this.$t('附件'),
-            align: 'center',
+            title:this.$t('附件'),
+            align:"center",
             dataIndex: 'fileId',
-            scopedSlots: { customRender: 'fileSlot' }
+            scopedSlots: {customRender: 'fileSlot'},
           },
           {
             title: this.$t('备注'),
             align: 'center',
-            dataIndex: 'remark'
-          }
+            dataIndex: 'remark',
+          },
         ],
         // 字典选项
         dictOptions: {},
@@ -596,9 +589,9 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
           exportXlsUrl: '/busi/busiIm/exportXls',
           importExcelUrl: '/busi/busiIm/importExcel',
           getProcessDataList: '/activiti_process/listData',
-          getFirstNode: '/actProcessIns/getFirstNodeTob',
+          getFirstNode:'/actProcessIns/getFirstNodeTob',
           applyBusinessTob: '/actProcessIns/applyTob',
-          getBusinessByTableIdAndName: '/actBusiness/getBusinessByTableIdAndName'
+          getBusinessByTableIdAndName: '/actBusiness/getBusinessByTableIdAndName',
 
         },
       superFieldList: [],
@@ -614,14 +607,14 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
       imNo: '',
       lckey: 'nrwc',
       imStatus: '未完成',
-      statusTotal1: {},
-        shPlace: 'gys'
+      statusTotal1:{},
+        shPlace:'gys'
 
       }
   },
   created() {
       this.loadData()
-      this.getSuperFieldList()
+      this.getSuperFieldList();
       getOperateList('wms/busi/BusiImList').then(res => {
         // console.log(res,'aoaoaoaoao')
         this.imgUrl = res
@@ -629,72 +622,72 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
     },
     computed: {
       importExcelUrl() {
-        return window._CONFIG.domianURL + this.url.importExcelUrl
+        return window._CONFIG['domianURL'] + this.url.importExcelUrl
       }
     },
     methods: {
-    statusTotal() {
+    statusTotal(){
       getAction(this.url.getStatusTotal).then(res => {
         if (res.success) {
           this.statusTotal1 = res.result
           }
       })
     },
-    handleExportXls1(type) {
-      if (type == '入库主表') {
+    handleExportXls1(type){
+      if(type == '入库主表'){
         this.url.exportXlsUrl = '/busi/busiIm/exportXls'
         this.handleExportXls(type)
-      } else if (type == '入库模板') {
+      }else if(type == '入库模板'){
         this.url.exportXlsUrl = '/busi/busiIm/exportXls1'
         this.handleExportXls(type)
       }
     },
       initDictConfig() {},
       handleAdd: function () {
-      this.$refs.modalForm.add()
-      this.$refs.modalForm.title = this.$t('新增')
-      this.$refs.modalForm.disableSubmit = false
-      this.$refs.modalForm.status = 0
+      this.$refs.modalForm.add();
+      this.$refs.modalForm.title = this.$t('新增');
+      this.$refs.modalForm.disableSubmit = false;
+      this.$refs.modalForm.status = 0;
     },
     handleEdit: function (record) {
-      this.$refs.modalForm.edit(record)
-      this.$refs.modalForm.title = this.$t('编辑')
-      this.$refs.modalForm.disableSubmit = false
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title = this.$t('编辑');
+      this.$refs.modalForm.disableSubmit = false;
       this.$refs.modalForm.status = 1
     },
-      close() {
+      close(){
         this.loadData()
       },
-      openList(record) {
-        this.$refs.modalForm1.list(record)
-        this.$refs.modalForm1.title = '打印'
-        this.$refs.modalForm1.disableSubmit = false
+      openList(record){
+        this.$refs.modalForm1.list(record);
+        this.$refs.modalForm1.title = "打印";
+        this.$refs.modalForm1.disableSubmit = false;
       },
-      openList1(record, type) {
-        this.$refs.modalForm4.list(record, type)
-        this.$refs.modalForm4.title = '打印'
-        this.$refs.modalForm4.disableSubmit = false
+      openList1(record,type){
+        this.$refs.modalForm4.list(record,type);
+        this.$refs.modalForm4.title = "打印";
+        this.$refs.modalForm4.disableSubmit = false;
       },
-      tabChange(active) {
+      tabChange(active){
         this.imStatus = active
         this.loadData()
       },
      loadData(arg) {
       this.statusTotal()
-      if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+      if(!this.url.list){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未完成') {
             this.total4 = res.result.total
@@ -706,7 +699,7 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -721,7 +714,7 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'imNo', text: '收货计划单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'orderType', text: '订单类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
@@ -747,8 +740,8 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
       this.$refs.print.show('ruku', record.imNo)
     },
     quxiaoyuyue(imNo) {
-      getAction('/busi/busiTaskIm/updateTaskStatus', {
-        imNo
+      getAction(`/busi/busiTaskIm/updateTaskStatus`, {
+        imNo: imNo
       }).then(res => {
         if (res.success) {
           this.imNo = ''
@@ -760,8 +753,8 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
       })
     },
     wanchengyuyue(imNo) {
-      getAction('/busi/busiTaskIm/fulfilIm', {
-        imNo
+      getAction(`/busi/busiTaskIm/fulfilIm`, {
+        imNo: imNo
       }).then(res => {
         if (res.success) {
           this.imNo = ''
@@ -777,21 +770,23 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
       this.$refs.modalForm2.disableSubmit = false
     },
     returnRepair(type) {
+
+
       // <a-button type="primary" icon @click="returnRepair('2')">良品返修入库</a-button>
       // <a-button type="primary" icon @click="returnRepair('4')">不良品返修入库</a-button>
       // <a-button type="primary" icon @click="returnRepair('9')">良品退货入库</a-button>
       // <a-button type="primary" icon @click="returnRepair('10')">不良品退货入库</a-button>
       let type1
-      if (type == '2') {
+      if(type == '2'){
         this.$refs.modalForm5.title = '良品返修入库'
         type1 = '2,4'
-      } else if (type == '4') {
+      }else if(type == '4'){
         this.$refs.modalForm5.title = '不良品返修入库'
         type1 = '2,4'
-      } else if (type == '9') {
+      }else if(type == '9'){
         this.$refs.modalForm5.title = '良品退货入库'
         type1 = '9,10'
-      } else if (type == '10') {
+      }else if(type == '10'){
         this.$refs.modalForm5.title = '不良品退货入库'
         type1 = '9,10'
       }
@@ -816,19 +811,19 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
       } else {
         this.Ids = []
         this.selectionRows.forEach(item => {
-          const choseId = {
+          let choseId = {
             id: item.id
           }
           this.Ids.push(choseId)
         })
         // console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: '是否生成计划任务?',
         onOk: function() {
-          postAction('/base/webPapi/postdata', {
+          postAction(`/base/webPapi/postdata`, {
             list01: that.Ids,
             sourceType: 'jihua'
           }).then(res => {
@@ -848,7 +843,7 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
       v.lckey = this.lckey
       this.getAction(this.url.getProcessDataList, { lckey: v.lckey, status: 1, roles: true }).then(res => {
         if (res.success) {
-          const result = res.result || []
+          let result = res.result || []
           if (result.length > 0) {
             this.processData = result[0]
             if (!this.processData.id || this.processData.id == 'null') {
@@ -880,7 +875,7 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
                   this.error = ''
                   this.assigneeList = res.result.users
                   // 默认勾选
-                  const ids = []
+                  let ids = []
                   res.result.users.forEach(e => {
                     ids.push(e.username)
                   })
@@ -919,7 +914,7 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
         return
       }
       this.submitLoading = true
-      const params = Object.assign({}, this.form)
+      let params = Object.assign({}, this.form)
       params.assignees = params.assignees.join(',')
       params.tableName = this.processData.businessTable
       params.tableId = this.selectedMainId
@@ -942,6 +937,6 @@ import OperateGuidance from '@/views/wms/lc/OperateGuidance'
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

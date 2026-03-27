@@ -90,10 +90,10 @@
 
         <span slot="action" slot-scope="text, record">
           <a @click="distribute(record)" v-show="record.statusorder == '已获取'">下发</a>
-        </span>
-        <span slot="action" slot-scope="text, record">
-          <a @click="distribute(record)" v-show="record.statusorder == '已获取'">下发</a>
-        </span>
+      </span>
+  <span slot="action" slot-scope="text, record">
+<a @click="distribute(record)" v-show="record.statusorder == '已获取'">下发</a>
+  </span>
 
       </a-table>
     </div>
@@ -110,19 +110,19 @@
 
 <script>
   export default {
-    name: 'PrintCbltdLw',
+    name: "PrintCbltdLw",
     data() {
       return {
         title: '',
         visible: false,
         disableSubmit: false,
-        dataArray: []
+        dataArray:[]
       }
     },
     methods: {
       show(v) {
         this.visible = true
-        console.log(v, '----')
+        console.log(v,'----');
         this.dataArray = v
         // this.$nextTick(() => {
         //   this.$refs.realForm.edit(record)

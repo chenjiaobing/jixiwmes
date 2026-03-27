@@ -1,6 +1,31 @@
-// 注意：该文件已被弃用，请使用 src/stores 目录下的 Pinia store
-import { createPinia } from 'pinia'
+import Vue from 'vue'
+import Vuex from 'vuex'
 
-const pinia = createPinia()
+import app from './modules/app'
+import user from './modules/user'
+import permission from './modules/permission'
+import enhance from './modules/enhance'
+import online from './modules/online'
+import getters from './getters'
 
-export default pinia
+Vue.use(Vuex)
+
+export default new Vuex.Store({
+  modules: {
+    app,
+    user,
+    permission,
+    enhance,
+    online
+  },
+  state: {
+
+  },
+  mutations: {
+
+  },
+  actions: {
+
+  },
+  getters
+})

@@ -6,7 +6,7 @@ export const getDaysInMonth = (year, month) => {
     const day = new Date(year, month + 1, 0)
     return day.getDate()
   }
-
+  
   // 创建日期 yyyy-MM-dd 格式， 用于创建非当前月的日期
   export const handleCrateDate = (year, month, start, end, type) => {
     const arr = []
@@ -47,7 +47,7 @@ export const getDaysInMonth = (year, month) => {
     // console.log(arr)
     return arr
   }
-
+  
   export const handleCreateDatePicker = () => {
     const years = []
     const months = []
@@ -68,7 +68,7 @@ export const getDaysInMonth = (year, month) => {
       months
     }
   }
-
+  
   /**
    * Parse the time to string
    * @param {(Object|string|number)} time
@@ -94,7 +94,7 @@ export const getDaysInMonth = (year, month) => {
           time = time.replace(new RegExp(/-/gm), '/')
         }
       }
-
+  
       if ((typeof time === 'number') && (time.toString().length === 10)) {
         time = time * 1000
       }
@@ -117,27 +117,28 @@ export const getDaysInMonth = (year, month) => {
     })
     return time_str
   }
+  
 
 /**
  * 打印时间处理
  * @param timer
  * @param option
  */
-export function filterPrintDate(timer, option) {
+export function filterPrintDate(timer, option){
   // 2023-04-18 12:10:10
   // option
-  if (!option) return timer
-  const timerArr = timer.split(' ')
-  const [ymd, his] = timerArr
-  const [y, m, d] = ymd.split('-')
-  const [h, i, s] = his.split(':')
+  if(!option) return timer
+  let timerArr = timer.split(' ')
+  let [ymd, his] = timerArr
+  let [y, m, d] = ymd.split('-')
+  let [h, i, s] = his.split(':')
   const formatObj = {
     y: y || '',
     m: m || '',
     d: d || '',
     h: h || '',
     i: i || '',
-    s: s || ''
+    s: s || '',
   }
   const time_str = option.replace(/{([ymdhis])+}/g, (result, key) => {
     const value = formatObj[key]

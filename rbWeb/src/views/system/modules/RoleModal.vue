@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -91,7 +91,7 @@ export default {
       this.model = Object.assign({}, record)
       this.visible = true
 
-      // 编辑页面禁止修改角色编码
+      //编辑页面禁止修改角色编码
       if (this.model.id) {
         this.roleDisabled = true
       } else {
@@ -111,7 +111,7 @@ export default {
       this.form.validateFields((err, values) => {
         if (!err) {
           that.confirmLoading = true
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           let obj
           console.log(formData)
           if (!this.model.id) {
@@ -142,7 +142,7 @@ export default {
       if (/[\u4E00-\u9FA5]/g.test(value)) {
         callback('角色编码不可输入汉字!')
       } else {
-        const params = {
+        var params = {
           tableName: 'sys_role',
           fieldName: 'role_code',
           fieldVal: value,

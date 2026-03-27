@@ -40,13 +40,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('客户物料数据')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -134,8 +128,8 @@
   import packingRelevancyGoodsModal from './modules/packingRelevancyGoodsModal'
 
   export default {
-    name: 'PackingRelevancyGoods',
-    mixins: [JeecgListMixin, mixinDevice],
+    name: 'packingRelevancyGoods',
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       packingRelevancyGoodsModal
     },
@@ -145,97 +139,97 @@
         // 表头
         columns: [
           {
-            title: '仓库',
-            align: 'center',
+            title:'仓库',
+            align:"center",
             dataIndex: 'vtweg'
           },
           {
-            title: '物料编号',
-            align: 'center',
+            title:'物料编号',
+            align:"center",
             dataIndex: 'matnr'
           },
           {
-            title: '包材编号',
-            align: 'center',
+            title:'包材编号',
+            align:"center",
             dataIndex: 'kdmat'
           },
           {
-            title: '外箱包材编号',
-            align: 'center',
+            title:'外箱包材编号',
+            align:"center",
             dataIndex: 'query03'
           },
           {
-            title: '包材数量',
-            align: 'center',
+            title:'包材数量',
+            align:"center",
             dataIndex: 'query04'
           },
           {
-            title: '交货单标记',
-            align: 'center',
+            title:'交货单标记',
+            align:"center",
             dataIndex: 'query05'
           },
           {
-            title: '外箱标记',
-            align: 'center',
+            title:'外箱标记',
+            align:"center",
             dataIndex: 'query06'
           },
           {
-            title: '每箱数量',
-            align: 'center',
+            title:'每箱数量',
+            align:"center",
             dataIndex: 'query01'
           },
           {
-            title: '每板数量',
-            align: 'center',
+            title:'每板数量',
+            align:"center",
             dataIndex: 'query02'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            width: 147,
+            align:"center",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/data/lwCusWlData/list',
-          delete: '/data/lwCusWlData/delete',
-          deleteBatch: '/data/lwCusWlData/deleteBatch',
-          exportXlsUrl: '/data/lwCusWlData/exportXls',
-          importExcelUrl: 'data/lwCusWlData/importExcel'
-
+          list: "/data/lwCusWlData/list",
+          delete: "/data/lwCusWlData/delete",
+          deleteBatch: "/data/lwCusWlData/deleteBatch",
+          exportXlsUrl: "/data/lwCusWlData/exportXls",
+          importExcelUrl: "data/lwCusWlData/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: [],
-        queryParam: {
-          query10: 'BCGLWL'
+        dictOptions:{},
+        superFieldList:[],
+        queryParam:{
+          query10:'BCGLWL'
         }
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
       searchReset() {
-        this.queryParam = { query10: 'BCGLWL' }
-        this.loadData(1)
+        this.queryParam = {query10:'BCGLWL'}
+        this.loadData(1);
       },
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'kunnr', text: '客户编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'vkorg', text: '销售组织', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'vtweg', text: '分销渠道', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'matnr', text: '物料编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'kdmat', text: '客户物料', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'postx', text: '参考的描述', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'zdel', text: '删除标识', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'kunnr',text:'客户编号',dictCode:''})
+        fieldList.push({type:'string',value:'vkorg',text:'销售组织',dictCode:''})
+        fieldList.push({type:'string',value:'vtweg',text:'分销渠道',dictCode:''})
+        fieldList.push({type:'string',value:'matnr',text:'物料编号',dictCode:''})
+        fieldList.push({type:'string',value:'kdmat',text:'客户物料',dictCode:''})
+        fieldList.push({type:'string',value:'postx',text:'参考的描述',dictCode:''})
+        fieldList.push({type:'string',value:'zdel',text:'删除标识',dictCode:''})
         this.superFieldList = fieldList
       }
     }

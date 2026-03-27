@@ -1,27 +1,27 @@
 <template>
-  <a-card :bordered="false">
+  <a-card :bordered='false'>
     <!-- 查询区域 -->
-    <div class="table-page-search-wrapper">
-      <a-form layout="inline" @keyup.enter.native="searchQuery">
-        <a-row :gutter="24">
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+    <div class='table-page-search-wrapper'>
+      <a-form layout='inline' @keyup.enter.native='searchQuery'>
+        <a-row :gutter='24'>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('任务单号')">
-              <a-input :placeholder="$t('请输入任务单号')" v-model="queryParam.taskNo"></a-input>
+              <a-input :placeholder="$t('请输入任务单号')" v-model='queryParam.taskNo'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('任务状态')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="taskStatus">
-              <j-dict-select-tag v-model="queryParam.taskStatus" dictCode="task_status" :placeholder="$t('请选择任务状态')" />
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <a-form-item :label="$t('任务状态')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='taskStatus'>
+              <j-dict-select-tag v-model='queryParam.taskStatus' dictCode='task_status' :placeholder="$t('请选择任务状态')" />
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('物料件号')">
-              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsNo"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model='queryParam.goodsNo'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('物料名称')">
-              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+              <a-input :placeholder="$t('请输入物料名称')" v-model='queryParam.goodsName'></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -29,29 +29,29 @@
               <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('载具码')">
-              <a-input :placeholder="$t('请输入载具码')" v-model="queryParam.stackNo"></a-input>
+              <a-input :placeholder="$t('请输入载具码')" v-model='queryParam.stackNo'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="10" :lg="14" :md="12" :sm="24">
+          <a-col :xl='10' :lg='14' :md='12' :sm='24'>
             <a-form-item :label="$t('创建时间')">
               <j-date
                 :placeholder="$t('请选择开始日期')"
-                class="query-group-cust"
-                dateFormat="YYYY-MM-DD"
-                v-model="queryParam.createTime_begin"
+                class='query-group-cust'
+                dateFormat='YYYY-MM-DD'
+                v-model='queryParam.createTime_begin'
               ></j-date>
-              <span class="query-group-split-cust"></span>
+              <span class='query-group-split-cust'></span>
               <j-date
                 :placeholder="$t('请选择结束日期')"
-                class="query-group-cust"
-                dateFormat="YYYY-MM-DD"
-                v-model="queryParam.createTime_end"
+                class='query-group-cust'
+                dateFormat='YYYY-MM-DD'
+                v-model='queryParam.createTime_end'
               ></j-date>
             </a-form-item>
           </a-col>
-          <!--          <a-col :xl='3' :lg='7' :md='8' :sm='24'>
+<!--          <a-col :xl='3' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('操作人')">
               <j-search-select-tag v-model='queryParam.operUser'
                                    dict='base_user,user_name,user_no'
@@ -72,42 +72,39 @@
               <!-- <a-input :placeholder="$t('请输入操作人')" v-model="queryParam.operUser"></a-input> -->
             </a-form-item>
           </a-col>
-          <a-col :xl="3" :lg="7" :md="8" :sm="24">
+          <a-col :xl='3' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('班次')">
-              <j-dict-select-tag
-                type="list"
-                v-model="queryParam.workClass"
-                dictCode="bc"
-                :placeholder="$t('请选择班次')" />
+              <j-dict-select-tag type='list' v-model='queryParam.workClass' dictCode='bc'
+                                 :placeholder="$t('请选择班次')" />
             </a-form-item>
           </a-col>
-          <!--          <template v-if='toggleSearchStatus'>-->
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('仓库')">
-              <a-input :placeholder="$t('请输入仓库')" v-model="queryParam.whNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('当前仓位')">
-              <a-input :placeholder="$t('请输入当前仓位')" v-model="queryParam.sourceStorage"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('目标仓位')">
-              <a-input :placeholder="$t('请输入目标仓位')" v-model="queryParam.tarStorage"></a-input>
-            </a-form-item>
-          </a-col>
-          <!--          </template>-->
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+<!--          <template v-if='toggleSearchStatus'>-->
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+              <a-form-item :label="$t('仓库')">
+                <a-input :placeholder="$t('请输入仓库')" v-model='queryParam.whNo'></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+              <a-form-item :label="$t('当前仓位')">
+                <a-input :placeholder="$t('请输入当前仓位')" v-model='queryParam.sourceStorage'></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+              <a-form-item :label="$t('目标仓位')">
+                <a-input :placeholder="$t('请输入目标仓位')" v-model='queryParam.tarStorage'></a-input>
+              </a-form-item>
+            </a-col>
+<!--          </template>-->
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <span style='float: left;overflow: hidden;' class='table-page-search-submitButtons'>
+              <a-button type='primary' @click='searchQuery' icon='search'>{{ $t('查询') }}</a-button>
               <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
-                style="margin-left: 8px"
+                type='primary'
+                @click='searchReset'
+                icon='reload'
+                style='margin-left: 8px'
               >{{ $t('重置') }}</a-button>
-              <!--              <a @click='handleToggleSearch' style='margin-left: 8px'>
+<!--              <a @click='handleToggleSearch' style='margin-left: 8px'>
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
               </a>-->
@@ -119,101 +116,84 @@
     <!-- 查询区域-END -->
 
     <!-- 操作按钮区域 -->
-    <div class="table-operator">
+    <div class='table-operator'>
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button
-        type="primary"
-        icon="download"
-        @click="handleExportXls('在线任务-移库')">{{ $t('导出') }}
+      <a-button type='primary'
+                icon='download' @click="handleExportXls('在线任务-移库')">{{ $t('导出') }}
       </a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name='file' :showUploadList='false' :multiple='false' :headers='tokenHeader' :action='importExcelUrl'
+                @change='handleImportExcel'>
         <!-- <a-button type="primary" icon="import">{{$t('导入')}}</a-button> -->
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
-        @handleSuperQuery="handleSuperQuery"></j-super-query>
+      <j-super-query :fieldList='superFieldList' ref='superQueryModal'
+                     @handleSuperQuery='handleSuperQuery'></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{$t('删除')}}</a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px"> 批量操作 <a-icon type="down" /></a-button>
       </a-dropdown> -->
-      <a-button
-        type="primary"
-        @click="pickTask()"
-        v-has="'admin:yikuTkPlFp'"
-        icon="swap">{{ $t('批量分配') }}
+      <a-button type='primary' @click='pickTask()'
+                v-has="'admin:yikuTkPlFp'"
+                icon='swap'>{{ $t('批量分配') }}
       </a-button>
-      <a-button
-        type="primary"
-        v-has="'admin:yikuTkPlFp'"
-        @click="generateMingTask()">{{ $t('生成移库任务') }}
+      <a-button type='primary'
+                v-has="'admin:yikuTkPlFp'"
+                @click='generateMingTask()'>{{ $t('生成移库任务') }}
       </a-button>
     </div>
 
     <!-- table区域-begin -->
     <div>
-      <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a
-          style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:yikuTkClear'">{{ $t('清空') }}</a>
+      <div class='ant-alert ant-alert-info' style='margin-bottom: 16px;'>
+        <i class='anticon anticon-info-circle ant-alert-icon'></i> {{ $t('已选择') }} <a
+        style='font-weight: 600'>{{ selectedRowKeys.length }}</a>{{ $t('项') }}
+        <a style='margin-left: 24px' @click='onClearSelected' v-has="'admin:yikuTkClear'">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="BusiTaskImList"
-        ref="table"
-        size="middle"
+      <e-table headingCode="BusiTaskImList"
+        ref='table'
+        size='middle'
         bordered
-        rowKey="id"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
-        class="j-table-force-nowrap"
-        @change="handleTableChange"
-        @setChange="handleSetChange"
+        rowKey='id'
+        :columns='columns'
+        :dataSource='dataSource'
+        :pagination='ipagination'
+        :loading='loading'
+        :rowSelection='{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}'
+        class='j-table-force-nowrap'
+        @change='handleTableChange'
+        @setChange='handleSetChange'
       >
 
-        <template slot="htmlSlot" slot-scope="text">
-          <div v-html="text"></div>
+        <template slot='htmlSlot' slot-scope='text'>
+          <div v-html='text'></div>
         </template>
-        <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt=""
-            style="max-width:80px;font-size: 12px;font-style: italic;" />
+        <template slot='imgSlot' slot-scope='text'>
+          <span v-if='!text' style='font-size: 12px;font-style: italic;'>{{ $t('无图片') }}</span>
+          <img v-else :src='getImgView(text)' height='25px' alt=''
+               style='max-width:80px;font-size: 12px;font-style: italic;' />
         </template>
-        <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+        <template slot='fileSlot' slot-scope='text'>
+          <span v-if='!text' style='font-size: 12px;font-style: italic;'>{{ $t('无文件') }}</span>
           <a-button
             v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)"
+            :ghost='true'
+            type='primary'
+            icon='download'
+            size='small'
+            @click='downloadFile(text)'
             v-has="'admin:yikuTkDwLoad'"
           >
             {{ $t('下载') }}
           </a-button>
         </template>
 
-        <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+        <span slot='action' slot-scope='text, record'>
+          <a @click='handleEdit(record)'>{{ $t('编辑') }}</a>
 
-          <a-divider type="vertical" />
+          <a-divider type='vertical' />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
             <a-menu slot="overlay">
@@ -227,7 +207,7 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown> -->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click='handleDetail(record)'>{{ $t('详情') }}</a>
           <!-- <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
            <a>{{$t('删除')}}</a>
@@ -237,13 +217,10 @@
       </e-table>
     </div>
 
-    <busi-task-im-modal ref="modalForm" @ok="modalFormOk"></busi-task-im-modal>
-    <busi-pick-user-modal
-      ref="modalForm1"
-      :taskIds="taskIds"
-      :pickTaskUrl="url.pickTaskUrl"
-      @ok="modalFormOk"></busi-pick-user-modal>
-    <Busi-yiku-modal ref="modalForm2" @close="close()" @ok="modalFormOk"></Busi-yiku-modal>
+    <busi-task-im-modal ref='modalForm' @ok='modalFormOk'></busi-task-im-modal>
+    <busi-pick-user-modal ref='modalForm1' :taskIds='taskIds' :pickTaskUrl='url.pickTaskUrl'
+                          @ok='modalFormOk'></busi-pick-user-modal>
+    <Busi-yiku-modal ref='modalForm2' @close='close()' @ok='modalFormOk'></Busi-yiku-modal>
 
   </a-card>
 </template>
@@ -257,7 +234,7 @@ import BusiTaskImModal from './modules/BusiTaskyikuModal'
 import BusiPickUserModal from './modules/BusiPickUserModal'
 import BusiYikuModal from './modules/BusiYikuModal'
 import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
-import { getAction } from '@/api/manage'
+import {  getAction } from '@/api/manage'
 
 export default {
   name: 'BusiTaskyikuList',
@@ -287,7 +264,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -557,9 +534,11 @@ export default {
     this.loadData()
   },
 
+
+
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
@@ -569,32 +548,33 @@ export default {
     this.$refs.modalForm2.disableSubmit = false
   },
     loadData(arg) {
-      if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+      if(!this.url.list){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
 
-      const params = this.getQueryParams()// 查询条件
-      if (!params.taskStatus) {
+      var params = this.getQueryParams();//查询条件
+      if(!params.taskStatus){
         params.taskStatus = 'wwc'
       }
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          this.dataSource = res.result.records || res.result
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+          this.dataSource = res.result.records||res.result;
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
   initDictConfig() {
@@ -611,7 +591,7 @@ export default {
     this.taskIds = selectedRowKeys.join(',')
   },
   getSuperFieldList() {
-    const fieldList = []
+    let fieldList = []
     fieldList.push({ type: 'string', value: 'taskNo', text: '入库单号', dictCode: '' })
     fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
     fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })

@@ -76,7 +76,7 @@
 
 <script>
 import { getAction } from '@/api/manage'
-import * as echart from 'echarts'
+import * as echart from 'echarts';
 
 export default {
   name: 'BIlargeSizeTopBottom12',
@@ -90,7 +90,7 @@ export default {
         query02: 0,
         query03: 0
       },
-      itemKey: 'PMZ',
+      itemKey: "PMZ",
       loading: false,
       width: 0,
       height: 0,
@@ -112,15 +112,15 @@ export default {
         this.dataObj2[key] = target
         return
       }
-      const stepTime = duration / target
+      const stepTime = duration / target;
       const interval = setInterval(() => {
-        count++
+        count++;
         this.dataObj2[key] = count
         if (count >= target) {
-          clearInterval(interval) // 达到目标后清除定时器
+          clearInterval(interval); // 达到目标后清除定时器
         }
-        console.log(count, this.dataObj2)
-      }, stepTime)
+        console.log(count, this.dataObj2);
+      }, stepTime);
     },
     init(e) {
       if (e != 1) {
@@ -146,50 +146,50 @@ export default {
     zhixingdonghua(e) {
       if (this.myChart) {
         this.loading = true
-        const option = this.myChart.getOption()
-        this.myChart.clear()
-        this.$nextTick(() => {
+        let option = this.myChart.getOption();
+        this.myChart.clear();
+        this.$nextTick(()=>{
             let width = 0
             let height = 0
-            const that = this
+            let that = this
             setTimeout(() => {
-                const chartContainer = document.getElementById('sxBottom122')
-                width = chartContainer.clientWidth
-                height = chartContainer.clientHeight
-                that.myChart.setOption(option)
-                console.log(width, height, option, chartContainer, chartContainer.offsetWidth, chartContainer.offsetHeight)
+                var chartContainer = document.getElementById('sxBottom122');
+                width = chartContainer.clientWidth;
+                height = chartContainer.clientHeight;
+                that.myChart.setOption(option);
+                console.log(width,height,option,chartContainer,chartContainer.offsetWidth,chartContainer.offsetHeight);
                 that.myChart.resize({
-                    width,
-                    height
-                })
+                    width: width,
+                    height: height
+                });
                 that.loading = false
-            }, 300)
+            }, 300);
         })
       }
     },
-    donghua() {
+    donghua(){
       if (this.myChart) {
-        this.animate('query01', 0, this.dataObj2.query01, 1000)
-        this.animate('query02', 0, this.dataObj2.query02, 1000)
-        this.animate('query03', 0, this.dataObj2.query03, 1000)
-        const option = this.myChart.getOption()
-        this.myChart.clear()
-        this.myChart.setOption(option)
+        this.animate('query01', 0, this.dataObj2['query01'], 1000)
+        this.animate('query02', 0, this.dataObj2['query02'], 1000)
+        this.animate('query03', 0, this.dataObj2['query03'], 1000)
+        let option = this.myChart.getOption();
+        this.myChart.clear();
+        this.myChart.setOption(option);
       }
     },
     init2(a, b) {
-      const chartDom = document.getElementById('sxBottom12')
-      this.width = chartDom.clientWidth
-      this.height = chartDom.clientHeight
-      this.myChart = echart.init(chartDom)
-      const that = this
-      let option
+      var chartDom = document.getElementById('sxBottom12');
+      this.width = chartDom.clientWidth;
+      this.height = chartDom.clientHeight;
+      this.myChart = echart.init(chartDom);
+      let that = this
+      var option;
       option = {
         grid: {
-          left: '30%', // 设置图表左边距
-          right: '30%', // 设置图表右边距
-          top: '2%', // 设置图表上边距
-          bottom: '12%' // 设置图表下边距
+          left: '30%',   // 设置图表左边距
+          right: '30%',  // 设置图表右边距
+          top: '2%',    // 设置图表上边距
+          bottom: '12%'  // 设置图表下边距
         },
         legend: {
           bottom: '5%', // 将标题移到底部
@@ -213,12 +213,12 @@ export default {
               rich: {
                 time: {
                   fontSize: 15,
-                  lineHeight: 30,
+                  lineHeight:30,
                   color: '#fff'
                 },
                 name: {
                   fontSize: 18,
-                  lineHeight: 30,
+                  lineHeight:30,
                   color: '#fff'
                 }
               },
@@ -230,19 +230,19 @@ export default {
               maxSurfaceAngle: 80
             },
             labelLayout: function (params) {
-              const isLeft = params.labelRect.x < that.myChart.getWidth() / 2
-              const points = params.labelLinePoints
+              const isLeft = params.labelRect.x < that.myChart.getWidth() / 2;
+              const points = params.labelLinePoints;
               // Update the end point.
               points[2][0] = isLeft
                 ? params.labelRect.x
-                : params.labelRect.x + params.labelRect.width
+                : params.labelRect.x + params.labelRect.width;
               return {
                 labelLinePoints: points
-              }
+              };
             },
             data: [
               { value: a, name: '域内', itemStyle: { color: 'rgb(230,120,30)' } },
-              { value: b, name: '出口', itemStyle: { color: 'rgb(47,141,205)' } }
+              { value: b, name: '出口', itemStyle: { color: 'rgb(47,141,205)' } },
             ]
           }
         ],
@@ -259,9 +259,9 @@ export default {
             }
           }
         ]
-      }
-      option && this.myChart.setOption(option)
-    }
+      };
+      option && this.myChart.setOption(option);
+    },
   }
 }
 </script>

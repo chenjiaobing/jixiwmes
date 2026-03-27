@@ -109,13 +109,7 @@
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
             {{ $t('下载') }}
           </a-button>
         </template>
@@ -175,7 +169,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           width: 147,
           scopedSlots: { customRender: 'action' }
         },
@@ -196,15 +190,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 20 ? text.substring(0, 20) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('物料编码'),
@@ -262,7 +256,7 @@ export default {
         //   dataIndex: 'omsCusName'
         // },
         {
-          title: this.$t('长') + '(' + this.$store.state.app.lengthUnit + ')',
+          title: this.$t('长') + '('+ this.$store.state.app.lengthUnit+')',
           align: 'center',
           dataIndex: 'omsLongs',
           customRender: (t, r, index) => {
@@ -270,7 +264,7 @@ export default {
           }
         },
         {
-          title: this.$t('宽') + '(' + this.$store.state.app.lengthUnit + ')',
+          title: this.$t('宽') + '('+ this.$store.state.app.lengthUnit+')',
           align: 'center',
           dataIndex: 'omsWidths',
           customRender: (t, r, index) => {
@@ -278,7 +272,7 @@ export default {
           }
         },
         {
-          title: this.$t('高') + '(' + this.$store.state.app.lengthUnit + ')',
+          title: this.$t('高') + '('+ this.$store.state.app.lengthUnit+')',
           align: 'center',
           dataIndex: 'omsHeighs',
           customRender: (t, r, index) => {
@@ -286,7 +280,7 @@ export default {
           }
         },
         {
-          title: this.$t('净重') + '(' + this.$store.state.app.weightUnit + ')',
+          title: this.$t('净重') + '('+ this.$store.state.app.weightUnit+')',
           align: 'center',
           dataIndex: 'omsSuttle',
           customRender: (t, r, index) => {
@@ -294,7 +288,7 @@ export default {
           }
         },
         {
-          title: this.$t('毛重') + '(' + this.$store.state.app.weightUnit + ')',
+          title: this.$t('毛重') + '('+ this.$store.state.app.weightUnit+')',
           align: 'center',
           dataIndex: 'omsRoughWeight',
           customRender: (t, r, index) => {
@@ -318,13 +312,13 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'omsGoodsName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsGoodsCode', text: '物料编码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsGoodsType', text: '物料型号', dictCode: '' })

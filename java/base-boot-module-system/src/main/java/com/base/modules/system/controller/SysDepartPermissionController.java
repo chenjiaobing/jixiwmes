@@ -1,38 +1,37 @@
 package com.base.modules.system.controller;
 
-import java.util.*;
-import java.util.stream.Collectors;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.base.common.api.vo.Result;
 import com.base.common.constant.CommonConstant;
+import com.base.common.system.base.controller.BaseController;
 import com.base.common.system.query.QueryGenerator;
 import com.base.common.util.oConvertUtils;
-import com.base.modules.system.model.TreeModel;
 import com.base.modules.system.entity.SysDepartPermission;
 import com.base.modules.system.entity.SysDepartRolePermission;
 import com.base.modules.system.entity.SysPermission;
 import com.base.modules.system.entity.SysPermissionDataRule;
+import com.base.modules.system.model.TreeModel;
 import com.base.modules.system.service.ISysDepartPermissionService;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import lombok.extern.slf4j.Slf4j;
-import com.base.common.system.base.controller.BaseController;
 import com.base.modules.system.service.ISysDepartRolePermissionService;
 import com.base.modules.system.service.ISysPermissionDataRuleService;
 import com.base.modules.system.service.ISysPermissionService;
-
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 
- /**
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
  * @Description: 部门权限表
  * @Author: base-boot
  * @Date:   2020-02-11
@@ -73,7 +72,7 @@ public class SysDepartPermissionController extends BaseController<SysDepartPermi
 		QueryWrapper<SysDepartPermission> queryWrapper = QueryGenerator.initQueryWrapper(sysDepartPermission, req.getParameterMap());
 		Page<SysDepartPermission> page = new Page<SysDepartPermission>(pageNo, pageSize);
 		IPage<SysDepartPermission> pageList = sysDepartPermissionService.page(page, queryWrapper);
-		return Result.ok(pageList);
+		return Result.ok(String.valueOf(pageList));
 	}
 
 	/**
@@ -110,7 +109,7 @@ public class SysDepartPermissionController extends BaseController<SysDepartPermi
 	 */
 	@ApiOperation(value="部门权限表-通过id删除", notes="部门权限表-通过id删除")
 	@DeleteMapping(value = "/delete")
-	public Result<?> delete(@RequestParam(name="id",required=true) String id) {
+	public Result<?> delete(@RequestParam(name="id") String id) {
 		sysDepartPermissionService.removeById(id);
 		return Result.ok("删除成功!");
 	}
@@ -123,7 +122,7 @@ public class SysDepartPermissionController extends BaseController<SysDepartPermi
 	 */
 	@ApiOperation(value="部门权限表-批量删除", notes="部门权限表-批量删除")
 	@DeleteMapping(value = "/deleteBatch")
-	public Result<?> deleteBatch(@RequestParam(name="ids",required=true) String ids) {
+	public Result<?> deleteBatch(@RequestParam(name="ids") String ids) {
 		this.sysDepartPermissionService.removeByIds(Arrays.asList(ids.split(",")));
 		return Result.ok("批量删除成功！");
 	}
@@ -136,9 +135,9 @@ public class SysDepartPermissionController extends BaseController<SysDepartPermi
 	 */
 	@ApiOperation(value="部门权限表-通过id查询", notes="部门权限表-通过id查询")
 	@GetMapping(value = "/queryById")
-	public Result<?> queryById(@RequestParam(name="id",required=true) String id) {
+	public Result<?> queryById(@RequestParam(name="id") String id) {
 		SysDepartPermission sysDepartPermission = sysDepartPermissionService.getById(id);
-		return Result.ok(sysDepartPermission);
+		return Result.ok(String.valueOf(sysDepartPermission));
 	}
 
 	/**
@@ -187,7 +186,7 @@ public class SysDepartPermissionController extends BaseController<SysDepartPermi
 					map.put("drChecked", drChecked.endsWith(",")?drChecked.substring(0, drChecked.length()-1):drChecked);
 				}
 			}
-			return Result.ok(map);
+			return Result.ok(String.valueOf(map));
 			//TODO 以后按钮权限的查询也走这个请求 无非在map中多加两个key
 		}
 	}
@@ -225,7 +224,7 @@ public class SysDepartPermissionController extends BaseController<SysDepartPermi
 	  * @return
 	  */
 	 @RequestMapping(value = "/queryDeptRolePermission", method = RequestMethod.GET)
-	 public Result<List<String>> queryDeptRolePermission(@RequestParam(name = "roleId", required = true) String roleId) {
+	 public Result<List<String>> queryDeptRolePermission(@RequestParam(name = "roleId") String roleId) {
 		 Result<List<String>> result = new Result<>();
 		 try {
 			 List<SysDepartRolePermission> list = sysDepartRolePermissionService.list(new QueryWrapper<SysDepartRolePermission>().lambda().eq(SysDepartRolePermission::getRoleId, roleId));
@@ -266,7 +265,7 @@ public class SysDepartPermissionController extends BaseController<SysDepartPermi
 	  * @return
 	  */
 	 @RequestMapping(value = "/queryTreeListForDeptRole", method = RequestMethod.GET)
-	 public Result<Map<String,Object>> queryTreeListForDeptRole(@RequestParam(name="departId",required=true) String departId,HttpServletRequest request) {
+	 public Result<Map<String,Object>> queryTreeListForDeptRole(@RequestParam(name="departId") String departId, HttpServletRequest request) {
 		 Result<Map<String,Object>> result = new Result<>();
 		 //全部权限ids
 		 List<String> ids = new ArrayList<>();

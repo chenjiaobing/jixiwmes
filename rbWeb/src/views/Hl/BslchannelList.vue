@@ -1,31 +1,31 @@
 <template>
-  <a-card :bordered="false">
+  <a-card :bordered='false'>
     <!-- 查询区域 -->
-    <div class="table-page-search-wrapper">
-      <a-form layout="inline" @keyup.enter.native="searchQuery">
-        <a-row :gutter="24">
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="通道编码">
-              <a-input placeholder="请输入通道编码" v-model="queryParam.bslid"></a-input>
+    <div class='table-page-search-wrapper'>
+      <a-form layout='inline' @keyup.enter.native='searchQuery'>
+        <a-row :gutter='24'>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <a-form-item label='通道编码'>
+              <a-input placeholder='请输入通道编码' v-model='queryParam.bslid'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="卷烟编码">
-              <a-input placeholder="请输入卷烟编码" v-model="queryParam.productcode"></a-input>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <a-form-item label='卷烟编码'>
+              <a-input placeholder='请输入卷烟编码' v-model='queryParam.productcode'></a-input>
             </a-form-item>
           </a-col>
-          <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item label="卷烟名称">
-                <a-input placeholder="请输入卷烟名称" v-model="queryParam.productname"></a-input>
+          <template v-if='toggleSearchStatus'>
+            <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+              <a-form-item label='卷烟名称'>
+                <a-input placeholder='请输入卷烟名称' v-model='queryParam.productname'></a-input>
               </a-form-item>
             </a-col>
           </template>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">查询</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">重置</a-button>
-              <a @click="handleToggleSearch" style="margin-left: 8px">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <span style='float: left;overflow: hidden;' class='table-page-search-submitButtons'>
+              <a-button type='primary' @click='searchQuery' icon='search'>查询</a-button>
+              <a-button type='primary' @click='searchReset' icon='reload' style='margin-left: 8px'>重置</a-button>
+              <a @click='handleToggleSearch' style='margin-left: 8px'>
                 {{ toggleSearchStatus ? '收起' : '展开' }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
               </a>
@@ -37,15 +37,13 @@
     <!-- 查询区域-END -->
 
     <!-- 操作按钮区域 -->
-    <div class="table-operator">
-      <!--      <a-button @click='handleAdd' type='primary' icon='plus'>新增</a-button>-->
-      <a-button type="primary" icon="download" @click="handleExportXls('倍速链库存')">导出</a-button>
-      <!--      <a-button v-has="'admin:hl'" @click='printBusiStock()'>{{ $t('打印清单') }}</a-button>-->
+    <div class='table-operator'>
+<!--      <a-button @click='handleAdd' type='primary' icon='plus'>新增</a-button>-->
+      <a-button type='primary' icon='download' @click="handleExportXls('倍速链库存')">导出</a-button>
+<!--      <a-button v-has="'admin:hl'" @click='printBusiStock()'>{{ $t('打印清单') }}</a-button>-->
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
-        @handleSuperQuery="handleSuperQuery"></j-super-query>
+      <j-super-query :fieldList='superFieldList' ref='superQueryModal'
+                     @handleSuperQuery='handleSuperQuery'></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>删除</a-menu-item>
@@ -56,63 +54,59 @@
 
     <!-- table区域-begin -->
     <div>
-      <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> 已选择 <a
-          style="font-weight: 600">{{ selectedRowKeys.length }}</a>项
-        <a style="margin-left: 24px" @click="onClearSelected">清空</a>
+      <div class='ant-alert ant-alert-info' style='margin-bottom: 16px;'>
+        <i class='anticon anticon-info-circle ant-alert-icon'></i> 已选择 <a
+        style='font-weight: 600'>{{ selectedRowKeys.length }}</a>项
+        <a style='margin-left: 24px' @click='onClearSelected'>清空</a>
       </div>
 
       <a-table
-        ref="table"
-        size="middle"
-        :scroll="{x:true}"
+        ref='table'
+        size='middle'
+        :scroll='{x:true}'
         bordered
-        rowKey="id"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
-        class="j-table-force-nowrap"
-        @change="handleTableChange">
+        rowKey='id'
+        :columns='columns'
+        :dataSource='dataSource'
+        :pagination='ipagination'
+        :loading='loading'
+        :rowSelection='{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}'
+        class='j-table-force-nowrap'
+        @change='handleTableChange'>
 
-        <template slot="htmlSlot" slot-scope="text">
-          <div v-html="text"></div>
+        <template slot='htmlSlot' slot-scope='text'>
+          <div v-html='text'></div>
         </template>
-        <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">无图片</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt=""
-            style="max-width:80px;font-size: 12px;font-style: italic;" />
+        <template slot='imgSlot' slot-scope='text'>
+          <span v-if='!text' style='font-size: 12px;font-style: italic;'>无图片</span>
+          <img v-else :src='getImgView(text)' height='25px' alt=''
+               style='max-width:80px;font-size: 12px;font-style: italic;' />
         </template>
-        <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">无文件</span>
+        <template slot='fileSlot' slot-scope='text'>
+          <span v-if='!text' style='font-size: 12px;font-style: italic;'>无文件</span>
           <a-button
             v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+            :ghost='true'
+            type='primary'
+            icon='download'
+            size='small'
+            @click='downloadFile(text)'>
             下载
           </a-button>
         </template>
 
-        <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">编辑</a>
+        <span slot='action' slot-scope='text, record'>
+          <a @click='handleEdit(record)'>编辑</a>
 
-          <a-divider type="vertical" />
+          <a-divider type='vertical' />
           <a-dropdown>
-            <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
-            <a-menu slot="overlay">
+            <a class='ant-dropdown-link'>更多 <a-icon type='down' /></a>
+            <a-menu slot='overlay'>
               <a-menu-item>
-                <a @click="handleDetail(record)">详情</a>
+                <a @click='handleDetail(record)'>详情</a>
               </a-menu-item>
               <a-menu-item>
-                <a-popconfirm title="确定删除吗?" @confirm="() => handleDelete(record.bslid)">
+                <a-popconfirm title='确定删除吗?' @confirm='() => handleDelete(record.bslid)'>
                   <a>删除</a>
                 </a-popconfirm>
               </a-menu-item>
@@ -123,8 +117,8 @@
       </a-table>
     </div>
 
-    <bslchannel-modal ref="modalForm" @ok="modalFormOk"></bslchannel-modal>
-    <print-hl-bslschannel-list ref="printModal"/>
+    <bslchannel-modal ref='modalForm' @ok='modalFormOk'></bslchannel-modal>
+    <print-hl-bslschannel-list ref='printModal'/>
   </a-card>
 </template>
 
@@ -225,15 +219,15 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     printBusiStock() {
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams()//查询条件
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          const datas = res.result.records || res.result
+          let datas = res.result.records || res.result
           console.log('盘点库存清单：' + JSON.stringify(datas))
           this.$refs.printHlGoodsGroup.show(datas)
         }
@@ -242,14 +236,14 @@ export default {
     initDictConfig() {
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'bslid', text: '通道编码' })
       fieldList.push({ type: 'string', value: 'productcode', text: '卷烟编码' })
       fieldList.push({ type: 'string', value: 'productname', text: '卷烟名称' })
       fieldList.push({ type: 'string', value: 'quantity', text: '卷烟数量(件)' })
       fieldList.push({ type: 'BigDecimal', value: 'stockNum', text: '卷烟数量(条)', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'wstockNum', text: '卷烟数量(万支)', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'enable', text: '启用状态', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'enable', text: '启用状态',dictCode: '' })
       this.superFieldList = fieldList
     }
   }

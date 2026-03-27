@@ -3,7 +3,7 @@
     :maskClosable="false"
     title="选择部门"
     :width="modalWidth"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
     @cancel="handleCancel"
@@ -26,11 +26,11 @@
       >
         <template slot="title" slot-scope="{title}">
           <span v-if="title.indexOf(searchValue) > -1">
-            {{ title.substr(0, title.indexOf(searchValue)) }}
-            <span style="color: #f50">{{ searchValue }}</span>
-            {{ title.substr(title.indexOf(searchValue) + searchValue.length) }}
+            {{title.substr(0, title.indexOf(searchValue))}}
+            <span style="color: #f50">{{searchValue}}</span>
+            {{title.substr(title.indexOf(searchValue) + searchValue.length)}}
           </span>
-          <span v-else>{{ title }}</span>
+          <span v-else>{{title}}</span>
         </template>
       </a-tree>
     </a-spin>
@@ -82,7 +82,7 @@ export default {
     loadDepart() {
       queryDepartTreeList().then(res => {
         if (res.success) {
-          const arr = [...res.result]
+          let arr = [...res.result]
           this.reWriterWithSlot(arr)
           this.treeData = arr
           this.initDepartComponent()
@@ -95,8 +95,8 @@ export default {
     initDepartComponent() {
       let names = ''
       if (this.departId) {
-        const currDepartId = this.departId
-        for (const item of this.dataList) {
+        let currDepartId = this.departId
+        for (let item of this.dataList) {
           if (currDepartId.indexOf(item.key) >= 0) {
             names += ',' + item.title
           }
@@ -108,10 +108,10 @@ export default {
       this.$emit('initComp', names)
     },
     reWriterWithSlot(arr) {
-      for (const item of arr) {
+      for (let item of arr) {
         if (item.children && item.children.length > 0) {
           this.reWriterWithSlot(item.children)
-          const temp = Object.assign({}, item)
+          let temp = Object.assign({}, item)
           temp.children = {}
           this.dataList.push(temp)
         } else {
@@ -122,8 +122,8 @@ export default {
     },
     initExpandedKeys(arr) {
       if (arr && arr.length > 0) {
-        const keys = []
-        for (const item of arr) {
+        let keys = []
+        for (let item of arr) {
           if (item.children && item.children.length > 0) {
             keys.push(item.id)
           }
@@ -135,7 +135,7 @@ export default {
     },
     onCheck(checkedKeys, info) {
       if (!this.multi) {
-        const arr = checkedKeys.checked.filter(item => this.checkedKeys.indexOf(item) < 0)
+        let arr = checkedKeys.checked.filter(item => this.checkedKeys.indexOf(item) < 0)
         this.checkedKeys = [...arr]
         this.checkedRows = this.checkedKeys.length === 0 ? [] : [info.node.dataRef]
       } else {
@@ -144,13 +144,13 @@ export default {
       }
     },
     onSelect(selectedKeys, info) {
-      const keys = []
+      let keys = []
       keys.push(selectedKeys[0])
       if (!this.checkedKeys || this.checkedKeys.length === 0 || !this.multi) {
         this.checkedKeys = [...keys]
         this.checkedRows = [info.node.dataRef]
       } else {
-        const currKey = info.node.dataRef.key
+        let currKey = info.node.dataRef.key
         if (this.checkedKeys.indexOf(currKey) >= 0) {
           this.checkedKeys = this.checkedKeys.filter(item => item !== currKey)
         } else {
@@ -211,12 +211,12 @@ export default {
     // 根据 checkedKeys 获取 rows
     getCheckedRows(checkedKeys) {
       const forChildren = (list, key) => {
-        for (const item of list) {
+        for (let item of list) {
           if (item.id === key) {
             return item
           }
           if (item.children instanceof Array) {
-            const value = forChildren(item.children, key)
+            let value = forChildren(item.children, key)
             if (value != null) {
               return value
             }
@@ -225,9 +225,9 @@ export default {
         return null
       }
 
-      const rows = []
-      for (const key of checkedKeys) {
-        const row = forChildren(this.treeData, key)
+      let rows = []
+      for (let key of checkedKeys) {
+        let row = forChildren(this.treeData, key)
         if (row != null) {
           rows.push(row)
         }
@@ -238,7 +238,7 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 // 限制部门选择树高度，避免部门太多时点击确定不便
 .my-dept-select-tree {
   height: 350px;

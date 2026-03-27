@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
@@ -50,7 +50,7 @@ export default {
       this.$refs.realForm.submitForm()
     },
     submitCallback(e) {
-      this.$emit('ok', e)
+      this.$emit('ok',e)
       this.visible = false
     },
     handleCancel() {

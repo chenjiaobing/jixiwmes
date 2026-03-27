@@ -195,7 +195,7 @@ export default {
   components: {
     BusiCheckLogModal,
     BusiCheckInfoSubTable,
-    OperateGuidance
+    OperateGuidance,
   },
   data() {
     return {
@@ -213,17 +213,17 @@ export default {
         {
           title: this.$t('检验单号'),
           align: 'center',
-          dataIndex: 'checkNo'
+          dataIndex: 'checkNo',
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         // {
         //   title: this.$t('检验结果'),
@@ -233,27 +233,27 @@ export default {
         {
           title: this.$t('检验类型'),
           align: 'center',
-          dataIndex: 'checkType_dictText'
+          dataIndex: 'checkType_dictText',
         },
         {
           title: this.$t('检验数量'),
           align: 'center',
-          dataIndex: 'checkNum'
+          dataIndex: 'checkNum',
         },
         {
           title: this.$t('不良数量'),
           align: 'center',
-          dataIndex: 'ngNum'
+          dataIndex: 'ngNum',
         },
         {
           title: this.$t('收货数量'),
           align: 'center',
-          dataIndex: 'allNum'
+          dataIndex: 'allNum',
         },
         {
           title: this.$t('良品数量'),
           align: 'center',
-          dataIndex: 'imNum'
+          dataIndex: 'imNum',
         },
         // {
         //   title: this.$t('退货数量'),
@@ -263,70 +263,70 @@ export default {
         {
           title: this.$t('确认人'),
           align: 'center',
-          dataIndex: 'confirmUser'
+          dataIndex: 'confirmUser',
         },
         {
           title: this.$t('确认时间'),
           align: 'center',
-          dataIndex: 'confirmTime'
+          dataIndex: 'confirmTime',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('生产批次'),
           align: 'center',
-          dataIndex: 'produceBatchNo'
+          dataIndex: 'produceBatchNo',
         },
         {
           title: this.$t('生产日期'),
           align: 'center',
-          dataIndex: 'imBatchNo'
+          dataIndex: 'imBatchNo',
         },
         {
           title: this.$t('优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: this.$t('关联单号'),
           align: 'center',
-          dataIndex: 'linkNo'
+          dataIndex: 'linkNo',
         },
         {
           title: this.$t('关联类型'),
           align: 'center',
-          dataIndex: 'linkType_dictText'
+          dataIndex: 'linkType_dictText',
         },
         {
           title: this.$t('关联行项目号'),
           align: 'center',
-          dataIndex: 'linkLineItemNo'
+          dataIndex: 'linkLineItemNo',
         },
         {
           title: this.$t('创建人'),
           align: 'center',
-          dataIndex: 'createBy_dictText'
+          dataIndex: 'createBy_dictText',
         },
         {
           title: this.$t('创建日期'),
           align: 'center',
-          dataIndex: 'createTime'
+          dataIndex: 'createTime',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
           fixed: 'right',
-          scopedSlots: { customRender: 'action' }
-        }
+          scopedSlots: { customRender: 'action' },
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -337,9 +337,9 @@ export default {
         delete: '/busi/busiCheckLog/delete',
         deleteBatch: '/busi/busiCheckLog/deleteBatch',
         exportXlsUrl: '/busi/busiCheckLog/exportXls',
-        importExcelUrl: '/busi/busiCheckLog/importExcel'
+        importExcelUrl: '/busi/busiCheckLog/importExcel',
       },
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -351,8 +351,8 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
-    }
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
+    },
   },
   methods: {
     initDictConfig() {},
@@ -376,7 +376,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'checkNo', text: '检验单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
@@ -398,10 +398,10 @@ export default {
       fieldList.push({ type: 'string', value: 'linkLineItemNo', text: '关联行项目号', dictCode: '' })
       fieldList.push({ type: 'Text', value: 'remark', text: '备注', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

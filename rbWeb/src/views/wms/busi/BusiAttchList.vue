@@ -1,6 +1,6 @@
 <template>
   <a-card :bordered="false">
-    <OperateGuidance :wfUrl="imgUrl"></OperateGuidance>
+    <OperateGuidance :wfUrl='imgUrl'></OperateGuidance>
     <!-- 查询区域 -->
     <div class="table-page-search-wrapper">
       <a-form layout="inline" @keyup.enter.native="searchQuery">
@@ -13,10 +13,7 @@
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
+              <a-button type="primary" @click="searchReset" icon="reload"
                 style="margin-left: 8px">{{ $t('重置') }}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
@@ -32,24 +29,14 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button
-        type="primary"
-        v-has="'admin:fjglExp'"
-        icon="download"
+      <a-button type="primary" v-has="'admin:fjglExp'" icon="download"
         @click="handleExportXls('附件表')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <!-- <a-button type="primary" icon="import">{{$t('导入')}}</a-button> -->
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -67,18 +54,9 @@
         <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:fjglClear'">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="BusiAttchList"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-        class="j-table-force-nowrap"
+      <e-table headingCode="BusiAttchList" ref="table" size="middle" bordered rowKey="id" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
         @change="handleTableChange">
 
         <template slot="htmlSlot" slot-scope="text">
@@ -86,23 +64,12 @@
         </template>
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :preview="text"
-            :src="getImgView(text)"
-            height="25px"
-            alt=""
+          <img v-else :preview="text" :src="getImgView(text)" height="25px" alt=""
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)"
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)"
             v-has="'admin:fjglDwLoad'">
             {{ $t('下载') }}
           </a-button>
@@ -174,7 +141,7 @@ export default {
         {
           title: this.$t('操作'),
           dataIndex: 'action',
-          align: 'center',
+          align: "center",
           fixed: 'left',
           scopedSlots: { customRender: 'action' }
         },
@@ -190,9 +157,9 @@ export default {
         // },
         {
           title: this.$t('附件地址'),
-          align: 'center',
+          align: "center",
           dataIndex: 'fileAddr',
-          scopedSlots: { customRender: 'imgSlot' }
+          scopedSlots: { customRender: 'imgSlot' },
         },
         // {
         //   title: this.$t('关联行项目号'),
@@ -201,34 +168,34 @@ export default {
         // },
         {
           title: this.$t('关联单号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'linkNo'
         },
         {
           title: this.$t('创建人'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createBy_dictText'
         },
         {
           title: this.$t('创建日期'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createTime'
-        }
+        },
       ],
       url: {
-        list: '/busi/busiAttch/list',
-        delete: '/busi/busiAttch/delete',
-        deleteBatch: '/busi/busiAttch/deleteBatch',
-        exportXlsUrl: '/busi/busiAttch/exportXls',
-        importExcelUrl: 'busi/busiAttch/importExcel'
+        list: "/busi/busiAttch/list",
+        delete: "/busi/busiAttch/delete",
+        deleteBatch: "/busi/busiAttch/deleteBatch",
+        exportXlsUrl: "/busi/busiAttch/exportXls",
+        importExcelUrl: "busi/busiAttch/importExcel",
 
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     getOperateList('wms/busi/BusiAttchList').then(res => {
       console.log(res, 'aoaoaoaoao')
       this.imgUrl = res
@@ -237,14 +204,14 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+    },
   },
   methods: {
     initDictConfig() {
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = [];
       fieldList.push({ type: 'string', value: 'fileType', text: '附件类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'fileName', text: '附件名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'fileAddr', text: '附件地址', dictCode: '' })

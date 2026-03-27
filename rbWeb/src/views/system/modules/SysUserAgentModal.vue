@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -98,7 +98,7 @@ export default {
       this.init()
     },
     init() {
-      const params = { userName: this.username } // 查询条件
+      var params = { userName: this.username } //查询条件
       getAction(this.url.queryByUserName, params).then(res => {
         if (res.success) {
           console.log('获取流程节点信息', res)
@@ -135,12 +135,12 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           httpAction(httpurl, formData, method)
             .then(res => {
               if (res.success) {
                 that.$message.success(res.message)
-                // this.init();
+                //this.init();
               } else {
                 that.$message.warning(res.message)
               }

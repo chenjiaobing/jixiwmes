@@ -1,6 +1,5 @@
 <template>
-  <e-table
-    headingCode="BmsBillISubTable"
+  <e-table  headingCode="BmsBillISubTable"
     rowKey="id"
     size="middle"
     bordered
@@ -16,22 +15,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
   </e-table>
@@ -47,7 +46,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -60,47 +59,47 @@
           {
             title: '账单编号',
             align: 'center',
-            dataIndex: 'billNo'
+            dataIndex: 'billNo',
           },
           {
             title: '来源编号',
             align: 'center',
-            dataIndex: 'costSoNo'
+            dataIndex: 'costSoNo',
           },
           {
             title: '来源名称',
             align: 'center',
-            dataIndex: 'costSoName'
+            dataIndex: 'costSoName',
           },
           {
             title: '来源日期',
             align: 'center',
-            dataIndex: 'costSoDate'
+            dataIndex: 'costSoDate',
           },
           {
             title: '计费税率',
             align: 'center',
-            dataIndex: 'costSl'
+            dataIndex: 'costSl',
           },
           {
             title: '货币',
             align: 'center',
-            dataIndex: 'costHb'
+            dataIndex: 'costHb',
           },
           {
             title: '计费不含税价',
             align: 'center',
-            dataIndex: 'costCoBhsj'
+            dataIndex: 'costCoBhsj',
           },
           {
             title: '计费原含税价',
             align: 'center',
-            dataIndex: 'costCoYhsj'
-          }
+            dataIndex: 'costCoYhsj',
+          },
         ],
         url: {
-          listByMainId: '/bms/bmsBillH/queryBmsBillIByMainId'
-        }
+          listByMainId: '/bms/bmsBillH/queryBmsBillIByMainId',
+        },
       }
     },
     watch: {
@@ -127,9 +126,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

@@ -33,13 +33,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('设变记录')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -59,8 +53,7 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="BaseGoodsChangeLogList"
+      <e-table headingCode="BaseGoodsChangeLogList"
         ref="table"
         size="middle"
 
@@ -129,7 +122,7 @@
 
   export default {
     name: 'BaseGoodsChangeLogList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       BaseGoodsChangeLogModal
     },
@@ -141,89 +134,89 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '创建人',
-            align: 'center',
+            title:'创建人',
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
-            title: '创建日期',
-            align: 'center',
+            title:'创建日期',
+            align:"center",
             dataIndex: 'createTime'
           },
           {
-            title: '物料ID',
-            align: 'center',
+            title:'物料ID',
+            align:"center",
             dataIndex: 'goodsId'
           },
           {
-            title: '物料件号',
-            align: 'center',
+            title:'物料件号',
+            align:"center",
             dataIndex: 'goodsNo'
           },
           {
-            title: '物料名称',
-            align: 'center',
+            title:'物料名称',
+            align:"center",
             dataIndex: 'goodsName'
           },
           {
-            title: '备注',
-            align: 'center',
+            title:'备注',
+            align:"center",
             dataIndex: 'remark'
           },
           {
-            title: '文件ID',
-            align: 'center',
+            title:'文件ID',
+            align:"center",
             dataIndex: 'fileId',
-            scopedSlots: { customRender: 'imgSlot' }
+            scopedSlots: {customRender: 'imgSlot'}
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
+            align:"center",
+            fixed:"right",
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/base/baseGoodsChangeLog/list',
-          delete: '/base/baseGoodsChangeLog/delete',
-          deleteBatch: '/base/baseGoodsChangeLog/deleteBatch',
-          exportXlsUrl: '/base/baseGoodsChangeLog/exportXls',
-          importExcelUrl: 'base/baseGoodsChangeLog/importExcel'
+          list: "/base/baseGoodsChangeLog/list",
+          delete: "/base/baseGoodsChangeLog/delete",
+          deleteBatch: "/base/baseGoodsChangeLog/deleteBatch",
+          exportXlsUrl: "/base/baseGoodsChangeLog/exportXls",
+          importExcelUrl: "base/baseGoodsChangeLog/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'createBy', text: '创建人', dictCode: '' })
-        fieldList.push({ type: 'datetime', value: 'createTime', text: '创建日期' })
-        fieldList.push({ type: 'string', value: 'goodsId', text: '物料ID', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'fileId', text: '文件ID', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'createBy',text:'创建人',dictCode:''})
+        fieldList.push({type:'datetime',value:'createTime',text:'创建日期'})
+        fieldList.push({type:'string',value:'goodsId',text:'物料ID',dictCode:''})
+        fieldList.push({type:'string',value:'goodsNo',text:'物料件号',dictCode:''})
+        fieldList.push({type:'string',value:'goodsName',text:'物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'remark',text:'备注',dictCode:''})
+        fieldList.push({type:'string',value:'fileId',text:'文件ID',dictCode:''})
         this.superFieldList = fieldList
       }
     }

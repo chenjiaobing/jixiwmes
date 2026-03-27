@@ -1,15 +1,13 @@
 <template>
   <a-card class="j-inner-table-wrapper" :bordered="false">
-    <OperateGuidance :wfUrl="imgUrl"></OperateGuidance>
+    <OperateGuidance :wfUrl='imgUrl'></OperateGuidance>
     <!-- 查询区域 begin -->
     <div class="table-page-search-wrapper">
       <a-form layout="inline">
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('异常名称')">
-               <j-dict-select-tag
-                type="list"
-                v-model="queryParam.unnarmalDesc"
+               <j-dict-select-tag type="list" v-model="queryParam.unnarmalDesc"
                 dictCode="base_unnormal,unnormal_name,unnormal_name,1=1 group by unnormal_name"
                 :placeholder="$t('请选择异常名称')" />
             </a-form-item>
@@ -60,20 +58,20 @@
                 <a-input v-model="queryParam.suplyName" :placeholder="$t('请输入供应商名称')" />
               </a-form-item>
             </a-col>
-            <a-col :xl="10" :lg="14" :md="12" :sm="24">
+            <a-col :xl='10' :lg='14' :md='12' :sm='24'>
               <a-form-item :label="$t('创建时间')">
                 <j-date
                   :placeholder="$t('请选择开始日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD"
-                  v-model="queryParam.createTime_begin"
+                  class='query-group-cust'
+                  dateFormat='YYYY-MM-DD'
+                  v-model='queryParam.createTime_begin'
                 ></j-date>
-                <span class="query-group-split-cust"></span>
+                <span class='query-group-split-cust'></span>
                 <j-date
                   :placeholder="$t('请选择结束日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD"
-                  v-model="queryParam.createTime_end"
+                  class='query-group-cust'
+                  dateFormat='YYYY-MM-DD'
+                  v-model='queryParam.createTime_end'
                 ></j-date>
               </a-form-item>
             </a-col>
@@ -97,20 +95,13 @@
     <div class="table-operator">
       <!-- <a-button type="primary" icon="plus" @click="handleAdd">{{$t('新增')}}</a-button> -->
       <a-button type="primary" icon="download" v-has="'admin:ycExp'" @click="handleExportXls('异常登记表')">{{ $t('导出')
-      }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+        }}</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <!-- <a-button type="primary" icon="import">{{$t('导入')}}</a-button> -->
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -142,20 +133,10 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未处理">
         <a-tab-pane :tab="$t('未处理') + '(' + statusTotal1.wcl + ')'" key="未处理">
-          <e-table
-            headingCode="BusiUnnormalList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BusiUnnormalList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
 
             <!-- 内嵌table区域 begin -->
@@ -180,15 +161,10 @@
               </div>
             </template>
 
+
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:ycDwLoad'">
                 <span>{{ $t('下载') }}</span>
               </a-button>
@@ -199,10 +175,7 @@
               <a @click="handleEdit1(record)" v-has="'admin:ycEdit'">{{$t('编辑')}}</a>
               <a-divider type="vertical" v-has="'admin:ycEdit'"/>
           </span> -->
-              <a
-                @click="handleEdit1(record)"
-                v-has="'admin:ycEdit'"
-                v-if="record.unnarmalDesc == '每箱数量不符'"
+              <a @click="handleEdit1(record)" v-has="'admin:ycEdit'" v-if="record.unnarmalDesc == '每箱数量不符'"
                 style="color:red;">处理异常</a>
               <a @click="handleEdit(record)" v-has="'admin:ycHdyc'" v-else>处理异常</a>
               <a-divider type="vertical" v-has="'admin:ycHdyc'" />
@@ -229,20 +202,10 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已处理') + '(' + statusTotal1.ycl + ')'" key="已处理">
-          <e-table
-            headingCode="BusiUnnormalList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BusiUnnormalList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
 
             <!-- 内嵌table区域 begin -->
@@ -267,15 +230,10 @@
               </div>
             </template>
 
+
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:ycDwLoad'">
                 <span>{{ $t('下载') }}</span>
               </a-button>
@@ -291,7 +249,7 @@
     <!-- table区域 end -->
 
     <!-- <a-modal
-      :open="visible1"
+      :visible="visible1"
       ok-text="下一步"
       cancel-text="取消"
       @ok="handleOk"
@@ -339,11 +297,11 @@ export default {
       obj: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 14 }
+        sm: { span: 14 },
       },
       // 表头
       columns: [
@@ -358,28 +316,28 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          fixed: "left",
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         // {
         //   title: this.$t('存储类型代码'),
@@ -389,12 +347,12 @@ export default {
         {
           title: this.$t('存储类型名称'),
           align: 'center',
-          dataIndex: 'storTypeName'
+          dataIndex: 'storTypeName',
         },
         {
           title: this.$t('异常编号'),
           align: 'center',
-          dataIndex: 'unnarmalNo'
+          dataIndex: 'unnarmalNo',
         },
         // {
         //   title: this.$t('异常类型'),
@@ -404,7 +362,7 @@ export default {
         {
           title: '异常原因',
           align: 'center',
-          dataIndex: 'unnarmalDesc'
+          dataIndex: 'unnarmalDesc',
         },
         {
           title: this.$t('上报人'),
@@ -414,7 +372,7 @@ export default {
         {
           title: this.$t('上报时间'),
           align: 'center',
-          dataIndex: 'reprtTime'
+          dataIndex: 'reprtTime',
         },
         {
           title: '审核人',
@@ -424,7 +382,7 @@ export default {
         {
           title: '最后审核时间',
           align: 'center',
-          dataIndex: 'approTime'
+          dataIndex: 'approTime',
         },
         // {
         //   title: this.$t('审批结果'),
@@ -434,7 +392,7 @@ export default {
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status_dictText'
+          dataIndex: 'status_dictText',
         },
         // {
         //   title: this.$t('处理结果'),
@@ -444,27 +402,27 @@ export default {
         {
           title: this.$t('预计处理时长(分)'),
           align: 'center',
-          dataIndex: 'planHour'
+          dataIndex: 'planHour',
         },
         {
           title: this.$t('实际处理时长(分)'),
           align: 'center',
-          dataIndex: 'sctHour'
+          dataIndex: 'sctHour',
         },
         {
           title: this.$t('优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: this.$t('关联单号'),
           align: 'center',
-          dataIndex: 'linkNo'
+          dataIndex: 'linkNo',
         },
         {
           title: this.$t('关联类型'),
           align: 'center',
-          dataIndex: 'linkType_dictText'
+          dataIndex: 'linkType_dictText',
         },
         // {
         //   title: this.$t('关联行项目号'),
@@ -478,9 +436,9 @@ export default {
         // },
         {
           title: this.$t('创建日期'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createTime'
-        }
+        },
         //   {
         //   title: this.$t('附件ID'),
         //   align: 'center',
@@ -503,14 +461,14 @@ export default {
         getStatusTotal: '/busi/busiUnnormal/getStatusTotal',
         deleteBatch: '/busi/busiUnnormal/deleteBatch',
         exportXlsUrl: '/busi/busiUnnormal/exportXls',
-        importExcelUrl: '/busi/busiUnnormal/importExcel'
+        importExcelUrl: '/busi/busiUnnormal/importExcel',
       },
       superFieldList: [],
       statusTotal1: {}
     }
   },
   created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     getOperateList('wms/busi/BusiUnnormalList').then(res => {
       // console.log(res,'aoaoaoaoao')
       this.imgUrl = res
@@ -519,7 +477,7 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     }
   },
   methods: {
@@ -540,44 +498,44 @@ export default {
     loadData(arg) {
       this.statusTotal()
       if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.status = this.imStatus
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
           if (this.imStatus == '未处理') {
-            this.total1 = res.result.total
+            this.total1 = res.result.total;
           } else if (this.imStatus == '已处理') {
-            this.total2 = res.result.total
+            this.total2 = res.result.total;
           }
 
           if (res.result.total) {
-            this.ipagination.total = res.result.total
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     initDictConfig() {
     },
     handleEdit: function (record) {
-      this.$refs.modalForm.edit(record)
-      this.$refs.modalForm.title = '处理异常'
-      this.$refs.modalForm.disableSubmit = false
-      this.$refs.modalForm.getFlagInfo = true
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title = "处理异常";
+      this.$refs.modalForm.disableSubmit = false;
+      this.$refs.modalForm.getFlagInfo = true;
     },
     handleEdit1: function (record) {
       getAction('base/baseGoodsSupply/list', {
@@ -590,14 +548,15 @@ export default {
           this.obj = res.result.records[0]
           //  console.log(this.obj,record,'我是拿到的对象')
           if (record.unnarmalDesc == '每箱数量不符') {
-            this.$refs.modalForm1.edit1(this.obj, record)
-            this.$refs.modalForm1.title = '确定每箱数量'
-            this.$refs.modalForm1.disableSubmit = false
+            this.$refs.modalForm1.edit1(this.obj, record);
+            this.$refs.modalForm1.title = "确定每箱数量";
+            this.$refs.modalForm1.disableSubmit = false;
             this.$refs.modalForm1.flag = true
             this.$refs.modalForm1.title1 = '下一步'
           }
         }
       })
+
     },
     handleExpand(expanded, record) {
       this.expandedRowKeys = []
@@ -606,7 +565,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = [];
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
@@ -636,6 +595,6 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

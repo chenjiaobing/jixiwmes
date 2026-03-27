@@ -1,36 +1,38 @@
 package com.base.modules.system.controller;
 
-import java.util.*;
-import java.util.stream.Collectors;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.base.modules.system.service.*;
-import org.apache.shiro.SecurityUtils;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.base.common.api.vo.Result;
-import com.base.common.system.query.QueryGenerator;
 import com.base.common.aspect.annotation.AutoLog;
+import com.base.common.system.base.controller.BaseController;
+import com.base.common.system.query.QueryGenerator;
 import com.base.common.util.oConvertUtils;
 import com.base.modules.system.entity.SysDepartRole;
 import com.base.modules.system.entity.SysDepartRolePermission;
 import com.base.modules.system.entity.SysDepartRoleUser;
 import com.base.modules.system.entity.SysPermissionDataRule;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.base.modules.system.service.*;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import com.base.common.system.base.controller.BaseController;
-
+import org.apache.shiro.SecurityUtils;
 import org.jeecg.common.system.vo.LoginUser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 
- /**
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
  * @Description: 部门角色
  * @Author: base-boot
  * @Date:   2020-02-12
@@ -90,7 +92,7 @@ public class SysDepartRoleController extends BaseController<SysDepartRole, ISysD
 		//我的部门，选中部门只能看当前部门下的角色
 		queryWrapper.eq("depart_id",deptId);
 		IPage<SysDepartRole> pageList = sysDepartRoleService.page(page, queryWrapper);
-		return Result.ok(pageList);
+		return Result.ok(String.valueOf(pageList));
 	}
 
 	/**
@@ -161,7 +163,7 @@ public class SysDepartRoleController extends BaseController<SysDepartRole, ISysD
 	@GetMapping(value = "/queryById")
 	public Result<?> queryById(@RequestParam(name="id",required=true) String id) {
 		SysDepartRole sysDepartRole = sysDepartRoleService.getById(id);
-		return Result.ok(sysDepartRole);
+		return Result.ok(String.valueOf(sysDepartRole));
 	}
 
 	 /**
@@ -236,7 +238,7 @@ public class SysDepartRoleController extends BaseController<SysDepartRole, ISysD
 					 map.put("drChecked", drChecked.endsWith(",")?drChecked.substring(0, drChecked.length()-1):drChecked);
 				 }
 			 }
-			 return Result.ok(map);
+			 return Result.ok(map.toString());
 			 //TODO 以后按钮权限的查询也走这个请求 无非在map中多加两个key
 		 }
 	 }

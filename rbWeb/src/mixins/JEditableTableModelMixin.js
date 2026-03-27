@@ -29,7 +29,7 @@ export const JEditableTableModelMixin = {
       if (!(this.refKeys instanceof Array)) {
         throw this.throwNotArray('refKeys')
       }
-      const values = this.refKeys.map(key => getRefPromise(this, key))
+      let values = this.refKeys.map(key => getRefPromise(this, key))
       return Promise.all(values)
     },
 
@@ -46,7 +46,7 @@ export const JEditableTableModelMixin = {
     },
     /** 当点击新增按钮时调用此方法 */
     add() {
-      // update-begin-author:lvdandan date:20201113 for:LOWCOD-1049 JEditaTable,子表默认添加一条数据，addDefaultRowNum设置无效 #1930
+      //update-begin-author:lvdandan date:20201113 for:LOWCOD-1049 JEditaTable,子表默认添加一条数据，addDefaultRowNum设置无效 #1930
       return new Promise((resolve) => {
         this.tableReset()
         resolve()
@@ -54,7 +54,7 @@ export const JEditableTableModelMixin = {
         if (typeof this.addBefore === 'function') this.addBefore()
         // 默认新增空数据
         let rowNum = this.addDefaultRowNum
-        this.model.id = ''
+        this.model.id = '';
         if (typeof rowNum !== 'number') {
           rowNum = 1
           console.warn('由于你没有在 data 中定义 addDefaultRowNum 或 addDefaultRowNum 不是数字，所以默认添加一条空数据，如果不想默认添加空数据，请将定义 addDefaultRowNum 为 0')
@@ -65,11 +65,11 @@ export const JEditableTableModelMixin = {
         if (typeof this.addAfter === 'function') this.addAfter(this.model)
         // this.edit(this.model)
       })
-      // update-end-author:lvdandan date:20201113 for:LOWCOD-1049 JEditaTable,子表默认添加一条数据，addDefaultRowNum设置无效 #1930
+      //update-end-author:lvdandan date:20201113 for:LOWCOD-1049 JEditaTable,子表默认添加一条数据，addDefaultRowNum设置无效 #1930
     },
     /** 当点击了编辑（修改）按钮时调用此方法 */
     edit(record) {
-      if (record && JSON.stringify(record) != '{}' && record.id) {
+      if (record && '{}' != JSON.stringify(record) && record.id) {
         this.tableReset()
       }
       if (typeof this.editBefore === 'function') this.editBefore(record)
@@ -84,7 +84,7 @@ export const JEditableTableModelMixin = {
       this.visible = false
       this.$emit('close')
     },
-    // 清空子表table的数据
+    //清空子表table的数据
     tableReset() {
       this.model = {}
       this.$nextTick(() => {
@@ -97,7 +97,7 @@ export const JEditableTableModelMixin = {
     requestSubTableData(url, params, tab, success) {
       tab.loading = true
       getAction(url, params).then(res => {
-        const { result } = res
+        let { result } = res
         let dataSource = []
         if (result) {
           if (Array.isArray(result)) {
@@ -114,7 +114,7 @@ export const JEditableTableModelMixin = {
     },
     /** 发起请求，自动判断是执行新增还是修改操作 */
     request(formData) {
-      let url = this.url.add; let method = 'post'
+      let url = this.url.add, method = 'post'
       if (this.model.id) {
         url = this.url.edit
         method = 'put'
@@ -152,7 +152,7 @@ export const JEditableTableModelMixin = {
       console.log(this.$refs)
       this.getAllTable().then(tables => {
         /** 一次性验证主表和所有的次表 */
-        console.log('validateFormModelAndTables', tables)
+        console.log('validateFormModelAndTables',tables)
         return validateFormModelAndTables(this.$refs.form, this.model, tables)
       }).then(allValues => {
         console.log('validateSubForm')
@@ -163,21 +163,21 @@ export const JEditableTableModelMixin = {
         if (typeof this.classifyIntoFormData !== 'function') {
           throw this.throwNotFunction('classifyIntoFormData')
         }
-        const formData = this.classifyIntoFormData(allValues)
+        let formData = this.classifyIntoFormData(allValues)
         // 发起请求
         return this.request(formData)
       }).catch(e => {
         if (e.error === VALIDATE_NO_PASSED) {
           // 如果有未通过表单验证的子表，就自动跳转到它所在的tab
-          // update--begin--autor:liusq-----date:20210316------for：未通过表单验证跳转tab问题------
+          //update--begin--autor:liusq-----date:20210316------for：未通过表单验证跳转tab问题------
           this.activeKey = e.index == null ? this.activeKey : (e.paneKey ? e.paneKey : this.refKeys[e.index])
-          // update--end--autor:liusq-----date:20210316------for：未通过表单验证跳转tab问题------
+          //update--end--autor:liusq-----date:20210316------for：未通过表单验证跳转tab问题------
         } else {
           console.error(e)
         }
       })
     },
-    // 校验所有子表表单
+    //校验所有子表表单
     validateSubForm(allValues) {
       return new Promise((resolve) => {
         resolve(allValues)

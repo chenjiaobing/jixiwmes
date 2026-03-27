@@ -16,7 +16,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="数据类型">
-              <j-search-select-tag v-model="queryParam.query10" :dictOptions="dictOptions"/>
+              <j-search-select-tag  v-model="queryParam.query10" :dictOptions="dictOptions"/>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -34,13 +34,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('客户物料数据')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -129,106 +123,106 @@
 
   export default {
     name: 'LwCusWlDataList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       CusRelevancyGoodsModal
     },
     data () {
       return {
         description: '客户物料数据管理页面',
-        dictOptions: [
+        dictOptions:[
           {
-            text: '客户关联物料',
-            value: 'KHGLJZ'
+            text:"客户关联物料",
+            value:"KHGLJZ"
           },
           {
-            text: '客户关联物料-GMA',
-            value: 'KHGLJZGM-A'
+            text:"客户关联物料-GMA",
+            value:"KHGLJZGM-A"
           },
           {
-            text: '客户关联物料-打印唛头',
-            value: 'KHGLJZGMMT'
-          }
+            text:"客户关联物料-打印唛头",
+            value:"KHGLJZGMMT"
+          },
         ],
         // 表头
         columns: [
           {
-            title: '客户',
-            align: 'center',
-            width: 547,
+            title:'客户',
+            align:"center",
+            width:547,
             dataIndex: 'kunnr'
           },
           {
-            title: '物料编号',
-            width: 547,
-            align: 'center',
+            title:'物料编号',
+            width:547,
+            align:"center",
             dataIndex: 'matnr'
           },
           {
-            title: '机种略称',
-            width: 547,
-            align: 'center',
+            title:'机种略称',
+            width:547,
+            align:"center",
             dataIndex: 'query02'
           },
           {
-            title: '叉板标签类型',
-            width: 547,
-            align: 'center',
+            title:'叉板标签类型',
+            width:547,
+            align:"center",
             dataIndex: 'query03'
           },
           {
-            title: '数据类型',
-            width: 547,
-            align: 'center',
+            title:'数据类型',
+            width:547,
+            align:"center",
             dataIndex: 'query10'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            width: 147,
+            align:"center",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/data/lwCusWlData/list',
-          delete: '/data/lwCusWlData/delete',
-          deleteBatch: '/data/lwCusWlData/deleteBatch',
-          exportXlsUrl: '/data/lwCusWlData/exportXls',
-          importExcelUrl: 'data/lwCusWlData/importExcel'
-
+          list: "/data/lwCusWlData/list",
+          delete: "/data/lwCusWlData/delete",
+          deleteBatch: "/data/lwCusWlData/deleteBatch",
+          exportXlsUrl: "/data/lwCusWlData/exportXls",
+          importExcelUrl: "data/lwCusWlData/importExcel",
+          
         },
-        superFieldList: [],
-        queryParam: {
-          query10: 'KHGLJZ'
+        superFieldList:[],
+        queryParam:{
+          query10:'KHGLJZ'
         }
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
       searchReset() {
-        this.queryParam = { query10: 'KHGLJZ' }
-        this.loadData(1)
+        this.queryParam = {query10:'KHGLJZ'}
+        this.loadData(1);
       },
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'kunnr', text: '客户编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'vkorg', text: '销售组织', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'vtweg', text: '分销渠道', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'matnr', text: '物料编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'kdmat', text: '客户物料', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'query01', text: '客户物料名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'postx', text: '参考的描述', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'zdel', text: '删除标识', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'kunnr',text:'客户编号',dictCode:''})
+        fieldList.push({type:'string',value:'vkorg',text:'销售组织',dictCode:''})
+        fieldList.push({type:'string',value:'vtweg',text:'分销渠道',dictCode:''})
+        fieldList.push({type:'string',value:'matnr',text:'物料编号',dictCode:''})
+        fieldList.push({type:'string',value:'kdmat',text:'客户物料',dictCode:''})
+        fieldList.push({type:'string',value:'query01',text:'客户物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'postx',text:'参考的描述',dictCode:''})
+        fieldList.push({type:'string',value:'zdel',text:'删除标识',dictCode:''})
         this.superFieldList = fieldList
       }
     }

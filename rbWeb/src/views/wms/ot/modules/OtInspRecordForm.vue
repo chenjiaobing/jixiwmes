@@ -58,7 +58,7 @@
         </a-row>
       </a-form-model>
     </j-form-container>
-    <!-- 子表单区域 -->
+      <!-- 子表单区域 -->
     <a-tabs v-model="activeKey" @change="handleChangeTabs">
       <a-tab-pane :tab="$t('点检项目')" :key="refKeys[0]" :forceRender="true">
         <j-editable-table
@@ -79,7 +79,7 @@
 <script>
 
   import { getAction } from '@/api/manage'
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
 
@@ -90,49 +90,49 @@
     },
     data() {
       return {
-        span: 12,
+        span:12,
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 3 }
+          sm: { span: 3 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 20 }
+          sm: { span: 20 },
         },
-        model: {
+        model:{
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
         validatorRules: {
            macNo: [
-              { required: true, message: this.$t('请输入设备编号!') }
+              { required: true, message: this.$t('请输入设备编号!')},
            ],
            macName: [
-              { required: true, message: this.$t('请输入设备名称!') }
+              { required: true, message: this.$t('请输入设备名称!')},
            ],
            checkNo: [
-              { required: true, message: this.$t('请输入点检单号!') }
+              { required: true, message: this.$t('请输入点检单号!')},
            ],
            checkTime: [
-              { required: true, message: this.$t('请输入点检时间!') }
+              { required: true, message: this.$t('请输入点检时间!')},
            ],
            checkStatus: [
-              { required: true, message: this.$t('请输入点检状态!') }
+              { required: true, message: this.$t('请输入点检状态!')},
            ],
            checkPeo: [
-              { required: true, message: this.$t('请输入点检人!') }
-           ]
+              { required: true, message: this.$t('请输入点检人!')},
+           ],
         },
-        refKeys: ['otInspRecordSon'],
-        tableKeys: ['otInspRecordSon'],
+        refKeys: ['otInspRecordSon', ],
+        tableKeys:['otInspRecordSon', ],
         activeKey: 'otInspRecordSon',
         // 点检项目
         otInspRecordSonTable: {
@@ -143,55 +143,55 @@
               title: this.$t('设备编号'),
               key: 'macNo',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入设备编号'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('点检项目编号'),
               key: 'checkItemNo',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入点检项目编号'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: this.$t('点检项目'),
               key: 'checkItem',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入点检项目'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: this.$t('正常/不正常'),
               key: 'isNormal',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入正常/不正常'),
-              defaultValue: ''
+              defaultValue:'',
               // validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: this.$t('附件'),
               key: 'checkId',
               type: FormTypes.file,
-              token: true,
-              responseName: 'message',
-              width: '200px',
+              token:true,
+              responseName:"message",
+              width:"200px",
               placeholder: this.$t('请选择文件'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('描述'),
               key: 'descrip',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入描述'),
-              defaultValue: ''
-            }
+              defaultValue:'',
+            },
             // {
             //   title: '是否删除',
             //   key: 'isDel',
@@ -203,17 +203,17 @@
           ]
         },
         url: {
-          add: '/ot/otInspRecord/add',
-          edit: '/ot/otInspRecord/edit',
-          queryById: '/ot/otInspRecord/queryById',
+          add: "/ot/otInspRecord/add",
+          edit: "/ot/otInspRecord/edit",
+          queryById: "/ot/otInspRecord/queryById",
           otInspRecordSon: {
             list: '/ot/otInspRecord/queryOtInspRecordSonByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -221,18 +221,18 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-      addBefore() {
-        this.otInspRecordSonTable.dataSource = []
+      addBefore(){
+        this.otInspRecordSonTable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -241,13 +241,13 @@
         })
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.id }
+          let params = { id: this.model.id }
           this.requestSubTableData(this.url.otInspRecordSon.list, params, this.otInspRecordSonTable)
         }
       },
-      // 校验所有一对一子表表单
-      validateSubForm(allValues) {
-          return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+      validateSubForm(allValues){
+          return new Promise((resolve,reject)=>{
             Promise.all([
             ]).then(() => {
               resolve(allValues)
@@ -263,15 +263,15 @@
       },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
         return {
           ...main, // 展开
-          otInspRecordSonList: allValues.tablesValue[0].values
+          otInspRecordSonList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
-      }
+      },
 
     }
   }

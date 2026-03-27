@@ -34,10 +34,7 @@
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
+              <a-button type="primary" @click="searchReset" icon="reload"
                 style="margin-left: 8px">{{ $t('重置') }}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
@@ -53,24 +50,14 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" v-has="'admin:yyrwAdd'" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:yyrwExp'"
+      <a-button type="primary" icon="download" v-has="'admin:yyrwExp'"
         @click="handleExportXls('领用任务表')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <a-button type="primary" v-has="'admin:yyrwImp'" icon="import">{{ $t('导入') }}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -84,25 +71,15 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{
-          selectedRowKeys.length }}</a>{{ $t('项') }}
+    selectedRowKeys.length }}</a>{{ $t('项') }}
         <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:yyrwClear'">{{ $t('清空') }}</a>
       </div>
 
       <a-tabs @change="tabChange" defaultActiveKey="未完成">
         <a-tab-pane :tab="this.$t('未完成') + '(' + total1 + ')'" key="未完成">
-          <e-table
-            headingCode="OtLyTaskList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            @expand="handleExpand"
+          <e-table headingCode="OtLyTaskList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys" @expand="handleExpand"
             @change="handleTableChange">
 
             <template slot="htmlSlot" slot-scope="text">
@@ -111,23 +88,13 @@
 
             <template slot="imgSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-              <img
-                v-else
-                :src="getImgView(text)"
-                height="25px"
-                alt=""
+              <img v-else :src="getImgView(text)" height="25px" alt=""
                 style="max-width:80px;font-size: 12px;font-style: italic;" />
             </template>
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:yyrwDwLoad'">
                 {{ $t('下载') }}
               </a-button>
@@ -160,19 +127,9 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="this.$t('已完成') + '(' + total2 + ')'" key="已完成">
-          <e-table
-            headingCode="OtLyTaskList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            @expand="handleExpand"
+          <e-table headingCode="OtLyTaskList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys" @expand="handleExpand"
             @change="handleTableChange">
 
             <template slot="htmlSlot" slot-scope="text">
@@ -181,23 +138,13 @@
 
             <template slot="imgSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-              <img
-                v-else
-                :src="getImgView(text)"
-                height="25px"
-                alt=""
+              <img v-else :src="getImgView(text)" height="25px" alt=""
                 style="max-width:80px;font-size: 12px;font-style: italic;" />
             </template>
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:yyrwDwLoad'">
                 {{ $t('下载') }}
               </a-button>
@@ -213,19 +160,9 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="this.$t('已取消') + '(' + total3 + ')'" key="已取消">
-          <e-table
-            headingCode="OtLyTaskList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            @expand="handleExpand"
+          <e-table headingCode="OtLyTaskList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys" @expand="handleExpand"
             @change="handleTableChange">
 
             <template slot="htmlSlot" slot-scope="text">
@@ -234,23 +171,13 @@
 
             <template slot="imgSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-              <img
-                v-else
-                :src="getImgView(text)"
-                height="25px"
-                alt=""
+              <img v-else :src="getImgView(text)" height="25px" alt=""
                 style="max-width:80px;font-size: 12px;font-style: italic;" />
             </template>
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:yyrwDwLoad'">
                 {{ $t('下载') }}
               </a-button>
@@ -307,18 +234,18 @@ export default {
         {
           title: this.$t('操作'),
           dataIndex: 'action',
-          align: 'center',
-          fixed: 'left',
+          align: "center",
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
           title: this.$t('任务单号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'taskNo'
         },
         {
           title: this.$t('任务类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'taskType'
         },
         // {
@@ -333,7 +260,7 @@ export default {
         // },
         {
           title: this.$t('关联单号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'linkNo'
         },
         // {
@@ -378,22 +305,22 @@ export default {
         // },
         {
           title: this.$t('物料件号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'goodsNo'
         },
         {
           title: this.$t('物料名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'goodsName'
         },
         {
           title: this.$t('单位'),
-          align: 'center',
+          align: "center",
           dataIndex: 'unit'
         },
         {
           title: this.$t('生产日期'),
-          align: 'center',
+          align: "center",
           dataIndex: 'imBatchNo'
         },
         // {
@@ -413,85 +340,85 @@ export default {
         // },
         {
           title: this.$t('不合格数量'),
-          align: 'center',
+          align: "center",
           dataIndex: 'ngNum'
         },
         {
           title: this.$t('需回收数量'),
-          align: 'center',
+          align: "center",
           dataIndex: 'returnSum'
         },
         {
           title: this.$t('责任单位编码'),
-          align: 'center',
+          align: "center",
           dataIndex: 'relDepNo'
         },
         {
           title: this.$t('责任单位名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'relDepName'
         },
         {
           title: this.$t('不良原因编码'),
-          align: 'center',
+          align: "center",
           dataIndex: 'ngNo_dictText'
         },
         {
           title: this.$t('不良原因名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'ngDesc'
         },
         {
           title: this.$t('处理建议编码'),
-          align: 'center',
+          align: "center",
           dataIndex: 'operNo'
         },
         {
           title: this.$t('处理建议名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'operDesc'
         },
         {
           title: this.$t('不合格描述'),
-          align: 'center',
+          align: "center",
           dataIndex: 'ngOperDesc'
         },
         {
           title: this.$t('状态'),
-          align: 'center',
+          align: "center",
           dataIndex: 'status'
         },
         {
           title: this.$t('创建人'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createBy_dictText'
         },
         {
           title: this.$t('创建日期'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createTime'
-        }
+        },
       ],
       url: {
-        list: '/ot/otLyTask/list',
-        delete: '/ot/otLyTask/delete',
-        deleteBatch: '/ot/otLyTask/deleteBatch',
-        exportXlsUrl: '/ot/otLyTask/exportXls',
-        importExcelUrl: 'ot/otLyTask/importExcel'
+        list: "/ot/otLyTask/list",
+        delete: "/ot/otLyTask/delete",
+        deleteBatch: "/ot/otLyTask/deleteBatch",
+        exportXlsUrl: "/ot/otLyTask/exportXls",
+        importExcelUrl: "ot/otLyTask/importExcel",
 
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     this.loadData()
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+    },
   },
   methods: {
     tabChange(active) {
@@ -503,16 +430,16 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未完成') {
             this.total1 = res.result.total
@@ -524,7 +451,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -541,7 +468,7 @@ export default {
     initDictConfig() {
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = [];
       fieldList.push({ type: 'string', value: 'taskNo', text: '任务单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'taskType', text: '任务类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'itemTaskNo', text: '子任务单号', dictCode: '' })
@@ -576,11 +503,11 @@ export default {
       this.superFieldList = fieldList
     },
     handleEdit: function (record) {
-      this.$refs.modalForm.edit(record)
-      this.$refs.modalForm.title = '编辑'
-      this.$refs.modalForm.disableSubmit = false
-      this.$refs.modalForm.getFlagInfo = true
-    }
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title = "编辑";
+      this.$refs.modalForm.disableSubmit = false;
+      this.$refs.modalForm.getFlagInfo = true;
+    },
   }
 }
 </script>

@@ -2,23 +2,23 @@
  * 该文件截取自 "ant-design-vue/es/_util/props-util.js" 文件，并对其做出特殊修改
  */
 function classNames() {
-  const classes = []
+  let classes = []
 
   for (let i = 0; i < arguments.length; i++) {
-    const arg = arguments[i]
+    let arg = arguments[i]
     if (!arg) continue
 
-    const argType = typeof arg
+    let argType = typeof arg
 
     if (argType === 'string' || argType === 'number') {
       classes.push(arg)
     } else if (Array.isArray(arg) && arg.length) {
-      const inner = classNames.apply(null, arg)
+      let inner = classNames.apply(null, arg)
       if (inner) {
         classes.push(inner)
       }
     } else if (argType === 'object') {
-      for (const key in arg) {
+      for (let key in arg) {
         if (arg.hasOwnProperty(key) && arg[key]) {
           classes.push(key)
         }
@@ -34,8 +34,9 @@ function camelize(str) {
   return str.replace(camelizeRE, (_, c) => (c ? c.toUpperCase() : ''))
 }
 
+
 function objectCamelize(obj) {
-  const res = {}
+  let res = {}
   Object.keys(obj).forEach(k => (res[camelize(k)] = obj[k]))
   return res
 }
@@ -87,6 +88,7 @@ export function getClass(ele) {
 }
 
 export function getStyle(ele, camel) {
+
   getClass(ele)
 
   let data = {}
@@ -110,3 +112,4 @@ export function getStyle(ele, camel) {
   }
   return { ...staticStyle, ...style }
 }
+

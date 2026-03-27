@@ -9,12 +9,12 @@
                 v-model="model.whNo"
                 dictCode="conf_wh,wh_name,wh_no"
                 :placeholder="$t('请选择默认仓库')">
-              </j-multi-select-tag>
+             </j-multi-select-tag>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('波次名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="bcName">
-              <a-input v-model="model.bcName" :placeholder="$t('请输入波次名称')" ></a-input>
+              <a-input v-model="model.bcName" :placeholder="$t('请输入波次名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -27,9 +27,9 @@
               <a-textarea v-model="model.remark1" rows="1" :placeholder="$t('请输入备注1')" />
             </a-form-model-item>
           </a-col>
-        </a-row>
+          </a-row>
         <a-row>
-          <div class="info-title">{{ $t('合并条件') }}</div>
+          <div class="info-title">{{$t('合并条件')}}</div>
           <a-col :span="span">
             <a-form-model-item :label="$t('相同仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="sameCangku">
               <j-dict-select-tag type="radio" v-model="model.sameCangku" dictCode="is_select" :placeholder="$t('请选择相同仓库')" />
@@ -111,7 +111,7 @@
           </a-col>
         </a-row>
         <a-row>
-          <div class="info-title">{{ $t('排除条件') }}</div>
+          <div class="info-title">{{$t('排除条件')}}</div>
           <a-col :span="span">
             <a-form-model-item :label="$t('无物流单号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="paichuWwldh">
               <j-dict-select-tag type="radio" v-model="model.paichuWwldh" dictCode="is_select" :placeholder="$t('请选择无物流单号')" />
@@ -151,13 +151,13 @@
                 code="conf_mat_stor_type_marked"
                 :multi="true"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
 
         </a-row>
         <a-row>
-          <div class="info-title">{{ $t('波次容量') }}</div>
+          <div class="info-title">{{$t('波次容量')}}</div>
           <a-col :span="span">
             <a-form-model-item :label="$t('一单一品订单数')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="rongliangDanpin">
               <a-input-number v-model="model.rongliangDanpin" :placeholder="$t('请输入一单一品订单数')" style="width: 100%" />
@@ -186,7 +186,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -195,92 +195,93 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 10 }
+          sm: { span: 10 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 13 }
+          sm: { span: 13},
         },
         labelCol1: {
           xs: { span: 24 },
-          sm: { span: 10 }
+          sm: { span: 10 },
         },
         wrapperCol1: {
           xs: { span: 24 },
-          sm: { span: 13 }
+          sm: { span: 13},
         },
-        span: 12,
+        span:12,
         confirmLoading: false,
         validatorRules: {
            whNo: [
-              { required: true, message: '请输入仓库代码!' }
+              { required: true, message: '请输入仓库代码!'},
               // { validator: (rule, value, callback) => validateDuplicateValue('conf_wave', 'wh_no', value, this.model.id, callback)},
            ],
            bcName: [
-              { required: true, message: '请输入波次名称!' }
+              { required: true, message: '请输入波次名称!'},
               // { validator: (rule, value, callback) => validateDuplicateValue('conf_wave', 'wh_no', value, this.model.id, callback)},
            ],
-           isSeckill: [{ required: true, message: ' ' }]
+           isSeckill:[{ required: true, message: ' '},]
         },
         url: {
-          add: '/wmsConfig/confWave/add',
-          edit: '/wmsConfig/confWave/edit',
-          queryById: '/wmsConfig/confWave/queryById'
+          add: "/wmsConfig/confWave/add",
+          edit: "/wmsConfig/confWave/edit",
+          queryById: "/wmsConfig/confWave/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok', res.result)
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok',res.result);
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
       },
-      popupCallback(value, row) {
-        this.model = Object.assign(this.model, row)
-     }
+      popupCallback(value,row){
+        this.model = Object.assign(this.model, row);
+     },
     }
   }
 </script>

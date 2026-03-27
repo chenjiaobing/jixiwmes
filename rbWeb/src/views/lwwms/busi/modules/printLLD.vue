@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class: { 'jee-hidden': disableSubmit } }"
@@ -82,7 +82,7 @@
 import moment from 'moment'
 
 export default {
-  name: 'PrintXSCKD',
+  name: 'printXSCKD',
   data() {
     return {
       title: '',
@@ -92,7 +92,7 @@ export default {
       infoDatas: [],
       totalNum: 0,
       date: '',
-      deliveryNum: 0
+      deliveryNum: 0,
     }
   },
   methods: {
@@ -122,11 +122,11 @@ export default {
     },
     handleCancel() {
       this.close()
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 #printContent {
   font-family: Microsoft YaHei;
   color: #000;

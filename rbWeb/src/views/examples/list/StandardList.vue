@@ -38,16 +38,16 @@
             <a slot="title">{{ item.title }}</a>
           </a-list-item-meta>
           <div slot="actions">
-            <a>{{ $t('编辑') }}</a>
+            <a>{{$t('编辑')}}</a>
           </div>
           <div slot="actions">
             <a-dropdown>
               <a-menu slot="overlay">
                 <a-menu-item>
-                  <a>{{ $t('编辑') }}</a>
+                  <a>{{$t('编辑')}}</a>
                 </a-menu-item>
                 <a-menu-item>
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-menu-item>
               </a-menu>
               <a>
@@ -148,7 +148,7 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .ant-avatar-lg {
   width: 48px;
   height: 48px;

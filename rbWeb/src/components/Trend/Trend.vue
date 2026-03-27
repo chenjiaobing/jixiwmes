@@ -12,7 +12,7 @@
 
 <script>
   export default {
-    name: 'Trend',
+    name: "Trend",
     props: {
       prefixCls: {
         type: String,
@@ -36,6 +36,6 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   @import "index";
 </style>

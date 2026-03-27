@@ -36,8 +36,8 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span class="table-page-search-submitButtons table-operator">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset">{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -47,8 +47,8 @@
 
     <!-- 操作按钮区域 begin -->
     <div class="table-operator">
-      <a-button type="primary" icon="plus" @click="handleAdd">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls2('计费规则主')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="plus" @click="handleAdd">{{$t('新增')}}</a-button>
+       <a-button type="primary" icon="download" @click="handleExportXls2('计费规则主')">{{$t('导出')}}</a-button>
 
       <a-upload
         name="file"
@@ -58,10 +58,10 @@
         :action="importExcelUrl2"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
-      <a-button type="primary" @click="openCopyModal">{{ $t('复制') }}</a-button>
-      <!-- <a-button type="primary" @click="changeMoney">{{$t('修改金额')}}</a-button>
+      <a-button type="primary" @click="openCopyModal">{{$t('复制')}}</a-button>
+<!-- <a-button type="primary" @click="changeMoney">{{$t('修改金额')}}</a-button>
       高级查询区域 -->
       <j-super-query
         :fieldList="superFieldList"
@@ -72,11 +72,11 @@
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            <span>{{ $t('删除') }}</span>
+            <span>{{$t('删除')}}</span>
           </a-menu-item>
         </a-menu>
         <a-button>
-          <span>{{ $t('批量操作') }}</span>
+          <span>{{$t('批量操作')}}</span>
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -87,15 +87,14 @@
     <div>
       <a-alert type="info" showIcon style="margin-bottom: 16px;">
         <template slot="message">
-          <span>{{ $t('已选择') }}</span>
+          <span>{{$t('已选择')}}</span>
           <a style="font-weight: 600;padding: 0 4px;">{{ selectedRowKeys.length }}</a>
-          <span>{{ $t('项') }}</span>
-          <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+          <span>{{$t('项')}}</span>
+          <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
         </template>
       </a-alert>
 
-      <e-table
-        headingCode="BmsCostRuleHList"
+      <e-table headingCode="BmsCostRuleHList"
         ref="table"
         size="middle"
         bordered
@@ -126,13 +125,13 @@
 
         <template slot="imgSlot" slot-scope="text">
           <div style="font-size: 12px;font-style: italic;">
-            <span v-if="!text">{{ $t('无图片') }}</span>
+            <span v-if="!text">{{$t('无图片')}}</span>
             <img v-else :src="getImgView(text)" alt style="max-width:80px;height:25px;" />
           </div>
         </template>
 
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             ghost
@@ -141,12 +140,12 @@
             size="small"
             @click="downloadFile(text)"
           >
-            <span>{{ $t('下载') }}</span>
+            <span>{{$t('下载')}}</span>
           </a-button>
         </template>
 
         <template slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">
@@ -160,7 +159,7 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <!-- <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
             <a>{{$t('删除')}}</a>
@@ -174,26 +173,26 @@
     <BmsCostRuleHListBatchModal ref="modalForm" @ok="modalFormOk" :type="type"/>
     <CopyModal ref="CopyModal" @ok="modalFormOk" />
     <j-modal
-      :maskClosable="false"
-      title="金额"
-      :width="300"
-      :open="visible"
-      switchFullscreen
-      @ok="handleOk2"
-      @cancel="handleCancel">
-      <div class="table-page-search-wrapper">
-        <a-form layout="inline">
-          <a-row :gutter="24">
-            <a-col :xl="24" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('金额')">
-                <a-input v-model="queryParam.costMin" :placeholder="$t('请输入金额')" />
-              </a-form-item>
-            </a-col>
-          </a-row>
-        </a-form>
-      </div>
+    :maskClosable="false"
+    title="金额"
+    :width="300"
+    :visible="visible"
+    switchFullscreen
+    @ok="handleOk2"
+    @cancel="handleCancel">
+    <div class="table-page-search-wrapper">
+      <a-form layout="inline">
+        <a-row :gutter="24">
+          <a-col :xl="24" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('金额')">
+              <a-input v-model="queryParam.costMin" :placeholder="$t('请输入金额')" />
+            </a-form-item>
+          </a-col>
+        </a-row>
+      </a-form>
+    </div>
 
-    </j-modal>
+  </j-modal>
   </a-card>
 </template>
 
@@ -203,7 +202,7 @@ import BmsCostRuleHListBatchModal from './modules/BmsCostRuleHListBatchModal'
 import BmsCostRuleISubTable from './subTables/BmsCostRuleISubTable'
 import CopyModal from './modules/CopyModal'
 import '@/assets/less/TableExpand.less'
-import { getAction, postAction, putAction, downFile } from '@/api/manage'
+import { getAction,postAction,putAction,downFile} from '@/api/manage'
 
 export default {
   name: 'BmsCostRuleHList',
@@ -215,7 +214,7 @@ export default {
   },
   data() {
     return {
-      visible: false,
+      visible:false,
       description: '计费规则主列表管理页面',
       // 表头
       columns: [
@@ -230,7 +229,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'left',
-          fixed: 'left',
+          fixed:'left',
           scopedSlots: { customRender: 'action' }
         },
         // {
@@ -345,11 +344,11 @@ export default {
         exportXlsUrl: '/bms/bmsCostRuleH/exportXls',
         importExcelUrl: '/bms/bmsCostRuleH/importExcel',
         importExcelUrl2: '/bms/bmsCostRuleH/importExcel2',
-        exportXlsUrl2: '/bms/bmsCostRuleH/exportXls2'
+        exportXlsUrl2:'/bms/bmsCostRuleH/exportXls2'
       },
       superFieldList: [],
-      type: 'sup',
-      disableMixinCreated: true
+      type:'sup',
+      disableMixinCreated:true
     }
   },
   created() {
@@ -358,87 +357,87 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     },
     importExcelUrl2() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl2
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl2
     }
   },
   methods: {
-    handleExportXls2(fileName) {
-      if (!fileName || typeof fileName !== 'string') {
-        fileName = '导出文件'
+    handleExportXls2(fileName){
+      if(!fileName || typeof fileName != "string"){
+        fileName = "导出文件"
       }
-      const myparam = {}
-      Object.assign(myparam, this.queryParam)
-      for (const mkey in myparam) {
-        if (myparam[mkey] != null && myparam[mkey] != '' && myparam[mkey].indexOf('*') == -1) {
-          if (this.isAddPoint) {
-            myparam[mkey] = '*' + myparam[mkey] + '*'
-          } else {
-            myparam[mkey] = myparam[mkey]
+      let myparam = {};
+      Object.assign(myparam,this.queryParam);
+      for(var mkey in myparam){
+        if(myparam[mkey]!=null && myparam[mkey]!='' && myparam[mkey].indexOf("*") == -1){
+          if (this.isAddPoint){
+            myparam[mkey] = '*'+myparam[mkey]+'*';
+          }else{
+            myparam[mkey] = myparam[mkey];
           }
         }
       }
 
-      const param = { ...myparam }
-      if (this.selectedRowKeys && this.selectedRowKeys.length > 0) {
-        param.selections = this.selectedRowKeys.join(',')
+      let param = {...myparam};
+      if(this.selectedRowKeys && this.selectedRowKeys.length>0){
+        param['selections'] = this.selectedRowKeys.join(",")
       }
-      console.log('导出参数', param)
-      downFile(this.url.exportXlsUrl2, param).then((data) => {
+      console.log("导出参数",param)
+      downFile(this.url.exportXlsUrl2,param).then((data)=>{
         if (!data) {
-          this.$message.warning('文件下载失败')
+          this.$message.warning("文件下载失败")
           return
         }
         if (typeof window.navigator.msSaveBlob !== 'undefined') {
-          window.navigator.msSaveBlob(new Blob([data], { type: 'application/vnd.ms-excel' }), fileName + '.xls')
-        } else {
-          const url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
-          const link = document.createElement('a')
+          window.navigator.msSaveBlob(new Blob([data],{type: 'application/vnd.ms-excel'}), fileName+'.xls')
+        }else{
+          let url = window.URL.createObjectURL(new Blob([data],{type: 'application/vnd.ms-excel'}))
+          let link = document.createElement('a')
           link.style.display = 'none'
           link.href = url
-          link.setAttribute('download', fileName + '.xls')
+          link.setAttribute('download', fileName+'.xls')
           document.body.appendChild(link)
           link.click()
-          document.body.removeChild(link) // 下载完成移除元素
-          window.URL.revokeObjectURL(url) // 释放掉blob对象
+          document.body.removeChild(link); //下载完成移除元素
+          window.URL.revokeObjectURL(url); //释放掉blob对象
         }
       })
     },
-    handleOk2() {
+    handleOk2(){
       this.queryParam.id = this.selectedRowKeys.join(',')
-      putAction('/bms/bmsCostRuleH/editbatch', this.queryParam).then(res => {
-        if (res.success) {
+      putAction('/bms/bmsCostRuleH/editbatch',this.queryParam).then(res=>{
+        if(res.success){
           this.handleCancel()
           this.loadData(1)
         }
       })
     },
-    handleCancel() {
+    handleCancel(){
       this.visible = false
       this.queryParam.costMin = ''
     },
-    changeMoney() {
-      const arr = Object.keys(this.queryParam)
-      if (arr.length != 0 || this.selectedRowKeys.length != 0) {
+    changeMoney(){
+      var arr = Object.keys(this.queryParam)
+      if(arr.length != 0 || this.selectedRowKeys.length != 0){
         this.visible = true
-      } else {
-        this.$message.error('请输入查询条件，或选择需要修改的项目')
+      }else{
+        this.$message.error("请输入查询条件，或选择需要修改的项目")
       }
     },
-    openCopyModal() {
-      this.$refs.CopyModal.open(this.type, '复制客户规则')
+    openCopyModal(){
+      this.$refs.CopyModal.open(this.type,'复制客户规则');
     },
     handleEdit: function (record) {
-      this.$refs.modalForm.edit(record, this.type)
-      this.$refs.modalForm.title = this.$t('编辑')
-      this.$refs.modalForm.disableSubmit = false
+      this.$refs.modalForm.edit(record,this.type);
+      this.$refs.modalForm.title = this.$t('编辑');
+      this.$refs.modalForm.disableSubmit = false;
     },
     handleAdd: function () {
-      this.$refs.modalForm.add(null, this.type)
-      this.$refs.modalForm.title = this.$t('新增')
-      this.$refs.modalForm.disableSubmit = false
+      this.$refs.modalForm.add(null,this.type);
+      this.$refs.modalForm.title = this.$t('新增');
+      this.$refs.modalForm.disableSubmit = false;
     },
     handleExpand(expanded, record) {
       this.expandedRowKeys = []
@@ -447,33 +446,34 @@ export default {
       }
     },
     loadData(arg) {
-      if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+      if(!this.url.list){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
-      this.loading = true
-      getAction(this.url.list, { ...params, costObjType: this.type }).then((res) => {
+      var params = this.getQueryParams();//查询条件
+      this.loading = true;
+      getAction(this.url.list, {...params,costObjType:this.type}).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'contNo', text: '合同编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'contName', text: '合同名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'costRuleNo', text: '规则编号', dictCode: '' })
@@ -505,6 +505,6 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

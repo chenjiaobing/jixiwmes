@@ -4,7 +4,7 @@
     <div class="table-page-search-wrapper">
       <a-form layout="inline" @keyup.enter.native="searchQuery">
         <a-row :gutter="24">
-          <a-col :xl="12" :lg="10" :md="12" :sm="24">
+            <a-col :xl="12" :lg="10" :md="12" :sm="24">
             <a-form-item :label="$t('时间')">
               <j-date
                 :placeholder="$t('请选择开始时间')"
@@ -25,12 +25,12 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商代码')">
-              <a-input v-model="queryParam.supplyNo" :placeholder="$t('请输入供应商代码')"/>
+            <a-input v-model="queryParam.supplyNo" :placeholder="$t('请输入供应商代码')"/>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-              <a-input v-model="queryParam.goodsNo" :placeholder="$t('请输入物料件号')"/>
+            <a-input v-model="queryParam.goodsNo" :placeholder="$t('请输入物料件号')"/>
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
@@ -42,13 +42,13 @@
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 <span>{{ toggleSearchStatus ? $t('收起') : $t('展开') }}</span>
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -62,7 +62,7 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button type="primary" v-has="'admin:sjbbnx'" icon="download" @click="handleExportXls3('数据报表逆向')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" v-has="'admin:sjbbnx'" icon="download" @click="handleExportXls3('数据报表逆向')">{{$t('导出')}}</a-button>
       <!-- 高级查询区域 -->
       <j-super-query
         :fieldList="superFieldList"
@@ -74,13 +74,12 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:rkTkClear'">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:rkTkClear'">{{$t('清空')}}</a>
       </div>
 
-      <a-table
-        headingCode=""
+      <a-table headingCode=""
         ref="table"
         size="middle"
         bordered
@@ -96,30 +95,29 @@
         @change="handleTableChange"
       >
         <span slot="query05" slot-scope="text, record">
-          <a @click="getBuyOrder(record,'!80')">{{ record.query05 }}</a>
+          <a @click="getBuyOrder(record,'!80')">{{record.query05}}</a>
         </span>
         <span slot="query06" slot-scope="text, record">
-          <a @click="getBuyOrder(record,'80')">{{ record.query06 }}</a>
+          <a @click="getBuyOrder(record,'80')">{{record.query06}}</a>
         </span>
-        <template slot="footer">
-          <a-table
-            headingCode=""
-            size="middle"
-            bordered
-            rowKey="index"
-            :scroll="{x:1910}"
-            :rowClassName="tableRowClass"
-            :dataSource="tj"
-            :loading="loading"
-            :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
-            class="footerTable"
-            :columns="columns"
-            :showHeader="false"
-            :pagination="false"
-          >
-          </a-table>
-        </template>
+      <template slot="footer">
+      <a-table headingCode=""
+        size="middle"
+        bordered
+        rowKey="index"
+        :scroll="{x:1910}"
+        :rowClassName="tableRowClass"
+        :dataSource="tj"
+        :loading="loading"
+        :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
+        class="footerTable"
+        :columns="columns"
+        :showHeader="false"
+        :pagination="false"
+      >
       </a-table>
+    </template>
+  </a-table>
     </div>
     <DataReportNixiangModal ref="modalForm2" @close="close()" @ok="modalFormOk" />
   </a-card>
@@ -130,12 +128,12 @@ import '@/assets/less/TableExpand.less'
 import { mixinDevice } from '@/utils/mixin'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import DataReportNixiangModal from './modules/DataReportNixiangModal'
-import { getAction } from '@/api/manage'
+import {  getAction } from '@/api/manage'
 import JDate from '../../../components/jeecg/JDate.vue'
 
   export default {
     name: 'DataReportNixiangList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
         JDate,
         DataReportNixiangModal
@@ -143,65 +141,65 @@ import JDate from '../../../components/jeecg/JDate.vue'
     data () {
       return {
         description: '任务-逆向数据报表管理页面',
-        isAddPoint: false,
-        dataSource: [],
+        isAddPoint:false,
+        dataSource:[],
         // 表头
         columns: [
           {
             title: this.$t('物料件号'),
-            align: 'center',
-            width: '120px',
+            align:"center",
+            width:'120px',
             dataIndex: 'query01',
-            ellipsis: true
+            ellipsis: true,
           },
           {
             title: this.$t('物料名称'),
-            align: 'center',
-            width: '120px',
+            align:"center",
+            width:'120px',
             dataIndex: 'query02',
             ellipsis: true
           },
           {
             title: this.$t('供应商代码'),
-            align: 'center',
-            width: '120px',
+            align:"center",
+            width:'120px',
             dataIndex: 'query03',
             ellipsis: true
           },
           {
             title: this.$t('供应商名称'),
-            align: 'center',
-            width: '120px',
+            align:"center",
+            width:'120px',
             dataIndex: 'query04',
             ellipsis: true
           },
           {
             title: this.$t('良品数量'),
-            align: 'center',
-            width: '120px',
+            align:"center",
+            width:'120px',
             dataIndex: 'query05',
             scopedSlots: { customRender: 'query05' }
           },
           {
             title: this.$t('不良品数量'),
-            align: 'center',
-            width: '120px',
+            align:"center",
+            width:'120px',
             dataIndex: 'query06',
             scopedSlots: { customRender: 'query06' }
           },
           {
             title: this.$t('总数量'),
-            align: 'center',
-            width: '120px',
+            align:"center",
+            width:'120px',
             dataIndex: 'query07'
-          }
+          },
           ],
         url: {
-          list: '/base/reportapi/shujulist',
+          list: "/base/reportapi/shujulist",
           exportXlsUrl: '/base/reportapi/shujuExport'
         },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -217,17 +215,10 @@ import JDate from '../../../components/jeecg/JDate.vue'
         sum5 = sum5 + (item.query05) * 1
         sum6 = sum6 + (item.query06) * 1
         sum7 = sum7 + (item.query07) * 1
-      })
-      return [{
- query01: this.$t('合计'),
-query02: '/',
-query03: '/',
-query04: '/',
-      query05: sum5.toFixed(2),
-query06: sum6,
-query07: sum7.toFixed(2)
-}]
-    }
+      });
+      return [{ query01: this.$t('合计'), query02: '/' ,query03:'/',query04:'/',
+      query05:sum5.toFixed(2),query06:sum6,query07:sum7.toFixed(2)}];
+    },
   },
   mounted () {
     const dom = this.$refs.table.$el.querySelectorAll('.ant-table-body')[0]
@@ -242,20 +233,22 @@ query07: sum7.toFixed(2)
       )
 },
   methods: {
-    init() {
+    init(){
     },
-    getBuyOrder(record, tarType) {
+    getBuyOrder(record,tarType) {
+
       this.$refs.modalForm2.startTime = this.queryParam.startTime
       this.$refs.modalForm2.endTime = this.queryParam.endTime
       this.$refs.modalForm2.tarType = tarType
       this.$refs.modalForm2.list(record)
       this.$refs.modalForm2.title = '移库详情'
       this.$refs.modalForm2.disableSubmit = false
+
     },
-    tableRowClass() {
-        return 'rowClass'
+    tableRowClass(){
+        return "rowClass";
      },
-    initDictConfig() {}
+    initDictConfig() {},
   }
 }
 </script>

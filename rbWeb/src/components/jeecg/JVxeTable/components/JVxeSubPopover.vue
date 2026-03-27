@@ -1,5 +1,5 @@
 <template>
-  <a-popover :open="visible" placement="bottom" overlayClassName="j-vxe-popover-overlay" :overlayStyle="overlayStyle">
+  <a-popover :visible="visible" placement="bottom" overlayClassName="j-vxe-popover-overlay" :overlayStyle="overlayStyle">
     <div class="j-vxe-popover-title" slot="title">
       <div>子表</div>
       <div class="j-vxe-popover-title-close" @click="close">
@@ -33,7 +33,7 @@
         overlayStyle: {
           width: null,
           zIndex: 100
-        }
+        },
       }
     },
     created() {
@@ -55,7 +55,7 @@
           return
         }
 
-        const { row, column, $table, $event: { target } } = event
+        let {row, column, $table, $event: {target}} = event
         this.row = cloneObject(row)
         this.column = column
 
@@ -74,11 +74,11 @@
         if (className.includes('vxe-radio--icon') || className.includes('vxe-cell--radio')) {
           return
         }
-        const table = $table.$el
-        const tr = getParentNodeByTagName(target, 'tr')
+        let table = $table.$el
+        let tr = getParentNodeByTagName(target, 'tr')
         if (table && tr) {
-          const clientWidth = table.clientWidth
-          const clientHeight = tr.clientHeight
+          let clientWidth = table.clientWidth
+          let clientHeight = tr.clientHeight
           this.$refs.div.style.width = clientWidth + 'px'
           this.$refs.div.style.height = clientHeight + 'px'
           this.overlayStyle.width = Number.parseInt((clientWidth - clientWidth * 0.04)) + 'px'
@@ -88,7 +88,7 @@
             offset: [0, 0],
             overflow: {
               alwaysByViewport: true
-            }
+            },
           })
           this.$nextTick(() => {
             this.visible = true
@@ -97,8 +97,8 @@
             })
           })
         } else {
-          const num = ++level
-          console.warn('【JVxeSubPopover】table or tr 获取失败，正在进行第 ' + num + '次重试', { event, table, tr })
+          let num = ++level
+          console.warn('【JVxeSubPopover】table or tr 获取失败，正在进行第 ' + num + '次重试', {event, table, tr})
           window.setTimeout(() => this.open(event, num), 100)
         }
       },
@@ -111,8 +111,8 @@
       reopen(event) {
         this.close()
         this.open(event)
-      }
-    }
+      },
+    },
   }
 </script>
 <style scoped lang="less">

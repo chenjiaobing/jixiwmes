@@ -5,7 +5,7 @@ import { getEnhancedMixins, JVXERenderType, replaceProps } from '@/components/je
 // noinspection JSUnusedLocalSymbols
 export default {
   inject: {
-    getParentContainer: { default: () => (node) => node.parentNode }
+    getParentContainer: {default: () => ((node) => node.parentNode)},
   },
   props: {
     value: PropTypes.any,
@@ -16,11 +16,11 @@ export default {
     // 渲染选项
     renderOptions: PropTypes.object,
     // 渲染类型
-    renderType: PropTypes.string.def('default')
+    renderType: PropTypes.string.def('default'),
   },
   data() {
     return {
-      innerValue: null
+      innerValue: null,
     }
   },
   computed: {
@@ -43,12 +43,12 @@ export default {
       return this.params.columnIndex
     },
     cellProps() {
-      const { originColumn: col, renderOptions } = this
+      let {originColumn: col, renderOptions} = this
 
-      const props = {}
+      let props = {}
 
       // 输入占位符
-      props.placeholder = replaceProps(col, col.placeholder)
+      props['placeholder'] = replaceProps(col, col.placeholder)
 
       // 解析props
       if (typeof col.props === 'object') {
@@ -58,7 +58,7 @@ export default {
       }
 
       // 判断是否是禁用的列
-      props.disabled = (typeof col.disabled === 'boolean' ? col.disabled : props.disabled)
+      props['disabled'] = (typeof col['disabled'] === 'boolean' ? col['disabled'] : props['disabled'])
 
       // TODO 判断是否是禁用的行
       // if (props['disabled'] !== true) {
@@ -67,11 +67,11 @@ export default {
 
       // 判断是否禁用所有组件
       if (renderOptions.disabled === true) {
-        props.disabled = true
+        props['disabled'] = true
       }
 
       return props
-    }
+    },
   },
   watch: {
     $type: {
@@ -79,7 +79,7 @@ export default {
       handler($type) {
         this.enhanced = getEnhancedMixins($type)
         this.listeners = getListeners.call(this)
-      }
+      },
     },
     value: {
       immediate: true,
@@ -87,8 +87,8 @@ export default {
         let value = val
 
         // 验证值格式
-        const originValue = this.row[this.column.property]
-        const getValue = this.enhanced.getValue.call(this, originValue)
+        let originValue = this.row[this.column.property]
+        let getValue = this.enhanced.getValue.call(this, originValue)
         if (originValue !== getValue) {
           // 值格式不正确，重新赋值
           value = getValue
@@ -101,8 +101,8 @@ export default {
         if (this.renderType === JVXERenderType.spaner && this.enhanced.translate.enabled) {
           this.innerValue = this.enhanced.translate.handler.call(this, value)
         }
-      }
-    }
+      },
+    },
   },
   created() {
   },
@@ -110,8 +110,8 @@ export default {
 
     /** 通用处理change事件 */
     handleChangeCommon(value) {
-      const handle = this.enhanced.getValue.call(this, value)
-      this.trigger('change', { value: handle })
+      let handle = this.enhanced.getValue.call(this, value)
+      this.trigger('change', {value: handle})
       // 触发valueChange事件
       this.parentTrigger('valueChange', {
         type: this.$type,
@@ -119,12 +119,12 @@ export default {
         oldValue: this.value,
         col: this.originColumn,
         rowIndex: this.params.rowIndex,
-        columnIndex: this.params.columnIndex
+        columnIndex: this.params.columnIndex,
       })
     },
     /** 通用处理blur事件 */
     handleBlurCommon(value) {
-      this.trigger('blur', { value })
+      this.trigger('blur', {value})
     },
 
     /**
@@ -134,7 +134,7 @@ export default {
      * @param args 其他附带参数
      */
     trigger(name, event, args = []) {
-      const listener = this.listeners[name]
+      let listener = this.listeners[name]
       if (typeof listener === 'function') {
         if (typeof event === 'object') {
           event = this.packageEvent(name, event)
@@ -149,8 +149,8 @@ export default {
     packageEvent(name, event = {}) {
       event.row = this.row
       event.column = this.column
-      // online增强参数兼容
-      event.column.key = this.column.property
+      //online增强参数兼容
+      event.column['key'] = this.column['property']
       event.cellTarget = this
       if (!event.type) {
         event.type = name
@@ -163,7 +163,7 @@ export default {
         event.validate = true
       }
       return event
-    }
+    },
 
   },
   model: {
@@ -181,20 +181,20 @@ export default {
     // 注册参数（详见：https://xuliangzhan_admin.gitee.io/vxe-table/#/table/renderer/edit）
     installOptions: {
       // 自动聚焦的 class 类名
-      autofocus: ''
+      autofocus: '',
     },
     // 事件拦截器（用于兼容）
     interceptor: {
       // 已实现：event.clearActived
       // 说明：比如点击了某个组件的弹出层面板之后，此时被激活单元格不应该被自动关闭，通过返回 false 可以阻止默认的行为。
-      'event.clearActived'(params, event, target) {
+      ['event.clearActived'](params, event, target) {
         return true
       },
       // 自定义：event.clearActived.className
       // 说明：比原生的多了一个参数：className，用于判断点击的元素的样式名（递归到顶层）
-      'event.clearActived.className'(params, event, target) {
+      ['event.clearActived.className'](params, event, target) {
         return true
-      }
+      },
     },
     // 【功能开关】
     switches: {
@@ -202,7 +202,7 @@ export default {
       // 如果设为true，则表头上方会出现一个可编辑的图标
       editRender: true,
       // false = 组件触发后可视）；true = 组件一直可视
-      visible: false
+      visible: false,
     },
     // 【切面增强】切面事件处理，一般在某些方法执行后同步执行
     aopEvents: {
@@ -211,7 +211,7 @@ export default {
       },
       // 单元格编辑状态下被关闭时会触发该事件
       editClosed() {
-      }
+      },
     },
     // 【翻译增强】可以实现例如select组件保存的value，但是span模式下需要显示成text
     translate: {
@@ -224,10 +224,10 @@ export default {
        * @param value 需要翻译的值
        * @returns{*} 返回翻译后的数据
        */
-      handler(value) {
+      handler(value,) {
         // 默认翻译方法
         return filterDictText(this.column.own.options, value)
-      }
+      },
     },
     /**
      * 【获取值增强】组件抛出的值
@@ -260,14 +260,14 @@ export default {
      *
      * @returns 返回新值
      */
-    createValue({ row, column, $table, renderOptions, params }) {
+    createValue({row, column, $table, renderOptions, params}) {
       return column.own.defaultValue
-    }
+    },
   }
 }
 
 function getListeners() {
-  const listeners = Object.assign({}, (this.renderOptions.listeners || {}))
+  let listeners = Object.assign({}, (this.renderOptions.listeners || {}))
   if (!listeners.change) {
     listeners.change = async (event) => {
       vModel.call(this, event.value)
@@ -290,9 +290,9 @@ export function vModel(value, row, property) {
 }
 
 /** 模拟触发事件 */
-export function dispatchEvent({ cell, $event }, className, handler) {
+export function dispatchEvent({cell, $event}, className, handler) {
   window.setTimeout(() => {
-    const element = cell.getElementsByClassName(className)
+    let element = cell.getElementsByClassName(className)
     if (element && element.length > 0) {
       if (typeof handler === 'function') {
         handler(element[0])

@@ -16,22 +16,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -48,7 +48,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -62,77 +62,77 @@
           {
             title: this.$t('加工编号'),
             align: 'center',
-            dataIndex: 'workNo'
+            dataIndex: 'workNo',
           },
           {
             title: this.$t('工序名称'),
             align: 'center',
-            dataIndex: 'workSeqName'
+            dataIndex: 'workSeqName',
           },
           {
             title: this.$t('开始操作类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'workBeginType'
           },
           {
             title: this.$t('结束操作类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'workEndType'
           },
           {
             title: this.$t('机台编号'),
             align: 'center',
-            dataIndex: 'macNo'
+            dataIndex: 'macNo',
           },
           {
             title: this.$t('机器储位'),
             align: 'center',
-            dataIndex: 'macBin'
+            dataIndex: 'macBin',
           },
           {
             title: this.$t('开始操作时间'),
             align: 'center',
-            dataIndex: 'workBeginTime'
+            dataIndex: 'workBeginTime',
           },
           {
             title: this.$t('结束操作时间'),
             align: 'center',
-            dataIndex: 'workEndTime'
+            dataIndex: 'workEndTime',
           },
           {
             title: this.$t('操作人'),
             align: 'center',
-            dataIndex: 'workUserName'
+            dataIndex: 'workUserName',
           },
           {
             title: this.$t('良品数量'),
             align: 'center',
-            dataIndex: 'query19'
+            dataIndex: 'query19',
           },
           {
             title: this.$t('不良品数量'),
             align: 'center',
-            dataIndex: 'query20'
+            dataIndex: 'query20',
           },
           {
             title: this.$t('预留项目1'),
             align: 'center',
-            dataIndex: 'query11'
+            dataIndex: 'query11',
           },
           {
             title: this.$t('预留项目2'),
             align: 'center',
-            dataIndex: 'query12'
+            dataIndex: 'query12',
           },
           {
             title: this.$t('预留项目3'),
             align: 'center',
-            dataIndex: 'query13'
-          }
+            dataIndex: 'query13',
+          },
         ],
         url: {
-          listByMainId: '/busi/busiWork/queryBusiWorkLogInfoByMainId'
-        }
+          listByMainId: '/busi/busiWork/queryBusiWorkLogInfoByMainId',
+        },
       }
     },
     watch: {
@@ -159,9 +159,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

@@ -44,13 +44,13 @@
                 style="left: 10px"
                 @click="searchQuery"
                 icon="search"
-              >{{ $t('查询') }}</a-button>
+              >{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px;left: 10px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </a-col>
           </span>
           <span style="float: right;overflow: hidden;" class="table-page-search-submitButtons">
@@ -76,17 +76,17 @@
     >
       <a-table-column title="#" width="50" fixed="left" key="a">
         <template slot-scope="t,r,i">
-          <span>{{ i+1 }}</span>
+          <span>{{i+1}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('流程名称')" data-index="name" :width="200" align="center" fixed="left">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('流程标识')" data-index="processKey" :width="200" align="center">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column
@@ -98,7 +98,7 @@
         :sorter="(a, b) => a.version - b.version"
       >
         <template slot-scope="t,r,i">
-          <span>v.{{ t }}</span>
+          <span>v.{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column
@@ -111,12 +111,12 @@
         @filter="filter_categoryId"
       >
         <template slot-scope="t,r,i">
-          <span>{{ filterDictText(dictOptions, t) }}</span>
+          <span>{{filterDictText(dictOptions, t)}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('流程图片')" data-index="diagramName" :width="200" align="center">
         <template slot-scope="t,r,i">
-          <span @click="showResource(r)" style="color: blue;cursor: pointer;">{{ t }}</span>
+          <span @click="showResource(r)" style="color: blue;cursor: pointer;">{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('表单路由')" data-index="routeName" :width="200" align="center">
@@ -124,13 +124,13 @@
           <span
             @click="viewForm(t)"
             style="color: blue;cursor: pointer;"
-          >{{ getFormComponent(t).text }}</span>
+          >{{getFormComponent(t).text}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('状态')" data-index="status" :width="200" align="center">
         <template slot-scope="t,r,i">
-          <span v-if="t==1" style="color: #00A0E9;">{{ $t('已启用') }}</span>
-          <span v-if="t!=1" style="color: #999;">{{ $t('未启用') }}</span>
+          <span v-if="t==1" style="color: #00A0E9;">{{$t('已启用')}}</span>
+          <span v-if="t!=1" style="color: #999;">{{$t('未启用')}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('备注说明')" data-index="description" :width="200" align="center">
@@ -140,12 +140,12 @@
       </a-table-column>
       <a-table-column :title="$t('部署时间')" data-index="createTime" :width="200" align="center">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('更新时间')" data-index="updateTime" :width="200" align="center">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('操作')" data-index align="center" :width="250" fixed="right">
@@ -155,21 +155,21 @@
             v-if="r.status!=1"
             @click="editStatus(1,r)"
             style="color: rgb(144,96,255);"
-          >{{ $t('启用') }}</a>
+          >{{$t('启用')}}</a>
           <a
             href="javascript:void(0);"
             v-if="r.status==1"
             @click="editStatus(0,r)"
             style="color: #cb892d"
-          >{{ $t('禁用') }}</a>
+          >{{$t('禁用')}}</a>
           <a-divider type="vertical" />
-          <a href="javascript:void(0);" @click="getNodeData(r)">{{ $t('节点设置') }}</a>
+          <a href="javascript:void(0);" @click="getNodeData(r)">{{$t('节点设置')}}</a>
           <a-divider type="vertical" />
-          <a href="javascript:void(0);" @click="convertToModel(r)">{{ $t('转为模型') }}</a>
+          <a href="javascript:void(0);" @click="convertToModel(r)">{{$t('转为模型')}}</a>
           <br />
-          <a href="javascript:void(0);" @click="edit(r)">{{ $t('编辑') }}</a>
+          <a href="javascript:void(0);" @click="edit(r)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
-          <a href="javascript:void(0);" style="color: red;" @click="remove(r)">{{ $t('删除') }}</a>
+          <a href="javascript:void(0);" style="color: red;" @click="remove(r)">{{$t('删除')}}</a>
         </template>
       </a-table-column>
     </a-table>
@@ -179,7 +179,7 @@
       width="900px"
       :confirmLoading="confirmLoading"
       :title="$t('编辑流程')"
-      :open="editObj.visible"
+      :visible="editObj.visible"
       @ok="editObjOk"
       @cancel="editObj.visible = false"
     >
@@ -208,16 +208,16 @@
             :trigger-change="true"
             v-decorator="[ 'routeName', {initialValue:editObj.routeName, rules: [{ required: true, message: '不能为空' }] },]"
           >
-            <a-select-option value>{{ $t('请选择') }}</a-select-option>
+            <a-select-option value>{{$t('请选择')}}</a-select-option>
             <a-select-option
               v-for="(item, i) in allFormComponent"
               :key="item.routeName"
               :value="item.routeName"
             >
-              <span style="display: inline-block;width: 100%" :title=" item.text">{{ item.text }}</span>
+              <span style="display: inline-block;width: 100%" :title=" item.text">{{ item.text}}</span>
             </a-select-option>
           </a-select>
-          <a href="javascrip:void(0)" @click="viewForm()">{{ $t('预览表单') }}</a>
+          <a href="javascrip:void(0)" @click="viewForm()">{{$t('预览表单')}}</a>
         </a-form-item>
 
         <!--        <a-form-item :label-col="labelCol" :wrapper-col=":wrapperCol"$t(' label')="关联打印报表" >
@@ -259,7 +259,7 @@
       width="900px"
       :maskClosable="false"
       :confirmLoading="confirmLoading"
-      :open="showProcessNodeEdit"
+      :visible="showProcessNodeEdit"
       :footer="null"
       @cancel="closeNode"
     >
@@ -283,10 +283,10 @@
           <span></span>
           <a-form :form="nodeForm" v-if="showProcessNodeEdit">
             <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('节点名称')">
-              <span class="nodespan">{{ editNode.title }}</span>
+              <span class="nodespan">{{editNode.title}}</span>
             </a-form-item>
             <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('节点类型')">
-              <span class="nodespan">{{ dictNodeType[editNode.type] }}</span>
+              <span class="nodespan">{{dictNodeType[editNode.type]}}</span>
             </a-form-item>
             <a-alert type="info" :message="$t('每个节点设置，如有修改都请保存一次，跳转节点后数据不会自动保存！')" banner />
             <br />
@@ -298,18 +298,18 @@
             >
               <a-checkbox-group @change="spryType" v-model="spryTypes">
                 <!-- 0角色 1用户 2部门 3发起人 4发起人的部门负责人-->
-                <a-checkbox value="0">{{ $t('根据角色选择') }}</a-checkbox>
-                <a-checkbox value="1">{{ $t('直接选择人员') }}</a-checkbox>
-                <a-checkbox value="2">{{ $t('部门') }}</a-checkbox>
-                <a-checkbox value="5">{{ $t('部门负责人') }}</a-checkbox>
+                <a-checkbox value="0">{{$t('根据角色选择')}}</a-checkbox>
+                <a-checkbox value="1">{{$t('直接选择人员')}}</a-checkbox>
+                <a-checkbox value="2">{{$t('部门')}}</a-checkbox>
+                <a-checkbox value="5">{{$t('部门负责人')}}</a-checkbox>
                 <a-checkbox value="3">
-                  {{ $t('发起人') }}
+                  {{$t('发起人')}}
                   <a-tooltip placement="topLeft" title="自动获取发起人">
                     <a-icon type="exclamation-circle" />
                   </a-tooltip>
                 </a-checkbox>
                 <a-checkbox value="4">
-                  {{ $t('发起人的部门负责人') }}
+                  {{$t('发起人的部门负责人')}}
                   <a-tooltip
                     placement="topLeft"
                     title="自动获取发起人所在部门的负责人，即其上级领导。（如果其本身就是部门负责人，则指向发起人自己。）"
@@ -318,7 +318,7 @@
                   </a-tooltip>
                 </a-checkbox>
                 <a-checkbox value="6">
-                  {{ $t('表单变量') }}
+                  {{$t('表单变量')}}
                   <a-tooltip
                     placement="topLeft"
                     title="填写与表单中相对应的变量，role:角色，user:人员：dept:部门：deptManage:部门负责人; 例如：variable:role,variable2:user;"
@@ -377,9 +377,9 @@
                 type="primary"
                 html-type="submit"
                 :disabled="editNode.type==0||editNode.type==2||confirmLoading"
-              >{{ $t('提交并保存') }}</a-button>
+              >{{$t('提交并保存')}}</a-button>
 
-              <a-button @click="closeNode" style="margin-left: 10px">{{ $t('关闭') }}</a-button>
+              <a-button @click="closeNode" style="margin-left: 10px">{{$t('关闭')}}</a-button>
             </a-form-item>
           </a-form>
         </a-col>
@@ -389,7 +389,7 @@
     <a-modal
       :title="viewTitle"
       width="90%"
-      :open="viewImage"
+      :visible="viewImage"
       :footer="null"
       @cancel="viewImage = false"
     >
@@ -444,7 +444,7 @@ export default {
       viewImage: false,
       viewTitle: '',
       diagramUrl: '',
-      /* 编辑流程 */
+      /*编辑流程*/
       editObj: {
         visible: false
       },
@@ -475,9 +475,9 @@ export default {
       editNode: {},
       showProcessNodeEdit: false,
       dictNodeType: {
-        0: '开始节点',
-        1: '审批节点',
-        2: '结束节点'
+        '0': '开始节点',
+        '1': '审批节点',
+        '2': '结束节点'
       },
       spryTypes: [],
       url: {
@@ -491,7 +491,7 @@ export default {
         editNodeUser: '/activiti_process/editNodeUser'
       },
       spry: {
-        // 选中的用户
+        //选中的用户
         userIds: '',
         roleIds: '',
         departmentIds: '',
@@ -511,14 +511,14 @@ export default {
     }
   },
   computed: {
-    // 可行性测试，根据文件路径动态加载组件
+    //可行性测试，根据文件路径动态加载组件
     LcDict: function() {
-      const myComponent = () => import('@/components/dict/JDictSelectTag')
+      var myComponent = () => import(`@/components/dict/JDictSelectTag`)
       return myComponent
     }
   },
   methods: {
-    /* initReportList(){
+    /*initReportList(){
         // 加载reportList
         getAction('/report/reportModel/all',{}).then(res=>{
           if(res.success){
@@ -527,12 +527,12 @@ export default {
         }).catch(()=>{
           console.log("字典加载失败");
         });
-      }, */
+      },*/
     initDictConfig() {
-      // 初始化字典 - 流程分类
+      //初始化字典 - 流程分类
       initDictOptions('bpm_process_type').then(res => {
         if (res.success) {
-          const lcTypes = []
+          var lcTypes = []
           this.dictOptions = res.result || []
           for (const dict of this.dictOptions) {
             lcTypes.push({ text: dict.text, value: dict.value })
@@ -544,7 +544,7 @@ export default {
     },
     filterDictText(dictOptions, text) {
       if (dictOptions instanceof Array) {
-        for (const dictItem of dictOptions) {
+        for (let dictItem of dictOptions) {
           if (text === dictItem.value) {
             return dictItem.text
           }
@@ -555,37 +555,37 @@ export default {
     closeNode() {
       ;(this.showProcessNodeEdit = false), (this.current = 0), (this.spryTypes = []), (this.spry = {})
     },
-    /* 编辑流程节点 */
+    /*编辑流程节点*/
 
     change_steps(node, index) {
       this.spryTypes = []
       console.log('onChange:', node)
       this.current = index
       this.editNode = node
-      /* 0角色 1用户 2部门 3发起人 4发起人的部门负责人 5部门的部门负责人 */
+      /* 0角色 1用户 2部门 3发起人 4发起人的部门负责人 5部门的部门负责人*/
       this.spry.chooseDepHeader = node.chooseDepHeader || false
       if (this.spry.chooseDepHeader) this.spryTypes.push('4')
       this.spry.chooseSponsor = node.chooseSponsor || false
       if (this.spry.chooseSponsor) this.spryTypes.push('3')
-      const userIds = []
+      var userIds = []
       for (const user of node.users || []) {
         userIds.push(user.username)
       }
       this.spry.userIds = userIds.join(',')
       if (userIds.length > 0) this.spryTypes.push('1')
-      const roleIds = []
+      var roleIds = []
       for (const role of node.roles || []) {
         roleIds.push(role.roleCode)
       }
       this.spry.roleIds = roleIds.join(',')
       if (roleIds.length > 0) this.spryTypes.push('0')
-      const departmentIds = []
+      var departmentIds = []
       for (const department of node.departments || []) {
         departmentIds.push(department.id)
       }
       this.spry.departmentIds = departmentIds.join(',')
       if (departmentIds.length > 0) this.spryTypes.push('2')
-      const departmentManageIds = []
+      var departmentManageIds = []
       for (const departmentManage of node.departmentManages || []) {
         departmentManageIds.push(departmentManage.id)
       }
@@ -597,22 +597,22 @@ export default {
       if (this.spry.formVariables) this.spryTypes.push('6')
     },
     spryType(types) {
-      /* 0角色 1用户 2部门 3发起人 4发起人的部门负责人 5部门负责人 */
+      /* 0角色 1用户 2部门 3发起人 4发起人的部门负责人 5部门负责人*/
       // this.spryTypes = types;
       if (this.spryTypes.indexOf('0') == -1) this.spry.roleIds = ''
       if (this.spryTypes.indexOf('1') == -1) this.spry.userIds = ''
       if (this.spryTypes.indexOf('2') == -1) this.spry.departmentIds = ''
       if (this.spryTypes.indexOf('5') == -1) this.spry.departmentManageIds = ''
       if (this.spryTypes.indexOf('6') == -1) this.spry.formVariable = ''
-      // 是否选中发起人
+      //是否选中发起人
       this.spry.chooseSponsor = this.spryTypes.indexOf('3') > -1
-      // 是否选中发起人的部门领导
+      //是否选中发起人的部门领导
       this.spry.chooseDepHeader = this.spryTypes.indexOf('4') > -1
 
       console.log('this.spry', this.spry)
     },
     sprySubmit() {
-      const _this = this
+      var _this = this
       if (this.spryTypes.length == 0) {
         _this.$message.error('必须选择审批人！')
         return
@@ -624,7 +624,7 @@ export default {
         .then(res => {
           if (res.success) {
             _this.$message.success(this.$t('操作成功'))
-            /* 保存成功后回显数据 */
+            /*保存成功后回显数据*/
             _this.getNodeData(_this.updateRow)
           } else {
             _this.$message.error(res.message)
@@ -632,9 +632,9 @@ export default {
         })
         .finally(() => (_this.confirmLoading = false))
     },
-    /* 节点设置 */
+    /*节点设置*/
     getNodeData(row) {
-      const _this = this
+      let _this = this
       _this.updateRow = row
       _this
         .postFormAction(_this.url.getProcessNode, {
@@ -655,16 +655,16 @@ export default {
           }
         })
     },
-    /* 编辑流程信息 */
+    /*编辑流程信息*/
     edit(row) {
       this.editObj = Object.assign(this.editObj, row)
       this.editObj.visible = true
     },
     editObjOk() {
-      const _this = this
+      var _this = this
       this.editForm.validateFields((err, values) => {
         if (!err) {
-          const formData = Object.assign(this.editObj, values)
+          let formData = Object.assign(this.editObj, values)
           console.log('formData', formData)
           this.confirmLoading = true
           this.postFormAction(this.url.updateInfo, formData)
@@ -683,9 +683,9 @@ export default {
     },
     change_routeName() {
       this.$nextTick(() => {
-        const routeName = this.editForm.getFieldValue('routeName')
+        let routeName = this.editForm.getFieldValue('routeName')
         console.log('routeName', routeName)
-        const route = this.getFormComponent(routeName)
+        var route = this.getFormComponent(routeName)
         this.editObj.businessTable = route.businessTable
         this.editObj.routeName = route.routeName
         console.log('this.editObj', this.editObj)
@@ -697,14 +697,14 @@ export default {
         this.$message.warning('请先选择表单！')
         return
       }
-      const formComponent = this.getFormComponent(routeName)
+      let formComponent = this.getFormComponent(routeName)
       console.log(formComponent)
       this.lcModa.formComponent = formComponent.component
       this.lcModa.title = '流程表单预览：' + formComponent.text
       this.lcModa.visible = true
     },
     convertToModel(row) {
-      const that = this
+      let that = this
       this.$confirm({
         title: this.$t('确认转化'),
         content: this.$t('您确认要转化流程') + this.$t(row.name) + this.$t('为模型?'),
@@ -723,7 +723,7 @@ export default {
       })
     },
     remove(row) {
-      const _this = this
+      var _this = this
       _this.$confirm({
         title: this.$t('确认删除'),
         content: this.$t('您确认要删除流程') + row.name + ' ?',
@@ -741,7 +741,7 @@ export default {
       })
     },
     editStatus(status, row) {
-      const _this = this
+      var _this = this
       let operation = ''
       if (status == 0) {
         operation = '不启用'
@@ -750,10 +750,10 @@ export default {
       }
       this.$confirm({
         title: this.$t('确认' + operation + '?'),
-        content: this.$t(`您确认要${operation}流程`) + this.$t(`${row.name}`) + '?',
+        content: this.$t(`您确认要${operation}流程`)+this.$t(`${row.name}`)+'?',
         onOk() {
-          const params = {
-            status,
+          let params = {
+            status: status,
             id: row.id
           }
           _this.postFormAction(_this.url.updateStatus, params).then(res => {
@@ -768,13 +768,13 @@ export default {
         onCancel() {}
       })
     },
-    /* 查看流程图片 */
+    /*查看流程图片*/
     showResource(row) {
       this.viewTitle = '流程图片预览(' + row.diagramName + ')'
-      this.diagramUrl = `${window._CONFIG.domianURL}${this.url.img}?id=${row.id}`
+      this.diagramUrl = `${window._CONFIG['domianURL']}${this.url.img}?id=${row.id}`
       this.viewImage = true
     },
-    /* 删除模型 */
+    /*删除模型*/
     deletelc(y, row) {
       console.log(y, row)
       if (y) {
@@ -789,20 +789,20 @@ export default {
       }
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       console.log(pagination, filters, sorter)
-      /* if (Object.keys(filters).length>0&&this.dataList.length>0){
+      /*if (Object.keys(filters).length>0&&this.dataList.length>0){
           for (const filterField in filters) {
             let fiterVals = filters[filterField]||[];
 
           }
-        } */
+        }*/
       // this.loadData();
     },
     loadData(arg) {
@@ -810,15 +810,15 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          const records = res.result || []
+          let records = res.result || []
           this.dataSource = records
           this.dataList = records
           this.ipagination.total = records.length
@@ -830,16 +830,16 @@ export default {
       })
     },
     getQueryParams() {
-      const param = Object.assign({}, this.queryParam, this.isorter)
+      var param = Object.assign({}, this.queryParam, this.isorter)
       delete param.createTimeRange // 时间参数不传递后台
       return filterObj(param)
     },
 
     // 重置
     searchReset() {
-      const that = this
-      const logType = that.queryParam.logType
-      that.queryParam = {} // 清空查询区域参数
+      var that = this
+      var logType = that.queryParam.logType
+      that.queryParam = {} //清空查询区域参数
       that.queryParam.logType = logType
       that.loadData(this.ipagination.current)
     },

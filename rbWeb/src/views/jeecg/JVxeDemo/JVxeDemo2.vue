@@ -14,7 +14,7 @@
     @pageChange="handlePageChange"
   >
 
-    <template #toolbarSuffix>
+    <template v-slot:toolbarSuffix>
       <a-button @click="handleTableGet">获取值</a-button>
     </template>
 
@@ -38,7 +38,7 @@
             type: JVXETypes.selectDictSearch,
             width: '200px',
             // 【字典表配置信息】：数据库表名,显示字段名,存储字段名
-            dict: 'sys_user,realname,username'
+            dict: 'sys_user,realname,username',
           },
           {
             title: 'JPopup',
@@ -56,13 +56,13 @@
             type: JVXETypes.select,
             dictCode: 'sex',
             disabled: true,
-            width: '100px'
+            width: '100px',
           },
           {
             title: 'JP-年龄',
             key: 'popup_age',
             type: JVXETypes.normal,
-            width: '80px'
+            width: '80px',
           },
           {
             title: '进度条',
@@ -76,8 +76,8 @@
             type: JVXETypes.radio,
             width: '130px',
             options: [
-              { text: '男', value: '1' },
-              { text: '女', value: '2' }
+              {text: '男', value: '1'},
+              {text: '女', value: '2'},
             ],
             // 允许清除选择（再点一次取消选择）
             allowClear: true
@@ -90,31 +90,32 @@
             btnText: '点击上传',
             token: true,
             responseName: 'message',
-            action: window._CONFIG.domianURL + '/sys/common/upload'
+            action: window._CONFIG['domianURL'] + '/sys/common/upload'
           },
           {
             title: '图片上传',
             key: 'image',
             type: JVXETypes.image,
             width: '180px',
-            token: true
+            token: true,
           },
           {
             title: '文件上传',
             key: 'file',
             type: JVXETypes.file,
             width: '180px',
-            token: true
-          }
+            token: true,
+          },
         ],
         dataSource: [],
         pagination: {
           current: 1,
           pageSize: 10,
           pageSizeOptions: ['10', '20', '30', '100', '200'],
-          total: 1000
-        }
+          total: 1000,
+        },
       }
+
     },
 
     created() {
@@ -134,7 +135,7 @@
       /** 获取值，忽略表单验证 */
       handleTableGet() {
         const values = this.$refs.vTable.getTableData()
-        console.log('获取值:', { values })
+        console.log('获取值:', {values})
         this.$message.success('获取值成功，请看控制台输出')
       },
 
@@ -144,17 +145,17 @@
           this.loading = true
         }
 
-        const randomDatetime = () => {
-          const time = randomNumber(1000, 9999999999999)
+        let randomDatetime = () => {
+          let time = randomNumber(1000, 9999999999999)
           return moment(new Date(time)).format('YYYY-MM-DD HH:mm:ss')
         }
 
-        const limit = (current - 1) * pageSize
+        let limit = (current - 1) * pageSize
 
-        const begin = Date.now()
-        const values = []
+        let begin = Date.now()
+        let values = []
         for (let i = 0; i < pageSize; i++) {
-          const radio = randomNumber(0, 2)
+          let radio = randomNumber(0, 2)
           values.push({
             id: randomUUID(),
             select_dict_search: ['', 'admin', '', 'jeecg', ''][randomNumber(0, 4)],
@@ -164,14 +165,15 @@
         }
 
         this.dataSource = values
-        const end = Date.now()
-        const diff = end - begin
+        let end = Date.now()
+        let diff = end - begin
 
         if (loading && diff < pageSize) {
           setTimeout(() => {
             this.loading = false
           }, pageSize - diff)
         }
+
       }
     }
   }

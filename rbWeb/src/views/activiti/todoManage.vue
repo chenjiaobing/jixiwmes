@@ -19,13 +19,13 @@
                   style="left: 10px"
                   @click="handleSearch"
                   icon="search"
-                >{{ $t('查询') }}</a-button>
+                >{{$t('查询')}}</a-button>
                 <a-button
                   type="primary"
                   @click="handleReset"
                   icon="reload"
                   style="margin-left: 8px;left: 10px"
-                >{{ $t('重置') }}</a-button>
+                >{{$t('重置')}}</a-button>
               </a-col>
             </span>
           </a-row>
@@ -49,27 +49,27 @@
         >
           <a-table-column title="#" :width="50">
             <template slot-scope="t,r,i">
-              <span>{{ i+1 }}</span>
+              <span>{{i+1}}</span>
             </template>
           </a-table-column>
           <a-table-column :title="$t('任务名称')" data-index="name" :width="150" align="center">
             <template slot-scope="t">
-              <span>{{ t }}</span>
+              <span>{{t}}</span>
             </template>
           </a-table-column>
           <a-table-column :title="$t('所属流程')" data-index="processName" :width="150" align="center">
             <template slot-scope="t">
-              <span>{{ t }}</span>
+              <span>{{t}}</span>
             </template>
           </a-table-column>
           <a-table-column :title="$t('委托人')" data-index="owner" align="center" :width="150">
             <template slot-scope="t">
-              <span>{{ t }}</span>
+              <span>{{t}}</span>
             </template>
           </a-table-column>
           <a-table-column :title="$t('流程发起人')" data-index="applyer" :width="150" align="center">
             <template slot-scope="t">
-              <span>{{ t }}</span>
+              <span>{{t}}</span>
             </template>
           </a-table-column>
           <a-table-column
@@ -81,10 +81,10 @@
             :sorter="(a,b)=>a.priority - b.priority"
           >
             <template slot-scope="t">
-              <span v-if="t==0" style="color: green;">{{ $t('普通') }}</span>
-              <span v-else-if="t==1" style="color: orange;">{{ $t('重要') }}</span>
-              <span v-else-if="t==2" style="color: red;">{{ $t('紧急') }}</span>
-              <span v-else style="color: #999;">{{ $t('无') }}</span>
+              <span v-if="t==0" style="color: green;">{{$t('普通')}}</span>
+              <span v-else-if="t==1" style="color: orange;">{{$t('重要')}}</span>
+              <span v-else-if="t==2" style="color: red;">{{$t('紧急')}}</span>
+              <span v-else style="color: #999;">{{$t('无')}}</span>
             </template>
           </a-table-column>
           <a-table-column
@@ -96,26 +96,26 @@
             :sorter="(a,b)=>Boolean(a.isSuspended)?0:1 - Boolean(b.isSuspended)?0:1"
           >
             <template slot-scope="t">
-              <span v-if="!Boolean(t)" style="color: green;">{{ $t('已激活') }}</span>
-              <span v-if="Boolean(t)" style="color: orange;">{{ $t('已挂起') }}</span>
+              <span v-if="!Boolean(t)" style="color: green;">{{$t('已激活')}}</span>
+              <span v-if="Boolean(t)" style="color: orange;">{{$t('已挂起')}}</span>
             </template>
           </a-table-column>
           <a-table-column :title="$t('创建时间')" data-index="createTime" :width="200" align="center">
             <template slot-scope="t">
-              <span>{{ t }}</span>
+              <span>{{t}}</span>
             </template>
           </a-table-column>
           <a-table-column :title="$t('操作')" data-index align="center">
             <template slot-scope="t,r,i">
-              <a href="javascript:void(0);" @click="detail(r)" style="color: blue">{{ $t('查看并处理') }}</a>
+              <a href="javascript:void(0);" @click="detail(r)" style="color: blue">{{$t('查看并处理')}}</a>
               <a-divider type="vertical" />
               <span
                 v-if="Boolean(r.isSuspended)"
                 style="cursor: no-drop;color: #999999;"
                 :title="$t('流程已被挂起，无法操作！')"
               >
-                {{ $t('查看并处理') }}
-                <a-divider type="vertical" />{{ $t('委托他人代办') }}
+                {{$t('查看并处理')}}
+                <a-divider type="vertical" />{{$t('委托他人代办')}}
                 <a-divider type="vertical" />
               </span>
               <span v-else>
@@ -123,10 +123,10 @@
                 <a-divider type="vertical" />
                 <a href="javascript:void(0);" @click="backTask(r)" style="color: orange">驳回</a>
                 <a-divider type="vertical" />-->
-                <a href="javascript:void(0);" @click="delegateTask(r)" style="color: #00A0E9">{{ $t('委托他人代办') }}</a>
+                <a href="javascript:void(0);" @click="delegateTask(r)" style="color: #00A0E9">{{$t('委托他人代办')}}</a>
                 <a-divider type="vertical" />
               </span>
-              <a href="javascript:void(0);" @click="history(r)" style="color: #217dbb">{{ $t('历史') }}</a>
+              <a href="javascript:void(0);" @click="history(r)" style="color: #217dbb">{{$t('历史')}}</a>
             </template>
           </a-table-column>
         </a-table>
@@ -183,11 +183,11 @@
                 v-for="(item, i) in assigneeList"
                 :key="i"
                 :value="item.username"
-              >{{ item.realname }}</a-select-option>
+              >{{item.realname}}</a-select-option>
             </a-select>
           </a-form-item>
           <a-form-item :label="$t('下一审批人')" v-show="isGateway">
-            <span>{{ $t('分支网关处暂不支持自定义选择下一审批人，将发送给下一节点所有人') }}</span>
+            <span>{{$t('分支网关处暂不支持自定义选择下一审批人，将发送给下一节点所有人')}}</span>
           </a-form-item>
           <div v-show="form.type==1">
             <a-form-item :label="$t('驳回至')">
@@ -196,7 +196,7 @@
                   v-for="(item, i) in backList"
                   :key="i"
                   :value="item.key"
-                >{{ item.name }}</a-select-option>
+                >{{item.name}}</a-select-option>
               </a-select>
             </a-form-item>
             <a-form-item
@@ -216,7 +216,7 @@
                   v-for="(item, i) in assigneeList"
                   :key="i"
                   :value="item.username"
-                >{{ item.realname }}</a-select-option>
+                >{{item.realname}}</a-select-option>
               </a-select>
             </a-form-item>
           </div>
@@ -224,15 +224,15 @@
             <JSelectUserByDep v-model="form.userId" :multi="false"></JSelectUserByDep>
           </a-form-item>
           <a-form-item :label="$t('消息通知')">
-            <a-checkbox v-model="form.sendMessage">{{ $t('站内消息通知') }}</a-checkbox>
-            <a-checkbox v-model="form.sendSms" disabled>{{ $t('短信通知') }}</a-checkbox>
-            <a-checkbox v-model="form.sendEmail" disabled>{{ $t('邮件通知') }}</a-checkbox>
+            <a-checkbox v-model="form.sendMessage">{{$t('站内消息通知')}}</a-checkbox>
+            <a-checkbox v-model="form.sendSms" disabled>{{$t('短信通知')}}</a-checkbox>
+            <a-checkbox v-model="form.sendEmail" disabled>{{$t('邮件通知')}}</a-checkbox>
           </a-form-item>
         </a-form>
       </div>
       <div slot="footer">
-        <a-button type="text" @click="modalTaskVisible=false">{{ $t('取消') }}</a-button>
-        <a-button type="primary" :loading="submitLoading" @click="handelSubmit">{{ $t('提交') }}</a-button>
+        <a-button type="text" @click="modalTaskVisible=false">{{$t('取消')}}</a-button>
+        <a-button type="primary" :loading="submitLoading" @click="handelSubmit">{{$t('提交')}}</a-button>
       </div>
     </a-modal>
   </div>
@@ -243,7 +243,7 @@ import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import { activitiMixin } from '@/views/activiti/mixins/activitiMixin'
 import JSelectUserByDep from '@/components/jeecgbiz/JSelectUserByDep'
 export default {
-  name: 'TodoManage',
+  name: 'todo-manage',
   mixins: [activitiMixin, JeecgListMixin],
   components: { JSelectUserByDep },
   data() {
@@ -310,7 +310,7 @@ export default {
         passAll: '/actTask/passAll/',
         backAll: '/actTask/backAll/'
       },
-      /* 历史 */
+      /*历史*/
       modalLsVisible: false,
       procInstId: ''
     }
@@ -334,10 +334,10 @@ export default {
       })
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
+      //分页、排序、筛选变化时触发
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       // this.loadData();
@@ -357,11 +357,11 @@ export default {
     clearSelectAll() {
       this.$refs.table.selectAll(false)
     },
-    /* 审批提交的方法 */
+    /*审批提交的方法*/
     handelSubmit() {
       console.log('提交')
       this.submitLoading = true
-      const formData = Object.assign({}, this.form)
+      var formData = Object.assign({}, this.form)
       formData.assignees = formData.assignees.join(',')
       if (formData.type == 0) {
         // 通过
@@ -471,7 +471,7 @@ export default {
             this.assigneeList = res.result.users
             console.log(this.assigneeList)
             // 默认勾选
-            const ids = []
+            let ids = []
             res.result.users.forEach(e => {
               ids.push(e.username)
             })
@@ -495,7 +495,7 @@ export default {
           if (res.result.users && res.result.users.length > 0) {
             this.assigneeList = res.result.users
             // 默认勾选
-            const ids = []
+            let ids = []
             res.result.users.forEach(e => {
               ids.push(e.username)
             })
@@ -564,7 +564,7 @@ export default {
             ids += e.id + ','
           })
           ids = ids.substring(0, ids.length - 1)
-          this.postFormAction(this.url.passAll, { ids }).then(res => {
+          this.postFormAction(this.url.passAll, { ids: ids }).then(res => {
             if (res.success) {
               this.$message.success(this.$t('操作成功'))
               this.modalVisible = false
@@ -592,7 +592,7 @@ export default {
             procInstIds += e.procInstId + ','
           })
           procInstIds = procInstIds.substring(0, procInstIds.length - 1)
-          this.postFormAction(this.url.backAll, { procInstIds }).then(res => {
+          this.postFormAction(this.url.backAll, { procInstIds: procInstIds }).then(res => {
             if (res.success) {
               this.$message.success(this.$t('操作成功'))
               this.modalVisible = false

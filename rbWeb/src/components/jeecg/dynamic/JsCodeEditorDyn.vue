@@ -13,7 +13,7 @@
 
   export default {
     name: 'JsCodeEditorDyn',
-    props: {
+    props:{
       id: {
         type: String,
         default: function() {
@@ -54,10 +54,10 @@
       fullScreen: {
         type: Boolean,
         default: false
-      }
+      },
 
     },
-    data() {
+    data(){
       return {
         dynamicId: this.id,
         coder: '',
@@ -65,18 +65,18 @@
         code: '',
         // code 编辑器 是否全屏
         fullCoder: false,
-        iconType: 'fullscreen'
+        iconType: 'fullscreen',
       }
     },
-    computed: {
+    computed:{
       placeholderShow() {
         if (this.placeholder == null) {
-          return '请在此输入javascript代码'
+          return `请在此输入javascript代码`
         } else {
           return this.placeholder
         }
       },
-      nullTipStyle() {
+      nullTipStyle(){
         if (this.lineNumbers) {
           return { left: '36px' }
         } else {
@@ -84,7 +84,7 @@
         }
       },
       isAutoHeight() {
-        let { autoHeight } = this
+        let {autoHeight} = this
         if (typeof autoHeight === 'string' && autoHeight.toLowerCase().trim() === '!ie') {
           autoHeight = !(isIE() || isIE11())
         } else {
@@ -93,7 +93,7 @@
         return autoHeight
       },
       fullScreenParentProps() {
-        const props = {
+        let props = {
           class: {
             'full-screen-parent': true,
             'full-screen': this.fullCoder,
@@ -105,18 +105,18 @@
           props.style['z-index'] = this.zIndex
         }
         if (!this.isAutoHeight) {
-          props.style.height = (typeof this.height === 'number' ? this.height + 'px' : this.height)
+          props.style['height'] = (typeof this.height === 'number' ? this.height + 'px' : this.height)
         }
         return props
       }
     },
     watch: {
-      fullCoder: {
+      fullCoder:{
         handler(value) {
-          if (value) {
-            this.iconType = 'fullscreen-exit'
-          } else {
-            this.iconType = 'fullscreen'
+          if(value){
+            this.iconType="fullscreen-exit"
+          }else{
+            this.iconType="fullscreen"
           }
         }
       }
@@ -124,135 +124,137 @@
     mounted() {
       this.init()
     },
-    methods: {
-      init() {
-        this.main()
+    methods:{
+      init(){
+        this.main();
       },
-      main() {
-        const obj = document.getElementById(this.dynamicId)
-        const that = this
-        const editor = CodeMirror.fromTextArea(obj, {
-          theme: 'idea',
+      main(){
+        let obj = document.getElementById(this.dynamicId);
+        const that = this;
+        let editor = CodeMirror.fromTextArea(obj,{
+          theme:'idea',
           lineNumbers: this.lineNumbers,
           lineWrapping: true,
-          mode: 'javascript',
+          mode: "javascript",
           indentUnit: 1,
           indentWithTabs: true,
           styleActiveLine: true,
           /* styleSelectedText: false, */
           extraKeys: {
-            F11: function(cm) {
+            "F11": function(cm) {
               that.fullCoder = !that.fullCoder
-              cm.setOption('fullScreen', !cm.getOption('fullScreen'))
+              cm.setOption("fullScreen", !cm.getOption("fullScreen"));
             },
-            Esc: function(cm) {
+            "Esc": function(cm) {
               that.fullCoder = false
-              if (cm.getOption('fullScreen')) cm.setOption('fullScreen', false)
+              if (cm.getOption("fullScreen")) cm.setOption("fullScreen", false);
             },
-            'Alt-/': function(cm) {
-              const a = cm.getValue() + ''
-              console.log('a', a)
-              cm.showHint()
+            "Alt-/":  function(cm) {
+              let a = cm.getValue()+""
+              console.log('a',a)
+              cm.showHint();
             },
-            Tab: (cm) => {
+            "Tab": (cm) => {
               if (cm.somethingSelected()) {
-                cm.indentSelection('add')
+                cm.indentSelection('add');
               } else {
-                // cm.indentLine(cm.getCursor().line, "add");
-                // 走两格 第三格输入
-                cm.replaceSelection(Array(3).join(' '), 'end', '+input')
+                //cm.indentLine(cm.getCursor().line, "add");
+                //走两格 第三格输入
+                cm.replaceSelection(Array(3).join(" "), "end", "+input");
               }
             },
-            'Shift-Tab': (cm) => {
+            "Shift-Tab": (cm) => {
               if (cm.somethingSelected()) {
-                cm.indentSelection('subtract')
+                cm.indentSelection('subtract');
               } else {
                 // cm.indentLine(cm.getCursor().line, "subtract");
-                const cursor = cm.getCursor()
+                const cursor = cm.getCursor();
                 // 光标回退 indexUnit 字符
-                cm.setCursor({ line: cursor.line, ch: cursor.ch - 4 })
+                cm.setCursor({line: cursor.line, ch: cursor.ch - 4});
               }
+
             }
           }
         })
         this.coder = editor
-        this.addEvent()
-        this.setCoderValue()
+        this.addEvent();
+        this.setCoderValue();
       },
-      setCoderValue() {
-        if (this.value || this.code) {
-          this.hasCode = true
+      setCoderValue(){
+        if(this.value||this.code){
+          this.hasCode=true
           this.setCodeContent(this.value || this.code)
-        } else {
+        }else{
           this.coder.setValue('')
-          this.hasCode = false
+          this.hasCode=false
         }
       },
-      getCodeContent() {
+      getCodeContent(){
         return this.code
       },
-      setCodeContent(val) {
-        setTimeout(() => {
-          if (!val) {
+      setCodeContent(val){
+        setTimeout(()=>{
+          if(!val){
             this.coder.setValue('')
-          } else {
+          }else{
             this.coder.setValue(val)
           }
-        }, 300)
+        },300)
       },
-      addEvent() {
-        const that = this
-        this.coder.on('cursorActivity', function(wl) {
-          const arr = wl.state.activeLines
-          if (arr && arr.length > 0) {
-            const text = arr[0].text
-            if (text.lastIndexOf('that.') >= 0) {
-              that.coder.showHint()
+      addEvent(){
+        const that = this;
+        this.coder.on('cursorActivity',function(wl) {
+          let arr = wl.state.activeLines
+          if(arr && arr.length>0){
+            let text = arr[0].text
+            if(text.lastIndexOf('that.')>=0){
+              that.coder.showHint();
             }
           }
-        })
+        });
         this.coder.on('change', (coder) => {
           this.code = coder.getValue()
-          if (this.code) {
-            this.hasCode = true
-          } else {
-            this.hasCode = false
+          if(this.code){
+            this.hasCode=true
+          }else{
+            this.hasCode=false
           }
           if (this.$emit) {
             this.$emit('input', this.code)
           }
-        })
+        });
         this.coder.on('focus', () => {
-          this.hasCode = true
-        })
+          this.hasCode=true
+        });
         this.coder.on('blur', () => {
-          if (this.code) {
-            this.hasCode = true
-          } else {
-            this.hasCode = false
+          if(this.code){
+            this.hasCode=true
+          }else{
+            this.hasCode=false
           }
-        })
+        });
       },
-      loadResource(src, type) {
-        return new Promise((resolve, reject) => {
-          load(src, type, (msg) => {
-            if (!msg) {
-              resolve()
-            } else {
+      loadResource(src,type){
+        return new Promise((resolve,reject)=>{
+          load(src,type,(msg)=>{
+            if(!msg){
+              resolve();
+            }else{
               reject(msg)
             }
           })
         })
       },
-      nullTipClick() {
+      nullTipClick(){
         this.coder.focus()
       },
-      fullToggle() {
+      fullToggle(){
         this.fullCoder = !this.fullCoder
-        this.coder.setOption('fullScreen', this.fullCoder)
+        this.coder.setOption("fullScreen", this.fullCoder);
       }
 
     }
+
 
   }
 </script>

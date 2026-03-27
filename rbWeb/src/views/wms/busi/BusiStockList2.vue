@@ -5,7 +5,7 @@
     <div class="table-page-search-wrapper">
       <a-form layout="inline" @keyup.enter.native="searchQuery">
         <a-row :gutter="24">
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('载具码')">
               <a-input :placeholder="$t('请输入载具码')" v-model="queryParam.stackNo"></a-input>
             </a-form-item>
@@ -21,11 +21,11 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('供应商代码')">
-                <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
-              </a-form-item>
-            </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('供应商代码')">
+              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
+            </a-form-item>
+          </a-col>
 
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('供应商名称')">
@@ -38,19 +38,14 @@
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('物料条码')">
-                <a-input :placeholder="$t('请输入物料条码')" v-model="queryParam.barCode"></a-input>
-              </a-form-item>
-            </a-col>
+            <a-form-item :label="$t('物料条码')">
+              <a-input :placeholder="$t('请输入物料条码')" v-model="queryParam.barCode"></a-input>
+            </a-form-item>
+          </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('存储名称')">
-                <j-popup
-                  v-model="queryParam.storTypeNo"
-                  field="stor_type_no"
-                  org-fields="stor_type_no,stor_type_name"
-                  dest-fields="stor_type_no,stor_type_name"
-                  code="get_conf_stor_type"
-                  :multi="false"
+                <j-popup v-model="queryParam.storTypeNo" field="stor_type_no" org-fields="stor_type_no,stor_type_name"
+                  dest-fields="stor_type_no,stor_type_name" code="get_conf_stor_type" :multi="false"
                   :placeholder="$t('请选择')" />
                 <!-- <a-input :placeholder="$t('请输入存储名称')" v-model="queryParam.storTypeName"></a-input> -->
               </a-form-item>
@@ -74,24 +69,14 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <a-button @click="handleAdd" v-has="'admin:kcxxInit'" type="primary" icon="plus">{{ $t('库存初始化') }}</a-button>
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:kcxxExp'"
+      <a-button type="primary" icon="download" v-has="'admin:kcxxExp'"
         @click="handleExportXls('库存表')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <a-button type="primary" icon="import" v-has="'admin:kcxxImpQcKc'">{{ $t('导入期初库存') }}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -109,45 +94,28 @@
         <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:kcxxClear'">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="BusiStockList2"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="produceBatchNo"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-        class="j-table-force-nowrap"
+      <e-table headingCode="BusiStockList2" ref="table" size="middle"  bordered rowKey="produceBatchNo" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
         @change="handleTableChange">
         <template slot="htmlSlot" slot-scope="text">
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt
+          <img v-else :src="getImgView(text)" height="25px" alt
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt
+          <img v-else :src="getImgView(text)" height="25px" alt
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
-        <span slot="OccupiedNum" slot-scope="text, record" >
-          <a style="color: #5D5FEF;" @click="BusiStockModal3(record)">{{ text }}</a>
+        <span  slot="OccupiedNum" slot-scope="text, record" >
+          <a style="color: #5D5FEF;" @click="BusiStockModal3(record)">{{text}}</a>
         </span>
-        <span slot="OccupiedSKU" slot-scope="text, record" >
-          <a style="color: #5D5FEF;" @click="BusiStockModal2(record)">{{ text }}</a>
+        <span  slot="OccupiedSKU" slot-scope="text, record" >
+          <a style="color: #5D5FEF;" @click="BusiStockModal2(record)">{{text}}</a>
         </span>
         <span slot="action" slot-scope="text, record">
           <a @click="handleDetail2(record)">{{ $t('详情') }}</a>
@@ -203,13 +171,13 @@ export default {
         // },
         {
           title: this.$t('SKU'),
-          align: 'center',
+          align: "center",
           dataIndex: 'goodsNo',
           scopedSlots: { customRender: 'OccupiedSKU' }
         },
         {
           title: this.$t('物料条码'),
-          align: 'center',
+          align: "center",
           dataIndex: 'barCode'
         },
         {
@@ -257,7 +225,7 @@ export default {
           title: this.$t('仓库'),
           align: 'center',
           dataIndex: 'whNo'
-        }
+        },
       ],
       url: {
         list: '/busi/busiStock/getBusiStockSummary',
@@ -268,7 +236,7 @@ export default {
       },
       dictOptions: {},
       superFieldList: [],
-      isAddPoint: false
+      isAddPoint:false
     }
   },
   created() {
@@ -280,19 +248,19 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
-    BusiStockModal2(e) {
+    BusiStockModal2(e){
       this.$refs.BusiStockModal2.open(e)
     },
-    BusiStockModal3(e) {
+    BusiStockModal3(e){
       this.$refs.BusiStockModal3.open(e)
     },
     initDictConfig() { },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'int', value: 'isXuni', text: '是否虚拟件', dictCode: '' })
@@ -308,10 +276,10 @@ export default {
       this.superFieldList = fieldList
     },
     handleDetail: function (record) {
-      this.$refs.modalForm.edit(record)
-      this.$refs.modalForm.title = this.$t('详情')
-      this.$refs.modalForm.disableSubmit = true
-      this.$refs.modalForm.status = 2
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title = this.$t('详情');
+      this.$refs.modalForm.disableSubmit = true;
+      this.$refs.modalForm.status = 2;
     }
   }
 }

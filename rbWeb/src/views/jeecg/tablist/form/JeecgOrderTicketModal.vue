@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :okButtonProps="{ props: {disabled: disableSubmit} }"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
@@ -147,7 +147,7 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           formData.mainId = this.orderId
           httpAction(httpurl, formData, method)
             .then(res => {

@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
@@ -14,15 +14,15 @@
       <h2>冻结解冻单</h2>
       <div class="headerContent">
         <div>
-          <div>单号：{{ dataArray[0].ordercode }}</div>
-          <div>订单状态：{{ dataArray[0].statusorder }}</div>
-          <div>类型：{{ dataArray[0].type }}</div>
-          <div>工厂：{{ dataArray[0].werks }}</div>
+          <div>单号：{{dataArray[0].ordercode}}</div>
+          <div>订单状态：{{dataArray[0].statusorder}}</div>
+          <div>类型：{{dataArray[0].type}}</div>
+          <div>工厂：{{dataArray[0].werks}}</div>
         </div>
         <div>
-          <div>原因：{{ dataArray[0].reason }}</div>
-          <div>库存地点：{{ dataArray[0].lgort }}</div>
-          <div>审批时间：{{ dataArray[0].bedat }}</div>
+          <div>原因：{{dataArray[0].reason}}</div>
+          <div>库存地点：{{dataArray[0].lgort}}</div>
+          <div>审批时间：{{dataArray[0].bedat}}</div>
         </div>
         <div>
           <vue-qr
@@ -44,19 +44,19 @@
 <script>
 // import BusiPandianCmpreForm from './BusiPandianCmpreForm'
 export default {
-  name: 'PrintJDDJ',
+  name: 'printJDDJ',
   data() {
     return {
       title: '',
       visible: false,
       disableSubmit: false,
-      dataArray: []
+      dataArray:[]
     }
   },
   methods: {
     show(v) {
       this.visible = true
-      console.log(v, '----')
+      console.log(v,'----');
       this.dataArray = v
       // this.$nextTick(() => {
       //   this.$refs.realForm.edit(record)
@@ -79,7 +79,7 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .headerContent{
   display: flex;
   justify-content: space-between;

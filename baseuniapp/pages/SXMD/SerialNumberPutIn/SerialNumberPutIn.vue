@@ -214,7 +214,7 @@
 							this.$refs.uToast.show({title: "查询不到序列号物料信息/序列号已入库",type: 'error',})
 							this.form["query03"] = ""
 							this.resetFocus('Focus3')
-							return 
+
 						}
 					})
 				}

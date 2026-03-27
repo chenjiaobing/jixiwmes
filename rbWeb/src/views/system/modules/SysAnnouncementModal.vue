@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="900"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -29,8 +29,8 @@
                 :disabled="disableSubmit"
                 :getPopupContainer="(target) => target.parentNode"
               >
-                <a-select-option value="1">{{ $t('通知公告') }}</a-select-option>
-                <a-select-option value="2">{{ $t('系统消息') }}</a-select-option>
+                <a-select-option value="1">{{$t('通知公告')}}</a-select-option>
+                <a-select-option value="2">{{$t('系统消息')}}</a-select-option>
               </a-select>
             </a-form-item>
           </a-col>
@@ -75,9 +75,9 @@
                 :disabled="disableSubmit"
                 :getPopupContainer="(target) => target.parentNode"
               >
-                <a-select-option value="L">{{ $t('低') }}</a-select-option>
-                <a-select-option value="M">{{ $t('中') }}</a-select-option>
-                <a-select-option value="H">{{ $t('高') }}</a-select-option>
+                <a-select-option value="L">{{$t('低')}}</a-select-option>
+                <a-select-option value="M">{{$t('中')}}</a-select-option>
+                <a-select-option value="H">{{$t('高')}}</a-select-option>
               </a-select>
             </a-form-item>
           </a-col>
@@ -90,8 +90,8 @@
                 @change="chooseMsgType"
                 :getPopupContainer="(target) => target.parentNode"
               >
-                <a-select-option value="USER">{{ $t('指定用户') }}</a-select-option>
-                <a-select-option value="ALL">{{ $t('全体用户') }}</a-select-option>
+                <a-select-option value="USER">{{$t('指定用户')}}</a-select-option>
+                <a-select-option value="ALL">{{$t('全体用户')}}</a-select-option>
               </a-select>
             </a-form-item>
           </a-col>
@@ -142,9 +142,9 @@
 </template>
 
 <script>
-import { httpAction, getAction } from '@/api/manage'
+import { httpAction } from '@/api/manage'
 import pick from 'lodash.pick'
-
+import { getAction } from '@/api/manage'
 import JDate from '@/components/jeecg/JDate'
 import JEditor from '@/components/jeecg/JEditor'
 import SelectUserListModal from './SelectUserListModal'
@@ -218,16 +218,16 @@ export default {
         this.userIds = record.userIds
         getAction(this.url.queryByIds, { userIds: this.userIds }).then(res => {
           if (res.success) {
-            // update--begin--autor:wangshuai-----date:20200601------for：系统公告选人后，不能删除------
-            const userList = []
-            for (let i = 0; i < res.result.length; i++) {
-              const user = {}
+            //update--begin--autor:wangshuai-----date:20200601------for：系统公告选人后，不能删除------
+            var userList = []
+            for (var i = 0; i < res.result.length; i++) {
+              var user = {}
               user.label = res.result[i].realname
               user.key = res.result[i].id
               userList.push(user)
             }
             this.selectedUser = userList
-            // update--begin--autor:wangshuai-----date:20200601------for：系统公告选人后，不能删除------
+            //update--begin--autor:wangshuai-----date:20200601------for：系统公告选人后，不能删除------
             this.$refs.UserListModal.edit(res.result, this.userIds)
           }
         })
@@ -256,7 +256,7 @@ export default {
     },
     handleOk() {
       const that = this
-      // 当设置指定用户类型，但用户为空时，后台报错
+      //当设置指定用户类型，但用户为空时，后台报错
       if (this.userType && !(this.userIds != null && this.userIds.length > 0)) {
         this.$message.warning('指定用户不能为空！')
         return
@@ -274,7 +274,7 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           if (this.userType) {
             formData.userIds = this.userIds
           }
@@ -312,7 +312,7 @@ export default {
       this.$refs.UserListModal.add(this.selectedUser, this.userIds)
     },
     chooseMsgType(value) {
-      if (value == 'USER') {
+      if ('USER' == value) {
         this.userType = true
       } else {
         this.userType = false
@@ -324,18 +324,18 @@ export default {
     choseUser: function(userList) {
       this.selectedUser = []
       this.userIds = []
-      for (let i = 0; i < userList.length; i++) {
-        // update--begin--autor:wangshuai-----date:20200601------for：系统公告选人后，不能删除------
-        const user = {}
+      for (var i = 0; i < userList.length; i++) {
+        //update--begin--autor:wangshuai-----date:20200601------for：系统公告选人后，不能删除------
+        var user = {}
         user.label = userList[i].realname
         user.key = userList[i].id
         this.selectedUser.push(user)
-        // update--end--autor:wangshuai-----date:20200601------for：系统公告选人后，不能删除------
+        //update--end--autor:wangshuai-----date:20200601------for：系统公告选人后，不能删除------
         this.userIds += userList[i].id + ','
       }
     },
     startTimeValidate(rule, value, callback) {
-      const endTime = this.form.getFieldValue('endTime')
+      let endTime = this.form.getFieldValue('endTime')
       if (!value || !endTime) {
         callback()
       } else if (moment(value).isBefore(endTime)) {
@@ -345,7 +345,7 @@ export default {
       }
     },
     endTimeValidate(rule, value, callback) {
-      const startTime = this.form.getFieldValue('startTime')
+      let startTime = this.form.getFieldValue('startTime')
       if (!value || !startTime) {
         callback()
       } else if (moment(startTime).isBefore(value)) {
@@ -358,8 +358,8 @@ export default {
       if (userList) {
         this.userIds = []
         var users = []
-        for (let i = 0; i < userList.length; i++) {
-          const user = {}
+        for (var i = 0; i < userList.length; i++) {
+          var user = {}
           user.id = userList[i].key
           user.realname = userList[i].label
           this.userIds += userList[i].key + ','

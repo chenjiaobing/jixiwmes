@@ -36,13 +36,7 @@
       <a-button :loading="printButton" @click="printBatch" type="primary" icon="plus">EPC打印</a-button>
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('busi_mes_join_epc')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -62,11 +56,10 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="BusiMesJoinEpcList"
+      <e-table headingCode="BusiMesJoinEpcList"
         ref="table"
         size="middle"
-
+        
         bordered
         rowKey="id"
         :columns="columns"
@@ -134,7 +127,7 @@
 
   export default {
     name: 'BusiMesJoinEpcList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       BusiMesJoinEpcModal
     },
@@ -146,103 +139,103 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '打印次数',
-            align: 'center',
+            title:'打印次数',
+            align:"center",
             dataIndex: 'printNum'
           },
           {
-            title: 'MES号',
-            align: 'center',
+            title:'MES号',
+            align:"center",
             dataIndex: 'mesNo'
           },
           {
-            title: 'EPC',
-            align: 'center',
+            title:'EPC',
+            align:"center",
             dataIndex: 'epc'
           },
           {
-            title: 'VIN',
-            align: 'center',
+            title:'VIN',
+            align:"center",
             dataIndex: 'vin'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-
+            align:"center",
+            fixed:"right",
+            
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/busi/busiMesJoinEpc/list',
-          delete: '/busi/busiMesJoinEpc/delete',
-          deleteBatch: '/busi/busiMesJoinEpc/deleteBatch',
-          exportXlsUrl: '/busi/busiMesJoinEpc/exportXls',
-          importExcelUrl: 'busi/busiMesJoinEpc/importExcel'
-
+          list: "/busi/busiMesJoinEpc/list",
+          delete: "/busi/busiMesJoinEpc/delete",
+          deleteBatch: "/busi/busiMesJoinEpc/deleteBatch",
+          exportXlsUrl: "/busi/busiMesJoinEpc/exportXls",
+          importExcelUrl: "busi/busiMesJoinEpc/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: [],
-        disableMixinCreated: true,
-        mainId: '',
-        printButton: false,
-        tempNo: 'rfidPrint'
+        dictOptions:{},
+        superFieldList:[],
+        disableMixinCreated:true,
+        mainId:'',
+        printButton:false,
+        tempNo: "rfidPrint"
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      printBatch() {
+      printBatch(){
         this.printButton = true
-        if (this.selectedRowKeys.length == 0) {
-          getAction('/busi/busiMesJoinEpc/printAll', {
+        if(this.selectedRowKeys.length == 0){
+          getAction("/busi/busiMesJoinEpc/printAll",{
             mesNo: this.mainId,
-            tempNo: this.tempNo
-
+            tempNo: this.tempNo,
+            
           }).then(res => {
-            if (res.success) {
-              this.$message.success('打印完成')
-            } else {
+            if(res.success){
+              this.$message.success("打印完成")
+            }else{
               this.$message.error(res.message)
             }
             this.printButton = false
           })
-        } else {
-          getAction('/base/print/getPrintData', {
-            dataId: this.selectedRowKeys.join(','),
-            printType: 'commPrint',
-            tempNo: this.tempNo
-
+        }else{
+          getAction("/base/print/getPrintData",{
+            dataId: this.selectedRowKeys.join(","),
+            printType: "commPrint",
+            tempNo: this.tempNo,
+            
           }).then(res => {
-            if (res.success) {
-              getAction('/busi/busiMesJoinEpc/updatePrintNum', {
-                dataId: this.selectedRowKeys.join(',')
+            if(res.success){
+              getAction("/busi/busiMesJoinEpc/updatePrintNum",{
+                dataId: this.selectedRowKeys.join(",")
               }).then(res => {
-                if (res.success) {
-                  this.$message.success('打印完成')
-                } else {
+                if(res.success){
+                  this.$message.success("打印完成")
+                }else{
                   this.$message.error(res.message)
                 }
                 this.printButton = false
               })
-            } else {
+            }else{
               this.$message.error(res.message)
             }
             this.printButton = false
@@ -250,56 +243,57 @@
         }
       },
       handleEdit: function (record) {
-        this.$refs.modalForm.title = this.$t('编辑')
-        this.$refs.modalForm.disableSubmit = false
-        this.$refs.modalForm.mesNo = this.mainId
-        this.$refs.modalForm.edit(record)
+        this.$refs.modalForm.title = this.$t('编辑');
+        this.$refs.modalForm.disableSubmit = false;
+        this.$refs.modalForm.mesNo = this.mainId;
+        this.$refs.modalForm.edit(record);
       },
       handleAdd: function () {
-        this.$refs.modalForm.title = this.$t('新增')
-        this.$refs.modalForm.disableSubmit = false
-        this.$refs.modalForm.mesNo = this.mainId
-        this.$refs.modalForm.add()
+        this.$refs.modalForm.title = this.$t('新增');
+        this.$refs.modalForm.disableSubmit = false;
+        this.$refs.modalForm.mesNo = this.mainId;
+        this.$refs.modalForm.add();
       },
       loadData(arg) {
-        if (!this.url.list) {
-          this.$message.error('请设置url.list属性!')
+        if(!this.url.list){
+          this.$message.error("请设置url.list属性!")
           return
         }
-        // 加载数据 若传入参数1则加载第一页的内容
+        //加载数据 若传入参数1则加载第一页的内容
         if (arg === 1) {
-          this.ipagination.current = 1
+          this.ipagination.current = 1;
         }
         this.queryParam.mesNo = this.mainId
-        const params = this.getQueryParams()// 查询条件
-        this.loading = true
+        var params = this.getQueryParams();//查询条件
+        this.loading = true;
         getAction(this.url.list, params).then((res) => {
           if (res.success) {
-            // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-            this.dataSource = res.result.records || res.result
-            if (res.result.total) {
-              this.ipagination.total = res.result.total
+            //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+            this.dataSource = res.result.records || res.result;
+            if(res.result.total)
+            {
+              this.ipagination.total = res.result.total;
             }
-            // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+            //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           }
-          if (res.code === 510) {
+          if(res.code===510){
             this.$message.warning(res.message)
           }
-          this.loading = false
+          this.loading = false;
         })
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'int', value: 'isDel', text: '逻辑删除', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr1', text: '备用1', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr2', text: '备用2', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr3', text: '备用3', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr4', text: '备用4', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr5', text: '备用5', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'tenantId', text: '租户字段', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'epc', text: 'EPC', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'mesNo', text: 'MES号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'vin', text: 'VIN', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'int',value:'isDel',text:'逻辑删除',dictCode:''})
+        fieldList.push({type:'string',value:'attr1',text:'备用1',dictCode:''})
+        fieldList.push({type:'string',value:'attr2',text:'备用2',dictCode:''})
+        fieldList.push({type:'string',value:'attr3',text:'备用3',dictCode:''})
+        fieldList.push({type:'string',value:'attr4',text:'备用4',dictCode:''})
+        fieldList.push({type:'string',value:'attr5',text:'备用5',dictCode:''})
+        fieldList.push({type:'string',value:'tenantId',text:'租户字段',dictCode:''})
+        fieldList.push({type:'string',value:'epc',text:'EPC',dictCode:''})
+        fieldList.push({type:'string',value:'mesNo',text:'MES号',dictCode:''})
+        fieldList.push({type:'string',value:'vin',text:'VIN',dictCode:''})
         this.superFieldList = fieldList
       }
     }

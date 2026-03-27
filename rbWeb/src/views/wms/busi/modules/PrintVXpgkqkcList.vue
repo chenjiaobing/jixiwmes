@@ -1,65 +1,48 @@
 <template>
   <a-modal
-    :maskClosable="false"
+    :maskClosable='false'
     :title="$t('打印')"
-    :width="1200"
-    :open="visible"
+    :width='1200'
+    :visible='visible'
     switchFullscreen
-    @ok="handleOk"
+    @ok='handleOk'
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
-    @cancel="handleCancel"
+    @cancel='handleCancel'
     :cancelText="$t('关闭')"
   >
-    <div class="print" ref="print" v-if="visible" id="printContent">
+    <div class='print' ref='print' v-if='visible' id='printContent'>
       <h2>盘点库存清单</h2>
-      
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>序号</th>
-            <th>{{ $t('卷烟编码') }}</th>
-            <th>{{ $t('卷烟名称') }}</th>
-            <th>{{ $t('烟仓库存(条)') }}</th>
-            <th>{{ $t('小品规库存(条)') }}</th>
-            <th>{{ $t('小品规库存(件)') }}</th>
-            <th>{{ $t('小品规库存(万支)') }}</th>
-            <th>{{ $t('库区') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item, v) in infoDatas" :key="v">
-            <td>{{ v + 1 }}</td>
-            <td>{{ item.productcode }}</td>
-            <td>{{ item.productname }}</td>
-            <td>{{ item.ycqty }}</td>
-            <td>{{ item.xpgtqty }}</td>
-            <td>{{ item.xpgjqty }}</td>
-            <td>{{ item.xpgwzqty }}</td>
-            <td>{{ item.kuqu }}</td>
-          </tr>
-        </tbody>
+      <table class='table'>
+        <tr class='tableHeader'>
+          <td width='60px'>序号</td>
+          <td>{{ $t('卷烟编码') }}</td>
+          <td>{{ $t('卷烟名称') }}</td>
+          <td>{{ $t('烟仓库存(条)') }}</td>
+          <td>{{ $t('小品规库存(条)') }}</td>
+          <td>{{ $t('小品规库存(件)') }}</td>
+          <td>{{ $t('小品规库存(万支)') }}</td>
+          <td>{{ $t('库区') }}</td>
+        </tr>
+        <tr v-for='(item,v) in infoDatas' :key='v'>
+          <td width='60px'>{{ v + 1 }}</td>
+          <td>{{ item.productcode }}</td>
+          <td>{{ item.productname }}</td>
+          <td>{{ item.ycqty }}</td>
+          <td>{{ item.xpgtqty }}</td>
+          <td>{{ item.xpgjqty }}</td>
+          <td>{{ item.xpgwzqty }}</td>
+          <td>{{ item.kuqu }}</td>
+        </tr>
       </table>
-      
-      <div class="footer-content">
-        <table class="footer-table">
-          <tr>
-            <td class="fixed-content">盘点人：</td>
-            <td class="variable-content"></td>
-            <td class="fixed-content">日期：</td>
-            <td class="variable-content">{{ date }}</td>
-          </tr>
-        </table>
-        
-        <div class="total-section">
-          <h2>烟仓总条数：{{ totalYcqtyTsizeNum }}</h2>
-          <h2>小品规总条数：{{ totalXpgtqtyTsizeNum }}</h2>
-          <h2>小品规总件数：{{ totalXpgtqtyJsizeNum }}</h2>
-          <h2>小品规总万支数：{{ totalXpgtqtyWsizeNum }}</h2>
-        </div>
-      </div>
+      <p><span>盘点人：                               </span></p>
+      <p><span>日期：{{ date }}</span></p>
+      <h2>烟仓总条数：{{ totalYcqtyTsizeNum }}</h2>
+<!--      <h2>烟仓总万支：{{ totalYcqtyWsizeNum }}</h2>-->
+      <h2>小品规总条数：{{ totalXpgtqtyTsizeNum }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;小品规总件数：{{ totalXpgtqtyJsizeNum }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;小品规总万支数：{{ totalXpgtqtyWsizeNum }}</h2>
+<!--      <h2>小品规总万支：{{ totalXpgtqtyWsizeNum }}</h2>-->
     </div>
-    <template slot="footer">
-      <a-button type="primary" v-print="'#printContent'">打印</a-button>
+    <template slot='footer'>
+      <a-button type='primary' v-print="'#printContent'">{{ $t('打印') }}</a-button>
     </template>
   </a-modal>
 </template>
@@ -96,6 +79,11 @@ export default {
       }, 0)
       this.totalYcqtyTsizeNum = totalStock1.toFixed(3)
 
+      // const totalStock2 = this.infoDatas.reduce((total, stock) => {
+      //   return new Decimal(total).add(stock.ycqty == null || stock.ycqty == '' ? 0 : stock.ycqty)
+      // }, 0)
+      // this.totalYcqtyWsizeNum = totalStock2.toFixed(3)
+
       const totalStock3 = this.infoDatas.reduce((total, stock) => {
         return new Decimal(total).add(stock.xpgtqty == null || stock.xpgtqty == '' ? 0 : stock.xpgtqty)
       }, 0)
@@ -129,107 +117,39 @@ export default {
 }
 </script>
 <style lang='less' scoped>
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  td {
+    border: 1px solid #000;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 400;
+    height: 40px;
+  }
+}
+
 .print {
   h2 {
     text-align: center;
-    margin-bottom: 20px;
-  }
-  
-  @media print {
-    width: 100%;
-    margin: 5mm;
-    box-sizing: border-box;
   }
 }
 
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 20px;
-  
-  thead {
-    border-top: 1px dashed #333333;
-  }
-  
-  th, td {
-    border: 1px solid #333333;
-    padding: 10px;
-    text-align: center;
-    font-size: 14px;
-  }
-  
-  th {
-    font-weight: bold;
-    background-color: #f5f5f5;
-  }
-  
-  tr {
-    page-break-inside: avoid;
-  }
+.paperBottom {
+  display: flex;
+  justify-content: space-between;
+  width: 67%;
 }
 
-.footer-content {
-  margin-top: 20px;
-  
-  .footer-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-    
-    tr {
-      border-top: 1px dashed #333333;
-    }
-    
-    td {
-      border: 1px solid #333333;
-      padding: 10px;
-      text-align: left;
-      font-size: 14px;
-    }
-    
-    .fixed-content {
-      width: 25%;
-      font-weight: bold;
-    }
-    
-    .variable-content {
-      width: 25%;
-    }
-  }
-  
-  .total-section {
-    text-align: center;
-    margin: 20px 0;
-  }
-  
-  .total-section h2 {
-    margin: 10px 0;
-  }
-}
-
-@media print {
-  body {
-    margin: 0;
-    padding: 0;
-  }
-  
-  .print {
-    width: 100%;
-    margin: 5mm;
-    box-sizing: border-box;
-  }
-  
-  .data-table {
-    font-size: 12px;
-  }
-  
-  th, td {
-    padding: 8px;
-  }
-  
-  @page {
-    margin: 5mm;
-    size: auto;
-  }
+.width70 {
+  width: 63%;
+  margin-left: 74px;
 }
 </style>

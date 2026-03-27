@@ -15,22 +15,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -47,7 +47,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -65,32 +65,32 @@
           {
             title: this.$t('配置编号'),
             align: 'center',
-            dataIndex: 'confNo'
+            dataIndex: 'confNo',
           },
           {
             title: this.$t('配置项'),
             align: 'center',
-            dataIndex: 'confItem'
+            dataIndex: 'confItem',
           },
           {
             title: this.$t('配置值'),
             align: 'center',
-            dataIndex: 'confVal'
+            dataIndex: 'confVal',
           },
           {
             title: this.$t('说明'),
             align: 'center',
-            dataIndex: 'confDesc'
+            dataIndex: 'confDesc',
           },
           {
             title: this.$t('配置项类型'),
             align: 'center',
-            dataIndex: 'confItemType'
-          }
+            dataIndex: 'confItemType',
+          },
         ],
         url: {
-          listByMainId: '/base/baseUser/queryBaseUserConfByMainId'
-        }
+          listByMainId: '/base/baseUser/queryBaseUserConfByMainId',
+        },
       }
     },
     watch: {
@@ -117,9 +117,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

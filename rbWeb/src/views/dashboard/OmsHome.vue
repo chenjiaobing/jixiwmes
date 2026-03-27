@@ -20,7 +20,7 @@
         <a-col :span="18">
           <a-card :bordered="false" :hoverable="true">
             <h2>Order Data
-              <date-select :options="options" :values="values" @changeOption="changeValue" style="float: right"></date-select>
+              <date-select :options="options" :values='values' @changeOption="changeValue" style="float: right"></date-select>
             </h2>
             <div class="dataTitle dataT">
               <span>Total Orders</span>
@@ -46,9 +46,9 @@
             <div>
               <h2>Platform Order Data</h2>
               <div class="plaform_context">
-                <date-select :options="options" :values="values" @changeOption="changeValue" style="margin:20px 0 10px 0"></date-select>
+              <date-select :options="options" :values='values' @changeOption="changeValue" style="margin:20px 0 10px 0"></date-select>
                 <div v-for="(item,index) in plaformData" :key="index">
-                  <p>{{ item.tit }}</p>
+                  <p>{{item.tit}}</p>
                   <a-progress :percent="item.num" />
                 </div>
               </div>
@@ -60,7 +60,7 @@
           <a-card :bordered="false" :hoverable="true">
             <div>
               <h2>Seven-Day Order Data
-                <date-select :options="options" :values="values" @changeOption="changeValue" style="float: right"></date-select>
+              <date-select :options="options" :values='values' @changeOption="changeValue" style="float: right"></date-select>
               </h2>
             </div>
             <div class="echart" id="mychart" :style="myChartStyle"></div>
@@ -69,18 +69,18 @@
         <!-- 中间右侧 -->
         <a-col :span="5">
           <div class="Goods">
-            <a-card :bordered="false" :hoverable="true" >
-              <p>Goods Shipped Today</p>
-              <h2>111</h2>
-            </a-card>
-            <a-card :bordered="false" :hoverable="true">
-              <p>Goods Shipped Today</p>
-              <h2>111</h2>
-            </a-card>
-            <a-card :bordered="false" :hoverable="true">
-              <p>Goods Shipped Today</p>
-              <h2>111</h2>
-            </a-card>
+          <a-card :bordered="false" :hoverable="true" >
+            <p>Goods Shipped Today</p>
+            <h2>111</h2>
+          </a-card>
+          <a-card :bordered="false" :hoverable="true">
+            <p>Goods Shipped Today</p>
+            <h2>111</h2>
+          </a-card>
+          <a-card :bordered="false" :hoverable="true">
+            <p>Goods Shipped Today</p>
+            <h2>111</h2>
+          </a-card>
           </div>
         </a-col>
       </a-row>
@@ -91,20 +91,20 @@
           <a-card :bordered="false" :hoverable="true">
             <div>
               <h2>Regional Order Data</h2>
-              <date-select :options="options" :values="values" @changeOption="changeValue" style="margin:10px 0"></date-select>
-              <div class="regional">
+              <date-select :options="options" :values='values' @changeOption="changeValue" style="margin:10px 0"></date-select>
+              <div class='regional'>
                 <span>Los Angeles</span>
                 <span>150</span>
               </div>
-              <div class="regional">
+              <div class='regional'>
                 <span>Los Angeles</span>
                 <span>150</span>
               </div>
-              <div class="regional">
+              <div class='regional'>
                 <span>Los Angeles</span>
                 <span>150</span>
               </div>
-              <div class="regional">
+              <div class='regional'>
                 <span>Los Angeles</span>
                 <span>150</span>
               </div>
@@ -115,33 +115,33 @@
           <a-card :bordered="false" :hoverable="true">
             <div>
               <h2>Best Seller Info
-                <date-select :options="options" :values="values" @changeOption="changeValue" style="margin:13px 0"></date-select>
+              <date-select :options="options" :values='values' @changeOption="changeValue" style="margin:13px 0"></date-select>
               </h2>
               <div class="info_content">
-                <div class="info_detail">
-                  <span class="red">#1</span>
-                  <span>SKU: BL001</span>
-                  <span>Product Name: Bumper</span>
-                  <span>Best Selling Region: Los Angeles</span>
-                  <span>Best Selling Platform: Shopify</span>
-                  <span>No. Sold: 8000</span>
-                </div>
-                <div class="info_detail">
-                  <span class="red">#2</span>
-                  <span>SKU: BL001</span>
-                  <span>Product Name: Bumper</span>
-                  <span>Best Selling Region: Los Angeles</span>
-                  <span>Best Selling Platform: Shopify</span>
-                  <span>No. Sold: 8000</span>
-                </div>
-                <div class="info_detail">
-                  <span class="red">#3</span>
-                  <span>SKU: BL001</span>
-                  <span>Product Name: Bumper</span>
-                  <span>Best Selling Region: Los Angeles</span>
-                  <span>Best Selling Platform: Shopify</span>
-                  <span>No. Sold: 8000</span>
-                </div>
+                <div class='info_detail'>
+                <span class="red">#1</span>
+                <span>SKU: BL001</span>
+                <span>Product Name: Bumper</span>
+                <span>Best Selling Region: Los Angeles</span>
+                <span>Best Selling Platform: Shopify</span>
+                <span>No. Sold: 8000</span>
+              </div>
+              <div class='info_detail'>
+                <span class="red">#2</span>
+                <span>SKU: BL001</span>
+                <span>Product Name: Bumper</span>
+                <span>Best Selling Region: Los Angeles</span>
+                <span>Best Selling Platform: Shopify</span>
+                <span>No. Sold: 8000</span>
+              </div>
+              <div class='info_detail'>
+                <span class="red">#3</span>
+                <span>SKU: BL001</span>
+                <span>Product Name: Bumper</span>
+                <span>Best Selling Region: Los Angeles</span>
+                <span>Best Selling Platform: Shopify</span>
+                <span>No. Sold: 8000</span>
+              </div>
               </div>
             </div>
           </a-card>
@@ -157,10 +157,10 @@ import { getFileAccessHttpUrl, getAction } from '@/api/manage'
 import { parseTime } from '@/utils/index'
 import moment from 'dayjs'
 import dateSelect from './component/dateSelect.vue'
-import * as echarts from 'echarts'
+import * as echarts from "echarts"
 export default {
   name: 'OmsHome',
-  components: { dateSelect },
+  components: {dateSelect},
   data() {
     return {
       myLineChart: null,
@@ -168,36 +168,36 @@ export default {
       dataObj: {},
       userName: {},
       curDate: parseTime(new Date().getTime()), // 当前日期 yyyy-MM-dd 格式
-      plaformData: [{
-        tit: 'Amazon',
-        num: 10
-      }, {
-        tit: 'eBay',
-        num: 60
-      }, {
-        tit: 'Shopify',
-        num: 30
-      }, {
-        tit: 'Walmart',
-        num: 50
+      plaformData:[{
+        tit:'Amazon',
+        num:10
+      },{
+        tit:'eBay',
+        num:60
+      },{
+        tit:'Shopify',
+        num:30
+      },{
+        tit:'Walmart',
+        num:50
       }],
-      xData: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], // 横坐标
-      yData: [23, 24, 18, 25, 27, 28, 25], // 数据
-      myChartStyle: { float: 'left', width: '100%', height: '400px' }, // 图表样式
-        options: [{
-            label: 'lucy',
-            value: 1
-        }, {
-            label: 'lucy1',
-            value: 2
-        }, {
-            label: 'lucy2',
-            value: 3
-        }, {
-            label: 'lucy3',
-            value: 4
+      xData: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], //横坐标
+      yData: [23, 24, 18, 25, 27, 28, 25], //数据
+      myChartStyle: { float: "left", width: "100%", height: "400px" }, //图表样式
+        options:[{
+            label:'lucy',
+            value:1
+        },{
+            label:'lucy1',
+            value:2
+        },{
+            label:'lucy2',
+            value:3
+        },{
+            label:'lucy3',
+            value:4
         }],
-        values: 1
+        values:1
     }
   },
   mounted() {
@@ -209,7 +209,7 @@ export default {
   },
   methods: {
     ...mapGetters(['nickname', 'avatar', 'userInfo']),
-    changeValue(e) {
+    changeValue(e){
       console.log(e)
     },
     initEcharts() {
@@ -219,51 +219,51 @@ export default {
           data: this.xData,
           axisTick: {
             show: false
-          }, // 刻度去除
-          axisLine: { show: false }// x轴线去除
+          },//刻度去除
+          axisLine: { show: false },//x轴线去除
         },
         yAxis: {
-          splitLine: { show: false }, // 去除网格线
-          show: false// 是否显示y轴
+          splitLine : {show : false},//去除网格线
+          show:false//是否显示y轴
         },
         series: [
           {
-            type: 'bar', // 形状为柱状图
+            type: "bar", //形状为柱状图
             data: this.yData,
-            barWidth: '50%', // 柱子宽度
+            barWidth:'50%',//柱子宽度
             itemStyle: {
                 normal: {
-                    // 这里设置柱形图圆角 [左上角，右上角，右下角，左下角]
-                    barBorderRadius: [50, 50, 50, 50],
-                    label: {
-                      show: true, // 开启显示
-                      position: 'top', // 在上方显示
+                    //这里设置柱形图圆角 [左上角，右上角，右下角，左下角]
+                    barBorderRadius:[50, 50, 50, 50],
+                    label:{
+                      show: true, //开启显示
+                      position: 'top', //在上方显示
                       textStyle: {
-                        // 数值样式
+                        //数值样式
                         color: '#47494C',
                         fontSize: 14,
-                        fontWeight: 700
-                      }
+                        fontWeight: 700,
+                      },
                     }
 
                 }
             }
           }
         ]
-      }
-      const myChart = echarts.init(document.getElementById('mychart'))
-      myChart.setOption(option)
-      // 随着屏幕大小调节图表
-      window.addEventListener('resize', () => {
-        myChart.resize()
-      })
+      };
+      const myChart = echarts.init(document.getElementById("mychart"));
+      myChart.setOption(option);
+      //随着屏幕大小调节图表
+      window.addEventListener("resize", () => {
+        myChart.resize();
+      });
     },
     // ...mapGetters(['avatar']),
     getAvatar(e) {
       return getFileAccessHttpUrl(e)
     },
     getData() {
-      const obj = {}
+      let obj = {}
       getAction('/jeeoms/omsFrontPage/queryOmsConfigNum').then((res) => {
         if (res.success) {
           res.result.map((item, index) => {
@@ -276,9 +276,9 @@ export default {
       })
     },
     dataObj3() {
-      const arr1 = []
-      const arr2 = []
-      const List = this.dataObj[3].omsFrontPageDetailList
+      let arr1 = []
+      let arr2 = []
+      let List = this.dataObj[3].omsFrontPageDetailList
       List.map((item) => {
         arr1.push(item.query01)
         arr2.push(item.query02)
@@ -288,9 +288,9 @@ export default {
       this.setLineOption()
     },
     dataObj6() {
-      const arr1 = []
-      const arr2 = []
-      const List = this.dataObj[6].omsFrontPageDetailList
+      let arr1 = []
+      let arr2 = []
+      let List = this.dataObj[6].omsFrontPageDetailList
       List.map((item) => {
         arr1.push(item.query01)
         arr2.push(item.query02)
@@ -306,21 +306,21 @@ export default {
       this.myColumnarChart = this.$echarts.init(document.getElementById('ColumnarEchart'))
     },
     setLineOption() {
-      const that = this
-      const option = {
+      let that = this
+      let option = {
         xAxis: {
           type: 'category',
-          data: this.dataObj[3].arr2
+          data: this.dataObj[3].arr2,
           // data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
         },
         yAxis: {
-          type: 'value'
+          type: 'value',
         },
         grid: {
           left: '3%',
           right: '3%',
           bottom: '5%',
-          containLabel: true
+          containLabel: true,
         },
         series: [
           {
@@ -330,42 +330,42 @@ export default {
             smooth: true,
             lineStyle: {
               normal: {
-                color: '#9155FD'
-              }
+                color: '#9155FD',
+              },
             },
             itemStyle: {
               normal: {
-                color: '#9155FD'
-              }
+                color: '#9155FD',
+              },
             },
             areaStyle: {
-              color: 'rgba(230,222,251)'
-            }
-          }
-        ]
+              color: 'rgba(230,222,251)',
+            },
+          },
+        ],
       }
       this.myLineChart.setOption(option)
     },
     setColumnarOption() {
-      const that = this
-      const option = {
+      let that = this
+      let option = {
         xAxis: {
           type: 'category',
           // data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun York'],
           data: this.dataObj[6].arr2,
           axisLabel: {
             show: true,
-            interval: 0 // 使x轴上的文字显示完全
-          }
+            interval: 0, //使x轴上的文字显示完全
+          },
         },
         yAxis: {
-          type: 'value'
+          type: 'value',
         },
         grid: {
           left: '3%',
           right: '3%',
           bottom: '5%',
-          containLabel: true
+          containLabel: true,
         },
         series: [
           {
@@ -374,26 +374,26 @@ export default {
             type: 'bar',
             lineStyle: {
               normal: {
-                color: '#9155FD'
-              }
+                color: '#9155FD',
+              },
             },
             itemStyle: {
               normal: {
-                color: '#9155FD'
-              }
+                color: '#9155FD',
+              },
             },
             areaStyle: {
-              color: 'rgba(230,222,251)'
-            }
-          }
-        ]
+              color: 'rgba(230,222,251)',
+            },
+          },
+        ],
       }
       this.myColumnarChart.setOption(option)
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 * {
   color: #47494c;
 }

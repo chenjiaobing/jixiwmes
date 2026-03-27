@@ -2,7 +2,7 @@
   <a-modal
     title="corn表达式"
     :width="modalWidth"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
     @cancel="close"
@@ -409,7 +409,7 @@
         </a-tab-pane>
       </a-tabs>
       <div class="bottom">
-        <span class="value">{{ this.cron }}</span>
+        <span class="value">{{this.cron }}</span>
       </div>
     </div>
   </a-modal>
@@ -503,7 +503,7 @@ export default {
     },
     secondsText() {
       let seconds = ''
-      const cronEvery = this.result.second.cronEvery || ''
+      let cronEvery = this.result.second.cronEvery || ''
       switch (cronEvery.toString()) {
         case '1':
           seconds = '*'
@@ -525,7 +525,7 @@ export default {
     },
     minutesText() {
       let minutes = ''
-      const cronEvery = this.result.minute.cronEvery || ''
+      let cronEvery = this.result.minute.cronEvery || ''
       switch (cronEvery.toString()) {
         case '1':
           minutes = '*'
@@ -547,7 +547,7 @@ export default {
     },
     hoursText() {
       let hours = ''
-      const cronEvery = this.result.hour.cronEvery || ''
+      let cronEvery = this.result.hour.cronEvery || ''
       switch (cronEvery.toString()) {
         case '1':
           hours = '*'
@@ -569,7 +569,7 @@ export default {
     },
     daysText() {
       let days = ''
-      const cronEvery = this.result.day.cronEvery || ''
+      let cronEvery = this.result.day.cronEvery || ''
       switch (cronEvery.toString()) {
         case '1':
           break
@@ -607,7 +607,7 @@ export default {
     },
     weeksText() {
       let weeks = ''
-      const cronEvery = this.result.day.cronEvery || ''
+      let cronEvery = this.result.day.cronEvery || ''
       switch (cronEvery.toString()) {
         case '1':
         case '3':
@@ -638,7 +638,7 @@ export default {
     },
     monthsText() {
       let months = ''
-      const cronEvery = this.result.month.cronEvery || ''
+      let cronEvery = this.result.month.cronEvery || ''
       switch (cronEvery.toString()) {
         case '1':
           months = '*'
@@ -660,7 +660,7 @@ export default {
     },
     yearsText() {
       let years = ''
-      const cronEvery = this.result.year.cronEvery || ''
+      let cronEvery = this.result.year.cronEvery || ''
       switch (cronEvery.toString()) {
         case '1':
           years = '*'
@@ -698,7 +698,7 @@ export default {
         //   //this.result = clone(this.defaultValue);
         //   this.result = JSON.parse(JSON.stringify(this.defaultValue));
         // }
-        const label = this.data
+        let label = this.data
         if (label) {
           this.secondsReverseExp(label)
           this.minutesReverseExp(label)
@@ -733,9 +733,9 @@ export default {
       this.visible = false
     },
     secondsReverseExp(seconds) {
-      const val = seconds.split(' ')[0]
-      // alert(val);
-      const second = {
+      let val = seconds.split(' ')[0]
+      //alert(val);
+      let second = {
         cronEvery: '',
         incrementStart: 3,
         incrementIncrement: 5,
@@ -770,8 +770,8 @@ export default {
       this.result.second = second
     },
     minutesReverseExp(minutes) {
-      const val = minutes.split(' ')[1]
-      const minute = {
+      let val = minutes.split(' ')[1]
+      let minute = {
         cronEvery: '',
         incrementStart: 3,
         incrementIncrement: 5,
@@ -806,8 +806,8 @@ export default {
       this.result.minute = minute
     },
     hoursReverseExp(hours) {
-      const val = hours.split(' ')[2]
-      const hour = {
+      let val = hours.split(' ')[2]
+      let hour = {
         cronEvery: '',
         incrementStart: 3,
         incrementIncrement: 5,
@@ -842,9 +842,9 @@ export default {
       this.result.hour = hour
     },
     daysReverseExp(cron) {
-      const days = cron.split(' ')[3]
-      const weeks = cron.split(' ')[5]
-      const day = {
+      let days = cron.split(' ')[3]
+      let weeks = cron.split(' ')[5]
+      let day = {
         cronEvery: '',
         incrementStart: 1,
         incrementIncrement: 1,
@@ -855,7 +855,7 @@ export default {
         cronDaysBeforeEomMinus: 1,
         cronDaysNearestWeekday: 1
       }
-      const week = {
+      let week = {
         cronEvery: '',
         incrementStart: 1,
         incrementIncrement: 1,
@@ -894,7 +894,7 @@ export default {
             day.cronDaysBeforeEomMinus = days.split('L-')[1]
             break
           case days.includes('L'):
-            // alert(days);
+            //alert(days);
             if (days.len == 1) {
               day.cronEvery = '6'
               day.cronLastSpecificDomDay = '1'
@@ -938,8 +938,8 @@ export default {
       this.result.week = week
     },
     monthsReverseExp(cron) {
-      const months = cron.split(' ')[4]
-      const month = {
+      let months = cron.split(' ')[4]
+      let month = {
         cronEvery: '',
         incrementStart: 3,
         incrementIncrement: 5,
@@ -974,8 +974,8 @@ export default {
       this.result.month = month
     },
     yearReverseExp(cron) {
-      const years = cron.split(' ')[6]
-      const year = {
+      let years = cron.split(' ')[6]
+      let year = {
         cronEvery: '',
         incrementStart: 3,
         incrementIncrement: 5,
@@ -1062,7 +1062,7 @@ export default {
   }
 }
 </style>
-<style lang="less">
+<style lang="less" scoped>
 .container-widthEn {
   width: 755px;
 }

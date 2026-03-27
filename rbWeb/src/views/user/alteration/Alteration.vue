@@ -14,13 +14,13 @@
 </template>
 
 <script>
-  import Step1 from './Step1.vue'
-  import Step2 from './Step2.vue'
-  import Step3 from './Step3.vue'
-  import Step4 from './Step4.vue'
+  import Step1 from './Step1'
+  import Step2 from './Step2'
+  import Step3 from './Step3'
+  import Step4 from './Step4'
 
   export default {
-    name: 'Alteration',
+    name: "Alteration",
     components: {
       Step1,
       Step2,
@@ -33,20 +33,20 @@
         currentTab: 0,
         userList: {},
         // form
-        form: null
+        form: null,
       }
     },
     methods: {
 
       // handler
       nextStep(data) {
-        this.userList = data
+        this.userList = data;
         if (this.currentTab < 4) {
           this.currentTab += 1
         }
       },
       prevStep(data) {
-        this.userList = data
+        this.userList = data;
         if (this.currentTab > 0) {
           this.currentTab -= 1
         }
@@ -58,7 +58,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .steps {
     max-width: 750px;
     margin: 16px auto;

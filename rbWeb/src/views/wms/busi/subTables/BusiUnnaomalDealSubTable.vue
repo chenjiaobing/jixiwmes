@@ -15,22 +15,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -47,7 +47,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -60,52 +60,52 @@
           {
             title: this.$t('异常编号'),
             align: 'center',
-            dataIndex: 'unnarmalNo'
+            dataIndex: 'unnarmalNo',
           },
           {
             title: this.$t('处理人'),
             align: 'center',
-            dataIndex: 'dealUser'
+            dataIndex: 'dealUser',
           },
           {
             title: this.$t('处理时间'),
             align: 'center',
-            dataIndex: 'dealTime'
+            dataIndex: 'dealTime',
           },
           {
             title: this.$t('处理结果'),
             align: 'center',
-            dataIndex: 'dealResult'
+            dataIndex: 'dealResult',
           },
           {
             title: this.$t('处理备注'),
             align: 'center',
-            dataIndex: 'dealRemark'
+            dataIndex: 'dealRemark',
           },
           {
             title: this.$t('是否转交上级'),
             align: 'center',
-            dataIndex: 'isUpper'
+            dataIndex: 'isUpper',
           },
           {
             title: this.$t('处理时长(分)'),
             align: 'center',
-            dataIndex: 'dealHour'
+            dataIndex: 'dealHour',
           },
           {
             title: this.$t('转交人'),
             align: 'center',
-            dataIndex: 'upperUser'
+            dataIndex: 'upperUser',
           },
           {
             title: this.$t('附件ID'),
             align: 'center',
-            dataIndex: 'fileId'
-          }
+            dataIndex: 'fileId',
+          },
         ],
         url: {
-          listByMainId: '/busi/busiUnnormal/queryBusiUnnaomalDealByMainId'
-        }
+          listByMainId: '/busi/busiUnnormal/queryBusiUnnaomalDealByMainId',
+        },
       }
     },
     watch: {
@@ -132,9 +132,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

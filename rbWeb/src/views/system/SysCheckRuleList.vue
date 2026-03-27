@@ -17,15 +17,15 @@
           <template v-if="toggleSearchStatus"></template>
           <a-col :md="6" :sm="8">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
-                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' ) }}
+                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
               </a>
             </span>
@@ -36,8 +36,8 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('编码校验规则')">{{ $t('导出') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('编码校验规则')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -46,12 +46,12 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
-            <a-icon type="delete" />{{ $t('删除') }}
+            <a-icon type="delete" />{{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
@@ -69,7 +69,7 @@
         <span>项</span>
         <template v-if="selectedRowKeys.length>0">
           <a-divider type="vertical" />
-          <a @click="onClearSelected">{{ $t('清空') }}</a>
+          <a @click="onClearSelected">{{$t('清空')}}</a>
         </template>
       </template>
     </a-alert>
@@ -87,7 +87,7 @@
       @change="handleTableChange"
     >
       <template slot="action" slot-scope="text, record">
-        <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+        <a @click="handleEdit(record)">{{$t('编辑')}}</a>
         <a-divider type="vertical" />
         <a @click="handleTest(record)">功能测试</a>
         <a-divider type="vertical" />
@@ -102,8 +102,8 @@
             </a-menu-item>
           </a-menu>
         </a-dropdown> -->
-        <a-popconfirm title="确定删除吗？" @confirm="handleDelete(record.id)">
-          <a>{{ $t('删除') }}</a>
+         <a-popconfirm title="确定删除吗？" @confirm="handleDelete(record.id)">
+           <a>{{$t('删除')}}</a>
         </a-popconfirm>
       </template>
     </a-table>
@@ -172,7 +172,7 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {

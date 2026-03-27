@@ -4,109 +4,112 @@ import com.alibaba.fastjson.JSONObject;
 import com.base.common.util.oConvertUtils;
 import org.springframework.stereotype.Component;
 
-import java.io.File;
 import java.util.ArrayList;
-import java.util.Scanner;
 import java.util.List;
 
+/**
+ * 省市区编码工具类
+ * 用于省市区编码与文本互转
+ */
 @Component("pca")
 public class ProvinceCityArea {
-    List<Area> areaList;
 
-    public String getText(String code){
-        this.initAreaList();
-        if(this.areaList!=null || this.areaList.size()>0){
-            List<String> ls = new ArrayList<String>();
-            getAreaByCode(code,ls);
-            return String.join("/",ls);
+    private volatile List<Area> areaList;
+
+    /**
+     * 根据编码获取省市区文本（用 / 分隔）
+     */
+    public String getText(String code) {
+        initAreaList();
+        if (areaList == null || areaList.isEmpty()) {
+            return "";
         }
-        return "";
+        List<String> list = new ArrayList<>();
+        getAreaByCode(code, list);
+        return String.join("/", list);
     }
 
-    public String getCode(String text){
-        this.initAreaList();
-        if(areaList!=null || areaList.size()>0){
-            for(int i=areaList.size()-1;i>=0;i--){
-                if(text.indexOf(areaList.get(i).getText())>=0){
-                    return areaList.get(i).getId();
-                }
+    /**
+     * 根据文本获取编码
+     */
+    public String getCode(String text) {
+        initAreaList();
+        if (areaList == null || areaList.isEmpty()) {
+            return null;
+        }
+        for (int i = areaList.size() - 1; i >= 0; i--) {
+            Area area = areaList.get(i);
+            if (text.contains(area.getText())) {
+                return area.getId();
             }
         }
         return null;
     }
 
-    public void getAreaByCode(String code,List<String> ls){
-        for(Area area: areaList){
-            if(area.getId().equals(code)){
-                String pid = area.getPid();
-                ls.add(0,area.getText());
-                getAreaByCode(pid,ls);
+    /**
+     * 递归获取上级区域
+     */
+    private void getAreaByCode(String code, List<String> list) {
+        for (Area area : areaList) {
+            if (area.getId().equals(code)) {
+                list.add(0, area.getText());
+                getAreaByCode(area.getPid(), list);
+                break;
             }
         }
     }
 
-    private void initAreaList(){
-        //System.out.println("=====================");
-        if(this.areaList==null || this.areaList.size()==0){
-            this.areaList = new ArrayList<Area>();
-            try {
-                String jsonData = oConvertUtils.readStatic("classpath:static/pca.json");
-                JSONObject baseJson = JSONObject.parseObject(jsonData);
-                //第一层 省
-                JSONObject provinceJson = baseJson.getJSONObject("86");
-                for(String provinceKey: provinceJson.keySet()){
-                    //System.out.println("===="+provinceKey);
-                    Area province = new Area(provinceKey,provinceJson.getString(provinceKey),"86");
-                    this.areaList.add(province);
-                    //第二层 市
-                    JSONObject cityJson = baseJson.getJSONObject(provinceKey);
-                    for(String cityKey:cityJson.keySet()){
-                        //System.out.println("-----"+cityKey);
-                        Area city = new Area(cityKey,cityJson.getString(cityKey),provinceKey);
-                        this.areaList.add(city);
-                        //第三层 区
-                        JSONObject areaJson =  baseJson.getJSONObject(cityKey);
-                        if(areaJson!=null){
-                            for(String areaKey:areaJson.keySet()){
-                                //System.out.println("········"+areaKey);
-                                Area area = new Area(areaKey,areaJson.getString(areaKey),cityKey);
-                                this.areaList.add(area);
+    /**
+     * 初始化省市区数据（双重校验锁，线程安全）
+     */
+    private void initAreaList() {
+        if (areaList == null) {
+            synchronized (this) {
+                if (areaList == null) {
+                    areaList = new ArrayList<>();
+                    try {
+                        String jsonData = oConvertUtils.readStatic("classpath:static/pca.json");
+                        JSONObject baseJson = JSONObject.parseObject(jsonData);
+
+                        // 省
+                        JSONObject provinceJson = baseJson.getJSONObject("86");
+                        for (String provinceKey : provinceJson.keySet()) {
+                            Area province = new Area(provinceKey, provinceJson.getString(provinceKey), "86");
+                            areaList.add(province);
+
+                            // 市
+                            JSONObject cityJson = baseJson.getJSONObject(provinceKey);
+                            for (String cityKey : cityJson.keySet()) {
+                                Area city = new Area(cityKey, cityJson.getString(cityKey), provinceKey);
+                                areaList.add(city);
+
+                                // 区
+                                JSONObject areaJson = baseJson.getJSONObject(cityKey);
+                                if (areaJson != null) {
+                                    for (String areaKey : areaJson.keySet()) {
+                                        Area area = new Area(areaKey, areaJson.getString(areaKey), cityKey);
+                                        areaList.add(area);
+                                    }
+                                }
                             }
                         }
+                    } catch (Exception e) {
+                        e.printStackTrace();
                     }
                 }
-            } catch (Exception e) {
-                e.printStackTrace();
             }
         }
-
     }
 
+    /**
+     * 区域内部类
+     */
+    static class Area {
+        private final String id;
+        private final String text;
+        private final String pid;
 
-    private String jsonRead(File file){
-        Scanner scanner = null;
-        StringBuilder buffer = new StringBuilder();
-        try {
-            scanner = new Scanner(file, "utf-8");
-            while (scanner.hasNextLine()) {
-                buffer.append(scanner.nextLine());
-            }
-        } catch (Exception e) {
-
-        } finally {
-            if (scanner != null) {
-                scanner.close();
-            }
-        }
-        return buffer.toString();
-    }
-
-    class Area{
-        String id;
-        String text;
-        String pid;
-
-        public Area(String id,String text,String pid){
+        public Area(String id, String text, String pid) {
             this.id = id;
             this.text = text;
             this.pid = pid;

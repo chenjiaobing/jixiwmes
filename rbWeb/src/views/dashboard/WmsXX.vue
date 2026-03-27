@@ -17,13 +17,13 @@
 
           <a-col :span="8">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -31,7 +31,7 @@
     </div>
 
     <div class="table-operator">
-      <a-button type="primary" @click="readAll" icon="book">{{ $t('全部标注已读') }}</a-button>
+      <a-button type="primary" @click="readAll" icon="book">{{$t('全部标注已读')}}</a-button>
     </div>
 
     <a-table
@@ -46,7 +46,7 @@
       @change="handleTableChange"
     >
       <span slot="action" slot-scope="text, record">
-        <a @click="showAnnouncement(record)">{{ $t('查看') }}</a>
+        <a @click="showAnnouncement(record)">{{$t('查看')}}</a>
       </span>
     </a-table>
     <show-announcement ref="ShowAnnouncement"></show-announcement>
@@ -136,7 +136,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'right',
+          fixed: "right",
           scopedSlots: { customRender: 'action' }
         }
       ],
@@ -171,10 +171,10 @@ export default {
       }
     },
     syncHeadNotic(anntId) {
-      getAction('sys/annountCement/syncNotic', { anntId })
+      getAction('sys/annountCement/syncNotic', { anntId: anntId })
     },
     readAll() {
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否全部标注已读?'),

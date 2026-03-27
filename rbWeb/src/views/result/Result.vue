@@ -14,29 +14,32 @@
   </div>
 </template>
 
-<script setup>
-// 'isSuccess', 'title', 'description'
-defineProps({
-  isSuccess: {
-    type: Boolean,
-    default: false
-  },
-  title: {
-    type: String,
-    default: ''
-  },
-  description: {
-    type: String,
-    default: ''
-  },
-  content: {
-    type: Boolean,
-    default: true
+<script>
+  export default {
+    name: "Result",
+    // 'isSuccess', 'title', 'description'
+    props: {
+      isSuccess: {
+        type: Boolean,
+        default: false
+      },
+      title: {
+        type: String,
+        default: ''
+      },
+      description: {
+        type: String,
+        default: ''
+      },
+      content: {
+        type: Boolean,
+        default: true
+      }
+    }
   }
-})
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .result {
     text-align: center;
     width: 72%;

@@ -1,8 +1,11 @@
 package com.base.common.util;
 
+import lombok.Getter;
+
 /**
  * 系统公告自定义跳转方式
  */
+@Getter
 public enum SysAnnmentTypeEnum {
     /**
      * 邮件跳转组件
@@ -32,24 +35,12 @@ public enum SysAnnmentTypeEnum {
         this.openPage = openPage;
     }
 
-    public String getType() {
-        return type;
-    }
-
     public void setType(String type) {
         this.type = type;
     }
 
-    public String getOpenType() {
-        return openType;
-    }
-
     public void setOpenType(String openType) {
         this.openType = openType;
-    }
-
-    public String getOpenPage() {
-        return openPage;
     }
 
     public void setOpenPage(String openPage) {

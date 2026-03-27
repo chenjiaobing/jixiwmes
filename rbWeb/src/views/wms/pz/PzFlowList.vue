@@ -7,23 +7,23 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('流程编号')">
-              <a-input v-model="queryParam.flowNo" :placeholder="$t('请输入流程编号')"/>
+             <a-input v-model="queryParam.flowNo" :placeholder="$t('请输入流程编号')"/>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('流程名称')">
-              <a-input v-model="queryParam.flowName" :placeholder="$t('请输入流程名称')"/>
+             <a-input v-model="queryParam.flowName" :placeholder="$t('请输入流程名称')"/>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('流程类型')">
-              <a-input v-model="queryParam.flowType" :placeholder="$t('请输入流程类型')"/>
+             <a-input v-model="queryParam.flowType" :placeholder="$t('请输入流程类型')"/>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span class="table-page-search-submitButtons table-operator">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset">{{$t('重置')}}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 <span>{{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}</span>
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -37,16 +37,10 @@
 
     <!-- 操作按钮区域 begin -->
     <div class="table-operator">
-      <a-button type="primary" icon="plus" @click="handleAdd">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls($t('流程配置主'))">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+      <a-button type="primary" icon="plus" @click="handleAdd">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls($t('流程配置主'))">{{$t('导出')}}</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>
@@ -54,11 +48,11 @@
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete"/>
-            <span>{{ $t('删除') }}</span>
+            <span>{{$t('删除')}}</span>
           </a-menu-item>
         </a-menu>
         <a-button>
-          <span>{{ $t('批量操作') }}</span>
+          <span>{{$t('批量操作')}}</span>
           <a-icon type="down"/>
         </a-button>
       </a-dropdown>
@@ -70,15 +64,14 @@
 
       <a-alert type="info" showIcon style="margin-bottom: 16px;">
         <template slot="message">
-          <span>{{ $t('已选择') }}</span>
+          <span>{{$t('已选择')}}</span>
           <a style="font-weight: 600;padding: 0 4px;">{{ selectedRowKeys.length }}</a>
-          <span>{{ $t('项') }}</span>
-          <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+          <span>{{$t('项')}}</span>
+          <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
         </template>
       </a-alert>
 
-      <e-table
-        headingCode="PzFlowList"
+      <e-table headingCode="PzFlowList"
         ref="table"
         size="middle"
         bordered
@@ -111,13 +104,14 @@
 
         <template slot="imgSlot" slot-scope="text">
           <div style="font-size: 12px;font-style: italic;">
-            <span v-if="!text">{{ $t('无图片') }}</span>
+            <span v-if="!text">{{$t('无图片')}}</span>
             <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
           </div>
         </template>
 
+
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             ghost
@@ -126,12 +120,12 @@
             size="small"
             @click="downloadFile(text)"
           >
-            <span>{{ $t('下载') }}</span>
+            <span>{{$t('下载')}}</span>
           </a-button>
         </template>
 
         <template slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical"/>
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">
@@ -145,11 +139,11 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown> -->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
-          <a-divider type="vertical" />
-          <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
-          </a-popconfirm>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
+            <a-divider type="vertical" />
+            <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
+            <a>{{$t('删除')}}</a>
+            </a-popconfirm>
         </template>
 
       </e-table>
@@ -167,7 +161,7 @@
   import { JeecgListMixin } from '@/mixins/JeecgListMixin'
   import PzFlowModal from './modules/PzFlowModal'
   import PzFlowTaskSubTable from './subTables/PzFlowTaskSubTable'
-  import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
+  import {filterMultiDictText} from '@/components/dict/JDictSelectUtil'
   import '@/assets/less/TableExpand.less'
 
   export default {
@@ -175,7 +169,7 @@
     mixins: [JeecgListMixin],
     components: {
       PzFlowModal,
-      PzFlowTaskSubTable
+      PzFlowTaskSubTable,
     },
     data() {
       return {
@@ -193,29 +187,29 @@
             title: this.$t('操作'),
             dataIndex: 'action',
             align: 'center',
-            fixed: 'left',
-            scopedSlots: { customRender: 'action' }
+            fixed: "left",
+            scopedSlots: { customRender: 'action' },
           },
           {
             title: this.$t('流程编号'),
             align: 'center',
-            dataIndex: 'flowNo'
+            dataIndex: 'flowNo',
           },
           {
             title: this.$t('流程名称'),
             align: 'center',
-            dataIndex: 'flowName'
+            dataIndex: 'flowName',
           },
           {
             title: this.$t('流程描述'),
             align: 'center',
-            dataIndex: 'flowDesc'
+            dataIndex: 'flowDesc',
           },
           {
             title: this.$t('流程类型'),
             align: 'center',
-            dataIndex: 'flowType'
-          }
+            dataIndex: 'flowType',
+          },
           // {
           //   title: '物料分类',
           //   align: 'center',
@@ -276,17 +270,17 @@
           delete: '/pz/pzFlow/delete',
           deleteBatch: '/pz/pzFlow/deleteBatch',
           exportXlsUrl: '/pz/pzFlow/exportXls',
-          importExcelUrl: '/pz/pzFlow/importExcel'
+          importExcelUrl: '/pz/pzFlow/importExcel',
         },
-        superFieldList: []
+        superFieldList:[],
       }
     },
     created() {
-      this.getSuperFieldList()
+      this.getSuperFieldList();
     },
     computed: {
       importExcelUrl() {
-        return window._CONFIG.domianURL + this.url.importExcelUrl
+        return window._CONFIG['domianURL'] + this.url.importExcelUrl
       }
     },
     methods: {
@@ -299,11 +293,11 @@
           this.expandedRowKeys.push(record.id)
         }
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'flowNo', text: '流程编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'flowName', text: '流程名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'flowDesc', text: '流程描述', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'flowNo',text:'流程编号',dictCode:''})
+        fieldList.push({type:'string',value:'flowName',text:'流程名称',dictCode:''})
+        fieldList.push({type:'string',value:'flowDesc',text:'流程描述',dictCode:''})
         // fieldList.push({type:'sel_search',value:'gtypeCode',text:'物料分类',dictTable:'conf_mat_stor_type_marked', dictText:'mat_stor_type_desc', dictCode:'mat_stor_type_no'})
         // fieldList.push({type:'string',value:'gtypeName',text:'物料分类',dictCode:''})
         // fieldList.push({type:'sel_search',value:'goodsNo',text:'物料件号',dictTable:'base_goods', dictText:'goods_name', dictCode:'goods_no'})
@@ -319,6 +313,6 @@
     }
   }
 </script>
-<style lang="less">
+<style lang="less" scoped>
   @import '~@assets/less/common.less';
 </style>

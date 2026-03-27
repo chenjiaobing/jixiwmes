@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -90,7 +90,7 @@ export default {
       this.visible = true
       this.$nextTick(() => {
         this.form.setFieldsValue(pick(this.model, 'name', 'keyWord', 'sex', 'age', 'email', 'content'))
-        // 时间格式化
+        //时间格式化
         this.form.setFieldsValue({
           punchTime: this.model.punchTime ? moment(this.model.punchTime, 'YYYY-MM-DD HH:mm:ss') : null
         })
@@ -116,8 +116,8 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
-          // 时间格式化
+          let formData = Object.assign(this.model, values)
+          //时间格式化
           formData.punchTime = formData.punchTime ? formData.punchTime.format('YYYY-MM-DD HH:mm:ss') : null
           formData.birthday = formData.birthday ? formData.birthday.format() : null
 

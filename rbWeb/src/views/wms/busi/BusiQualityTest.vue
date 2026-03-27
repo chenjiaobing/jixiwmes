@@ -1,7 +1,7 @@
 <template>
   <a-card :bordered="false" :bodyStyle="bodyStyle" class="card">
     <!-- <iframe :src="`http://54.193.56.94:8080/pda/#/pages/index/index?[params]`" width="390px" height="844px" scrolling="auto" ref="newScreen" ></iframe> -->
-    <!-- width="100%"
+    <!-- width="100%" 
     height="100%"  -->
     <div class="phone">
       <div class="phoneContent">
@@ -35,7 +35,7 @@ export default {
       bodyStyle: { height: '900px', 'text-align': 'center' },
       params: '',
       iframeWin: null,
-      url: ''
+      url: '',
     }
   },
 
@@ -51,7 +51,7 @@ export default {
     GetDictItems(Code) {
       getAction('/sys/dict/getDictItems/' + Code).then((res) => {
         if (res.result.length > 0) {
-          const baseUrl = res.result[0].text
+          let baseUrl = res.result[0].text
            this.url = baseUrl + '/pda/#/pages/index/index'
         } else {
            this.url = ''
@@ -59,10 +59,10 @@ export default {
         }
       })
     }
-  }
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 .card {
   position: relative;

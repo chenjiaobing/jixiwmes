@@ -4,9 +4,9 @@
 
       <a-alert type="info" :showIcon="true">
         <div slot="message">
-          {{ $t('上次更新时间：') }}{{ this.time }}
+          {{$t('上次更新时间：')}}{{ this.time }}
           <a-divider type="vertical"/>
-          <a @click="handleClickUpdate">{{ $t('立即更新') }}</a>
+          <a @click="handleClickUpdate">{{$t('立即更新')}}</a>
         </div>
       </a-alert>
 
@@ -95,14 +95,14 @@
           getAction('actuator/metrics/process.uptime'),
           getAction('actuator/metrics/process.cpu.usage')
         ]).then((res) => {
-          const info = []
+          let info = []
           res.forEach((value, id) => {
             let more = this.moreInfo[value.name]
             if (!(more instanceof Array)) {
               more = ['']
             }
             more.forEach((item, idx) => {
-              const param = value.name + item
+              let param = value.name + item
               let val = value.measurements[idx].value
               if (param === 'system.cpu.usage' || param === 'process.cpu.usage') {
                 val = this.convert(val, Number)

@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -102,7 +102,7 @@ export default {
       this.edit({})
     },
     edit(record) {
-      const that = this
+      let that = this
       that.form.resetFields()
       this.model = Object.assign({}, record)
       console.log(this.model)
@@ -123,7 +123,7 @@ export default {
       this.form.validateFields((err, values) => {
         console.log('values', values)
         if (!err) {
-          if (typeof values.cronExpression === 'undefined' || Object.keys(values.cronExpression).length == 0) {
+          if (typeof values.cronExpression == 'undefined' || Object.keys(values.cronExpression).length == 0) {
             this.$message.warning('请输入cron表达式!')
             return false
           }
@@ -138,8 +138,8 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
-          // 时间格式化
+          let formData = Object.assign(this.model, values)
+          //时间格式化
 
           console.log('提交参数', formData)
           httpAction(httpurl, formData, method)

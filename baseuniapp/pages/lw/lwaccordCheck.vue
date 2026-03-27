@@ -111,7 +111,7 @@ import { log } from '../../plugin/uni-simple-router/helpers/warn';
 						uni.showToast({title: "查询不到此仓位" ,icon: 'none'})
 						this.resetFocus("Focus1")
 						this.value1 = ""
-						return
+
 					}
 				})
 			},
@@ -129,7 +129,7 @@ import { log } from '../../plugin/uni-simple-router/helpers/warn';
 						uni.showToast({title: "此仓位查询不到货物" ,icon: 'none'})
 						this.resetFocus("Focus1")
 						this.value1 = ""
-						return
+
 					}
 				})
 			},

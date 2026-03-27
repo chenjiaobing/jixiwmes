@@ -29,8 +29,8 @@
 
 <script>
 import { getAction } from '@/api/manage'
-import * as echart from 'echarts'
-import moment from 'moment'
+import * as echart from 'echarts';
+import moment from 'moment';
 export default {
   name: 'BIlargeSizeTop2',
   components: {},
@@ -64,15 +64,15 @@ export default {
       if (e != 1) {
         this.loading = true
       }
-      const arr3 = []
-      const daysInMonth = moment().daysInMonth()
+      let arr3 = []
+      let daysInMonth = moment().daysInMonth()
       for (let index = 0; index < daysInMonth; index++) {
         arr3.push({ query01: index + 1, query02: moment().date(index + 1).format('YYYY-MM-DD') })
       }
-      // 本月第一天
-      const start = moment().startOf('month').format('YYYY-MM-DD') // 2020-12-01
-      // 本月最后一天
-      const end = moment().endOf('month').format('YYYY-MM-DD') // 2020-12-31
+      //本月第一天
+      let start = moment().startOf('month').format('YYYY-MM-DD'); //2020-12-01
+      //本月最后一天
+      let end = moment().endOf('month').format('YYYY-MM-DD'); //2020-12-31
       getAction('/base/lwpdaGapi/getList', { query02: this.itemKey, query03: start, query04: end, listType: 'bitop02' }).then((res) => {
         this.loading = false
         if (res.success && res.result.records.length != 0) {
@@ -83,19 +83,19 @@ export default {
               }
             })
           })
-          const arr1 = []
-          const arr2 = []
+          let arr1 = []
+          let arr2 = []
           arr3.map(item => {
             arr1.push(item.query01)
             arr2.push(item.query03 ? item.query03 : 0)
           })
-          console.log(arr3, arr1, arr2)
+          console.log(arr3, arr1, arr2);
           this.data = arr1
           this.data2 = arr2
           this.init2(arr1, arr2)
         } else {
-          const arr1 = []
-          const arr2 = []
+          let arr1 = []
+          let arr2 = []
           for (let index = 0; index < daysInMonth; index++) {
             arr1.push(index + 1)
             arr2.push(0)
@@ -109,46 +109,46 @@ export default {
     },
     zhixingdonghua(W, H) {
       if (this.myChart) {
-        const option = this.myChart.getOption()
-        this.myChart.clear()
+        let option = this.myChart.getOption();
+        this.myChart.clear();
         this.$nextTick(() => {
           let width = 0
           let height = 0
-          const that = this
+          let that = this
           setTimeout(() => {
-            const chartContainer = document.getElementById('sxtop22')
-            width = chartContainer.clientWidth
-            height = chartContainer.clientHeight
-            that.myChart.setOption(option)
+            var chartContainer = document.getElementById('sxtop22');
+            width = chartContainer.clientWidth;
+            height = chartContainer.clientHeight;
+            that.myChart.setOption(option);
             that.myChart.resize({
-              width,
-              height
-            })
+              width: width,
+              height: height
+            });
             that.loading = false
-          }, 600)
+          }, 600);
         })
       }
     },
     donghua() {
-      const option = this.myChart.getOption()
-      this.myChart.clear()
-      this.myChart.setOption(option)
+      let option = this.myChart.getOption();
+      this.myChart.clear();
+      this.myChart.setOption(option);
     },
     init2(datatitle, data) {
-      const chartDom = document.getElementById('sxtop2')
-      this.width = chartDom.clientWidth
-      this.height = chartDom.clientHeight
-      this.myChart = echart.init(chartDom)
-      const jt = moment().date()
-      const zt = moment().subtract(1, 'days').date()
-      let option
+      var chartDom = document.getElementById('sxtop2');
+      this.width = chartDom.clientWidth;
+      this.height = chartDom.clientHeight;
+      this.myChart = echart.init(chartDom);
+      let jt = moment().date();
+      let zt = moment().subtract(1, 'days').date();
+      var option;
       option = {
         color: ['rgb(33,81,163)'], // 设置柱子颜色
         grid: {
-          left: '10%', // 设置图表左边距
-          right: '2%', // 设置图表右边距
-          top: '10%', // 设置图表上边距
-          bottom: '12%' // 设置图表下边距
+          left: '10%',   // 设置图表左边距
+          right: '2%',  // 设置图表右边距
+          top: '10%',    // 设置图表上边距
+          bottom: '12%'  // 设置图表下边距
         },
         xAxis: {
           type: 'category',
@@ -174,7 +174,7 @@ export default {
           },
           splitLine: { // 设置分割线样式
             lineStyle: {
-              color: ['rgb(22,32,62)'] // 分割线颜色
+              color: ['rgb(22,32,62)'], // 分割线颜色
             }
           },
           axisLabel: { // 设置Y轴文字样式
@@ -183,48 +183,48 @@ export default {
         },
         series: [
           {
-            data,
+            data: data,
             type: 'bar',
             barWidth: '40%', // 设置柱子宽度
             label: { // 设置柱子上的文字样式
               show: false,
               position: 'top', // 文字显示在柱子顶部
-              color: '#fff'
+              color: "#fff"
             },
             itemStyle: { // 添加这一段来设置柱子的样式
               color: new echart.graphic.LinearGradient(0, 0, 0, 1, [ // 渐变色的定义
                 { offset: 0, color: 'rgb(96,1,254)' }, // 渐变起始颜色
-                { offset: 1, color: 'rgb(188,1,254)' } // 渐变结束颜色
+                { offset: 1, color: 'rgb(188,1,254)' }   // 渐变结束颜色
               ])
             }
           },
           {
             name: 'Line Chart',
             type: 'line',
-            data,
+            data: data,
             smooth: false, // 是否平滑曲线
             lineStyle: {
-              width: 2 // 线宽
+              width: 2, // 线宽
             },
             // 使用visualMap控制颜色，因此不需要直接指定颜色
             color: 'rgb(120,107,160)',
             label: { // 设置折线上的文字样式
               show: true, // 显示数值
               position: 'top', // 文字显示在折线顶部
-              color: '#fff',
+              color: "#fff",
               formatter: function (params) {
-                if (params.dataIndex == (jt - 1) || params.dataIndex == (zt - 1)) {
-                  return Number(params.value)
+                if (params.dataIndex == (jt -1) || params.dataIndex == (zt -1) ) {
+                  return Number(params.value) ;
                 } else {
-                  return ''
+                  return '';
                 }
               }
-            }
+            },
           }
         ]
-      }
+      };
 
-      option && this.myChart.setOption(option)
+      option && this.myChart.setOption(option);
     }
   }
 }

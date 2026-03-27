@@ -140,7 +140,7 @@
   const DetailListItem = DetailList.Item
 
   export default {
-    name: 'Advanced',
+    name: "Advanced",
     components: {
       PageLayout,
       DetailList,
@@ -180,7 +180,7 @@
             title: '执行结果',
             dataIndex: 'status',
             key: 'status',
-            scopedSlots: { customRender: 'status' }
+            scopedSlots: { customRender: 'status' },
           },
           {
             title: '操作时间',
@@ -278,21 +278,21 @@
             updatedAt: '2017-10-03  19:23:12',
             remark: '-'
           }
-        ]
+        ],
       }
     },
     filters: {
       statusFilter(status) {
         const statusMap = {
-          agree: '成功',
-          reject: '驳回'
+          'agree': '成功',
+          'reject': '驳回'
         }
         return statusMap[status]
       },
       statusTypeFilter(type) {
         const statusTypeMap = {
-          agree: 'success',
-          reject: 'error'
+          'agree': 'success',
+          'reject': 'error'
         }
         return statusTypeMap[type]
       }
@@ -300,7 +300,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 
   .detail-layout {
     margin-left: 44px;

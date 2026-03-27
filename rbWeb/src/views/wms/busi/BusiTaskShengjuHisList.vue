@@ -19,53 +19,53 @@
               <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
             </a-form-item>
           </a-col> -->
+          
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('载具码')">
+                <a-input :placeholder="$t('请输入载具码')" v-model="queryParam.stackNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="4" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('班次')">
+                <j-dict-select-tag type="list" v-model="queryParam.workClass" dictCode="bc" :placeholder="$t('请选择班次')" />
+               <!-- <a-input :placeholder="$t('请输入班次')" v-model="queryParam.workClass"></a-input> -->
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('操作人')">
+                <j-popup
+                  v-model="queryParam.operUser_t"
+                  field="operUser_t"
+                  org-fields="username,realname"
+                  dest-fields="operUser,operUser_t"
+                  code="sys_user"
+                  :multi="false"
+                  @input="popupCallback"
+                />
+                <!-- <a-input :placeholder="$t('请输入操作人')" v-model="queryParam.operUser"></a-input> -->
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('当前仓位')">
+                <a-input :placeholder="$t('请输入当前仓位')" v-model="queryParam.sourceStorage"></a-input>
+              </a-form-item>
+            </a-col>
 
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('载具码')">
-              <a-input :placeholder="$t('请输入载具码')" v-model="queryParam.stackNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="4" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('班次')">
-              <j-dict-select-tag type="list" v-model="queryParam.workClass" dictCode="bc" :placeholder="$t('请选择班次')" />
-              <!-- <a-input :placeholder="$t('请输入班次')" v-model="queryParam.workClass"></a-input> -->
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('操作人')">
-              <j-popup
-                v-model="queryParam.operUser_t"
-                field="operUser_t"
-                org-fields="username,realname"
-                dest-fields="operUser,operUser_t"
-                code="sys_user"
-                :multi="false"
-                @input="popupCallback"
-              />
-              <!-- <a-input :placeholder="$t('请输入操作人')" v-model="queryParam.operUser"></a-input> -->
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('当前仓位')">
-              <a-input :placeholder="$t('请输入当前仓位')" v-model="queryParam.sourceStorage"></a-input>
-            </a-form-item>
-          </a-col>
-
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('目标仓位')">
-              <a-input :placeholder="$t('请输入目标仓位')" v-model="queryParam.tarStorage"></a-input>
-            </a-form-item>
-          </a-col>
-
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('目标仓位')">
+                <a-input :placeholder="$t('请输入目标仓位')" v-model="queryParam.tarStorage"></a-input>
+              </a-form-item>
+            </a-col>
+         
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -80,11 +80,9 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:sjhkTkExp'"
-        @click="handleExportSetXls('历史任务-盛具回空')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="download"
+      v-has="'admin:sjhkTkExp'"
+      @click="handleExportSetXls('历史任务-盛具回空')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -112,13 +110,12 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:sjhkTkClear'">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:sjhkTkClear'">{{$t('清空')}}</a>
       </div>
 
-      <e-table
-        headingCode="BusiTaskShengjuHisList"
+      <e-table headingCode="BusiTaskShengjuHisList"
         ref="table"
         size="middle"
 
@@ -137,7 +134,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -147,7 +144,7 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -156,11 +153,11 @@
             size="small"
             @click="downloadFile(text)"
             v-has="'admin:sjhkTkDwLoad'"
-          >{{ $t('下载') }}</a-button>
+          >{{$t('下载')}}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <!-- <a-dropdown>
@@ -176,7 +173,7 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <!-- <a-divider type="vertical" />
             <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
              <a>{{$t('删除')}}</a>
@@ -198,7 +195,7 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
 
   export default {
     name: 'BusiTaskShengjuHisList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       BusiTaskShengjuHisModal
     },
@@ -220,8 +217,8 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
           {
             title: this.$t('操作'),
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'left',
+            align:"center",
+            fixed:'left',
             scopedSlots: { customRender: 'action' }
           },
           // {
@@ -241,7 +238,7 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
           // },
           {
             title: this.$t('载具码'),
-            align: 'center',
+            align:"center",
             dataIndex: 'stackNo'
           },
           // {
@@ -266,12 +263,12 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
           // },
           {
             title: this.$t('源类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'sourceType_dictText'
           },
           {
             title: this.$t('当前仓位'),
-            align: 'center',
+            align:"center",
             dataIndex: 'sourceStorage'
           },
           // {
@@ -281,7 +278,7 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
           // },
           {
             title: this.$t('目标仓位'),
-            align: 'center',
+            align:"center",
             dataIndex: 'tarStorage'
           },
           // {
@@ -306,7 +303,7 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
           // },
           {
             title: this.$t('班次'),
-            align: 'center',
+            align:"center",
             dataIndex: 'workClass_dictText'
           },
           // {
@@ -324,7 +321,7 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
           // },
           {
             title: this.$t('操作人'),
-            align: 'center',
+            align:"center",
             dataIndex: 'operUser_dictText'
           },
           // {
@@ -385,7 +382,7 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
           // },
           {
             title: this.$t('附件ID'),
-            align: 'center',
+            align:"center",
             dataIndex: 'fileId'
           },
           // {
@@ -418,26 +415,26 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
           // },
           {
             title: this.$t('创建人'),
-            align: 'center',
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
             title: this.$t('创建日期'),
-            align: 'center',
+            align:"center",
             dataIndex: 'createTime'
           },
           {
             title: this.$t('备注'),
-            align: 'center',
+            align:"center",
             dataIndex: 'remark'
-          }
+          },
         ],
         url: {
-          list: '/busi/busiTaskShengjuHis/list',
-          delete: '/busi/busiTaskShengjuHis/delete',
-          deleteBatch: '/busi/busiTaskShengjuHis/deleteBatch',
-          exportXlsUrl: '/busi/busiTaskShengjuHis/exportXls',
-          importExcelUrl: 'busi/busiTaskShengjuHis/importExcel'
+          list: "/busi/busiTaskShengjuHis/list",
+          delete: "/busi/busiTaskShengjuHis/delete",
+          deleteBatch: "/busi/busiTaskShengjuHis/deleteBatch",
+          exportXlsUrl: "/busi/busiTaskShengjuHis/exportXls",
+          importExcelUrl: "busi/busiTaskShengjuHis/importExcel",
 
         },
         dictOptions: {},
@@ -449,34 +446,34 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
+      getSuperFieldList(){
+        let fieldList=[];
         // fieldList.push({type:'string',value:'taskNo',text:'任务单号',dictCode:'is_select'})
         // fieldList.push({type:'string',value:'goodsNo',text:'物料件号',dictCode:''})
         // fieldList.push({type:'string',value:'goodsName',text:'物料名称',dictCode:''})
-        fieldList.push({ type: 'string', value: 'stackNo', text: '载具码', dictCode: '' })
+        fieldList.push({type:'string',value:'stackNo',text:'载具码',dictCode:''})
         // fieldList.push({type:'string',value:'suplyCode',text:'供应商代码',dictCode:''})
         // fieldList.push({type:'string',value:'suplyName',text:'供应商名称',dictCode:''})
         // fieldList.push({type:'string',value:'taskType',text:'任务类型',dictCode:''})
         // fieldList.push({type:'string',value:'linkName',text:'关联单号名称',dictCode:''})
-        fieldList.push({ type: 'string', value: 'sourceType', text: '源类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'sourceStorage', text: '当前仓位', dictCode: '' })
+        fieldList.push({type:'string',value:'sourceType',text:'源类型',dictCode:''})
+        fieldList.push({type:'string',value:'sourceStorage',text:'当前仓位',dictCode:''})
         // fieldList.push({type:'string',value:'tarType',text:'目标类型',dictCode:''})
-        fieldList.push({ type: 'string', value: 'tarStorage', text: '目标仓位', dictCode: '' })
+        fieldList.push({type:'string',value:'tarStorage',text:'目标仓位',dictCode:''})
         // fieldList.push({type:'BigDecimal',value:'taskNum',text:'任务数量',dictCode:''})
         // fieldList.push({type:'string',value:'taskUnit',text:'任务单位',dictCode:''})
         // fieldList.push({type:'BigDecimal',value:'completeNum',text:'已完成数量',dictCode:''})
         // fieldList.push({type:'int',value:'isChange',text:'单位是否转换',dictCode:''})
-        fieldList.push({ type: 'string', value: 'workClass', text: '班次', dictCode: '' })
+        fieldList.push({type:'string',value:'workClass',text:'班次',dictCode:''})
         // fieldList.push({type:'string',value:'reqUser',text:'请求人',dictCode:''})
         // fieldList.push({type:'date',value:'reqTime',text:'请求时间'})
-        fieldList.push({ type: 'string', value: 'operUser', text: '操作人', dictCode: '' })
+        fieldList.push({type:'string',value:'operUser',text:'操作人',dictCode:''})
         // fieldList.push({type:'date',value:'operTime',text:'最后操作时间'})
         // fieldList.push({type:'BigDecimal',value:'standardHour',text:'标准工时(分)',dictCode:''})
         // fieldList.push({type:'BigDecimal',value:'limitHour',text:'处理时限（分）',dictCode:''})
@@ -487,13 +484,13 @@ import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
         // fieldList.push({type:'int',value:'isUnnormal',text:'是否异常单',dictCode:''})
         // fieldList.push({type:'string',value:'produceBatchNo',text:'生产批次',dictCode:''})
         // fieldList.push({type:'string',value:'imBatchNo',text:'生产日期',dictCode:''})
-        fieldList.push({ type: 'string', value: 'fileId', text: '附件ID', dictCode: '' })
+        fieldList.push({type:'string',value:'fileId',text:'附件ID',dictCode:''})
         // fieldList.push({type:'string',value:'taskStatus',text:'任务状态',dictCode:''})
         // fieldList.push({type:'string',value:'linkNo',text:'关联单号',dictCode:''})
         // fieldList.push({type:'string',value:'linkType',text:'关联类型',dictCode:''})
         // fieldList.push({type:'string',value:'linkLineItemNo',text:'关联行项目号',dictCode:''})
         // fieldList.push({type:'date',value:'bakTime',text:'备份时间'})
-         fieldList.push({ type: 'Text', value: 'remark', text: '备注', dictCode: '' })
+         fieldList.push({type:'Text',value:'remark',text:'备注',dictCode:''})
         this.superFieldList = fieldList
       }
     }

@@ -55,13 +55,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('AGV小车绑定表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -81,11 +75,10 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="SpsBindingAgvList"
+      <e-table headingCode="SpsBindingAgvList"
         ref="table"
         size="middle"
-
+        
         bordered
         rowKey="id"
         :columns="columns"
@@ -149,12 +142,12 @@
   import { mixinDevice } from '@/utils/mixin'
   import { JeecgListMixin } from '@/mixins/JeecgListMixin'
   import SpsBindingAgvModal from './modules/SpsBindingAgvModal'
-  import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
-  import { getAction } from '@/api/manage'
+  import {filterMultiDictText} from '@/components/dict/JDictSelectUtil'
+  import {  getAction } from '@/api/manage'
 
   export default {
     name: 'SpsBindingAgvList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       SpsBindingAgvModal
     },
@@ -166,93 +159,93 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '线路',
-            align: 'center',
+            title:'线路',
+            align:"center",
             dataIndex: 'belongLine'
           },
           {
-            title: 'AGV小车号',
-            align: 'center',
+            title:'AGV小车号',
+            align:"center",
             dataIndex: 'agvCode'
           },
           {
-            title: 'MES计划号',
-            align: 'center',
+            title:'MES计划号',
+            align:"center",
             dataIndex: 'mesNo'
           },
           {
-            title: '料车号',
-            align: 'center',
+            title:'料车号',
+            align:"center",
             dataIndex: 'lcNo'
           },
           {
-            title: '料车名称',
-            align: 'center',
+            title:'料车名称',
+            align:"center",
             dataIndex: 'lcName'
           },
           {
-            title: '出库单号',
-            align: 'center',
+            title:'出库单号',
+            align:"center",
             dataIndex: 'omNo'
           },
           {
-            title: 'VIN号',
-            align: 'center',
+            title:'VIN号',
+            align:"center",
             dataIndex: 'vin'
           },
           {
-            title: '当前站点',
-            align: 'center',
+            title:'当前站点',
+            align:"center",
             dataIndex: 'attr1'
           },
           {
-            title: '状态',
-            align: 'center',
+            title:'状态',
+            align:"center",
             dataIndex: 'status_dictText'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-
+            align:"center",
+            fixed:"right",
+            
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/sps/spsBindingAgv/list',
-          delete: '/sps/spsBindingAgv/delete',
-          deleteBatch: '/sps/spsBindingAgv/deleteBatch',
-          exportXlsUrl: '/sps/spsBindingAgv/exportXls',
-          importExcelUrl: 'sps/spsBindingAgv/importExcel'
-
+          list: "/sps/spsBindingAgv/list",
+          delete: "/sps/spsBindingAgv/delete",
+          deleteBatch: "/sps/spsBindingAgv/deleteBatch",
+          exportXlsUrl: "/sps/spsBindingAgv/exportXls",
+          importExcelUrl: "sps/spsBindingAgv/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
       handelStop(id) {
         getAction('/sps/spsBindingAgv/handelStop', {
-          id
+          id:id
         }).then(res => {
           if (res.success) {
             this.loadData()
@@ -262,16 +255,16 @@
           }
         })
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'agvCode', text: 'AGV小车号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'mesNo', text: 'MES计划号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lcNo', text: '料车号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lcName', text: '料车名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'omNo', text: '出库单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'vin', text: 'VIN号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'stationName', text: '站点编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'status', text: '状态', dictCode: 'binding_agv_status' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'agvCode',text:'AGV小车号',dictCode:''})
+        fieldList.push({type:'string',value:'mesNo',text:'MES计划号',dictCode:''})
+        fieldList.push({type:'string',value:'lcNo',text:'料车号',dictCode:''})
+        fieldList.push({type:'string',value:'lcName',text:'料车名称',dictCode:''})
+        fieldList.push({type:'string',value:'omNo',text:'出库单号',dictCode:''})
+        fieldList.push({type:'string',value:'vin',text:'VIN号',dictCode:''})
+        fieldList.push({type:'string',value:'stationName',text:'站点编号',dictCode:''})
+        fieldList.push({type:'string',value:'status',text:'状态',dictCode:'binding_agv_status'})
         this.superFieldList = fieldList
       }
     }

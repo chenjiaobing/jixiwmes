@@ -65,12 +65,9 @@
       </a-col>
       <a-col :span="12" style="margin-left: 10px">
         <div class="btn">
-          <a-button @click="DelSonTable" style="margin-right: 10px" v-show="checkedList.length != 0">{{ $t('删除') }}</a-button>
-          <a-button
-            @click="NumberSingle"
-            style="margin-right: 10px"
-            v-show="checkedList.length != 0"
-          >根据数量拆分</a-button
+          <a-button @click="DelSonTable" style="margin-right: 10px" v-show="checkedList.length != 0">{{$t('删除')}}</a-button>
+          <a-button @click="NumberSingle" style="margin-right: 10px" v-show="checkedList.length != 0"
+            >根据数量拆分</a-button
           >
           <a-button type="primary" @click="addSonTable">添加模块</a-button>
         </div>
@@ -98,7 +95,7 @@
     <a-modal
       title="数量拆分"
       :width="600"
-      :open="visible2"
+      :visible="visible2"
       :maskClosable="false"
       @ok="handleOk2"
       @cancel="handleCancel2"
@@ -130,19 +127,19 @@ export default {
       sonTableNum: [],
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 3 }
+        sm: { span: 3 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 20 }
+        sm: { span: 20 },
       },
       model: {},
       // 新增时子表默认添加几行空数据
@@ -165,19 +162,19 @@ export default {
             align: 'center',
             customRender: function (t, r, index) {
               return parseInt(index)
-            }
+            },
           },
           {
             title: '物料编码',
             dataIndex: 'omsGoodsCode',
             align: 'center',
-            width: 150
+            width: 150,
           },
           {
             title: '物料名称',
             dataIndex: 'omsGoodsName',
             align: 'center',
-            width: 150
+            width: 150,
           },
           // {
           //   title: '物料分类',
@@ -189,8 +186,8 @@ export default {
             title: '下单数量',
             dataIndex: 'omsBuyorderNumber',
             align: 'center',
-            width: 150
-          }
+            width: 150,
+          },
           // {
           //   title: '计划需求数量',
           //   dataIndex: 'omsShipmentsNumber',
@@ -233,32 +230,32 @@ export default {
           //   align: 'center',
           //   width: 150
           // }
-        ]
+        ],
       },
       url: {
         add: '/jeeoms/omsSaleOrders/add',
         edit: '/jeeoms/omsSaleOrders/edit',
         queryById: '/jeeoms/omsSaleOrders/queryById',
         omsSaleOrdersDetail: {
-          list: '/jeeoms/omsSaleOrders/queryOmsSaleOrdersDetailByMainId'
-        }
+          list: '/jeeoms/omsSaleOrders/queryOmsSaleOrdersDetailByMainId',
+        },
       },
-      pullindex: '', // 原数组拖拽元素的下标
-      checkedList: []
+      pullindex: '', //原数组拖拽元素的下标
+      checkedList: [],
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {},
   mounted() {
@@ -271,13 +268,13 @@ export default {
       this.numObj = {}
     },
     handleOk2() {
-      const data = JSON.parse(JSON.stringify(this.omsOrderSeperTable['dataSource' + this.checkedList[0]]))
-      const arr = []
-      const obj = {}
+      let data = JSON.parse(JSON.stringify(this.omsOrderSeperTable['dataSource' + this.checkedList[0]]))
+      let arr = []
+      let obj = {}
       this.omsOrderSeperTable['dataSource' + this.checkedList[0]].map((item, index) => {
-        const num = Number(item.omsBuyorderNumber) % Number(this.numObj[item.omsGoodsCode])
+        let num = Number(item.omsBuyorderNumber) % Number(this.numObj[item.omsGoodsCode])
         obj[item.omsGoodsCode] = num
-        const num2 = (Number(item.omsBuyorderNumber) - num) / Number(this.numObj[item.omsGoodsCode])
+        let num2 = (Number(item.omsBuyorderNumber) - num) / Number(this.numObj[item.omsGoodsCode])
         arr.push(num2)
         item.omsBuyorderNumber = this.numObj[item.omsGoodsCode]
       })
@@ -291,9 +288,9 @@ export default {
         })
       })
 
-      const min = Math.min.apply(null, arr)
+      let min = Math.min.apply(null, arr)
       for (let i = 0; i < min; i++) {
-        const data2 = []
+        let data2 = []
         data.map((item, index) => {
           data2.push({ ...item, omsBuyorderNumber: this.numObj[item.omsGoodsCode] })
         })
@@ -303,9 +300,9 @@ export default {
         this.sonTableNum.push(timestamp)
       }
 
-      const data3 = []
+      let data3 = []
       data.map((item, index) => {
-        const n = Number(item.omsBuyorderNumber) - Number(this.numObj[item.omsGoodsCode]) * min
+        let n = Number(item.omsBuyorderNumber) - Number(this.numObj[item.omsGoodsCode]) * min
         console.log(item.omsGoodsName, n)
         if (n > 0) {
           data3.push({ ...item, omsBuyorderNumber: n })
@@ -362,7 +359,7 @@ export default {
       if (e.target.checked) {
         this.checkedList.push(index)
       } else {
-        const i = this.checkedList.indexOf(index)
+        let i = this.checkedList.indexOf(index)
         if (i > -1) {
           this.checkedList.splice(i, 1)
         }
@@ -371,10 +368,10 @@ export default {
     },
     // 初始化 sortable 实现拖动
     initsortable() {
-      const that = this
-      const el = document.querySelector('.table1 .ant-table-tbody')
+      var that = this
+      let el = document.querySelector('.table1 .ant-table-tbody')
       el.classList.add('tbody_Z')
-      const dataList = []
+      let dataList = []
       sortable.create(el, {
         handle: '.table1 .ant-table-row',
         animation: 150,
@@ -384,7 +381,7 @@ export default {
           that.pullindex = evt.oldIndex
         },
         onAdd: function (evt) {
-          const from = evt.from.className.split('_')[1]
+          let from = evt.from.className.split('_')[1]
           that.data.push(that.omsOrderSeperTable['dataSource' + from][evt.oldIndex])
           that.omsOrderSeperTable.dataSource.push(that.omsOrderSeperTable['dataSource' + from][evt.oldIndex])
           that.omsOrderSeperTable['dataSource' + from].splice(evt.oldIndex, 1)
@@ -394,30 +391,30 @@ export default {
           })
         },
         onEnd: function (evt) {
-          const to = evt.to.className.split('_')[1]
-          const from = evt.from.className.split('_')[1]
+          let to = evt.to.className.split('_')[1]
+          let from = evt.from.className.split('_')[1]
           if (from != to) {
             evt.item.remove()
           }
         },
         onRemove: function (evt) {
           that.omsOrderSeperTable.dataSource.splice(evt.oldIndex, 1)
-        }
+        },
       })
     },
 
     /** 确定按钮点击事件 */
     handleOk() {
-      const obj = {}
+      let obj = {}
       if (this.data.length != 0) {
         obj['query' + this.sonTableNum.length] = { ...this.model, omsOrderDealDetailList: this.data }
       }
       this.sonTableNum.map((item, index) => {
-        const len = this.omsOrderSeperTable['dataSource' + item].length
+        let len = this.omsOrderSeperTable['dataSource' + item].length
         if (len != 0) {
           obj['query' + index] = {
             ...this.model,
-            omsOrderDealDetailList: this.omsOrderSeperTable['dataSource' + item]
+            omsOrderDealDetailList: this.omsOrderSeperTable['dataSource' + item],
           }
         }
       })
@@ -434,13 +431,13 @@ export default {
       })
     },
     addSonTable() {
-      const that = this
-      const timestamp = new Date().getTime()
+      var that = this
+      var timestamp = new Date().getTime()
       that.omsOrderSeperTable['dataSource' + timestamp] = []
       that.sonTableNum.push(timestamp)
       for (let i = 0; i < this.sonTableNum.length; i++) {
         setTimeout(function () {
-          const el2 = document.querySelector(`.table2${that.sonTableNum[i]} .ant-table-tbody`)
+          let el2 = document.querySelector(`.table2${that.sonTableNum[i]} .ant-table-tbody`)
           el2.classList.add(`tbody_${that.sonTableNum[i]}`)
           sortable.create(el2, {
             handle: `.table2${that.sonTableNum[i]} .ant-table-row`,
@@ -450,8 +447,8 @@ export default {
             // 开始拖拽的时候
             onStart: function (evt) {},
             onEnd: function (evt) {
-              const to = evt.to.className.split('_')[1]
-              const from = evt.from.className.split('_')[1]
+              let to = evt.to.className.split('_')[1]
+              let from = evt.from.className.split('_')[1]
               if (from != to) {
                 if (from != 'Z' && to != 'Z') {
                   evt.item.remove()
@@ -459,8 +456,8 @@ export default {
               }
             },
             onAdd: function (evt) {
-              const to = evt.to.className.split('_')[1]
-              const from = evt.from.className.split('_')[1]
+              let to = evt.to.className.split('_')[1]
+              let from = evt.from.className.split('_')[1]
               if (from == 'Z') {
                 that.omsOrderSeperTable['dataSource' + to].push(that.data[evt.oldIndex])
                 that.data.splice(evt.oldIndex, 1)
@@ -475,7 +472,7 @@ export default {
                 that.checkedList = []
               })
             },
-            onRemove: function (evt) {}
+            onRemove: function (evt) {},
           })
         }, 0)
       }
@@ -509,7 +506,7 @@ export default {
       this.omsOrderSeperTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
 
@@ -518,14 +515,14 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.id }
+        let params = { id: this.model.id }
         this.requestSubTableData(this.url.omsSaleOrdersDetail.list, params, this.omsOrderSeperTable, this.successOk)
       }
     },
     successOk(res) {
       this.data = JSON.parse(JSON.stringify(this.omsOrderSeperTable.dataSource))
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -543,16 +540,16 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
       return {
         ...main, // 展开
-        omsSaleOrdersDetailList: allValues.tablesValue[0].values
+        omsSaleOrdersDetailList: allValues.tablesValue[0].values,
       }
     },
     validateError(msg) {
       this.$message.error(msg)
-    }
-  }
+    },
+  },
 }
 </script>
 

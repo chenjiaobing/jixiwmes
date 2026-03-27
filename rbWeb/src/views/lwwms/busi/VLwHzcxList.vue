@@ -14,67 +14,67 @@
               <a-input placeholder="请输入储位" v-model="queryParam.storageCode"></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="物料编码">
-              <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="物料名称">
-              <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="特殊库存">
-              <a-input placeholder="请输入特殊库存" v-model="queryParam.useType"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="单位">
-              <a-input placeholder="请输入单位" v-model="queryParam.unit"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="生产日期">
-              <a-input placeholder="请输入生产日期" v-model="queryParam.imBatchNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="供应商代码">
-              <a-input placeholder="请输入供应商代码" v-model="queryParam.suplyCode"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="供应商名称">
-              <a-input placeholder="请输入供应商名称" v-model="queryParam.suplyName"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="生产批次">
-              <a-input placeholder="请输入生产批次" v-model="queryParam.produceBatchNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="仓库">
-              <a-input placeholder="请输入仓库" v-model="queryParam.whNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="箱码">
-              <a-input placeholder="请输入箱码" v-model="queryParam.stackNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="库存">
-              <a-input placeholder="请输入库存" v-model="queryParam.stockNum"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="可用数量">
-              <a-input placeholder="请输入可用数量" v-model="queryParam.useableNum"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+             <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="物料编码">
+                <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="物料名称">
+                <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="特殊库存">
+                <a-input placeholder="请输入特殊库存" v-model="queryParam.useType"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="单位">
+                <a-input placeholder="请输入单位" v-model="queryParam.unit"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="生产日期">
+                <a-input placeholder="请输入生产日期" v-model="queryParam.imBatchNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="供应商代码">
+                <a-input placeholder="请输入供应商代码" v-model="queryParam.suplyCode"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="供应商名称">
+                <a-input placeholder="请输入供应商名称" v-model="queryParam.suplyName"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="生产批次">
+                <a-input placeholder="请输入生产批次" v-model="queryParam.produceBatchNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="仓库">
+                <a-input placeholder="请输入仓库" v-model="queryParam.whNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="箱码">
+                <a-input placeholder="请输入箱码" v-model="queryParam.stackNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="库存">
+                <a-input placeholder="请输入库存" v-model="queryParam.stockNum"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="可用数量">
+                <a-input placeholder="请输入可用数量" v-model="queryParam.useableNum"></a-input>
+              </a-form-item>
+            </a-col>
+           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">查询</a-button>
               <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">重置</a-button>
@@ -88,7 +88,7 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button type="primary" icon="download" @click="handleExportXls('明细库存')">导出</a-button>
+       <a-button type="primary" icon="download" @click="handleExportXls('明细库存')">导出</a-button>
 
     </div>
 
@@ -101,7 +101,7 @@
 
       <a-table
         ref="table"
-        headingCode="VLwHzcxList"
+            headingCode="VLwHzcxList"
         size="middle"
         :scroll="{x:true}"
         bordered
@@ -179,7 +179,7 @@ import { getAction, postAction, getOperateList } from '@/api/manage'
 
   export default {
     name: 'VLwHzcxList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       VLwHzcxModal,
       Pagination
@@ -187,195 +187,196 @@ import { getAction, postAction, getOperateList } from '@/api/manage'
     data () {
       return {
         /* 分页参数 */
-        ipagination: {
+        ipagination:{
           current: 1,
           pageSize: 10,
           pageSizeOptions: ['10', '30', '50', '100'],
           showTotal: (total, range) => {
-            return range[0] + '-' + range[1] + this.$t(' 共 ') + total + this.$t(' 条')
+            return range[0] + "-" + range[1] + this.$t(' 共 ') + total + this.$t(' 条')
           },
           showQuickJumper: true,
           showSizeChanger: true,
           total: 0
         },
-        initPageSize: 10,
+        initPageSize:10,
         disableMixinCreated: true,
-        isAddPoint: false,
+        isAddPoint:false,
         description: '明细库存管理页面',
         // 表头
         columns: [
           {
             title: '#',
             dataIndex: 'rowIndex',
-            key: '',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return t || parseInt(index) + 1
+            key:'',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return t?t:parseInt(index)+1;
             }
           },
 
           {
-            title: '类型',
-            align: 'center',
+            title:'类型',
+            align:"center",
             dataIndex: 'storageType'
           },
           {
-            title: '储位',
-            align: 'center',
+            title:'储位',
+            align:"center",
             dataIndex: 'storageCode'
           },
           {
-            title: '物料编码',
-            align: 'center',
+            title:'物料编码',
+            align:"center",
             dataIndex: 'goodsNo'
           },
           {
-            title: '物料名称',
-            align: 'center',
+            title:'物料名称',
+            align:"center",
             dataIndex: 'goodsName'
           },
           {
-            title: '特殊库存',
-            align: 'center',
+            title:'特殊库存',
+            align:"center",
             dataIndex: 'useType'
           },
           {
-            title: '单位',
-            align: 'center',
+            title:'单位',
+            align:"center",
             dataIndex: 'unit'
           },
           {
-            title: '生产日期',
-            align: 'center',
+            title:'生产日期',
+            align:"center",
             dataIndex: 'imBatchNo'
           },
           {
-            title: '供应商代码',
-            align: 'center',
+            title:'供应商代码',
+            align:"center",
             dataIndex: 'suplyCode'
           },
           {
-            title: '供应商名称',
-            align: 'center',
+            title:'供应商名称',
+            align:"center",
             dataIndex: 'suplyName'
           },
           {
-            title: '生产批次',
-            align: 'center',
+            title:'生产批次',
+            align:"center",
             dataIndex: 'produceBatchNo'
           },
           {
-            title: '仓库',
-            align: 'center',
+            title:'仓库',
+            align:"center",
             dataIndex: 'whNo'
           },
           {
-            title: '箱码',
-            align: 'center',
+            title:'箱码',
+            align:"center",
             dataIndex: 'stackNo'
           },
           {
-            title: '库存',
-            align: 'center',
+            title:'库存',
+            align:"center",
             dataIndex: 'stockNum'
           },
           {
-            title: '可用数量',
-            align: 'center',
+            title:'可用数量',
+            align:"center",
             dataIndex: 'useableNum'
           }
         ],
         url: {
-          list: '/busi/vLwHzcx/list',
-          delete: '/busi/vLwHzcx/delete',
-          deleteBatch: '/busi/vLwHzcx/deleteBatch',
-          exportXlsUrl: '/busi/vLwHzcx/exportXls',
-          importExcelUrl: 'busi/vLwHzcx/importExcel'
+          list: "/busi/vLwHzcx/list",
+          delete: "/busi/vLwHzcx/delete",
+          deleteBatch: "/busi/vLwHzcx/deleteBatch",
+          exportXlsUrl: "/busi/vLwHzcx/exportXls",
+          importExcelUrl: "busi/vLwHzcx/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-      // 初始化每页条数
+      //初始化每页条数
       this.initPageSize = this.ipagination.pageSize
-      this.getSuperFieldList()
+      this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
     // 分页改变时调用组件里的方法
     onShowSizeChange(current, pageSize) {
       this.ipagination.current = current
       this.ipagination.pageSize = pageSize
-      // 调整每页请求数值
+      //调整每页请求数值
       this.initPageSize = this.ipagination.pageSize
       this.loadData()
     },
-    dataHandling() {
-      // 动态新增每页条数
+    dataHandling(){
+      //动态新增每页条数
       this.ipagination.pageSize = this.initPageSize + 1
       let stockNum = 0
       let useableNum = 0
-      this.dataSource.map((item, index) => {
-        stockNum = Number(stockNum) + Number(item.stockNum)
-        useableNum = Number(useableNum) + Number(item.useableNum)
+      this.dataSource.map((item,index)=>{
+        stockNum=Number(stockNum)  + Number(item.stockNum)
+        useableNum= Number(useableNum) + Number(item.useableNum)
       })
-      const obj = { stockNum, useableNum, id: '合计', rowIndex: '合计' }
+      let obj = {stockNum,useableNum,id:'合计',rowIndex:'合计'}
       this.dataSource.push(obj)
     },
     loadData(arg) {
-      if (!this.url.list) {
+      if(!this.url.list){
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 设置请求的条数为初始值
+      //设置请求的条数为初始值
       this.ipagination.pageSize = this.initPageSize
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
-      this.loading = true
+      var params = this.getQueryParams();//查询条件
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
           this.dataHandling()
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'storageType', text: '类型' })
-        fieldList.push({ type: 'string', value: 'storageCode', text: '储位' })
-        fieldList.push({ type: 'string', value: 'goodsNo', text: '物料编码' })
-        fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称' })
-        fieldList.push({ type: 'string', value: 'useType', text: '特殊库存' })
-        fieldList.push({ type: 'string', value: 'unit', text: '单位' })
-        fieldList.push({ type: 'string', value: 'imBatchNo', text: '生产日期' })
-        fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码' })
-        fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称' })
-        fieldList.push({ type: 'string', value: 'produceBatchNo', text: '生产批次' })
-        fieldList.push({ type: 'string', value: 'whNo', text: '仓库' })
-        fieldList.push({ type: 'string', value: 'stackNo', text: '箱码' })
-        fieldList.push({ type: 'number', value: 'stockNum', text: '库存' })
-        fieldList.push({ type: 'number', value: 'useableNum', text: '可用数量' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'storageType',text:'类型'})
+        fieldList.push({type:'string',value:'storageCode',text:'储位'})
+        fieldList.push({type:'string',value:'goodsNo',text:'物料编码'})
+        fieldList.push({type:'string',value:'goodsName',text:'物料名称'})
+        fieldList.push({type:'string',value:'useType',text:'特殊库存'})
+        fieldList.push({type:'string',value:'unit',text:'单位'})
+        fieldList.push({type:'string',value:'imBatchNo',text:'生产日期'})
+        fieldList.push({type:'string',value:'suplyCode',text:'供应商代码'})
+        fieldList.push({type:'string',value:'suplyName',text:'供应商名称'})
+        fieldList.push({type:'string',value:'produceBatchNo',text:'生产批次'})
+        fieldList.push({type:'string',value:'whNo',text:'仓库'})
+        fieldList.push({type:'string',value:'stackNo',text:'箱码'})
+        fieldList.push({type:'number',value:'stockNum',text:'库存'})
+        fieldList.push({type:'number',value:'useableNum',text:'可用数量'})
         this.superFieldList = fieldList
       }
     }

@@ -6,28 +6,28 @@
         <a-row :gutter="24">
           <a-col :span="15">
             <div style="display: flex;">
-              <a-form-item :label="$t('月份')" style="margin-right: 20px">
-                <a-month-picker
-                  v-model="queryParam.planDate"
-                  format="YYYY-MM"
-                  dateFormat="YYYY-MM"
-                  @change="openChange"
-                />
-              </a-form-item>
+               <a-form-item :label="$t('月份')" style="margin-right: 20px">
+                  <a-month-picker
+                    v-model="queryParam.planDate"
+                    format="YYYY-MM"
+                    dateFormat="YYYY-MM"
+                    @change="openChange"
+                  />
+                </a-form-item>
 
-              <a-form-item :label="$t('姓名/部门')">
-                <div style="display: flex; justify-content: space-between;">
-                  <a-input :placeholder="$t('请输入姓名/部门')" v-model="queryParam.userName" style="width: 150px; margin-right: 10px"></a-input>
-                  <span style="float: left; overflow: hidden" class="table-page-search-submitButtons">
-                    <a-button type="primary" @click="getUserList" icon="search">{{ $t('查询') }}</a-button>
-                    <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{
-                      $t('重置')
-                    }}</a-button>
-                  </span>
-                </div>
-              </a-form-item>
+                <a-form-item :label="$t('姓名/部门')">
+                  <div style="display: flex; justify-content: space-between;">
+                    <a-input :placeholder="$t('请输入姓名/部门')" v-model="queryParam.userName" style="width: 150px; margin-right: 10px"></a-input>
+                    <span style="float: left; overflow: hidden" class="table-page-search-submitButtons">
+                      <a-button type="primary" @click="getUserList" icon="search">{{ $t('查询') }}</a-button>
+                      <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{
+                        $t('重置')
+                      }}</a-button>
+                    </span>
+                  </div> 
+                </a-form-item>
 
-              <!-- <span style="float: left; overflow: hidden" class="table-page-search-submitButtons">
+                <!-- <span style="float: left; overflow: hidden" class="table-page-search-submitButtons">
                   <a-button type="primary" @click="getUserList" icon="search">{{ $t('查询') }}</a-button>
                   <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{
                     $t('重置')
@@ -53,10 +53,10 @@
               }}</a-button>
             </span>
           </a-col> -->
-
+          
           <!-- <a-col :xl="4" :lg="7" :md="8" :sm="24"> -->
-          <!-- <div style="float: right; overflow: hidden" class="rightContents"> -->
-          <!-- <j-dict-select-tag
+            <!-- <div style="float: right; overflow: hidden" class="rightContents"> -->
+              <!-- <j-dict-select-tag
                 type="list"
                 v-model="selectValue"
                 dictCode="pbStatus"
@@ -64,7 +64,7 @@
                 style="width: 150px"
                 @input="editPbList"
               /> -->
-          <!-- </div> -->
+            <!-- </div> -->
           <!-- </a-col> -->
 
           <a-col :span="9">
@@ -77,13 +77,7 @@
                 style="width: 150px"
                 @input="editPbList"
               /> -->
-              <j-search-select-tag
-                type="list"
-                style="width: 150px"
-                @change="editPbList"
-                :placeholder="$t('请选择排班')"
-                v-model="selectValue"
-                dict="comconf_shift,shift_name,shift_code"/>
+              <j-search-select-tag type="list" style="width: 150px" @change="editPbList" :placeholder="$t('请选择排班')" v-model="selectValue" dict="comconf_shift,shift_name,shift_code"/>
               <!-- <a-popconfirm :title="$t('确定取消选择吗?')" @confirm="() => { selectedState = [] } "> -->
               <a-button
                 type="primary"
@@ -94,7 +88,7 @@
                     selectedArr = []
                   }
                 "
-              >{{ $t('取消选择') }}</a-button
+                >{{ $t('取消选择') }}</a-button
               >
               <!-- </a-popconfirm> -->
               <a-button
@@ -105,7 +99,7 @@
                   }
                 "
                 style="margin-left: 8px"
-              >{{ $t('复制排班') }}</a-button
+                >{{ $t('复制排班') }}</a-button
               >
             </div>
           </a-col>
@@ -115,36 +109,36 @@
 
     <div>
       <a-spin :spinning="spinning">
-        <table border="1" class="atable">
-          <tr class="trhead">
-            <!-- #0092da; -->
-            <th style="width: 100px; background-color: #1890ff">{{ $t('部门') }}</th>
-            <th style="width: 100px; background-color: #1890ff">{{ $t('姓名') }}</th>
-            <th
-              v-for="(item, index) in days"
-              :key="index"
-              class="itemTAME"
-              :style="changeWeekensColor(getWeeks(queryParam.planDate + '-' + item))"
-            >
-              {{ item }}
-              <p>{{ getWeeks(queryParam.planDate + '-' + item) }}</p>
-            </th>
-          </tr>
-          <tr v-for="(item, index) in SchedulingList" :key="index" class="trBody">
-            <td style="background-color: #5babdc" class="departName">{{ item.departName }}</td>
-            <td style="background-color: #5babdc" class="realname">{{ item.realname }}</td>
-            <td
-              v-for="(v, i) in item.scheduleInfo"
-              :key="i"
-              class="trBodyTd"
-              :style="changeColor(v.pbType)"
-              @click="selectTd(v, i)"
-              :class="selectedState.indexOf(v.id) >= 0 ? 'checkedTd' : ''"
-            >
-              {{ v.pbType.substring(0,1) }}
-            </td>
-          </tr>
-        </table>
+      <table border="1" class="atable">
+        <tr class="trhead">
+          <!-- #0092da; -->
+          <th style="width: 100px; background-color: #1890ff">{{ $t('部门') }}</th>
+          <th style="width: 100px; background-color: #1890ff">{{ $t('姓名') }}</th>
+          <th
+            v-for="(item, index) in days"
+            :key="index"
+            class="itemTAME"
+            :style="changeWeekensColor(getWeeks(queryParam.planDate + '-' + item))"
+          >
+            {{ item }}
+            <p>{{ getWeeks(queryParam.planDate + '-' + item) }}</p>
+          </th>
+        </tr>
+        <tr v-for="(item, index) in SchedulingList" :key="index" class="trBody">
+          <td style="background-color: #5babdc" class="departName">{{ item.departName }}</td>
+          <td style="background-color: #5babdc" class="realname">{{ item.realname }}</td>
+          <td
+            v-for="(v, i) in item.scheduleInfo"
+            :key="i"
+            class="trBodyTd"
+            :style="changeColor(v.pbType)"
+            @click="selectTd(v, i)"
+            :class="selectedState.indexOf(v.id) >= 0 ? 'checkedTd' : ''"
+          >
+            {{ v.pbType.substring(0,1) }}
+          </td>
+        </tr>
+      </table>
       </a-spin>
       <div class="Apagination">
         <a-pagination
@@ -179,15 +173,15 @@ export default {
   components: {},
   data() {
     return {
-      spinning: false,
+      spinning:false,
       pagination: {
         current: 1,
         total: 0,
-        pageSize: 10
+        pageSize: 10,
       },
       description: '工厂日历图表页面',
       queryParam: {
-        planDate: moment().format('YYYY-MM')
+        planDate: moment().format('YYYY-MM'),
       },
       days: moment().daysInMonth(),
       SchedulingList: [], // 单元行
@@ -197,7 +191,7 @@ export default {
         echoList: '/base/baseScheduleInfo/echoList', // 获取排班详情
         copyPb: '/base/baseScheduleInfo/copyPb', // 复制上月排班到下个月
         departUserList: '/sys/user/departUserList', // 查询人员详情
-        editSchedInfoList: '/base/baseScheduleInfo/editSchedInfoList' // 编辑排班
+        editSchedInfoList: '/base/baseScheduleInfo/editSchedInfoList', // 编辑排班
       },
       selectedState: [], // 选中的单元格对象
       isctrl: false, // 是否按ctrl
@@ -205,16 +199,17 @@ export default {
       visible: false, // 复制弹窗显示
       confirmLoading: false, // 复制排班弹窗按钮loading
       source: moment().format('YYYY-MM'), // 源月份
-      target: moment().format('YYYY-MM') // 目标月
+      target: moment().format('YYYY-MM'), // 目标月
     }
   },
   watch: {
     'queryParam.planDate'(newVal, oldVal) {
       this.days = moment(newVal).daysInMonth()
-    }
+    },
   },
   created() {
     this.initConfig()
+    
   },
   computed: {
     changeColor() {
@@ -230,7 +225,7 @@ export default {
           return { color: '#0195a9' }
         }
       }
-    }
+    },
   },
   methods: {
     paginationChange(page, pageSize) {
@@ -243,26 +238,26 @@ export default {
       this.setDate()
     },
     setDate() {
-      const endIndex = this.pagination.current * this.pagination.pageSize
-      const startIndex = endIndex - this.pagination.pageSize
+      let endIndex = this.pagination.current * this.pagination.pageSize
+      let startIndex = endIndex - this.pagination.pageSize
       this.SchedulingList = this.SchedulingList2.slice(startIndex, endIndex)
     },
     editPbList(e) {
         let status = ''
-        const that = this
+        let that = this
         if (e == 'night') {
           status = '夜班'
         } else if (e == 'dayTime') {
           status = '白班'
-        } else {
+        } else{
           status = '休息'
         }
-        if (this.selectedState.length) {
+        if(this.selectedState.length) {
           this.$confirm({
           title: `确定要更改为${status}?`,
           // content: h => <div style="color:red;">Some descriptions</div>,
           onOk() {
-            const data = JSON.parse(JSON.stringify(that.selectedArr))
+            let data = JSON.parse(JSON.stringify(that.selectedArr))
             data.map((item, index) => {
               item.pbType = e
             })
@@ -281,18 +276,19 @@ export default {
           onCancel() {
             that.selectValue = null
           },
-          class: 'test'
+          class: 'test',
           })
         } else {
           that.$message.warning('请先选择要排班的对象！')
           that.selectValue = null
         }
+        
     },
     selectTd(item, index) {
       if (this.isctrl) {
         // 如果按下的是ctrl
-        const str = item.id // 存储被点击的单元格id
-        const i = this.selectedState.indexOf(str) // 判断选中列表中是否包含这个点击的td
+        let str = item.id // 存储被点击的单元格id
+        let i = this.selectedState.indexOf(str) // 判断选中列表中是否包含这个点击的td
         if (i < 0) {
           this.selectedState.push(str) // 如果不包含就加进去
           this.selectedArr.push(item)
@@ -310,7 +306,7 @@ export default {
 
     // 根据日期获取周几
     getWeeks(e) {
-      const week = moment(e).day()
+      let week = moment(e).day()
       switch (week) {
         case 1:
           return this.$t('周一')
@@ -330,7 +326,7 @@ export default {
     },
     searchReset() {
       this.queryParam = {
-        planDate: moment().format('YYYY-MM')
+        planDate: moment().format('YYYY-MM'),
       }
       this.days = moment().daysInMonth()
       this.SchedulingList = []
@@ -353,12 +349,12 @@ export default {
     },
     copyPb() {
       // 复制指定月份排班
-      const data = {
+      let data = {
         source: moment(this.source).format('YYYY-MM'),
-        target: moment(this.target).format('YYYY-MM')
+        target: moment(this.target).format('YYYY-MM'),
       }
-
-      if (this.queryParam.userName) {
+      
+      if(this.queryParam.userName){
         data.userName = this.queryParam.userName
       }
 
@@ -387,9 +383,9 @@ export default {
     keyDown() {
       // 键盘按下事件
       document.onkeydown = (e) => {
-        // 事件对象兼容
-        const e1 = e || window.event || arguments.callee.caller.arguments[0]
-        // 键盘按键判断:左箭头-37;上箭头-38；右箭头-39;下箭头-40  回车：13   ctrl：17   shift：16
+        //事件对象兼容
+        let e1 = e || window.event || arguments.callee.caller.arguments[0]
+        //键盘按键判断:左箭头-37;上箭头-38；右箭头-39;下箭头-40  回车：13   ctrl：17   shift：16
         switch (e1.keyCode) {
           // case 16:
           //   this.isshift = true;  // 如果shift按下就让他按下的标识符变为true
@@ -401,8 +397,8 @@ export default {
       }
       // 键盘抬起事件
       document.onkeyup = (e) => {
-        // 事件对象兼容
-        const e2 = e || window.event || arguments.callee.caller.arguments[0]
+        //事件对象兼容
+        let e2 = e || window.event || arguments.callee.caller.arguments[0]
         switch (e2.keyCode) {
           // case 16:
           //   this.isshift = false; // 如果shift抬起下就让他按下的标识符变为false
@@ -412,8 +408,8 @@ export default {
             break
         }
       }
-    }
-  }
+    },  
+  },
 }
 </script>
 <style lang="less" >
@@ -422,7 +418,7 @@ export default {
   display: flex;
 }
 .Apagination{
- display: flex;
+ display: flex; 
  justify-content: space-around;
  margin-top: 10px;
 }

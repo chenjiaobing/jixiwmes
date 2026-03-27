@@ -2,7 +2,7 @@
   <a-modal
     :title="$t('重新设定密码')"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
     @cancel="handleCancel"
@@ -96,7 +96,7 @@ export default {
       this.visible = true
       this.model.username = username
       this.$nextTick(() => {
-        this.form.setFieldsValue({ username })
+        this.form.setFieldsValue({ username: username })
       })
     },
     close() {
@@ -110,7 +110,7 @@ export default {
       this.form.validateFields((err, values) => {
         if (!err) {
           this.confirmLoading = true
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           changePassword(formData)
             .then(res => {
               if (res.success) {

@@ -45,13 +45,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('数据推送表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -71,8 +65,7 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="LwPushItemList"
+      <e-table headingCode="LwPushItemList"
         ref="table"
         size="middle"
         :scroll="{x:true}"
@@ -141,7 +134,7 @@
 
   export default {
     name: 'LwPushItemList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       LwPushItemModal
     },
@@ -153,227 +146,227 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '识别码',
-            align: 'center',
+            title:'识别码',
+            align:"center",
             dataIndex: 'smCode'
           },
           {
-            title: '功能码',
-            align: 'center',
+            title:'功能码',
+            align:"center",
             dataIndex: 'gmCode'
           },
           {
-            title: '过账日期',
-            align: 'center',
+            title:'过账日期',
+            align:"center",
             dataIndex: 'budat'
           },
           {
-            title: '凭证日期',
-            align: 'center',
+            title:'凭证日期',
+            align:"center",
             dataIndex: 'bldat'
           },
           {
-            title: '项目号',
-            align: 'center',
+            title:'项目号',
+            align:"center",
             dataIndex: 'zeile'
           },
           {
-            title: '移动类型',
-            align: 'center',
+            title:'移动类型',
+            align:"center",
             dataIndex: 'bwart'
           },
           {
-            title: '移动标识',
-            align: 'center',
+            title:'移动标识',
+            align:"center",
             dataIndex: 'kzbew'
           },
           {
-            title: '物料编号',
-            align: 'center',
+            title:'物料编号',
+            align:"center",
             dataIndex: 'matnr'
           },
           {
-            title: '工厂',
-            align: 'center',
+            title:'工厂',
+            align:"center",
             dataIndex: 'werks'
           },
           {
-            title: '存储地点',
-            align: 'center',
+            title:'存储地点',
+            align:"center",
             dataIndex: 'lgort'
           },
           {
-            title: '基本数量',
-            align: 'center',
+            title:'基本数量',
+            align:"center",
             dataIndex: 'menge'
           },
           {
-            title: '单位',
-            align: 'center',
+            title:'单位',
+            align:"center",
             dataIndex: 'meins'
           },
           {
-            title: '特殊库存标识',
-            align: 'center',
+            title:'特殊库存标识',
+            align:"center",
             dataIndex: 'sobkz'
           },
           {
-            title: '采购订单号',
-            align: 'center',
+            title:'采购订单号',
+            align:"center",
             dataIndex: 'ebeln'
           },
           {
-            title: '采购订单行号',
-            align: 'center',
+            title:'采购订单行号',
+            align:"center",
             dataIndex: 'ebelp'
           },
           {
-            title: '生产订单号',
-            align: 'center',
+            title:'生产订单号',
+            align:"center",
             dataIndex: 'procode'
           },
           {
-            title: '生产订单行项目',
-            align: 'center',
+            title:'生产订单行项目',
+            align:"center",
             dataIndex: 'proline'
           },
           {
-            title: '订单编号',
-            align: 'center',
+            title:'订单编号',
+            align:"center",
             dataIndex: 'aufnr'
           },
           {
-            title: '预留',
-            align: 'center',
+            title:'预留',
+            align:"center",
             dataIndex: 'rsnum'
           },
           {
-            title: '预留行',
-            align: 'center',
+            title:'预留行',
+            align:"center",
             dataIndex: 'rspos'
           },
           {
-            title: 'SRM单号',
-            align: 'center',
+            title:'SRM单号',
+            align:"center",
             dataIndex: 'srmdh'
           },
           {
-            title: '成本中心',
-            align: 'center',
+            title:'成本中心',
+            align:"center",
             dataIndex: 'kostl'
           },
           {
-            title: '收货/发货库存地点',
-            align: 'center',
+            title:'收货/发货库存地点',
+            align:"center",
             dataIndex: 'umlgo'
           },
           {
-            title: '状态',
-            align: 'center',
+            title:'状态',
+            align:"center",
             dataIndex: 'pushstatus'
           },
           {
-            title: '回传信息',
-            align: 'center',
+            title:'回传信息',
+            align:"center",
             dataIndex: 'backmes'
           },
           {
-            title: '回传状态',
-            align: 'center',
+            title:'回传状态',
+            align:"center",
             dataIndex: 'backstatus'
           },
           {
-            title: '回传物料凭证',
-            align: 'center',
+            title:'回传物料凭证',
+            align:"center",
             dataIndex: 'backwlpz'
           },
           {
-            title: '回传年份',
-            align: 'center',
+            title:'回传年份',
+            align:"center",
             dataIndex: 'backyear'
           },
           {
-            title: '类型',
-            align: 'center',
+            title:'类型',
+            align:"center",
             dataIndex: 'type'
           },
           {
-            title: '系统',
-            align: 'center',
+            title:'系统',
+            align:"center",
             dataIndex: 'system'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
+            align:"center",
+            fixed:"right",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/push/lwPushItem/list',
-          delete: '/push/lwPushItem/delete',
-          deleteBatch: '/push/lwPushItem/deleteBatch',
-          exportXlsUrl: '/push/lwPushItem/exportXls',
-          importExcelUrl: 'push/lwPushItem/importExcel'
-
+          list: "/push/lwPushItem/list",
+          delete: "/push/lwPushItem/delete",
+          deleteBatch: "/push/lwPushItem/deleteBatch",
+          exportXlsUrl: "/push/lwPushItem/exportXls",
+          importExcelUrl: "push/lwPushItem/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'smCode', text: '识别码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'gmCode', text: '功能码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'budat', text: '过账日期', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'bldat', text: '凭证日期', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'zeile', text: '项目号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'bwart', text: '移动类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'kzbew', text: '移动标识', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'matnr', text: '物料编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'werks', text: '工厂', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lgort', text: '存储地点', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'menge', text: '基本数量', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'meins', text: '单位', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'sobkz', text: '特殊库存标识', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ebeln', text: '采购订单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ebelp', text: '采购订单行号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'procode', text: '生产订单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'proline', text: '生产订单行项目', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'aufnr', text: '订单编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'rsnum', text: '预留', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'rspos', text: '预留行', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'srmdh', text: 'SRM单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'kostl', text: '成本中心', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'umlgo', text: '收货/发货库存地点', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'pushstatus', text: '状态', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'backmes', text: '回传信息', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'backstatus', text: '回传状态', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'backwlpz', text: '回传物料凭证', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'backyear', text: '回传年份', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'type', text: '类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'system', text: '系统', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'smCode',text:'识别码',dictCode:''})
+        fieldList.push({type:'string',value:'gmCode',text:'功能码',dictCode:''})
+        fieldList.push({type:'string',value:'budat',text:'过账日期',dictCode:''})
+        fieldList.push({type:'string',value:'bldat',text:'凭证日期',dictCode:''})
+        fieldList.push({type:'string',value:'zeile',text:'项目号',dictCode:''})
+        fieldList.push({type:'string',value:'bwart',text:'移动类型',dictCode:''})
+        fieldList.push({type:'string',value:'kzbew',text:'移动标识',dictCode:''})
+        fieldList.push({type:'string',value:'matnr',text:'物料编号',dictCode:''})
+        fieldList.push({type:'string',value:'werks',text:'工厂',dictCode:''})
+        fieldList.push({type:'string',value:'lgort',text:'存储地点',dictCode:''})
+        fieldList.push({type:'string',value:'menge',text:'基本数量',dictCode:''})
+        fieldList.push({type:'string',value:'meins',text:'单位',dictCode:''})
+        fieldList.push({type:'string',value:'sobkz',text:'特殊库存标识',dictCode:''})
+        fieldList.push({type:'string',value:'ebeln',text:'采购订单号',dictCode:''})
+        fieldList.push({type:'string',value:'ebelp',text:'采购订单行号',dictCode:''})
+        fieldList.push({type:'string',value:'procode',text:'生产订单号',dictCode:''})
+        fieldList.push({type:'string',value:'proline',text:'生产订单行项目',dictCode:''})
+        fieldList.push({type:'string',value:'aufnr',text:'订单编号',dictCode:''})
+        fieldList.push({type:'string',value:'rsnum',text:'预留',dictCode:''})
+        fieldList.push({type:'string',value:'rspos',text:'预留行',dictCode:''})
+        fieldList.push({type:'string',value:'srmdh',text:'SRM单号',dictCode:''})
+        fieldList.push({type:'string',value:'kostl',text:'成本中心',dictCode:''})
+        fieldList.push({type:'string',value:'umlgo',text:'收货/发货库存地点',dictCode:''})
+        fieldList.push({type:'string',value:'pushstatus',text:'状态',dictCode:''})
+        fieldList.push({type:'string',value:'backmes',text:'回传信息',dictCode:''})
+        fieldList.push({type:'string',value:'backstatus',text:'回传状态',dictCode:''})
+        fieldList.push({type:'string',value:'backwlpz',text:'回传物料凭证',dictCode:''})
+        fieldList.push({type:'string',value:'backyear',text:'回传年份',dictCode:''})
+        fieldList.push({type:'string',value:'type',text:'类型',dictCode:''})
+        fieldList.push({type:'string',value:'system',text:'系统',dictCode:''})
         this.superFieldList = fieldList
       }
     }
@@ -382,3 +375,5 @@
 <style scoped>
   @import '~@assets/less/common.less';
 </style>
+
+

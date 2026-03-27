@@ -1,9 +1,9 @@
 package com.base.common.util;
 
+import org.springframework.util.AntPathMatcher;
+
 import java.util.Collection;
 import java.util.Map;
-
-import org.springframework.util.AntPathMatcher;
 
 /**
  * 使用Spring自身提供的地址匹配工具匹配URL
@@ -77,8 +77,7 @@ public class PathMatcherUtil {
     }
 
     private interface Matcher {
-        boolean matches(String var1);
-
-        Map<String, String> extractUriTemplateVariables(String var1);
+        boolean matches(String path);
+        Map<String, String> extractUriTemplateVariables(String path);
     }
 }

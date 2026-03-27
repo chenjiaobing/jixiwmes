@@ -25,7 +25,7 @@ public class MyExcelExportUtil {
     }
 
     public static Workbook exportExcel(ExportParams entity, Class<?> pojoClass, Collection<?> dataSet, String[] exportFields,String lan) {
-        Object workbook;
+        Workbook workbook;
         if (ExcelType.HSSF.equals(entity.getType())) {
             workbook = new HSSFWorkbook();
         } else if (dataSet.size() < 1000) {
@@ -34,12 +34,18 @@ public class MyExcelExportUtil {
             workbook = new SXSSFWorkbook();
         }
 
-        (new MyExcelExportServer()).createSheet((Workbook)workbook, entity, pojoClass, dataSet, exportFields,lan);
-        return (Workbook)workbook;
+        (new MyExcelExportServer() {
+            @Override
+            public MyExcelBatchExportServer write(Collection<?> data) {
+
+                return null;
+            }
+        }).createSheet(workbook, entity, pojoClass, dataSet, exportFields,lan);
+        return workbook;
     }
 
     public static Workbook exportExcel(ExportParams entity, Class<?> pojoClass, Collection<?> dataSet) {
-        Object workbook;
+        Workbook workbook;
         if (ExcelType.HSSF.equals(entity.getType())) {
             workbook = new HSSFWorkbook();
         } else if (dataSet.size() < 1000) {
@@ -48,12 +54,18 @@ public class MyExcelExportUtil {
             workbook = new SXSSFWorkbook();
         }
 
-        (new MyExcelExportServer()).createSheet((Workbook)workbook, entity, pojoClass, dataSet, null,null);
-        return (Workbook)workbook;
+        (new MyExcelExportServer() {
+            @Override
+            public MyExcelBatchExportServer write(Collection<?> data) {
+
+                return null;
+            }
+        }).createSheet(workbook, entity, pojoClass, dataSet, null,null);
+        return workbook;
     }
 
     public static Workbook exportExcel(ExportParams entity, List<ExcelExportEntity> entityList, Collection<? extends Map<?, ?>> dataSet) {
-        Object workbook;
+        Workbook workbook;
         if (ExcelType.HSSF.equals(entity.getType())) {
             workbook = new HSSFWorkbook();
         } else if (dataSet.size() < 1000) {
@@ -62,12 +74,18 @@ public class MyExcelExportUtil {
             workbook = new SXSSFWorkbook();
         }
 
-        (new MyExcelExportServer()).createSheetForMap((Workbook)workbook, entity, entityList, dataSet);
-        return (Workbook)workbook;
+        (new MyExcelExportServer() {
+            @Override
+            public MyExcelBatchExportServer write(Collection<?> data) {
+
+                return null;
+            }
+        }).createSheetForMap(workbook, entity, entityList, dataSet);
+        return workbook;
     }
 
     public static Workbook exportExcel(List<Map<String, Object>> list, ExcelType type) {
-        Object workbook;
+        Workbook workbook;
         if (ExcelType.HSSF.equals(type)) {
             workbook = new HSSFWorkbook();
         } else {
@@ -78,11 +96,17 @@ public class MyExcelExportUtil {
 
         while(var3.hasNext()) {
             Map<String, Object> map = (Map)var3.next();
-            MyExcelExportServer server = new MyExcelExportServer();
-            server.createSheet((Workbook)workbook, (ExportParams)map.get("title"), (Class)map.get("entity"), (Collection)map.get("data"), null,null);
+            MyExcelExportServer server = new MyExcelExportServer() {
+                @Override
+                public MyExcelBatchExportServer write(Collection<?> data) {
+
+                    return null;
+                }
+            };
+            server.createSheet(workbook, (ExportParams)map.get("title"), (Class)map.get("entity"), (Collection)map.get("data"), null,null);
         }
 
-        return (Workbook)workbook;
+        return workbook;
     }
 
     public static Workbook exportExcel(TemplateExportParams params, Class<?> pojoClass, Collection<?> dataSet, Map<String, Object> map) {

@@ -33,13 +33,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('邮件基础配置')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -128,7 +122,7 @@
 
   export default {
     name: 'MailConfigList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       MailConfigModal
     },
@@ -140,59 +134,59 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '配置代码',
-            align: 'center',
+            title:'配置代码',
+            align:"center",
             dataIndex: 'configCode'
           },
           {
-            title: '配置名称',
-            align: 'center',
+            title:'配置名称',
+            align:"center",
             dataIndex: 'configName'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
+            align:"center",
+            fixed:"right",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/sys/mailConfig/list',
-          delete: '/sys/mailConfig/delete',
-          deleteBatch: '/sys/mailConfig/deleteBatch',
-          exportXlsUrl: '/sys/mailConfig/exportXls',
-          importExcelUrl: 'sys/mailConfig/importExcel'
+          list: "/sys/mailConfig/list",
+          delete: "/sys/mailConfig/delete",
+          deleteBatch: "/sys/mailConfig/deleteBatch",
+          exportXlsUrl: "/sys/mailConfig/exportXls",
+          importExcelUrl: "sys/mailConfig/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'configCode', text: '配置代码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'configName', text: '配置名称', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'configCode',text:'配置代码',dictCode:''})
+        fieldList.push({type:'string',value:'configName',text:'配置名称',dictCode:''})
         this.superFieldList = fieldList
       }
     }

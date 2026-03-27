@@ -1,4 +1,4 @@
-import { VALIDATE_FAILED, getRefPromise, validateFormAndTables } from '@/components/jeecg/JVxeTable/utils/vxeUtils.js'
+import { VALIDATE_FAILED, getRefPromise, validateFormAndTables} from '@/components/jeecg/JVxeTable/utils/vxeUtils.js'
 import { httpAction, getAction } from '@/api/manage'
 
 export const JVxeTableMixin = {
@@ -27,7 +27,7 @@ export const JVxeTableMixin = {
       if (!(this.refKeys instanceof Array)) {
         throw this.throwNotArray('refKeys')
       }
-      const values = this.refKeys.map(key => getRefPromise(this, key))
+      let values = this.refKeys.map(key => getRefPromise(this, key))
       return Promise.all(values)
     },
 
@@ -54,7 +54,7 @@ export const JVxeTableMixin = {
       }
       this.eachAllTable((item) => {
         item.addRows()
-        // item.add(rowNum)
+        //item.add(rowNum)
       })
       if (typeof this.addAfter === 'function') this.addAfter(this.model)
       this.edit({})
@@ -81,7 +81,7 @@ export const JVxeTableMixin = {
     requestSubTableData(url, params, tab, success) {
       tab.loading = true
       getAction(url, params).then(res => {
-        const { result } = res
+        let { result } = res
         let dataSource = []
         if (result) {
           if (Array.isArray(result)) {
@@ -98,13 +98,13 @@ export const JVxeTableMixin = {
     },
     /** 发起请求，自动判断是执行新增还是修改操作 */
     request(formData) {
-      let url = this.url.add; let method = 'post'
+      let url = this.url.add, method = 'post'
       if (this.model.id) {
         url = this.url.edit
         method = 'put'
       }
       this.confirmLoading = true
-      console.log('formData===>', formData)
+      console.log("formData===>",formData);
       httpAction(url, formData, method).then((res) => {
         if (res.success) {
           this.$message.success(res.message)
@@ -141,7 +141,7 @@ export const JVxeTableMixin = {
         if (typeof this.classifyIntoFormData !== 'function') {
           throw this.throwNotFunction('classifyIntoFormData')
         }
-        const formData = this.classifyIntoFormData(allValues)
+        let formData = this.classifyIntoFormData(allValues)
         // 发起请求
         return this.request(formData)
       }).catch(e => {

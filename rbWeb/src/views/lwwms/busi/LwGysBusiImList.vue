@@ -171,13 +171,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span v-has="'admin:rukuDwLoad'">{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -285,13 +279,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span v-has="'admin:rukuDwLoad'">{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -299,10 +287,10 @@
             <template slot="action" slot-scope="text, record">
               <!-- <a @click="apply(record)">完成收货</a>
               <a-divider type="vertical" /> -->
-              <a-dropdown v-has="'admin:rukuPr'">
+              <a-dropdown  v-has="'admin:rukuPr'">
                 <a class="ant-dropdown-link"> 打印 <a-icon type="down" /> </a>
                 <a-menu slot="overlay">
-                  <a-menu-item v-has="'admin:rukuPrRko'">
+                  <a-menu-item  v-has="'admin:rukuPrRko'">
                     <a @click="printIm(record)">{{ $t('打印入库单') }}</a>
                   </a-menu-item>
                   <a-menu-item v-has="'admin:rukuPrRko1'">
@@ -311,16 +299,16 @@
                   <a-menu-item v-has="'admin:rukuPrRko2'">
                     <a @click="printIm2(record)">{{ $t('自定义回执') }}</a>
                   </a-menu-item>
-                  <a-menu-item v-has="'admin:rukuPrHz'">
+                  <a-menu-item  v-has="'admin:rukuPrHz'">
                     <a @click="printImBack(record)">{{ $t('打印回执') }}</a>
                   </a-menu-item>
                   <!-- <a-menu-item>
                     <a @click="openList(record)">{{$t('打印标签')}}</a>
                   </a-menu-item> -->
-                  <a-menu-item v-has="'admin:rukuPrXb'">
+                  <a-menu-item  v-has="'admin:rukuPrXb'">
                     <a @click="openList1(record, 'xh')">{{ $t('打印箱标') }}</a>
                   </a-menu-item>
-                  <a-menu-item v-has="'admin:rukuPrTpb'">
+                  <a-menu-item  v-has="'admin:rukuPrTpb'">
                     <a @click="openList1(record, 'tp')">{{ $t('打印托盘标') }}</a>
                   </a-menu-item>
                 </a-menu>
@@ -383,13 +371,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span>{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -434,11 +416,8 @@
           </a-select>
         </a-form-item>
         <a-form-item :label="$t('下一审批人')" v-show="isGateway">
-          <a-alert
-            type="info"
-            showIcon
-            message="分支网关处不支持自定义选择下一审批人，将自动下发给所有可审批人。"
-          >，{{ $t('将发送给下一节点所有人') }}</a-alert
+          <a-alert type="info" showIcon message="分支网关处不支持自定义选择下一审批人，将自动下发给所有可审批人。"
+            >，{{ $t('将发送给下一节点所有人') }}</a-alert
           >
         </a-form-item>
         <a-form-item :label="$t('优先级')" prop="priority">
@@ -465,7 +444,7 @@
 </template>
 
 <script>
-import { ACCESS_TOKEN } from '@/store/mutation-types'
+import { ACCESS_TOKEN } from "@/store/mutation-types"
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import BusiImGysForm from './modules/BusiImGysModal1'
 import DataComparison from './modules/DataComparison' // 数据比较弹窗
@@ -496,7 +475,7 @@ export default {
     OperateGuidance,
     BusiImModal4,
     BusiImRepairModal,
-    BusiImYuekuModal
+    BusiImYuekuModal,
   },
   data() {
     return {
@@ -516,44 +495,44 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           width: 147,
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('收货计划单号'),
           align: 'center',
-          dataIndex: 'imNo'
+          dataIndex: 'imNo',
         },
         {
           title: this.$t('理货状态'),
           align: 'center',
-          dataIndex: 'state'
+          dataIndex: 'state',
         },
         {
           title: this.$t('oms单号'),
           align: 'center',
-          dataIndex: 'omsOrderid'
+          dataIndex: 'omsOrderid',
         },
         {
           title: this.$t('订单类型'),
           align: 'center',
-          dataIndex: 'orderType_dictText'
+          dataIndex: 'orderType_dictText',
         },
         {
           title: this.$t('货物来源'),
           align: 'center',
-          dataIndex: 'shPlace_dictText'
+          dataIndex: 'shPlace_dictText',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         // {
         //   title: this.$t('采购订单'),
@@ -563,12 +542,12 @@ export default {
         {
           title: this.$t('预计到货时间'),
           align: 'center',
-          dataIndex: 'expectTime'
+          dataIndex: 'expectTime',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         // {
         //   title: this.$t('月台编码'),
@@ -578,27 +557,27 @@ export default {
         {
           title: this.$t('是否预约'),
           align: 'center',
-          dataIndex: 'isYuyue_dictText'
+          dataIndex: 'isYuyue_dictText',
         },
         {
           title: this.$t('实际到货时间'),
           align: 'center',
-          dataIndex: 'actTime'
+          dataIndex: 'actTime',
         },
         {
           title: this.$t('司机姓名'),
           align: 'center',
-          dataIndex: 'driver'
+          dataIndex: 'driver',
         },
         {
           title: this.$t('司机电话'),
           align: 'center',
-          dataIndex: 'driverTel'
+          dataIndex: 'driverTel',
         },
         {
           title: this.$t('车牌号'),
           align: 'center',
-          dataIndex: 'carNo'
+          dataIndex: 'carNo',
         },
         // {
         //   title: this.$t('是否盛具回空'),
@@ -608,29 +587,29 @@ export default {
         {
           title: this.$t('优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: this.$t('创建人'),
           align: 'center',
-          dataIndex: 'createBy_dictText'
+          dataIndex: 'createBy_dictText',
         },
         {
           title: this.$t('创建日期'),
           align: 'center',
-          dataIndex: 'createTime'
+          dataIndex: 'createTime',
         },
         {
           title: this.$t('附件'),
           align: 'center',
           dataIndex: 'fileId',
-          scopedSlots: { customRender: 'fileSlot' }
+          scopedSlots: { customRender: 'fileSlot' },
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
-        }
+          dataIndex: 'remark',
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -646,7 +625,7 @@ export default {
         getProcessDataList: '/activiti_process/listData',
         getFirstNode: '/actProcessIns/getFirstNodeTob',
         applyBusinessTob: '/actProcessIns/applyTob',
-        getBusinessByTableIdAndName: '/actBusiness/getBusinessByTableIdAndName'
+        getBusinessByTableIdAndName: '/actBusiness/getBusinessByTableIdAndName',
       },
       superFieldList: [],
       processData: {},
@@ -661,7 +640,7 @@ export default {
       imNo: '',
       lckey: 'nrwc',
       imStatus: '未完成',
-      statusTotal1: {}
+      statusTotal1: {},
     }
   },
   created() {
@@ -674,16 +653,16 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
-    }
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
+    },
   },
   methods: {
     comparison(e) {
       this.$refs.DataComparison.open(e)
     },
     statusTotal() {
-      getAction(this.url.getStatusTotal, {
-        orderType: 'dsfcrk'
+      getAction(this.url.getStatusTotal,{
+        orderType:'dsfcrk'
       }).then((res) => {
         if (res.success) {
           this.statusTotal1 = res.result
@@ -737,17 +716,17 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       params.orderType = 'dsfcrk'
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未完成') {
             this.total4 = res.result.total
@@ -759,7 +738,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -774,7 +753,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'imNo', text: '收货计划单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'orderType', text: '订单类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
@@ -797,19 +776,19 @@ export default {
       this.$refs.print.show('naru', record.imNo)
     },
     printIm1(record) {
-      const url = window._CONFIG.domianURL + '/jmreport/view/818344224361271296?dataId=' + record.imNo + '&token=' + this.tokenHeader['X-Access-Token']
+      let url = window._CONFIG['domianURL'] + "/jmreport/view/818344224361271296?dataId="+record.imNo+"&token="+this.tokenHeader['X-Access-Token']
       window.open(url)
     },
     printIm2(record) {
-      const url = window._CONFIG.domianURL + '/jmreport/view/818656809027620864?dataId=' + record.imNo + '&token=' + this.tokenHeader['X-Access-Token']
+      let url = window._CONFIG['domianURL'] + "/jmreport/view/818656809027620864?dataId="+record.imNo+"&token="+this.tokenHeader['X-Access-Token']
       window.open(url)
     },
     printImBack(record) {
       this.$refs.print.show('ruku', record.imNo)
     },
     quxiaoyuyue(imNo) {
-      getAction('/busi/busiTaskIm/updateTaskStatus', {
-        imNo
+      getAction(`/busi/busiTaskIm/updateTaskStatus`, {
+        imNo: imNo,
       }).then((res) => {
         if (res.success) {
           this.imNo = ''
@@ -821,8 +800,8 @@ export default {
       })
     },
     querenshouhuo(imNo) {
-      getAction('/busi/busiIm/gysquerenshouhuo', {
-        imNo
+      getAction(`/busi/busiIm/gysquerenshouhuo`, {
+        imNo: imNo,
       }).then((res) => {
         if (res.success) {
           this.imNo = ''
@@ -834,8 +813,8 @@ export default {
       })
     },
     wanchengyuyue(imNo) {
-      getAction('/busi/busiTaskIm/fulfilIm', {
-        imNo
+      getAction(`/busi/busiTaskIm/fulfilIm`, {
+        imNo: imNo,
       }).then((res) => {
         if (res.success) {
           this.imNo = ''
@@ -895,21 +874,21 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
-            id: item.id
+          let choseId = {
+            id: item.id,
           }
           this.Ids.push(choseId)
         })
         // console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: '是否生成计划任务?',
         onOk: function () {
-          postAction('/base/webPapi/postdata', {
+          postAction(`/base/webPapi/postdata`, {
             list01: that.Ids,
-            sourceType: 'jihua'
+            sourceType: 'jihua',
           }).then((res) => {
             if (res.success) {
               that.$message.success(res.message)
@@ -917,11 +896,11 @@ export default {
               that.$message.error(res.message)
             }
           })
-        }
+        },
       })
     },
     // ------------------------------- 工作流使用 -------------------------------------------------------
-    generateBox(v) {
+    generateBox(v){
       // console.log(v,'-----',this.$route.query.key);
       // this.$router.push({path: '/lwwms/box/LwBusiImBoxList', query: {linkNo: v}})
     },
@@ -930,7 +909,7 @@ export default {
       v.lckey = this.lckey
       this.getAction(this.url.getProcessDataList, { lckey: v.lckey, status: 1, roles: true }).then((res) => {
         if (res.success) {
-          const result = res.result || []
+          let result = res.result || []
           if (result.length > 0) {
             this.processData = result[0]
             if (!this.processData.id || this.processData.id == 'null') {
@@ -945,7 +924,7 @@ export default {
             this.getAction(this.url.getFirstNode, {
               procDefId: this.processData.id,
               tableId: v.id,
-              tableName: this.processData.businessTable
+              tableName: this.processData.businessTable,
             }).then((res) => {
               if (res.success) {
                 this.modalVisible = true
@@ -962,7 +941,7 @@ export default {
                   this.error = ''
                   this.assigneeList = res.result.users
                   // 默认勾选
-                  const ids = []
+                  let ids = []
                   res.result.users.forEach((e) => {
                     ids.push(e.username)
                   })
@@ -1001,7 +980,7 @@ export default {
         return
       }
       this.submitLoading = true
-      const params = Object.assign({}, this.form)
+      let params = Object.assign({}, this.form)
       params.assignees = params.assignees.join(',')
       params.tableName = this.processData.businessTable
       params.tableId = this.selectedMainId
@@ -1020,10 +999,10 @@ export default {
           }
         })
         .finally(() => (this.submitLoading = false))
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

@@ -38,19 +38,12 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('操作指引')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -68,18 +61,9 @@
         <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="ComconfWfList"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-        class="j-table-force-nowrap"
+      <e-table headingCode="ComconfWfList" ref="table" size="middle" bordered rowKey="id" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
         @change="handleTableChange">
 
         <template slot="htmlSlot" slot-scope="text">
@@ -87,22 +71,12 @@
         </template>
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt=""
+          <img v-else :src="getImgView(text)" height="25px" alt=""
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
             {{ $t('下载') }}
           </a-button>
         </template>
@@ -169,67 +143,67 @@ export default {
         {
           title: this.$t('操作'),
           dataIndex: 'action',
-          align: 'center',
+          align: "center",
           fixed: 'left',
           scopedSlots: { customRender: 'action' }
         },
         {
           title: this.$t('模块编号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'moduleCode'
         },
         {
           title: this.$t('角色'),
-          align: 'center',
+          align: "center",
           dataIndex: 'role'
         },
         {
           title: this.$t('类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'type'
         },
         {
           title: this.$t('模块名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'moduleName'
         },
         {
           title: this.$t('操作指引'),
-          align: 'center',
+          align: "center",
           dataIndex: 'wfUrl',
           scopedSlots: { customRender: 'fileSlot' }
         },
         {
           title: this.$t('备注'),
-          align: 'center',
+          align: "center",
           dataIndex: 'remark'
-        }
+        },
       ],
       url: {
-        list: '/wmsConfig/comconfWf/list',
-        delete: '/wmsConfig/comconfWf/delete',
-        deleteBatch: '/wmsConfig/comconfWf/deleteBatch',
-        exportXlsUrl: '/wmsConfig/comconfWf/exportXls',
-        importExcelUrl: 'wmsConfig/comconfWf/importExcel'
+        list: "/wmsConfig/comconfWf/list",
+        delete: "/wmsConfig/comconfWf/delete",
+        deleteBatch: "/wmsConfig/comconfWf/deleteBatch",
+        exportXlsUrl: "/wmsConfig/comconfWf/exportXls",
+        importExcelUrl: "wmsConfig/comconfWf/importExcel",
 
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+    },
   },
   methods: {
     initDictConfig() {
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = [];
       fieldList.push({ type: 'string', value: 'moduleCode', text: '模块编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'moduleName', text: '模块名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'wfUrl', text: '操作指引', dictCode: '' })

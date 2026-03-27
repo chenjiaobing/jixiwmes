@@ -1,43 +1,39 @@
 <template>
-  <div class="body_T">
+  <div className="body_T">
     <h1 data-content="Shipporo">Shipporo</h1>
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { message } from 'ant-design-vue'
-import { postAction } from '@/api/manage'
-
-// 路由相关
-const route = useRoute()
-const router = useRouter()
-
-// 响应式数据
-const code = ref('')
-
-// 获取token方法
-const getToken = () => {
-  const ebayAccountInformation = window.localStorage.getItem('setEbayAccountInformation')
-  if (!ebayAccountInformation) return
-  console.log(ebayAccountInformation)
-  const appId = JSON.parse(ebayAccountInformation).appid
-  postAction('/jeeoms/amazon/getToken', { code: code.value, appId }).then(res => {
-    if (res.success) {
-      message.success('操作成功')
-    } else {
-      message.warning('操作失败，原因：' + res.message)
+<script>
+import { getAction,postAction,getOperateList} from '@/api/manage'
+export default {
+  name:'CallBack',
+  data(){
+    return{
+      code:''
     }
-    router.replace('/oms/log/OmsOrderdownloadLogList')
-  })
+  },
+  mounted(){
+    this.code = this.$route.query.code
+    this.getToken()
+  },
+  methods:{
+    getToken(){
+      let  ebayAccountInformation = window.localStorage.getItem('setEbayAccountInformation')
+      if(!ebayAccountInformation) return;
+      console.log(ebayAccountInformation);
+      let appId = JSON.parse(ebayAccountInformation).appid
+      postAction(`/jeeoms/amazon/getToken`,{code:this.code,appId}).then(res=>{
+        if(res.success){
+          this.$message.success("操作成功")
+        }else{
+          this.$message.warning("操作失败，原因："+ res.message)
+        }
+        this.$router.replace('/oms/log/OmsOrderdownloadLogList')
+      })
+    },
+  }
 }
-
-// 生命周期
-onMounted(() => {
-  code.value = route.query.code
-  getToken()
-})
 </script>
 
 <style scoped>
@@ -50,7 +46,7 @@ h1 {
  left: 50%;
  transform: translate(-50%, -50%);
  color: hsla(0,0%,100%,.3);
- font: 900 800% Baskerville, 'Palatino Linotype', Palatino, serif;
+ font: 900 800% Baskerville, 'Palatino Linotype', Palatino, serif; 
 }
 
 @keyframes loading {

@@ -22,8 +22,8 @@
 
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -37,39 +37,32 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('打印服务配置')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('打印服务配置')">{{$t('导出')}}</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
-          <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{ $t('删除') }}</a-menu-item>
+          <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{$t('删除')}}</a-menu-item>
         </a-menu>
-        <a-button style="margin-left: 8px"> {{ $t('批量操作') }} <a-icon type="down" /></a-button>
+        <a-button style="margin-left: 8px"> {{$t('批量操作')}} <a-icon type="down" /></a-button>
       </a-dropdown>
     </div>
 
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
-      <e-table
-        headingCode="PrintServerList"
+      <e-table headingCode="PrintServerList"
         ref="table"
         size="middle"
-
+        
         bordered
         rowKey="id"
         :columns="columns"
@@ -84,11 +77,11 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -96,12 +89,12 @@
             icon="download"
             size="small"
             @click="downloadFile(text)">
-            {{ $t('下载') }}
+            {{$t('下载')}}
           </a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <!-- <a-dropdown>
@@ -117,10 +110,10 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown> -->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
-          <a-divider type="vertical" />
-          <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
+            <a-divider type="vertical" />
+            <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
+             <a>{{$t('删除')}}</a>
           </a-popconfirm>
         </span>
 
@@ -140,7 +133,7 @@
 
   export default {
     name: 'PrintServerList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       PrintServerModal
     },
@@ -162,13 +155,13 @@
           {
             title: this.$t('操作'),
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'left',
+            align:"center",
+            fixed: "left",
             scopedSlots: { customRender: 'action' }
           },
           {
             title: this.$t('用户'),
-            align: 'center',
+            align:"center",
             dataIndex: 'printUser'
           },
           // {
@@ -178,49 +171,49 @@
           // },
           {
             title: this.$t('模板编号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'tempNo'
           },
           {
             title: this.$t('打印份数'),
-            align: 'center',
+            align:"center",
             dataIndex: 'printCopy'
           },
           {
             title: this.$t('打印地址'),
-            align: 'center',
+            align:"center",
             dataIndex: 'prtintUrl'
-          }
+          },
         ],
         url: {
-          list: '/print/printServer/list',
-          delete: '/print/printServer/delete',
-          deleteBatch: '/print/printServer/deleteBatch',
-          exportXlsUrl: '/print/printServer/exportXls',
-          importExcelUrl: 'print/printServer/importExcel'
+          list: "/print/printServer/list",
+          delete: "/print/printServer/delete",
+          deleteBatch: "/print/printServer/deleteBatch",
+          exportXlsUrl: "/print/printServer/exportXls",
+          importExcelUrl: "print/printServer/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'printUser', text: '用户', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'tempNo', text: '模板编号', dictCode: '' })
-        fieldList.push({ type: 'int', value: 'printCopy', text: '打印份数', dictCode: '' })
-        fieldList.push({ type: 'Text', value: 'prtintUrl', text: '打印地址', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'printUser',text:'用户',dictCode:''})
+        fieldList.push({type:'string',value:'tempNo',text:'模板编号',dictCode:''})
+        fieldList.push({type:'int',value:'printCopy',text:'打印份数',dictCode:''})
+        fieldList.push({type:'Text',value:'prtintUrl',text:'打印地址',dictCode:''})
         this.superFieldList = fieldList
       }
     }

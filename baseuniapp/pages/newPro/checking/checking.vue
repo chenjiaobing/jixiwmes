@@ -93,7 +93,7 @@
 		onLoad:function(options){
 			this.title = options.orderId
 			this.getDetails(1)
-			return
+
 		},
 		
 		methods:{

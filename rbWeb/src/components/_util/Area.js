@@ -9,70 +9,71 @@ export default class Area {
    * @param express
    */
   constructor() {
-    const arr = []
+    let arr = []
     const province = pcaa['86']
-    Object.keys(province).map(key => {
-      arr.push({ id: key, text: province[key], pid: '86' })
-      const city = pcaa[key]
-      Object.keys(city).map(key2 => {
-        arr.push({ id: key2, text: city[key2], pid: key })
-        const qu = pcaa[key2]
-        Object.keys(qu).map(key3 => {
-          arr.push({ id: key3, text: qu[key3], pid: key2 })
+    Object.keys(province).map(key=>{
+      arr.push({id:key, text:province[key], pid:'86'});
+      const city = pcaa[key];
+      Object.keys(city).map(key2=>{
+        arr.push({id:key2, text:city[key2], pid:key});
+        const qu = pcaa[key2];
+        Object.keys(qu).map(key3=>{
+          arr.push({id:key3, text:qu[key3], pid:key2});
         })
       })
     })
-    this.all = arr
+    this.all = arr;
   }
 
-  get pca() {
-    return this.all
+  get pca(){
+    return this.all;
   }
 
-  getCode(text) {
-    if (!text || text.length == 0) {
+  getCode(text){
+    if(!text || text.length==0){
       return ''
     }
-    for (const item of this.all) {
-      if (item.text === text) {
-        return item.id
+    for(let item of this.all){
+      if(item.text === text){
+        return item.id;
       }
     }
   }
 
-  getText(code) {
-    if (!code || code.length == 0) {
+  getText(code){
+    if(!code || code.length==0){
       return ''
     }
-    const arr = []
-    this.getAreaBycode(code, arr)
+    let arr = []
+    this.getAreaBycode(code,arr);
     return arr.join('/')
   }
 
-  getRealCode(code) {
-    const arr = []
+  getRealCode(code){
+    let arr = []
     this.getPcode(code, arr)
-    return arr
+    return arr;
   }
 
-  getPcode(id, arr) {
-    for (const item of this.all) {
-      if (item.id === id) {
+  getPcode(id, arr){
+    for(let item of this.all){
+      if(item.id === id){
         arr.unshift(id)
-        if (item.pid != '86') {
-          this.getPcode(item.pid, arr)
+        if(item.pid != '86'){
+          this.getPcode(item.pid,arr)
         }
       }
     }
   }
 
-  getAreaBycode(code, arr) {
-    // console.log("this.all.length",this.all)
-    for (const item of this.all) {
-      if (item.id === code) {
-        arr.unshift(item.text)
-        this.getAreaBycode(item.pid, arr)
+  getAreaBycode(code,arr){
+    //console.log("this.all.length",this.all)
+    for(let item of this.all){
+      if(item.id === code){
+        arr.unshift(item.text);
+        this.getAreaBycode(item.pid,arr)
       }
     }
   }
+
 }

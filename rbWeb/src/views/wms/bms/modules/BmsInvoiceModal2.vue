@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="600"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     :switchFullscreen="true"
     @ok="handleOk"
@@ -24,7 +24,7 @@
           </a-col>
           <a-col :xl="10" :lg="7" :md="8" :sm="24">
             <a-form-item label="付款方式">
-              <j-dict-select-tag v-model="payment" dictCode="payment_ways" placeholder="请选择"></j-dict-select-tag>
+              <j-dict-select-tag  v-model="payment" dictCode="payment_ways" placeholder="请选择"></j-dict-select-tag>
             </a-form-item>
           </a-col>
         </a-row>
@@ -37,42 +37,42 @@
 
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
-import { getAction } from '@/api/manage'
+import { getAction} from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
-    JDate
+    JDate,
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '收款',
-      width: 1080,
+      title:"收款",
+      width:1080,
       visible: false,
       model: {},
       confirmLoading: false,
-      payNo: '',
-      remark: '',
-      payment: '',
-      ids: '',
+      payNo:'',
+      remark:'',
+      payment:'',
+      ids:'',
       url: {
-        payBatch: '/bms/bmsInvoice/payBatch'
-      }
+        payBatch: '/bms/bmsInvoice/payBatch',
+      },
     }
   },
   created () {
   },
   methods: {
-       list(ids1) {
-         this.visible = true
+       list(ids1){
+         this.visible = true;
         //  console.log(ids1,'0000')
          this.ids = ids1.join(',')
-         console.log(this.ids, '00900')
+         console.log(this.ids,'00900')
         },
     close () {
-      this.$emit('close')
-      this.visible = false
+      this.$emit('close');
+      this.visible = false;
       this.payNo = '',
       this.remark = '',
       this.payment = ''
@@ -81,33 +81,33 @@ export default {
       this.close()
     },
     handleOk () {
-      if (!this.payNo) {
+      if(!this.payNo){
              this.$message.warn('请输入收款单号')
              return
        }
-      const that = this
+      var that = this;
           that.$confirm({
-          title: '确认操作',
-          content: '确定生成收款记录?',
-          onOk: function() {
-            getAction('/bms/bmsInvoice/payBatch', {
-            ids: that.ids,
-            payNo: that.payNo,
-            remark: that.remark
-          }).then(res => {
-            if (res.success) {
+          title:"确认操作",
+          content:"确定生成收款记录?",
+          onOk: function(){
+            getAction(`/bms/bmsInvoice/payBatch`,{
+            ids:that.ids,
+            payNo:that.payNo,
+            remark:that.remark
+          }).then(res =>{
+            if(res.success){
               that.visible = false
               that.payNo = '',
               that.remark = ''
               this.close()
               return that.$message.success('收款记录已生成')
-            } else {
+            }else{
               that.$message.error(res.message)
             }
           })
           }
-        })
-    }
+        });
+    },
   }
 }
 </script>

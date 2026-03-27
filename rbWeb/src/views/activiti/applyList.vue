@@ -12,20 +12,20 @@
           <a-col :md="6" :sm="8">
             <a-form-item :label="$t('状态')">
               <a-select v-model="queryParam.status" :placeholder="$t('请选择')" :allowClear="true" dropdownClassName="language-box2-langValue7">
-                <a-select-option value="0">{{ $t('草稿') }}</a-select-option>
-                <a-select-option value="1">{{ $t('处理中') }}</a-select-option>
-                <a-select-option value="2">{{ $t('已结束') }}</a-select-option>
-                <a-select-option value="3">{{ $t('已撤回') }}</a-select-option>
+                <a-select-option value="0">{{$t('草稿')}}</a-select-option>
+                <a-select-option value="1">{{$t('处理中')}}</a-select-option>
+                <a-select-option value="2">{{$t('已结束')}}</a-select-option>
+                <a-select-option value="3">{{$t('已撤回')}}</a-select-option>
               </a-select>
             </a-form-item>
           </a-col>
           <a-col :md="6" :sm="8">
             <a-form-item :label="$t('结果')">
               <a-select v-model="queryParam.result" :placeholder="$t('请选择')" :allowClear="true" dropdownClassName="language-box2-langValue7">
-                <a-select-option value="0">{{ $t('未提交') }}</a-select-option>
-                <a-select-option value="1">{{ $t('处理中') }}</a-select-option>
-                <a-select-option value="2">{{ $t('通过') }}</a-select-option>
-                <a-select-option value="3">{{ $t('驳回') }}</a-select-option>
+                <a-select-option value="0">{{$t('未提交')}}</a-select-option>
+                <a-select-option value="1">{{$t('处理中')}}</a-select-option>
+                <a-select-option value="2">{{$t('通过')}}</a-select-option>
+                <a-select-option value="3">{{$t('驳回')}}</a-select-option>
               </a-select>
             </a-form-item>
           </a-col>
@@ -49,13 +49,13 @@
                 style="left: 10px"
                 @click="searchQuery"
                 icon="search"
-              >{{ $t('查询') }}</a-button>
+              >{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px;left: 10px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </a-col>
           </span>
           <span style="float: right;overflow: hidden;" class="table-page-search-submitButtons">
@@ -66,7 +66,7 @@
                 :loading="addApplyLoading"
                 style="left: 10px"
                 icon="plus-circle"
-              >{{ $t('发起申请') }}</a-button>
+              >{{$t('发起申请')}}</a-button>
             </a-col>
           </span>
         </a-row>
@@ -87,22 +87,22 @@
     >
       <a-table-column title="#" :width="50">
         <template slot-scope="t,r,i">
-          <span>{{ i+1 }}</span>
+          <span>{{i+1}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('标题')" data-index="title" :width="150" align="center">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('所属流程')" data-index="processName" :width="150" align="center">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('当前审批环节')" data-index="currTaskName" :width="150" align="center">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column
@@ -114,7 +114,7 @@
         :sorter="(a,b)=>a.status - b.status"
       >
         <template slot-scope="t,r,i">
-          <span :style="{color:getStatus(t).color}">{{ getStatus(t).text }}</span>
+          <span :style="{color:getStatus(t).color}">{{getStatus(t).text}}</span>
         </template>
       </a-table-column>
       <a-table-column
@@ -126,17 +126,17 @@
         :sorter="(a,b)=>a.result - b.result"
       >
         <template slot-scope="t,r,i">
-          <span :style="{color:getResult(t).color}">{{ getResult(t).text }}</span>
+          <span :style="{color:getResult(t).color}">{{getResult(t).text}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('创建时间')" data-index="createTime" :width="150" align="center">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <a-table-column :title="$t('提交申请时间')" data-index="applyTime" :width="150" align="center">
         <template slot-scope="t,r,i">
-          <span>{{ t }}</span>
+          <span>{{t}}</span>
         </template>
       </a-table-column>
       <!--
@@ -148,12 +148,12 @@
       <a-table-column :title="$t('操作')" data-index align="center">
         <template slot-scope="t,r,i">
           <template v-if="r.status == 0">
-            <a href="javascript:void(0);" style="color: #00A0E9" @click="apply(r)">{{ $t('提交申请') }}</a>
+            <a href="javascript:void(0);" style="color: #00A0E9" @click="apply(r)">{{$t('提交申请')}}</a>
             <a-divider type="vertical" />
-            <a href="javascript:void(0);" @click="edit(r)" style="color: #000000">{{ $t('编辑提交数据') }}</a>
+            <a href="javascript:void(0);" @click="edit(r)" style="color: #000000">{{$t('编辑提交数据')}}</a>
             <a-divider type="vertical" />
             <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => remove(r)">
-              <a href="javascript:void(0);" style="color: red">{{ $t('删除') }}</a>
+              <a href="javascript:void(0);" style="color: red">{{$t('删除')}}</a>
             </a-popconfirm>
           </template>
           <template v-else-if="r.status == 1">
@@ -162,25 +162,25 @@
               v-if="r.procInstStatus == 1"
               @click="cancel(r)"
               style="color:#8000ff;"
-            >{{ $t('撤回') }}</a>
+            >{{$t('撤回')}}</a>
             <a-divider type="vertical" v-if="r.procInstStatus == 1" />
-            <a href="javascript:void(0);" @click="history(r)" style="color:blue;">{{ $t('查看进度') }}</a>
+            <a href="javascript:void(0);" @click="history(r)" style="color:blue;">{{$t('查看进度')}}</a>
             <a-divider type="vertical" />
-            <a href="javascript:void(0);" @click="detail(r)" style="color:#999;">{{ $t('表单数据') }}</a>
+            <a href="javascript:void(0);" @click="detail(r)" style="color:#999;">{{$t('表单数据')}}</a>
           </template>
           <template v-else-if="(r.status == 2 && r.result == 3) || r.status == 3">
             <a-popconfirm title="确定提交申请吗?" @confirm="() => apply(r)">
-              <a href="javascript:void(0);" style="color:#00A0E9;">{{ $t('重新申请') }}</a>
+              <a href="javascript:void(0);" style="color:#00A0E9;">{{$t('重新申请')}}</a>
             </a-popconfirm>
             <a-divider type="vertical" />
-            <a href="javascript:void(0);" @click="edit(r)" style="color:#000000;">{{ $t('编辑') }}</a>
+            <a href="javascript:void(0);" @click="edit(r)" style="color:#000000;">{{$t('编辑')}}</a>
             <a-divider type="vertical" />
-            <a href="javascript:void(0);" @click="history(r)" style="color:blue;">{{ $t('审批历史') }}</a>
+            <a href="javascript:void(0);" @click="history(r)" style="color:blue;">{{$t('审批历史')}}</a>
           </template>
           <template v-else>
-            <a href="javascript:void(0);" @click="detail(r)" style="color:#999;">{{ $t('表单数据') }}</a>
+            <a href="javascript:void(0);" @click="detail(r)" style="color:#999;">{{$t('表单数据')}}</a>
             <a-divider type="vertical" />
-            <a href="javascript:void(0);" @click="history(r)" style="color:blue;">{{ $t('审批历史') }}</a>
+            <a href="javascript:void(0);" @click="history(r)" style="color:blue;">{{$t('审批历史')}}</a>
           </template>
         </template>
       </a-table-column>
@@ -193,7 +193,7 @@
       placement="right"
       :closable="false"
       @close="processModalVisible = false"
-      :open="processModalVisible"
+      :visible="processModalVisible"
     >
       <a-empty description="无流程可供选择" v-if="activeKeyAll.length==0" />
       <div v-else>
@@ -204,7 +204,7 @@
         />
         <a-collapse v-model="activeKey">
           <a-collapse-panel
-            v-for="(value, index) in activeKeyAll"
+            v-for="(value, index)  in activeKeyAll"
             :header="filterDictText(dictOptions,value)||'未分类'"
             :key="value"
           >
@@ -213,17 +213,17 @@
                 <a-card>
                   <div slot="title">
                     <a-row>
-                      <a-col span="12" :title="item.name">{{ item.name }}</a-col>
+                      <a-col span="12" :title="item.name">{{item.name}}</a-col>
                       <a-col span="12" style="text-align: right;">
-                        <a href="javascript:void (0)" @click="chooseProcess(item)">{{ $t('发起申请') }}</a>
+                        <a href="javascript:void (0)" @click="chooseProcess(item)">{{$t('发起申请')}}</a>
                       </a-col>
                     </a-row>
                   </div>
-                  <b>{{ $t('版本：') }}</b>
-                  v.{{ item.version }}
+                  <b>{{$t('版本：')}}</b>
+                  v.{{item.version}}
                   <br />
-                  <b>{{ $t('说明：') }}</b>
-                  {{ item.description }}
+                  <b>{{$t('说明：')}}</b>
+                  {{item.description}}
                 </a-card>
               </a-list-item>
             </a-list>
@@ -234,7 +234,7 @@
     <!--流程表单-->
     <a-modal
       :title="lcModa.title"
-      v-model:open="lcModa.visible"
+      v-model="lcModa.visible"
       :footer="null"
       :maskClosable="false"
       width="80%"
@@ -250,7 +250,7 @@
       ></component>
     </a-modal>
     <!--提交申请表单-->
-    <a-modal title="提交申请" v-model:open="modalVisible" :mask-closable="false" :width="500" :footer="null">
+    <a-modal title="提交申请" v-model="modalVisible" :mask-closable="false" :width="500" :footer="null">
       <div v-if="modalVisible">
         <a-form-item :label="$t('选择审批人')" v-show="showAssign">
           <a-select
@@ -264,7 +264,7 @@
               v-for="(item, i) in assigneeList"
               :key="i"
               :value="item.username"
-            >{{ item.realname }}</a-select-option>
+            >{{item.realname}}</a-select-option>
           </a-select>
         </a-form-item>
         <a-form-item :label="$t('下一审批人')" v-show="isGateway">
@@ -296,7 +296,7 @@
     </a-modal>
     <a-modal
       :title="$t('审批历史')"
-      v-model:open="modalLsVisible"
+      v-model="modalLsVisible"
       :mask-closable="false"
       :width="'80%'"
       :footer="null"
@@ -305,7 +305,7 @@
         <historicDetail :procInstId="procInstId"></historicDetail>
       </div>
     </a-modal>
-    <a-modal title="确认撤回" v-model:open="modalCancelVisible" :mask-closable="false" :width="500">
+    <a-modal title="确认撤回" v-model="modalCancelVisible" :mask-closable="false" :width="500">
       <a-form ref="delForm" v-model="cancelForm" :label-width="70" v-if="modalCancelVisible">
         <a-form-item :label="$t('撤回原因')" prop="reason">
           <a-input type="textarea" v-model="cancelForm.reason" :rows="1" />
@@ -330,7 +330,7 @@ import JTreeSelect from '@/components/jeecg/JTreeSelect'
 import { initDictOptions, filterDictText } from '@/components/dict/JDictSelectUtil'
 import historicDetail from '@/views/activiti/historicDetail'
 export default {
-  name: 'ApplyList',
+  name: 'applyList',
   mixins: [activitiMixin, JeecgListMixin],
   components: {
     JEllipsis,
@@ -388,7 +388,7 @@ export default {
       dictPriority: [],
       submitLoading: false,
       error: '',
-      /* 审批历史 */
+      /*审批历史*/
       modalLsVisible: false,
       procInstId: '',
       modalCancelVisible: false,
@@ -398,7 +398,7 @@ export default {
   computed: {},
   methods: {
     initDictConfig() {
-      // 初始化字典 - 流程分类
+      //初始化字典 - 流程分类
       initDictOptions('bpm_process_type').then(res => {
         if (res.success) {
           this.dictOptions = res.result
@@ -407,7 +407,7 @@ export default {
     },
     filterDictText(dictOptions, text) {
       if (dictOptions instanceof Array) {
-        for (const dictItem of dictOptions) {
+        for (let dictItem of dictOptions) {
           if (text === dictItem.value) {
             return this.$t(dictItem.text)
           }
@@ -421,11 +421,11 @@ export default {
         .then(res => {
           this.activeKeyAll = []
           if (res.success) {
-            let result = res.result || []
+            var result = res.result || []
             if (result.length > 0) {
-              const searchProcessKey = this.searchProcessKey
+              let searchProcessKey = this.searchProcessKey
               if (searchProcessKey) {
-                // 过滤条件
+                //过滤条件
                 result = _.filter(result, function(o) {
                   return o.name.indexOf(searchProcessKey) > -1
                 })
@@ -449,15 +449,15 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          const records = res.result || []
+          let records = res.result || []
           this.dataSource = records
           this.ipagination.total = records.length
         }
@@ -468,16 +468,16 @@ export default {
       })
     },
     getQueryParams() {
-      const param = Object.assign({}, this.queryParam, this.isorter)
+      var param = Object.assign({}, this.queryParam, this.isorter)
       delete param.createTimeRange // 时间参数不传递后台
       return filterObj(param)
     },
 
     // 重置
     searchReset() {
-      const that = this
-      const logType = that.queryParam.logType
-      that.queryParam = {} // 清空查询区域参数
+      var that = this
+      var logType = that.queryParam.logType
+      that.queryParam = {} //清空查询区域参数
       that.queryParam.logType = logType
       that.loadData(this.ipagination.current)
     },
@@ -491,8 +491,8 @@ export default {
     },
 
     getStatus(status) {
-      let text = '未知'
-        let color = ''
+      let text = '未知',
+        color = ''
       if (status == 0) {
         text = '草稿'
         color = 'default'
@@ -506,11 +506,11 @@ export default {
         text = '已撤回'
         color = 'magenta'
       }
-      return { text, color }
+      return { text: text, color: color }
     },
     getResult(result) {
-      let text = '未知'
-        let color = ''
+      let text = '未知',
+        color = ''
       if (result == 0) {
         text = '未提交'
         color = 'default'
@@ -524,7 +524,7 @@ export default {
         text = '已驳回'
         color = 'red'
       }
-      return { text, color }
+      return { text: text, color: color }
     },
     apply(v) {
       if (!v.procDefId || v.procDefId == 'null') {
@@ -555,7 +555,7 @@ export default {
             this.error = ''
             this.assigneeList = res.result.users
             // 默认勾选
-            const ids = []
+            let ids = []
             res.result.users.forEach(e => {
               ids.push(e.username)
             })
@@ -585,7 +585,7 @@ export default {
         this.error = ''
       }
       this.submitLoading = true
-      const params = Object.assign({}, this.form)
+      var params = Object.assign({}, this.form)
       params.assignees = params.assignees.join(',')
       this.postFormAction(this.url.applyBusiness, params)
         .then(res => {
@@ -654,11 +654,11 @@ export default {
       this.edit(v, true)
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       // this.loadData();

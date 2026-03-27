@@ -20,16 +20,16 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('物料分类')">
-                <!-- <j-search-select-tag
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('物料分类')">
+              <!-- <j-search-select-tag
                 :placeholder="$t('请选择物料分类')"
                 v-model="queryParam.gtypeName"
                 dict="conf_mat_stor_type_marked,mat_stor_type_no,mat_stor_type_desc"
               /> -->
-                <a-input v-model="queryParam.gtypeName" :placeholder="$t('请输入物料分类')" />
-              </a-form-item>
-            </a-col>
+              <a-input v-model="queryParam.gtypeName" :placeholder="$t('请输入物料分类')" />
+            </a-form-item>
+          </a-col>
             <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('物料件号')">
                 <a-input v-model="queryParam.goodsNo" :placeholder="$t('请输入物料件号')" />
@@ -43,8 +43,8 @@
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span class="table-page-search-submitButtons table-operator">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 <span>{{ toggleSearchStatus ? $t('收起') : $t('展开') }}</span>
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -58,8 +58,8 @@
 
     <!-- 操作按钮区域 begin -->
     <div class="table-operator">
-      <a-button type="primary" icon="plus" @click="handleAdd">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('检验配置')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="plus" @click="handleAdd">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('检验配置')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -68,7 +68,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
@@ -80,11 +80,11 @@
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            <span>{{ $t('删除') }}</span>
+            <span>{{$t('删除')}}</span>
           </a-menu-item>
         </a-menu>
         <a-button>
-          <span>{{ $t('批量操作') }}</span>
+          <span>{{$t('批量操作')}}</span>
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -95,15 +95,14 @@
     <div>
       <a-alert type="info" showIcon style="margin-bottom: 16px;">
         <template slot="message">
-          <span>{{ $t('已选择') }}</span>
+          <span>{{$t('已选择')}}</span>
           <a style="font-weight: 600;padding: 0 4px;">{{ selectedRowKeys.length }}</a>
-          <span>{{ $t('项') }}</span>
-          <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+          <span>{{$t('项')}}</span>
+          <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
         </template>
       </a-alert>
 
-      <e-table
-        headingCode="BaseCheckitemList"
+      <e-table headingCode="BaseCheckitemList"
         ref="table"
         size="middle"
         bordered
@@ -135,13 +134,13 @@
 
         <template slot="imgSlot" slot-scope="text">
           <div style="font-size: 12px;font-style: italic;">
-            <span v-if="!text">{{ $t('无图片') }}</span>
+            <span v-if="!text">{{$t('无图片')}}</span>
             <img v-else :src="getImgView(text)" alt style="max-width:80px;height:25px;" />
           </div>
         </template>
 
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             ghost
@@ -150,12 +149,12 @@
             size="small"
             @click="downloadFile(text)"
           >
-            <span>{{ $t('下载') }}</span>
+            <span>{{$t('下载')}}</span>
           </a-button>
         </template>
 
         <template slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">
@@ -169,10 +168,10 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+            <a>{{$t('删除')}}</a>
           </a-popconfirm>
         </template>
       </e-table>
@@ -268,15 +267,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('输入类型'),
@@ -294,7 +293,7 @@ export default {
           align: 'center',
           fixed: 'right',
           scopedSlots: { customRender: 'action' }
-        }
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -315,7 +314,7 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     }
   },
   methods: {
@@ -328,7 +327,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'checkCode', text: '检验编码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'checkName', text: '检验名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'checkType', text: '检验类型', dictCode: 'check_type' })
@@ -358,6 +357,6 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

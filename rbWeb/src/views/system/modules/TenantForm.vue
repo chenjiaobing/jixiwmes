@@ -17,31 +17,19 @@
 
           <a-col :span="24">
             <a-form-item :label="$t('开始时间')" :labelCol="labelCol" :wrapperCol="wrapperCol">
-              <j-date
-                :placeholder="$t('请选择开始时间')"
-                v-decorator="['beginDate']"
-                :trigger-change="true"
-                :show-time="true"
-                date-format="YYYY-MM-DD HH:mm:ss"
-                style="width: 100%"/>
+              <j-date :placeholder="$t('请选择开始时间')" v-decorator="['beginDate']" :trigger-change="true" :show-time="true" date-format="YYYY-MM-DD HH:mm:ss" style="width: 100%"/>
             </a-form-item>
           </a-col>
           <a-col :span="24">
             <a-form-item :label="$t('结束时间')" :labelCol="labelCol" :wrapperCol="wrapperCol">
-              <j-date
-                :placeholder="$t('请选择结束时间')"
-                v-decorator="['endDate']"
-                :trigger-change="true"
-                :show-time="true"
-                date-format="YYYY-MM-DD HH:mm:ss"
-                style="width: 100%"/>
+              <j-date :placeholder="$t('请选择结束时间')" v-decorator="['endDate']" :trigger-change="true" :show-time="true" date-format="YYYY-MM-DD HH:mm:ss" style="width: 100%"/>
             </a-form-item>
           </a-col>
           <a-col :span="24">
             <a-form-item :label="$t('状态')" :labelCol="labelCol" :wrapperCol="wrapperCol">
               <a-radio-group name="tenantStatus" v-decorator="[ 'status', {initialValue:1}]">
-                <a-radio :value="1">{{ $t('正常') }}</a-radio>
-                <a-radio :value="0">{{ $t('冻结') }}</a-radio>
+                <a-radio :value="1">{{$t('正常')}}</a-radio>
+                <a-radio :value="0">{{$t('冻结')}}</a-radio>
               </a-radio-group>
             </a-form-item>
           </a-col>
@@ -61,19 +49,19 @@
   import { validateDuplicateValue } from '@/utils/util'
   import JFormContainer from '@/components/jeecg/JFormContainer'
   import JDate from '@/components/jeecg/JDate'
-  import JDictSelectTag from '@/components/dict/JDictSelectTag'
+  import JDictSelectTag from "@/components/dict/JDictSelectTag"
 
   export default {
-    name: 'TenantForm',
+    name: "TenantForm",
     components: {
       JFormContainer,
       JDate,
-      JDictSelectTag
+      JDictSelectTag,
     },
     props: {
       formData: {
         type: Object,
-        default: () => {},
+        default: ()=>{},
         required: false
       },
       normal: {
@@ -93,106 +81,107 @@
         model: {},
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 5 }
+          sm: { span: 5 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         confirmLoading: false,
         validatorRules: {
         },
         url: {
-          add: '/sys/tenant/add',
-          edit: '/sys/tenant/edit',
-          queryById: '/sys/tenant/queryById'
+          add: "/sys/tenant/add",
+          edit: "/sys/tenant/edit",
+          queryById: "/sys/tenant/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
-        if (this.normal === false) {
-          if (this.formData.disabled === false) {
+      formDisabled(){
+        if(this.normal===false){
+          if(this.formData.disabled===false){
             return false
-          } else {
+          }else{
             return true
           }
         }
         return this.disabled
       },
-      showFlowSubmitButton() {
-        if (this.normal === false) {
-          if (this.formData.disabled === false) {
+      showFlowSubmitButton(){
+        if(this.normal===false){
+          if(this.formData.disabled===false){
             return true
-          } else {
+          }else{
             return false
           }
-        } else {
+        }else{
           return false
         }
       }
     },
     created () {
-      this.showFlowData()
+      this.showFlowData();
     },
     methods: {
       add () {
-        this.edit({})
+        this.edit({});
       },
       edit (record) {
-        this.form.resetFields()
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.form.resetFields();
+        this.model = Object.assign({}, record);
+        this.visible = true;
         this.$nextTick(() => {
-          this.form.setFieldsValue(pick(this.model, 'id', 'name', 'beginDate', 'endDate', 'status'))
+          this.form.setFieldsValue(pick(this.model,'id','name','beginDate','endDate','status'))
         })
       },
-      showFlowData() {
-        if (this.normal === false) {
-          const params = { id: this.formData.dataId }
-          getAction(this.url.queryById, params).then((res) => {
-            if (res.success) {
-              this.edit(res.result)
+      showFlowData(){
+        if(this.normal === false){
+          let params = {id:this.formData.dataId};
+          getAction(this.url.queryById,params).then((res)=>{
+            if(res.success){
+              this.edit (res.result);
             }
-          })
+          });
         }
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.form.validateFields((err, values) => {
           if (!err) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            const formData = Object.assign(this.model, values)
-            console.log('表单提交数据', formData)
-            httpAction(httpurl, formData, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                if (res.message == '该编号已存在!') {
-                  this.model.id = ''
+            let formData = Object.assign(this.model, values);
+            console.log("表单提交数据",formData)
+            httpAction(httpurl,formData,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                if("该编号已存在!" == res.message){
+                  this.model.id=""
                 }
-                that.$message.warning(res.message)
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
       },
-      popupCallback(row) {
-        this.form.setFieldsValue(pick(row, 'id', 'name', 'beginDate', 'endDate', 'status'))
-      }
+      popupCallback(row){
+        this.form.setFieldsValue(pick(row, 'id', 'name','beginDate','endDate','status'))
+      },
     }
   }
 </script>

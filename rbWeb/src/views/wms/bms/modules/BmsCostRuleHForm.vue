@@ -1,9 +1,9 @@
 <template>
-  <a-spin :spinning="confirmLoading">
-    <j-form-container :disabled="formDisabled">
-      <!-- 主表单区域 -->
-      <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
-        <a-row>
+   <a-spin :spinning="confirmLoading">
+     <j-form-container :disabled="formDisabled">
+       <!-- 主表单区域 -->
+       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
+         <a-row>
           <a-col :xs="24" :sm="12">
             <a-form-model-item :label="$t('合同编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="contNo">
               <a-input v-model="model.contNo" :placeholder="$t('请输入合同编号')" ></a-input>
@@ -35,7 +35,7 @@
                 :multi="false"
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :xs="24" :sm="12">
@@ -54,7 +54,7 @@
                 :multi="false"
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :xs="24" :sm="12">
@@ -62,30 +62,24 @@
               <a-input v-model="model.costSName" :placeholder="$t('请输入来源类型名称')" ></a-input>
             </a-form-model-item>
           </a-col>
-          <a-col :xs="24" :sm="12">
+           <a-col :xs="24" :sm="12">
             <a-form-item :label="$t('计费对象类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costObjType">
-              <j-dict-select-tag
-                @change="costObjTypeChange"
-                v-model="model.costObjType"
-                type="list"
-                :triggerChange="true"
-                dictCode="object_Type"
-                :placeholder="$t('请选择计费对象类型')" />
+              <j-dict-select-tag @change="costObjTypeChange" v-model="model.costObjType" type="list" :triggerChange="true" dictCode="object_Type" :placeholder="$t('请选择计费对象类型')" />
             </a-form-item>
           </a-col>
-          <a-col :xs="24" :sm="12">
+            <a-col :xs="24" :sm="12">
             <a-form-model-item :label="$t('计费对象编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="costObjNo">
               <!-- <a-input v-model="model.costObjNo" :placeholder="$t('请输入计费对象编号')" ></a-input> -->
               <j-popup
-                v-model="model.costObjNo"
-                field="costObjNo"
-                :org-fields="orgFields"
-                dest-fields="costObjNo,costObjName"
-                :code="tableCode"
-                :multi="false"
-                @input="popupCallback"
-                :placeholder="$t('请选择')"
-              />
+                  v-model="model.costObjNo"
+                  field="costObjNo"
+                  :org-fields="orgFields"
+                  dest-fields="costObjNo,costObjName"
+                  :code="tableCode"
+                  :multi="false"
+                  @input="popupCallback"
+                  :placeholder="$t('请选择')"
+                  />
             </a-form-model-item>
           </a-col>
           <a-col :xs="24" :sm="12">
@@ -120,32 +114,32 @@
           </a-col>
         </a-row>
       </a-form-model>
-    </j-form-container>
-    <!-- 子表单区域 -->
-    <a-tabs v-model="activeKey" @change="handleChangeTabs">
-      <a-tab-pane :tab="$t('计费规则子')" :key="refKeys[0]" :forceRender="true">
-        <j-editable-table
-          :ref="refKeys[0]"
-          :loading="bmsCostRuleITable.loading"
-          :columns="bmsCostRuleITable.columns"
-          :dataSource="bmsCostRuleITable.dataSource"
-          :maxHeight="300"
-          :disabled="formDisabled"
-          :rowNumber="true"
-          :rowSelection="true"
-          :actionButton="true"
-        />
-      </a-tab-pane>
-    </a-tabs>
-  </a-spin>
+     </j-form-container>
+      <!-- 子表单区域 -->
+      <a-tabs v-model="activeKey" @change="handleChangeTabs">
+        <a-tab-pane :tab="$t('计费规则子')" :key="refKeys[0]" :forceRender="true">
+          <j-editable-table
+            :ref="refKeys[0]"
+            :loading="bmsCostRuleITable.loading"
+            :columns="bmsCostRuleITable.columns"
+            :dataSource="bmsCostRuleITable.dataSource"
+            :maxHeight="300"
+            :disabled="formDisabled"
+            :rowNumber="true"
+            :rowSelection="true"
+            :actionButton="true"
+            />
+        </a-tab-pane>
+      </a-tabs>
+    </a-spin>
 </template>
 
 <script>
 
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
-  import { getAction, postAction, getOperateList } from '@/api/manage'
+  import { getAction,postAction,getOperateList} from '@/api/manage'
   // import Linkage from '@/components/linkage/Linkage'
 
   export default {
@@ -155,77 +149,77 @@
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 3 }
+          sm: { span: 3 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 20 }
+          sm: { span: 20 },
         },
-        model: {
-          costObjType: undefined
+        model:{
+          costObjType:undefined
         },
-        orgFields: 'contract_no,cus_zh_name',
-        tableCode: 'base_customer',
+        orgFields:'contract_no,cus_zh_name',
+        tableCode:'base_customer',
         validatorRules: {
            contNo: [
-              { required: true, message: '请输入合同编号!' }
+              { required: true, message: '请输入合同编号!'},
            ],
            contName: [
-              { required: true, message: '请输入合同名称!' }
+              { required: true, message: '请输入合同名称!'},
            ],
            costRuleNo: [
-              { required: true, message: '请输入规则编号!' }
+              { required: true, message: '请输入规则编号!'},
            ],
            costRuleName: [
-              { required: true, message: '请输入规则名称!' }
+              { required: true, message: '请输入规则名称!'},
            ],
            costNo: [
-              { required: true, message: '请输入费用编号!' }
+              { required: true, message: '请输入费用编号!'},
            ],
            costName: [
-              { required: true, message: '请输入费用名称!' }
+              { required: true, message: '请输入费用名称!'},
            ],
            costSNo: [
-              { required: true, message: '请输入来源类型编号!' }
+              { required: true, message: '请输入来源类型编号!'},
            ],
            costSName: [
-              { required: true, message: '请输入来源类型名称!' }
+              { required: true, message: '请输入来源类型名称!'},
            ],
            costObjType: [
-              { required: true, message: '请输入计费对象类型!' }
+              { required: true, message: '请输入计费对象类型!'},
            ],
            costObjNo: [
-              { required: true, message: '请输入计费对象编号!' }
+              { required: true, message: '请输入计费对象编号!'},
            ],
            costObjName: [
-              { required: true, message: '请输入计费对象名称!' }
+              { required: true, message: '请输入计费对象名称!'},
            ],
            costMin: [
-              { required: true, message: '请输入最低收费!' }
+              { required: true, message: '请输入最低收费!'},
            ],
            costMax: [
-              { required: true, message: '请输入最高收费!' }
+              { required: true, message: '请输入最高收费!'},
            ],
 
            costValidBegin: [
-              { required: true, message: '请输入有效开始时间!' }
+              { required: true, message: '请输入有效开始时间!'},
            ],
            costValidEnd: [
-              { required: true, message: '请输入有效结束时间!' }
-           ]
+              { required: true, message: '请输入有效结束时间!'},
+           ],
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
-        refKeys: ['bmsCostRuleI'],
-        tableKeys: ['bmsCostRuleI'],
+        refKeys: ['bmsCostRuleI', ],
+        tableKeys:['bmsCostRuleI', ],
         activeKey: 'bmsCostRuleI',
         // 计费规则子
         bmsCostRuleITable: {
@@ -254,96 +248,97 @@
               title: this.$t('计费类型'),
               key: 'costTypeNo',
               type: FormTypes.popup,
-              popupCode: 'bms_cost_type',
-              destFields: 'costTypeNo,costTypeName,unit',
-              orgFields: 'cost_type_no,cost_type_name,cost_type_unit',
-              width: '100px',
+              popupCode:"bms_cost_type",
+              destFields:"costTypeNo,costTypeName,unit",
+              orgFields:"cost_type_no,cost_type_name,cost_type_unit",
+              width:"100px",
               placeholder: this.$t('请输入计费类型'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('计费类型不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('计费类型不能为空') }],
             },
             {
               title: this.$t('类型名称'),
               key: 'costTypeName',
               type: FormTypes.input,
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请输入类型名称'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('类型名称不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('类型名称不能为空') }],
             },
             {
               title: this.$t('开始数量'),
               key: 'beginSum',
               type: FormTypes.input,
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请输入开始数量'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('开始数量不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('开始数量不能为空') }],
             },
             {
               title: this.$t('结束数量'),
               key: 'endSum',
               type: FormTypes.input,
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请输入结束数量'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('结束数量不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('结束数量不能为空') }],
             },
             {
               title: this.$t('单位'),
               key: 'unit',
               type: FormTypes.input,
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请输入单位'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('单位不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('单位不能为空') }],
             },
             {
               title: this.$t('不含税价'),
               key: 'costUnit',
               type: FormTypes.input,
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请输入不含税价'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('不含税价不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('不含税价不能为空') }],
             },
             {
               title: this.$t('税率'),
               key: 'costSl',
               type: FormTypes.input,
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请输入税率'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('税率不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('税率不能为空') }],
             },
             {
               title: this.$t('含税价'),
               key: 'costHsj',
               type: FormTypes.input,
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请输入含税价'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('含税价不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('含税价不能为空') }],
             },
             {
               title: this.$t('原含税价'),
               key: 'costYhsj',
               type: FormTypes.input,
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请输入原含税价'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('原含税价不能为空') }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('原含税价不能为空') }],
             },
             {
               title: this.$t('货币'),
               key: 'costHb',
               type: FormTypes.select,
               dictCode: 'currency_hb',
-              width: '100px',
+              width:"100px",
               placeholder: this.$t('请选择货币'),
-              defaultValue: '',
-              validateRules: [{ required: true, message: this.$t('货币不能为空') }]
-            }
+              defaultValue:'',
+              validateRules: [{ required: true, message: this.$t('货币不能为空') }],
+            },
+
 
             // {
             //   title: this.$t('costTypeName'),
@@ -353,18 +348,18 @@
           ]
         },
         url: {
-          add: '/bms/bmsCostRuleH/add',
-          edit: '/bms/bmsCostRuleH/edit',
-          getCusList: '/base/baseCustomer/list',
-          getSupList: '/base/baseSupply/list',
+          add: "/bms/bmsCostRuleH/add",
+          edit: "/bms/bmsCostRuleH/edit",
+          getCusList: "/base/baseCustomer/list",
+          getSupList: "/base/baseSupply/list",
           bmsCostRuleI: {
             list: '/bms/bmsCostRuleH/queryBmsCostRuleIByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -372,18 +367,18 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-     addBefore() {
-            this.bmsCostRuleITable.dataSource = []
+     addBefore(){
+            this.bmsCostRuleITable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -393,13 +388,13 @@
         this.costObjTypeChange(this.model.costObjType)
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.contNo }
+          let params = { id: this.model.contNo }
           this.requestSubTableData(this.url.bmsCostRuleI.list, params, this.bmsCostRuleITable)
         }
       },
-      // 校验所有一对一子表表单
-    validateSubForm(allValues) {
-        return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+    validateSubForm(allValues){
+        return new Promise((resolve,reject)=>{
           Promise.all([
           ]).then(() => {
             resolve(allValues)
@@ -415,37 +410,37 @@
     },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
 
         return {
           ...main, // 展开
-          bmsCostRuleIList: allValues.tablesValue[0].values
+          bmsCostRuleIList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
       },
      close() {
         this.visible = false
         this.$emit('close')
-        this.$refs.form.clearValidate()
+        this.$refs.form.clearValidate();
       },
-      costObjTypeChange(val) {
+      costObjTypeChange(val){
         this.model.costObjType = val
-        console.log('调用了', val)
-        if (val == 'sup') {
+        console.log('调用了',val)
+        if(val == 'sup'){
           console.log('进来了')
           this.orgFields = 'supply_no,supply_zh_name'
           this.tableCode = 'base_supply'
-        } else {
+        }else{
           this.orgFields = 'contract_no,cus_zh_name'
           this.tableCode = 'base_customer'
         }
       },
-     popupCallback(value, row) {
-        this.model = Object.assign(this.model, row)
-        console.log(this.model, '我是model', row)
-     }
+     popupCallback(value,row){
+        this.model = Object.assign(this.model, row);
+        console.log(this.model,'我是model',row)
+     },
 
     }
   }

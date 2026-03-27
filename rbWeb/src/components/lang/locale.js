@@ -1,56 +1,41 @@
-import { createI18n } from 'vue-i18n'
+import Vue from 'vue' // 引入vue实例
+import VueI18n from 'vue-i18n' // 引入vue-i18n多语言包
+import test from '@/components/lang/test' 
 
-const DEFAULT_LANG = 'zh'
-const LOCALE_KEY = 'Language'
+Vue.use(VueI18n) // vue使用vue-i18n
 
-// 导入语言包
-const locales = {
-  zh: () => import('./zh-CN.json'),
-  en: () => import('./en-US.json'),
-  ja: () => import('./ja_JP.json')
+const DEFAULT_LANG = 'zh' // 默认语言为英文
+const LOCALE_KEY = 'Language' // localStorage来存放的key，名字随便定，接下来会用到。
+
+const locales = { // 引入zh.json以及en.json
+    zh: require('./zh-CN.json'),
+    en: require('./en-US.json'),
+    ja: require('./ja_JP.json'),
 }
 
-// 创建i18n实例
-const i18n = createI18n({
-  legacy: false, // 使用组合式API
-  locale: DEFAULT_LANG,
-  fallbackLocale: DEFAULT_LANG,
-  messages: {}
+const i18n = new VueI18n({ // 创建带有选项的 VueI18n 实例
+    locale: DEFAULT_LANG, // 语言标识
+    messages : locales // 语言包，上边创建的json文件
 })
 
-// 加载语言包
-const loadLocaleMessages = async (lang) => {
-  if (!i18n.global.messages[lang]) {
-    const messages = await locales[lang]()
-    i18n.global.setLocaleMessage(lang, messages.default || messages)
-  }
+export const setup = lang => { //切换语言的函数，lang为语言标识，en或者zh
+  　// 在此判断lang的值，如果未定义，则让lang默认为DEFAULT_LANG，目的是为了让用户在未选择语言的时候默认为英文。
+    if(lang == undefined){
+        lang = window.localStorage.getItem(LOCALE_KEY)
+        if ( locales[lang] == undefined ) {
+            lang = DEFAULT_LANG
+        }
+    }　　// 若lang有值，那么存入localStorage中，key为LOCALE_KEY,value为lang。
+    window.localStorage.setItem(LOCALE_KEY, lang)
+    Object.keys(locales).forEach(item => {
+        document.body.classList.remove(`lang-${item}`)
+    })
+    document.body.classList.add(`lang-${lang}`)
+    document.body.setAttribute('lang', lang)
+
+    Vue.config.lang = lang
+    i18n.locale = lang
 }
 
-export const setup = async (lang) => {
-  // 在此判断lang的值，如果未定义，则从localStorage获取
-  if (lang == undefined) {
-    lang = window.localStorage.getItem(LOCALE_KEY)
-    if (!locales[lang]) {
-      lang = DEFAULT_LANG
-    }
-  }
-  
-  // 若lang有值，那么存入localStorage中
-  window.localStorage.setItem(LOCALE_KEY, lang)
-  
-  // 切换body的lang类
-  Object.keys(locales).forEach(item => {
-    document.body.classList.remove(`lang-${item}`)
-  })
-  document.body.classList.add(`lang-${lang}`)
-  document.body.setAttribute('lang', lang)
-  
-  // 加载语言包并设置当前语言
-  await loadLocaleMessages(lang)
-  i18n.global.locale.value = lang
-}
-
-// 初始化调用
 setup()
-
 export default i18n

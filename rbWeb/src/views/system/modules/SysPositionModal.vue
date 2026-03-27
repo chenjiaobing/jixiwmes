@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
@@ -153,7 +153,7 @@ export default {
             method = 'put'
           }
 
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           httpAction(httpurl, formData, method)
             .then(res => {
               if (res.success) {
@@ -177,5 +177,5 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 </style>

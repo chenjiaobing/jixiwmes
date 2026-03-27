@@ -5,29 +5,29 @@
         <a-row>
           <a-col :span="span">
             <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')" />
+              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('操作')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="taskOp">
-              <j-dict-select-tag type="list" v-model="model.taskOp" dictCode="operation" :placeholder="$t('请选择')" />
+                <j-dict-select-tag type="list" v-model="model.taskOp" dictCode="operation" :placeholder="$t('请选择')" />
               <!-- <a-input v-model="model.taskOp" placeholder="请选择"  ></a-input> -->
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('作业流程编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="matStorTypeNo">
-              <j-search-select-tag v-model="model.matStorTypeNo" dict="conf_mat_stor_type_marked,mat_stor_type_desc,mat_stor_type_no" :placeholder="$t('请选择')" />
+              <j-search-select-tag v-model="model.matStorTypeNo" dict="conf_mat_stor_type_marked,mat_stor_type_desc,mat_stor_type_no" :placeholder="$t('请选择')"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('库存类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="stockType">
               <!-- <a-input v-model="model.stockType" placeholder="请选择"  ></a-input> -->
-              <j-dict-select-tag type="list" v-model="model.stockType" dictCode="stack_type" :placeholder="$t('请选择')" />
+               <j-dict-select-tag type="list" v-model="model.stockType" dictCode="stack_type" :placeholder="$t('请选择')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('优先级')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="priority">
-              <j-dict-select-tag v-model="model.priority" dictCode="priority_level" :placeholder="$t('请选择')" />
+              <j-dict-select-tag v-model="model.priority" dictCode="priority_level"  :placeholder="$t('请选择')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -57,7 +57,7 @@
           <a-col :span="span">
             <a-form-model-item label="3" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="storType3">
               <!-- <a-input v-model="model.storType3" placeholder="请选择"  ></a-input> -->
-              <j-popup
+               <j-popup
                 v-model="model.storType3"
                 code="StorTypeNo"
                 org-fields="stor_type_no"
@@ -156,7 +156,7 @@
                 v-model="model.orderType"
                 dictCode="order_type_all"
                 :placeholder="$t('请选择')">
-              </j-multi-select-tag>
+             </j-multi-select-tag>
               <!-- <a-input v-model="model.taskOp" placeholder="请选择"  ></a-input> -->
             </a-form-model-item>
           </a-col>
@@ -176,7 +176,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -185,84 +185,85 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 10 }
+          sm: { span: 10 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 14 }
+          sm: { span: 14 },
         },
-        span: '12',
+        span:'12',
         confirmLoading: false,
         validatorRules: {
            whNo: [
-              { required: true, message: '请输入仓库代码!' }
+              { required: true, message: '请输入仓库代码!'},
            ],
            taskOp: [
-              { required: true, message: '请选择操作!' }
+              { required: true, message: '请选择操作!'},
            ],
            matStorTypeNo: [
-              { required: true, message: '请输入作业流程编号!' }
+              { required: true, message: '请输入作业流程编号!'},
            ],
            stockType: [
-              { required: true, message: '请选择库存类型!' }
-           ]
+              { required: true, message: '请选择库存类型!'},
+           ],
         },
         url: {
-          add: '/wmsConfig/confStrategyWh/add',
-          edit: '/wmsConfig/confStrategyWh/edit',
-          queryById: '/wmsConfig/confStrategyWh/queryById'
+          add: "/wmsConfig/confStrategyWh/add",
+          edit: "/wmsConfig/confStrategyWh/edit",
+          queryById: "/wmsConfig/confStrategyWh/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
-      }
+      },
     }
   }
 </script>

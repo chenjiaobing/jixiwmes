@@ -1,3 +1,3 @@
-import CountDown from './CountDown.vue'
+import CountDown from './CountDown'
 
 export default CountDown

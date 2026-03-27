@@ -1,41 +1,16 @@
 package com.base.common.util;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
+import lombok.Getter;
 
-
-
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-
-
-
+import javax.mail.*;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeUtility;
+import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Properties;
-
-
-
-import javax.mail.BodyPart;
-import javax.mail.Flags;
-import javax.mail.Folder;
-import javax.mail.Message;
-import javax.mail.MessagingException;
-import javax.mail.Multipart;
-
-
-
-import javax.mail.Part;
-import javax.mail.Session;
-import javax.mail.Store;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
-import javax.mail.internet.MimeUtility;
-
 
 
 public class PraseMimeMessage {
@@ -44,6 +19,7 @@ public class PraseMimeMessage {
     private final StringBuffer bodytext = new StringBuffer();
     // 存放邮件内容的StringBuffer对象
     private String dateformat = "yy-MM-dd　HH:mm";// 默认的日前显示格式
+    @Getter
     private final List<String> filename = new ArrayList<>();
 
     /**
@@ -79,8 +55,7 @@ public class PraseMimeMessage {
         if (personal == null) {
             personal = "";
         }
-        String fromaddr = personal + "<" + from + ">";
-        return fromaddr;
+        return personal + "<" + from + ">";
     }
 
 
@@ -92,7 +67,7 @@ public class PraseMimeMessage {
      * @throws Exception
      */
     public String getMailAddress(String type) {
-        String mailaddr = "";
+        StringBuilder mailaddr = new StringBuilder();
         try {
             String addtype = type.toUpperCase();
             InternetAddress[] address = null;
@@ -109,30 +84,30 @@ public class PraseMimeMessage {
                             .getRecipients(Message.RecipientType.BCC);
                 }
                 if (address != null) {
-                    for (int i = 0; i < address.length; i++) {
-                        String email = address[i].getAddress();
+                    for (InternetAddress internetAddress : address) {
+                        String email = internetAddress.getAddress();
                         if (email == null)
                             email = "";
                         else {
                             email = MimeUtility.decodeText(email);
                         }
-                        String personal = address[i].getPersonal();
+                        String personal = internetAddress.getPersonal();
                         if (personal == null)
                             personal = "";
                         else {
                             personal = MimeUtility.decodeText(personal);
                         }
                         String compositeto = personal + "<" + email + ">";
-                        mailaddr += "," + compositeto;
+                        mailaddr.append(",").append(compositeto);
                     }
-                    mailaddr = mailaddr.substring(1);
+                    mailaddr = new StringBuilder(mailaddr.substring(1));
                 }
             } else {
             }
         } catch (Exception e) {
             // TODO: handle exception
         }
-        return mailaddr;
+        return mailaddr.toString();
     }
 
 
@@ -237,8 +212,8 @@ public class PraseMimeMessage {
         boolean isnew = false;
         Flags flags = mimeMessage.getFlags();
         Flags.Flag[] flag = flags.getSystemFlags();
-        for (int i = 0; i < flag.length; i++) {
-            if (flag[i] == Flags.Flag.SEEN) {
+        for (Flags.Flag value : flag) {
+            if (value == Flags.Flag.SEEN) {
                 isnew = true;
                 break;
             }
@@ -333,10 +308,6 @@ public class PraseMimeMessage {
 
     public void setFilename(String filename){
         this.filename.add(filename);
-    }
-
-    public List<String> getFilename(){
-        return this.filename;
     }
 
     public String getFilenameStr(){

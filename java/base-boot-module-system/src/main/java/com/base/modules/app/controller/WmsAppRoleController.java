@@ -53,7 +53,7 @@ public class WmsAppRoleController extends BaseController<WmsAppRole, IWmsAppRole
 		QueryWrapper<WmsAppRole> queryWrapper = QueryGenerator.initQueryWrapper(mesAppRole, req.getParameterMap());
 		Page<WmsAppRole> page = new Page<WmsAppRole>(pageNo, pageSize);
 		IPage<WmsAppRole> pageList = wmsAppRoleService.page(page, queryWrapper);
-		return Result.ok(pageList);
+		return Result.ok(String.valueOf(pageList));
 	}
 
 	/**
@@ -126,7 +126,7 @@ public class WmsAppRoleController extends BaseController<WmsAppRole, IWmsAppRole
 		if(mesAppRole==null) {
 			return Result.error("C006(01):未找到对应数据");
 		}
-		return Result.ok(mesAppRole);
+		return Result.ok(String.valueOf(mesAppRole));
 	}
 
     /**

@@ -1,18 +1,18 @@
 <template>
   <a-modal
-    :maskClosable="false"
+    :maskClosable='false'
     :title="$t('打印')"
-    :width="1200"
-    :open="visible"
+    :width='1200'
+    :visible='visible'
     switchFullscreen
-    @ok="handleOk"
+    @ok='handleOk'
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
-    @cancel="handleCancel"
+    @cancel='handleCancel'
     :cancelText="$t('关闭')"
   >
-    <div class="print" ref="print" v-if="visible" id="printContent">
+    <div class='print' ref='print' v-if='visible' id='printContent'>
       <h2>拣货单</h2>
-      <div class="headerContent">
+      <div class='headerContent'>
         <div>
           <div>单号：{{ mainData.omNo }}</div>
         </div>
@@ -26,9 +26,9 @@
           <div>仓库：{{ mainData.whNo }}</div>
         </div>
       </div>
-      <table class="table">
-        <tr class="tableHeader">
-          <td width="60px">序号</td>
+      <table class='table'>
+        <tr class='tableHeader'>
+          <td width='60px'>序号</td>
           <td>卷烟编码</td>
           <td>卷烟名称</td>
           <td>需求数量（条）</td>
@@ -37,8 +37,8 @@
           <td>已生成数量（条）</td>
           <td>已下架数量（条）</td>
         </tr>
-        <tr v-for="(item,v) in infoDatas" :key="v">
-          <td width="60px">{{ v + 1 }}</td>
+        <tr v-for='(item,v) in infoDatas' :key='v'>
+          <td width='60px'>{{ v + 1 }}</td>
           <td>{{ item.goodsNo }}</td>
           <td>{{ item.goodsName }}</td>
           <td>{{ item.planNum }}</td>
@@ -50,12 +50,12 @@
       </table>
       <h2>总计（条）：{{ totalNum }}</h2>
       <div>
-        <div style="font-size:20px">使用场景:</div>
+        <div style='font-size:20px'>使用场景:</div>
         <div>针对出库有需求的单据生成拣货单，便于现场人员执行出库任务</div>
       </div>
     </div>
-    <template slot="footer">
-      <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
+    <template slot='footer'>
+      <a-button type='primary' v-print="'#printContent'">{{ $t('打印') }}</a-button>
     </template>
   </a-modal>
 </template>
@@ -63,7 +63,7 @@
 <script>
 // import BusiPandianCmpreForm from './BusiPandianCmpreForm'
 export default {
-  name: 'PrintXSCKD',
+  name: 'printXSCKD',
   data() {
     return {
       title: '',

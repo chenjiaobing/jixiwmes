@@ -1,19 +1,11 @@
 <template>
-  <a-modal
-    :maskClosable="false"
-    :title="$t('打印')"
-    :width="1200"
-    :open="visible"
-    switchFullscreen
-    @ok="handleOk"
-    :okButtonProps="{ class: { 'jee-hidden': disableSubmit } }"
-    @cancel="handleCancel"
-    :cancelText="$t('关闭')">
+  <a-modal :maskClosable="false" :title="$t('打印')" :width="1200" :visible="visible" switchFullscreen @ok="handleOk"
+    :okButtonProps="{ class: { 'jee-hidden': disableSubmit } }" @cancel="handleCancel" :cancelText="$t('关闭')">
     <div class="print" ref="print" v-if="visible" id="printContent">
       <h2>提货通知书</h2>
       <div class="headerContent">
         <div class="orderID">NO：{{ mainData.omNo }}</div>
-        <div>{{ mainData.whNo }}:</div>
+        <div>{{ mainData.whNo}}:</div>
         <div class="supplyZhName">我公司现委派<span>{{ mainData.baseSupplyTwo ? mainData.baseSupplyTwo.supplyZhName : '' }}</span>
           前去办理提货，提运如下表所
           列: <span>\ </span>件、重量 <span>{{ totalNum }}</span> 吨，请贵司给予出站放行手续为盼</div>
@@ -68,7 +60,7 @@
 // import BusiPandianCmpreForm from './BusiPandianCmpreForm'
 import { getAction, postAction, getOperateList } from '@/api/manage'
 export default {
-  name: 'PrintXSCKD',
+  name: 'printXSCKD',
   data() {
     return {
       title: '',
@@ -82,29 +74,30 @@ export default {
   methods: {
     getDateTime(type) {
       // 获取当前日期
-      const timestamp = Date.parse(new Date())
-      const date = new Date(timestamp)
+      let timestamp = Date.parse(new Date());
+      let date = new Date(timestamp);
       if (type == 'tomorrow') { // 明天
-        date.setDate(date.getDate() + 1)
+        date.setDate(date.getDate() + 1);
+
       } else if (type == 'today') { // 今天
-        date.setDate(date.getDate())
+        date.setDate(date.getDate());
       }
-      // 获取年份
-      const Y = date.getFullYear()
-      // 获取月份
-      const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1)
-      // 获取当日日期
-      const D = date.getDate() < 10 ? '0' + date.getDate() : date.getDate()
-      const todayDate = Y + '年' + M + '月' + D + '日'
+      //获取年份  
+      var Y = date.getFullYear();
+      //获取月份  
+      var M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
+      //获取当日日期 
+      var D = date.getDate() < 10 ? '0' + date.getDate() : date.getDate();
+      let todayDate = Y + '年' + M + '月' + D + '日';
       return todayDate
     },
     show(printInfo) {
       this.visible = true
-      const params = {
+      let params = {
         omNo: printInfo.omNo,
-        type: 'html'
+        type: "html"
       }
-      getAction('/busi/busiOm/getBusiOmPrintInfoContract', params).then(res => {
+      getAction("/busi/busiOm/getBusiOmPrintInfoContract", params).then(res => {
         console.log(res)
         this.mainData = res.result
         let num = 0
@@ -131,7 +124,7 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .headerContent {
   display: flex;
   flex-direction: column;

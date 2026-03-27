@@ -2,7 +2,7 @@
   <a-card :bordered="false">
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="showModal(null)" type="primary" icon="plus">{{ $t('新增') }}</a-button>
+      <a-button @click="showModal(null)" type="primary" icon="plus">{{$t('新增')}}</a-button>
     </div>
     <div>
       <a-table
@@ -17,12 +17,12 @@
         :loading="loading"
         class="j-table-force-nowrap"
         @change="handleTableChange">
-        <span slot="status" slot-scope="text, record, index">
-          <a-tag color="pink" v-if="text==0">{{ $t('禁用') }}</a-tag>
-          <a-tag color="#87d068" v-if="text==1" >{{ $t('正常') }}</a-tag>
+         <span slot="status" slot-scope="text, record, index">
+            <a-tag color="pink" v-if="text==0">{{$t('禁用')}}</a-tag>
+            <a-tag color="#87d068" v-if="text==1" >{{$t('正常')}}</a-tag>
         </span>
         <span slot="action" slot-scope="text, record">
-          <a @click="showModal(record)">{{ $t('编辑') }}</a>
+          <a @click="showModal(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical"/>
           <!-- <a-dropdown>
@@ -33,7 +33,7 @@
             </a-menu>
           </a-dropdown> -->
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
           </a-popconfirm>
         </span>
 
@@ -88,7 +88,7 @@
             align: 'center',
             dataIndex: 'status',
             scopedSlots: { customRender: 'status' }
-          }
+          },
         ],
         url: {
           list: '/sys/gatewayRoute/list',
@@ -101,7 +101,7 @@
     },
     methods: {
       showModal(record) {
-        this.$refs.modalForm.show(record)
+        this.$refs['modalForm'].show(record)
       }
     }
   }

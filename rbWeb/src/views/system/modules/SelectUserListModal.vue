@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     @ok="handleOk"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
@@ -52,15 +52,15 @@
 
           <a-col :span="6">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchByquery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchByquery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
-                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' ) }}
+                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
               </a>
             </span>
@@ -178,7 +178,7 @@ export default {
       this.edit(selectUser, userIds)
     },
     edit(selectUser, userIds) {
-      // 控制台报错
+      //控制台报错
       if (userIds && userIds.length > 0) {
         this.selectedRowKeys = userIds.split(',')
       } else {
@@ -187,7 +187,7 @@ export default {
       if (!selectUser) {
         this.selectionRows = []
       } else {
-        const that = this
+        var that = this
         that.selectionRows = []
         selectUser.forEach(function(record, index) {
           console.log(record)
@@ -200,7 +200,7 @@ export default {
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      let params = this.getQueryParams() //查询条件
       getUserList(params).then(res => {
         if (res.success) {
           this.dataSource = res.result.records
@@ -209,14 +209,14 @@ export default {
       })
     },
     getQueryParams() {
-      const param = Object.assign({}, this.queryParam, this.isorter)
+      let param = Object.assign({}, this.queryParam, this.isorter)
       param.field = this.getQueryField()
-      // --update-begin----author:scott---date:20190818------for:新建公告时指定特定用户翻页错误SelectUserListModal #379----
+      //--update-begin----author:scott---date:20190818------for:新建公告时指定特定用户翻页错误SelectUserListModal #379----
       // param.current = this.ipagination.current;
       // param.pageSize = this.ipagination.pageSize;
       param.pageNo = this.ipagination.current
       param.pageSize = this.ipagination.pageSize
-      // --update-end----author:scott---date:20190818------for:新建公告时指定特定用户翻页错误SelectUserListModal #379---
+      //--update-end----author:scott---date:20190818------for:新建公告时指定特定用户翻页错误SelectUserListModal #379---
       return filterObj(param)
     },
     getQueryField() {
@@ -226,7 +226,7 @@ export default {
       }
       return str
     },
-    // --update-begin----author:kangxiaolin---date:20190921------for:系统发送通知 用户多选失败 #513----
+    //--update-begin----author:kangxiaolin---date:20190921------for:系统发送通知 用户多选失败 #513----
     onSelectChange(selectedRowKeys) {
       this.selectedRowKeys = selectedRowKeys
     },
@@ -240,21 +240,21 @@ export default {
           }
         })
       }
-      // --update-end----author:kangxiaolin---date:20190921------for:系统发送通知 用户多选失败 #513----
+      //--update-end----author:kangxiaolin---date:20190921------for:系统发送通知 用户多选失败 #513----
     },
 
     searchReset() {
-      const that = this
+      let that = this
       Object.keys(that.queryParam).forEach(function(key) {
         that.queryParam[key] = ''
       })
       that.loadData(1)
     },
     handleTableChange(pagination, filters, sorter) {
-      // TODO 筛选
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       this.loadData()

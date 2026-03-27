@@ -1,34 +1,33 @@
 <template>
-  <j-modal
-    :title="title"
-    :width="width"
-    :open="visible"
-    :maskClosable="false"
-    switchFullscreen
-    @ok="handleOk"
-    :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
-    @cancel="close"
-  >
-    <a-table
-      headingCode="BusiWorkList"
-      ref="table"
-      size="middle"
-      bordered
-      rowKey="id"
-      class="j-table-force-nowrap"
-      :loading="disableSubmit"
-      :columns="columns"
-      :dataSource="list"
+    <j-modal
+      :title="title"
+      :width="width"
+      :visible="visible"
+      :maskClosable="false"
+      switchFullscreen
+      @ok="handleOk"
+      :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
+      @cancel="close"
     >
+    <a-table headingCode="BusiWorkList"
+        ref="table"
+        size="middle"
+        bordered
+        rowKey="id"
+        class="j-table-force-nowrap"
+        :loading="disableSubmit"
+        :columns="columns"
+        :dataSource="list"
+      >
       <template slot="input" slot-scope="text, record">
-        <input type="number" require="true" name="" id="" v-model="record.query01">
-      </template>
+        <input type="number" require=true name="" id="" v-model="record.query01">
+        </template>
     </a-table>
-  </j-modal>
-</template>
+    </j-modal>
+  </template>
 
   <script>
-  import { getAction, postAction } from '@/api/manage'
+  import { getAction,postAction } from '@/api/manage'
 
   export default {
     name: 'WorkPidTaskModal',
@@ -39,87 +38,87 @@
         visible: false,
         disableSubmit: false,
         list: {},
-        columns: [
+        columns:[
           {
             title: this.$t('ID'),
             align: 'center',
-            dataIndex: 'id'
+            dataIndex: 'id',
           },
           {
             title: this.$t('加工编号'),
             align: 'center',
-            dataIndex: 'workNo'
+            dataIndex: 'workNo',
           },
           {
             title: this.$t('加工件号'),
             align: 'center',
-            dataIndex: 'workGoodsNo'
+            dataIndex: 'workGoodsNo',
           },
           {
             title: this.$t('件号名称'),
             align: 'center',
-            dataIndex: 'goodsName'
+            dataIndex: 'goodsName',
           },
           {
             title: this.$t('加工数量'),
             align: 'center',
-            dataIndex: 'planNum'
+            dataIndex: 'planNum',
           },
           {
             title: this.$t('未配料数量'),
             align: 'center',
-            dataIndex: 'clearNum'
+            dataIndex: 'clearNum',
           },
           {
             title: this.$t('本次配料数量'),
             align: 'center',
             dataIndex: 'query01',
 
-            scopedSlots: { customRender: 'input' }
-          }
+            scopedSlots: { customRender: 'input' },
+          },
         ]
       }
     },
     methods: {
       show(e) {
         this.visible = true
-        this.list = []
+        this.list=[];
         this.list = JSON.parse(JSON.stringify(e))
       },
-      handleOk() {
+      handleOk(){
           this.Ids = []
           let i = 0
-          this.list.map((item, index) => {
-            if (!item.query01 || (Number(item.query01) > Number(item.wqPlanNum))) {
+          this.list.map((item,index)=>{
+            if(!item.query01 || (Number(item.query01) > Number(item.wqPlanNum))){
                 i = item.id
             }
           })
-          if (i != 0) {
-            return this.$message.error('本次配料数量不能大于未配料数量')
+          if(i != 0){
+            return this.$message.error("本次配料数量不能大于未配料数量")
           }
           this.list.forEach((item) => {
-            const choseId = {
+            let choseId = {
               id: item.id,
-              query01: item.query01,
-              query02: item.clearNum
+              query01:item.query01,
+              query02:item.clearNum
             }
             this.Ids.push(choseId)
           })
-        const that = this
+        var that = this
         that.$confirm({
           title: this.$t('确认操作'),
           content: this.$t('是否生成配料任务?'),
           onOk: function() {
             that.disableSubmit = true
-            postAction('/busi/busiWork/BatchPld', {
+            postAction(`/busi/busiWork/BatchPld`, {
               list01: that.Ids,
               sourceType: 'PLD'
             }).then((res) => {
               if (res.success) {
                 that.disableSubmit = false
                 that.$message.success(res.message)
-                that.$emit('ok')
-                that.visible = false
+                that.$emit("ok")
+                that.visible = false;
               } else {
                 that.disableSubmit = false
                 that.$message.error(res.message)
@@ -127,14 +126,16 @@
             })
           }
         })
+
+
       },
       close() {
         this.list = {}
         this.visible = false
-      }
+      },
     }
   }
   </script>
 
-  <style lang="less">
+  <style lang="less" scoped>
   </style>

@@ -3,124 +3,115 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
   >
-    <div class="print" ref="print" v-if="visible" id="printContent">
+     <div class="print" ref="print" v-if="visible" id="printContent">
       <h2>盘点单</h2>
-      <div class="headerContent">
-        <table class="header-table">
-          <tr>
-            <td class="fixed-content">单号：</td>
-            <td class="variable-content">{{ dataArray[0].taskNo }}</td>
-          </tr>
-        </table>
-        <div class="qr-code">
-          <vue-qr
-            :text="dataArray[0].taskNo"
-            style="height: 90px; width: 90px"
-            :margin="0"
-            ondragstart="return false;"
-          ></vue-qr>
-        </div>
-      </div>
+       <div class="headerContent">
+         <div>
+           <div>单号：{{dataArray[0].taskNo}}</div>
+         </div>
+         <div>
+           <vue-qr
+             :text="dataArray[0].taskNo"
+             style="height: 90px; width: 90px"
+             :margin="0"
+             ondragstart="return false;"
+           ></vue-qr>
+         </div>
+       </div>
 
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>序号</th>
-            <th>物料编码</th>
-            <th>物料描述</th>
-            <th>规格型号</th>
-            <th>库位编码</th>
-            <th>盘点类型</th>
-            <th>状态</th>
-            <th>批次号</th>
-            <th>单位</th>
-            <th>库存数量</th>
-            <th>盘点数量</th>
-            <th>抽盘数量</th>
-            <th>差异数量</th>
-            <th>备注</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item,v) in dataArray" :key="v">
-            <td>{{ v+1 }}</td>
-            <td>{{ item.goodsno }}</td>
-            <td>{{ item.goodsname }}</td>
-            <td>{{ item.specs }}</td>
-            <td>{{ item.goodsbinno }}</td>
-            <td>{{ item.pandianType }}</td>
-            <td>{{ item.status }}</td>
-            <td>{{ item.batch }}</td>
-            <td>{{ item.unit }}</td>
-            <td>{{ item.stocknum }}</td>
-            <td>{{ item.completeNum }}</td>
-            <td>{{ item.taskNum }}</td>
-            <td>{{ item.diffNum }}</td>
-            <td>{{ item.remark }}</td>
-          </tr>
-        </tbody>
+      <table class="table">
+        <tr class="tableHeader">
+
+          <td>序号</td>
+          <td>物料编码</td>
+          <td>物料描述</td>
+          <td>规格型号</td>
+          <td>库位编码</td>
+          <td>盘点类型</td>
+          <td>状态</td>
+          <td>批次号</td>
+          <td>单位</td>
+          <td>库存数量</td>
+          <td>盘点数量</td>
+          <td>抽盘数量</td>
+          <td>差异数量</td>
+          <td>备注</td>
+        </tr>
+        <tr v-for="(item,v) in dataArray" :key="v">
+          <td width="60px">{{v+1}}</td>
+          <td>{{item.goodsno}}</td>
+          <td>{{item.goodsname}}</td>
+          <td>{{item.specs}}</td>
+          <td>{{item.goodsbinno}}</td>
+          <td>{{item.pandianType}}</td>
+          <td>{{item.status}}</td>
+          <td>{{item.batch}}</td>
+          <td>{{item.unit}}</td>
+          <td>{{item.stocknum}}</td>
+          <td>{{item.completeNum}}</td>
+          <td>{{item.taskNum}}</td>
+          <td>{{item.diffNum}}</td>
+          <td>{{item.remark}}</td>
+        </tr>
       </table>
-      
-      <div class="footer-content">
-        <table class="footer-table">
-          <tr>
-            <td class="fixed-content">盘点人员：</td>
-            <td class="variable-content"></td>
-            <td class="fixed-content">抽检人员：</td>
-            <td class="variable-content"></td>
-            <td class="fixed-content">监盘人员：</td>
-            <td class="variable-content"></td>
-          </tr>
-          <tr>
-            <td class="fixed-content">日期：</td>
-            <td class="variable-content"></td>
-            <td class="fixed-content">日期：</td>
-            <td class="variable-content"></td>
-            <td class="fixed-content">日期：</td>
-            <td class="variable-content"></td>
-          </tr>
-        </table>
-        
-        <div class="usage-scenario">
-          <div class="scenario-title">使用场景:</div>
-          <div class="scenario-description">用于现场人员执行盘点任务的时候进行填写</div>
+      <div>
+
+        <div class="paperBottom">
+          <span>盘点人员：</span>
+          <span>抽检人员：</span>
+          <span>监盘人员：</span>
         </div>
+        <div class="paperBottom width70">
+          <span>日期：</span>
+          <span>日期：</span>
+          <span>日期：</span>
+        </div>
+      <div style="font-size:20px">使用场景:</div>
+      <div>用于现场人员执行盘点任务的时候进行填写</div>
       </div>
-    </div>
-    <template slot="footer">
-      <a-button type="primary" v-print="'#printContent'">打印</a-button>
-    </template>
+      <!-- <div>
+        <pre>工厂编码：                         库存地点：
+盘点人员：                                                  抽检人员：                                            监盘人员：
+        日期：                                                     日期：                                                 日期：
+        </pre>
+      </div>
+      <div style="font-size:20px">使用场景:</div>
+      <div>用于现场人员执行盘点任务的时候进行填写</div> -->
+     </div>
+     <template slot="footer">
+        <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
+     </template>
   </a-modal>
 </template>
 
 <script>
 // import BusiPandianCmpreForm from './BusiPandianCmpreForm'
 export default {
-  name: 'PrintXSCKD',
+  name: 'printXSCKD',
   data() {
     return {
       title: '',
       visible: false,
       disableSubmit: false,
-      dataArray: [],
+      dataArray:[],
       totalNum: 0
     }
   },
   methods: {
     show(printInfo) {
-      this.visible = true
-      console.log(printInfo, '----')
-      this.dataArray = printInfo
-      this.totalNum = 0
+      this.visible = true;
+      console.log(printInfo,'----');
+      this.dataArray = printInfo;
+      this.totalNum = 0;
       this.dataArray.forEach((item) => {
-        this.totalNum = this.totalNum + (item.planNum || 0)
+        this.totalNum = this.totalNum + item.planNum
       })
       // this.$nextTick(() => {
       //   this.$refs.realForm.edit(record)
@@ -143,150 +134,49 @@ export default {
   }
 }
 </script>
-<style lang="less">
-.print {
-  h2 {
-    text-align: center;
-    margin-bottom: 20px;
-  }
-  
-  @media print {
-    width: 100%;
-    margin: 5mm;
-    box-sizing: border-box;
-  }
-}
+<style lang="less" scoped>
 
-.headerContent {
+.headerContent{
   display: flex;
   justify-content: space-between;
+  margin-bottom: 10px;
   align-items: center;
-  margin-bottom: 20px;
-  
-  .header-table {
-    width: calc(100% - 100px);
-    border-collapse: collapse;
-    
-    tr {
-      border-top: 1px dashed #333333;
-    }
-    
-    td {
-      border: 1px solid #333333;
-      padding: 10px;
-      text-align: left;
-      font-size: 14px;
-    }
-    
-    .fixed-content {
-      width: 50%;
-      font-weight: bold;
-    }
-    
-    .variable-content {
-      width: 50%;
-    }
-  }
-  
-  .qr-code {
-    width: 90px;
-  }
 }
 
-.data-table {
+.table {
+  // border: 1px solid #000;
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 20px;
-  
-  thead {
-    border-top: 1px dashed #333333;
+  .tableHeader{
+    td{
+      text-align: center;
+    }
   }
-  
-  th, td {
-    border: 1px solid #333333;
-    padding: 10px;
-    text-align: center;
+  td {
+    border: 1px solid #000;
+    // padding: 10px;
+    // width: 4%;
+    text-align: left;
     font-size: 14px;
-  }
-  
-  th {
-    font-weight: bold;
-    background-color: #f5f5f5;
-  }
-  
-  tr {
-    page-break-inside: avoid;
+    font-weight: 400;
+    height: 40px;
   }
 }
-
-.footer-content {
-  margin-top: 20px;
-  
-  .footer-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-    
-    tr {
-      border-top: 1px dashed #333333;
-    }
-    
-    td {
-      border: 1px solid #333333;
-      padding: 10px;
-      text-align: left;
-      font-size: 14px;
-    }
-    
-    .fixed-content {
-      width: 15%;
-      font-weight: bold;
-    }
-    
-    .variable-content {
-      width: 20%;
-    }
-  }
-  
-  .usage-scenario {
-    margin-top: 20px;
-    
-    .scenario-title {
-      font-size: 16px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-    
-    .scenario-description {
-      font-size: 14px;
-      line-height: 1.5;
-    }
+.print{
+  h2{
+    text-align: center;
   }
 }
-
-@media print {
-  body {
-    margin: 0;
-    padding: 0;
-  }
-  
-  .print {
-    width: 100%;
-    margin: 5mm;
-    box-sizing: border-box;
-  }
-  
-  .data-table {
-    font-size: 12px;
-  }
-  
-  th, td {
-    padding: 8px;
-  }
-  
-  @page {
-    margin: 5mm;
-    size: auto;
-  }
+.paperBottom{
+  display: flex;
+  justify-content: space-between;
+  width: 67%;
+}
+.widthsmall{
+  width: 61%;
+}
+.width70{
+  width: 63%;
+  margin-left: 74px;
 }
 </style>

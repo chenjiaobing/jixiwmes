@@ -13,12 +13,12 @@
                 code="base_goods"
                 :multi="true"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')" ></a-input>
+              <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -31,12 +31,12 @@
                 code="base_supply"
                 :multi="false"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')" ></a-input>
+              <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -49,12 +49,12 @@
                 code="conf_stor_type"
                 :multi="true"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('存储类型名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="storTypeName">
-              <a-input v-model="model.storTypeName" :placeholder="$t('请输入存储类型名称')" ></a-input>
+              <a-input v-model="model.storTypeName" :placeholder="$t('请输入存储类型名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="span">
@@ -107,7 +107,7 @@
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('库位编码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="storageCode">
-              <a-input v-model="model.storageCode" :placeholder="$t('请输入库位编码')" ></a-input>
+              <a-input v-model="model.storageCode" :placeholder="$t('请输入库位编码')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -127,25 +127,25 @@
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="span"> -->
-          <!-- <a-form-model-item :label="$t('冻结状态')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="freezeStatus"> -->
-          <!-- <a-input v-model="model.freezeStatus" :placeholder="$t('请输入冻结状态')"  ></a-input> -->
-          <!-- <j-dict-select-tag type="list" v-model="model.freezeStatus" dictCode="freeze_status" :placeholder="$t('请选择冻结状态')" />
+            <!-- <a-form-model-item :label="$t('冻结状态')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="freezeStatus"> -->
+              <!-- <a-input v-model="model.freezeStatus" :placeholder="$t('请输入冻结状态')"  ></a-input> -->
+              <!-- <j-dict-select-tag type="list" v-model="model.freezeStatus" dictCode="freeze_status" :placeholder="$t('请选择冻结状态')" />
             </a-form-model-item>
           </a-col> -->
           <!-- <a-col :span="span">
             <a-form-model-item :label="$t('可用类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="useType"> -->
-          <!-- <a-input v-model="model.useType" :placeholder="$t('请输入可用类型')"  ></a-input> -->
-          <!-- <j-dict-select-tag type="list" v-model="model.useType" dictCode="use_type" :placeholder="$t('请选择可用类型')" />
+              <!-- <a-input v-model="model.useType" :placeholder="$t('请输入可用类型')"  ></a-input> -->
+              <!-- <j-dict-select-tag type="list" v-model="model.useType" dictCode="use_type" :placeholder="$t('请选择可用类型')" />
             </a-form-model-item>
           </a-col> -->
           <a-col :span="span">
             <a-form-model-item :label="$t('生产批次')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="produceBatchNo">
-              <a-input v-model="model.produceBatchNo" :placeholder="$t('请输入生产批次')" ></a-input>
+              <a-input v-model="model.produceBatchNo" :placeholder="$t('请输入生产批次')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('载具码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="stackNo">
-              <a-input v-model="model.stackNo" :placeholder="$t('请输入载具码')" ></a-input>
+              <a-input v-model="model.stackNo" :placeholder="$t('请输入载具码')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -156,6 +156,7 @@
         </a-row>
       </a-form-model>
     </j-form-container>
+
 
   </a-spin>
 </template>
@@ -170,98 +171,98 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
         required: false
       },
-      status: {
+      status:{
         type: Number,
         default: 1,
         required: false
-      }
+      },
     },
     data () {
       return {
-        model: {
+        model:{
          },
-        span: '12',
+        span:'12',
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 10 }
+          sm: { span: 10 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 14 }
+          sm: { span: 14 },
         },
         labelCol1: {
           xs: { span: 24 },
-          sm: { span: 10 }
+          sm: { span: 10 },
         },
         wrapperCol1: {
           xs: { span: 24 },
-          sm: { span: 14 }
+          sm: { span: 14 },
         },
         confirmLoading: false,
         validatorRules: {
         },
         url: {
-          add: '/busi/busiStock/add',
-          edit: '/busi/busiStock/changeStockNum',
-          queryById: '/busi/busiStock/queryById'
+          add: "/busi/busiStock/add",
+          edit: "/busi/busiStock/changeStockNum",
+          queryById: "/busi/busiStock/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
         record.trimStockNum = 0
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.goodsNo) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.goodsNo){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
         })
       },
-      popupCallback(value, row) {
-        this.model = Object.assign(this.model, row)
-     }
+      popupCallback(value,row){
+        this.model = Object.assign(this.model, row);
+     },
     }
   }
 </script>

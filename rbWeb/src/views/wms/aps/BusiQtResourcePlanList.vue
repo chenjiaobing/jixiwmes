@@ -16,10 +16,10 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
-                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' ) }}
+                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
               </a>
             </span>
@@ -31,32 +31,26 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('齐套资源计划表')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('齐套资源计划表')">{{$t('导出')}}</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
-          <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{ $t('删除') }}</a-menu-item>
+          <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{$t('删除')}}</a-menu-item>
         </a-menu>
-        <a-button style="margin-left: 8px"> {{ $t('批量操作') }} <a-icon type="down" /></a-button>
+        <a-button style="margin-left: 8px"> {{$t('批量操作')}} <a-icon type="down" /></a-button>
       </a-dropdown>
     </div>
 
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -77,11 +71,11 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -89,23 +83,23 @@
             icon="download"
             size="small"
             @click="downloadFile(text)">
-            {{ $t('下载') }}
+            {{$t('下载')}}
           </a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <a-dropdown>
-            <a class="ant-dropdown-link">{{ $t('更多') }} <a-icon type="down" /></a>
+            <a class="ant-dropdown-link">{{$t('更多')}} <a-icon type="down" /></a>
             <a-menu slot="overlay">
               <a-menu-item>
-                <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+                <a @click="handleDetail(record)">{{$t('详情')}}</a>
               </a-menu-item>
               <a-menu-item>
                 <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-popconfirm>
               </a-menu-item>
             </a-menu>
@@ -128,7 +122,7 @@
 
   export default {
     name: 'BusiQtResourcePlanList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       BusiQtResourcePlanModal
     },
@@ -140,131 +134,131 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: this.$t('备用2'),
-            align: 'center',
+            title:this.$t('备用2'),
+            align:"center",
             dataIndex: 'attr2'
           },
           {
-            title: this.$t('备用3'),
-            align: 'center',
+            title:this.$t('备用3'),
+            align:"center",
             dataIndex: 'attr3'
           },
           {
-            title: this.$t('备用4'),
-            align: 'center',
+            title:this.$t('备用4'),
+            align:"center",
             dataIndex: 'attr4'
           },
           {
-            title: this.$t('备用5'),
-            align: 'center',
+            title:this.$t('备用5'),
+            align:"center",
             dataIndex: 'attr5'
           },
           {
-            title: this.$t('租户字段'),
-            align: 'center',
+            title:this.$t('租户字段'),
+            align:"center",
             dataIndex: 'tenantid'
           },
           {
-            title: this.$t('资源类型'),
-            align: 'center',
+            title:this.$t('资源类型'),
+            align:"center",
             dataIndex: 'resourcetype'
           },
           {
-            title: this.$t('资源名称'),
-            align: 'center',
+            title:this.$t('资源名称'),
+            align:"center",
             dataIndex: 'resourcename'
           },
           {
-            title: this.$t('计划使用数量'),
-            align: 'center',
+            title:this.$t('计划使用数量'),
+            align:"center",
             dataIndex: 'plannum'
           },
           {
-            title: this.$t('齐套状态'),
-            align: 'center',
+            title:this.$t('齐套状态'),
+            align:"center",
             dataIndex: 'qtstatus'
           },
           {
-            title: this.$t('齐套编号'),
-            align: 'center',
+            title:this.$t('齐套编号'),
+            align:"center",
             dataIndex: 'qtmno'
           },
           {
-            title: this.$t('物料件号'),
-            align: 'center',
+            title:this.$t('物料件号'),
+            align:"center",
             dataIndex: 'goodsno'
           },
           {
-            title: this.$t('物料名称'),
-            align: 'center',
+            title:this.$t('物料名称'),
+            align:"center",
             dataIndex: 'goodsname'
           },
           {
-            title: this.$t('供应商'),
-            align: 'center',
+            title:this.$t('供应商'),
+            align:"center",
             dataIndex: 'suplycode'
           },
           {
-            title: this.$t('供应商名称'),
-            align: 'center',
+            title:this.$t('供应商名称'),
+            align:"center",
             dataIndex: 'suplyname'
           },
           {
-            title: this.$t('操作'),
+            title:this.$t('操作'),
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
+            align:"center",
+            fixed:"right",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/aps/busiQtResourcePlan/list',
-          delete: '/aps/busiQtResourcePlan/delete',
-          deleteBatch: '/aps/busiQtResourcePlan/deleteBatch',
-          exportXlsUrl: '/aps/busiQtResourcePlan/exportXls',
-          importExcelUrl: 'aps/busiQtResourcePlan/importExcel'
-
+          list: "/aps/busiQtResourcePlan/list",
+          delete: "/aps/busiQtResourcePlan/delete",
+          deleteBatch: "/aps/busiQtResourcePlan/deleteBatch",
+          exportXlsUrl: "/aps/busiQtResourcePlan/exportXls",
+          importExcelUrl: "aps/busiQtResourcePlan/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'attr2', text: '备用2', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr3', text: '备用3', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr4', text: '备用4', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr5', text: '备用5', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'tenantid', text: '租户字段', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'resourcetype', text: '资源类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'resourcename', text: '资源名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'plannum', text: '计划使用数量', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'qtstatus', text: '齐套状态', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'qtmno', text: '齐套编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'goodsno', text: '物料件号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'goodsname', text: '物料名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'suplycode', text: '供应商', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'suplyname', text: '供应商名称', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'attr2',text:'备用2',dictCode:''})
+        fieldList.push({type:'string',value:'attr3',text:'备用3',dictCode:''})
+        fieldList.push({type:'string',value:'attr4',text:'备用4',dictCode:''})
+        fieldList.push({type:'string',value:'attr5',text:'备用5',dictCode:''})
+        fieldList.push({type:'string',value:'tenantid',text:'租户字段',dictCode:''})
+        fieldList.push({type:'string',value:'resourcetype',text:'资源类型',dictCode:''})
+        fieldList.push({type:'string',value:'resourcename',text:'资源名称',dictCode:''})
+        fieldList.push({type:'string',value:'plannum',text:'计划使用数量',dictCode:''})
+        fieldList.push({type:'string',value:'qtstatus',text:'齐套状态',dictCode:''})
+        fieldList.push({type:'string',value:'qtmno',text:'齐套编号',dictCode:''})
+        fieldList.push({type:'string',value:'goodsno',text:'物料件号',dictCode:''})
+        fieldList.push({type:'string',value:'goodsname',text:'物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'suplycode',text:'供应商',dictCode:''})
+        fieldList.push({type:'string',value:'suplyname',text:'供应商名称',dictCode:''})
         this.superFieldList = fieldList
       }
     }

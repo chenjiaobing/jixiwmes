@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
@@ -23,35 +23,35 @@
     },
     data () {
       return {
-        title: '',
-        width: 1040,
+        title:'',
+        width:1040,
         visible: false,
         disableSubmit: false
       }
     },
     methods: {
       add () {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.add()
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.add();
         })
       },
       edit (record) {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.edit(record)
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.edit(record);
         })
       },
       close () {
-        this.$emit('close')
-        this.visible = false
+        this.$emit('close');
+        this.visible = false;
       },
       handleOk () {
-        this.$refs.realForm.submitForm()
+        this.$refs.realForm.submitForm();
       },
-      submitCallback() {
-        this.$emit('ok')
-        this.visible = false
+      submitCallback(){
+        this.$emit('ok');
+        this.visible = false;
       },
       handleCancel () {
         this.close()

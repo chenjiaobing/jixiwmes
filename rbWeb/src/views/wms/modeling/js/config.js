@@ -8,12 +8,12 @@
    * fontSize：名称字体大小
    * content：对齐方式
    * */
-const KQ = () => {
+let KQ = () => {
   return [
     { x: -2750, y: 1750, width: 4500, height: 2500, name: '良品区', color: 'FF0000', fontSize: '80', content: '居中' },
     { x: 2750, y: 1750, width: 4500, height: 2500, name: '良品区', color: 'FF0000', fontSize: '80', content: '居中' },
     { x: 2750, y: -1750, width: 4500, height: 2500, name: '良品区', color: 'FF0000', fontSize: '80', content: '居中' },
-    { x: -2750, y: -1750, width: 4500, height: 2500, name: '良品区', color: 'FF0000', fontSize: '80', content: '居中' }
+    { x: -2750, y: -1750, width: 4500, height: 2500, name: '良品区', color: 'FF0000', fontSize: '80', content: '居中' },
   ]
 }
 
@@ -37,18 +37,18 @@ const KQ = () => {
    * holderHeight:支架高度
    * columnNum:货架每层列数
    * */
-const obj = {
+let obj = {
   planeLength: 400, // 货架板面长度
   planeWidth: 200, // 货架板面宽度
   planeHeight: 5, // 货架板面高度
   holderLength: 5, // 支架长度
   holderWidth: 5, // 支架宽度
   holderHeight: 150, // 支架高度
-  columnNum: 1 // 货架每层列数
+  columnNum: 1, // 货架每层列数
 }
 
-const KW = () => {
-  const arr = [
+let KW = () => {
+  let arr = [
     { shelfId: 'G02-3-28', shelfName: 'G02-3-28', x: 4800, y: obj.holderHeight + 3, z: 2800, ...obj },
     { shelfId: 'G02-3-29', shelfName: 'G02-3-29', x: 4800, y: obj.holderHeight * 2 + 3, z: 2800, ...obj },
     { shelfId: 'G02-3-30', shelfName: 'G02-3-30', x: 4400, y: obj.holderHeight + 3, z: 2800, ...obj },
@@ -312,16 +312,16 @@ const KW = () => {
     { shelfId: 'G02-3-288', shelfName: 'G02-3-288', x: -1200, y: obj.holderHeight + 3, z: -800, ...obj },
     { shelfId: 'G02-3-289', shelfName: 'G02-3-289', x: -1200, y: obj.holderHeight * 2 + 3, z: -800, ...obj },
     { shelfId: 'G02-3-290', shelfName: 'G02-3-290', x: -800, y: obj.holderHeight + 3, z: -800, ...obj },
-    { shelfId: 'G02-3-291', shelfName: 'G02-3-291', x: -800, y: obj.holderHeight * 2 + 3, z: -800, ...obj }
+    { shelfId: 'G02-3-291', shelfName: 'G02-3-291', x: -800, y: obj.holderHeight * 2 + 3, z: -800, ...obj },
   ]
 
   return arr
 }
-const SP = () => {
-  const obj = {
+let SP = () => {
+  let obj = {
     boxLong: 180,
     boxWidth: 140,
-    boxHieght: 100
+    boxHieght: 100,
   }
   return [
     { KW: 'G02-3-28', goodsName: '苹果1', goodsID: 'F0001', qty: 11, ...obj },
@@ -587,9 +587,10 @@ const SP = () => {
     { KW: 'G02-3-288', goodsName: '苹果1', goodsID: 'F0001', qty: 11, ...obj },
     { KW: 'G02-3-289', goodsName: '苹果1', goodsID: 'F0001', qty: 11, ...obj },
     { KW: 'G02-3-290', goodsName: '苹果1', goodsID: 'F0001', qty: 11, ...obj },
-    { KW: 'G02-3-291', goodsName: '苹果1', goodsID: 'F0001', qty: 11, ...obj }
+    { KW: 'G02-3-291', goodsName: '苹果1', goodsID: 'F0001', qty: 11, ...obj },
   ]
 }
+
 
 export default {
   SP,

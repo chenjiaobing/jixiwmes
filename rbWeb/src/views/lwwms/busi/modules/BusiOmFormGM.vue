@@ -49,12 +49,12 @@
               </a-col>
               <a-col v-if="!omType" :span="span">
 
-                <a-form-model-item :label="$t('需求部门')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="needDept">
-                  <j-search-select-tag
-                    placeholder="请选择"
-                    v-model="model.needDept"
-                    dict="need_dept">
-                  </j-search-select-tag>
+  <a-form-model-item :label="$t('需求部门')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="needDept">
+  <j-search-select-tag
+placeholder="请选择"
+v-model="model.needDept" dict="need_dept">
+  </j-search-select-tag>
+
 
                 </a-form-model-item>
               </a-col>
@@ -256,34 +256,34 @@ export default {
   components: {},
   data() {
     return {
-      param: {
-        whNo: '',
-        suplyCode: '',
-        freezeStatus: ''
+      param:{
+        whNo:'',
+        suplyCode:'',
+        freezeStatus:''
       },
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 8 }
+        sm: { span: 8 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       span: '8',
       model: {
-        status: '1'
+        status: '1',
       },
       param1: {
-        supply_no1: this.$store.getters.authSql.supplyAuthSql
+        supply_no1: this.$store.getters.authSql.supplyAuthSql,
       },
       param2: {
-        supply_no1: " and vbs.suply_code = '-1' "
+        supply_no1: " and vbs.suply_code = '-1' ",
       },
       param3: {
-        supply_no1: " and bel_unit_no = '-1' "
+        supply_no1: " and bel_unit_no = '-1' ",
       },
       param4: {
-        goods_no1: " and goods_no = '-1' "
+        goods_no1: " and goods_no = '-1' ",
       },
       validatorRules: {
         omNo: [{ required: true, message: '请输入出库单号!' }],
@@ -304,7 +304,7 @@ export default {
         omType: [{ required: true, message: '请选择计划类型!' }],
         outmType: [{ required: false, message: '请选择出库类型!' }],
         idCard: [{ required: true, message: '请选择授权人!' }],
-        authName: [{ required: true, message: '请选择授权人名称!' }]
+        authName: [{ required: true, message: '请选择授权人名称!' }],
       },
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
@@ -344,7 +344,7 @@ export default {
             width: '200px',
             disabled: true,
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('库存数量'),
@@ -353,7 +353,7 @@ export default {
             width: '200px',
             placeholder: this.$t('请输入'),
             defaultValue: '',
-            disabled: true
+            disabled: true,
           },
           {
             title: this.$t('计划数量'),
@@ -362,7 +362,7 @@ export default {
             width: '200px',
             placeholder: this.$t('请输入'),
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }, { handler: this.validateStockNum }]
+            validateRules: [{ required: true, message: '${title}不能为空' },{ handler: this.validateStockNum } ],
             // { handler: this.validateStockNum }
           },
           {
@@ -372,7 +372,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('供应商名称'),
@@ -381,7 +381,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('批次'),
@@ -390,7 +390,7 @@ export default {
             width: '200px',
             disabled: true,
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('单位'),
@@ -399,7 +399,7 @@ export default {
             width: '200px',
             disabled: true,
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           // {
           //   title: this.$t('完成数量'),
@@ -416,7 +416,7 @@ export default {
             dictCode: 'out_status1',
             width: '200px',
             placeholder: '请选择${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('行项目号'),
@@ -424,7 +424,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('库存唯一编号'),
@@ -434,7 +434,7 @@ export default {
             disabled: true,
             placeholder: this.$t('请输入'),
             defaultValue: '',
-            validateRules: [{ handler: this.validateUniqueNo }]
+            validateRules: [{ handler: this.validateUniqueNo }],
           },
           {
             title: this.$t('关联单号'),
@@ -443,7 +443,7 @@ export default {
             width: '200px',
             disabled: true,
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('特殊库存'),
@@ -451,8 +451,8 @@ export default {
             type: FormTypes.input,
             // type: FormTypes.select,
               width: '200px',
-            placeholder: this.$t('请输入'),
-            defaultValue: ''
+            placeholder:  this.$t('请输入'),
+            defaultValue: '',
           },
           {
             title: this.$t('备注'),
@@ -460,8 +460,8 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
-          }
+            defaultValue: '',
+          },
         ],
         columns1: [
           {
@@ -483,7 +483,7 @@ export default {
             width: '300px',
             disabled: true,
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('批次'),
@@ -492,7 +492,7 @@ export default {
             width: '200px',
             disabled: false,
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
       /*    {
             title: this.$t('批次'),
@@ -505,7 +505,7 @@ export default {
             placeholder: this.$t('请输入'),
             multi: true,
             defaultValue: '',
-          }, */
+          },*/
           {
             title: this.$t('库存数量'),
             key: 'stockNum',
@@ -513,7 +513,7 @@ export default {
             width: '200px',
             placeholder: this.$t('请输入'),
             defaultValue: '',
-            disabled: true
+            disabled: true,
           },
           {
             title: this.$t('计划数量'),
@@ -522,7 +522,7 @@ export default {
             width: '200px',
             placeholder: this.$t('请输入'),
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }, { handler: this.validateStockNum }]
+            validateRules: [{ required: true, message: '${title}不能为空' },{ handler: this.validateStockNum } ],
             // { handler: this.validateStockNum }
           },
           {
@@ -532,7 +532,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('供应商名称'),
@@ -541,7 +541,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('单位'),
@@ -550,7 +550,7 @@ export default {
             width: '200px',
             disabled: true,
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           // {
           //   title: this.$t('完成数量'),
@@ -567,7 +567,7 @@ export default {
             dictCode: 'out_status1',
             width: '200px',
             placeholder: this.$t('请选择'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('行项目号'),
@@ -575,7 +575,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('库存唯一编号'),
@@ -585,7 +585,7 @@ export default {
             disabled: true,
             placeholder: this.$t('请输入'),
             defaultValue: '',
-            validateRules: [{ handler: this.validateUniqueNo }]
+            validateRules: [{ handler: this.validateUniqueNo }],
           },
           {
             title: this.$t('关联单号'),
@@ -594,7 +594,7 @@ export default {
             width: '200px',
             disabled: true,
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('物料类型'),
@@ -604,8 +604,8 @@ export default {
             // disabled: true,
             dictCode: 'im_Goods_Type',
             width: '200px',
-            placeholder: this.$t('请输入'),
-            defaultValue: ''
+            placeholder:  this.$t('请输入'),
+            defaultValue: '',
           },
           {
             title: this.$t('备注'),
@@ -613,7 +613,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('已生成数量'),
@@ -621,32 +621,32 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
-          }
-        ]
+            defaultValue: '',
+          },
+        ],
       },
       url: {
         add: '/busi/busiOm/add',
         edit: '/busi/busiOm/edit',
         busiOmInfo: {
-          list: '/busi/busiOm/queryBusiOmInfoByMainId'
-        }
+          list: '/busi/busiOm/queryBusiOmInfoByMainId',
+        },
       },
-      user: {}
+      user:{},
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
+      required: false,
     },
-    flag: 0
+    flag: 0,
   },
 
   watch: {
-    'model.outmType'(newVal, oldVal) {
+    "model.outmType"(newVal,oldVal){
       this.outmType(newVal)
     }
   },
@@ -655,32 +655,32 @@ export default {
       return this.disabled
     },
     minioUploadAction() {
-      return window._CONFIG.domianURL + this.url.minioUpload
-    }
+      return window._CONFIG['domianURL'] + this.url.minioUpload
+    },
   },
   created() {
-    this.a()
+    this.a();
   },
-  mounted() {
+  mounted(){
   },
   methods: {
-    a() { // 新增出库库存隔离
-      const that = this
-      const user = JSON.parse(window.localStorage.getItem('pro__Login_Userinfo')).value
-      if (user.username == 'admin') {
-        that.param.whNo = ''
-        that.param.suplyCode = ''
-        that.param.freezeStatus = ''
-      } else {
-        getAction('/busi/busiOm/getBaseUserConf').then((res) => {
+    a(){  //新增出库库存隔离
+      let that = this;
+      let user = JSON.parse(window.localStorage.getItem('pro__Login_Userinfo')).value;
+      if(user.username == 'admin'){
+        that.param.whNo = '';
+        that.param.suplyCode = '';
+        that.param.freezeStatus = '';
+      }else{
+        getAction(`/busi/busiOm/getBaseUserConf`).then((res) => {
           if (res.success) {
-            console.log(res)
-            if (res.result != null) {
-              if (res.result.whNo != '' && res.result.whNo != null) {
-                that.param.wh_no1 = " and vbs.wh_no = '" + res.result.whNo + "'"
+            console.log(res);
+            if(res.result != null){
+              if(res.result.whNo != '' && res.result.whNo != null){
+                that.param.wh_no1 = " and vbs.wh_no = '" + res.result.whNo + "'";
               }
-              if (res.result.supplyNo != '' && res.result.supplyNo != null) {
-                that.param.supply_no1 = " and vbs.SUPLY_CODE = '" + res.result.supplyNo + "'"
+              if(res.result.supplyNo != '' && res.result.supplyNo != null){
+                that.param.supply_no1 = " and vbs.SUPLY_CODE = '" + res.result.supplyNo + "'";
               }
             }
           }
@@ -691,7 +691,7 @@ export default {
       this.busiOmInfoTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -700,33 +700,33 @@ export default {
       // 加载子表数据
       if (this.model.id) {
         this.param2 = {
-          supply_no1: " and vbs.suply_code = '" + this.model.suplyCode + "' "
+          supply_no1: " and vbs.suply_code = '" + this.model.suplyCode + "' ",
         }
         this.param3 = {
-          supply_no1: " and bel_unit_no = '" + this.model.suplyCode + "' "
+          supply_no1: " and bel_unit_no = '" + this.model.suplyCode + "' ",
         }
-        const params = { id: this.model.omNo }
+        let params = { id: this.model.omNo }
         this.requestSubTableData(this.url.busiOmInfo.list, params, this.busiOmInfoTable)
       }
     },
-    outmType() {
-      if (this.model.outmType == '供应商') {
+    outmType(){
+      if(this.model.outmType == '供应商'){
         this.param3 = {
-          supply_no1: " and bel_unit_no = '" + this.model.suplyCode + "' "
+          supply_no1: " and bel_unit_no = '" + this.model.suplyCode + "' ",
         }
-      } else {
+      }else{
         this.param3 = {
-          supply_no1: ''
+          supply_no1: "",
         }
       }
     },
     validateStockNum(type, value, item, colume, callback, popup) {
-      if (this.omType) {
-        const { values } = popup.getValuesSync({ validate: false, rowIds: [item.id] })
-        for (const val of values) {
-          const num = new Number(val.stockNum)
+      if(this.omType){
+        let { values } = popup.getValuesSync({ validate: false, rowIds: [item.id] })
+        for (let val of values) {
+          let num = new Number(val['stockNum'])
           if (num < value) {
-            callback(false, '${title}不能大于' + val.stockNum)
+            callback(false, '${title}不能大于' + val['stockNum'])
             return
           }
         }
@@ -734,11 +734,11 @@ export default {
       callback(true)
     },
     validateUniqueNo(type, value, item, colume, callback, popup) {
-      if (this.omType) {
-        const { values } = popup.getValuesSync({ validate: false })
+      if(this.omType){
+        let { values } = popup.getValuesSync({ validate: false })
         let count = 0
-        for (const val of values) {
-          if (val.uniqueNo === value) {
+        for (let val of values) {
+          if (val['uniqueNo'] === value) {
             if (++count >= 2) {
               callback(false, '${title}不能重复')
               return
@@ -748,7 +748,7 @@ export default {
       }
       callback(true)
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -767,11 +767,11 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
 
       return {
         ...main, // 展开
-        busiOmInfoList: allValues.tablesValue[1].values
+        busiOmInfoList: allValues.tablesValue[1].values,
       }
     },
     validateError(msg) {
@@ -783,7 +783,7 @@ export default {
       this.$refs.form.clearValidate()
     },
     beforeUpload(file) {
-      const fileType = file.type
+      var fileType = file.type
       if (fileType === 'image') {
         if (fileType.indexOf('image') < 0) {
           this.$message.warning('请上传图片')
@@ -810,9 +810,9 @@ export default {
       }
     },
 
-    valueChange(pop) {
-      const row = pop.row
-      if (row.goodsNo) {
+    valueChange(pop){
+      let row = pop.row
+      if(row.goodsNo){
         this.goodsNoChange1(row.goodsNo)
       }
     },
@@ -825,24 +825,24 @@ export default {
 
     goodsNoChange1(goodsNo) {
       this.param4 = {
-        goods_no1: " and goods_no = '" + goodsNo + "' "
+        goods_no1: " and goods_no = '" + goodsNo + "' ",
       }
     },
     goodsNoChange(suplyCode) {
       this.param2 = {
-        supply_no1: " and vbs.suply_code = '" + suplyCode + "' "
+        supply_no1: " and vbs.suply_code = '" + suplyCode + "' ",
       }
-      if (this.model.outmType == '供应商') {
+      if(this.model.outmType == '供应商'){
         this.param3 = {
-          supply_no1: " and bel_unit_no = '" + suplyCode + "' "
+          supply_no1: " and bel_unit_no = '" + suplyCode + "' ",
         }
-      } else {
+      }else{
         this.param3 = {
-          supply_no1: ''
+          supply_no1: "",
         }
       }
-    }
-  }
+    },
+  },
 }
 </script>
 

@@ -8,44 +8,44 @@
 import { getAction } from '@api/manage'
 
 export default {
-  name: 'YearDefective',
-  props: {
-    centerCode: {
-      type: String,
-      default: ''
+  name: "YearDefective",
+  props:{
+    centerCode:{
+      type:String,
+      default:''
     }
   },
-  watch: {
-    centerCode: {
+  watch:{
+    centerCode:{
       // immediate:true,
-      handler(newVal) {
+      handler(newVal){
         this.getList()
       }
-    }
+    },
   },
   data() {
     return {
       myChart: null,
-      id: '1452956501133615106',
-      xAxisData: [],
-      serierData: [],
-      color: ['#1F7EC2', '#16A3AD', '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc']
+      id:'1452956501133615106',
+      xAxisData:[],
+      serierData:[],
+      color: ['#1F7EC2', '#16A3AD', '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc'],
     }
   },
   methods: {
-    getList() {
-      getAction('/onl_cgreport_head/onlCgreportHead/queryListByParam', { id: this.id, par: this.centerCode }).then(res => {
-        if (res.success) {
-          res.result.forEach(item => {
+    getList(){
+      getAction('/onl_cgreport_head/onlCgreportHead/queryListByParam',{id:this.id,par:this.centerCode}).then(res=>{
+        if (res.success){
+          res.result.forEach(item=>{
             this.xAxisData.push(item.day + '日')
-            if (item.shoud_end === 0) {
+            if(item.shoud_end === 0){
               this.serierData.push(0)
-            } else {
-              this.serierData.push(Number((item.has_end / item.shoud_end).toFixed(2) * 100))
+            }else{
+              this.serierData.push(Number((item.has_end/item.shoud_end).toFixed(2)*100))
             }
           })
           this.initEchart()
-        } else {
+        }else{
           this.$message.error(this.title + ':' + res.message)
         }
       })
@@ -55,8 +55,8 @@ export default {
       this.setOption()
     },
     setOption() {
-      const that = this
-      const option = {
+      let that = this
+      let option = {
         tooltip: {
           trigger: 'axis',
           axisPointer: {
@@ -79,7 +79,7 @@ export default {
             show: false
           },
           axisLabel: {
-            color: '#666666'
+            color: '#666666',
           },
           axisLine: {
             lineStyle: {
@@ -91,12 +91,12 @@ export default {
         },
         yAxis: [{
           type: 'value',
-          name: '%',
+          name:'%',
           axisTick: {
             show: false
           },
           axisLine: {
-            show: true,
+            show:true,
             lineStyle: {
               color: '#BABBBD',
               opacity: 0.1
@@ -150,11 +150,11 @@ export default {
               }
             },
             data: that.serierData
-          }
+          },
         ]
       }
-      this.myChart.setOption(option)
-    }
+      this.myChart.setOption(option);
+    },
   }
 }
 </script>

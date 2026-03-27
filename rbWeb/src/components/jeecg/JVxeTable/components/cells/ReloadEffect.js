@@ -6,7 +6,7 @@ export default {
   props: {
     vNode: null,
     // 是否启用特效
-    effect: Boolean
+    effect: Boolean,
   },
   data() {
     return {
@@ -14,7 +14,7 @@ export default {
       innerEffect: false,
       // 应付同时多个特效
       effectIdx: 0,
-      effectList: []
+      effectList: [],
     }
   },
   watch: {
@@ -24,11 +24,11 @@ export default {
       handler(vNode, old) {
         this.innerEffect = this.effect
         if (this.innerEffect && old != null) {
-          const topLayer = this.renderSpan(old, 'top')
+          let topLayer = this.renderSpan(old, 'top')
           this.effectList.push(topLayer)
         }
-      }
-    }
+      },
+    },
   },
   methods: {
 
@@ -37,13 +37,13 @@ export default {
       if (this.vNode == null) {
         return null
       }
-      const bottom = this.renderSpan(this.vNode, 'bottom')
+      let bottom = this.renderSpan(this.vNode, 'bottom')
       // 启用了特效，并且有旧数据，就渲染特效顶层
       if (this.innerEffect && this.effectList.length > 0) {
         this.$emit('effect-begin')
         // 1.4s 以后关闭特效
         window.setTimeout(() => {
-          const item = this.effectList[this.effectIdx]
+          let item = this.effectList[this.effectIdx]
           if (item && item.elm) {
             // 特效结束后，展示先把 display 设为 none，而不是直接删掉该元素，
             // 目的是为了防止页面重新渲染，导致动画重置
@@ -64,21 +64,21 @@ export default {
     },
     // 渲染内容 span
     renderSpan(vNode, layer) {
-      const options = {
+      let options = {
         key: layer + this.effectIdx + randomString(6),
         class: ['j-vxe-reload-effect-span', `layer-${layer}`],
-        style: {}
+        style: {},
       }
       if (layer === 'top') {
         // 最新渲染的在下面
         options.style['z-index'] = (9999 - this.effectIdx)
       }
       return this.$createElement('span', options, [vNode])
-    }
+    },
   },
   render(h) {
     return h('div', {
-      class: ['j-vxe-reload-effect-box']
+      class: ['j-vxe-reload-effect-box'],
     }, [this.renderVNode()])
-  }
+  },
 }

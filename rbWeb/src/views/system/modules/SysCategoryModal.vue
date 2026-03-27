@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -125,7 +125,7 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           console.log('表单提交数据', formData)
           httpAction(httpurl, formData, method)
             .then(res => {
@@ -151,7 +151,7 @@ export default {
     },
     submitSuccess(formData) {
       if (!formData.id) {
-        const treeData = this.$refs.treeSelect.getCurrTreeData()
+        let treeData = this.$refs.treeSelect.getCurrTreeData()
         this.expandedRowKeys = []
         this.getExpandKeysByPid(formData[this.pidField], treeData, treeData)
         if (formData.pid && this.expandedRowKeys.length == 0) {
@@ -167,7 +167,7 @@ export default {
         for (let i = 0; i < arr.length; i++) {
           if (arr[i].key == pid) {
             this.expandedRowKeys.push(arr[i].key)
-            this.getExpandKeysByPid(arr[i].parentId, all, all)
+            this.getExpandKeysByPid(arr[i]['parentId'], all, all)
           } else {
             this.getExpandKeysByPid(pid, arr[i].children, all)
           }
@@ -175,7 +175,7 @@ export default {
       }
     },
     validateMyCode(rule, value, callback) {
-      const params = {
+      let params = {
         pid: this.form.getFieldValue('pid'),
         code: value
       }

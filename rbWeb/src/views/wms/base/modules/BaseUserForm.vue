@@ -95,7 +95,7 @@
                 </a-form-model-item>
               </a-col>
 
-              <a-col :xs="24" :sm="12" v-if="onShow">
+              <a-col :xs="24" :sm="12"  v-if="onShow">
                 <a-form-model-item
                   has-feedback
                   label="密码"
@@ -106,7 +106,7 @@
                   <a-input v-model="model.password" type="password" autocomplete="off" />
                 </a-form-model-item>
               </a-col>
-              <a-col :xs="24" :sm="12" v-if="onShow">
+              <a-col :xs="24" :sm="12"  v-if="onShow">
                 <a-form-model-item
                   has-feedback
                   label="确认密码"
@@ -118,7 +118,7 @@
                 </a-form-model-item>
               </a-col>
               <!--角色分配-->
-              <a-col :xs="24" :sm="12" v-if="onShow">
+              <a-col :xs="24" :sm="12"  v-if="onShow">
                 <a-form-model-item
                   :label="$t('角色分配')"
                   :labelCol="labelCol"
@@ -137,7 +137,7 @@
                       v-for="(role, roleindex) in roleList"
                       :key="roleindex.toString()"
                       :value="role.id"
-                    >{{ role.roleName }}</a-select-option
+                      >{{ role.roleName }}</a-select-option
                     >
                   </a-select>
                 </a-form-model-item>
@@ -192,7 +192,7 @@ export default {
   mixins: [JEditableTableModelMixin],
   components: {},
   data() {
-    const validatePass = (rule, value, callback) => {
+    let validatePass = (rule, value, callback) => {
       if (value === '') {
         callback(new Error('请输入密码'))
       } else {
@@ -202,7 +202,7 @@ export default {
         callback()
       }
     }
-    const validatePass2 = (rule, value, callback) => {
+    let validatePass2 = (rule, value, callback) => {
       if (value === '') {
         callback(new Error('请再次输入密码'))
       } else if (value !== this.model.password) {
@@ -216,19 +216,19 @@ export default {
       tenantList: [],
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 3 }
+        sm: { span: 3 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 20 }
+        sm: { span: 20 },
       },
       model: {},
       validatorRules: {
@@ -244,8 +244,8 @@ export default {
           { required: true, message: '请输入员工编号!' },
           {
             validator: (rule, value, callback) =>
-              validateDuplicateValue('base_user', 'user_no', value, this.model.id, callback)
-          }
+              validateDuplicateValue('base_user', 'user_no', value, this.model.id, callback),
+          },
         ],
         userName: [{ required: true, message: '请输入操作人!' }],
         workClass: [{ required: true, message: '请选择班次!' }],
@@ -254,19 +254,19 @@ export default {
           { required: true, message: '请输入标签ID!' },
           {
             validator: (rule, value, callback) =>
-              validateDuplicateValue('base_user', 'rfid', value, this.model.id, callback)
-          }
+              validateDuplicateValue('base_user', 'rfid', value, this.model.id, callback),
+          },
         ],
         thirdPartyId: [
           { required: true, message: '请输入第三方登录ID!' },
           {
             validator: (rule, value, callback) =>
-              validateDuplicateValue('base_user', 'third_Party_Id', value, this.model.id, callback)
-          }
+              validateDuplicateValue('base_user', 'third_Party_Id', value, this.model.id, callback),
+          },
         ],
         msgType: [{ required: true, message: '请选择接收消息方式!' }],
         userType: [{ required: true, message: '请选择员工类型!' }],
-        selectedRole: [{ required: true, message: '请分配角色' }]
+        selectedRole: [{ required: true, message: '请分配角色' }],
       },
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
@@ -285,7 +285,7 @@ export default {
             type: FormTypes.select,
             width: '200px',
             placeholder: '请选择${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('配置编号'),
@@ -294,7 +294,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: this.$t('配置项'),
@@ -303,7 +303,7 @@ export default {
             type: FormTypes.select,
             width: '200px',
             placeholder: '请输入${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('优先级'),
@@ -312,7 +312,7 @@ export default {
             dictCode: 'priority_level',
             width: '200px',
             placeholder: '请输入${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('配置值'),
@@ -320,7 +320,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: '请输入${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('说明'),
@@ -328,7 +328,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: '请输入${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('关联供应商'),
@@ -340,7 +340,7 @@ export default {
             multi: true,
             width: '200px',
             placeholder: '请输入${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('关联物料用途'),
@@ -349,7 +349,7 @@ export default {
             dictCode: 'goods_group',
             width: '200px',
             placeholder: '请输入${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('关联仓位组'),
@@ -361,7 +361,7 @@ export default {
             width: '200px',
             multi: true,
             placeholder: '请输入${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('关联仓库'),
@@ -373,7 +373,7 @@ export default {
             width: '200px',
             multi: true,
             placeholder: '请输入${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('关联异常类型'),
@@ -382,36 +382,36 @@ export default {
             dictCode: 'base_unnormal,unnormal_name,unnormal_name,1=1 group by unnormal_name',
             width: '200px',
             placeholder: '请输入${title}',
-            defaultValue: ''
-          }
-        ]
+            defaultValue: '',
+          },
+        ],
       },
-      onShow: true,
+      onShow:true,
       url: {
         add: '/base/baseUser/add',
         edit: '/base/baseUser/edit',
         baseUserConf: {
-          list: '/base/baseUser/queryBaseUserConfByMainId'
+          list: '/base/baseUser/queryBaseUserConfByMainId',
         },
-        queryTenantList: '/sys/tenant/queryList'
-      }
+        queryTenantList: '/sys/tenant/queryList',
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
     },
     minioUploadAction() {
-      return window._CONFIG.domianURL + this.url.minioUpload
-    }
+      return window._CONFIG['domianURL'] + this.url.minioUpload
+    },
   },
   created() {
     this.initialRoleList()
@@ -435,7 +435,7 @@ export default {
       })
     },
     loadUserRoles(userid) {
-      queryUserRole({ userid }).then((res) => {
+      queryUserRole({ userid: userid }).then((res) => {
         if (res.success) {
           this.selectedRole = res.result
         } else {
@@ -447,7 +447,7 @@ export default {
       this.baseUserConfTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -456,11 +456,11 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.userNo }
+        let params = { id: this.model.userNo }
         this.requestSubTableData(this.url.baseUserConf.list, params, this.baseUserConfTable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -479,11 +479,11 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
-      main.selectedRole = main.selectedRole ? main.selectedRole.join(',') : ''
+      let main = Object.assign(this.model, allValues.formValue)
+      main.selectedRole = main.selectedRole?main.selectedRole.join(','):''
       return {
         ...main, // 展开
-        baseUserConfList: allValues.tablesValue[1].values
+        baseUserConfList: allValues.tablesValue[1].values,
       }
     },
     validateError(msg) {
@@ -497,7 +497,7 @@ export default {
       this.$refs.form.clearValidate()
     },
     beforeUpload(file) {
-      const fileType = file.type
+      var fileType = file.type
       if (fileType === 'image') {
         if (fileType.indexOf('image') < 0) {
           this.$message.warning('请上传图片')
@@ -522,8 +522,8 @@ export default {
       } else if (info.file.status === 'error') {
         this.$message.error(`${info.file.response.message}`)
       }
-    }
-  }
+    },
+  },
 }
 </script>
 

@@ -18,7 +18,7 @@
           <a-col :span="8">
             <div class="card">
               <div class="title">近十日工单按时完工率</div>
-              <!--              <TypeQuality />-->
+<!--              <TypeQuality />-->
               <YearDefective :centerCode="centerCode"/>
             </div>
           </a-col>
@@ -35,13 +35,13 @@
             </a-row>
             <a-row :gutter="20">
               <a-col :span="12">
-                <div class="card" style="height: 315.5px;">
+                <div class="card"  style="height: 315.5px;">
                   <div class="title">进行中工单不良率TOP10</div>
                   <TodayDefective :centerCode="centerCode"/>
                 </div>
               </a-col>
               <a-col :span="12">
-                <div class="card" style="height: 315.5px;">
+                <div class="card"  style="height: 315.5px;">
                   <div class="title">本月质量原因</div>
                   <TypeQuality :centerCode="centerCode"/>
                 </div>
@@ -129,7 +129,7 @@ import MonthEfficiency from './component/MonthEfficiency'
 
 export default {
   name: 'WorkCenter',
-  components: {
+  components:{
     TodayProduct,
     TodayDefective,
     TypeQuality,
@@ -139,24 +139,24 @@ export default {
     MachineTime,
     PlanBoard,
     TodayEfficiency,
-    MonthEfficiency
+    MonthEfficiency,
   },
-  data() {
+  data(){
     return {
-      centerCode: ''
+      centerCode:''
     }
   },
   mounted() {
-    console.log('123', this.$store.getters.userInfo)
-    getAction('/basic/mwoWorkCenter/queryPageListByName', {
-      id: this.$store.getters.userInfo.id
-    }).then(res => {
-      if (res.success) {
+    console.log('123',this.$store.getters.userInfo)
+    getAction('/basic/mwoWorkCenter/queryPageListByName',{
+      id:this.$store.getters.userInfo.id
+    }).then(res=>{
+      if (res.success){
         this.centerCode = res.result.centerCode
       }
     })
   },
-  methods: {
+  methods:{
    }
 }
 </script>
@@ -172,6 +172,7 @@ export default {
     padding: 15px 25px;
     display: flex;
     flex-direction: column;
+
 
     .title {
       font-size: 18px;

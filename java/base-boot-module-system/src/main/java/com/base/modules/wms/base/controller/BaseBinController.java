@@ -1,44 +1,42 @@
 package com.base.modules.wms.base.controller;
 
-import java.util.*;
-import java.io.IOException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.base.common.api.vo.Result;
+import com.base.common.aspect.annotation.AutoLog;
+import com.base.common.system.base.controller.BaseController;
 import com.base.common.system.query.QueryGenerator;
+import com.base.modules.wms.base.entity.BaseBin;
+import com.base.modules.wms.base.service.IBaseBinService;
 import com.base.modules.wms.base.vo.KwPicDataDTO;
 import com.base.modules.wms.busi.webapi.entity.BusiStockWv;
 import com.base.modules.wms.util.MyBeanUtils;
 import com.base.modules.wms.util.WmsStockUtil;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.jeecg.common.exception.JeecgBootException;
-import com.base.modules.wms.base.entity.BaseBin;
-import com.base.modules.wms.base.service.IBaseBinService;
-
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import lombok.extern.slf4j.Slf4j;
-
 import org.jeecgframework.poi.excel.ExcelImportUtil;
 import org.jeecgframework.poi.excel.entity.ImportParams;
-import com.base.common.system.base.controller.BaseController;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.ModelAndView;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import com.base.common.aspect.annotation.AutoLog;
 
- /**
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.*;
+
+/**
  * @Description: 仓位定义
  * @Author: base-boot
  * @Date:   2022-03-13
@@ -135,7 +133,7 @@ public class BaseBinController extends BaseController<BaseBin, IBaseBinService> 
 		 Map<String,Object> resultMap = new HashMap<>();
 		 resultMap.put("dataList",jsonArray);
 		 resultMap.put("size",jsonArray.size());
-		 return Result.ok(resultMap);
+		 return Result.ok(resultMap.toString());
 	 }
 	/**
 	 *   添加

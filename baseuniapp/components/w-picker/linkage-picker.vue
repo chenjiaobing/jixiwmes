@@ -96,7 +96,7 @@
 				}
 				if(this.level>3){
 					a4=value[3];
-				};
+				}
 				/*第1列*/
 				col1Index=arr1.findIndex((v)=>{
 					return v[this.defaultType]==a1
@@ -120,7 +120,7 @@
 					});
 					col3Index=value?(col3Index!=-1?col3Index:0):0;
 					col3=arr3[col3Index];
-				};
+				}
 				
 				
 				/*第4列*/
@@ -131,7 +131,7 @@
 					});
 					col4Index=value?(col4Index!=-1?col4Index:0):0;
 					col4=arr4[col4Index];
-				};
+				}
 				switch(this.level*1){
 					case 2:
 						dVal=[col1Index,col2Index];

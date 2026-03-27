@@ -1,7 +1,7 @@
 <template>
   <a-card :bordered="false">
     <result :is-success="false" :title="title" :description="description">
-      <template #action>
+      <template slot="action">
         <a-button type="primary" >返回修改</a-button>
       </template>
       <div>
@@ -23,12 +23,21 @@
   </a-card>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-import Result from './Result'
+<script>
+  import Result from './Result'
 
-const title = ref('提交失败')
-const description = ref('请核对并修改以下信息后，再重新提交。')
+  export default {
+    name: "Error",
+    components: {
+      Result
+    },
+    data () {
+      return {
+        title: '提交失败',
+        description: '请核对并修改以下信息后，再重新提交。'
+      }
+    }
+  }
 </script>
 
 <style scoped>

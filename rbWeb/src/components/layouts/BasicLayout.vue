@@ -9,29 +9,40 @@
   </global-layout>
 </template>
 
-<script setup>
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
-import GlobalLayout from '@/components/page/GlobalLayout.vue'
+<script>
+  import GlobalLayout from '@/components/page/GlobalLayout'
 
-// 获取路由信息
-const route = useRoute()
+  export default {
+    name: "BasicLayout",
+    components: {
+      GlobalLayout
+    },
+    data () {
+      return {
 
-// 计算属性：是否需要keep-alive
-const keepAlive = computed(() => {
-  return route.meta.keepAlive
-})
+      }
+    },
+    computed: {
+      keepAlive () {
+        return this.$route.meta.keepAlive
+      }
+    },
+    methods: {
+
+    },
+  }
 </script>
 
 <style lang="less">
+
   /*
-   * The following styles are auto-applied to elements with
-   * transition="page-transition" when their visibility is toggled
-   * by Vue.js.
-   *
-   * You can easily play with the page transition by editing
-   * these styles.
-   */
+ * The following styles are auto-applied to elements with
+ * transition="page-transition" when their visibility is toggled
+ * by Vue.js.
+ *
+ * You can easily play with the page transition by editing
+ * these styles.
+ */
 
   .page-transition-enter {
     opacity: 0;

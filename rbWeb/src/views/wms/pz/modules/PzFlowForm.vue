@@ -1,9 +1,9 @@
 <template>
-  <a-spin :spinning="confirmLoading">
-    <j-form-container :disabled="formDisabled">
-      <!-- 主表单区域 -->
-      <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
-        <a-row>
+   <a-spin :spinning="confirmLoading">
+     <j-form-container :disabled="formDisabled">
+       <!-- 主表单区域 -->
+       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
+         <a-row>
           <a-col :xs="24" :sm="12">
             <a-form-model-item :label="$t('流程编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="flowNo">
               <a-input v-model="model.flowNo" :placeholder="$t('请输入流程编号')" ></a-input>
@@ -11,7 +11,7 @@
           </a-col>
           <a-col :xs="24" :sm="12">
             <a-form-model-item :label="$t('流程类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="flowType">
-              <j-dict-select-tag type="list" v-model="model.flowType" dictCode="operation" :placeholder="$t('请选择流程类型')" />
+              <j-dict-select-tag type="list" v-model="model.flowType"  dictCode="operation" :placeholder="$t('请选择流程类型')" />
             </a-form-model-item>
           </a-col>
           <a-col :xs="24" :sm="12">
@@ -56,28 +56,28 @@
           </a-col> -->
         </a-row>
       </a-form-model>
-    </j-form-container>
-    <!-- 子表单区域 -->
-    <a-tabs v-model="activeKey" @change="handleChangeTabs">
-      <a-tab-pane :tab="$t('流程配置子')" :key="refKeys[0]" :forceRender="true">
-        <j-editable-table
-          :ref="refKeys[0]"
-          :loading="pzFlowTaskTable.loading"
-          :columns="pzFlowTaskTable.columns"
-          :dataSource="pzFlowTaskTable.dataSource"
-          :maxHeight="300"
-          :disabled="formDisabled"
-          :rowNumber="true"
-          :rowSelection="true"
-          :actionButton="true"/>
-      </a-tab-pane>
-    </a-tabs>
-  </a-spin>
+     </j-form-container>
+      <!-- 子表单区域 -->
+      <a-tabs v-model="activeKey" @change="handleChangeTabs">
+        <a-tab-pane :tab="$t('流程配置子')" :key="refKeys[0]" :forceRender="true">
+          <j-editable-table
+            :ref="refKeys[0]"
+            :loading="pzFlowTaskTable.loading"
+            :columns="pzFlowTaskTable.columns"
+            :dataSource="pzFlowTaskTable.dataSource"
+            :maxHeight="300"
+            :disabled="formDisabled"
+            :rowNumber="true"
+            :rowSelection="true"
+            :actionButton="true"/>
+        </a-tab-pane>
+      </a-tabs>
+    </a-spin>
 </template>
 
 <script>
 
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
 
@@ -90,37 +90,37 @@
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 9 }
+          sm: { span: 9 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 14 }
+          sm: { span: 14 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 3 }
+          sm: { span: 3 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 20 }
+          sm: { span: 20 },
         },
-        model: {
+        model:{
         },
         validatorRules: {
           flowNo: [
-              { required: true, message: '请输入流程编号!' }
+              { required: true, message: '请输入流程编号!'},
            ],
            flowName: [
-              { required: true, message: '请输入流程名称!' }
+              { required: true, message: '请输入流程名称!'},
            ],
            flowDesc: [
-              { required: true, message: '请输入流程描述!' }
-           ]
+              { required: true, message: '请输入流程描述!'},
+           ],
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
-        refKeys: ['pzFlowTask'],
-        tableKeys: ['pzFlowTask'],
+        refKeys: ['pzFlowTask', ],
+        tableKeys:['pzFlowTask', ],
         activeKey: 'pzFlowTask',
         // 流程配置子
         pzFlowTaskTable: {
@@ -131,47 +131,47 @@
               title: this.$t('序号'),
               key: 'seq',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入序号'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('任务编码'),
               key: 'taskCode',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入任务编码'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('任务名称'),
               key: 'taskName',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入任务名称'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('括号内描述'),
               key: 'describe',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入括号内描述'),
-              defaultValue: ''
-            }
+              defaultValue:'',
+            },
           ]
         },
         url: {
-          add: '/pz/pzFlow/add',
-          edit: '/pz/pzFlow/edit',
+          add: "/pz/pzFlow/add",
+          edit: "/pz/pzFlow/edit",
           pzFlowTask: {
             list: '/pz/pzFlow/queryPzFlowTaskByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -179,18 +179,18 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-     addBefore() {
-            this.pzFlowTaskTable.dataSource = []
+     addBefore(){
+            this.pzFlowTaskTable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -199,13 +199,13 @@
         })
         // 加载子表数据
         if (this.model.flowNo) {
-          const params = { id: this.model.flowNo }
+          let params = { id: this.model.flowNo }
           this.requestSubTableData(this.url.pzFlowTask.list, params, this.pzFlowTaskTable)
         }
       },
-      // 校验所有一对一子表表单
-    validateSubForm(allValues) {
-        return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+    validateSubForm(allValues){
+        return new Promise((resolve,reject)=>{
           Promise.all([
           ]).then(() => {
             resolve(allValues)
@@ -221,21 +221,21 @@
     },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
 
         return {
           ...main, // 展开
-          pzFlowTaskList: allValues.tablesValue[0].values
+          pzFlowTaskList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
       },
      close() {
         this.visible = false
         this.$emit('close')
-        this.$refs.form.clearValidate()
-      }
+        this.$refs.form.clearValidate();
+      },
 
     }
   }

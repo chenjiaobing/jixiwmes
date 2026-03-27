@@ -42,9 +42,7 @@
         <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>-->
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -76,20 +74,10 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未开票">
         <a-tab-pane :tab="$t('未开票') + '(' + total1 + ')'" key="未开票">
-          <e-table
-            headingCode="BmsBillHList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BmsBillHList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
             <!-- 内嵌table区域 begin -->
             <template slot="expandedRowRender" slot-scope="record">
@@ -114,13 +102,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span>{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -158,20 +140,10 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已开票') + '(' + total2 + ')'" key="已开票">
-          <e-table
-            headingCode="BmsBillHList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BmsBillHList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
             <!-- 内嵌table区域 begin -->
             <template slot="expandedRowRender" slot-scope="record">
@@ -196,13 +168,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span>{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -270,64 +236,64 @@ export default {
           dataIndex: 'action',
           align: 'center',
           fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('账单编号'),
           align: 'center',
-          dataIndex: 'billNo'
+          dataIndex: 'billNo',
         },
         {
           title: this.$t('账单类型'),
           align: 'center',
-          dataIndex: 'billType'
+          dataIndex: 'billType',
         },
         {
           title: this.$t('期间'),
           align: 'center',
-          dataIndex: 'billPeriod'
+          dataIndex: 'billPeriod',
         },
         {
           title: this.$t('计费对象类型'),
           align: 'center',
-          dataIndex: 'costObjType'
+          dataIndex: 'costObjType',
         },
         {
           title: this.$t('计费对象编号'),
           align: 'center',
-          dataIndex: 'costObjNo'
+          dataIndex: 'costObjNo',
         },
         {
           title: this.$t('计费对象名称'),
           align: 'center',
-          dataIndex: 'costObjName'
+          dataIndex: 'costObjName',
         },
         {
           title: this.$t('账单金额'),
           align: 'center',
-          dataIndex: 'billSum'
+          dataIndex: 'billSum',
         },
         {
           title: this.$t('货币'),
           align: 'center',
-          dataIndex: 'costHb'
+          dataIndex: 'costHb',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('文件'),
           align: 'center',
           dataIndex: 'attr1',
-          scopedSlots: { customRender: 'fileSlot' }
-        }
+          scopedSlots: { customRender: 'fileSlot' },
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -338,9 +304,9 @@ export default {
         delete: '/bms/bmsBillH/delete',
         deleteBatch: '/bms/bmsBillH/deleteBatch',
         exportXlsUrl: '/bms/bmsBillH/exportXls',
-        importExcelUrl: '/bms/bmsBillH/importExcel'
+        importExcelUrl: '/bms/bmsBillH/importExcel',
       },
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -349,7 +315,7 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     }
   },
   methods: {
@@ -359,34 +325,34 @@ export default {
     },
     loadData(arg) {
       if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.status = this.imStatus
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
           if (this.imStatus == '未开票') {
-            this.total1 = res.result.total
+            this.total1 = res.result.total;
           } else if (this.imStatus == '已开票') {
-            this.total2 = res.result.total
+            this.total2 = res.result.total;
           }
           if (res.result.total) {
-            this.ipagination.total = res.result.total
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     initDictConfig() {
@@ -396,9 +362,10 @@ export default {
       if (expanded === true) {
         this.expandedRowKeys.push(record.id)
       }
-    }
+    },
   }
 }
+
 
 // methods: {
 //   initDictConfig() {},
@@ -495,6 +462,6 @@ export default {
 // }
 // }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

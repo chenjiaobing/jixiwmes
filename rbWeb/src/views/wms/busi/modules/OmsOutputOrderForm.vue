@@ -9,7 +9,7 @@
               <j-search-select-tag
                 type="list"
                 v-model="model.omsExpressAccount"
-                dict="oms_expressplatform_account,oms_express_account,oms_express_account"
+                dict='oms_expressplatform_account,oms_express_account,oms_express_account'
                 :placeholder="$t('请选择发货物流')"
               />
             </a-form-model-item>
@@ -60,19 +60,19 @@ export default {
     return {
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 3 }
+        sm: { span: 3 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 20 }
+        sm: { span: 20 },
       },
       model: {},
       // 新增时子表默认添加几行空数据
@@ -86,23 +86,23 @@ export default {
         edit: '/jeeoms/omsOrderDeal/edit',
         queryById: '/jeeoms/omsOrderDeal/queryById',
         omsOrderDealDetail: {
-          list: '/jeeoms/omsOrderDeal/queryOmsOrderDealDetailByMainId'
-        }
-      }
+          list: '/jeeoms/omsOrderDeal/queryOmsOrderDealDetailByMainId',
+        },
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {},
   methods: {
@@ -110,7 +110,7 @@ export default {
       this.omsOrderDealDetailTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -118,11 +118,11 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.id }
+        let params = { id: this.model.id }
         this.requestSubTableData(this.url.omsOrderDealDetail.list, params, this.omsOrderDealDetailTable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -141,20 +141,20 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
       return {
         ...main, // 展开
-        omsOrderDealDetailList: allValues.tablesValue[0].values
+        omsOrderDealDetailList: allValues.tablesValue[0].values,
       }
     },
     validateError(msg) {
       this.$message.error(msg)
-    }
-  }
+    },
+  },
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .total {
   margin-top: 5px;
 }

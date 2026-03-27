@@ -1,63 +1,63 @@
 import Vue from 'vue'
 import { axios } from '@/utils/addRequest'
-// post
+//post
 export function postAction(url, parameter) {
   return axios({
-    url,
-    method: 'post',
-    data: parameter
-  })
-}
-
-// post
-export function postActionBlob(url, parameter) {
-  return axios({
-    url,
+    url: url,
     method: 'post',
     data: parameter,
-    responseType: 'blob'
   })
 }
 
-// post method= {post | put}
+//post
+export function postActionBlob(url, parameter) {
+  return axios({
+    url: url,
+    method: 'post',
+    data: parameter,
+    responseType: 'blob',
+  })
+}
+
+//post method= {post | put}
 export function httpActions(url, parameter, method) {
   return axios({
-    url,
-    method,
-    data: parameter
+    url: url,
+    method: method,
+    data: parameter,
   })
 }
 
-// put
+//put
 export function putActions(url, parameter) {
   return axios({
-    url,
+    url: url,
     method: 'put',
-    data: parameter
+    data: parameter,
   })
 }
 
-// get
+//get
 export function getActions(url, parameter) {
   return axios({
-    url,
+    url: url,
     method: 'get',
-    params: parameter
+    params: parameter,
   })
 }
-// post
+//post
 export function postFormActions(url, parameter) {
   return axios({
-    url,
+    url: url,
     method: 'post',
-    params: parameter
+    params: parameter,
   })
 }
-// deleteAction
+//deleteAction
 export function deleteActions(url, parameter) {
   return axios({
     url: `${url}/${parameter}`,
-    method: 'delete'
+    method: 'delete',
   })
 }
 
@@ -69,10 +69,10 @@ export function deleteActions(url, parameter) {
  */
 export function downFiles(url, parameter) {
   return axios({
-    url,
+    url: url,
     params: parameter,
     method: 'get',
-    responseType: 'blob'
+    responseType: 'blob',
   })
 }
 /**
@@ -83,9 +83,9 @@ export function downFiles(url, parameter) {
  */
 export function downFile(url) {
   return axios({
-    url,
+    url: url,
     method: 'get',
-    responseType: 'blob'
+    responseType: 'blob',
   })
 }
 /**
@@ -95,18 +95,18 @@ export function downFile(url) {
  * @param parameter
  * @returns {*}
  */
-export function downloadFiles(url, fileName = '模板', parameter) {
+export function downloadFiles(url, fileName="模板", parameter) {
   return downFiles(url, parameter).then((data) => {
     if (!data) {
-      Vue.prototype.$message.warning('文件下载失败')
+      Vue.prototype['$message'].warning('文件下载失败')
       return
     }
-    const blob = new Blob([data])
-    if (window.navigator.msSaveBlob) {
+    let blob = new Blob([data])
+    if ( window.navigator.msSaveBlob) {
       window.navigator.msSaveBlob(blob, `${fileName}.xls`)
     } else {
-      const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
+      let url = window.URL.createObjectURL(blob)
+      let link = document.createElement('a')
       link.style.display = 'none'
       link.href = url
       console.log(url)
@@ -126,7 +126,7 @@ export function downloadFiles(url, fileName = '模板', parameter) {
  * @returns {*}
  */
 export function importExcel(file) {
-  return request.post(`/components/base-container-record/import?file=${file}`)
+  return request.post(`/components/base-container-record/import?file=${file}`);
 }
 /**
  * 文件上传 用于富文本上传图片
@@ -136,12 +136,12 @@ export function importExcel(file) {
  */
 export function uploadActions(url, parameter) {
   return axios({
-    url,
+    url: url,
     data: parameter,
     method: 'post',
     headers: {
-      'Content-Type': 'multipart/form-data' // 文件上传
-    }
+      'Content-Type': 'multipart/form-data', // 文件上传
+    },
   })
 }
 
@@ -158,7 +158,7 @@ export function getFileAccessHttpUrls(avatar, subStr) {
       return avatar
     } else {
       if (avatar && avatar.length > 0 && avatar.indexOf('[') == -1) {
-        return window._CONFIG.staticDomainURL + '/' + avatar
+        return window._CONFIG['staticDomainURL'] + '/' + avatar
       }
     }
   } catch (err) {
@@ -166,8 +166,8 @@ export function getFileAccessHttpUrls(avatar, subStr) {
   }
 }
 export function getOperateLists(routerUrl) {
-  return getAction('/wmsConfig/comconfWf/list', {
-    moduleCode: routerUrl
+  return getAction(`/wmsConfig/comconfWf/list`, {
+    moduleCode: routerUrl,
   }).then((res) => {
     if (res.success) {
       // console.log(res.result.records,'我是全部数据')
@@ -191,7 +191,7 @@ export function getFileAccessHttpUrl8782(avatar, subStr) {
       return avatar
     } else {
       if (avatar && avatar.length > 0 && avatar.indexOf('[') == -1) {
-        return window._CONFIG.staticDomainURL8782 + '/' + avatar
+        return window._CONFIG['staticDomainURL8782'] + '/' + avatar
       }
     }
   } catch (err) {

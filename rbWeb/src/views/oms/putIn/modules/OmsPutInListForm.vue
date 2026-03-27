@@ -153,7 +153,7 @@
 <script>
 import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
 import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
-import { validateDuplicateValue, replaceSqlKey } from '@/utils/util'
+import { validateDuplicateValue,replaceSqlKey } from '@/utils/util'
 import Vue from 'vue'
 
 export default {
@@ -164,22 +164,22 @@ export default {
     return {
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 10 }
+        sm: { span: 10 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 14 }
+        sm: { span: 14 },
       },
-      param1: {
-        supply_no1: replaceSqlKey(this.$store.getters.authSql.supplyAuthSql, 'supply_no', 'oms_suply_code')
+      param1:{
+        supply_no1:replaceSqlKey(this.$store.getters.authSql.supplyAuthSql,'supply_no','oms_suply_code')
       },
       param2: {
         // supply_no1 : " and supply_no = '-1' ",
-        supply_no1: Vue.ls.get('SET_AUTH_SQL').supplyAuthSql
+        supply_no1: Vue.ls.get('SET_AUTH_SQL').supplyAuthSql,
       },
       span: '8',
       model: {
-        priority: '0'
+        priority: '0',
       },
       validatorRules: {
         whNo: [{ required: true, message: '请选择仓库!' }],
@@ -195,7 +195,7 @@ export default {
         //  driver: [ { required: true, message: '请选择司机姓名!'},],
         //  driverTel: [ { required: true, message: '请输入司机电话!'},],
         //  carNo: [ { required: true, message: '请输入车牌号!'}, ],
-        isEmptyContainer: [{ required: true, message: '请选择是否盛具回空!' }]
+        isEmptyContainer: [{ required: true, message: '请选择是否盛具回空!' }],
         //  priority: [  { required: true, message: '请选择优先级!'},],
       },
       // 新增时子表默认添加几行空数据
@@ -233,7 +233,7 @@ export default {
             orgFields: 'oms_goods_code,oms_goods_name,oms_goods_unit,mianjian_type',
             width: '150px',
             placeholder: this.$t('请输入') + ' ${title}',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           // {
           //   title: this.$t('供应商代码'),
@@ -251,7 +251,7 @@ export default {
             width: '180px',
             placeholder: this.$t('请输入') + ' ${title}',
             defaultValue: '',
-            disabled: true
+            disabled: true,
           },
           {
             title: this.$t('生产日期'),
@@ -260,7 +260,7 @@ export default {
             width: '150px',
             placeholder: this.$t('请输入') + ' ${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: this.$t('生产日期'),
@@ -268,7 +268,7 @@ export default {
             type: FormTypes.date,
             width: '150px',
             placeholder: this.$t('请输入') + ' ${title}',
-            defaultValue: ''
+            defaultValue: '',
             // validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
@@ -277,7 +277,7 @@ export default {
             type: FormTypes.input,
             width: '150px',
             placeholder: this.$t('请输入') + ' ${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('来料类型'),
@@ -287,7 +287,7 @@ export default {
             width: '200px',
             placeholder: '请选择${title}',
             defaultValue: 'lcj',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: this.$t('每箱数量'),
@@ -295,7 +295,7 @@ export default {
             type: FormTypes.input,
             width: '150px',
             placeholder: this.$t('请输入') + ' ${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           // {
           //   title: this.$t('每托数量'),
@@ -312,7 +312,7 @@ export default {
             width: '150px',
             placeholder: this.$t('请输入') + ' ${title}',
             defaultValue: '',
-            validateRules: [{ required: false, message: '${title}不能为空' }]
+            validateRules: [{ required: false, message: '${title}不能为空' }],
           },
           {
             title: this.$t('托数'),
@@ -321,7 +321,7 @@ export default {
             width: '150px',
             placeholder: this.$t('请输入') + ' ${title}',
             defaultValue: '',
-            validateRules: [{ required: false, message: '${title}不能为空' }]
+            validateRules: [{ required: false, message: '${title}不能为空' }],
           },
           {
             title: this.$t('物料单位'),
@@ -330,7 +330,7 @@ export default {
             width: '100px',
             placeholder: this.$t('请输入') + ' ${title}',
             defaultValue: '',
-            disabled: true
+            disabled: true,
           },
           // {
           //   title: this.$t('实际数量'),
@@ -348,7 +348,7 @@ export default {
             dictCode: 'is_mianjian',
             width: '100px',
             placeholder: '请选择${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('备注'),
@@ -356,7 +356,7 @@ export default {
             type: FormTypes.input,
             width: '100px',
             placeholder: this.$t('请输入') + ' ${title}',
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('是否退货'),
@@ -365,8 +365,8 @@ export default {
             dictCode: 'is_select',
             width: '100px',
             placeholder: '请选择${title}',
-            defaultValue: ''
-          }
+            defaultValue: '',
+          },
           // {
           //   title: this.$t('是否盛具回空'),
           //   key: 'isEmptyContainer',
@@ -376,42 +376,42 @@ export default {
           //   placeholder: '请选择${title}',
           //   defaultValue:'',
           // },
-        ]
+        ],
       },
       url: {
         add: '/jeeoms/omsBusiIm/add',
         edit: '/jeeoms/omsBusiIm/edit',
         busiImInfo: {
-          list: '/jeeoms/omsBusiIm/queryOmsBusiImInfoByMainId'
-        }
-      }
+          list: '/jeeoms/omsBusiIm/queryOmsBusiImInfoByMainId',
+        },
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
+      required: false,
     },
     status: {
       type: Number,
       default: 0,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
     },
     minioUploadAction() {
-      return window._CONFIG.domianURL + this.url.minioUpload
-    }
+      return window._CONFIG['domianURL'] + this.url.minioUpload
+    },
   },
-  watch: {
-		'$store.getters.authSql.supplyAuthSql'(newVal, oldVal) {
-			// 对数据执行操作
-			console.log(newVal, oldVal)
+  watch:{
+		'$store.getters.authSql.supplyAuthSql'(newVal,oldVal){
+			//对数据执行操作
+			console.log(newVal,oldVal)
 		}
 	},
   created() {},
@@ -423,7 +423,7 @@ export default {
       this.busiImInfoTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -434,11 +434,11 @@ export default {
         // this.param2 = {
         //   supply_no1 : " and supply_no = '" + this.model.suplyCode + "' "
         // }
-        const params = { id: this.model.imNo }
+        let params = { id: this.model.imNo }
         this.requestSubTableData(this.url.busiImInfo.list, params, this.busiImInfoTable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -457,11 +457,11 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
       return {
         ...main, // 展开
         omsOrderType: '06',
-        omsBusiImInfoList: allValues.tablesValue[0].values
+        omsBusiImInfoList: allValues.tablesValue[0].values,
       }
     },
     validateError(msg) {
@@ -474,7 +474,7 @@ export default {
     },
     goodsNoChange(suplyCode) {
       this.param2 = {
-        supply_no1: " and supply_no = '" + suplyCode + "' "
+        supply_no1: " and supply_no = '" + suplyCode + "' ",
       }
     },
     goodsChange(item) {
@@ -485,7 +485,7 @@ export default {
       //   this.goodsNoChange(row.suplyCode)
       // }
       this.model = Object.assign(this.model, row)
-    }
+    },
     // beforeUpload(file) {
     //   var fileType = file.type;
     //   if (fileType === 'image') {
@@ -513,7 +513,7 @@ export default {
     //     this.$message.error(`${info.file.response.message}`);
     //   }
     // },
-  }
+  },
 }
 </script>
 

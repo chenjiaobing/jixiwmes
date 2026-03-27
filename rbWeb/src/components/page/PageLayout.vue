@@ -27,7 +27,7 @@
         </div>
       </div>
     </page-header> -->
-    <!-- @change="callback" :activeKey="activeKey" -->
+     <!-- @change="callback" :activeKey="activeKey" -->
     <div class="content">
       <div :class="['page-header-index-wide']">
         <slot></slot>
@@ -37,10 +37,10 @@
 </template>
 
 <script>
-  import PageHeader from './PageHeader.vue'
+  import PageHeader from './PageHeader'
 
   export default {
-    name: 'LayoutContent',
+    name: "LayoutContent",
     components: {
       PageHeader
     },
@@ -84,7 +84,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .content {
     margin: 24px 24px 0;
 

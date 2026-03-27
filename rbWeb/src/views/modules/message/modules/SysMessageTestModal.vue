@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -80,8 +80,8 @@ export default {
       this.visible = false
     },
     handleOk() {
-      const httpurl = this.url.send
-      const method = 'post'
+      let httpurl = this.url.send
+      let method = 'post'
       this.sendParams.testData = this.testData
       this.sendParams.receiver = this.receiver
       this.sendParams.msgType = this.msgType

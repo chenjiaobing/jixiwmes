@@ -14,31 +14,32 @@
               <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="特殊库存">
-              <a-input placeholder="请输入特殊库存" v-model="queryParam.useType"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="单位">
-              <a-input placeholder="请输入单位" v-model="queryParam.unit"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="供应商代码">
-              <a-input placeholder="请输入供应商代码" v-model="queryParam.suplyCode"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="供应商名称">
-              <a-input placeholder="请输入供应商名称" v-model="queryParam.suplyName"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="仓库">
-              <a-input placeholder="请输入仓库" v-model="queryParam.whNo"></a-input>
-            </a-form-item>
-          </a-col>
+             <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="特殊库存">
+                <a-input placeholder="请输入特殊库存" v-model="queryParam.useType"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="单位">
+                <a-input placeholder="请输入单位" v-model="queryParam.unit"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="供应商代码">
+                <a-input placeholder="请输入供应商代码" v-model="queryParam.suplyCode"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="供应商名称">
+                <a-input placeholder="请输入供应商名称" v-model="queryParam.suplyName"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="仓库">
+                <a-input placeholder="请输入仓库" v-model="queryParam.whNo"></a-input>
+              </a-form-item>
+            </a-col>
+
 
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
@@ -57,7 +58,8 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button type="primary" icon="download" @click="handleExportXls('物料库存')">导出</a-button>
+       <a-button type="primary" icon="download" @click="handleExportXls('物料库存')">导出</a-button>
+
 
     </div>
 
@@ -71,7 +73,7 @@
       <a-table
         ref="table"
         size="middle"
-        headingCode="VLwMatnrList"
+            headingCode="VLwMatnrList"
         :scroll="{x:true}"
         bordered
         rowKey="id"
@@ -138,107 +140,107 @@
 
   export default {
     name: 'VLwMatnrList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       VLwMatnrModal
     },
     data () {
       return {
         disableMixinCreated: true,
-        isAddPoint: false,
+        isAddPoint:false,
         description: '物料库存管理页面',
         // 表头
         columns: [
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '物料编码',
-            align: 'center',
+            title:'物料编码',
+            align:"center",
             dataIndex: 'goodsNo'
           },
           {
-            title: '物料名称',
-            align: 'center',
+            title:'物料名称',
+            align:"center",
             dataIndex: 'goodsName'
           },
           {
-            title: '特殊库存',
-            align: 'center',
+            title:'特殊库存',
+            align:"center",
             dataIndex: 'useType'
           },
           {
-            title: '单位',
-            align: 'center',
+            title:'单位',
+            align:"center",
             dataIndex: 'unit'
           },
           {
-            title: '供应商代码',
-            align: 'center',
+            title:'供应商代码',
+            align:"center",
             dataIndex: 'suplyCode'
           },
           {
-            title: '供应商名称',
-            align: 'center',
+            title:'供应商名称',
+            align:"center",
             dataIndex: 'suplyName'
           },
           {
-            title: '仓库',
-            align: 'center',
+            title:'仓库',
+            align:"center",
             dataIndex: 'whNo'
           },
           {
-            title: '库存',
-            align: 'center',
+            title:'库存',
+            align:"center",
             dataIndex: 'stockNum'
           },
           {
-            title: '可用数量',
-            align: 'center',
+            title:'可用数量',
+            align:"center",
             dataIndex: 'useableNum'
           }
         ],
         url: {
-          list: '/busi/vLwMatnr/list',
-          delete: '/busi/vLwMatnr/delete',
-          deleteBatch: '/busi/vLwMatnr/deleteBatch',
-          exportXlsUrl: '/busi/vLwMatnr/exportXls',
-          importExcelUrl: 'busi/vLwMatnr/importExcel'
+          list: "/busi/vLwMatnr/list",
+          delete: "/busi/vLwMatnr/delete",
+          deleteBatch: "/busi/vLwMatnr/deleteBatch",
+          exportXlsUrl: "/busi/vLwMatnr/exportXls",
+          importExcelUrl: "busi/vLwMatnr/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'goodsNo', text: '物料编码' })
-        fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称' })
-        fieldList.push({ type: 'string', value: 'useType', text: '特殊库存' })
-        fieldList.push({ type: 'string', value: 'unit', text: '单位' })
-        fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码' })
-        fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称' })
-        fieldList.push({ type: 'string', value: 'whNo', text: '仓库' })
-        fieldList.push({ type: 'number', value: 'stockNum', text: '库存' })
-        fieldList.push({ type: 'number', value: 'useableNum', text: '可用数量' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'goodsNo',text:'物料编码'})
+        fieldList.push({type:'string',value:'goodsName',text:'物料名称'})
+        fieldList.push({type:'string',value:'useType',text:'特殊库存'})
+        fieldList.push({type:'string',value:'unit',text:'单位'})
+        fieldList.push({type:'string',value:'suplyCode',text:'供应商代码'})
+        fieldList.push({type:'string',value:'suplyName',text:'供应商名称'})
+        fieldList.push({type:'string',value:'whNo',text:'仓库'})
+        fieldList.push({type:'number',value:'stockNum',text:'库存'})
+        fieldList.push({type:'number',value:'useableNum',text:'可用数量'})
         this.superFieldList = fieldList
       }
     }

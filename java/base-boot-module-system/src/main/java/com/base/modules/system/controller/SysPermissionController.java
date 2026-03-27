@@ -78,7 +78,7 @@ public class SysPermissionController {
 			getTreeList(treeList, list, null);
 			result.setResult(treeList);
 			result.setSuccess(true);
-            log.info("======获取全部菜单数据=====耗时:" + (System.currentTimeMillis() - start) + "毫秒");
+            log.info("======获取全部菜单数据=====耗时:{}毫秒", System.currentTimeMillis() - start);
 		} catch (Exception e) {
 			log.error(e.getMessage(), e);
 		}
@@ -111,7 +111,7 @@ public class SysPermissionController {
 		} catch (Exception e) {
 			log.error(e.getMessage(), e);
 		}
-        log.info("======获取一级菜单数据=====耗时:" + (System.currentTimeMillis() - start) + "毫秒");
+        log.info("======获取一级菜单数据=====耗时:{}毫秒", System.currentTimeMillis() - start);
 		return result;
 	}
 
@@ -171,7 +171,7 @@ public class SysPermissionController {
 					listMap.put(pid, mapList);
 				}
 			}
-			return Result.ok(listMap);
+			return Result.ok(listMap.toString());
 		} catch (Exception e) {
 			log.error(e.getMessage(), e);
 			return Result.error("C042(01):批量查询子菜单失败:%s", e.getMessage());
@@ -439,7 +439,7 @@ public class SysPermissionController {
 			String lastPermissionIds = json.getString("lastpermissionIds");
 			this.sysRolePermissionService.saveRolePermission(roleId, permissionIds, lastPermissionIds);
 			result.success("保存成功！");
-			log.info("======角色授权成功=====耗时:" + (System.currentTimeMillis() - start) + "毫秒");
+            log.info("======角色授权成功=====耗时:{}毫秒", System.currentTimeMillis() - start);
 		} catch (Exception e) {
 			result.error500("C042(08):捕捉异常，保存角色授权,授权失败！");
 			log.error(e.getMessage(), e);
@@ -818,7 +818,7 @@ public class SysPermissionController {
 			String lastPermissionIds = json.getString("lastpermissionIds");
 			this.sysDepartPermissionService.saveDepartPermission(departId, permissionIds, lastPermissionIds);
 			result.success("保存成功！");
-			log.info("======部门授权成功=====耗时:" + (System.currentTimeMillis() - start) + "毫秒");
+            log.info("======部门授权成功=====耗时:{}毫秒", System.currentTimeMillis() - start);
 		} catch (Exception e) {
 			result.error500("C042(13):捕捉异常，保存部门授权，授权失败！");
 			log.error(e.getMessage(), e);

@@ -1,12 +1,12 @@
 package com.base.common.util;
 
-
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.CallableStatementCreator;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.SqlOutParameter;
 import org.springframework.jdbc.core.SqlParameter;
+import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.sql.CallableStatement;
@@ -18,27 +18,43 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @Package com.base.modules.basic.util
+ * 编码/序列生成工具类
+ * 调用数据库存储过程 F_NEXTVAL_C 获取自增序列
+ *
+ * @author base-boot
  * @date 2021/11/10 5:45 下午
- * @description
  */
+@Component
 public class GenerateCodeUtil {
 
+    private final JdbcTemplate jdbcTemplate;
 
+    /**
+     * 构造注入（Spring 推荐方式）
+     */
     @Autowired
-    private JdbcTemplate jdbcTemplate;
+    public GenerateCodeUtil(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
 
-
-
-
-    public int getTableSequence (String tableName,String key) {
+    /**
+     * 获取表序列（调用存储过程）
+     *
+     * @param tableName 表名
+     * @param key       序列键
+     * @return 序列值
+     */
+    public int getTableSequence(String tableName, String key) {
         List<SqlParameter> parameters = Arrays.asList(
-                new SqlParameter(Types.VARCHAR), new SqlParameter(Types.VARCHAR), new SqlOutParameter("f_sequence", Types.NUMERIC));
-        Map<String, Object> t = jdbcTemplate.call(new CallableStatementCreator() {
+                new SqlParameter(Types.VARCHAR),
+                new SqlParameter(Types.VARCHAR),
+                new SqlOutParameter("f_sequence", Types.NUMERIC)
+        );
+
+        Map<String, Object> result = jdbcTemplate.call(new CallableStatementCreator() {
             @NotNull
             @Override
             public CallableStatement createCallableStatement(@NotNull Connection con) throws SQLException {
-
                 CallableStatement callableStatement = con.prepareCall("{call F_NEXTVAL_C(?,?,?)}");
                 callableStatement.setString(1, tableName);
                 callableStatement.setString(2, key);
@@ -47,7 +63,7 @@ public class GenerateCodeUtil {
             }
         }, parameters);
 
-        return ((BigDecimal)t.get("f_sequence")).intValue();
-
+        BigDecimal sequence = (BigDecimal) result.get("f_sequence");
+        return sequence.intValue();
     }
 }

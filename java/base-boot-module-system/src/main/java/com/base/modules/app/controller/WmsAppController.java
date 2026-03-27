@@ -89,7 +89,7 @@ public class WmsAppController {
         if(mesAppFunctions==null){
             return Result.error("C004(04):未找到APP功能模块信息");
         }
-        return Result.ok(mesAppFunctions);
+        return Result.ok(mesAppFunctions.toString());
     }
 
 }

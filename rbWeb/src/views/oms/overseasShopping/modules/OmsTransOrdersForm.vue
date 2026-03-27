@@ -212,7 +212,7 @@
         </a-row>
       </a-form-model>
     </j-form-container>
-    <!-- 子表单区域 -->
+      <!-- 子表单区域 -->
     <a-tabs v-model="activeKey" @change="handleChangeTabs">
       <a-tab-pane tab="销售订单子表" :key="refKeys[0]" :forceRender="true">
         <j-editable-table
@@ -233,7 +233,7 @@
 <script>
 
   import { getAction } from '@/api/manage'
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
 
@@ -246,28 +246,28 @@
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 3 }
+          sm: { span: 3 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 20 }
+          sm: { span: 20 },
         },
-        model: {
+        model:{
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
         validatorRules: {
         },
-        refKeys: ['omsTransOrdersDetail'],
-        tableKeys: ['omsTransOrdersDetail'],
+        refKeys: ['omsTransOrdersDetail', ],
+        tableKeys:['omsTransOrdersDetail', ],
         activeKey: 'omsTransOrdersDetail',
         // oms_trans_orders_detail
         omsTransOrdersDetailTable: {
@@ -278,112 +278,112 @@
               title: '订单编号',
               key: 'omsOrderCode',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '物料编码',
               key: 'omsGoodsCode',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '物料名称',
               key: 'omsGoodsName',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '物料分类',
               key: 'omsGoodsType',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '下单数量',
               key: 'omsBuyorderNumber',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '计划需求数量',
               key: 'omsShipmentsNumber',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '退货数量',
               key: 'omsSalesreturnNumber',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '物料规格',
               key: 'omsGoodsSpecification',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '是否赠品',
               key: 'omsWhetherGift',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '物料包装',
               key: 'omsGoodsPackage',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '包装体积',
               key: 'omsPackageVolume',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '物料重量',
               key: 'omsGoodsWeight',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
-            }
+              defaultValue:'',
+            },
           ]
         },
         url: {
-          add: '/jeeoms/omsTransOrders/add',
-          edit: '/jeeoms/omsTransOrders/edit',
-          queryById: '/jeeoms/omsTransOrders/queryById',
+          add: "/jeeoms/omsTransOrders/add",
+          edit: "/jeeoms/omsTransOrders/edit",
+          queryById: "/jeeoms/omsTransOrders/queryById",
           omsTransOrdersDetail: {
             list: '/jeeoms/omsTransOrders/queryOmsTransOrdersDetailByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -391,18 +391,18 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-      addBefore() {
-        this.omsTransOrdersDetailTable.dataSource = []
+      addBefore(){
+        this.omsTransOrdersDetailTable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -411,13 +411,13 @@
         })
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.id }
+          let params = { id: this.model.id }
           this.requestSubTableData(this.url.omsTransOrdersDetail.list, params, this.omsTransOrdersDetailTable)
         }
       },
-      // 校验所有一对一子表表单
-      validateSubForm(allValues) {
-          return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+      validateSubForm(allValues){
+          return new Promise((resolve,reject)=>{
             Promise.all([
             ]).then(() => {
               resolve(allValues)
@@ -433,15 +433,15 @@
       },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
         return {
           ...main, // 展开
-          omsTransOrdersDetailList: allValues.tablesValue[0].values
+          omsTransOrdersDetailList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
-      }
+      },
 
     }
   }

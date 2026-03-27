@@ -4,7 +4,7 @@
     centered
     :title="$t(`${name}选择`)"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     @cancel="close"
@@ -31,8 +31,8 @@
             @pressEnter="searchQuery"
           />
           <!-- 按钮 -->
-          <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-          <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+          <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+          <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
           <a
             v-if="queryConfig.length>0"
             @click="showMoreQueryItems=!showMoreQueryItems"
@@ -66,7 +66,7 @@
         >
           <a-table size="middle" :rowKey="rowKey" bordered v-bind="selectedTable">
             <span slot="action" slot-scope="text, record, index">
-              <a @click="handleDeleteSelected(record, index)">{{ $t('删除') }}</a>
+              <a @click="handleDeleteSelected(record, index)">{{$t('删除')}}</a>
             </span>
           </a-table>
         </a-card>
@@ -168,8 +168,8 @@ export default {
             ...this.columns[0],
             width: this.columns[0].widthRight || this.columns[0].width
           },
-
-          { title: this.$t('操作'), dataIndex: 'action', align: 'center', fixed: 'right', width: 60, scopedSlots: { customRender: 'action' } }
+            
+          { title: this.$t('操作'), dataIndex: 'action', align: 'center', fixed:'right', width: 60, scopedSlots: { customRender: 'action' } }
         ],
         dataSource: []
       },
@@ -195,7 +195,7 @@ export default {
   computed: {
     // 表头
     innerColumns() {
-      const columns = cloneObject(this.columns)
+      let columns = cloneObject(this.columns)
       columns.forEach(column => {
         // 给所有的列加上过长裁剪
         if (this.ellipsisLength !== -1) {
@@ -227,19 +227,19 @@ export default {
       immediate: true,
       deep: true,
       handler(val) {
-        // update--begin--autor:scott-----date:20200927------for：选取职务名称出现全选 #1753-----
+        //update--begin--autor:scott-----date:20200927------for：选取职务名称出现全选 #1753-----
         if (this.innerValue) {
           this.innerValue.length = 0
         }
-        // update--end--autor:scott-----date:20200927------for：选取职务名称出现全选 #1753-----
+        //update--end--autor:scott-----date:20200927------for：选取职务名称出现全选 #1753-----
         this.selectedTable.dataSource = val.map(key => {
-          for (const data of this.dataSource) {
+          for (let data of this.dataSource) {
             if (data[this.rowKey] === key) {
               pushIfNotExist(this.innerValue, data[this.valueKey])
               return data
             }
           }
-          for (const data of this.selectedTable.dataSource) {
+          for (let data of this.selectedTable.dataSource) {
             if (data[this.rowKey] === key) {
               pushIfNotExist(this.innerValue, data[this.valueKey])
               return data
@@ -255,7 +255,7 @@ export default {
   methods: {
     /** 关闭弹窗 */
     close() {
-      this.$emit('update:open', false)
+      this.$emit('update:visible', false)
     },
 
     valueWatchHandler(val) {
@@ -274,9 +274,9 @@ export default {
       }
       // 判断options是否存在value，如果已存在数据就不再请求后台了
       let notExist = false
-      for (const val of value) {
+      for (let val of value) {
         let find = false
-        for (const option of this.options) {
+        for (let option of this.options) {
           if (val === option.value) {
             find = true
             break
@@ -310,7 +310,7 @@ export default {
 
     emitOptions(dataSource, callback) {
       dataSource.forEach(data => {
-        const key = data[this.valueKey]
+        let key = data[this.valueKey]
         this.dataSourceMap[key] = data
         pushIfNotExist(this.options, { label: data[this.displayKey || this.valueKey], value: key }, 'value')
         typeof callback === 'function' ? callback(data) : ''
@@ -320,31 +320,31 @@ export default {
 
     /** 完成选择 */
     handleOk() {
-      const value = this.selectedTable.dataSource.map(data => data[this.valueKey])
+      let value = this.selectedTable.dataSource.map(data => data[this.valueKey])
       this.$emit('input', value)
       this.close()
     },
     /** 删除已选择的 */
     handleDeleteSelected(record, index) {
       this.selectedRowKeys.splice(this.selectedRowKeys.indexOf(record[this.rowKey]), 1)
-      // update--begin--autor:wangshuai-----date:20200722------for：JSelectBizComponent组件切换页数值问题------
+      //update--begin--autor:wangshuai-----date:20200722------for：JSelectBizComponent组件切换页数值问题------
       this.selectedTable.dataSource.splice(this.selectedTable.dataSource.indexOf(record), 1)
       this.innerValue.splice(this.innerValue.indexOf(record[this.valueKey]), 1)
       console.log('this.selectedRowKeys:', this.selectedRowKeys)
       console.log('this.selectedTable.dataSource:', this.selectedTable.dataSource)
-      // update--begin--autor:wangshuai-----date:20200722------for：JSelectBizComponent组件切换页数值问题------
+      //update--begin--autor:wangshuai-----date:20200722------for：JSelectBizComponent组件切换页数值问题------
     },
 
     customRowFn(record) {
       return {
         on: {
           click: () => {
-            const key = record[this.rowKey]
+            let key = record[this.rowKey]
             if (!this.multiple) {
               this.selectedRowKeys = [key]
               this.selectedTable.dataSource = [record]
             } else {
-              const index = this.selectedRowKeys.indexOf(key)
+              let index = this.selectedRowKeys.indexOf(key)
               if (index === -1) {
                 this.selectedRowKeys.push(key)
                 this.selectedTable.dataSource.push(record)
@@ -359,7 +359,7 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .full-form-item {
   display: flex;
   margin-right: 0;

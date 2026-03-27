@@ -26,8 +26,8 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span class="table-page-search-submitButtons table-operator">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset">{{$t('重置')}}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 <span>{{ toggleSearchStatus ? $t('收起') : $t('展开') }}</span>
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -41,9 +41,9 @@
 
     <!-- 操作按钮区域 begin -->
     <div class="table-operator">
-      <a-button type="primary" icon="plus" @click="handleAdd">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls1('供应商签约仓位表')">{{ $t('导出主表') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls1('供应商签约仓位详细表')">{{ $t('导出附表') }}</a-button>
+      <a-button type="primary" icon="plus" @click="handleAdd">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls1('供应商签约仓位表')">{{$t('导出主表')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls1('供应商签约仓位详细表')">{{$t('导出附表')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -52,7 +52,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入主表') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入主表')}}</a-button>
       </a-upload>
       <a-upload
         name="file"
@@ -62,7 +62,7 @@
         :action="importExcelUrl1"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入附表') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入附表')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
@@ -74,11 +74,11 @@
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            <span>{{ $t('删除') }}</span>
+            <span>{{$t('删除')}}</span>
           </a-menu-item>
         </a-menu>
         <a-button>
-          <span>{{ $t('批量操作') }}</span>
+          <span>{{$t('批量操作')}}</span>
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -89,15 +89,14 @@
     <div>
       <a-alert type="info" showIcon style="margin-bottom: 16px;">
         <template slot="message">
-          <span>{{ $t('已选择') }}</span>
+          <span>{{$t('已选择')}}</span>
           <a style="font-weight: 600;padding: 0 4px;">{{ selectedRowKeys.length }}</a>
-          <span>{{ $t('项') }}</span>
-          <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+          <span>{{$t('项')}}</span>
+          <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
         </template>
       </a-alert>
 
-      <e-table
-        headingCode="BaseSupBinList"
+      <e-table headingCode="BaseSupBinList"
         ref="table"
         size="middle"
         bordered
@@ -129,13 +128,13 @@
 
         <template slot="imgSlot" slot-scope="text">
           <div style="font-size: 12px;font-style: italic;">
-            <span v-if="!text">{{ $t('无图片') }}</span>
+            <span v-if="!text">{{$t('无图片')}}</span>
             <img v-else :src="getImgView(text)" alt style="max-width:80px;height:25px;" />
           </div>
         </template>
 
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             ghost
@@ -144,12 +143,12 @@
             size="small"
             @click="downloadFile(text)"
           >
-            <span>{{ $t('下载') }}</span>
+            <span>{{$t('下载')}}</span>
           </a-button>
         </template>
 
         <template slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">
@@ -163,10 +162,10 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+            <a>{{$t('删除')}}</a>
           </a-popconfirm>
         </template>
       </e-table>
@@ -233,7 +232,7 @@ export default {
           align: 'center',
           fixed: 'right',
           scopedSlots: { customRender: 'action' }
-        }
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -259,18 +258,18 @@ export default {
   },
   computed: {
     importExcelUrl1() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl1
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl1
     },
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     }
   },
   methods: {
-    handleExportXls1(type) {
-      if (type == '供应商签约仓位表') {
+    handleExportXls1(type){
+      if(type == '供应商签约仓位表'){
         this.url.exportXlsUrl = '/base/baseSupBin/exportXls'
         this.handleExportXls(type)
-      } else if (type == '供应商签约仓位详细表') {
+      }else if(type == '供应商签约仓位详细表'){
         this.url.exportXlsUrl = '/base/baseSupBin/exportXls1'
         this.handleExportXls(type)
       }
@@ -284,7 +283,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({
         type: 'popup',
         value: 'supplyNo',
@@ -299,6 +298,6 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

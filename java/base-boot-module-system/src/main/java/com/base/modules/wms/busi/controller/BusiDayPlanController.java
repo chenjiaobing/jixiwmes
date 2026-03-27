@@ -15,7 +15,6 @@ import com.base.common.system.query.QueryGenerator;
 import com.base.common.util.DateUtils;
 import com.base.common.util.RedisUtil;
 import com.base.common.util.StringUtil;
-import com.base.modules.wms.busi.entity.BusiOm;
 import com.base.modules.wms.busi.entity.BusiStock;
 import com.base.modules.wms.busi.service.*;
 import com.base.modules.wms.busi.webapi.service.IBusiStockWvService;
@@ -177,7 +176,7 @@ public class BusiDayPlanController extends BaseController<BusiDayPlan, IBusiDayP
 	 @GetMapping(value = "/getStatusTotal")
 	 @PermissionData(pageComponent="wms/busi/BusiDayPlanList")
 	 public Result<?> getStatusTotal() {
-		 String auth = QueryGenerator.installAuthJdbc(BusiOm.class);
+		 String auth = QueryGenerator.installAuthJdbc();
 		 System.out.println("auth***"+auth);
 		 Map<String,String> map = busiDayPlanService.getStatusTotal(auth);
 		 if (map == null) {
@@ -200,7 +199,7 @@ public class BusiDayPlanController extends BaseController<BusiDayPlan, IBusiDayP
 	@ApiOperation(value="日计划-统计", notes="日计划-统计")
 	@GetMapping(value = "/getStatusTotal2")
 	public Result<?> getStatusTotal2() {
-		String auth = QueryGenerator.installAuthJdbc(BusiOm.class);
+		String auth = QueryGenerator.installAuthJdbc();
 		System.out.println("auth***"+auth);
 		Map<String,String> map = busiDayPlanService.getStatusTotal2(auth);
 		if (map == null) {

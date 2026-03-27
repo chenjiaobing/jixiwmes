@@ -1,41 +1,41 @@
 <template>
   <div class="back" v-if="PROJECT_TYPE == 'BDT' || PROJECT_TYPE == 'MG'">
-    <RouteView />
+    <route-view></route-view>
   </div>
   <div id="userLayout" :class="['user-layout-wrapper', device]" v-else>
     <div class="container" :style="setBgColor()">
-      <RouteView />
+      <route-view></route-view>
     </div>
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue'
-import RouteView from './RouteView.vue'
-import useAppStore from '@/stores/app'
+<script>
+  import RouteView from "@/components/layouts/RouteView"
+  import { mixinDevice } from '@/utils/mixin.js'
 
-const appStore = useAppStore()
-
-// 获取设备类型
-const device = computed(() => appStore.device)
-
-// 设置背景颜色
-const setBgColor = () => {
-  return { background: '#f0f2f5 url(' + appStore.logoImg + ') no-repeat 50%' }
-}
-
-// 组件挂载时添加类名
-onMounted(() => {
-  document.body.classList.add('userLayout')
-})
-
-// 组件卸载时移除类名
-onUnmounted(() => {
-  document.body.classList.remove('userLayout')
-})
+  export default {
+    name: "UserLayout",
+    components: { RouteView },
+    mixins: [mixinDevice],
+    data () {
+      return {}
+    },
+    mounted () {
+      document.body.classList.add('userLayout')
+    },
+    beforeDestroy () {
+      document.body.classList.remove('userLayout')
+    },
+    methods: {
+        setBgColor () {
+          // return {background:"#f0f2f5 url('../../') no-repeat 50%"}
+          return {background:'#f0f2f5 url('+this.$store.getters.loginLogoImg+') no-repeat 50%'}
+        },
+      }
+    }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .back{
   width: 100%;
   height: 100%;
@@ -50,6 +50,9 @@ onUnmounted(() => {
           overflow: hidden;
         }
 }
+
+
+
 
   #userLayout.user-layout-wrapper {
     height: 100%;

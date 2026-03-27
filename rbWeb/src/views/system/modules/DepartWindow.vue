@@ -1,7 +1,7 @@
 <template>
   <a-modal
     :width="modalWidth"
-    :open="visible"
+    :visible="visible"
     :title="$t('部门搜索')"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
@@ -46,7 +46,7 @@ export default {
   data() {
     return {
       checkedKeys: [], // 存储选中的部门id
-      expandedKeysss: [], // 展开的节点
+      expandedKeysss: [], //展开的节点
       userId: '', // 存储用户id
       model: {}, // 存储SysUserDepartsVO表
       userDepartModel: { userId: '', departIdList: [] }, // 存储用户id一对多部门信息的对象
@@ -83,7 +83,7 @@ export default {
       this.form.resetFields()
       this.visible = true
       this.model = Object.assign({}, record)
-      const filedsVal = pick(this.model, 'id', 'userId', 'departIdList')
+      let filedsVal = pick(this.model, 'id', 'userId', 'departIdList')
       this.$nextTick(() => {
         this.form.setFieldsValue(filedsVal)
       })
@@ -104,7 +104,7 @@ export default {
             getAction(this.url.userId)
               .then(res => {
                 if (res.success) {
-                  const formData = { userId: res.result, departIdList: this.departList }
+                  let formData = { userId: res.result, departIdList: this.departList }
                   console.log(formData)
                   that.$emit('ok', formData)
                 }
@@ -115,7 +115,7 @@ export default {
                 that.close()
               })
           } else {
-            const formData = { userId: this.userId, departIdList: this.departList }
+            let formData = { userId: this.userId, departIdList: this.departList }
             console.log(formData)
             that.departList = []
             that.$emit('ok', formData)
@@ -133,10 +133,10 @@ export default {
     onCheck(checkedKeys, info) {
       this.departList = []
       this.checkedKeys = checkedKeys.checked
-      const checkedNodes = info.checkedNodes
+      let checkedNodes = info.checkedNodes
       for (let i = 0; i < checkedNodes.length; i++) {
-        const de = checkedNodes[i].data.props
-        const depart = { key: '', value: '', title: '' }
+        let de = checkedNodes[i].data.props
+        let depart = { key: '', value: '', title: '' }
         depart.key = de.value
         depart.value = de.value
         depart.title = de.title
@@ -149,8 +149,8 @@ export default {
         if (res.success) {
           this.departTree = res.result
           if (this.checkedKeys && this.checkedKeys.length > 0) {
-            const treekey = []
-            const arr = res.result
+            let treekey = []
+            let arr = res.result
             if (arr && arr.length > 0) {
               arr.forEach(item => {
                 treekey.push(item.key)
@@ -158,7 +158,7 @@ export default {
                     item.children.forEach(item1 => {
                       treekey.push(item1.key);
                     })
-                  } */
+                  }*/
               })
               this.expandedKeysss = treekey
             }
@@ -174,7 +174,7 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .ant-table-tbody .ant-table-row td {
   padding-top: 10px;
   padding-bottom: 10px;

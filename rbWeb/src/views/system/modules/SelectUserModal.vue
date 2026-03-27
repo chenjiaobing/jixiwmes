@@ -4,7 +4,7 @@
       centered
       :title="title"
       :width="1000"
-      v-model:open="open"
+      :visible="visible"
       @ok="handleOk"
       @cancel="handleCancel"
       :cancelText="$t('关闭')"
@@ -20,13 +20,13 @@
             </a-col>
             <a-col :span="8">
               <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-                <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+                <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
                 <a-button
                   type="primary"
                   @click="searchReset"
                   icon="reload"
                   style="margin-left: 8px"
-                >{{ $t('重置') }}</a-button>
+                >{{$t('重置')}}</a-button>
               </span>
             </a-col>
           </a-row>
@@ -62,7 +62,7 @@ export default {
     return {
       title: this.$t('添加已有用户'),
       names: [],
-      open: false,
+      visible: false,
       placement: 'right',
       description: '',
       // 查询条件
@@ -129,7 +129,7 @@ export default {
           scopedSlots: { customRender: 'action' }
         }
       ],
-      // 数据集
+      //数据集
       dataSource1: [],
       dataSource2: [],
       // 分页参数
@@ -168,23 +168,23 @@ export default {
       this.loadData(1)
     },
     handleCancel() {
-      this.open = false
+      this.visible = false
     },
     handleOk() {
       this.dataSource2 = this.selectedRowKeys
       console.log('data:' + this.dataSource2)
       this.$emit('selectFinished', this.dataSource2)
-      this.open = false
+      this.visible = false
     },
     add() {
-      this.open = true
+      this.visible = true
     },
     loadData(arg) {
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       getAction(this.url.list, params).then(res => {
         if (res.success) {
           this.dataSource1 = res.result.records
@@ -193,22 +193,22 @@ export default {
       })
     },
     getQueryParams() {
-      const param = Object.assign({}, this.queryParam, this.isorter)
+      var param = Object.assign({}, this.queryParam, this.isorter)
       param.field = this.getQueryField()
       param.pageNo = this.ipagination.current
       param.pageSize = this.ipagination.pageSize
       return filterObj(param)
     },
     getQueryField() {
-      // TODO 字段权限控制
+      //TODO 字段权限控制
     },
     onSelectAll(selected, selectedRows, changeRows) {
       if (selected === true) {
-        for (let a = 0; a < changeRows.length; a++) {
+        for (var a = 0; a < changeRows.length; a++) {
           this.dataSource2.push(changeRows[a])
         }
       } else {
-        for (let b = 0; b < changeRows.length; b++) {
+        for (var b = 0; b < changeRows.length; b++) {
           this.dataSource2.splice(this.dataSource2.indexOf(changeRows[b]), 1)
         }
       }
@@ -218,8 +218,8 @@ export default {
       if (selected === true) {
         this.dataSource2.push(record)
       } else {
-        const index = this.dataSource2.indexOf(record)
-        // console.log();
+        var index = this.dataSource2.indexOf(record)
+        //console.log();
         if (index >= 0) {
           this.dataSource2.splice(this.dataSource2.indexOf(record), 1)
         }
@@ -237,12 +237,12 @@ export default {
       this.dataSource2.splice(this.dataSource2.indexOf(record), 1)
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
+      //分页、排序、筛选变化时触发
       console.log(sorter)
-      // TODO 筛选
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       this.loadData()
@@ -250,7 +250,7 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .ant-card-body .table-operator {
   margin-bottom: 18px;
 }

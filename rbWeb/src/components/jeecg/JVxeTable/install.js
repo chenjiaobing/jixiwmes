@@ -43,16 +43,16 @@ installAllCell(VXETable)
 // 比如点击了某个组件的弹出层面板之后，此时被激活单元格不应该被自动关闭，通过返回 false 可以阻止默认的行为。
 VXETable.interceptor.add('event.clearActived', function (params, event, target) {
   // 获取组件增强
-  const col = params.column.own
+  let col = params.column.own
   const interceptor = getEnhancedMixins(col.$type, 'interceptor')
   // 执行增强
-  const flag = interceptor['event.clearActived'].apply(this, arguments)
+  let flag = interceptor['event.clearActived'].apply(this, arguments)
   if (flag === false) {
     return false
   }
 
-  const path = getEventPath(event)
-  for (const p of path) {
+  let path = getEventPath(event)
+  for (let p of path) {
     let className = p.className || ''
     className = typeof className === 'string' ? className : className.toString()
 
@@ -67,7 +67,7 @@ VXETable.interceptor.add('event.clearActived', function (params, event, target) 
       return false
     }
     // 执行增强
-    const flag = interceptor['event.clearActived.className'].apply(this, [className, ...arguments])
+    let flag = interceptor['event.clearActived.className'].apply(this, [className, ...arguments])
     if (flag === false) {
       return false
     }
@@ -81,7 +81,7 @@ VXETable.interceptor.add('event.clearActived', function (params, event, target) 
  * @param span 显示组件，可空，默认为 JVxeNormalCell 组件
  */
 export function mapCell(type, cell, span) {
-  const cells = { [type]: cell }
+  let cells = {[type]: cell}
   if (span) {
     cells[type + ':span'] = span
   }
@@ -96,7 +96,7 @@ export function mapCell(type, cell, span) {
  * @param span 显示组件，可空，默认为 JVxeNormalCell 组件
  */
 export function installCell(type, cell, span) {
-  const exclude = [JVXETypes.rowNumber, JVXETypes.rowCheckbox, JVXETypes.rowRadio, JVXETypes.rowExpand, JVXETypes.rowDragSort]
+  let exclude = [JVXETypes.rowNumber, JVXETypes.rowCheckbox, JVXETypes.rowRadio, JVXETypes.rowExpand, JVXETypes.rowDragSort]
   if (exclude.includes(type)) {
     throw new Error(`【installCell】不能使用"${type}"作为组件的type，因为这是关键字。`)
   }

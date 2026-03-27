@@ -191,7 +191,7 @@
 				let secondsLen=disabledAfter?((year*1<curYear||month*1<curMonth||day*1<curDay||hour*1<curHour||minute*1<curMinute)?60:curSecond+1):60;
 				for(let month=1;month<=monthsLen;month++){
 					months.push(this.formatNum(month));
-				};
+				}
 				for(let day=1;day<=daysLen;day++){
 					days.push(this.formatNum(day));
 				}

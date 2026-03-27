@@ -671,7 +671,7 @@ public class BusiImController {
     @PermissionData(pageComponent = "wms/busi/BusiImList")
     public Result<?> getStatusTotal(@RequestParam(name = "shPlace", required = false) String shPlace,
                                     @RequestParam(name = "orderType", required = false) String orderType) {
-        String auth = QueryGenerator.installAuthJdbc(BusiOm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***" + auth);
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
 

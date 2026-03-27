@@ -56,7 +56,7 @@ public class SysFillRuleController extends BaseController<SysFillRule, ISysFillR
         QueryWrapper<SysFillRule> queryWrapper = QueryGenerator.initQueryWrapper(sysFillRule, req.getParameterMap());
         Page<SysFillRule> page = new Page<>(pageNo, pageSize);
         IPage<SysFillRule> pageList = sysFillRuleService.page(page, queryWrapper);
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
     /**
@@ -68,7 +68,7 @@ public class SysFillRuleController extends BaseController<SysFillRule, ISysFillR
     @GetMapping(value = "/testFillRule")
     public Result testFillRule(@RequestParam("ruleCode") String ruleCode) {
         Object result = FillRuleUtil.executeRule(ruleCode, new JSONObject());
-        return Result.ok(result);
+        return Result.ok((String) result);
     }
 
     /**
@@ -138,7 +138,7 @@ public class SysFillRuleController extends BaseController<SysFillRule, ISysFillR
     @GetMapping(value = "/queryById")
     public Result<?> queryById(@RequestParam(name = "id", required = true) String id) {
         SysFillRule sysFillRule = sysFillRuleService.getById(id);
-        return Result.ok(sysFillRule);
+        return Result.ok(String.valueOf(sysFillRule));
     }
 
     /**
@@ -174,7 +174,7 @@ public class SysFillRuleController extends BaseController<SysFillRule, ISysFillR
     @PutMapping("/executeRuleByCode/{ruleCode}")
     public Result executeByRuleCode(@PathVariable("ruleCode") String ruleCode, @RequestBody JSONObject formData) {
         Object result = FillRuleUtil.executeRule(ruleCode, formData);
-        return Result.ok(result);
+        return Result.ok((String) result);
     }
 
 
@@ -207,7 +207,7 @@ public class SysFillRuleController extends BaseController<SysFillRule, ISysFillR
             obj.put("result", result);
             results.add(obj);
         }
-        return Result.ok(results);
+        return Result.ok(String.valueOf(results));
     }
 
 }

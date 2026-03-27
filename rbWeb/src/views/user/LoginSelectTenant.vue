@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="450"
-    :open="visible"
+    :visible="visible"
     :closable="false"
     :maskClosable="false">
 
@@ -16,7 +16,7 @@
           <template slot="title">
             <span>您有多个租户，请选择登录租户</span>
           </template>
-          <a-avatar style="backgroundColor:#87d068" icon="gold" />
+        <a-avatar style="backgroundColor:#87d068" icon="gold" />
         </a-tooltip>
 
         <a-select @change="handleTenantChange" :class="{'valid-error':validate_status1=='error'}" placeholder="请选择登录租户" style="margin-left:10px;width: 80%">
@@ -26,6 +26,7 @@
           </a-select-option>
         </a-select>
       </a-form-item>
+
 
       <a-form-item v-if="isMultiDepart" :labelCol="{span:4}" :wrapperCol="{span:20}" style="margin-bottom:10px" :validate-status="validate_status2">
         <a-tooltip placement="topLeft" >
@@ -47,174 +48,161 @@
   </a-modal>
 </template>
 
-<script setup>
-import { ref, computed } from 'vue'
-import { getAction, putAction } from '@/api/manage'
-import { USER_INFO } from '@/store/mutation-types'
-import { useUserStore } from '@/stores/user'
-import { notification } from 'ant-design-vue'
+<script>
 
-// 状态管理
-const userStore = useUserStore()
+  import Vue from 'vue'
+  import { getAction,putAction } from '@/api/manage'
+  import { USER_INFO } from "@/store/mutation-types"
+  import store from './Login'
 
-// 定义事件
-const emit = defineEmits(['success'])
+  export default {
+    name: 'LoginSelectTenant',
+    data(){
+      return {
+        visible: false,
+        isMultiDepart:false,
+        departList:[],
 
-// 响应式数据
-const visible = ref(false)
-const isMultiDepart = ref(false)
-const departList = ref([])
-const isMultiTenant = ref(false)
-const tenantList = ref([])
-const username = ref('')
-const orgCode = ref('')
-const tenant_id = ref('')
-const validate_status1 = ref('')
-const validate_status2 = ref('')
+        isMultiTenant:false,
+        tenantList:[],
 
-// 计算属性
-const title = computed(() => {
-  if (isMultiDepart.value && isMultiTenant.value) {
-    return '请选择租户和部门'
-  } else if (isMultiDepart.value && !isMultiTenant.value) {
-    return '请选择部门'
-  } else if (!isMultiDepart.value && isMultiTenant.value) {
-    return '请选择租户'
-  }
-})
+        username:'',
+        orgCode:'',
+        tenant_id:'',
 
-// 清除数据
-const clear = () => {
-  departList.value = []
-  tenantList.value = []
-  visible.value = false
-  validate_status1.value = ''
-  validate_status2.value = ''
-}
-
-// 处理部门
-const bizDepart = (loginResult) => {
-  const multi_depart = loginResult.multi_depart
-  // 0:无部门 1:一个部门 2:多个部门
-  if (multi_depart === 0) {
-    notification.warn({
-      message: '提示',
-      description: '您尚未归属部门,请确认账号信息',
-      duration: 3
-    })
-    isMultiDepart.value = false
-  } else if (multi_depart === 2) {
-    visible.value = true
-    isMultiDepart.value = true
-    departList.value = loginResult.departs
-  } else {
-    isMultiDepart.value = false
-  }
-}
-
-// 处理租户
-const bizTenant = (ids) => {
-  if (!ids || ids.length === 0) {
-    isMultiTenant.value = false
-  } else if (ids.indexOf(',') < 0) {
-    tenant_id.value = ids
-    isMultiTenant.value = false
-  } else {
-    visible.value = true
-    isMultiTenant.value = true
-    getAction('/sys/tenant/queryList', { ids }).then(res => {
-      tenantList.value = res.result
-    })
-  }
-}
-
-// 显示选择框
-const show = (loginResult) => {
-  clear()
-  bizDepart(loginResult)
-
-  // 使用localStorage替代Vue.ls
-  const user = JSON.parse(localStorage.getItem(USER_INFO))
-  username.value = user.username
-  const ids = user.relTenantIds
-  bizTenant(ids)
-
-  if (visible.value === false) {
-    userStore.saveTenant(tenant_id.value)
-    emit('success')
-  }
-}
-
-// 请求失败处理
-const requestFailed = (err) => {
-  notification.error({
-    message: '登录失败',
-    description: ((err.response || {}).data || {}).message || err.message || '请求出现错误，请稍后再试',
-    duration: 4
-  })
-}
-
-// 部门选择处理
-const departResolve = () => {
-  return new Promise((resolve, reject) => {
-    if (isMultiDepart.value === false) {
-      resolve()
-    } else {
-      const obj = {
-        orgCode: orgCode.value,
-        username: username.value
+        validate_status1: "",
+        validate_status2: "",
       }
-      putAction('/sys/selectDepart', obj).then(res => {
-        if (res.success) {
-          const userInfo = res.result.userInfo
-          // 使用localStorage替代Vue.ls
-          localStorage.setItem(USER_INFO, JSON.stringify(userInfo))
-          userStore.info = userInfo
-          resolve()
-        } else {
-          requestFailed(res)
-          userStore.Logout()
-          reject()
+    },
+    computed:{
+      title(){
+        if(this.isMultiDepart && this.isMultiTenant){
+          return '请选择租户和部门'
+        }else if(this.isMultiDepart && !this.isMultiTenant){
+          return '请选择部门'
+        }else if(!this.isMultiDepart && this.isMultiTenant){
+          return '请选择租户'
         }
-      })
+      }
+    },
+    methods:{
+      clear(){
+        this.departList = []
+        this.tenantList = []
+        this.visible=false
+        this.validate_status1=''
+        this.validate_status2=''
+      },
+      bizDepart(loginResult){
+        let multi_depart = loginResult.multi_depart
+        //0:无部门 1:一个部门 2:多个部门
+        if(multi_depart==0){
+          this.$notification.warn({
+            message: '提示',
+            description: `您尚未归属部门,请确认账号信息`,
+            duration:3
+          });
+          this.isMultiDepart = false
+        }else if(multi_depart==2){
+          this.visible=true
+          this.isMultiDepart = true
+          this.departList = loginResult.departs
+        }else {
+          this.isMultiDepart = false
+        }
+      },
+      bizTenant(ids){
+        if(!ids || ids.length==0){
+          this.isMultiTenant = false
+        } else if(ids.indexOf(',')<0){
+          this.tenant_id = ids;
+          this.isMultiTenant = false
+        }else{
+          this.visible = true
+          this.isMultiTenant = true
+          getAction('/sys/tenant/queryList', {ids: ids}).then(res=>{
+            this.tenantList = res.result
+          })
+        }
+      },
+      show(loginResult){
+        this.clear();
+        this.bizDepart(loginResult);
+
+        let user = Vue.ls.get(USER_INFO)
+        this.username = user.username
+        let ids = user.relTenantIds
+        this.bizTenant(ids);
+
+        if(this.visible===false){
+          this.$store.dispatch('saveTenant', this.tenant_id);
+          this.$emit('success')
+        }
+
+      },
+      requestFailed (err) {
+        this.$notification[ 'error' ]({
+          message: '登录失败',
+          description: ((err.response || {}).data || {}).message || err.message || "请求出现错误，请稍后再试",
+          duration: 4,
+        });
+        this.loginBtn = false;
+      },
+      departResolve(){
+        return new Promise((resolve, reject)=>{
+          if(this.isMultiDepart===false){
+            resolve();
+          }else{
+            let obj = {
+              orgCode:this.orgCode,
+              username:this.username
+            }
+            putAction("/sys/selectDepart",obj).then(res=>{
+              if(res.success){
+                const userInfo = res.result.userInfo;
+                Vue.ls.set(USER_INFO, userInfo, 7 * 24 * 60 * 60 * 1000);
+                this.$store.commit('SET_INFO', userInfo);
+                //console.log("---切换组织机构---userInfo-------",store.getters.userInfo.orgCode);
+                resolve();
+              }else{
+                this.requestFailed(res)
+                this.$store.dispatch('Logout');
+                reject();
+              }
+            })
+          }
+        })
+      },
+      selectOk(){
+        if(this.isMultiTenant && !this.tenant_id){
+          this.validate_status1='error'
+          return false
+        }
+        if(this.isMultiDepart && !this.orgCode){
+          this.validate_status2='error'
+          return false
+        }
+        this.departResolve().then(()=>{
+          this.$store.dispatch('saveTenant', this.tenant_id);
+          if(this.isMultiTenant){
+            this.$emit('success')
+          }else{
+            this.$emit('success')
+          }
+        }).catch(()=>{
+          console.log('登录选择出问题')
+        })
+      },
+      handleTenantChange(e){
+        this.validate_status1 = ''
+        this.tenant_id = e
+      },
+      handleDepartChange(e){
+        this.validate_status2 = ''
+        this.orgCode = e
+      }
     }
-  })
-}
-
-// 确认选择
-const selectOk = () => {
-  if (isMultiTenant.value && !tenant_id.value) {
-    validate_status1.value = 'error'
-    return false
   }
-  if (isMultiDepart.value && !orgCode.value) {
-    validate_status2.value = 'error'
-    return false
-  }
-  departResolve().then(() => {
-    userStore.saveTenant(tenant_id.value)
-    emit('success')
-  }).catch(() => {
-    console.log('登录选择出问题')
-  })
-}
-
-// 租户变化处理
-const handleTenantChange = (e) => {
-  validate_status1.value = ''
-  tenant_id.value = e
-}
-
-// 部门变化处理
-const handleDepartChange = (e) => {
-  validate_status2.value = ''
-  orgCode.value = e
-}
-
-// 导出方法，供父组件调用
-defineExpose({
-  show
-})
 </script>
 
 <style>

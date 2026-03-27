@@ -11,18 +11,18 @@
       <a-col>
         <!-- 操作按钮 -->
         <div v-if="actionButton" class="action-button">
-          <a-button type="primary" icon="plus" @click="handleClickAdd" :disabled="disabled">{{ $t('新增') }}</a-button>
+          <a-button type="primary" icon="plus" @click="handleClickAdd" :disabled="disabled">{{$t('新增')}}</a-button>
           <span class="gap"></span>
           <template v-if="selectedRowIds.length>0">
             <!-- 确定要删除这 ${selectedRowIds.length} 项吗? -->
             <a-popconfirm
               :title="$t('确定要删除这') +` ${selectedRowIds.length} `+ $t('项吗?')"
               @confirm="handleConfirmDelete">
-              <a-button type="primary" icon="minus" :disabled="disabled">{{ $t('删除') }}</a-button>
+              <a-button type="primary" icon="minus" :disabled="disabled">{{$t('删除')}}</a-button>
               <span class="gap"></span>
             </a-popconfirm>
             <template v-if="showClearSelectButton">
-              <a-button icon="delete" @click="handleClickClearSelection">{{ $t('清空选择') }}</a-button>
+              <a-button icon="delete" @click="handleClickClearSelection">{{$t('清空选择')}}</a-button>
               <span class="gap"></span>
             </template>
           </template>
@@ -70,13 +70,14 @@
 
       <div class="scroll-view" ref="scrollView" :style="{'max-height':maxHeight+'px'}">
 
+
         <!-- 渲染主体 body -->
         <div :id="`${caseId}tbody`" class="tbody" :style="tbodyStyle">
           <!-- 扩展高度 -->
           <div class="tr-expand" :style="`height:${getExpandHeight}px; z-index:${loading?'11':'9'};`"></div>
           <!-- 无数据时显示 -->
           <div v-if="rows.length===0" class="tr-nodata">
-            <span>{{ $t('暂无数据') }}</span>
+            <span>{{$t('暂无数据')}}</span>
           </div>
           <!-- v-model="rows"-->
           <draggable
@@ -91,9 +92,9 @@
               <!-- tr 只加载可见的和预加载的总共十条数据 -->
               <div
                 v-if="
-                  rowIndex >= parseInt(`${(scrollTop-rowHeight) / rowHeight}`) &&
-                    (parseInt(`${scrollTop / rowHeight}`) + 9) > rowIndex
-                "
+                rowIndex >= parseInt(`${(scrollTop-rowHeight) / rowHeight}`) &&
+                  (parseInt(`${scrollTop / rowHeight}`) + 9) > rowIndex
+              "
                 :id="`${caseId}tbody-tr-${rowIndex}`"
                 :data-idx="rowIndex"
                 class="tr"
@@ -319,7 +320,7 @@
 
                     <!-- update-begin-author:taoyan date:0827 for：popup -->
                     <template v-else-if="col.type === formTypes.popup">
-
+                      
                       <a-tooltip v-bind="buildTooltipProps(row, col, id)">
                         <j-popup
                           v-if="isEditRow(row, col)"
@@ -354,7 +355,7 @@
                         <div :key="fileKey" style="position: relative;">
                           <a-tooltip v-if="file.status==='uploading'" :title="`上传中(${Math.floor(file.percent)}%)`">
                             <a-icon type="loading" style="color:red;"/>
-                            <span style="color:red;margin-left:5px">{{ file.status }}</span>
+                            <span style="color:red;margin-left:5px">{{  file.status }}</span>
                           </a-tooltip>
 
                           <a-tooltip v-else-if="file.status==='done'" :title="file.name">
@@ -401,7 +402,7 @@
                             v-bind="buildProps(row,col)"
                             @change="(v)=>handleChangeUpload(v,id,row,col)"
                           >
-                            <a-button icon="upload">{{ $t('上传文件') }}</a-button>
+                            <a-button icon="upload">{{$t('上传文件')}}</a-button>
                           </a-upload>
                         </a-tooltip>
                       </div>
@@ -581,6 +582,7 @@
             </template>
           </draggable>
 
+
           <!-- 统计行 -->
           <div
             v-if="showStatisticsRow"
@@ -610,7 +612,7 @@
                 <span
                   v-show="col.type === formTypes.inputNumber"
                   style="padding: 0 5px;"
-                >{{ statisticsColumns[col.key] }}</span>
+                >{{statisticsColumns[col.key]}}</span>
               </div>
             </template>
 
@@ -631,12 +633,12 @@
   import { cloneObject, randomString, randomNumber, getEventPath } from '@/utils/util'
   import JDate from '@/components/jeecg/JDate'
   import { filterDictText, initDictOptions } from '@/components/dict/JDictSelectUtil'
-  import { getFileAccessHttpUrl } from '@/api/manage'
+  import { getFileAccessHttpUrl } from '@/api/manage';
   import JInputPop from '@/components/jeecg/minipop/JInputPop'
   import JFilePop from '@/components/jeecg/minipop/JFilePop'
 
   // 行高，需要在实例加载完成前用到
-  const rowHeight = 61
+  let rowHeight = 61
 
   export default {
     name: 'JEditableTable',
@@ -644,7 +646,7 @@
     provide() {
       return {
         parentIsJEditableTable: true,
-        getDestroyCleanGroupRequest: () => this.destroyCleanGroupRequest
+        getDestroyCleanGroupRequest: () => this.destroyCleanGroupRequest,
       }
     },
     props: {
@@ -710,14 +712,14 @@
         type: Boolean,
         default: true
       },
-      // popup动态参数 支持系统变量语法
-      param: {
+      //popup动态参数 支持系统变量语法
+      param:{
         type: Object,
         required: false,
-        default: () => {}
+        default: ()=>{}
       },
-      // 是否生成重复数据
-      uniq: {
+      //是否生成重复数据
+      uniq:{
         type: Boolean,
         default: false
       }
@@ -742,7 +744,7 @@
           // 'max-height': '400px'
           tbody: { left: '0px' },
           // 左侧固定td的style
-          tdLeft: {}
+          tdLeft: {},
         },
         // 表单的类型
         formTypes: FormTypes,
@@ -759,12 +761,12 @@
         // 绑定 jdate 的值
         jdateValues: {},
         // 绑定jinputpop
-        jInputPopValues: {},
+        jInputPopValues:{},
         // 绑定插槽数据
         slotValues: {},
         // file 信息
         uploadValues: {},
-        // popup信息
+        //popup信息
         popupValues: {},
 
         radioValues: {},
@@ -791,7 +793,7 @@
         currentEditRows: {},
         // 上次push数据的事件，用于判断是否点击过快
         lastPushTimeMap: new Map(),
-        number: 0
+        number:0,
       }
     },
     created() {
@@ -831,14 +833,14 @@
         return (this.selectedRowIds.length === this.rows.length) && this.rows.length > 0
       },
       tbodyStyle() {
-        const style = Object.assign({}, this.style.tbody)
+        let style = Object.assign({}, this.style.tbody)
         // style['max-height'] = `${this.maxHeight}px`
-        style.width = this.realTrWidth
+        style['width'] = this.realTrWidth
         return style
       },
       showClearSelectButton() {
         let count = 0
-        for (const key in this.disabledRows) {
+        for (let key in this.disabledRows) {
           if (this.disabledRows.hasOwnProperty(key)) count++
         }
         return count > 0
@@ -847,10 +849,10 @@
         return Vue.ls.get(ACCESS_TOKEN)
       },
       realTrWidth() {
-        const splice = ' + '
+        let splice = ' + '
         let calcWidth = 'calc('
         this.columns.forEach((column, i) => {
-          const { type, width } = column
+          let { type, width } = column
           // 隐藏字段不参与计算
           if (type !== FormTypes.hidden) {
             if (typeof width === 'number') {
@@ -932,7 +934,7 @@
       }
     },
     mounted() {
-      const vm = this
+      let vm = this
       /** 监听滚动条事件 */
       this.getElement('inputTable').onscroll = function (event) {
         vm.syncScrollBar(event.target.scrollLeft)
@@ -941,17 +943,20 @@
         // vm.recalcTrHiddenItem(event.target.scrollTop)
       }
 
-      const { thead, scrollView } = this.$refs
+      let { thead, scrollView } = this.$refs
       scrollView.onscroll = function (event) {
+
         // console.log(event.target.scrollTop, ' - ', event.target.scrollLeft)
 
         thead.scrollLeft = event.target.scrollLeft
 
         vm.recalcTrHiddenItem(event.target.scrollTop)
+
       }
 
       // 添加事件监听
       this.addEventListener()
+
     },
     methods: {
 
@@ -964,8 +969,8 @@
 
       getElementPromise(id, noCaseId = false) {
         return new Promise((resolve) => {
-          const timer = setInterval(() => {
-            const element = this.getElement(id, noCaseId)
+          let timer = setInterval(() => {
+            let element = this.getElement(id, noCaseId)
             if (element) {
               clearInterval(timer)
               resolve(element)
@@ -979,14 +984,14 @@
         this.visibleTrEls = []
         // 判断是否是首次进入该方法，如果是就不清空行，防止删除了预添加的数据
         if (!this.isFirst) {
-          this.clearRow()
+          this.clearRow();
         } else {
           this.isFirst = false
         }
       },
 
-      /** 清空行 */
-      clearRow() {
+      /**清空行*/
+      clearRow(){
         // inputValues：用来存储input表单的值
         // 数组里的每项都是一个对象，对象里每个key都是input的rowKey，值就是input的值，其中有个id的字段来区分
         // 示例：
@@ -1011,14 +1016,14 @@
         this.departCompValues = {}
         this.userCompValues = {}
         this.slotValues = {}
-        // update-begin-author:shunjlei date:20210415 for:类型赋值错误
+        //update-begin-author:shunjlei date:20210415 for:类型赋值错误
         this.uploadValues = {}
         this.popupValues = {}
         this.radioValues = {}
         this.multiSelectValues = {}
         this.searchSelectValues = {}
         this.searchSelectAsyncValues = {}
-        // update-end-author:shunjlei date:20210415 for:类型赋值错误
+        //update-end-author:shunjlei date:20210415 for:类型赋值错误
 
         // 重置滚动条
         this.scrollTop = 0
@@ -1033,7 +1038,7 @@
       },
       /** 重置滚动条位置，参数留空则滚动到上次记录的位置 */
       resetScrollTop(top) {
-        const { scrollView } = this.$refs
+        let { scrollView } = this.$refs
         if (top != null && typeof top === 'number') {
           scrollView.scrollTop = top
         } else {
@@ -1060,7 +1065,7 @@
         if (!(rows instanceof Array)) {
           rows = this.rows || []
         }
-        const timestamp = new Date().getTime()
+        let timestamp = new Date().getTime()
         return `${this.caseId}${timestamp}${rows.length}${randomNumber(6)}${this.tempId}`
       },
       /** push 一条数据 */
@@ -1082,35 +1087,35 @@
         if (!(rows instanceof Array)) {
           rows = [...this.rows] || []
         }
-        const checkboxValues = { ...this.checkboxValues }
-        const selectValues = { ...this.selectValues }
-        const jdateValues = { ...this.jdateValues }
-        const jInputPopValues = { ...this.jInputPopValues }
-        const slotValues = { ...this.slotValues }
-        const uploadValues = { ...this.uploadValues }
-        const popupValues = { ...this.popupValues }
-        const radioValues = { ...this.radioValues }
-        const multiSelectValues = { ...this.multiSelectValues }
-        const searchSelectValues = { ...this.searchSelectValues }
+        let checkboxValues = { ...this.checkboxValues }
+        let selectValues = { ...this.selectValues }
+        let jdateValues = { ...this.jdateValues }
+        let jInputPopValues = { ...this.jInputPopValues }
+        let slotValues = { ...this.slotValues }
+        let uploadValues = { ...this.uploadValues }
+        let popupValues = { ...this.popupValues }
+        let radioValues = { ...this.radioValues }
+        let multiSelectValues = { ...this.multiSelectValues }
+        let searchSelectValues = { ...this.searchSelectValues }
         // 禁用行的id
-        const disabledRowIds = (this.disabledRowIds || [])
+        let disabledRowIds = (this.disabledRowIds || [])
         dataSource.forEach((data, newValueIndex) => {
           // 不能直接更改数据源的id
           let dataId = data.id
           // 判断源数据是否带有id
           if (dataId == null || dataId === '') {
             dataId = this.generateId(rows)
-          } else if (!this.hasCaseId(dataId)) {
+          } else if(!this.hasCaseId(dataId)) {
             dataId = this.caseId + dataId
           }
-          const row = { id: dataId }
-          const value = { id: dataId }
+          let row = { id: dataId }
+          let value = { id: dataId }
           let disabled = false
           this.columns.forEach(column => {
-            const inputId = column.key + value.id
+            let inputId = column.key + value.id
             let sourceValue = (data[column.key] == null ? '' : data[column.key]).toString()
 
-            let defaultValue = null
+            let defaultValue = null;
             if (setDefaultValue) {
               defaultValue = column.defaultValue || (column.defaultValue === 0 ? 0 : '')
               if (defaultValue instanceof Array) {
@@ -1119,7 +1124,7 @@
 
               sourceValue = (typeof sourceValue === 'number' || sourceValue) ? sourceValue : defaultValue
             }
-            const sourceValueIsEmpty = (sourceValue == null || sourceValue === '')
+            let sourceValueIsEmpty = (sourceValue == null || sourceValue === '')
 
             if (column.type === FormTypes.inputNumber) {
               // 判断是否是排序字段，如果是就赋最大值
@@ -1135,10 +1140,11 @@
                   this.$set(this.statisticsColumns, column.key, 0)
                 }
               }
+
             } else if (column.type === FormTypes.checkbox) {
               // 判断是否设定了customValue（自定义值）
               if (column.customValue instanceof Array) {
-                const customValue = (column.customValue[0] || '').toString()
+                let customValue = (column.customValue[0] || '').toString()
                 if (sourceValueIsEmpty && setDefaultValue) {
                   sourceValue = column.defaultChecked ? customValue : sourceValue
                 }
@@ -1150,20 +1156,24 @@
                   checkboxValues[inputId] = sourceValue
                 }
               }
+
             } else if (column.type === FormTypes.select) {
               if (!sourceValueIsEmpty) {
                 // 判断是否是多选
-                if (typeof sourceValue === 'string' && (column.props || {}).mode === 'multiple') {
+                if (typeof sourceValue === 'string' && (column.props || {})['mode'] === 'multiple') {
                   sourceValue = sourceValue === '' ? [] : sourceValue.split(',')
                 }
                 selectValues[inputId] = sourceValue
               } else {
                 selectValues[inputId] = undefined
               }
+
             } else if (column.type === FormTypes.date || column.type === FormTypes.datetime) {
               jdateValues[inputId] = sourceValue
+
             } else if (column.type === FormTypes.slot) {
               slotValues[inputId] = sourceValue
+
             } else if (column.type === FormTypes.popup) {
               popupValues[inputId] = sourceValue
             } else if (column.type === FormTypes.input_pop) {
@@ -1182,7 +1192,7 @@
               if (sourceValue) {
                 let fileName = ''
                 if (sourceValue.indexOf(',') > 0) {
-                  const sourceValue2 = sourceValue.split(',')[0]
+                  let sourceValue2 = sourceValue.split(',')[0]
                   fileName = sourceValue2.substring(sourceValue2.lastIndexOf('/') + 1)
                 } else {
                   fileName = sourceValue.substring(sourceValue.lastIndexOf('/') + 1)
@@ -1198,11 +1208,11 @@
             }
 
             // 解析disabledRows
-            for (const columnKey in this.disabledRows) {
+            for (let columnKey in this.disabledRows) {
               // 判断是否有该属性
               if (this.disabledRows.hasOwnProperty(columnKey) && data.hasOwnProperty(columnKey)) {
                 if (disabled !== true) {
-                  const temp = this.disabledRows[columnKey]
+                  let temp = this.disabledRows[columnKey]
                   // 禁用规则可以是一个数组
                   if (temp instanceof Array) {
                     disabled = temp.includes(data[columnKey])
@@ -1219,19 +1229,19 @@
           // 插入行而不是添加到最后
           let added = false
           if (insertIndexes instanceof Array) {
-            const insertIndex = insertIndexes[newValueIndex]
+            let insertIndex = insertIndexes[newValueIndex]
             if (typeof insertIndex === 'number') {
               added = true
               rows.splice(insertIndex, 0, row)
               this.inputValues.splice(insertIndex, 0, value)
             }
           }
-          // update-begin-author:lvdandan date:20201105 for:LOWCOD-987 【online】js增强的问题--数据对象带有id，且和现有数据一致时，替换患有数据
-          if (rows.findIndex(item => item.id === row.id) !== -1) {
+          //update-begin-author:lvdandan date:20201105 for:LOWCOD-987 【online】js增强的问题--数据对象带有id，且和现有数据一致时，替换患有数据
+          if(-1 !== rows.findIndex(item => item.id === row.id)){
             added = true
             this.inputValues = this.inputValues.map(item => item.id === row.id ? value : item)
           }
-          // update-begin-author:lvdandan date:20201105 for:LOWCOD-987 【online】js增强的问题--数据对象带有id，且和现有数据一致时，替换患有数据
+          //update-begin-author:lvdandan date:20201105 for:LOWCOD-987 【online】js增强的问题--数据对象带有id，且和现有数据一致时，替换患有数据
           if (!added) {
             rows.push(row)
             this.inputValues.push(value)
@@ -1272,7 +1282,7 @@
       getInputNumberMaxValue(column) {
         let maxNum = 0
         this.inputValues.forEach((item, index) => {
-          const val = item[column.key]; let num
+          let val = item[column.key], num
           try {
             num = parseInt(val)
           } catch {
@@ -1312,31 +1322,31 @@
         // 触发add事件
         this.$emit('added', {
           row: (() => {
-            const r = Object.assign({}, row)
+            let r = Object.assign({}, row)
             r.id = this.getCleanId(r.id)
             return r
           })(),
           target: this
         })
         // 设置滚动条位置
-        const tbody = this.getElement('tbody')
-        const offsetHeight = tbody.offsetHeight
-        const realScrollTop = tbody.scrollTop + offsetHeight
+        let tbody = this.getElement('tbody')
+        let offsetHeight = tbody.offsetHeight
+        let realScrollTop = tbody.scrollTop + offsetHeight
         if (forceScrollToBottom) {
           this.$nextTick(() => {
             this.resetScrollTop(this.$refs.scrollView.scrollHeight)
           })
         }
         if (this.uniq) {
-          this.getAll(false).then((v) => {
-          const all = v.values
-          console.log(all, '-----')
-          const len = all.length
+          this.getAll(false).then((v)=>{
+          let all = v.values
+          console.log(all,'-----');
+          let len = all.length
           this.setValues([
             {
               rowKey: all[0].id, // 行的id
-              values: {
-                ...all[len - 1]
+              values:{
+                ...all[len-1]
               }
             }])
         })
@@ -1353,9 +1363,9 @@
         }
         if (!insertIndex && num < 1) return
         let rows = this.rows
-        const newRows = []
+        let newRows = []
         for (let i = 0; i < num; i++) {
-          const row = { id: this.generateId(rows) }
+          let row = { id: this.generateId(rows) }
           rows = this.push(row, false, rows, insertIndex)
           newRows.push(row)
         }
@@ -1368,12 +1378,11 @@
         // 触发 insert 事件
         this.$emit('inserted', {
           rows: newRows.map(row => {
-            const r = cloneObject(row)
+            let r = cloneObject(row)
             r.id = this.getCleanId(r.id)
             return r
           }),
-          num,
-insertIndex,
+          num, insertIndex,
           target: this
         })
       },
@@ -1389,17 +1398,17 @@ insertIndex,
           if (typeof id === 'string') {
             ids = [id]
           } else {
-            throw `JEditableTable.removeRows() 函数需要的参数可以是string或Array类型，但提供的却是${typeof id}`
+            throw  `JEditableTable.removeRows() 函数需要的参数可以是string或Array类型，但提供的却是${typeof id}`
           }
         }
 
-        const rows = cloneObject(this.rows)
+        let rows = cloneObject(this.rows)
         ids.forEach(removeId => {
           removeId = this.getCleanId(removeId)
           // 找到每个id对应的真实index并删除
           const findAndDelete = (arr) => {
             for (let i = 0; i < arr.length; i++) {
-              const currentId = this.getCleanId(arr[i].id)
+              let currentId = this.getCleanId(arr[i].id)
               if (currentId === removeId) {
                 arr.splice(i, 1)
                 return true
@@ -1411,7 +1420,7 @@ insertIndex,
             // 找到values对应的index，并删除
             findAndDelete(this.inputValues)
             // 将caseId去除
-            const id = this.getCleanId(removeId)
+            let id = this.getCleanId(removeId)
             this.deleteIds.push(id)
           }
         })
@@ -1437,19 +1446,19 @@ insertIndex,
 
         let asyncCount = 0
         let error = 0
-        const inputValues = cloneObject(this.inputValues)
-        const tooltips = Object.assign({}, this.tooltips)
+        let inputValues = cloneObject(this.inputValues)
+        let tooltips = Object.assign({}, this.tooltips)
         let notPassedIds = cloneObject(this.notPassedIds)
         // 用于存储合并后的值
-        const values = []
+        let values = []
         // 遍历inputValues来获取每行的值
-        for (const value of inputValues) {
+        for (let value of inputValues) {
           let rowIdsFlag = false
           // 如果带有rowIds，那么就只存这几行的数据
           if (rowIds == null) {
             rowIdsFlag = true
           } else {
-            for (const rowId of rowIds) {
+            for (let rowId of rowIds) {
               if (this.getCleanId(rowId) === this.getCleanId(value.id)) {
                 rowIdsFlag = true
                 break
@@ -1460,32 +1469,38 @@ insertIndex,
           if (!rowIdsFlag) continue
 
           this.columns.forEach(column => {
-            const inputId = column.key + value.id
+            let inputId = column.key + value.id
             if (column.type === FormTypes.checkbox) {
-              const checked = this.checkboxValues[inputId]
+              let checked = this.checkboxValues[inputId]
               if (column.customValue instanceof Array) {
                 value[column.key] = checked ? column.customValue[0] : column.customValue[1]
               } else {
                 value[column.key] = checked
               }
+
             } else if (column.type === FormTypes.select) {
-              const selected = this.selectValues[inputId]
+              let selected = this.selectValues[inputId]
               if (selected instanceof Array) {
                 value[column.key] = cloneObject(selected)
               } else {
                 value[column.key] = selected
               }
+
             } else if (column.type === FormTypes.date || column.type === FormTypes.datetime) {
               value[column.key] = this.jdateValues[inputId]
+
             } else if (column.type === FormTypes.input_pop) {
               value[column.key] = this.jInputPopValues[inputId]
+
             } else if (column.type === FormTypes.upload) {
               value[column.key] = cloneObject(this.uploadValues[inputId] || null)
+
             } else if (column.type === FormTypes.image || column.type === FormTypes.file) {
-              const currUploadObj = cloneObject(this.uploadValues[inputId] || null)
+              let currUploadObj = cloneObject(this.uploadValues[inputId] || null)
               if (currUploadObj) {
-                value[column.key] = currUploadObj.path || null
+                value[column.key] = currUploadObj['path'] || null
               }
+
             } else if (column.type === FormTypes.popup) {
               if (!value[column.key]) {
                 value[column.key] = this.popupValues[inputId] || null
@@ -1503,6 +1518,7 @@ insertIndex,
             } else if (column.type === FormTypes.slot) {
               value[column.key] = this.slotValues[inputId]
             }
+
 
             // 检查表单验证
             if (validate === true) {
@@ -1522,7 +1538,7 @@ insertIndex,
                 notPassedIds = results[1]
               }
               asyncCount++
-              const results = this.validateOneInputAsync(value[column.key], value, column, notPassedIds, false, 'getValues', (results) => {
+              let results = this.validateOneInputAsync(value[column.key], value, column, notPassedIds, false, 'getValues', (results) => {
                 handleValidateOneInput(results)
                 asyncCount--
               })
@@ -1588,7 +1604,7 @@ insertIndex,
       /** 获取所有的数据，包括values、deleteIds */
       getAll(validate, deleteTempId) {
         return new Promise((resolve, reject) => {
-          const deleteIds = this.getDeleteIds()
+          let deleteIds = this.getDeleteIds()
           this.getValuesPromise(validate, null, deleteTempId).then((values) => {
             resolve({ values, deleteIds })
           }).catch(error => {
@@ -1598,7 +1614,7 @@ insertIndex,
       },
       /** Sync 获取所有的数据，包括values、deleteIds */
       getAllSync(validate, rowIds, deleteTempId) {
-        const result = this.getValuesSync({ validate, rowIds, deleteTempId })
+        let result = this.getValuesSync({ validate, rowIds, deleteTempId })
         result.deleteIds = this.getDeleteIds()
         return result
       },
@@ -1618,7 +1634,7 @@ insertIndex,
           popupValues: this.popupValues,
           radioValues: this.radioValues,
           multiSelectValues: this.multiSelectValues,
-          searchSelectValues: this.searchSelectValues
+          searchSelectValues: this.searchSelectValues,
         })
       },
       /** 设置某行某列的值 */
@@ -1626,12 +1642,12 @@ insertIndex,
         values.forEach(item => {
           let { rowKey, values: newValues } = item
           rowKey = this.getCleanId(rowKey)
-          for (const newValueKey in newValues) {
+          for (let newValueKey in newValues) {
             if (newValues.hasOwnProperty(newValueKey)) {
               let edited = false // 已被修改
-              for (const column of this.columns) {
+              for (let column of this.columns) {
                 if (column.key === newValueKey) {
-                  const newValue = newValues[newValueKey]
+                  let newValue = newValues[newValueKey]
                   this.inputValues.forEach(value => {
                     // 在inputValues中找到了该字段
                     if (rowKey === this.getCleanId(value.id)) {
@@ -1642,7 +1658,7 @@ insertIndex,
                     }
                   })
                   if (!edited) {
-                    const modelKey = `${newValueKey}${this.caseId}${rowKey}`
+                    let modelKey = `${newValueKey}${this.caseId}${rowKey}`
                     if (column.type === FormTypes.select) {
                       if (newValue !== 0 && !newValue) {
                         edited = this.setOneValue(this.selectValues, modelKey, undefined)
@@ -1651,12 +1667,12 @@ insertIndex,
                       }
                     } else if (column.type === FormTypes.checkbox) {
                       // checkbox 特殊处理 CustomValue
-                      const key = this.valuesHasOwnProperty(this.checkboxValues, modelKey)
+                      let key = this.valuesHasOwnProperty(this.checkboxValues, modelKey)
                       // 找到对应的column
                       let sourceValue
                       // 判断是否设定了customValue（自定义值）
                       if (column.customValue instanceof Array) {
-                        const customValue = (column.customValue[0] || '').toString()
+                        let customValue = (column.customValue[0] || '').toString()
                         sourceValue = (newValue === customValue)
                       } else {
                         sourceValue = !!newValue
@@ -1684,7 +1700,7 @@ insertIndex,
                     }
                   }
                   if (edited) {
-                    this.elemValueChange(column.type, { [newValueKey]: newValue }, column, newValue)
+                    this.elemValueChange(column.type, {[newValueKey]: newValue}, column, newValue)
                   }
                 }
               }
@@ -1705,7 +1721,7 @@ insertIndex,
        * @param isMultiple 是否多选，如果是就会对 value 进行一个 split(',') 的操作
        */
       setOneValue(valuesObject, modelKey, value, isMultiple = false) {
-        const key = this.valuesHasOwnProperty(valuesObject, modelKey)
+        let key = this.valuesHasOwnProperty(valuesObject, modelKey)
         if (key) {
           // 处理多选数组
           if (isMultiple && !Array.isArray(value)) {
@@ -1718,7 +1734,7 @@ insertIndex,
         return false
       },
       valuesHasOwnProperty(values, ownProperty) {
-        const key = ownProperty
+        let key = ownProperty
         if (values.hasOwnProperty(key)) {
           return key
         }
@@ -1752,20 +1768,20 @@ insertIndex,
        * @param callback
        */
       validateOneInputAsync(value, row, column, notPassedIds, update = false, validType = 'input', callback) {
-        const tooltips = Object.assign({}, this.tooltips)
+        let tooltips = Object.assign({}, this.tooltips)
         // let notPassedIds = cloneObject(this.notPassedIds)
-        const inputId = column.key + row.id
+        let inputId = column.key + row.id
         tooltips[inputId] = tooltips[inputId] ? tooltips[inputId] : {}
 
         let [passed, message] = this.validateValue(column, value)
 
         const nextThen = res => {
-          const [passed, message] = res
+          let [passed, message] = res
           // !(passed == null && tooltips[inputId].visible != null)
           if (passed != null) {
             tooltips[inputId].visible = !passed
             tooltips[inputId].passed = passed
-            const index = notPassedIds.indexOf(inputId)
+            let index = notPassedIds.indexOf(inputId)
             if (!passed) {
               tooltips[inputId].title = this.replaceProps(column, message)
               if (index === -1) notPassedIds.push(inputId)
@@ -1782,6 +1798,7 @@ insertIndex,
           if (typeof callback === 'function') {
             callback([tooltips[inputId], notPassedIds])
           }
+
         }
 
         if (typeof passed === 'function') {
@@ -1811,22 +1828,22 @@ insertIndex,
       },
       /** 通过规则验证值是否正确 */
       validateValue(column, value) {
-        const rules = column.validateRules
-        let passed = true; let message = ''
+        let rules = column.validateRules
+        let passed = true, message = ''
         // 判断有没有验证规则或验证规则格式正不正确，若条件不符合则默认通过
         if (rules instanceof Array) {
-          for (const rule of rules) {
+          for (let rule of rules) {
             // 当前值是否为空
-            const isNull = (value == null || value === '')
+            let isNull = (value == null || value === '')
             // 验证规则：非空
             if (rule.required === true && isNull) {
               passed = false
             } else // 使用 else-if 是为了防止一个 rule 中出现两个规则
             // 验证规则：唯一校验
             if (rule.unique === true || rule.pattern === 'only') {
-              const { values } = this.getValuesSync({ validate: false })
+              let { values } = this.getValuesSync({ validate: false })
               let findCount = 0
-              for (const val of values) {
+              for (let val of values) {
                 if (val[column.key] === value) {
                   if (++findCount >= 2) {
                     passed = false
@@ -1837,8 +1854,9 @@ insertIndex,
             } else
             // 验证规则：正则表达式
             if (!!rule.pattern && !isNull) {
+
               // 兼容 online 的规则
-              const foo = [
+              let foo = [
                 { title: '6到16位数字', value: 'n6-16', pattern: /^\d{6,18}$/ },
                 { title: '6到16位任意字符', value: '*6-16', pattern: /^.{6,16}$/ },
                 { title: '6到18位字母', value: 's6-18', pattern: /^[a-z|A-Z]{6,18}$/ },
@@ -1850,10 +1868,10 @@ insertIndex,
                 { title: '数字', value: 'n', pattern: /^-?\d+(\.?\d+|\d?)$/ },
                 { title: '整数', value: 'z', pattern: /^-?\d+$/ },
                 { title: '非空', value: '*', pattern: /^.+$/ },
-                { title: '金额', value: 'money', pattern: /^(([1-9][0-9]*)|([0]\.\d{0,2}|[1-9][0-9]*\.\d{0,2}))$/ }
+                { title: '金额', value: 'money', pattern: /^(([1-9][0-9]*)|([0]\.\d{0,2}|[1-9][0-9]*\.\d{0,2}))$/ },
               ]
               let flag = false
-              for (const item of foo) {
+              for (let item of foo) {
                 if (rule.pattern === item.value && item.pattern) {
                   passed = new RegExp(item.pattern).test(value)
                   flag = true
@@ -1878,18 +1896,18 @@ insertIndex,
 
       /** 动态更新表单的值 */
       updateFormValues() {
-        const trs = this.getElement('tbody').getElementsByClassName('tr')
-        const trEls = []
-        for (const tr of trs) {
+        let trs = this.getElement('tbody').getElementsByClassName('tr')
+        let trEls = []
+        for (let tr of trs) {
           trEls.push(tr)
         }
         // 获取新增的 tr
         let newTrEls = trEls
         if (this.visibleTrEls.length > 0) {
           newTrEls = []
-          for (const tr of trEls) {
+          for (let tr of trEls) {
             let isNewest = true
-            for (const vtr of this.visibleTrEls) {
+            for (let vtr of this.visibleTrEls) {
               if (vtr.id === tr.id) {
                 isNewest = false
                 break
@@ -1903,12 +1921,12 @@ insertIndex,
         this.visibleTrEls = trEls
         // 向新增的tr中赋值
         newTrEls.forEach(tr => {
-          const { idx } = tr.dataset
-          const value = this.inputValues[idx]
-          for (const key in value) {
+          let { idx } = tr.dataset
+          let value = this.inputValues[idx]
+          for (let key in value) {
             if (value.hasOwnProperty(key)) {
-              const elid = `${key}${value.id}`
-              const el = document.getElementById(elid)
+              let elid = `${key}${value.id}`
+              let el = document.getElementById(elid)
               if (el) {
                 el.value = value[key]
               }
@@ -1936,7 +1954,7 @@ insertIndex,
             // 计算合计值
             let count = 0
             this.inputValues.forEach(item => {
-              const value = item[key]
+              let value = item[key]
               if (value && count !== '-') {
                 try {
                   count += Number.parseInt(value)
@@ -1962,7 +1980,7 @@ insertIndex,
 
       /** 全选或取消全选 */
       handleChangeCheckedAll() {
-        const selectedRowIds = []
+        let selectedRowIds = []
         if (!this.getSelectAll) {
           this.rows.forEach(row => {
             if ((this.disabledRowIds || []).indexOf(row.id) === -1) {
@@ -1974,18 +1992,19 @@ insertIndex,
       },
       /** 左侧行选择框change事件 */
       handleChangeLeftCheckbox(event) {
-        const { id } = event.target
+        let { id } = event.target
 
         if ((this.disabledRowIds || []).indexOf(id) !== -1) {
           return
         }
 
-        const index = this.selectedRowIds.indexOf(id)
+        let index = this.selectedRowIds.indexOf(id)
         if (index !== -1) {
           this.selectedRowIds.splice(index, 1)
         } else {
           this.selectedRowIds.push(id)
         }
+
       },
       handleClickAdd() {
         this.add()
@@ -2011,7 +2030,7 @@ insertIndex,
         if (col.allowSearch !== true && col.allowInput === true) {
           // 是否找到了对应的项，找不到则添加这一项
           let flag = false
-          for (const option of col.options) {
+          for (let option of col.options) {
             if (option.value.toLocaleString() === value.toLocaleString()) {
               flag = true
               break
@@ -2020,8 +2039,9 @@ insertIndex,
           // !!value ：不添加空值
           if (!flag && !!value) {
             // searchAdd 是否是通过搜索添加的
-            col.options.push({ title: value, value, searchAdd: true })
+            col.options.push({ title: value, value: value, searchAdd: true })
           }
+
         }
       },
       // blur 失去焦点
@@ -2029,7 +2049,7 @@ insertIndex,
         if (col.allowInput === true) {
           // 删除无用的因搜索（用户输入）而创建的项
           if (typeof value === 'string') {
-            const indexs = []
+            let indexs = []
             col.options.forEach((option, index) => {
               if (option.value.toLocaleString() === value.toLocaleString()) {
                 delete option.searchAdd
@@ -2038,10 +2058,11 @@ insertIndex,
               }
             })
             // 翻转删除数组中的项
-            for (const index of indexs.reverse()) {
+            for (let index of indexs.reverse()) {
               col.options.splice(index, 1)
             }
           }
+
         }
         // 做单个表单验证
         this.validateOneInput(value, row, col, this.notPassedIds, true, 'blur')
@@ -2065,7 +2086,7 @@ insertIndex,
         let { oldIndex, newIndex, item: { dataset: { idx: dataIdx } } } = event
 
         // 由于动态显示隐藏行导致index有误差，需要算出真实的index
-        const diff = Number.parseInt(dataIdx) - oldIndex
+        let diff = Number.parseInt(dataIdx) - oldIndex
         oldIndex += diff
         newIndex += diff
 
@@ -2077,7 +2098,7 @@ insertIndex,
       rowResort(oldIndex, newIndex) {
         const sort = (array) => {
           // 存储旧数据，并删除旧项目
-          const temp = array[oldIndex]
+          let temp = array[oldIndex]
           array.splice(oldIndex, 1)
           // 向新项目里添加旧数据
           array.splice(newIndex, 0, temp)
@@ -2102,7 +2123,7 @@ insertIndex,
       /** 当前行向上移一位 */
       _handleRowMoveUp(rowIndex) {
         if (rowIndex > 0) {
-          const newIndex = rowIndex - 1
+          let newIndex = rowIndex - 1
           this.rowResort(rowIndex, newIndex)
           this.emitDragged(rowIndex, newIndex)
         }
@@ -2111,7 +2132,7 @@ insertIndex,
       /** 当前行向下移一位 */
       _handleRowMoveDown(rowIndex) {
         if (rowIndex < (this.rows.length - 1)) {
-          const newIndex = rowIndex + 1
+          let newIndex = rowIndex + 1
           this.rowResort(rowIndex, newIndex)
           this.emitDragged(rowIndex, newIndex)
         }
@@ -2119,7 +2140,7 @@ insertIndex,
 
       /** 在当前行下面插入一行 */
       _handleRowInsertDown(rowIndex) {
-        const insertIndex = (rowIndex + 1)
+        let insertIndex = (rowIndex + 1)
         this.insert(insertIndex)
       },
 
@@ -2127,7 +2148,7 @@ insertIndex,
 
       /** input事件 */
       handleInputCommono(target, index, row, column) {
-        const oldValue = this.inputValues[index][column.key] || ''
+        let oldValue = this.inputValues[index][column.key] || ''
         let { value, dataset, selectionStart } = target
         let type = FormTypes.input
         let change = true
@@ -2177,15 +2198,15 @@ insertIndex,
           }
           target.value = value
         }
-        // update--begin--autor:lvdandan-----date:20201126------for：LOWCOD-1088 JEditableTable输入校验提示框位置偏移 #2005
-        setTimeout(() => {
+        //update--begin--autor:lvdandan-----date:20201126------for：LOWCOD-1088 JEditableTable输入校验提示框位置偏移 #2005
+        setTimeout(()=>{
           // 做单个表单验证
           this.validateOneInput(value, row, column, this.notPassedIds, true, 'blur')
         }, 100)
-        // update--end--autor:lvdandan-----date:20201126------for：LOWCOD-1088 JEditableTable输入校验提示框位置偏移 #2005
+        //update--end--autor:lvdandan-----date:20201126------for：LOWCOD-1088 JEditableTable输入校验提示框位置偏移 #2005
       },
       handleChangeCheckboxCommon(event, row, column) {
-        const { id, checked } = event.target
+        let { id, checked } = event.target
         this.checkboxValues = this.bindValuesChange(checked, id, 'checkboxValues')
 
         // 触发valueChange 事件
@@ -2210,7 +2231,7 @@ insertIndex,
           this.elemValueChange(FormTypes.date, row, column, value)
         }
       },
-      handleChangeJInputPopCommon(value, id, row, column) {
+      handleChangeJInputPopCommon(value, id, row, column){
         this.jInputPopValues = this.bindValuesChange(value, id, 'jInputPopValues')
         // 做单个表单验证
         this.validateOneInput(value, row, column, this.notPassedIds, true, 'change')
@@ -2218,8 +2239,8 @@ insertIndex,
         this.elemValueChange(FormTypes.input_pop, row, column, value)
       },
       handleChangeUpload(info, id, row, column) {
-        const { file } = info
-        const value = {
+        let { file } = info
+        let value = {
           name: file.name,
           type: file.type,
           size: file.size,
@@ -2227,44 +2248,44 @@ insertIndex,
           percent: file.percent
         }
         if (column.responseName && file.response) {
-          value.responseName = file.response[column.responseName]
+          value['responseName'] = file.response[column.responseName]
         }
         if (file.status === 'done') {
-          value.path = file.response[column.responseName]
+          value['path'] = file.response[column.responseName]
         } else if (file.status === 'error') {
-          value.message = file.response.message || '未知错误'
+          value['message'] = file.response.message || '未知错误'
         }
         this.uploadValues = this.bindValuesChange(value, id, 'uploadValues')
 
         // 触发valueChange 事件
         this.elemValueChange(column.type, row, column, value)
       },
-      handleMoreOperation(id, flag, column) {
-        // update-begin-author:wangshuai date:20201021 for:LOWCOD-969 判断传过来的字段是否存在number，用于控制上传文件
-        if (column.number) {
-          this.number = column.number
-        } else {
-          this.number = 0
+      handleMoreOperation(id,flag,column){
+        //update-begin-author:wangshuai date:20201021 for:LOWCOD-969 判断传过来的字段是否存在number，用于控制上传文件
+        if(column.number){
+          this.number = column.number;
+        }else{
+          this.number = 0;
         }
-        // update-end-author:wangshuai date:20201021 for:LOWCOD-969 判断传过来的字段是否存在number，用于控制上传文件
-        if (column && column.fieldExtendJson) {
-          const json = JSON.parse(column.fieldExtendJson)
-          this.number = json.uploadnum ? json.uploadnum : 0
+        //update-end-author:wangshuai date:20201021 for:LOWCOD-969 判断传过来的字段是否存在number，用于控制上传文件
+        if(column && column.fieldExtendJson){
+          let json = JSON.parse(column.fieldExtendJson);
+          this.number = json.uploadnum?json.uploadnum:0;
         }
-        // console.log("this.uploadValues[id]",this.uploadValues[id])
+        //console.log("this.uploadValues[id]",this.uploadValues[id])
         let path = ''
-        if (this.uploadValues && this.uploadValues[id]) {
+        if(this.uploadValues && this.uploadValues[id]){
           path = this.uploadValues[id].path
         }
-        this.$refs.filePop.show(id, path, flag)
+        this.$refs.filePop.show(id,path,flag)
       },
-      handleFileSuccess(obj) {
-        if (obj.id) {
+      handleFileSuccess(obj){
+        if(obj.id){
           this.uploadValues = this.bindValuesChange(obj, obj.id, 'uploadValues')
         }
       },
       handleClickTableRow(event) {
-        const { target } = event
+        let {target} = event
         if (target.className === 'td' || target.className === 'tr') {
           // 清空编辑状态
           this.currentEditRows = {}
@@ -2285,7 +2306,7 @@ insertIndex,
           this.$nextTick(() => {
             this.forceUpdateFormValues()
             // 自动获取焦点
-            const el = document.getElementById(`${col.key}${row.id}`)
+            let el = document.getElementById(`${col.key}${row.id}`)
             if (el) {
               el.focus()
             }
@@ -2300,12 +2321,12 @@ insertIndex,
 
       /** value 触发valueChange事件 */
       elemValueChange(type, rowSource, columnSource, value) {
-        const column = Object.assign({}, columnSource)
+        let column = Object.assign({}, columnSource)
         // 将caseId去除
-        const row = Object.assign({}, rowSource)
+        let row = Object.assign({}, rowSource)
         row.id = this.getCleanId(row.id)
         // 获取整行的数据
-        const { values } = this.getValuesSync({ validate: false, rowIds: [row.id] })
+        let { values } = this.getValuesSync({ validate: false, rowIds: [row.id] })
         if (values.length > 0) {
           Object.assign(row, values[0])
         }
@@ -2342,34 +2363,34 @@ insertIndex,
         if (this.isTempId(id)) {
           return id.substring(0, id.length - this.tempId.length)
         }
-        return id
+        return id;
       },
 
       handleClickDelFile(id) {
         this.uploadValues[id] = null
       },
       handleClickDownloadFile(id) {
-        const { path } = this.uploadValues[id] || {}
+        let { path } = this.uploadValues[id] || {}
         if (path) {
-          const url = getFileAccessHttpUrl(path)
+          let url = getFileAccessHttpUrl(path)
           window.open(url)
         }
       },
-      handleClickDownFileByUrl(id) {
-        let { url, path } = this.uploadValues[id] || {}
-        if (!url || url.length === 0) {
-          if (path && path.length > 0) {
+      handleClickDownFileByUrl(id){
+        let { url,path } = this.uploadValues[id] || {}
+        if (!url || url.length===0) {
+          if(path && path.length>0){
             url = getFileAccessHttpUrl(path.split(',')[0])
           }
         }
-        if (url) {
+        if(url){
           window.open(url)
         }
       },
       handleClickShowImageError(id) {
-        const currUploadObj = this.uploadValues[id] || null
-        if (currUploadObj && currUploadObj.message) {
-          this.$error({ title: '上传出错', content: '错误信息：' + currUploadObj.message, maskClosable: true })
+        let currUploadObj = this.uploadValues[id] || null
+        if (currUploadObj && currUploadObj['message']) {
+          this.$error({ title: '上传出错', content: '错误信息：' + currUploadObj['message'], maskClosable: true })
         }
       },
 
@@ -2377,10 +2398,10 @@ insertIndex,
       _loadDictConcatToOptions(column) {
         initDictOptions(column.dictCode).then((res) => {
           if (res.success) {
-            const newOptions = (column.options || [])// .concat(res.result)
+            let newOptions = (column.options || [])// .concat(res.result)
             res.result.forEach(item => {
               // 过滤重复数据
-              for (const option of newOptions) if (option.value === item.value) return
+              for (let option of newOptions) if (option.value === item.value) return
               newOptions.push(item)
             })
             this.$set(column, 'options', newOptions)
@@ -2409,33 +2430,33 @@ insertIndex,
 
       /** 辅助方法：动态构造Tooltip的Props，防止出现不消失的情况 */
       buildTooltipProps(row, col, id) {
-        const { notPassedIds, tooltips } = this
-        const props = {
+        let {notPassedIds, tooltips} = this
+        let props = {
           title: (tooltips[id] || {}).title,
           placement: 'top',
           autoAdjustOverflow: true,
           getPopupContainer: this.getParentContainer,
           class: {
             'j-check-failed': false
-          }
+          },
         }
-        const isCheckFailed = notPassedIds.includes(id)
+        let isCheckFailed = notPassedIds.includes(id)
         if (isCheckFailed) {
           props.class['j-check-failed'] = true
         } else {
-          props.visible = false
+          props['visible'] = false
         }
         return props
       },
 
       /** 辅助方法：指定a-select 和 j-data 的父容器 */
       getParentContainer(node) {
-        const element = (() => {
+        let element = (() => {
           // nodeType 8	: Comment	: 注释
           if (this.$el && this.$el.nodeType !== 8) {
             return this.$el
           }
-          const doc = document.getElementById(this.caseId + 'inputTable')
+          let doc = document.getElementById(this.caseId + 'inputTable')
           if (doc != null) {
             return doc
           }
@@ -2445,15 +2466,15 @@ insertIndex,
         // 递归判断是否带有 overflow: hidden；的父元素
         const ifParent = (child) => {
           let currentOverflow = null
-          if (child.currentStyle) {
-            currentOverflow = child.currentStyle.overflow
+          if (child['currentStyle']) {
+            currentOverflow = child['currentStyle']['overflow']
           } else if (window.getComputedStyle) {
-            currentOverflow = window.getComputedStyle(child).overflow
+            currentOverflow = window.getComputedStyle(child)['overflow']
           }
           if (currentOverflow != null) {
             if (currentOverflow === 'hidden') {
               // 找到了带有 hidden 的标签，判断它的父级是否还有 hidden，直到遇到完全没有 hidden 或 body 的时候才停止递归
-              const temp = ifParent(child.parentNode)
+              let temp = ifParent(child.parentNode)
               return temp != null ? temp : child.parentNode
             } else
             // 当前标签没有 hidden ，如果有父级并且父级不是 body 的话就继续递归判断父级
@@ -2468,7 +2489,7 @@ insertIndex,
           }
         }
 
-        const temp = ifParent(element)
+        let temp = ifParent(element)
         return (temp != null) ? temp : element
       },
 
@@ -2485,35 +2506,35 @@ insertIndex,
       /** view辅助方法：构建 tr style */
       buildTrStyle(index) {
         return {
-          top: `${rowHeight * index}px`
+          'top': `${rowHeight * index}px`
         }
       },
       /** view辅助方法：构建 td style */
-      buildTdStyle(col, isTitle) {
+      buildTdStyle(col,isTitle) {
         const isEmptyWidth = (column) => (column.type === FormTypes.hidden || column.width === '0px' || column.width === '0' || column.width === 0)
 
-        const style = {}
+        let style = {}
         // 计算宽度
         if (col.width) {
-          style.width = col.width
+          style['width'] = col.width
         } else if (this.columns) {
-          style.width = `${(100 - 4 * 2) / (this.columns.filter(column => !isEmptyWidth(column))).length}%`
+          style['width'] = `${(100 - 4 * 2) / (this.columns.filter(column => !isEmptyWidth(column))).length}%`
         } else {
-          style.width = '120px'
+          style['width'] = '120px'
         }
-        // update-begin-author:lvdandan date:20201116 for:LOWCOD-984 默认风格功能测试附表样式问题 日期时间控件长度太大
-        // 是否为标题，如果是时间控件设为200，时间控件的标题设为240 时间
-        if (col.type === FormTypes.datetime) {
-          if (isTitle === true) {
-            style.width = '240px'
-          } else {
-            style.width = '200px'
+        //update-begin-author:lvdandan date:20201116 for:LOWCOD-984 默认风格功能测试附表样式问题 日期时间控件长度太大
+        //是否为标题，如果是时间控件设为200，时间控件的标题设为240 时间
+        if(col.type === FormTypes.datetime){
+          if(true === isTitle){
+            style['width'] = '240px'
+          }else{
+            style['width'] = '200px'
           }
         }
-        // update-end-author:lvdandan date:20201116 for:LOWCOD-984 默认风格功能测试附表样式问题 日期时间控件长度太大
+        //update-end-author:lvdandan date:20201116 for:LOWCOD-984 默认风格功能测试附表样式问题 日期时间控件长度太大
 
         // checkbox 居中显示
-        const isCheckbox = col.type === FormTypes.checkbox
+        let isCheckbox = col.type === FormTypes.checkbox
         if (isCheckbox) {
           style['align-items'] = 'center'
           style['text-align'] = 'center'
@@ -2528,10 +2549,10 @@ insertIndex,
       },
       /** view辅助方法：构造props */
       buildProps(row, col) {
-        const props = {}
+        let props = {}
         // 解析props
         if (typeof col.props === 'object') {
-          for (const prop in col.props) {
+          for (let prop in col.props) {
             if (col.props.hasOwnProperty(prop)) {
               props[prop] = this.replaceProps(col, col.props[prop])
             }
@@ -2539,20 +2560,20 @@ insertIndex,
         }
         // 判断select是否允许输入
         if (col.type === FormTypes.select && (col.allowInput === true || col.allowSearch === true)) {
-          props.showSearch = true
+          props['showSearch'] = true
         }
 
         // 判断是否是禁用的列
-        props.disabled = (typeof col.disabled === 'boolean' ? col.disabled : props.disabled)
+        props['disabled'] = (typeof col['disabled'] === 'boolean' ? col['disabled'] : props['disabled'])
 
         // 判断是否为禁用的行
-        if (props.disabled !== true) {
-          props.disabled = ((this.disabledRowIds || []).indexOf(row.id) !== -1)
+        if (props['disabled'] !== true) {
+          props['disabled'] = ((this.disabledRowIds || []).indexOf(row.id) !== -1)
         }
 
         // 判断是否禁用全部组件
         if (this.disabled === true) {
-          props.disabled = true
+          props['disabled'] = true
         }
 
         return props
@@ -2560,14 +2581,14 @@ insertIndex,
 
       /** 辅助方法：防止过快点击，如果点击过快的话就返回 true */
       checkTooFastClick(key = 'default', ms = 300) {
-        const nowTime = Date.now()
+        let nowTime = Date.now()
         let lastTime = this.lastPushTimeMap.get(key)
         if (!lastTime) {
           lastTime = nowTime
           this.lastPushTimeMap.set(key, nowTime)
           return false
         }
-        const diffTime = nowTime - lastTime
+        let diffTime = nowTime - lastTime
         if (diffTime <= ms) {
           this.$message.warn('你点击的太快了，请慢点点击!')
           return true
@@ -2578,7 +2599,7 @@ insertIndex,
 
       /** upload 辅助方法：获取 headers */
       uploadGetHeaders(row, column) {
-        const headers = {}
+        let headers = {}
         if (column.token === true) {
           headers['X-Access-Token'] = this.accessToken
         }
@@ -2587,19 +2608,19 @@ insertIndex,
       /** 上传请求地址 */
       getUploadAction(value) {
         if (!value) {
-          return window._CONFIG.domianURL + '/sys/common/upload'
+          return window._CONFIG['domianURL'] + '/sys/common/upload'
         } else {
           return value
         }
       },
       /** 预览图片地址 */
       getCellImageView(id) {
-        const currUploadObj = this.uploadValues[id] || null
+        let currUploadObj = this.uploadValues[id] || null
         if (currUploadObj) {
-          if (currUploadObj.url) {
-            return currUploadObj.url
-          } else if (currUploadObj.path) {
-            const readpath = currUploadObj.path.split(',')[0]
+          if(currUploadObj['url']){
+            return currUploadObj['url'];
+          }else if(currUploadObj['path']){
+            let readpath = currUploadObj['path'].split(',')[0]
             return getFileAccessHttpUrl(readpath)
           }
         }
@@ -2610,8 +2631,8 @@ insertIndex,
         // 存储输入的值
         let popupValue = value
         if (others) {
-          const rowKey = this.getCleanId(row.id)
-          const setValueItem = { rowKey, values: {} }
+          let rowKey = this.getCleanId(row.id)
+          let setValueItem = {rowKey, values: {}}
           Object.keys(others).forEach(key => {
             // 当前列直接赋值，其他列通过setValues赋值
             if (key === column.key) {
@@ -2656,14 +2677,14 @@ insertIndex,
       filterOption(input, option) {
         return option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       },
-      getEllipsisWord(content, len) {
-        if (!content || content.length === 0) {
+      getEllipsisWord(content, len){
+        if(!content || content.length === 0){
           return ''
         }
-        if (content.length > len) {
-          return content.substr(0, len)
+        if(content.length>len){
+          return content.substr(0,len)
         }
-        return content
+        return content;
       },
 
       /* --------------------------- 2020年5月18日 默认span模式 ------------------------------ */
@@ -2679,7 +2700,7 @@ insertIndex,
         if (this.alwaysEdit) {
           return true
         }
-        const current = this.currentEditRows[row.id]
+        let current = this.currentEditRows[row.id]
         return !!(current && current[col.key] === true)
       },
 
@@ -2691,11 +2712,11 @@ insertIndex,
           return
         }
         // console.log(this.caseId + 'handleMouseup: ', event)
-        const { target } = event
-        if (!target) {
+        let {target} = event
+        if (!target){
           return
         }
-        const className = target.className || ''
+        let className = target.className || ''
         if (typeof className === 'string') {
           // 点击的标签是span
           if (className.includes('j-td-span') && className.includes('no-edit')) {
@@ -2708,8 +2729,8 @@ insertIndex,
         }
 
         // 事件冒泡路径
-        const path = getEventPath(event)
-        for (const p of path) {
+        let path = getEventPath(event)
+        for (let p of path) {
           // 如果点击的是 tr 就不处理（tr单独处理）
           if ((p.id || '').startsWith(`${this.caseId}tbody-tr`)) {
             return
@@ -2731,6 +2752,7 @@ insertIndex,
           if (pClassName.includes('j-date-picker') || pClassName.includes('ant-calendar-picker-container')) {
             return
           }
+
         }
         // 清空编辑状态
         this.currentEditRows = {}
@@ -2743,19 +2765,20 @@ insertIndex,
       // 移除事件监听
       removeEventListener() {
         window.removeEventListener('mouseup', this.handleMouseup)
-      }
+      },
 
       /* --------------------------- 2020年5月18日 默认span模式 ------------------------------ */
+
 
     },
     beforeDestroy() {
       this.removeEventListener()
       this.destroyCleanGroupRequest = true
-    }
+    },
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 
   .action-button {
     margin-bottom: 8px;
@@ -2837,6 +2860,7 @@ insertIndex,
               right: 25%;
             }
           }
+
 
         }
 

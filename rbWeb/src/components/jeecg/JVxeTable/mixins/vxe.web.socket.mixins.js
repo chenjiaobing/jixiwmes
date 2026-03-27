@@ -17,7 +17,7 @@ const vs = {
     // 消息类型：通用数据传递
     TYPE_CSD: 'common_send_date',
     // 消息类型：更新vxe table数据
-    TYPE_UVT: 'update_vxe_table'
+    TYPE_UVT: 'update_vxe_table',
   },
   // 心跳检测
   heartCheck: {
@@ -42,14 +42,14 @@ const vs = {
     back() {
       this.clear()
       window.setTimeout(() => this.start(), this.interval)
-    }
+    },
   },
 
   /** 初始化 WebSocket */
   initialWebSocket() {
     if (this.ws === null) {
       const userId = store.getters.userInfo.id
-      const domain = window._CONFIG.domianURL.replace('https://', 'wss://').replace('http://', 'ws://')
+      const domain = window._CONFIG['domianURL'].replace('https://', 'wss://').replace('http://', 'ws://')
       const url = `${domain}/vxeSocket/${userId}/${this.pageId}`
 
       this.ws = new WebSocket(url)
@@ -65,10 +65,10 @@ const vs = {
   // 发送消息
   sendMessage(type, message) {
     try {
-      const ws = this.ws
+      let ws = this.ws
       if (ws != null && ws.readyState === ws.OPEN) {
         ws.send(JSON.stringify({
-          type,
+          type: type,
           data: message
         }))
       }
@@ -82,7 +82,7 @@ const vs = {
   CSDMap: new Map(),
   /** 添加绑定 */
   addBind(map, key, value) {
-    const binds = map.get(key)
+    let binds = map.get(key)
     if (Array.isArray(binds)) {
       binds.push(value)
     } else {
@@ -91,10 +91,10 @@ const vs = {
   },
   /** 移除绑定 */
   removeBind(map, key, value) {
-    const binds = map.get(key)
+    let binds = map.get(key)
     if (Array.isArray(binds)) {
       for (let i = 0; i < binds.length; i++) {
-        const bind = binds[i]
+        let bind = binds[i]
         if (bind === value) {
           binds.splice(i, 1)
           break
@@ -109,7 +109,7 @@ const vs = {
   },
   // 呼叫绑定的表单
   callBind(map, key, callback) {
-    const binds = map.get(key)
+    let binds = map.get(key)
     if (Array.isArray(binds)) {
       binds.forEach(callback)
     }
@@ -149,8 +149,8 @@ const vs = {
         console.warn('【VXEWebSocket】收到无法解析的消息:', e.data)
         return
       }
-      const type = json[this.constants.TYPE]
-      const data = json[this.constants.DATA]
+      let type = json[this.constants.TYPE]
+      let data = json[this.constants.DATA]
       switch (type) {
         // 心跳检测
         case this.constants.TYPE_HB:
@@ -162,7 +162,7 @@ const vs = {
           break
         // 更新form数据
         case this.constants.TYPE_UVT:
-          this.callBind(this.tableMap, data.socketKey, (vm) => this.onVM.onUpdateTable.apply(vm, data.args))
+          this.callBind(this.tableMap, data.socketKey, (vm) => this.onVM['onUpdateTable'].apply(vm, data.args))
           break
         default:
           console.warn('【VXEWebSocket】收到不识别的消息类型:' + type)
@@ -172,7 +172,7 @@ const vs = {
     close(e) {
       console.log('【VXEWebSocket】连接被关闭:', e)
       this.reconnect()
-    }
+    },
   },
 
   onVM: {
@@ -184,8 +184,8 @@ const vs = {
         // 局部保更新数据
         if (tableRow) {
           // 特殊处理拖轮状态
-          if (row.tug_status && tableRow.tug_status) {
-            row.tug_status = Object.assign({}, tableRow.tug_status, row.tug_status)
+          if (row['tug_status'] && tableRow['tug_status']) {
+            row['tug_status'] = Object.assign({}, tableRow['tug_status'], row['tug_status'])
           }
           // 判断是否启用重载特效
           if (this.reloadEffect) {
@@ -199,8 +199,8 @@ const vs = {
           this.$refs.vxe.reloadRow(tableRow)
         }
       }
-    }
-  }
+    },
+  },
 
 }
 
@@ -214,7 +214,7 @@ export default {
     socketKey: {
       type: String,
       default: 'vxe-default'
-    }
+    },
   },
   data() {
     return {}
@@ -231,14 +231,14 @@ export default {
     socketSendUpdateRow(row) {
       vs.sendMessage(vs.constants.TYPE_UVT, {
         socketKey: this.socketKey,
-        args: [row, this.caseId]
+        args: [row, this.caseId],
       })
-    }
+    },
 
   },
   beforeDestroy() {
     vs.removeBind(vs.tableMap, this.socketKey, this)
-  }
+  },
 }
 
 /**

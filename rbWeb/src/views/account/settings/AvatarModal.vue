@@ -1,5 +1,5 @@
 <template>
-  <a-modal :open="visible" title="修改头像" :maskClosable="false" :confirmLoading="confirmLoading" :width="800">
+  <a-modal :visible="visible" title="修改头像" :maskClosable="false" :confirmLoading="confirmLoading" :width="800">
     <a-row>
       <a-col :xs="24" :md="12" :style="{height: '350px'}">
         <vue-cropper
@@ -47,21 +47,22 @@
           autoCropHeight: 200,
           fixedBox: true
         },
-        previews: {}
-      }
+        previews: {},
+      };
     },
     methods: {
       edit(id) {
-        this.visible = true
-        this.id = id
+        this.visible = true;
+        this.id = id;
         /* 获取原始头像 */
+
       },
       close() {
-        this.id = null
-        this.visible = false
+        this.id = null;
+        this.visible = false;
       },
       cancelHandel() {
-        this.close()
+        this.close();
       },
       okHandel() {
         const vm = this
@@ -70,18 +71,19 @@
         setTimeout(() => {
           vm.confirmLoading = false
           vm.close()
-          vm.$message.success('上传头像成功')
+          vm.$message.success('上传头像成功');
         }, 2000)
+
       },
 
       realTime(data) {
         this.previews = data
       }
     }
-  }
+  };
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 
   .avatar-upload-preview {
     position: absolute;

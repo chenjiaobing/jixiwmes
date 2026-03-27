@@ -11,6 +11,7 @@
       <a-button @click="handleTableSet" type="primary">设置值</a-button>
     </a-tooltip>
 
+
     <j-editable-table
       ref="editableTable"
       :loading="loading"
@@ -23,8 +24,8 @@
       style="margin-top: 8px;"
       @selectRowChange="handleSelectRowChange">
 
-      <template #action="props">
-        <a @click="handleDelete(props)">{{ $t('删除') }}</a>
+      <template v-slot:action="props">
+        <a @click="handleDelete(props)">{{$t('删除')}}</a>
       </template>
 
     </j-editable-table>
@@ -77,7 +78,7 @@
 
                   if (type === 'blur') {
                     if (value === 'abc') {
-                      callback(false, '${title}不能是abc') // false = 未通过校验
+                      callback(false, '${title}不能是abc')  // false = 未通过校验
                     } else {
                       callback(true) // true = 通过验证
                     }
@@ -98,7 +99,7 @@
             placeholder: '点击上传',
             token: true,
             responseName: 'message',
-            action: window._CONFIG.domianURL + '/sys/common/upload'
+            action: window._CONFIG['domianURL'] + '/sys/common/upload'
           },
           {
             title: '字段类型',
@@ -133,7 +134,7 @@
             // width: '18%',
             width: '300px',
             type: FormTypes.select,
-            props: { mode: 'multiple' }, // 支持多选
+            props: { 'mode': 'multiple' }, // 支持多选
             options: [
               { title: 'String', value: 'string' },
               { title: 'Integer', value: 'int' },
@@ -201,7 +202,7 @@
             // width: '8%',
             width: '100px',
             type: FormTypes.slot,
-            slotName: 'action'
+            slotName: 'action',
           }
 
         ],
@@ -232,6 +233,7 @@
         console.log('deleteIds:', this.$refs.editableTable.getDeleteIds())
 
         this.$message.info('获取值成功，请看控制台输出')
+
       },
       /** 模拟加载1000条数据 */
       handleTableSet() {
@@ -248,13 +250,13 @@
           this.loading = true
         }
 
-        const randomDatetime = () => {
-          const time = parseInt(randomNumber(1000, 9999999999999))
+        let randomDatetime = () => {
+          let time = parseInt(randomNumber(1000, 9999999999999))
           return moment(new Date(time)).format('YYYY-MM-DD HH:mm:ss')
         }
 
-        const begin = Date.now()
-        const values = []
+        let begin = Date.now()
+        let values = []
         for (let i = 0; i < size; i++) {
           values.push({
             id: randomUUID(),
@@ -269,18 +271,19 @@
         }
 
         this.dataSource = values
-        const end = Date.now()
-        const diff = end - begin
+        let end = Date.now()
+        let diff = end - begin
 
         if (loading && diff < size) {
           setTimeout(() => {
             this.loading = false
           }, size - diff)
         }
+
       },
 
       handleDelete(props) {
-        const { rowId, target } = props
+        let { rowId, target } = props
         target.removeRows(rowId)
       }
     }

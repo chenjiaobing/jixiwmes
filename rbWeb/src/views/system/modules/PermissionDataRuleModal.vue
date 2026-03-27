@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="1000"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -121,7 +121,7 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           if (formData.ruleColumn && formData.ruleColumn.length > 0) {
             formData.ruleColumn = formData.ruleColumn.trim()
           }

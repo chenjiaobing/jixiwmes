@@ -55,7 +55,7 @@
           // 可切换的条数
           pageSizeOptions: ['10', '20', '30', '100', '200'],
           // 数据总数（目前并不知道真实的总数，所以先填写0，在后台查出来后再赋值）
-          total: 0
+          total: 0,
         },
         // 选择的行
         selectedRows: [],
@@ -63,7 +63,7 @@
         dataSource: [],
         // 列配置，控制表格显示的列
         columns: [
-          { key: 'num', title: '序号', width: '80px' },
+          {key: 'num', title: '序号', width: '80px'},
           {
             // 字段key，跟后台数据的字段名匹配
             key: 'ship_name',
@@ -74,11 +74,11 @@
             // 如果加上了该属性，就代表当前单元格是可编辑的，type就是表单的类型，input就是简单的输入框
             type: JVXETypes.input
           },
-          { key: 'call', title: '呼叫', width: '80px', type: JVXETypes.input },
-          { key: 'len', title: '长', width: '80px', type: JVXETypes.input },
-          { key: 'ton', title: '吨', width: '120px', defaultValue: 233, type: JVXETypes.input },
-          { key: 'payer', title: '付款方', width: '120px', defaultValue: '张三', type: JVXETypes.input },
-          { key: 'count', title: '数', width: '40px' },
+          {key: 'call', title: '呼叫', width: '80px', type: JVXETypes.input},
+          {key: 'len', title: '长', width: '80px', type: JVXETypes.input},
+          {key: 'ton', title: '吨', width: '120px', defaultValue: 233, type: JVXETypes.input},
+          {key: 'payer', title: '付款方', width: '120px', defaultValue: '张三', type: JVXETypes.input},
+          {key: 'count', title: '数', width: '40px'},
           {
             key: 'company',
             title: '公司',
@@ -87,7 +87,7 @@
             minWidth: '180px',
             type: JVXETypes.input
           },
-          { key: 'trend', title: '动向', width: '120px', type: JVXETypes.input }
+          {key: 'trend', title: '动向', width: '120px', type: JVXETypes.input},
         ],
         // 查询url地址
         url: {
@@ -95,8 +95,8 @@
           // 模拟保存单行数据（即时保存）
           saveRow: '/mock/vxe/immediateSaveRow',
           // 模拟保存整个表格的数据
-          saveAll: '/mock/vxe/immediateSaveAll'
-        }
+          saveAll: '/mock/vxe/immediateSaveAll',
+        },
       }
     },
     created() {
@@ -107,7 +107,7 @@
       // 加载数据
       loadData() {
         // 封装查询条件
-        const formData = {
+        let formData = {
           pageNo: this.pagination.current,
           pageSize: this.pagination.pageSize
         }
@@ -122,7 +122,7 @@
             // 重置选择
             this.selectedRows = []
           } else {
-            this.$error({ title: '主表查询失败', content: res.message })
+            this.$error({title: '主表查询失败', content: res.message})
           }
         }).finally(() => {
           // 这里是无论成功或失败都会执行的方法，在这里关闭loading
@@ -131,28 +131,28 @@
       },
 
       // 【整体保存】点击保存按钮时触发的事件
-      handleTableSave({ $table, target }) {
+      handleTableSave({$table, target}) {
         // 校验整个表格
         $table.validate().then((errMap) => {
           // 校验通过
           if (!errMap) {
             // 获取所有数据
-            const tableData = target.getTableData()
+            let tableData = target.getTableData()
             console.log('当前保存的数据是：', tableData)
             // 获取新增的数据
-            const newData = target.getNewData()
+            let newData = target.getNewData()
             console.log('-- 新增的数据：', newData)
             // 获取删除的数据
-            const deleteData = target.getDeleteData()
+            let deleteData = target.getDeleteData()
             console.log('-- 删除的数据：', deleteData)
 
             // 【模拟保存】
             this.loading = true
             postAction(this.url.saveAll, tableData).then(res => {
               if (res.success) {
-                this.$message.success('保存成功！')
+                this.$message.success(`保存成功！`)
               } else {
-                this.$message.warn('保存失败：' + res.message)
+                this.$message.warn(`保存失败：` + res.message)
               }
             }).finally(() => {
               this.loading = false
@@ -163,10 +163,11 @@
 
       // 触发单元格删除事件
       handleTableRemove(event) {
+
         // 把 event.deleteRows 传给后台进行删除（注意：这里不会传递前端逻辑新增的数据，因为不需要请求后台删除）
         console.log('待删除的数据: ', event.deleteRows)
         // 也可以只传ID，因为可以根据ID删除
-        const deleteIds = event.deleteRows.map(row => row.id)
+        let deleteIds = event.deleteRows.map(row => row.id)
         console.log('待删除的数据ids: ', deleteIds)
 
         // 模拟请求后台删除
@@ -181,10 +182,10 @@
 
       // 单元格编辑完成之后触发的事件
       handleEditClosed(event) {
-        const { $table, row, column } = event
+        let {$table, row, column} = event
 
-        const field = column.property
-        const cellValue = row[field]
+        let field = column.property
+        let cellValue = row[field]
         // 判断单元格值是否被修改
         if ($table.isUpdateByRow(row, field)) {
           // 校验当前行
@@ -192,7 +193,7 @@
             // 校验通过
             if (!errMap) {
               // 【模拟保存】
-              const hideLoading = this.$message.loading(`正在保存"${column.title}"`, 0)
+              let hideLoading = this.$message.loading(`正在保存"${column.title}"`, 0)
               console.log('即时保存数据：', row)
               putAction(this.url.saveRow, row).then(res => {
                 if (res.success) {
@@ -222,9 +223,9 @@
       // 当选择的行变化时触发的事件
       handleSelectRowChange(event) {
         this.selectedRows = event.selectedRows
-      }
+      },
 
-    }
+    },
   }
 </script>
 

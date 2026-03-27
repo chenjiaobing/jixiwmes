@@ -6,11 +6,13 @@ import com.base.common.constant.enums.ModuleType;
 import java.lang.annotation.*;
 
 /**
- * 系统日志注解
- * 
- * @Author base-boot
+ * 【系统日志注解】
+ * 作用：标记Controller/方法，AOP切面自动记录系统操作日志
+ * 支持：操作日志、登录日志、定时任务日志
+ *
+ * @author base-boot
  * @email baseos@163.com
- * @Date 2019年1月14日
+ * @date 2019年1月14日
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
@@ -18,29 +20,31 @@ import java.lang.annotation.*;
 public @interface AutoLog {
 
 	/**
-	 * 日志内容
-	 * 
-	 * @return
+	 * 日志描述内容
+	 * 示例：用户管理-查询用户列表、部门管理-新增部门
 	 */
 	String value() default "";
 
 	/**
 	 * 日志类型
-	 * 
-	 * @return 0:操作日志;1:登录日志;2:定时任务;
+	 * 0：操作日志（默认）
+	 * 1：登录日志
+	 * 2：定时任务日志
 	 */
 	int logType() default CommonConstant.LOG_TYPE_2;
-	
+
 	/**
-	 * 操作日志类型
-	 * 
-	 * @return （1查询，2添加，3修改，4删除）
+	 * 操作类型
+	 * 1：查询
+	 * 2：添加
+	 * 3：修改
+	 * 4：删除
 	 */
 	int operateType() default 0;
 
 	/**
-	 * 模块类型 默认为common
-	 * @return
+	 * 所属模块类型（默认通用模块）
 	 */
 	ModuleType module() default ModuleType.COMMON;
+
 }

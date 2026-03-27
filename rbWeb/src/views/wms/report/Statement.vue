@@ -3,13 +3,7 @@
     <div class="table-page-search-wrapper">
       <a-form layout="inline">
         <a-row :gutter="24">
-          <a-col
-            :xl="6"
-            :lg="7"
-            :md="8"
-            :sm="24"
-            v-for="(item, index) in searchList"
-            :key="index">
+          <a-col :xl="6" :lg="7" :md="8" :sm="24" v-for="(item, index) in searchList" :key="index">
             <a-form-item :label="$t(item.label)">
               <a-input :placeholder="$t('请输入')" v-model="queryParam[item.field]" v-if="item.mode == 'single'" />
               <div v-else>
@@ -54,7 +48,7 @@
 import { getAction, downFile } from '@/api/manage'
 import { filterDictText } from '@/components/dict/JDictSelectUtil'
 export default {
-  name: 'Cgreport',
+  name: 'cgreport',
   components: {},
   data() {
     return {
@@ -103,17 +97,17 @@ export default {
   },
   methods: {
     pickerChange(e, mode, key) {
-      this.queryParam[key + '_begin'] = mode[0] ? mode[0] : null
-      this.queryParam[key + '_end'] = mode[1] ? mode[1] : null
+      this.queryParam[key+'_begin'] = mode[0]?mode[0]:null
+      this.queryParam[key+'_end'] = mode[1]?mode[1]:null
     },
     ExportXls(title) {
-      const obj = JSON.parse(JSON.stringify(this.queryParam))
+      let obj = JSON.parse(JSON.stringify(this.queryParam))
       for (let key in obj) {
-        if (key.indexOf('_begin') != -1 || key.indexOf('_end') != -1) {
-          key = key.replace('_begin', '')
-          key = key.replace('_end', '')
+        if(key.indexOf('_begin') != -1 || key.indexOf('_end')  != -1  ){
+          key = key.replace('_begin','')
+          key = key.replace('_end','')
           obj[key] = null
-        } else {
+        }else{
           if (!obj[key]) {
             Reflect.deleteProperty(obj, key)
           } else {
@@ -121,7 +115,7 @@ export default {
           }
         }
       }
-      const queryParam = {
+      let queryParam = {
         ...obj,
         ...this.order
       }
@@ -133,15 +127,15 @@ export default {
         if (typeof window.navigator.msSaveBlob !== 'undefined') {
           window.navigator.msSaveBlob(new Blob([data], { type: 'application/vnd.ms-excel' }), title + '.xls')
         } else {
-          const url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
-          const link = document.createElement('a')
+          let url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
+          let link = document.createElement('a')
           link.style.display = 'none'
           link.href = url
           link.setAttribute('download', title + '.xls')
           document.body.appendChild(link)
           link.click()
-          document.body.removeChild(link) // 下载完成移除元素
-          window.URL.revokeObjectURL(url) // 释放掉blob对象
+          document.body.removeChild(link) //下载完成移除元素
+          window.URL.revokeObjectURL(url) //释放掉blob对象
         }
       })
     },
@@ -158,14 +152,14 @@ export default {
       })
     },
     getList() {
-      const obj = JSON.parse(JSON.stringify(this.queryParam))
+      let obj = JSON.parse(JSON.stringify(this.queryParam))
       for (let key in obj) {
-        console.log(key.indexOf('_begin'))
-        if (key.indexOf('_begin') != -1 || key.indexOf('_end') != -1) {
-          key = key.replace('_begin', '')
-          key = key.replace('_end', '')
+        console.log(key.indexOf('_begin'));
+        if(key.indexOf('_begin') != -1 || key.indexOf('_end')  != -1  ){
+          key = key.replace('_begin','')
+          key = key.replace('_end','')
           obj[key] = null
-        } else {
+        }else{
           if (!obj[key]) {
             Reflect.deleteProperty(obj, key)
           } else {
@@ -173,7 +167,7 @@ export default {
           }
         }
       }
-      const queryParam = {
+      let queryParam = {
         // self_tenant_id:1,
         id: this.id,
         ...obj,
@@ -189,7 +183,7 @@ export default {
           item.title = this.$t(item.title)
           item.align = 'left'
           if (item.customRender) {
-            const str = item.customRender
+            let str = item.customRender
             item.customRender = (text, record, index) => {
               return filterDictText(res.result.dictOptions[str], text)
             }
@@ -219,9 +213,9 @@ export default {
       this.getList()
     },
     getRequest() {
-      const url = this.$route.path // 获取url中"?"符后的字串
-      const arr = url.split('/')
-      const id = arr[arr.length - 1]
+      let url = this.$route.path //获取url中"?"符后的字串
+      let arr = url.split('/')
+      let id = arr[arr.length - 1]
       return id
     }
   }

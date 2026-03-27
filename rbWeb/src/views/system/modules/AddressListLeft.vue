@@ -38,7 +38,7 @@
 
       queryTreeData(keyword) {
         this.commonRequestThen(queryDepartTreeList({
-          departName: keyword || undefined
+          departName: keyword ? keyword : undefined
         }))
       },
 
@@ -53,7 +53,7 @@
       handleTreeSelect(selectedKeys, event) {
         if (selectedKeys.length > 0 && this.selectedKeys[0] !== selectedKeys[0]) {
           this.selectedKeys = [selectedKeys[0]]
-          const orgCode = event.node.dataRef.orgCode
+          let orgCode = event.node.dataRef.orgCode
           this.emitInput(orgCode)
         }
       },
@@ -88,7 +88,7 @@
           this.loading = false
           this.cardLoading = false
         })
-      }
+      },
 
     }
   }

@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     :switchFullscreen="true"
     :footer="null"
@@ -41,23 +41,23 @@
     <!-- <a-button type="primary" class="print-button" @click="generateRkOrder" :loading="loading1" >生成</a-button> -->
     <!-- <print-multi-modal ref="printForm" @ok="modalFormOk" /> -->
     <a-table
-      ref="table"
-      size="middle"
-      bordered
-      class="j-table-force-nowrap"
-      :columns="columns"
-      rowKey="index"
-      :data-source="dataSource"
-      :pagination="ipagination"
-      :expandedRowKeys="expandedRowKeys"
-      @expand="handleExpand"
-      :loading="loading"
-      :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-      @change="handleTableChange">
+        ref="table"
+        size="middle"
+        bordered
+        class="j-table-force-nowrap"
+        :columns="columns"
+        rowKey="index"
+        :data-source="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        @expand="handleExpand"
+        :loading="loading"
+        :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+        @change="handleTableChange">
 
-      <span slot="query01" slot-scope="text, record">
-        <a @click="getBuyOrder(record)">{{ record.query01 }}</a>
-      </span>
+        <span slot="query01" slot-scope="text, record">
+          <a @click="getBuyOrder(record)">{{record.query01}}</a>
+        </span>
     </a-table>
     <DataReportNaruModal1 ref="modalForm2" @ok="modalFormOk" />
   </j-modal>
@@ -65,45 +65,46 @@
 
 <script>
 
+
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import DataReportNaruModal1 from './DataReportNaruModal1'
-import debounce from 'lodash/debounce'
-import { getAction, postAction } from '@/api/manage'
+import debounce from 'lodash/debounce';
+import { getAction,postAction} from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
     JDate,
     DataReportNaruModal1
   },
   mixins: [JeecgListMixin],
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '纳入详细',
-      width: 1080,
+      title:"纳入详细",
+      width:1080,
       visible: false,
       model: {
       },
-      batchNoInput: '',
-      isAddPoint: false,
+      batchNoInput:'',
+      isAddPoint:false,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
-      loading1: false,
+      loading1:false,
       confirmLoading: false,
        columns: [
          {
@@ -120,7 +121,7 @@ export default {
         {
           title: '供应商名称',
           align: 'center',
-          dataIndex: 'query03'
+          dataIndex: 'query03',
         },
         {
           title: '物料件号',
@@ -186,41 +187,43 @@ export default {
           title: '异常数',
           align: 'center',
           dataIndex: 'query16'
-        }
+        },
       ],
       expandedRowKeys: [],
-      addOrderList: [
+      addOrderList:[
       ],
-      isorter: {
+      isorter:{
         column: 'createTime,id',
-        order: 'desc,desc'
+        order: 'desc,desc',
       },
       url: {
         list: '/base/reportapi/shujuzongbiaolistDesc',
         imlist: '/busi/busiIm/list',
-        exportXlsUrl: '/busi/busiIm/exportXls2'
+        exportXlsUrl:'/busi/busiIm/exportXls2'
       },
-      goodsNo: '',
-      supplyNo: '',
-      startTime: '',
-      endTime: ''
+      goodsNo:'',
+      supplyNo:'',
+      startTime:'',
+      endTime:'',
     }
   },
   created () {
   },
   methods: {
-    handleExportXls1(type) {
-      if (type == '未清采购订单') {
+    handleExportXls1(type){
+      if(type == '未清采购订单'){
         this.url.exportXlsUrl = '/busi/busiIm/exportXls2'
         this.handleExportXls(type)
       }
     },
     getBuyOrder(record) {
+
       this.$refs.modalForm2.startTime = this.startTime
       this.$refs.modalForm2.endTime = this.endTime
       this.$refs.modalForm2.list(record)
       this.$refs.modalForm2.title = '纳入详情'
       this.$refs.modalForm2.disableSubmit = false
+
     },
     handleExpand(expanded, record) {
         this.expandedRowKeys = []
@@ -228,54 +231,55 @@ export default {
           this.expandedRowKeys.push(record.id)
         }
       },
-    list(record) {
+    list(record){
       this.goodsNo = record.query03
       this.supplyNo = record.query01
-      this.visible = true
+      this.visible = true;
       this.loadData()
     },
 
     loadData(arg) {
-      if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+      if(!this.url.list){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.type = 'naruLpDesc'
       params.goods = this.goodsNo
       params.suply = this.supplyNo
       params.startTime = this.startTime
       params.endTime = this.endTime
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records||res.result;
           this.dataSource.forEach(item => {
               item.cwqNum = item.wqNum
             //  item.imGoodsType = 'lcj'
-        })
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+        });
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource.forEach(item => {
                  item.cwqNum = item.wqNum
-            })
+            });
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
         onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
         // console.log(this.selectionRows,'我是采购单选择的数据')
         },
         // generateRkOrder:debounce(function(){
@@ -332,29 +336,29 @@ export default {
         // });
         // },1000),
       handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
-      this.loadData()
+      this.ipagination = pagination;
+      this.loadData();
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     close () {
-      this.$emit('close')
-      this.visible = false
+      this.$emit('close');
+      this.visible = false;
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     handleCancel () {
       this.close()
     },
     handleOk () {
       this.close()
-    }
+    },
   }
 }
 </script>

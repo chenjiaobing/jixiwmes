@@ -2,7 +2,7 @@
   <j-modal
     :title="title"
     :width="780"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     :disabled="true"
     :switchFullscreen="true"
@@ -17,7 +17,7 @@
               <a-input placeholder="请输入发票号" v-model="invoiceNo"></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="10" :lg="7" :md="15" :sm="24">
+          <a-col  :xl="10" :lg="7" :md="15" :sm="24">
             <a-form-item label="备注">
               <a-input placeholder="请输入备注" v-model="remark"></a-input>
             </a-form-item>
@@ -32,41 +32,41 @@
 
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
-import { getAction, postAction } from '@/api/manage'
+import { getAction,postAction} from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
-    JDate
+    JDate,
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '开票',
-      width: 1080,
+      title:"开票",
+      width:1080,
       visible: false,
       model: {},
       confirmLoading: false,
-      invoiceNo: '',
-      remark: '',
-      ids: '',
+      invoiceNo:'',
+      remark:'',
+      ids:'',
       url: {
-        kaipiaoBatch: '/bms/bmsBillH/kaipiaoBatch'
-      }
+        kaipiaoBatch: '/bms/bmsBillH/kaipiaoBatch',
+      },
     }
   },
   created () {
   },
   methods: {
-       list(ids1) {
-         this.visible = true
+       list(ids1){
+         this.visible = true;
         //  console.log(ids1,'0000')
          this.ids = ids1.join(',')
-         console.log(this.ids, '00900')
+         console.log(this.ids,'00900')
         },
     close () {
-      this.$emit('close')
-      this.visible = false
+      this.$emit('close');
+      this.visible = false;
       this.invoiceNo = '',
       this.remark = ''
     },
@@ -74,34 +74,34 @@ export default {
       this.close()
     },
     handleOk () {
-      if (!this.invoiceNo) {
+      if(!this.invoiceNo){
              this.$message.warn('请输入发票号')
              return
        }
-      console.log(this.invoiceNo, '发票号')
-      const that = this
+      console.log(this.invoiceNo,'发票号')
+      var that = this;
           that.$confirm({
-          title: '确认操作',
-          content: '确定生成开票记录?',
-          onOk: function() {
-            getAction('/bms/bmsBillH/kaipiaoBatch', {
-            ids: that.ids,
-            invoiceNo: that.invoiceNo,
-            remark: that.remark
-          }).then(res => {
-            if (res.success) {
+          title:"确认操作",
+          content:"确定生成开票记录?",
+          onOk: function(){
+            getAction(`/bms/bmsBillH/kaipiaoBatch`,{
+            ids:that.ids,
+            invoiceNo:that.invoiceNo,
+            remark:that.remark
+          }).then(res =>{
+            if(res.success){
               that.visible = false
               that.invoiceNo = '',
               that.remark = ''
               this.close()
               return that.$message.success('开票记录已生成')
-            } else {
+            }else{
               that.$message.error(res.message)
             }
           })
           }
-        })
-    }
+        });
+    },
   }
 }
 </script>

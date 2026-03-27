@@ -292,7 +292,7 @@
 					if (res.data.success) {
 						if (!res.data.result) {
 							this.$refs.popup.open();
-							return
+
 						} else {
 							this.changeFlowStatus(1)
 							this.completeTask()

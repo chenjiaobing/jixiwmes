@@ -30,13 +30,13 @@
                 style="left: 10px"
                 @click="searchQuery"
                 icon="search"
-              >{{ $t('查询') }}</a-button>
+              >{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px;left: 10px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </a-col>
           </span>
           <span style="float: right;overflow: hidden;" class="table-page-search-submitButtons">
@@ -46,7 +46,7 @@
                 style="left: 10px"
                 @click="createObj.visible=true"
                 icon="search"
-              >{{ $t('创建流程模型') }}</a-button>
+              >{{$t('创建流程模型')}}</a-button>
             </a-col>
           </span>
         </a-row>
@@ -66,7 +66,7 @@
       :loading="loading"
       @change="handleTableChange"
     >
-      <span slot="revision" slot-scope="text, record">v.{{ text }}</span>
+      <span slot="revision" slot-scope="text, record">v.{{text}}</span>
       <span slot="metaInfo" slot-scope="text, record">
         <j-ellipsis :value="JSON.parse(text).description" :length="10" />
       </span>
@@ -75,9 +75,9 @@
         <j-ellipsis :value="text" :length="10" />
       </span>
       <span slot="make" slot-scope="text, record">
-        <a href="javascript:void(0);" @click="deployment(record)">{{ $t('发布') }}</a>
+        <a href="javascript:void(0);" @click="deployment(record)">{{$t('发布')}}</a>
         <a-divider type="vertical" />
-        <a href="javascript:void(0);" @click="updatelc(record.id)">{{ $t('设计流程') }}</a>
+        <a href="javascript:void(0);" @click="updatelc(record.id)">{{$t('设计流程')}}</a>
         <a-divider type="vertical" />
         <a-popconfirm
           :title="$t('是否确认删除?')"
@@ -86,30 +86,30 @@
           okText="Yes"
           cancelText="No"
         >
-          <a href="javascript:void(0);">{{ $t('删除') }}</a>
+          <a href="javascript:void(0);">{{$t('删除')}}</a>
         </a-popconfirm>
       </span>
     </a-table>
     <!-- table区域-end -->
     <a-modal
       :title="$t('创建模型')"
-      :open="createObj.visible"
+      :visible="createObj.visible"
       @ok="createObjOk"
       :confirmLoading="createObj.confirmLoading"
       @cancel="createObj.visible = false"
     >
       <div>
-        {{ $t('模型名称：') }}
+        {{$t('模型名称：')}}
         <a-input :placeholder="$t('输入模型名称')" v-model="createObj.name"></a-input>
-        <br />{{ $t('模型Key：') }}
+        <br />{{$t('模型Key：')}}
         <a-input :placeholder="$t('输入模型Key')" v-model="createObj.key"></a-input>
-        <br />{{ $t('模型描述：') }}
+        <br />{{$t('模型描述：')}}
         <a-textarea :placeholder="$t('输入模型描述')" v-model="createObj.description" :rows="1" />
       </div>
     </a-modal>
     <a-modal
       :title="$t('设计模型')"
-      :open="updateObj.visible"
+      :visible="updateObj.visible"
       :footer="null"
       :maskClosable="false"
       width="90%"
@@ -142,14 +142,14 @@ export default {
   },
   data() {
     return {
-      /* 流程设计器连接 */
+      /*流程设计器连接*/
       iframUrl: '',
-      /* 新增流程框参数 */
+      /*新增流程框参数*/
       createObj: {
         visible: false,
         confirmLoading: false
       },
-      /* 设计流程框参数 */
+      /*设计流程框参数*/
       updateObj: {
         visible: false,
         confirmLoading: false
@@ -226,7 +226,7 @@ export default {
           dataIndex: '',
           scopedSlots: { customRender: 'make' },
           align: 'center',
-          fixed: 'right'
+          fixed:'right'
         }
       ],
       labelCol: {
@@ -247,27 +247,27 @@ export default {
     }
   },
   methods: {
-    /* 创建流程 */
+    /*创建流程*/
     createObjOk(e) {
       this.createObj.confirmLoading = true
       this.updateObj.visible = true
-      this.iframUrl = `${window._CONFIG.domianURL}${this.url.create}?name=${this.createObj.name || ''}&key=${this
+      this.iframUrl = `${window._CONFIG['domianURL']}${this.url.create}?name=${this.createObj.name || ''}&key=${this
         .createObj.key || ''}&description=${this.createObj.description || ''}`
       this.createObj.visible = false
       this.createObj.confirmLoading = false
     },
-    /* 修改流程 */
+    /*修改流程*/
     updatelc(id) {
-      const _this = this
+      var _this = this
       this.$message.loading(this.$t('稍等。。。'), 0.8).then(() => {
         _this.createObj.confirmLoading = true
-        _this.iframUrl = `${window._CONFIG.domianURL}${_this.url.update}${id}`
+        _this.iframUrl = `${window._CONFIG['domianURL']}${_this.url.update}${id}`
         _this.updateObj.visible = true
         _this.createObj.confirmLoading = false
       })
     },
     cancelUpdate() {
-      const _this = this
+      var _this = this
       this.$confirm({
         title: this.$t('关闭前请确认已保存修改?'),
         content: this.$t('关闭后未保存的修改将丢失！'),
@@ -283,14 +283,14 @@ export default {
         }
       })
     },
-    /* 发布流程 */
+    /*发布流程*/
     deployment(row) {
-      const _this = this
-      const id = row.id
-      const name = row.name
+      var _this = this
+      var id = row.id
+      var name = row.name
       this.$confirm({
         title: this.$t('确认部署流程?'),
-        content: this.$t('确认部署流程：') + this.$t(`${name}`),
+        content: this.$t('确认部署流程：')+this.$t(`${name}`),
         onOk() {
           getAction(_this.url.deployment + id).then(res => {
             if (res.success) {
@@ -304,7 +304,7 @@ export default {
         onCancel() {}
       })
     },
-    /* 删除模型 */
+    /*删除模型*/
     deletelc(y, row) {
       console.log(y, row)
       if (y) {
@@ -319,11 +319,11 @@ export default {
       }
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       // this.loadData();
@@ -333,15 +333,15 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          const records = res.result || []
+          let records = res.result || []
           this.dataSource = records
           this.ipagination.total = records.length
         }
@@ -352,16 +352,16 @@ export default {
       })
     },
     getQueryParams() {
-      const param = Object.assign({}, this.queryParam, this.isorter)
+      var param = Object.assign({}, this.queryParam, this.isorter)
       delete param.createTimeRange // 时间参数不传递后台
       return filterObj(param)
     },
 
     // 重置
     searchReset() {
-      const that = this
-      const logType = that.queryParam.logType
-      that.queryParam = {} // 清空查询区域参数
+      var that = this
+      var logType = that.queryParam.logType
+      that.queryParam = {} //清空查询区域参数
       that.queryParam.logType = logType
       that.loadData(this.ipagination.current)
     },

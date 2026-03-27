@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -104,7 +104,7 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           formData.departId = this.departId
           httpAction(httpurl, formData, method)
             .then(res => {
@@ -129,7 +129,7 @@ export default {
       if (/[\u4E00-\u9FA5]/g.test(value)) {
         callback('部门角色编码不可输入汉字!')
       } else {
-        const params = {
+        var params = {
           tableName: 'sys_depart_role',
           fieldName: 'role_code',
           fieldVal: value,
@@ -148,5 +148,5 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 </style>

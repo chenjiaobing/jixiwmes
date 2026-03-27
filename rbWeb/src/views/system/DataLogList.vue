@@ -17,8 +17,8 @@
 
           <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
             <a-col :md="6" :sm="24">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" style="margin-left: 8px" icon="reload" @click="searchReset">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" style="margin-left: 8px" icon="reload"  @click="searchReset">{{$t('重置')}}</a-button>
             </a-col>
           </span>
         </a-row>
@@ -27,16 +27,16 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleCompare()" type="primary" icon="plus">{{ $t('数据比较') }}</a-button>
+      <a-button @click="handleCompare()" type="primary" icon="plus">{{$t('数据比较')}}</a-button>
     </div>
 
     <!--table区 -->
     <div>
       <!--已选择的清空 -->
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i>{{ $t('已选择') }}&nbsp;
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}&nbsp;&nbsp;
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i>{{$t('已选择')}}&nbsp;
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}&nbsp;&nbsp;
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
       <a-table
         ref="table"
@@ -75,7 +75,7 @@ export default {
   data() {
     return {
       description: '数据日志管理页面',
-      // 表头
+      //表头
       columns: [
         {
           title: this.$t('表名'),
@@ -128,7 +128,7 @@ export default {
       }
     },
     openNotifIcon(msg) {
-      this.$notification.warning({
+      this.$notification['warning']({
         message: this.$t('提示信息'),
         description: msg
       })

@@ -1,35 +1,33 @@
 package com.base.common.util;
 
-import javax.servlet.http.HttpServletRequest;
-
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.servlet.http.HttpServletRequest;
+
 /**
- * IP地址
- * 
- * @Author base-boot
- * @email baseos@163.com
- * @Date 2019年01月14日
+ * IP地址工具类
+ * 支持获取经过反向代理后的真实客户端IP
+ *
+ * @author base-boot
+ * @date 2019-01-14
  */
 public class IPUtils {
-	private static final Logger logger = LoggerFactory.getLogger(IPUtils.class);
 
-	/**
-	 * 获取IP地址
-	 * 
-	 * 使用Nginx等反向代理软件， 则不能通过request.getRemoteAddr()获取IP地址
-	 * 如果使用了多级反向代理的话，X-Forwarded-For的值并不止一个，而是一串IP地址，X-Forwarded-For中第一个非unknown的有效IP字符串，则为真实IP地址
-	 */
-	public static String getIpAddr(HttpServletRequest request) {
-    	String ip = null;
+    private static final Logger logger = LoggerFactory.getLogger(IPUtils.class);
+
+    /**
+     * 获取客户端真实IP地址（兼容Nginx等代理环境）
+     */
+    public static String getIpAddr(HttpServletRequest request) {
+        String ip;
         try {
             ip = request.getHeader("x-forwarded-for");
             if (StringUtils.isEmpty(ip) || "unknown".equalsIgnoreCase(ip)) {
                 ip = request.getHeader("Proxy-Client-IP");
             }
-            if (StringUtils.isEmpty(ip) || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
+            if (StringUtils.isEmpty(ip) || "unknown".equalsIgnoreCase(ip)) {
                 ip = request.getHeader("WL-Proxy-Client-IP");
             }
             if (StringUtils.isEmpty(ip) || "unknown".equalsIgnoreCase(ip)) {
@@ -42,17 +40,10 @@ public class IPUtils {
                 ip = request.getRemoteAddr();
             }
         } catch (Exception e) {
-        	logger.error("IPUtils ERROR ", e);
+            logger.error("获取IP地址异常", e);
+            return null;
         }
-        
-//        //使用代理，则获取第一个IP地址
-//        if(StringUtils.isEmpty(ip) && ip.length() > 15) {
-//			if(ip.indexOf(",") > 0) {
-//				ip = ip.substring(0, ip.indexOf(","));
-//			}
-//		}
-        
         return ip;
     }
-	
+
 }

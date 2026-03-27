@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     :okButtonProps="{ props: {disabled: disableSubmit} }"
     @ok="handleOk"
@@ -146,7 +146,7 @@ export default {
       url: {
         add: '/test/order/addCustomer',
         edit: '/test/order/editCustomer',
-        fileUpload: window._CONFIG.domianURL + '/sys/common/upload',
+        fileUpload: window._CONFIG['domianURL'] + '/sys/common/upload',
         getOrderCustomerList: '/test/order/listOrderCustomerByMainId'
       },
       validatorRules: {
@@ -243,7 +243,7 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           console.log(formData)
           formData.orderId = this.orderId
           if (this.fileList != '') {

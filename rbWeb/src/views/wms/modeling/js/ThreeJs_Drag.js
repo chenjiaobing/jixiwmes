@@ -1,3 +1,4 @@
+
 /*
   * 需要在jsp中导入的包
   <script src="./ThreeJs/DragControls.js"></script>
@@ -5,13 +6,13 @@
   */
  import $ from 'jquery'
 
- const ThreeJs_Drag = function (_camera, _domElement, _scene, _controls, _isPaused) {
+ const ThreeJs_Drag = function ( _camera, _domElement, _scene, _controls, _isPaused) {
     // 过滤不是 Mesh 的物体,例如辅助网格
-    const objects = []
-    for (let i = 0; i < _scene.children.length; i++) {
-        const Msg = _scene.children[i].name.split('$')
-        if (_scene.children[i].isMesh && Msg[0] == '货物') {
-            objects.push(_scene.children[i])
+    var objects = [];
+    for (var i = 0; i < _scene.children.length; i++) {
+        var Msg =  _scene.children[i].name.split("$");
+        if (_scene.children[i].isMesh && Msg[0] == "货物") {
+            objects.push(_scene.children[i]);
         }
     }
 
@@ -97,6 +98,7 @@
 //
 // return transformControls;
 }
+
 
 export default {
         ThreeJs_Drag

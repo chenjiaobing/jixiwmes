@@ -51,7 +51,7 @@
               :wrapperCol="wrapperCol"
               prop="omsStatus"
             >
-              <j-dict-select-tag
+             <j-dict-select-tag
                 type="radio"
                 v-model="model.omsStatus"
                 dictCode="is_select"
@@ -148,7 +148,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: ''
-          }
+          },
           // {
           //   title: this.$t('主表id'),
           //   key: 'omsPid',
@@ -170,7 +170,7 @@ export default {
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
@@ -188,7 +188,7 @@ export default {
       this.omsFrontPageDetailTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map(key => getRefPromise(this, key))
+      let values = this.tableKeys.map(key => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -196,11 +196,11 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.id }
+        let params = { id: this.model.id }
         this.requestSubTableData(this.url.omsFrontPageDetail.list, params, this.omsFrontPageDetailTable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -219,7 +219,7 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
       return {
         ...main, // 展开
         omsFrontPageDetailList: allValues.tablesValue[0].values

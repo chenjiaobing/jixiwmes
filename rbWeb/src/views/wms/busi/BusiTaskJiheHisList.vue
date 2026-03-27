@@ -27,10 +27,7 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('班次')">
-                <j-dict-select-tag
-                  type="list"
-                  v-model="queryParam.workClass"
-                  dictCode="bc"
+                <j-dict-select-tag type="list" v-model="queryParam.workClass" dictCode="bc"
                   :placeholder="$t('请选择班次')" />
               </a-form-item>
             </a-col>
@@ -53,14 +50,8 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('操作人')">
-                <j-popup
-                  v-model="queryParam.operUser_t"
-                  field="operUser_t"
-                  org-fields="username,realname"
-                  dest-fields="operUser,operUser_t"
-                  code="sys_user"
-                  :multi="false"
-                  @input="popupCallback" />
+                <j-popup v-model="queryParam.operUser_t" field="operUser_t" org-fields="username,realname"
+                  dest-fields="operUser,operUser_t" code="sys_user" :multi="false" @input="popupCallback" />
                 <!-- <a-input :placeholder="$t('请输入操作人')" v-model="queryParam.operUser"></a-input> -->
               </a-form-item>
             </a-col>
@@ -78,10 +69,7 @@
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
+              <a-button type="primary" @click="searchReset" icon="reload"
                 style="margin-left: 8px">{{ $t('重置') }}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
@@ -97,24 +85,14 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:jhTkExp'"
+      <a-button type="primary" icon="download" v-has="'admin:jhTkExp'"
         @click="handleExportXls('历史任务-稽核')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <!-- <a-button type="primary" icon="import">{{$t('导入')}}</a-button> -->
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -132,40 +110,21 @@
         <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:jhTkClear'">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="BusiTaskJiheHisList"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-        class="j-table-force-nowrap"
+      <e-table headingCode="BusiTaskJiheHisList" ref="table" size="middle" bordered rowKey="id" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
         @change="handleTableChange">
         <template slot="htmlSlot" slot-scope="text">
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt
+          <img v-else :src="getImgView(text)" height="25px" alt
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)"
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)"
             v-has="'admin:jhTkDwLoad'">{{ $t('下载') }}</a-button>
         </template>
 
@@ -231,43 +190,43 @@ export default {
         {
           title: this.$t('操作'),
           dataIndex: 'action',
-          align: 'center',
+          align: "center",
           fixed: 'left',
           scopedSlots: { customRender: 'action' }
         },
         {
           title: this.$t('任务单号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'taskNo'
         },
         {
           title: this.$t('物料件号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'goodsNo'
         },
         {
           title: this.$t('物料名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'goodsName'
         },
         {
           title: this.$t('载具码'),
-          align: 'center',
+          align: "center",
           dataIndex: 'stackNo'
         },
         {
           title: this.$t('供应商代码'),
-          align: 'center',
+          align: "center",
           dataIndex: 'suplyCode'
         },
         {
           title: this.$t('供应商名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'suplyName'
         },
         {
           title: this.$t('任务类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'taskType_dictText'
         },
         // {
@@ -277,37 +236,37 @@ export default {
         // },
         {
           title: this.$t('源类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'sourceType_dictText'
         },
         {
           title: this.$t('当前仓位'),
-          align: 'center',
+          align: "center",
           dataIndex: 'sourceStorage'
         },
         {
           title: this.$t('目标类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'tarType_dictText'
         },
         {
           title: this.$t('目标仓位'),
-          align: 'center',
+          align: "center",
           dataIndex: 'tarStorage'
         },
         {
           title: this.$t('任务数量'),
-          align: 'center',
+          align: "center",
           dataIndex: 'taskNum'
         },
         {
           title: this.$t('任务单位'),
-          align: 'center',
+          align: "center",
           dataIndex: 'taskUnit'
         },
         {
           title: this.$t('已完成数量'),
-          align: 'center',
+          align: "center",
           dataIndex: 'completeNum'
         },
         // {
@@ -317,39 +276,39 @@ export default {
         // },
         {
           title: this.$t('班次'),
-          align: 'center',
+          align: "center",
           dataIndex: 'workClass_dictText'
         },
         {
           title: this.$t('班次时间'),
-          align: 'center',
-          dataIndex: 'workClassDate'
+          align: "center",
+          dataIndex: 'workClassDate',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
         },
         {
           title: this.$t('请求人'),
-          align: 'center',
+          align: "center",
           dataIndex: 'reqUser'
         },
         {
           title: this.$t('请求时间'),
-          align: 'center',
-          dataIndex: 'reqTime'
+          align: "center",
+          dataIndex: 'reqTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
         },
         {
           title: this.$t('操作人'),
-          align: 'center',
+          align: "center",
           dataIndex: 'operUser'
         },
         {
           title: this.$t('最后操作时间'),
-          align: 'center',
-          dataIndex: 'operTime'
+          align: "center",
+          dataIndex: 'operTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -366,7 +325,7 @@ export default {
         // },
         {
           title: this.$t('任务优先级'),
-          align: 'center',
+          align: "center",
           dataIndex: 'priority_dictText'
         },
         // {
@@ -384,27 +343,27 @@ export default {
         // },
         {
           title: this.$t('处理状态'),
-          align: 'center',
+          align: "center",
           dataIndex: 'dealStatus_dictText'
         },
         {
           title: this.$t('是否异常单'),
-          align: 'center',
+          align: "center",
           dataIndex: 'isUnnormal_dictText'
         },
         {
           title: this.$t('生产批次'),
-          align: 'center',
+          align: "center",
           dataIndex: 'produceBatchNo'
         },
         {
           title: this.$t('生产日期'),
-          align: 'center',
+          align: "center",
           dataIndex: 'imBatchNo'
         },
         {
           title: this.$t('附件ID'),
-          align: 'center',
+          align: "center",
           dataIndex: 'fileId'
         },
         // {
@@ -437,28 +396,28 @@ export default {
         // },
         {
           title: this.$t('创建人'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createBy_dictText'
         },
         {
           title: this.$t('创建日期'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createTime'
         },
         {
           title: this.$t('备注'),
-          align: 'center',
+          align: "center",
           dataIndex: 'remark'
-        }
+        },
       ],
       url: {
         // list: "/busi/busiTaskJiheHis/list",
-        list: '/busi/busiTaskImHis/list',
-        delete: '/busi/busiTaskJiheHis/delete',
-        deleteBatch: '/busi/busiTaskJiheHis/deleteBatch',
+        list: "/busi/busiTaskImHis/list",
+        delete: "/busi/busiTaskJiheHis/delete",
+        deleteBatch: "/busi/busiTaskJiheHis/deleteBatch",
         // exportXlsUrl: "/busi/busiTaskJiheHis/exportXls",
-        exportXlsUrl: '/busi/busiTaskImHis/exportXls',
-        importExcelUrl: 'busi/busiTaskJiheHis/importExcel'
+        exportXlsUrl: "/busi/busiTaskImHis/exportXls",
+        importExcelUrl: "busi/busiTaskJiheHis/importExcel",
 
       },
       dictOptions: {},
@@ -472,39 +431,39 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     initDictConfig() { },
     loadData(arg) {
       if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.taskType = this.taskType
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          this.dataSource = res.result.records || res.result
+          this.dataSource = res.result.records || res.result;
           if (res.result.total) {
-            this.ipagination.total = res.result.total
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'taskNo', text: '任务单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'taskType', text: '任务类型', dictCode: '' })
       // fieldList.push({ type: 'string', value: 'linkName', text: '关联单号名称', dictCode: '' })
@@ -538,7 +497,7 @@ export default {
       // fieldList.push({ type: 'date', value: 'bakTime', text: '备份时间' })
       fieldList.push({ type: 'Text', value: 'remark', text: '备注', dictCode: '' })
       this.superFieldList = fieldList
-    }
+    },
   }
 }
 </script>

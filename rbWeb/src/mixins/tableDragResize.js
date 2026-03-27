@@ -1,38 +1,38 @@
-import Vue from 'vue'
-import VueDraggableResizable from 'vue-draggable-resizable'
+import Vue from "vue";
+import VueDraggableResizable from "vue-draggable-resizable";
 
-Vue.component('VueDraggableResizable', VueDraggableResizable)
+Vue.component("vue-draggable-resizable", VueDraggableResizable);
 function initDrag(columns) {
-  const draggingMap = {}
+  const draggingMap = {};
   columns.forEach((col) => {
-    draggingMap[col.key] = col.width
-  })
-  const draggingState = Vue.observable(draggingMap)
+    draggingMap[col.key] = col.width;
+  });
+  const draggingState = Vue.observable(draggingMap);
   return (h, props, children) => {
-    let thDom = null
+    let thDom = null;
 
-    const { key, ...restProps } = props
-    let col
-    if (key === 'selection-column') {
-      // 表格加了复选框，不加这个判断col会是undefided
-      col = {}
+    const { key, ...restProps } = props;
+    let col;
+    if (key === "selection-column") {
+      //表格加了复选框，不加这个判断col会是undefided
+      col = {};
     } else {
       col = columns.find((col) => {
-        const k = col.dataIndex || col.key
-        return k === key
-      })
+        const k = col.dataIndex || col.key;
+        return k === key;
+      });
     }
     if (!col || !col.width) {
-      return <th {...restProps}>{children}</th>
+      return <th {...restProps}>{children}</th>;
     }
     const onDrag = (x) => {
-      draggingState[key] = 0
-      col.width = Math.max(x, 1)
-    }
+      draggingState[key] = 0;
+      col.width = Math.max(x, 1);
+    };
 
     const onDragstop = () => {
-      draggingState[key] = thDom.getBoundingClientRect().width
-    }
+      draggingState[key] = thDom.getBoundingClientRect().width;
+    };
     return (
       <th
         {...restProps}
@@ -54,8 +54,8 @@ function initDrag(columns) {
           onDragstop={onDragstop}
         ></vue-draggable-resizable>
       </th>
-    )
-  }
+    );
+  };
 }
 export default {
   methods: {
@@ -63,9 +63,9 @@ export default {
         console.log(columns)
       return {
         header: {
-          cell: initDrag(columns)
-        }
-      }
-    }
-  }
-}
+          cell: initDrag(columns),
+        },
+      };
+    },
+  },
+};

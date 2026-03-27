@@ -181,7 +181,7 @@
 				if(itr == -1){
 					this.music.error()
 					uni.showToast({title:"未捆包机种找不到" + value,icon: 'none'})
-					return
+
 				}else{
 					this.XLHlist.push({...obj,query03:itr.query04,query04:itr.query05,query05:itr.query06})
 					this.music.success()

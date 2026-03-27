@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -30,7 +30,7 @@
 
         <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('排序值')">
           <a-input-number :min="1" v-decorator="['sortOrder',{'initialValue':1}]" />
-          {{ $t('值越小越靠前，支持小数') }}
+          {{$t('值越小越靠前，支持小数')}}
         </a-form-item>
 
         <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('是否启用')" hasFeedback>
@@ -85,7 +85,7 @@ export default {
     edit(record) {
       if (record.id) {
         this.dictId = record.dictId
-        this.visibleCheck = record.status == 1
+        this.visibleCheck = record.status == 1 ? true : false
       }
       this.form.resetFields()
       this.model = Object.assign({}, record)
@@ -115,7 +115,7 @@ export default {
           values.itemText = (values.itemText || '').trim()
           values.itemValue = (values.itemValue || '').trim()
           values.description = (values.description || '').trim()
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           formData.status = this.status
           let obj
           if (!this.model.id) {
@@ -149,7 +149,7 @@ export default {
     },
     validateItemValue(rule, value, callback) {
       if (value) {
-        const reg = new RegExp("[`_~!@#$^&*()=|{}'<>《》/?！￥（）—【】‘；：”“。，、？]")
+        let reg = new RegExp("[`_~!@#$^&*()=|{}'<>《》/?！￥（）—【】‘；：”“。，、？]")
         if (reg.test(value)) {
           callback('数据值不能包含特殊字符！')
         } else {

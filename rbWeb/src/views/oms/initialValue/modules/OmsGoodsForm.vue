@@ -151,8 +151,8 @@
         </a-row>
       </a-form-model>
     </j-form-container>
-    <!-- 子表单区域 -->
-    <!-- <j-editable-table
+      <!-- 子表单区域 -->
+        <!-- <j-editable-table
           :ref="refKeys[0]"
           :loading="omsGoodsConfigTable.loading"
           :columns="omsGoodsConfigTable.columns"
@@ -167,11 +167,11 @@
 </template>
 
 <script>
-  import { changeUnit, validateDuplicateValue, replaceSqlKey } from '@/utils/util'
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { changeUnit } from '@/utils/util'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
-
-  import { httpAction, getAction } from '@/api/manage'
+  import { validateDuplicateValue,replaceSqlKey} from '@/utils/util'
+  import { httpAction,getAction } from '@/api/manage'
 
   export default {
     name: 'OmsGoodsForm',
@@ -179,38 +179,38 @@
     components: {
     },
     created() {
-      console.log(replaceSqlKey(this.$store.getters.authSql.supplyAuthSql, 'supply_no', 'oms_suply_code'), '999')
+      console.log(replaceSqlKey(this.$store.getters.authSql.supplyAuthSql,'supply_no','oms_suply_code'),'999');
     },
     data() {
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 8 }
+          sm: { span: 8 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
-        model: {
+        model:{
         },
-        param1: {
-          supply_no1: replaceSqlKey(this.$store.getters.authSql.supplyAuthSql, 'supply_no', 'oms_suply_code')
+        param1:{
+          supply_no1:replaceSqlKey(this.$store.getters.authSql.supplyAuthSql,'supply_no','oms_suply_code')
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
         validatorRules: {
-           whNo: [{ required: true, message: '请选择仓库' }],
-           omsGoodsName: [{ required: true, message: '请输入物料名称' }],
-           omsGoodsCode: [{ required: true, message: '请输入物料件号' }],
-           actDay: [{ required: true, message: '请输入有效期（天）' }],
-           omsGoodsUnit: [{ required: true, message: '请选择基本单位' }],
-           omsGoodsType: [{ required: true, message: '请选择物料分类' }],
-           omsGoodsDetail: [{ required: true, message: '请输入物料分类描述' }],
-           omsRoughWeight: [{ required: true, message: '请输入重量' }],
-           mianjianType: [{ required: true, message: '请选择检验类型' }]
+           whNo: [ { required: true, message: '请选择仓库'}, ],
+           omsGoodsName: [ { required: true, message: '请输入物料名称'}, ],
+           omsGoodsCode: [ { required: true, message: '请输入物料件号'}, ],
+           actDay: [ { required: true, message: '请输入有效期（天）'}, ],
+           omsGoodsUnit: [ { required: true, message: '请选择基本单位'}, ],
+           omsGoodsType: [ { required: true, message: '请选择物料分类'}, ],
+           omsGoodsDetail: [ { required: true, message: '请输入物料分类描述'}, ],
+           omsRoughWeight: [ { required: true, message: '请输入重量'}, ],
+           mianjianType: [ { required: true, message: '请选择检验类型'}, ],
         },
-        refKeys: ['omsGoodsConfig'],
-        tableKeys: ['omsGoodsConfig'],
+        refKeys: ['omsGoodsConfig', ],
+        tableKeys:['omsGoodsConfig', ],
         activeKey: 'omsGoodsConfig',
         // oms_goods_config
         omsGoodsConfigTable: {
@@ -226,15 +226,15 @@
             orgFields: 'oms_goods_code,oms_goods_name',
             width: '200px',
             placeholder: '请输入${title}',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
             {
               title: '物料名称',
               key: 'omsGoodsName',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             // {
             //   title: '拆合标志',
@@ -248,52 +248,52 @@
               title: '拆分数量',
               key: 'omsGoodsNum',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '堆码层数',
               key: 'dmNum',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '每层箱数',
               key: 'dmBoxNum',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '每箱数量',
               key: 'eachDBoxNum',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
-            }
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
+            },
           ]
         },
         url: {
-          add: '/jeeoms/omsGoods/add',
-          edit: '/jeeoms/omsGoods/edit',
-          queryById: '/jeeoms/omsGoods/queryById',
+          add: "/jeeoms/omsGoods/add",
+          edit: "/jeeoms/omsGoods/edit",
+          queryById: "/jeeoms/omsGoods/queryById",
           omsGoodsConfig: {
             list: '/jeeoms/omsGoods/queryOmsGoodsConfigByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -301,47 +301,47 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-      addBefore() {
-        this.omsGoodsConfigTable.dataSource = []
+      addBefore(){
+        this.omsGoodsConfigTable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       handleOk2 () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
-              that.close()
+              that.confirmLoading = false;
+              that.close();
             })
-          } else {
+          }else{
              return false
           }
         })
@@ -350,28 +350,28 @@
       editAfter() {
         this.$nextTick(() => {
         })
-        const that = this
+        let that = this
         // 加载子表数据
         if (this.model.id) {
           // 单位换算
-          const lengthUnit = this.$store.state.app.lengthUnit
-          const weightUnit = this.$store.state.app.weightUnit
-          this.model.omsLongs = changeUnit(that.model.omsLongs, 'CM', lengthUnit)
-          this.model.omsWidths = changeUnit(that.model.omsWidths, 'CM', lengthUnit)
-          this.model.omsHeighs = changeUnit(that.model.omsHeighs, 'CM', lengthUnit)
-          this.model.omsSuttle = changeUnit(that.model.omsSuttle, 'CM', weightUnit)
-          const params = { id: this.model.id }
+          let lengthUnit = this.$store.state.app.lengthUnit
+          let weightUnit = this.$store.state.app.weightUnit
+          this.model.omsLongs = changeUnit(that.model.omsLongs,'CM',lengthUnit,)
+          this.model.omsWidths = changeUnit(that.model.omsWidths,'CM',lengthUnit)
+          this.model.omsHeighs = changeUnit(that.model.omsHeighs,'CM',lengthUnit)
+          this.model.omsSuttle = changeUnit(that.model.omsSuttle,'CM',weightUnit)
+          let params = { id: this.model.id }
           this.requestSubTableData(this.url.omsGoodsConfig.list, params, this.omsGoodsConfigTable)
         }
       },
       close() {
         this.visible = false
         this.$emit('close')
-        console.log(this.model, 'close')
+        console.log(this.model,'close')
       },
 
-      // 校验所有一对一子表表单
-      validateSubForm(allValues) {
+      //校验所有一对一子表表单
+      validateSubForm(allValues){
           // return new Promise((resolve,reject)=>{
           //   Promise.all([
           //   ]).then(() => {
@@ -389,24 +389,24 @@
       },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const lengthUnit = this.$store.state.app.lengthUnit
-        const weightUnit = this.$store.state.app.weightUnit
-        this.model.omsLongs = changeUnit(this.model.omsLongs, lengthUnit, 'CM')
-        this.model.omsWidths = changeUnit(this.model.omsWidths, lengthUnit, 'CM')
-        this.model.omsHeighs = changeUnit(this.model.omsHeighs, lengthUnit, 'CM')
-        this.model.omsSuttle = changeUnit(this.model.omsSuttle, weightUnit, 'CM')
-        const main = Object.assign(this.model, allValues.formValue)
+        let lengthUnit = this.$store.state.app.lengthUnit
+        let weightUnit = this.$store.state.app.weightUnit
+        this.model.omsLongs = changeUnit(this.model.omsLongs,lengthUnit,'CM')
+        this.model.omsWidths = changeUnit(this.model.omsWidths,lengthUnit,'CM')
+        this.model.omsHeighs = changeUnit(this.model.omsHeighs,lengthUnit,'CM')
+        this.model.omsSuttle = changeUnit(this.model.omsSuttle,weightUnit,'CM')
+        let main = Object.assign(this.model, allValues.formValue)
         return {
           ...main, // 展开
-          omsGoodsConfigList: allValues.tablesValue[0].values
+          omsGoodsConfigList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
       },
     popupCallback(value, row) {
       this.model = Object.assign(this.model, row)
-    }
+    },
     }
   }
 </script>

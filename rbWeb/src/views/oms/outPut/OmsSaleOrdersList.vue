@@ -213,8 +213,8 @@
           </template>
           <a-col :xl="4" :lg="7" :md="8" :sm="24">
             <span style="float: left; overflow: hidden" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -228,8 +228,8 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('oms_sale_orders')">{{ $t('导出') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('oms_sale_orders')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -238,7 +238,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
@@ -246,22 +246,22 @@
         ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"
       ></j-super-query>
-      <a-button type="primary" icon="download" @click="downloadExcel('订单信息模板')">{{ $t('Excel模板下载') }}</a-button>
+      <a-button type="primary" icon="download" @click="downloadExcel('订单信息模板')">{{$t('Excel模板下载')}}</a-button>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
-          <a-menu-item key="1" @click="batchDel"><a-icon type="delete" />{{ $t('删除') }}</a-menu-item>
+          <a-menu-item key="1" @click="batchDel"><a-icon type="delete" />{{$t('删除')}}</a-menu-item>
         </a-menu>
-        <a-button style="margin-left: 8px">{{ $t('批量操作') }}  <a-icon type="down" /></a-button>
+        <a-button style="margin-left: 8px">{{$t('批量操作')}}  <a-icon type="down" /></a-button>
       </a-dropdown>
     </div>
 
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i>{{ $t('已选择') }}
+        <i class="anticon anticon-info-circle ant-alert-icon"></i>{{$t('已选择')}}
         <a style="font-weight: 600">{{ selectedRowKeys.length }}</a
-        >{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        >{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -282,7 +282,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px; font-style: italic">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -292,55 +292,47 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+          <span v-if="!text" style="font-size: 12px; font-style: italic">{{$t('无文件')}}</span>
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
             下载
           </a-button>
         </template>
 
-        <template #action="{ record }">
+        <span slot="action" slot-scope="text, record">
           <span v-if="record.omsRightStatus == 'E'">
-            <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+            <a @click="handleEdit(record)">{{$t('编辑')}}</a>
             <a-divider type="vertical" />
 
             <a-popconfirm :title="$t('确定无误吗?')" @confirm="() => handleCancel(record.id,'Y')">
-              <a>{{ $t('确认无误') }}</a>
+              <a>{{$t('确认无误')}}</a>
             </a-popconfirm>
             <a-divider type="vertical" />
           </span>
-
+          
           <!--  && record.omsJudSept != '0'  -->
           <span v-if="record.omsRightStatus == 'Y'">
-            <a @click="separateBill(record)">{{ $t('拆单') }}</a>
+            <a @click="separateBill(record)">{{$t('拆单')}}</a>
             <a-divider type="vertical" />
             <a-popconfirm :title="$t('确定生成出库单吗?')" @confirm="() => handleCancel(record.id,'I')">
-              <a>{{ $t('生成出库单') }}</a>
+              <a>{{$t('生成出库单')}}</a>
             </a-popconfirm>
             <a-divider type="vertical" />
           </span>
 
           <a-dropdown>
-            <a class="ant-dropdown-link">{{ $t('更多') }} <a-icon type="down" /></a>
-            <template #overlay>
-              <a-menu>
-                <a-menu-item>
-                  <a @click="handleDetail(record)">{{ $t('详情') }}</a>
-                </a-menu-item>
-                <a-menu-item>
-                  <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                    <a>{{ $t('删除') }}</a>
-                  </a-popconfirm>
-                </a-menu-item>
-              </a-menu>
-            </template>
+            <a class="ant-dropdown-link">{{$t('更多')}} <a-icon type="down" /></a>
+            <a-menu slot="overlay">
+              <a-menu-item>
+                <a @click="handleDetail(record)">{{$t('详情')}}</a>
+              </a-menu-item>
+              <a-menu-item>
+                <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
+                  <a>{{$t('删除')}}</a>
+                </a-popconfirm>
+              </a-menu-item>
+            </a-menu>
           </a-dropdown>
-        </template>
+        </span>
       </a-table>
     </div>
 
@@ -350,24 +342,25 @@
 </template>
 
 <script>
-import { getAction, postAction, downFile } from '@/api/manage'
+import { getAction,postAction } from '@/api/manage'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import OmsSaleOrdersModal from './modules/OmsSaleOrdersModal'
 import OmsOrderSeperModel from './modules/OmsOrderSeperModel'
 import '@/assets/less/TableExpand.less'
+import { downFile } from '@/api/manage'
 
 export default {
   name: 'OmsSaleOrdersList',
   mixins: [JeecgListMixin],
   components: {
     OmsSaleOrdersModal,
-    OmsOrderSeperModel
+    OmsOrderSeperModel,
   },
   data() {
     return {
       flag: 1,
       description: 'oms_sale_orders管理页面',
-      queryParam: { omsOrderType: '01' },
+      queryParam:{omsOrderType:'01'},
       // 表头
       columns: [
         {
@@ -378,116 +371,116 @@ export default {
           align: 'center',
           customRender: function (t, r, index) {
             return parseInt(index) + 1
-          }
+          },
         },
         {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           width: 147,
           scopedSlots: { customRender: 'action' }
         },
         {
           title: this.$t('订单编号'),
           align: 'center',
-          dataIndex: 'omsOrderCode'
+          dataIndex: 'omsOrderCode',
         },
         {
           title: this.$t('电商平台'),
           align: 'center',
-          dataIndex: 'omsCommercePlatform'
+          dataIndex: 'omsCommercePlatform',
         },
         {
           title: this.$t('三方订单号'),
           align: 'center',
-          dataIndex: 'omsThirdpartyorderCode'
+          dataIndex: 'omsThirdpartyorderCode',
         },
         {
           title: this.$t('下单时间'),
           align: 'center',
-          dataIndex: 'omsOrderTime'
+          dataIndex: 'omsOrderTime',
         },
         {
           title: this.$t('客户编码'),
           align: 'center',
-          dataIndex: 'omsCustomerCode'
+          dataIndex: 'omsCustomerCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'omsCustomerName'
+          dataIndex: 'omsCustomerName',
         },
         {
           title: this.$t('收件人'),
           align: 'center',
-          dataIndex: 'omsReceiverName'
+          dataIndex: 'omsReceiverName',
         },
         {
           title: this.$t('收件人电话'),
           align: 'center',
-          dataIndex: 'omsReceiverPhone'
+          dataIndex: 'omsReceiverPhone',
         },
         {
           title: this.$t('订单总额'),
           align: 'center',
-          dataIndex: 'omsOrderAmount'
+          dataIndex: 'omsOrderAmount',
         },
         {
           title: this.$t('订单状态'),
           align: 'center',
-          dataIndex: 'omsOrderStatus'
+          dataIndex: 'omsOrderStatus',
         },
         {
           title: this.$t('付款状态'),
           align: 'center',
-          dataIndex: 'omsPaymentStatus'
+          dataIndex: 'omsPaymentStatus',
         },
         {
           title: this.$t('付款金额'),
           align: 'center',
-          dataIndex: 'omsPaymentAmount'
+          dataIndex: 'omsPaymentAmount',
         },
         {
           title: this.$t('结算币种'),
           align: 'center',
-          dataIndex: 'omsSettlementCurrency'
+          dataIndex: 'omsSettlementCurrency',
         },
         {
           title: this.$t('发货状态'),
           align: 'center',
-          dataIndex: 'omsShipmentsStatus'
+          dataIndex: 'omsShipmentsStatus',
         },
         {
           title: this.$t('发货时间'),
           align: 'center',
-          dataIndex: 'omsShipmentsTime'
+          dataIndex: 'omsShipmentsTime',
         },
         {
           title: this.$t('发货人'),
           align: 'center',
-          dataIndex: 'omsShipmentsPerson'
+          dataIndex: 'omsShipmentsPerson',
         },
         {
           title: this.$t('发货快递单号'),
           align: 'center',
-          dataIndex: 'omsShipmentsTrackingNumber'
+          dataIndex: 'omsShipmentsTrackingNumber',
         },
         {
           title: this.$t('发货快递商'),
           align: 'center',
-          dataIndex: 'omsShipmentsTrackingName'
+          dataIndex: 'omsShipmentsTrackingName',
         },
         {
           title: this.$t('快递备注'),
           align: 'center',
-          dataIndex: 'omsExpressRemark'
+          dataIndex: 'omsExpressRemark',
         },
         {
           title: this.$t('单据备注'),
           align: 'center',
-          dataIndex: 'omsOrderRemark'
-        }
+          dataIndex: 'omsOrderRemark',
+        },
       ],
       url: {
         list: '/jeeoms/omsSaleOrders/list',
@@ -495,11 +488,11 @@ export default {
         deleteBatch: '/jeeoms/omsSaleOrders/deleteBatch',
         exportXlsUrl: '/jeeoms/omsSaleOrders/exportXls',
         importExcelUrl: 'jeeoms/omsSaleOrders/importExcel',
-        OupOrder: '/jeeoms/omsSaleOrders/generateOutbound',
-        Cancel: '/jeeoms/omsSaleOrders/updaterightstatus'
+        OupOrder:'/jeeoms/omsSaleOrders/generateOutbound',
+        Cancel:"/jeeoms/omsSaleOrders/updaterightstatus",
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -507,47 +500,48 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
-    downloadExcel(fileName) {
+    downloadExcel(fileName){
       let str = this.$router.history.current.fullPath
-        const strArr = str.split('/')
-        str = strArr[strArr.length - 1]
-        getAction('/jeeoms/omsTemplate/list', { omsPath: str }).then(res => {
-          if (res.result.records.length != 0) {
+        let strArr = str.split('/')
+        str = strArr[strArr.length-1]
+        getAction('/jeeoms/omsTemplate/list',{omsPath:str}).then(res=>{
+          if(res.result.records.length != 0){
             this.downloadFile(res.result.records[0].omsUrl)
-          } else {
-              if (!fileName || typeof fileName !== 'string') {
-                fileName = '导出文件'
+          }else{
+              if(!fileName || typeof fileName != "string"){
+                fileName = "导出文件"
               }
-              downFile('/jeeoms/omsSaleOrders/downloadExcel').then((data) => {
+              downFile('/jeeoms/omsSaleOrders/downloadExcel').then((data)=>{
                 if (!data) {
-                  this.$message.warning('文件下载失败')
+                  this.$message.warning("文件下载失败")
                   return
                 }
                 if (typeof window.navigator.msSaveBlob !== 'undefined') {
-                  window.navigator.msSaveBlob(new Blob([data], { type: 'application/vnd.ms-excel' }), fileName + '.xls')
-                } else {
-                  const url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
-                  const link = document.createElement('a')
+                  window.navigator.msSaveBlob(new Blob([data],{type: 'application/vnd.ms-excel'}), fileName+'.xls')
+                }else{
+                  let url = window.URL.createObjectURL(new Blob([data],{type: 'application/vnd.ms-excel'}))
+                  let link = document.createElement('a')
                   link.style.display = 'none'
                   link.href = url
-                  link.setAttribute('download', fileName + '.xls')
+                  link.setAttribute('download', fileName+'.xls')
                   document.body.appendChild(link)
                   link.click()
-                  document.body.removeChild(link) // 下载完成移除元素
-                  window.URL.revokeObjectURL(url) // 释放掉blob对象
+                  document.body.removeChild(link); //下载完成移除元素
+                  window.URL.revokeObjectURL(url); //释放掉blob对象
                 }
               })
           }
         })
+     
     },
     handleOupOrder(e, record) {
         // record.omsJudSept = '0'
-        const obj = {
-          id: record.id
+        let obj = {
+          id: record.id,
         }
         getAction('/jeeoms/omsSaleOrders/generateOutbound', obj).then((res) => {
           console.log(res)
@@ -559,21 +553,21 @@ export default {
           // }
         })
     },
-    handleCancel(id, type) {
+    handleCancel(id,type) {
       let url = ''
       let Action = null
-      if (type == 'Y') {
+      if(type == 'Y'){
         url = '/jeeoms/omsSaleOrders/updaterightstatus'
         Action = postAction
-      } else if (type == 'I') {
+      }else if(type == 'I'){
         url = '/jeeoms/omsSaleOrders/generateOutbound'
         Action = getAction
       }
-      Action(url, { id, omsRightStatus: type }).then((res) => {
-        if (res.success) {
+      Action(url, {id,omsRightStatus:type}).then((res) => {
+        if(res.success){
           this.$message.success(res.message)
           this.loadData()
-        } else {
+        }else{
           this.$message.warning(res.message)
         }
       })
@@ -588,7 +582,7 @@ export default {
     initDictConfig() {},
 
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'omsOrderCode', text: '订单编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsCommercePlatform', text: '电商平台', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsThirdpartyorderCode', text: '三方订单号', dictCode: '' })
@@ -636,8 +630,8 @@ export default {
       fieldList.push({ type: 'string', value: 'omsExpressRemark', text: '快递备注', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsOrderRemark', text: '单据备注', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped>

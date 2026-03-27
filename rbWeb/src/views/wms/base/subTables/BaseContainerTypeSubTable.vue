@@ -16,22 +16,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -48,7 +48,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -61,12 +61,12 @@
           {
             title: this.$t('盛具编码'),
             align: 'center',
-            dataIndex: 'containerNo'
+            dataIndex: 'containerNo',
           },
           {
             title: this.$t('电子标签ID'),
             align: 'center',
-            dataIndex: 'rfid'
+            dataIndex: 'rfid',
           },
           {
             title: this.$t('是否有效'),
@@ -83,32 +83,32 @@
           {
             title: this.$t('启用时间'),
             align: 'center',
-            dataIndex: 'startDate'
+            dataIndex: 'startDate',
           },
           {
             title: this.$t('价格'),
             align: 'center',
-            dataIndex: 'price'
+            dataIndex: 'price',
           },
           {
             title: this.$t('盛具类型'),
             align: 'center',
-            dataIndex: 'containerType'
+            dataIndex: 'containerType',
           },
           {
             title: this.$t('定位ID'),
             align: 'center',
-            dataIndex: 'gpsId'
+            dataIndex: 'gpsId',
           },
           {
             title: this.$t('备注'),
             align: 'center',
-            dataIndex: 'remark'
-          }
+            dataIndex: 'remark',
+          },
         ],
         url: {
-          listByMainId: '/base/baseContainer/queryBaseContainerTypeByMainId'
-        }
+          listByMainId: '/base/baseContainer/queryBaseContainerTypeByMainId',
+        },
       }
     },
     watch: {
@@ -131,14 +131,14 @@
         }).then((res) => {
           if (res.success) {
             this.dataSource = res.result.records
-            console.log(this.dataSource, '我是盛具子表的数据')
+            console.log(this.dataSource,'我是盛具子表的数据')
           }
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

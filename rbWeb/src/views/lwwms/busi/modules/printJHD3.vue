@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class: { 'jee-hidden': disableSubmit } }"
@@ -15,7 +15,7 @@
       <h2>数字仓单（货权）转移指令</h2>
       <div class="headerContent">
         <div class="orderID">NO：{{ mainData.omNo }}</div>
-        <div>致：{{ mainData.whNo }}:</div>
+        <div>致：{{ mainData.whNo}}:</div>
         <div class="supplyZhName">我公司（数字仓单（货权）出让方）现将以下数字仓单（货权），转让给<span>{{ mainData.baseSupplyTwo ? mainData.baseSupplyTwo.supplyZhName : '' }}</span>
           请贵司办理相关的数字仓单（货权）转移手续；</div>
         <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;需转移数字仓单（货权）明细如下：</div>
@@ -93,7 +93,7 @@
 // import BusiPandianCmpreForm from './BusiPandianCmpreForm'
 import { getAction, postAction, getOperateList } from '@/api/manage'
 export default {
-  name: 'PrintXSCKD',
+  name: 'printXSCKD',
   data() {
     return {
       title: '',
@@ -101,14 +101,14 @@ export default {
       disableSubmit: false,
       mainData: {},
       infoDatas: [],
-      totalNum: 0
+      totalNum: 0,
     }
   },
   methods: {
     getDateTime(type) {
       // 获取当前日期
-      const timestamp = Date.parse(new Date())
-      const date = new Date(timestamp)
+      let timestamp = Date.parse(new Date())
+      let date = new Date(timestamp)
       if (type == 'tomorrow') {
         // 明天
         date.setDate(date.getDate() + 1)
@@ -116,20 +116,20 @@ export default {
         // 今天
         date.setDate(date.getDate())
       }
-      // 获取年份
-      const Y = date.getFullYear()
-      // 获取月份
-      const M = date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1
-      // 获取当日日期
-      const D = date.getDate() < 10 ? '0' + date.getDate() : date.getDate()
-      const todayDate = Y + '年' + M + '月' + D + '日'
+      //获取年份
+      var Y = date.getFullYear()
+      //获取月份
+      var M = date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1
+      //获取当日日期
+      var D = date.getDate() < 10 ? '0' + date.getDate() : date.getDate()
+      let todayDate = Y + '年' + M + '月' + D + '日'
       return todayDate
     },
     show(printInfo) {
       this.visible = true
-      const params = {
+      let params = {
         omNo: printInfo.omNo,
-        type: 'html'
+        type: 'html',
       }
       getAction('/busi/busiOm/getBusiOmPrintInfoContract', params).then((res) => {
         console.log(res)
@@ -154,11 +154,11 @@ export default {
     },
     handleCancel() {
       this.close()
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .headerContent {
   display: flex;
   flex-direction: column;

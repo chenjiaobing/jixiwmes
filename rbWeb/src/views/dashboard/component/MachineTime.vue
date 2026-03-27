@@ -8,20 +8,20 @@
 import { getAction } from '@api/manage'
 
 export default {
-  name: 'MachineTime',
-  props: {
-    centerCode: {
-      type: String,
-      default: ''
+  name: "MachineTime",
+  props:{
+    centerCode:{
+      type:String,
+      default:''
     }
   },
-  watch: {
-    centerCode: {
+  watch:{
+    centerCode:{
       // immediate:true,
-      handler(newVal) {
+      handler(newVal){
         this.getList()
       }
-    }
+    },
   },
   data() {
     return {
@@ -29,7 +29,7 @@ export default {
       id: '1452586131157635074',
       xAxisData: [],
       serierData: [],
-      color: ['#1F7EC2', '#16A3AD', '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc']
+      color: ['#1F7EC2', '#16A3AD', '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc'],
     }
   },
   methods: {
@@ -38,7 +38,7 @@ export default {
         if (res.success) {
           res.result.forEach(item => {
             this.xAxisData.push(item.machine_name)
-            this.serierData.push(Math.round(item.rate * 10000) / 10000)
+            this.serierData.push(Math.round(item.rate*10000)/10000)
           })
           this.initEchart()
         } else {
@@ -51,9 +51,9 @@ export default {
       this.setOption()
     },
     setOption() {
-      const that = this
-      const option = {
-        color: this.color,
+      let that = this
+      let option = {
+        color:this.color,
         grid: {
           top: '15%',
           left: '3%',
@@ -82,7 +82,7 @@ export default {
           },
           axisLabel: {
             // rotate: 45,
-            color: '#666666'
+            color: '#666666',
             // interval: 0
           },
           axisLine: {
@@ -90,16 +90,16 @@ export default {
               color: '#BABBBD',
               opacity: 0.5
             }
-          }
+          },
         },
         yAxis: {
           type: 'value',
-          name: '%',
+          name:'%',
           axisTick: {
             show: false
           },
           axisLine: {
-            show: true,
+            show:true,
             lineStyle: {
               color: '#BABBBD',
               opacity: 0.5
@@ -113,7 +113,7 @@ export default {
             }
           },
           splitLine: {
-            show: false,
+            show:false,
             lineStyle: {
               color: '#57617B'
             }
@@ -129,17 +129,17 @@ export default {
             label: {
               show: true,
               position: 'top',
-              fontSize: 14
+              fontSize: 14,
               // color: '#56DAFD'
             },
             itemStyle: {
-              borderRadius: [5, 5, 0, 0]
-            }
-          }
+              borderRadius: [5, 5, 0, 0],
+            },
+          },
         ]
       }
-      this.myChart.setOption(option)
-    }
+      this.myChart.setOption(option);
+    },
   }
 }
 </script>

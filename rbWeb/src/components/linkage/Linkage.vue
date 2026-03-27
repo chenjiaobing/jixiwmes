@@ -5,9 +5,9 @@
         {{ province.title }}
       </a-select-option>
     </a-select>
-    <a-select v-model="linkChildTemp" style="width: 120px" @change="handleProvinceChange" >
+      <a-select v-model="linkChildTemp" style="width: 120px" @change="handleProvinceChange" >
       <a-select-option v-for="ch in childInfo" :key="ch.key">
-        {{ ch.title }}
+        {{ ch.title  }}
       </a-select-option>
     </a-select>
   </div>
@@ -17,33 +17,33 @@
 export default {
   data() {
     return {
-      childInfo: [],
+      childInfo:  [],
       linkChildTemp: this.linkChild,
-      valueTemp: this.value
-    }
-  },
+      valueTemp:this.value
+    };
+  },  
   mounted() {
       this.initDataList()
   },
-  props: {
+  props:{
       value: {
         type: String,
-        required: false,
-        default: '1'
+        required:false,
+        default:'1'
       },
       linkChild: {
         type: String,
-        required: false,
-        default: '1'
+        required:false,
+        default:'1'
       },
       dataList: {
         type: Array,
-        required: true
+        required:true
       },
-      childName: {
+      childName:{
          type: String,
-         required: false,
-         default: ''
+         required:false,
+         default:''
       }
   },
     watch: {
@@ -58,17 +58,17 @@ export default {
         handler() {
           this.initDataList(this.value)
         }
-      }
+      },
     },
   methods: {
     handleProvinceChange() {
-        this.$emit('change', this.valueTemp, this.linkChildTemp)
+        this.$emit('change',this.valueTemp,this.linkChildTemp)
     },
-      initDataList() {
-          if (this.dataList && this.dataList.length > 0) {
+      initDataList(){
+          if(this.dataList && this.dataList.length > 0){
               this.childInfo = []
               this.dataList.forEach(item => {
-                if (item.key == this.valueTemp) {
+                if(item.key == this.valueTemp){
                     console.log('进来了')
                     this.linkChildTemp = this.linkChildTemp ? this.linkChildTemp : this.valueTemp
                     this.childInfo = item.child
@@ -76,6 +76,6 @@ export default {
               })
           }
       }
-  }
-}
+  },
+};
 </script>

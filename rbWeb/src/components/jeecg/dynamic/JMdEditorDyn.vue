@@ -81,13 +81,14 @@
       this.destroyEditor()
     },
     methods: {
-      init() {
+      init(){
+
         this.initEditor()
        /* load(md_js,'',()=>{
           load(md_zh_cn_js,'',()=>{
 
           })
-        }) */
+        })*/
       },
       initEditor() {
         const Editor = toastui.Editor

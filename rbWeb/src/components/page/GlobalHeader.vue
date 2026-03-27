@@ -17,8 +17,8 @@
         :type="collapsed ? 'menu-unfold' : 'menu-fold'"
         @click="toggle"/>
 
-      <!--      <span v-if="device === 'desktop'">欢迎进入 运营管理平台</span>-->
-      <span>Base-Boot</span>
+<!--      <span v-if="device === 'desktop'">欢迎进入 运营管理平台</span>-->
+      <span v-else>Base-Boot</span>
 
       <user-menu :theme="theme"/>
     </div>
@@ -45,117 +45,123 @@
   </a-layout-header>
 </template>
 
-<script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
-import UserMenu from '../tools/UserMenu.vue'
-import SMenu from '../menu/index.js'
-import Logo from '../tools/Logo.vue'
-import { mixin } from '@/utils/mixin.js'
+<script>
+  import UserMenu from '../tools/UserMenu'
+  import SMenu from '../menu/'
+  import Logo from '../tools/Logo'
 
-// 定义属性
-const props = defineProps({
-  mode: {
-    type: String,
-    // sidemenu, topmenu
-    default: 'sidemenu'
-  },
-  menus: {
-    type: Array,
-    required: true
-  },
-  theme: {
-    type: String,
-    required: false,
-    default: 'dark'
-  },
-  collapsed: {
-    type: Boolean,
-    required: false,
-    default: false
-  },
-  device: {
-    type: String,
-    required: false,
-    default: 'desktop'
-  }
-})
+  import { mixin } from '@/utils/mixin.js'
 
-// 定义emit事件
-const emit = defineEmits(['toggle'])
-
-// 定义响应式变量
-const headerBarFixed = ref(false)
-const chatStatus = ref('')
-
-// 定义topMenuStyle
-const topMenuStyle = ref({
-  headerIndexLeft: {},
-  topNavHeader: {},
-  headerIndexRight: {},
-  topSmenuStyle: {}
-})
-
-// 监听设备变化
-watch(() => props.device, (newVal) => {
-  if (props.mode === 'topmenu') {
-    buildTopMenuStyle()
-  }
-})
-
-// 监听导航栏模式变化
-watch(() => props.mode, (newVal) => {
-  if (newVal === 'topmenu') {
-    buildTopMenuStyle()
-  }
-})
-
-// 生命周期钩子
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
-  if (props.mode === 'topmenu') {
-    buildTopMenuStyle()
-  }
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
-
-// 方法定义
-const handleScroll = () => {
-  // 简化实现，移除autoHideHeader的依赖
-  const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop
-  if (scrollTop > 100) {
-    headerBarFixed.value = true
-  } else {
-    headerBarFixed.value = false
-  }
-}
-
-const toggle = () => {
-  emit('toggle')
-}
-
-const buildTopMenuStyle = () => {
-  if (props.mode === 'topmenu') {
-    if (props.device === 'mobile') {
-      // 手机端需要清空样式，否则显示会错乱
-      topMenuStyle.value.topNavHeader = {}
-      topMenuStyle.value.topSmenuStyle = {}
-      topMenuStyle.value.headerIndexRight = {}
-      topMenuStyle.value.headerIndexLeft = {}
-    } else {
-      const rightWidth = '360px'
-      topMenuStyle.value.topNavHeader = { 'min-width': '165px' }
-      topMenuStyle.value.topSmenuStyle = { width: 'calc(100% - 165px)' }
-      topMenuStyle.value.headerIndexRight = { 'min-width': rightWidth }
-      topMenuStyle.value.headerIndexLeft = { width: `calc(100% - ${rightWidth})` }
+  export default {
+    name: 'GlobalHeader',
+    components: {
+      UserMenu,
+      SMenu,
+      Logo,
+    },
+    mixins: [mixin],
+    props: {
+      mode: {
+        type: String,
+        // sidemenu, topmenu
+        default: 'sidemenu'
+      },
+      menus: {
+        type: Array,
+        required: true
+      },
+      theme: {
+        type: String,
+        required: false,
+        default: 'dark'
+      },
+      collapsed: {
+        type: Boolean,
+        required: false,
+        default: false
+      },
+      device: {
+        type: String,
+        required: false,
+        default: 'desktop'
+      }
+    },
+    data() {
+      return {
+        headerBarFixed: false,
+        //update-begin--author:sunjianlei---date:20190508------for: 顶部导航栏过长时显示更多按钮-----
+        topMenuStyle: {
+          headerIndexLeft: {},
+          topNavHeader: {},
+          headerIndexRight: {},
+          topSmenuStyle: {}
+        },
+        chatStatus: '',
+      }
+    },
+    watch: {
+      /** 监听设备变化 */
+      device() {
+        if (this.mode === 'topmenu') {
+          this.buildTopMenuStyle()
+        }
+      },
+      /** 监听导航栏模式变化 */
+      mode(newVal) {
+        if (newVal === 'topmenu') {
+          this.buildTopMenuStyle()
+        }
+      }
+    },
+    //update-end--author:sunjianlei---date:20190508------for: 顶部导航栏过长时显示更多按钮-----
+    mounted() {
+      window.addEventListener('scroll', this.handleScroll)
+      //update-begin--author:sunjianlei---date:20190508------for: 顶部导航栏过长时显示更多按钮-----
+      if (this.mode === 'topmenu') {
+        this.buildTopMenuStyle()
+      }
+      //update-end--author:sunjianlei---date:20190508------for: 顶部导航栏过长时显示更多按钮-----
+    },
+    methods: {
+      handleScroll() {
+        if (this.autoHideHeader) {
+          let scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop
+          if (scrollTop > 100) {
+            this.headerBarFixed = true
+          } else {
+            this.headerBarFixed = false
+          }
+        } else {
+          this.headerBarFixed = false
+        }
+      },
+      toggle() {
+        this.$emit('toggle')
+      },
+      //update-begin--author:sunjianlei---date:20190508------for: 顶部导航栏过长时显示更多按钮-----
+      buildTopMenuStyle() {
+        if (this.mode === 'topmenu') {
+          if (this.device === 'mobile') {
+            // 手机端需要清空样式，否则显示会错乱
+            this.topMenuStyle.topNavHeader = {}
+            this.topMenuStyle.topSmenuStyle = {}
+            this.topMenuStyle.headerIndexRight = {}
+            this.topMenuStyle.headerIndexLeft = {}
+          } else {
+            let rightWidth = '360px'
+            this.topMenuStyle.topNavHeader = { 'min-width': '165px' }
+            this.topMenuStyle.topSmenuStyle = { 'width': 'calc(100% - 165px)' }
+            this.topMenuStyle.headerIndexRight = { 'min-width': rightWidth }
+            this.topMenuStyle.headerIndexLeft = { 'width': `calc(100% - ${rightWidth})` }
+          }
+        }
+      }
+      //update-begin--author:sunjianlei---date:20190508------for: 顶部导航栏过长时显示更多按钮-----
     }
   }
-}
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   /* update_begin author:scott date:20190220 for: 缩小首页布局顶部的高度*/
 
   @height: 45px;
@@ -184,7 +190,7 @@ const buildTopMenuStyle = () => {
       z-index: 2;
       color: white;
       height: @height;
-      background-color: #1890ff;
+      background-color: @primary-color;
       transition: background 300ms;
 
       /* dark 样式 */

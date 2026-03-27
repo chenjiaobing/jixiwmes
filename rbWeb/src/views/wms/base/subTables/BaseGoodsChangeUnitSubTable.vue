@@ -15,22 +15,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -47,7 +47,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -60,22 +60,22 @@
           {
             title: '物料名称',
             align: 'center',
-            dataIndex: 'goodsName'
+            dataIndex: 'goodsName',
           },
           {
             title: '物料件号',
             align: 'center',
-            dataIndex: 'goodsNo'
+            dataIndex: 'goodsNo',
           },
           {
             title: '原始单位',
             align: 'center',
-            dataIndex: 'ysUnit'
+            dataIndex: 'ysUnit',
           },
           {
             title: '转换系数',
             align: 'center',
-            dataIndex: 'changeRatio'
+            dataIndex: 'changeRatio',
           },
           {
             title: '转换单位',
@@ -85,42 +85,42 @@
           {
             title: '长',
             align: 'center',
-            dataIndex: 'longs'
+            dataIndex: 'longs',
           },
           {
             title: '宽',
             align: 'center',
-            dataIndex: 'widths'
+            dataIndex: 'widths',
           },
           {
             title: '高',
             align: 'center',
-            dataIndex: 'heighs'
+            dataIndex: 'heighs',
           },
           {
             title: '净重',
             align: 'center',
-            dataIndex: 'nw'
+            dataIndex: 'nw',
           },
           {
             title: '毛重',
             align: 'center',
-            dataIndex: 'gw'
+            dataIndex: 'gw',
           },
           {
             title: '最大顶部负荷',
             align: 'center',
-            dataIndex: 'maxLoad'
+            dataIndex: 'maxLoad',
           },
           {
             title: '条码',
             align: 'center',
-            dataIndex: 'barCode'
-          }
+            dataIndex: 'barCode',
+          },
         ],
         url: {
-          listByMainId: '/base/baseGoods/queryBaseGoodsChangeUnitByMainId'
-        }
+          listByMainId: '/base/baseGoods/queryBaseGoodsChangeUnitByMainId',
+        },
       }
     },
     watch: {
@@ -147,9 +147,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

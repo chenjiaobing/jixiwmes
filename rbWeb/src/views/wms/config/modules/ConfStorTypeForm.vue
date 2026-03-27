@@ -3,20 +3,20 @@
     <j-form-container :disabled="formDisabled">
       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
 
-        <a-row>
+          <a-row>
           <a-col :span="12" class="my_col">
             <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')" />
+              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="12" class="my_col">
             <a-form-model-item :label="$t('存储类型代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="storTypeNo">
-              <a-input v-model="model.storTypeNo" :placeholder="$t('请输入')" ></a-input>
+              <a-input v-model="model.storTypeNo" :placeholder="$t('请输入')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12" class="my_col">
             <a-form-model-item :label="$t('存储类型名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="storTypeName">
-              <a-input v-model="model.storTypeName" :placeholder="$t('请输入')" ></a-input>
+              <a-input v-model="model.storTypeName" :placeholder="$t('请输入')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12" class="my_col">
@@ -36,27 +36,27 @@
           </a-col>
           <a-col :span="12" class="my_col">
             <a-form-model-item :label="$t('长')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr1">
-              <a-input v-model="model.attr1" :placeholder="$t('请输入')" ></a-input>
+              <a-input v-model="model.attr1" :placeholder="$t('请输入')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12" class="my_col">
             <a-form-model-item :label="$t('宽')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr2">
-              <a-input v-model="model.attr2" :placeholder="$t('请输入')" ></a-input>
+              <a-input v-model="model.attr2" :placeholder="$t('请输入')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12" class="my_col">
             <a-form-model-item :label="$t('X')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr3">
-              <a-input v-model="model.attr3" :placeholder="$t('请输入')" ></a-input>
+              <a-input v-model="model.attr3" :placeholder="$t('请输入')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12" class="my_col">
             <a-form-model-item :label="$t('Y')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr4">
-              <a-input v-model="model.attr4" :placeholder="$t('请输入')" ></a-input>
+              <a-input v-model="model.attr4" :placeholder="$t('请输入')"  ></a-input>
             </a-form-model-item>
           </a-col>
-        </a-row>
-        <hr/>
-        <a-row>
+          </a-row>
+          <hr/>
+          <a-row>
           <a-col :span="12" class="title">
             <a-form-model-item :label="$t('入库策略')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="dfType">
               <j-dict-select-tag type="list" v-model="model.dfType" dictCode="stor_df_type" :placeholder="$t('请选择')" />
@@ -122,16 +122,16 @@
               <j-dict-select-tag type="radio" v-model="model.stoAreaChk" dictCode="is_select" :placeholder="$t('请选择')" />
             </a-form-model-item>
           </a-col>
-          <a-col :span="12">
-            <a-form-model-item :label="$t('是否分区原则')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr1">
-              <j-dict-select-tag type="radio" v-model="model.attr1" dictCode="is_select" :placeholder="$t('请选择')" />
-            </a-form-model-item>
-          </a-col>
-          <a-col :span="12">
-            <a-form-model-item :label="$t('是否均布原则')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr2">
-              <j-dict-select-tag type="radio" v-model="model.attr2" dictCode="is_select" :placeholder="$t('请选择')" />
-            </a-form-model-item>
-          </a-col>
+            <a-col :span="12">
+              <a-form-model-item :label="$t('是否分区原则')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr1">
+                <j-dict-select-tag type="radio" v-model="model.attr1" dictCode="is_select" :placeholder="$t('请选择')" />
+              </a-form-model-item>
+            </a-col>
+            <a-col :span="12">
+              <a-form-model-item :label="$t('是否均布原则')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr2">
+                <j-dict-select-tag type="radio" v-model="model.attr2" dictCode="is_select" :placeholder="$t('请选择')" />
+              </a-form-model-item>
+            </a-col>
           <!-- <a-col :span="12">
             <a-form-model-item :label="$t('下一存储类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="logicStorType">
               <j-dict-select-tag type="list" v-model="model.logicStorType" dictCode="conf_stor_type,stor_type_name,stor_type_no" :placeholder="$t('请选择')" />
@@ -147,7 +147,7 @@
                 dest-fields="logicStorType,logicStorType_dictText"
                 field="logicStorType"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -157,7 +157,7 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('存储类型名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="logicStorType">
-              <a-input v-model="model.logicStorType_dictText" :placeholder="$t('请输入')" disabled></a-input>
+              <a-input v-model="model.logicStorType_dictText" :placeholder="$t('请输入')"  disabled></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -165,10 +165,10 @@
               <j-dict-select-tag type="list" v-model="model.grTrgEvent" dictCode="stor_gr_trg_event" :placeholder="$t('请选择')" />
             </a-form-model-item>
           </a-col>
-        </a-row>
-        <hr/>
-        <a-row>
-          <a-col :span="12" class="title">
+          </a-row>
+          <hr/>
+          <a-row>
+            <a-col :span="12" class="title">
             <a-form-model-item :label="$t('出库策略')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="movingType">
               <j-dict-select-tag type="list" v-model="model.movingType" dictCode="stor_moving_type" :placeholder="$t('请选择')" />
             </a-form-model-item>
@@ -256,12 +256,12 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('捡配点存储类型名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="logicStorType">
-              <a-input v-model="model.pickStorType_dictText" :placeholder="$t('请输入')" disabled></a-input>
+              <a-input v-model="model.pickStorType_dictText" :placeholder="$t('请输入')"  disabled></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('退回存储类型名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="logicStorType">
-              <a-input v-model="model.returnStorType_dictText" :placeholder="$t('请输入')" disabled></a-input>
+              <a-input v-model="model.returnStorType_dictText" :placeholder="$t('请输入')"  disabled></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12" >
@@ -271,10 +271,10 @@
           </a-col>
           <a-col :span="12" class="my_col">
             <a-form-model-item :label="$t('排序条件')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr5">
-              <a-input v-model="model.attr5" :placeholder="$t('请输入')" ></a-input>
+              <a-input v-model="model.attr5" :placeholder="$t('请输入')"  ></a-input>
             </a-form-model-item>
           </a-col>
-        </a-row>
+          </a-row>
       </a-form-model>
     </j-form-container>
   </a-spin>
@@ -290,7 +290,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -299,91 +299,92 @@
     },
     data () {
       return {
-        model: {
-          logicStorTypeIs: 0,
-          conManIs: 0
+        model:{
+          logicStorTypeIs:0,
+          conManIs:0
          },
         labelCol: {
           xs: { span: 12 },
-          sm: { span: 10 }
+          sm: { span: 10 },
         },
         wrapperCol: {
           xs: { span: 12 },
-          sm: { span: 12 }
+          sm: { span: 12 },
         },
         confirmLoading: false,
         validatorRules: {
            whNo: [
-              { required: true, message: '请输入仓库代码!' }
+              { required: true, message: '请输入仓库代码!'},
            ],
            storTypeNo: [
-              { required: true, message: '请输入存储类型代码!' }
+              { required: true, message: '请输入存储类型代码!'},
 
            ],
            storTypeName: [
-              { required: true, message: '请输入存储类型名称!' }
-           ]
+              { required: true, message: '请输入存储类型名称!'},
+           ],
         },
         url: {
-          add: '/wmsConfig/confStorType/add',
-          edit: '/wmsConfig/confStorType/edit',
-          queryById: '/wmsConfig/confStorType/queryById'
+          add: "/wmsConfig/confStorType/add",
+          edit: "/wmsConfig/confStorType/edit",
+          queryById: "/wmsConfig/confStorType/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
-      popupCallback(value, row) {
-        this.model = Object.assign(this.model, row)
+      popupCallback(value,row){
+        this.model = Object.assign(this.model, row);
       },
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
+        this.model = Object.assign({}, record);
         this.model.logicStorTypeIs = new String(this.model.logicStorTypeIs)
-        this.visible = true
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
-      }
+      },
     }
   }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 ::v-deep .title .ant-form-item-label  > label{
     color:red;
     // font-size: 15px;

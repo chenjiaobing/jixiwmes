@@ -3,7 +3,7 @@
     :maskClosable="false"
     title="详细信息"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     @ok="handleOk"
     @cancel="close"
     switch-fullscreen
@@ -31,7 +31,7 @@
         visible: false,
         fullscreen: false,
         row: null,
-        column: null
+        column: null,
       }
     },
     created() {
@@ -39,7 +39,7 @@
     methods: {
 
       open(event) {
-        const { row, column } = event
+        let {row, column} = event
         this.row = cloneObject(row)
         this.column = column
         this.visible = true
@@ -55,11 +55,11 @@
           column: this.column,
           callback: (success) => {
             this.visible = !success
-          }
+          },
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 <style lang="less">

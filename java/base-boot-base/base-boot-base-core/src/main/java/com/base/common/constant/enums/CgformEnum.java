@@ -1,13 +1,16 @@
 package com.base.common.constant.enums;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
- * online表单枚举 代码生成器用到
+ * Online 表单类型枚举（代码生成器使用）
  */
+@Getter
 public enum CgformEnum {
 
     /**
@@ -19,20 +22,20 @@ public enum CgformEnum {
      */
     MANY(2, "many", "/jeecg/code-template-online", "default.onetomany", "经典风格"),
     /**
-     * 多表
+     * 多表 ERP 风格
      */
     ERP(2, "erp", "/jeecg/code-template-online", "erp.onetomany", "ERP风格"),
     /**
-     * 多表（jvxe风格）
-     *  */
+     * 多表 JVXE 风格
+     */
     JVXE_TABLE(2, "jvxe", "/jeecg/code-template-online", "jvxe.onetomany", "JVXE风格"),
     /**
-     * 多表（内嵌子表风格）
+     * 多表 内嵌子表风格
      */
     INNER_TABLE(2, "innerTable", "/jeecg/code-template-online", "inner-table.onetomany", "内嵌子表风格"),
     /**
-     * 多表（tab风格）
-     *  */
+     * 多表 Tab 风格
+     */
     TAB(2, "tab", "/jeecg/code-template-online", "tab.onetomany", "Tab风格"),
     /**
      * 树形列表
@@ -40,35 +43,26 @@ public enum CgformEnum {
     TREE(3, "tree", "/jeecg/code-template-online", "default.tree", "树形列表");
 
     /**
-     * 类型 1/单表 2/一对多 3/树
+     * 类型 1=单表 2=一对多 3=树
      */
-    int type;
+    private final int type;
     /**
      * 编码标识
      */
-    String code;
+    private final String code;
     /**
      * 代码生成器模板路径
      */
-    String templatePath;
+    private final String templatePath;
     /**
-     * 代码生成器模板路径
+     * 代码生成器子路径
      */
-    String stylePath;
+    private final String stylePath;
     /**
-     * 模板风格名称
+     * 模板名称
      */
-    String note;
+    private final String note;
 
-    /**
-     * 构造器
-     *
-     * @param type 类型 1/单表 2/一对多 3/树
-     * @param code 模板编码
-     * @param templatePath  模板路径
-     * @param stylePath  模板子路径
-     * @param note
-     */
     CgformEnum(int type, String code, String templatePath, String stylePath, String note) {
         this.type = type;
         this.code = code;
@@ -78,48 +72,18 @@ public enum CgformEnum {
     }
 
     /**
-     * 根据code获取模板路径
-     *
-     * @param code
-     * @return
+     * 根据 code 获取模板路径
      */
     public static String getTemplatePathByConfig(String code) {
-        return getCgformEnumByConfig(code).templatePath;
-    }
-
-
-    public int getType() {
-        return type;
-    }
-
-    public void setType(int type) {
-        this.type = type;
-    }
-
-    public String getTemplatePath() {
-        return templatePath;
-    }
-
-    public void setTemplatePath(String templatePath) {
-        this.templatePath = templatePath;
-    }
-
-    public String getStylePath() {
-        return stylePath;
-    }
-
-    public void setStylePath(String stylePath) {
-        this.stylePath = stylePath;
+        CgformEnum en = getCgformEnumByConfig(code);
+        return en == null ? null : en.templatePath;
     }
 
     /**
-     * 根据code找枚举
-     *
-     * @param code
-     * @return
+     * 根据 code 获取枚举
      */
     public static CgformEnum getCgformEnumByConfig(String code) {
-        for (CgformEnum e : CgformEnum.values()) {
+        for (CgformEnum e : values()) {
             if (e.code.equals(code)) {
                 return e;
             }
@@ -128,23 +92,19 @@ public enum CgformEnum {
     }
 
     /**
-     * 根据类型找所有
-     *
-     * @param type
-     * @return
+     * 根据类型获取模板列表
      */
     public static List<Map<String, Object>> getJspModelList(int type) {
-        List<Map<String, Object>> ls = new ArrayList<Map<String, Object>>();
-        for (CgformEnum e : CgformEnum.values()) {
+        List<Map<String, Object>> list = new ArrayList<>();
+        for (CgformEnum e : values()) {
             if (e.type == type) {
-                Map<String, Object> map = new HashMap<String, Object>();
+                Map<String, Object> map = new HashMap<>();
                 map.put("code", e.code);
                 map.put("note", e.note);
-                ls.add(map);
+                list.add(map);
             }
         }
-        return ls;
+        return list;
     }
-
 
 }

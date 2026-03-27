@@ -87,7 +87,7 @@
 				sections=["上午","下午"];
 				for(let month=1;month<=monthsLen;month++){
 					months.push(this.formatNum(month));
-				};
+				}
 				for(let day=1;day<=daysLen;day++){
 					days.push(this.formatNum(day));
 				}

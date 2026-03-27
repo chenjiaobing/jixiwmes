@@ -15,22 +15,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -47,7 +47,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -58,39 +58,39 @@
         dataSource: [],
         columns: [
           {
-            title: this.$t('存储类型代码'),
+            title: this.$t('存储类型编号'),
             align: 'center',
-            dataIndex: 'storeTypeNo'
+            dataIndex: 'storeTypeNo',
           },
           {
-            title: this.$t('仓库代码'),
+            title: this.$t('仓库编码'),
             align: 'center',
-            dataIndex: 'whNo'
+            dataIndex: 'whNo',
           },
           {
             title: this.$t('库位编码'),
             align: 'center',
-            dataIndex: 'binNo'
+            dataIndex: 'binNo',
           },
           {
             title: this.$t('库位条码'),
             align: 'center',
-            dataIndex: 'binBarCode'
+            dataIndex: 'binBarCode',
           },
           {
             title: this.$t('电子标签ID'),
             align: 'center',
-            dataIndex: 'rfid'
+            dataIndex: 'rfid',
           },
           {
             title: this.$t('定位id'),
             align: 'center',
-            dataIndex: 'gpsId'
-          }
+            dataIndex: 'gpsId',
+          },
         ],
         url: {
-          listByMainId: '/base/baseSupBin/queryBaseSupBinItemByMainId'
-        }
+          listByMainId: '/base/baseSupBin/queryBaseSupBinItemByMainId',
+        },
       }
     },
     watch: {
@@ -117,9 +117,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

@@ -114,7 +114,7 @@
 
   import Trend from '@/components/Trend'
   import AvatarList from '@/components/AvatarList'
-  import CountDown from '@/components/CountDown'
+  import CountDown from '@/components/CountDown/CountDown'
   import Ellipsis from '@/components/Ellipsis'
   import NumberInfo from '@/components/NumberInfo'
 
@@ -142,8 +142,8 @@
       onEndHandle2 () {
         this.$notification.open({
           message: 'Notification Title',
-          description: 'This is the content of the notification. This is the content of the notification. This is the content of the notification.'
-        })
+          description: 'This is the content of the notification. This is the content of the notification. This is the content of the notification.',
+        });
       }
     }
   }

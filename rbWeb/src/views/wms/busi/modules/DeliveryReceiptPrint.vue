@@ -3,62 +3,32 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     :cancelText="$t('关闭')"
     @cancel="handleCancel"
   >
-    <div class="print" ref="print" v-if="visible" id="printContent">
-      <!-- 标题 -->
-      <h2>{{ $t('配送交接单') }}</h2>
-      
-      <!-- 表格 -->
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>序号</th>
-            <th>日期</th>
-            <th>产品链路</th>
-            <th>袋号</th>
-            <th>仓储单号</th>
-            <th>交易单号</th>
-            <th>配送单号</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item, index) in dataSource" :key="item.stackNo">
-            <td>{{ index + 1 }}</td>
-            <td>{{ item.updateTime }}</td>
-            <td>{{ item.productLink }}</td>
-            <td>{{ item.stackNo }}</td>
-            <td>{{ item.warehouseCode }}</td>
-            <td>{{ item.omsOrderid }}</td>
-            <td>{{ item.expressNo }}</td>
-          </tr>
-        </tbody>
-      </table>
-      
-      <!-- 底部信息 -->
-      <div class="footer-content">
-        <table class="footer-table">
-          <tr>
-            <td class="fixed-content">发货人：</td>
-            <td class="variable-content"></td>
-            <td class="fixed-content">收货人：</td>
-            <td class="variable-content"></td>
-          </tr>
-          <tr>
-            <td class="fixed-content">日期：</td>
-            <td class="variable-content"></td>
-            <td class="fixed-content">日期：</td>
-            <td class="variable-content"></td>
-          </tr>
-        </table>
+  <div class="print" ref="print" v-if="visible" id="printContent">
+      <!-- 单号信息和二维码 -->
+      <div style="display: flex; flex-flow: row-reverse; margin-bottom: 20px; text-align: center">
+        <div style="width: 20%; text-align: right; color: red"> </div>
+        <div style="width: 60%; font-size: 20px; font-weight: 500;">{{$t('配送交接单')}} </div>
       </div>
+      <div style="display: flex; justify-content: space-between">
+        <!-- 单号相关信息 -->
+        <div class="print-sheet" style="width: 85%">
+
+        </div>
+        <!-- 二维码 -->
+      </div>
+      <!-- 表格 -->
+      <a-table  size="middle" bordered :columns="columns" rowKey="stackNo" :dataSource="dataSource" :pagination="false" class="j-table-force-nowrap">
+
+      </a-table>
     </div>
     <template #footer>
-      <a-button key="back" @click="handleCancel">关闭</a-button>
-      <a-button key="submit" type="primary" v-print="'#printContent'">打印</a-button>
+      <a-button key="back" @click="handleCancel">{{ $t('关闭') }}</a-button>
+      <a-button key="submit" type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
     </template>
   </j-modal>
 </template>
@@ -72,7 +42,47 @@ export default {
       title: '打印',
       width: 1000,
       visible: false,
-      dataSource: []
+      columns:[{
+          title: '序号',
+          dataIndex: '',
+          key:'rowIndex',
+          width:100,
+          align:"center",
+          customRender:function (t,r,index) {
+            return parseInt(index)+1;
+          }
+        },
+        {
+          title: this.$t('日期'),
+          align: 'center',
+          dataIndex: 'updateTime'
+        },
+        {
+          title: this.$t('产品链路'),
+          align: 'center',
+          dataIndex: 'productLink'
+        },
+        {
+          title: this.$t('袋号'),
+          align: 'center',
+          dataIndex: 'stackNo'
+        },
+        {
+          title: this.$t('仓储单号'),
+          align: 'center',
+          dataIndex: 'warehouseCode'
+        },
+        {
+          title: this.$t('交易单号'),
+          align: 'center',
+          dataIndex: 'omsOrderid'
+        },
+        {
+          title: this.$t('配送单号'),
+          align: 'center',
+          dataIndex: 'expressNo'
+        }],
+      dataSource: [],
     }
   },
   methods: {
@@ -83,108 +93,39 @@ export default {
     handleOk() {},
     handleCancel() {
       this.visible = false
-    }
-  }
+    },
+  },
 }
 </script>
 
-<style lang="less">
-.print {
-  h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 20px;
-    font-weight: 500;
+<style lang="less" scoped>
+.table-list{
+  width: 280px;
+  position: relative;
+  div{
+    margin-top: 10px;
   }
-  
-  @media print {
-    width: 100%;
-    margin: 5mm;
-    box-sizing: border-box;
+
+}
+.right-info{
+  position: absolute;
+  left: 170px;
+  top: -14px;
+}
+.qrcodes {
+  width: 104px;
+  height: 80px;
+  // margin-bottom: 14px;
+  // display: inline-block;
+}
+.print-sheet {
+  width: 85%;
+  // justify-content: space-between;
+  > div {
+    font-size: 16px;
+    margin-bottom: 10px;
   }
 }
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 20px;
-  
-  thead {
-    border-top: 1px dashed #333333;
-  }
-  
-  th, td {
-    border: 1px solid #333333;
-    padding: 10px;
-    text-align: center;
-    font-size: 14px;
-  }
-  
-  th {
-    font-weight: bold;
-    background-color: #f5f5f5;
-  }
-  
-  tr {
-    page-break-inside: avoid;
-  }
-}
-
-.footer-content {
-  margin-top: 20px;
-  
-  .footer-table {
-    width: 100%;
-    border-collapse: collapse;
-    
-    tr {
-      border-top: 1px dashed #333333;
-    }
-    
-    td {
-      border: 1px solid #333333;
-      padding: 10px;
-      text-align: left;
-      font-size: 14px;
-    }
-    
-    .fixed-content {
-      width: 25%;
-      font-weight: bold;
-    }
-    
-    .variable-content {
-      width: 25%;
-    }
-  }
-}
-
-@media print {
-  body {
-    margin: 0;
-    padding: 0;
-  }
-  
-  .print {
-    width: 100%;
-    margin: 5mm;
-    box-sizing: border-box;
-  }
-  
-  .data-table {
-    font-size: 12px;
-  }
-  
-  th, td {
-    padding: 8px;
-  }
-  
-  @page {
-    margin: 5mm;
-    size: auto;
-  }
-}
-
 ::v-deep {
   .ant-modal-body {
     position: relative;

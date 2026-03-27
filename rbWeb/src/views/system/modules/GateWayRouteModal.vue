@@ -7,7 +7,7 @@
     v-if="visible"
     :closable="true"
     @close="handleCancel"
-    :open="visible"
+    :visible="visible"
     style="overflow: auto;padding-bottom: 53px;">
     <a-form-model ref="form" :layout="layout" :label-col="labelCol" :wrapper-col="wrapperCol" :model="router">
       <a-form-model-item :label="$t('路由ID')">
@@ -25,47 +25,37 @@
 
       <a-form-model-item prop="predicates" :label="$t('路由条件')">
         <div v-for="(item,index) in router.predicates">
-          <a-divider>{{ item.name }}
+          <a-divider>{{item.name}}
             <a-icon type="delete" size="22" @click="removePredicate(router,index)"/>
           </a-divider>
           <div>
             <template v-for="(tag, index) in item.args">
-              <a-input
-                v-if="index==currentTagIndex"
-                ref="input"
-                type="text"
-                size="small"
-                :style="{ width: '190px' }"
-                :value="tag"
-                @change="handleInputChange"
-                @blur="handleInputEditConfirm(item,tag,index)"
-                @keyup.enter="handleInputEditConfirm(item,tag,index)"/>
+              <a-input v-if="index==currentTagIndex" ref="input" type="text" size="small"
+                       :style="{ width: '190px' }"
+                       :value="tag"
+                       @change="handleInputChange" @blur="handleInputEditConfirm(item,tag,index)"
+                       @keyup.enter="handleInputEditConfirm(item,tag,index)"/>
               <a-tag v-else :key="tag" :closable="true" @close="() => removeTag(item,tag)" @click="editTag(tag,index)">
                 {{ tag }}
               </a-tag>
             </template>
-            <a-input
-              v-if="inputVisible&&index==currentNameIndex"
-              ref="input"
-              type="text"
-              size="small"
-              :style="{ width: '100px' }"
-              :value="inputValue"
-              @change="handleInputChange"
-              @blur="handleInputConfirm(item)"
-              @keyup.enter="handleInputConfirm(item)"/>
+            <a-input v-if="inputVisible&&index==currentNameIndex" ref="input" type="text" size="small"
+                     :style="{ width: '100px' }"
+                     :value="inputValue"
+                     @change="handleInputChange" @blur="handleInputConfirm(item)"
+                     @keyup.enter="handleInputConfirm(item)"/>
             <a-tag v-else style="background: #fff; borderStyle: dashed;" @click="showInput(item,index)">
               <a-icon type="plus"/>
-              {{ $t('新建') }}{{ item.name }}
+              {{$t('新建')}}{{item.name}}
             </a-tag>
           </div>
         </div>
         <p class="btn" style="padding-top: 10px">
           <a-dropdown>
             <a-menu slot="overlay" @click="predicatesHandleMenuClick">
-              <a-menu-item :key="item" v-for="item in tagArray">{{ item }}</a-menu-item>
+              <a-menu-item :key="item" v-for="item in tagArray">{{item}}</a-menu-item>
             </a-menu>
-            <a-button type="dashed" style="margin-left: 8px;width:100%"> {{ $t('添加路由条件') }}
+            <a-button type="dashed" style="margin-left: 8px;width:100%"> {{$t('添加路由条件')}}
               <a-icon type="down"/>
             </a-button>
           </a-dropdown>
@@ -73,7 +63,7 @@
       </a-form-model-item>
       <a-form-model-item prop="predicates" :label="$t('过滤器')">
         <div v-for="(item,index) in router.filters">
-          <a-divider>{{ item.name }}
+          <a-divider>{{item.name}}
             <a-icon type="delete" size="22" @click="removeFilter(router,index)"/>
           </a-divider>
           <div v-for="(tag, index) in item.args" :key="tag.key">
@@ -83,15 +73,15 @@
           </div>
           <a-button type="dashed" style="margin-left:28%;width: 30%" size="small" @click="addFilterParams(item)">
             <a-icon type="plus"/>
-            {{ $t('添加参数') }}
+            {{$t('添加参数')}}
           </a-button>
         </div>
         <p class="btn" style="padding-top: 10px">
           <a-dropdown>
             <a-menu slot="overlay" @click="filterHandleMenuClick">
-              <a-menu-item :key="item.key" :name="item.name" v-for="item in filterArray">{{ item.name }}</a-menu-item>
+              <a-menu-item :key="item.key" :name="item.name" v-for="item in filterArray">{{item.name}}</a-menu-item>
             </a-menu>
-            <a-button type="dashed" style="margin-left: 8px;width:100%"> {{ $t('添加过滤器') }}
+            <a-button type="dashed" style="margin-left: 8px;width:100%"> {{$t('添加过滤器')}}
               <a-icon type="down"/>
             </a-button>
           </a-dropdown>
@@ -99,9 +89,9 @@
       </a-form-model-item>
       <a-row :style="{textAlign:'right'}" class="drawer-bootom-button">
         <a-button :style="{marginRight: '8px'}" @click="handleCancel">
-          {{ $t('关闭') }}
+          {{$t('关闭')}}
         </a-button>
-        <a-button @click="handleSubmit" type="primary">{{ $t('确定') }}</a-button>
+        <a-button @click="handleSubmit" type="primary">{{$t('确定')}}</a-button>
       </a-row>
     </a-form-model>
 
@@ -121,7 +111,7 @@
         labelCol: { span: 3 },
         wrapperCol: { span: 14 },
         currentNameIndex: 0,
-        currentTagIndex: -1,
+        currentTagIndex:-1,
         predicates: {},
         filterArray: [{ key: 0, name: this.$t('熔断器') }, { key: 1, name: this.$t('限流过滤器') }],
         tagArray: ['Path', 'Host', 'Cookie', 'Header', 'Method', 'Query', 'After', 'Before', 'Between', 'RemoteAddr'],
@@ -149,83 +139,83 @@
       },
       show(router) {
         if (router) {
-          router.status = Boolean(router.status)
+          router.status=Boolean(router.status)
           this.router = router
         } else {
           this.router = this.getRouter()
-          this.inputValue = ''
+          this.inputValue=''
         }
         this.visible = true
-        this.currentTagIndex = -1
-        this.currentNameIndex = -1
+        this.currentTagIndex=-1
+        this.currentNameIndex=-1
       },
       close() {
         this.reset()
         this.$emit('close')
-        this.$refs.form.resetFields()
+        this.$refs['form'].resetFields()
         this.visible = false
       },
-      // 删除路由条件配置项
+      //删除路由条件配置项
       removeTag(item, removedTag) {
         const tags = item.args.filter(tag => tag !== removedTag)
         item.args = tags
       },
-      // 添加路由选项
+      //添加路由选项
       predicatesHandleMenuClick(e) {
         this.router.predicates.push({
           args: [],
           name: e.key
         })
       },
-      editTag(tag, index) {
-        this.currentTagIndex = index
+      editTag(tag,index){
+        this.currentTagIndex=index
       },
-      // 显示输入框
+      //显示输入框
       showInput(item, index) {
         this.inputVisible = true
         this.currentNameIndex = index
       },
-      // 路由选项输入框失去焦点事件
+      //路由选项输入框失去焦点事件
       handleInputChange(e) {
         this.inputValue = e.target.value
       },
-      // 删除路由条件
+      //删除路由条件
       removePredicate(item, index) {
         item.predicates.splice(index, 1)
       },
-      // 删除过滤器参数
+      //删除过滤器参数
       removeFilterParams(item, index) {
         item.args.splice(index, 1)
       },
-      // 删除过滤器
+      //删除过滤器
       removeFilter(item, index) {
         item.filters.splice(index, 1)
       },
-      // 添加过滤器参数
+      //添加过滤器参数
       addFilterParams(item) {
         item.args.push({
           key: 'key' + item.args.length + 1,
           value: ''
         })
       },
-      // 过滤器添加事件
+      //过滤器添加事件
       filterHandleMenuClick(e) {
         if (e.key == 0) {
           this.router.filters.push({
-            args: [{
+            args: [  {
               key: 'name',
               value: 'default'
-            }, {
+            },{
               key: 'fallbackUri',
               value: 'forward:/fallback'
             }],
-            name: 'Hystrix',
+            name:'Hystrix',
             title: this.filterArray[0].name
           })
         }
         if (e.key == 1) {
           this.router.filters.push({
-            args: [{
+            args: [ {
               key: 'key-resolver',
               value: '#{@ipKeyResolver}'
             }, {
@@ -235,15 +225,15 @@
               key: 'redis-rate-limiter.burstCapacity',
               value: 20
             }],
-            name: 'RequestRateLimiter',
+            name:"RequestRateLimiter",
             title: this.filterArray[1].name
           })
         }
       },
-      // 输入框确认
+      //输入框确认
       handleInputConfirm(item) {
         const inputValue = this.inputValue
-        const tags = item.args
+        let tags = item.args
         if (inputValue && tags.indexOf(inputValue) === -1) {
           item.args = [...tags, inputValue]
         }
@@ -253,15 +243,17 @@
           inputVisible: false,
           inputValue: ''
         })
-        this.currentTagIndex = -1
+        this.currentTagIndex=-1
       },
-      // 输入框确认
-      handleInputEditConfirm(item, tag, index) {
-        if (this.inputValue) {
+      //输入框确认
+      handleInputEditConfirm(item,tag,index) {
+        if(this.inputValue)
+        {
           const inputValue = this.inputValue
-          item.args[index] = inputValue
+          item.args[index]=inputValue
         }
-        this.currentTagIndex = -1
+        this.currentTagIndex=-1
+
       },
       reset() {
         this.expandedKeysss = []
@@ -269,14 +261,14 @@
         this.defaultCheckedKeys = []
         this.loading = false
       },
-      // 关闭弹窗
+      //关闭弹窗
       handleCancel() {
         this.close()
       },
-      // 提交路由
+      //提交路由
       handleSubmit() {
-        const { predicates, filters, ...other } = this.router
-        const router = other
+        let { predicates, filters, ...other } = this.router
+        let router = other
         router.predicates = JSON.stringify(this.router.predicates)
         router.filters = JSON.stringify(this.router.filters)
         postAction(this.url.update, {
@@ -290,12 +282,13 @@
             this.$message.error(res.message)
           }
         })
+
       }
     }
   }
 
 </script>
-<style lang="less">
+<style lang="less" scoped>
   .drawer-bootom-button {
     position: absolute;
     bottom: 0;

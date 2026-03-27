@@ -9,29 +9,29 @@
     >
       <a-tooltip v-if="superQueryFlag" v-bind="tooltipProps" :mouseLeaveDelay="0.2">
         <!-- begin 不知道为什么不加上这段代码就无法生效 -->
-        <span v-show="false">{{ tooltipProps }}</span>
+        <span v-show="false">{{tooltipProps}}</span>
         <!-- end 不知道为什么不加上这段代码就无法生效 -->
         <template slot="title">
           <span>已有高级查询条件生效</span>
           <a-divider type="vertical" />
-          <a @click="handleReset">{{ $t('清空') }}</a>
+          <a @click="handleReset">{{$t('清空')}}</a>
         </template>
         <a-button-group>
           <a-button type="primary" @click="handleOpen">
             <a-icon type="appstore" theme="twoTone" spin />
-            <span>{{ $t('高级查询') }}</span>
+            <span>{{$t('高级查询')}}</span>
           </a-button>
           <a-button v-if="izMobile" type="primary" icon="delete" @click="handleReset" />
         </a-button-group>
       </a-tooltip>
-      <a-button v-else type="primary" icon="filter" @click="handleOpen">{{ $t('高级查询') }}</a-button>
+      <a-button v-else type="primary" icon="filter" @click="handleOpen">{{$t('高级查询')}}</a-button>
     </slot>
 
     <j-modal
-      :maskClosable="false"
+    :maskClosable="false"
       :title="$t('高级查询构造器')"
       :width="1000"
-      :open="visible"
+      :visible="visible"
       @cancel="handleCancel"
       :mask="false"
       :fullscreen="izMobile"
@@ -40,11 +40,11 @@
     >
       <template slot="footer">
         <div style="float: left">
-          <a-button :loading="loading" @click="handleReset">{{ $t('重置') }}</a-button>
-          <a-button :loading="loading" @click="handleSave">{{ $t('保存查询条件') }}</a-button>
+          <a-button :loading="loading" @click="handleReset">{{$t('重置')}}</a-button>
+          <a-button :loading="loading" @click="handleSave">{{$t('保存查询条件')}}</a-button>
         </div>
-        <a-button :loading="loading" @click="handleCancel">{{ $t('关闭') }}</a-button>
-        <a-button :loading="loading" type="primary" @click="handleOk">{{ $t('查询') }}</a-button>
+        <a-button :loading="loading" @click="handleCancel">{{$t('关闭')}}</a-button>
+        <a-button :loading="loading" type="primary" @click="handleOk">{{$t('查询')}}</a-button>
       </template>
 
       <a-spin :spinning="loading">
@@ -72,8 +72,8 @@
                       :getPopupContainer="node=>node.parentNode"
                       style="width: 100%;"
                     >
-                      <a-select-option value="and">{{ $t('AND（所有条件都要求匹配）') }}</a-select-option>
-                      <a-select-option value="or">{{ $t('OR（条件中的任意一个匹配）') }}</a-select-option>
+                      <a-select-option value="and">{{$t('AND（所有条件都要求匹配）')}}</a-select-option>
+                      <a-select-option value="or">{{$t('OR（条件中的任意一个匹配）')}}</a-select-option>
                     </a-select>
                   </a-form-item>
                 </a-col>
@@ -108,16 +108,16 @@
                     :getPopupContainer="node=>node.parentNode"
                     @change="handleRuleChange(item,$event)"
                   >
-                    <a-select-option value="eq">{{ $t('等于') }}</a-select-option>
-                    <a-select-option value="like">{{ $t('包含') }}</a-select-option>
-                    <a-select-option value="right_like">{{ $t('以..开始') }}</a-select-option>
-                    <a-select-option value="left_like">{{ $t('以..结尾') }}</a-select-option>
-                    <a-select-option value="in">{{ $t('在...中') }}</a-select-option>
-                    <a-select-option value="ne">{{ $t('不等于') }}</a-select-option>
-                    <a-select-option value="gt">{{ $t('大于') }}</a-select-option>
-                    <a-select-option value="ge">{{ $t('大于等于') }}</a-select-option>
-                    <a-select-option value="lt">{{ $t('小于') }}</a-select-option>
-                    <a-select-option value="le">{{ $t('小于等于') }}</a-select-option>
+                    <a-select-option value="eq">{{$t('等于')}}</a-select-option>
+                    <a-select-option value="like">{{$t('包含')}}</a-select-option>
+                    <a-select-option value="right_like">{{$t('以..开始')}}</a-select-option>
+                    <a-select-option value="left_like">{{$t('以..结尾')}}</a-select-option>
+                    <a-select-option value="in">{{$t('在...中')}}</a-select-option>
+                    <a-select-option value="ne">{{$t('不等于')}}</a-select-option>
+                    <a-select-option value="gt">{{$t('大于')}}</a-select-option>
+                    <a-select-option value="ge">{{$t('大于等于')}}</a-select-option>
+                    <a-select-option value="lt">{{$t('小于')}}</a-select-option>
+                    <a-select-option value="le">{{$t('小于等于')}}</a-select-option>
                   </a-select>
                 </a-col>
 
@@ -236,7 +236,7 @@
             <!-- 查询记录 -->
 
             <a-card class="j-super-query-history-card" :bordered="true">
-              <div slot="title">{{ $t('保存的查询') }}</div>
+              <div slot="title">{{$t('保存的查询')}}</div>
 
               <a-empty
                 v-if="saveTreeData.length === 0"
@@ -258,7 +258,7 @@
 
       <a-modal
         title="请输入保存的名称"
-        :open="prompt.visible"
+        :visible="prompt.visible"
         @cancel="prompt.visible=false"
         @ok="handlePromptOk"
       >
@@ -360,7 +360,7 @@ export default {
     fullSaveCode: {
       immediate: true,
       handler() {
-        const list = this.$ls.get(this.fullSaveCode)
+        let list = this.$ls.get(this.fullSaveCode)
         if (list instanceof Array) {
           this.saveTreeData = list.map(i => this.renderSaveTreeData(i))
         }
@@ -370,17 +370,17 @@ export default {
       deep: true,
       immediate: true,
       handler(val) {
-        const mainData = []
-          const subData = []
+        let mainData = [],
+          subData = []
         val.forEach(item => {
-          const data = { ...item }
+          let data = { ...item }
           data.label = data.label || data.text
-          const hasChildren = data.children instanceof Array
+          let hasChildren = data.children instanceof Array
           data.disabled = hasChildren
           data.selectable = !hasChildren
           if (hasChildren) {
             data.children = data.children.map(item2 => {
-              const child = { ...item2 }
+              let child = { ...item2 }
               child.label = child.label || child.text
               child.label = data.label + '-' + child.label
               child.value = data.value + ',' + child.value
@@ -407,7 +407,7 @@ export default {
     },
     handleOk() {
       if (!this.isNullArray(this.queryParamsModel)) {
-        const event = {
+        let event = {
           matchType: this.matchType,
           params: this.removeEmptyObject(this.queryParamsModel)
         }
@@ -421,9 +421,9 @@ export default {
       }
     },
     emitCallback(event = {}) {
-      const { params = [], matchType = this.matchType } = event
+      let { params = [], matchType = this.matchType } = event
       this.superQueryFlag = params && params.length > 0
-      for (const param of params) {
+      for (let param of params) {
         if (Array.isArray(param.val)) {
           param.val = param.val.join(',')
         }
@@ -453,14 +453,14 @@ export default {
       this.queryParamsModel.splice(index, 1)
     },
     handleSelected(node, item) {
-      const { type, options, dictCode, dictTable, customReturnField, popup } = node.dataRef
-      item.type = type
-      item.options = options
-      item.dictCode = dictCode
-      item.dictTable = dictTable
-      item.customReturnField = customReturnField
+      let { type, options, dictCode, dictTable, customReturnField, popup } = node.dataRef
+      item['type'] = type
+      item['options'] = options
+      item['dictCode'] = dictCode
+      item['dictTable'] = dictTable
+      item['customReturnField'] = customReturnField
       if (popup) {
-        item.popup = popup
+        item['popup'] = popup
       }
       this.$set(item, 'val', undefined)
     },
@@ -472,7 +472,7 @@ export default {
       this.emitCallback()
     },
     handleSave() {
-      const queryParams = this.removeEmptyObject(this.queryParamsModel)
+      let queryParams = this.removeEmptyObject(this.queryParamsModel)
       if (this.isNullArray(queryParams)) {
         this.$message.warning('空条件不能保存')
       } else {
@@ -481,15 +481,15 @@ export default {
       }
     },
     handlePromptOk() {
-      const { value } = this.prompt
+      let { value } = this.prompt
       if (!value) {
         this.$message.warning('保存名称不能为空')
         return
       }
       // 取出查询条件
-      const records = this.removeEmptyObject(this.queryParamsModel)
+      let records = this.removeEmptyObject(this.queryParamsModel)
       // 判断有没有重名的
-      const filterList = this.saveTreeData.filter(i => i.originTitle === value)
+      let filterList = this.saveTreeData.filter(i => i.originTitle === value)
       if (filterList.length > 0) {
         this.$confirm({
           content: `${value} 已存在，是否覆盖？`,
@@ -508,7 +508,7 @@ export default {
           this.renderSaveTreeData({
             title: value,
             matchType: this.matchType,
-            records
+            records: records
           })
         )
         // 保存到 LocalStore
@@ -518,7 +518,7 @@ export default {
     },
     handleTreeSelect(idx, event) {
       if (event.selectedNodes[0]) {
-        const { matchType, records } = event.selectedNodes[0].data.props
+        let { matchType, records } = event.selectedNodes[0].data.props
         // 将保存的matchType取出，兼容旧数据，如果没有保存就还是使用原来的
         this.matchType = matchType || this.matchType
         this.queryParamsModel = utils.cloneObject(records)
@@ -531,7 +531,7 @@ export default {
       this.$confirm({
         content: '是否删除当前查询？',
         onOk: () => {
-          const { eventKey } = vNode
+          let { eventKey } = vNode
           this.saveTreeData.splice(Number.parseInt(eventKey.substring(2)), 1)
           this.saveToLocalStore()
         }
@@ -540,7 +540,7 @@ export default {
 
     // 将查询保存到 LocalStore 里
     saveToLocalStore() {
-      const saveValue = this.saveTreeData.map(({ originTitle, matchType, records }) => ({
+      let saveValue = this.saveTreeData.map(({ originTitle, matchType, records }) => ({
         title: originTitle,
         matchType,
         records
@@ -549,12 +549,12 @@ export default {
     },
 
     isNullArray(array) {
-      // 判断是不是空数组对象
+      //判断是不是空数组对象
       if (!array || array.length === 0) {
         return true
       }
       if (array.length === 1) {
-        const obj = array[0]
+        let obj = array[0]
         if (!obj.field || obj.val == null || obj.val === '' || !obj.rule) {
           return true
         }
@@ -563,17 +563,17 @@ export default {
     },
     // 去掉数组中的空对象
     removeEmptyObject(arr) {
-      const array = utils.cloneObject(arr)
+      let array = utils.cloneObject(arr)
       for (let i = 0; i < array.length; i++) {
-        const item = array[i]
+        let item = array[i]
         if (item == null || Object.keys(item).length <= 0) {
           array.splice(i--, 1)
         } else {
           if (Array.isArray(item.options)) {
             // 如果有字典属性，就不需要保存 options 了
-            // update-begin-author:taoyan date:20200819 for:【开源问题】 高级查询 下拉框作为并且选项很多多多 LOWCOD-779
+            //update-begin-author:taoyan date:20200819 for:【开源问题】 高级查询 下拉框作为并且选项很多多多 LOWCOD-779
             delete item.options
-            // update-end-author:taoyan date:20200819 for:【开源问题】 高级查询 下拉框作为并且选项很多多多 LOWCOD-779
+            //update-end-author:taoyan date:20200819 for:【开源问题】 高级查询 下拉框作为并且选项很多多多 LOWCOD-779
           }
         }
       }
@@ -583,7 +583,7 @@ export default {
     /** 渲染保存查询条件的 title（加个删除按钮） */
     renderSaveTreeData(item) {
       item.icon = this.treeIcon
-      item.originTitle = item.title
+      item.originTitle = item['title']
       item.title = (arg1, arg2) => {
         let vNode
         // 兼容旧版的Antdv
@@ -594,7 +594,7 @@ export default {
         } else {
           return <span style="color:red;">Antdv版本不支持</span>
         }
-        const { originTitle } = vNode.dataRef
+        let { originTitle } = vNode.dataRef
         return (
           <div class="j-history-tree-title">
             <span>{originTitle}</span>
@@ -614,7 +614,7 @@ export default {
     },
 
     handleRuleChange(item, newValue) {
-      const oldValue = item.rule
+      let oldValue = item.rule
       this.$set(item, 'rule', newValue)
       // 上一个规则是否是 in，且type是字典或下拉
       if (oldValue === 'in') {
@@ -631,13 +631,13 @@ export default {
     },
 
     handleChangeJPopup(item, e, values) {
-      item.val = values[item.popup.destFields]
+      item.val = values[item.popup['destFields']]
     }
   }
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .j-super-query-box {
   display: inline-block;
 }

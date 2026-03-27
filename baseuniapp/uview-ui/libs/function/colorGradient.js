@@ -56,7 +56,7 @@ function hexToRgb(sColor, str = true) {
 	} else {
 		return sColor;
 	}
-};
+}
 
 // 将rgb表示方式转换为hex表示方式
 function rgbToHex(rgb) {

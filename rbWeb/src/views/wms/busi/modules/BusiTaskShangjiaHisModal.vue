@@ -3,17 +3,15 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
   >
-    <busi-task-shangjia-his-form
-      ref="realForm"
-      @ok="submitCallback"
-      :disabled="disableSubmit"></busi-task-shangjia-his-form>
+    <busi-task-shangjia-his-form ref="realForm" @ok="submitCallback"
+    :disabled="disableSubmit"></busi-task-shangjia-his-form>
   </j-modal>
 </template>
 

@@ -36,8 +36,8 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span class="table-page-search-submitButtons table-operator">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset">{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -47,8 +47,8 @@
 
     <!-- 操作按钮区域 begin -->
     <div class="table-operator">
-      <a-button type="primary" icon="plus" @click="handleAdd">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('计费规则主')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="plus" @click="handleAdd">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('计费规则主')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -57,9 +57,9 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
-      <a-button type="primary" @click="openCopyModal">{{ $t('复制') }}</a-button>
+      <a-button type="primary" @click="openCopyModal">{{$t('复制')}}</a-button>
       <!-- 高级查询区域 -->
       <j-super-query
         :fieldList="superFieldList"
@@ -70,11 +70,11 @@
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            <span>{{ $t('删除') }}</span>
+            <span>{{$t('删除')}}</span>
           </a-menu-item>
         </a-menu>
         <a-button>
-          <span>{{ $t('批量操作') }}</span>
+          <span>{{$t('批量操作')}}</span>
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -85,15 +85,14 @@
     <div>
       <a-alert type="info" showIcon style="margin-bottom: 16px;">
         <template slot="message">
-          <span>{{ $t('已选择') }}</span>
+          <span>{{$t('已选择')}}</span>
           <a style="font-weight: 600;padding: 0 4px;">{{ selectedRowKeys.length }}</a>
-          <span>{{ $t('项') }}</span>
-          <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+          <span>{{$t('项')}}</span>
+          <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
         </template>
       </a-alert>
 
-      <e-table
-        headingCode="BmsCostRuleHList"
+      <e-table headingCode="BmsCostRuleHList"
         ref="table"
         size="middle"
         bordered
@@ -124,13 +123,13 @@
 
         <template slot="imgSlot" slot-scope="text">
           <div style="font-size: 12px;font-style: italic;">
-            <span v-if="!text">{{ $t('无图片') }}</span>
+            <span v-if="!text">{{$t('无图片')}}</span>
             <img v-else :src="getImgView(text)" alt style="max-width:80px;height:25px;" />
           </div>
         </template>
 
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             ghost
@@ -139,12 +138,12 @@
             size="small"
             @click="downloadFile(text)"
           >
-            <span>{{ $t('下载') }}</span>
+            <span>{{$t('下载')}}</span>
           </a-button>
         </template>
 
         <template slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">
@@ -158,10 +157,10 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+            <a>{{$t('删除')}}</a>
           </a-popconfirm>
         </template>
       </e-table>
@@ -170,7 +169,7 @@
 
     <!-- 表单区域 -->
     <BmsCostRuleHListBatchModal ref="modalForm" @ok="modalFormOk" :type="type"/>
-    <CopyModal ref="CopyModal" @ok="modalFormOk" />
+    <CopyModal ref="CopyModal"  @ok="modalFormOk" />
   </a-card>
 </template>
 
@@ -180,7 +179,7 @@ import BmsCostRuleHListBatchModal from './modules/BmsCostRuleHListBatchModal'
 import CopyModal from './modules/CopyModal'
 import BmsCostRuleISubTable from './subTables/BmsCostRuleISubTable'
 import '@/assets/less/TableExpand.less'
-import { getAction } from '@/api/manage'
+import { getAction} from '@/api/manage'
 
 export default {
   name: 'BmsCostRuleHList',
@@ -206,7 +205,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'left',
-          fixed: 'left',
+          fixed:'left',
           scopedSlots: { customRender: 'action' }
         },
         // {
@@ -302,8 +301,8 @@ export default {
         importExcelUrl: '/bms/bmsCostRuleH/importExcel'
       },
       superFieldList: [],
-      type: 'cus',
-      disableMixinCreated: true
+      type:'cus',
+      disableMixinCreated:true
     }
   },
   created() {
@@ -312,22 +311,22 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     }
   },
   methods: {
-    openCopyModal() {
-      this.$refs.CopyModal.open(this.type, '复制客户规则')
+    openCopyModal(){
+      this.$refs.CopyModal.open(this.type,'复制客户规则');
     },
     handleEdit: function (record) {
-      this.$refs.modalForm.edit(record, this.type)
-      this.$refs.modalForm.title = this.$t('编辑')
-      this.$refs.modalForm.disableSubmit = false
+      this.$refs.modalForm.edit(record,this.type);
+      this.$refs.modalForm.title = this.$t('编辑');
+      this.$refs.modalForm.disableSubmit = false;
     },
     handleAdd: function () {
-      this.$refs.modalForm.add(null, this.type)
-      this.$refs.modalForm.title = this.$t('新增')
-      this.$refs.modalForm.disableSubmit = false
+      this.$refs.modalForm.add(null,this.type);
+      this.$refs.modalForm.title = this.$t('新增');
+      this.$refs.modalForm.disableSubmit = false;
     },
     handleExpand(expanded, record) {
       this.expandedRowKeys = []
@@ -336,33 +335,34 @@ export default {
       }
     },
     loadData(arg) {
-      if (!this.url.list) {
+      if(!this.url.list){
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
-      this.loading = true
-      getAction(this.url.list, { ...params, costObjType: this.type }).then((res) => {
+      var params = this.getQueryParams();//查询条件
+      this.loading = true;
+      getAction(this.url.list, {...params,costObjType:this.type}).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'contNo', text: '合同编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'contName', text: '合同名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'costRuleNo', text: '规则编号', dictCode: '' })
@@ -394,6 +394,6 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

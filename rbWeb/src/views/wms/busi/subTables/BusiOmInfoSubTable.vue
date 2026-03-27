@@ -28,20 +28,14 @@
 
       <template slot="fileSlot" slot-scope="text">
         <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-        <a-button
-          v-else
-          ghost
-          type="primary"
-          icon="download"
-          size="small"
-          @click="downloadFile(text)">
+        <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
           <span>{{ $t('下载') }}</span>
         </a-button>
       </template>
     </e-table>
 
     <a-modal
-      :open="visible1"
+      :visible="visible1"
       :title="$t('取消计划')"
       @ok="handelModal"
       @cancel="cancelModal"
@@ -73,12 +67,12 @@ export default {
   props: {
     record: {
       type: Object,
-      default: null
+      default: null,
     },
     initPrams: {
       type: Object,
-      default: {}
-    }
+      default: {},
+    },
   },
   data() {
     return {
@@ -92,47 +86,47 @@ export default {
           dataIndex: 'action',
           align: 'center',
           fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('出库单号'),
           align: 'center',
-          dataIndex: 'omNo'
+          dataIndex: 'omNo',
         },
         {
           title: this.$t('是否已生成发料'),
           align: 'center',
-          dataIndex: 'isGenerate_dictText'
+          dataIndex: 'isGenerate_dictText',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('计划数量'),
           align: 'center',
-          dataIndex: 'planNum'
+          dataIndex: 'planNum',
         },
         {
           title: this.$t('生产批次'),
           align: 'center',
-          dataIndex: 'batchNo'
+          dataIndex: 'batchNo',
         },
         // {
         //   title: this.$t('单位'),
@@ -142,38 +136,38 @@ export default {
         {
           title: this.$t('完成数量'),
           align: 'center',
-          dataIndex: 'completeNum'
+          dataIndex: 'completeNum',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('行项目号'),
           align: 'center',
-          dataIndex: 'lineItemNo'
+          dataIndex: 'lineItemNo',
         },
         {
           title: this.$t('库存唯一编号'),
           align: 'center',
-          dataIndex: 'uniqueNo'
+          dataIndex: 'uniqueNo',
         },
         {
           title: this.$t('关联单号'),
           align: 'center',
-          dataIndex: 'linkNo'
+          dataIndex: 'linkNo',
         },
         {
           title: this.$t('物料类型'),
           align: 'center',
-          dataIndex: 'imGoodsType_dictText'
+          dataIndex: 'imGoodsType_dictText',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
-        }
+          dataIndex: 'remark',
+        },
       ],
       visible1: false,
       cancelNum: 0,
@@ -183,8 +177,8 @@ export default {
       confirmLoading: false,
       url: {
         listByMainId: '/busi/busiOm/queryBusiOmInfoByMainId',
-        cancelOm: '/busi/busiOm/cancelOm'
-      }
+        cancelOm: '/busi/busiOm/cancelOm',
+      },
     }
   },
   watch: {
@@ -194,8 +188,8 @@ export default {
         if (this.record != null) {
           this.loadData(this.record)
         }
-      }
-    }
+      },
+    },
   },
   methods: {
     cancelPlan(rowItem) {
@@ -218,7 +212,7 @@ export default {
       }
       getAction(this.url.cancelOm, {
         id: this.omInfoId,
-        cancelNum: this.cancelNum
+        cancelNum: this.cancelNum,
       }).then((res) => {
         if (res.success) {
           this.cancelModal()
@@ -234,12 +228,12 @@ export default {
       this.loading = true
       this.dataSource = []
       getAction(this.url.listByMainId, {
-        id: record.omNo
+        id: record.omNo,
       })
         .then((res) => {
           if (res.success) {
             let newResults = res.result.records.filter((item) => item.planNum !== 0)
-            if (this.initPrams.attr1) {
+            if (!!this.initPrams.attr1) {
               newResults = newResults.filter((ite) => ite.goodsNo === this.initPrams.attr1)
             }
             this.dataSource = newResults
@@ -248,8 +242,8 @@ export default {
         .finally(() => {
           this.loading = false
         })
-    }
-  }
+    },
+  },
 }
 </script>
 

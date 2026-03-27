@@ -4,8 +4,11 @@
   </div>
 </template>
 
-<script setup>
-// BlankLayout - 空白布局组件
+<script>
+
+  export default {
+    name: "BlankLayout",
+  }
 </script>
 
 <style scoped>

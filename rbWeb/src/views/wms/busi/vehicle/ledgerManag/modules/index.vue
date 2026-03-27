@@ -207,23 +207,23 @@ export default {
   name: 'BaseUnnormalForm',
   components: {},
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   data() {
     return {
       model: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
       validatorRules: {
@@ -231,26 +231,26 @@ export default {
           { required: true, message: '请输入异常编号!' },
           {
             validator: (rule, value, callback) =>
-              validateDuplicateValue('base_unnormal', 'unnormal_no', value, this.model.id, callback)
-          }
+              validateDuplicateValue('base_unnormal', 'unnormal_no', value, this.model.id, callback),
+          },
         ],
         unnormalName: [{ required: true, message: '请输入异常名称!' }],
-        taskType: [{ required: true, message: '请输入任务类型不能为空!' }]
+        taskType: [{ required: true, message: '请输入任务类型不能为空!' }],
       },
       url: {
         add: '/components/base-container/save',
         edit: '/components/base-container/updateById',
-        queryById: '/components/base-container/selectById'
-      }
+        queryById: '/components/base-container/selectById',
+      },
     }
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {
@@ -291,12 +291,12 @@ export default {
         }
       })
     },
-    popupCallback(value, row) {
-        if (row.storeType) {
+    popupCallback(value,row){
+        if(row.storeType){
           this.goodsNoChange(row.storeType)
         }
-        this.model = Object.assign(this.model, row)
-     }
-  }
+        this.model = Object.assign(this.model, row);
+     },
+  },
 }
 </script>

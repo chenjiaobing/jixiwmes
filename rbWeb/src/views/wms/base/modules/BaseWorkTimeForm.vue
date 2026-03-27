@@ -14,7 +14,7 @@
                 code="base_goods"
                 :multi="false"
                 @input="popupCallback"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -30,7 +30,7 @@
           <a-col :span="12">
             <a-form-model-item :label="$t('物料分类')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="gtypeCode">
               <!-- <a-input v-model="model.gtypeCode" :placeholder="$t('请输入物料分类')"  ></a-input> -->
-              <j-search-select-tag v-model="model.gtypeCode" dict="conf_mat_stor_type_marked,mat_stor_type_desc,mat_stor_type_no" :placeholder="$t('请选择物料分类')" />
+              <j-search-select-tag v-model="model.gtypeCode" dict="conf_mat_stor_type_marked,mat_stor_type_desc,mat_stor_type_no"  :placeholder="$t('请选择物料分类')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -38,7 +38,7 @@
               <j-dict-select-tag v-model="model.flowType" dictCode="operation" :placeholder="$t('请选择操作类型')" />
             </a-form-model-item>
           </a-col>
-          <!--  <a-col :span="12">
+         <!--  <a-col :span="12">
             <a-form-model-item :label="$t('基础数量')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="baseNum">
               <a-input v-model="model.baseNum" :placeholder="$t('请输入基础数量')"  ></a-input>
             </a-form-model-item>
@@ -69,7 +69,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -78,15 +78,15 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 7 }
+          sm: { span: 7 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 12 }
+          sm: { span: 12 },
         },
         confirmLoading: false,
         validatorRules: {
@@ -99,75 +99,76 @@
           //     { required: true, message: '请选择物料名称!'},
           //  ],
            gtypeCode: [
-              { required: true, message: '请选择物料分类!' }
+              { required: true, message: '请选择物料分类!'},
             //  { validator: (rule, value, callback) => validateDuplicateValue('base_work_time', 'gtype_Code', value, this.model.id, callback)},
 
            ],
            flowType: [
-              { required: true, message: '请选择操作类型!' }
+              { required: true, message: '请选择操作类型!'},
            ],
            standardHour: [
-              { required: true, message: '请输入标准工时（秒）!' }
+              { required: true, message: '请输入标准工时（秒）!'},
            ],
            minHour: [
-              { required: true, message: '请输入最短工时（秒）!' }
-           ]
+              { required: true, message: '请输入最短工时（秒）!'},
+           ],
         },
         url: {
-          add: '/base/baseWorkTime/add',
-          edit: '/base/baseWorkTime/edit',
-          queryById: '/base/baseWorkTime/queryById'
+          add: "/base/baseWorkTime/add",
+          edit: "/base/baseWorkTime/edit",
+          queryById: "/base/baseWorkTime/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
       },
-      popupCallback(value, row) {
-         this.model = Object.assign(this.model, row)
-      }
+      popupCallback(value,row){
+         this.model = Object.assign(this.model, row);
+      },
     }
   }
 </script>

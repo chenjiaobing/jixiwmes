@@ -37,10 +37,7 @@
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
+              <a-button type="primary" @click="searchReset" icon="reload"
                 style="margin-left: 8px">{{ $t('重置') }}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                   {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
@@ -56,24 +53,14 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:yjscExp'"
+      <a-button type="primary" icon="download" v-has="'admin:yjscExp'"
         @click="handleExportXls('硬件扫描记录表')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <!-- <a-button type="primary" icon="import">{{$t('导入')}}</a-button> -->
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
           <a-menu slot="overlay">
@@ -91,40 +78,21 @@
         <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:yjscClear'">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="BusiSoldOut"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-        class="j-table-force-nowrap"
+      <e-table headingCode="BusiSoldOut" ref="table" size="middle" bordered rowKey="id" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
         @change="handleTableChange">
         <template slot="htmlSlot" slot-scope="text">
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt
+          <img v-else :src="getImgView(text)" height="25px" alt
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)"
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)"
             v-has="'admin:yjscDwLoad'">{{ $t('下载') }}</a-button>
         </template>
 
@@ -238,19 +206,19 @@ export default {
         },
         {
           title: this.$t('状态'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createBy_dictText'
         },
         {
           title: this.$t('物料类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createTime'
         },
         {
           title: this.$t('备注'),
           align: 'center',
           dataIndex: 'remark'
-        }
+        },
       ],
       url: {
         list: '/busi/busiScanLog/list',
@@ -272,13 +240,13 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     initDictConfig() { },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'scanType', text: '扫描类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'markType', text: '标签类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'markNo', text: '标签编码', dictCode: '' })

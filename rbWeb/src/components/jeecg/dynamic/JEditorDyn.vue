@@ -10,8 +10,8 @@
    * https://panjiachen.github.io/vue-element-admin-site/feature/component/rich-editor.html#tinymce
    */
   import load from './load'
-  // const toolbar = ['searchreplace bold italic underline strikethrough alignleft aligncenter alignright outdent indent  blockquote undo redo removeformat subscript superscript code codesample', 'hr bullist numlist link image charmap preview anchor pagebreak insertdatetime media table emoticons forecolor backcolor fullscreen']
-  // const plugins = ['advlist anchor autolink autosave code codesample colorpicker colorpicker contextmenu directionality emoticons fullscreen hr image imagetools insertdatetime link lists media nonbreaking noneditable pagebreak paste preview print save searchreplace spellchecker tabfocus table template textcolor textpattern visualblocks visualchars wordcount']
+  //const toolbar = ['searchreplace bold italic underline strikethrough alignleft aligncenter alignright outdent indent  blockquote undo redo removeformat subscript superscript code codesample', 'hr bullist numlist link image charmap preview anchor pagebreak insertdatetime media table emoticons forecolor backcolor fullscreen']
+  //const plugins = ['advlist anchor autolink autosave code codesample colorpicker colorpicker contextmenu directionality emoticons fullscreen hr image imagetools insertdatetime link lists media nonbreaking noneditable pagebreak paste preview print save searchreplace spellchecker tabfocus table template textcolor textpattern visualblocks visualchars wordcount']
   // why use this cdn, detail see https://github.com/PanJiaChen/tinymce-all-in-one
   const tinymceCDN = 'https://cdn.jsdelivr.net/npm/tinymce-all-in-one@4.9.3/tinymce.min.js'
 
@@ -31,7 +31,7 @@
       toolbar: {
         type: [String, Array],
         required: false,
-        default: 'undo redo |  formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | lists link unlink image media table | removeformat | fullscreen'
+        default: 'undo redo |  formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | lists link unlink image media table | removeformat | fullscreen',
       },
       menubar: {
         type: String,
@@ -59,10 +59,10 @@
         tinymceId: this.id,
         fullscreen: false,
         languageTypeList: {
-          en: 'en',
-          zh: 'zh_CN',
-          es: 'es_MX',
-          ja: 'ja'
+          'en': 'en',
+          'zh': 'zh_CN',
+          'es': 'es_MX',
+          'ja': 'ja'
         }
       }
     },
@@ -115,7 +115,7 @@
         const _this = this
         window.tinymce.init({
           selector: `#${this.tinymceId}`,
-          language: this.languageTypeList.zh,
+          language: this.languageTypeList['zh'],
           height: this.height,
           body_class: 'panel-body ',
           object_resizing: false,
@@ -209,7 +209,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .tinymce-containerty {
     position: relative;
     line-height: normal;

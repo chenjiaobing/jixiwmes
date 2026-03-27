@@ -1,3 +1,3 @@
-import Ellipsis from './Ellipsis.vue'
+import Ellipsis from './Ellipsis'
 
 export default Ellipsis

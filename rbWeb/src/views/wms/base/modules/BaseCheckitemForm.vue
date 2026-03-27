@@ -127,36 +127,36 @@ export default {
     return {
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 3 }
+        sm: { span: 3 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 20 }
+        sm: { span: 20 },
       },
       model: {},
       validatorRules: {
         checkCode: [
           { required: true, message: '请输入检验编码!' },
-           { validator: (rule, value, callback) => validateDuplicateValue('base_checkitem', 'check_Code', value, this.model.id, callback) }
+           { validator: (rule, value, callback) => validateDuplicateValue('base_checkitem', 'check_Code', value, this.model.id, callback)},
         ],
         checkName: [{ required: true, message: '请输入检验名称!' }],
         checkType: [{ required: true, message: '请输入检验类型!' }],
         gtypeName: [{ required: true, message: '请输入物料分类!' }],
         goodsNo: [{ required: true, message: '请输入物料件号!' }],
         isAll: [{ required: true, message: '请输入是否通用!' }],
-        isActive: [{ required: true, message: '请输入是否有效!' }]
+        isActive: [{ required: true, message: '请输入是否有效!' }],
       },
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
-      refKeys: ['form', 'baseCheckDesc'],
+      refKeys: ['form','baseCheckDesc'],
       tableKeys: ['form', 'baseCheckDesc'],
       activeKey: 'form',
       // 不良说明
@@ -170,7 +170,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('备注'),
@@ -178,31 +178,31 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
-          }
-        ]
+            defaultValue: '',
+          },
+        ],
       },
       url: {
         add: '/base/baseCheckitem/add',
         edit: '/base/baseCheckitem/edit',
         baseCheckDesc: {
-          list: '/base/baseCheckitem/queryBaseCheckDescByMainId'
-        }
-      }
+          list: '/base/baseCheckitem/queryBaseCheckDescByMainId',
+        },
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {},
   methods: {
@@ -210,7 +210,7 @@ export default {
       this.baseCheckDescTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       console.log(values)
       return Promise.all(values)
     },
@@ -219,11 +219,11 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.checkCode }
+        let params = { id: this.model.checkCode }
         this.requestSubTableData(this.url.baseCheckDesc.list, params, this.baseCheckDescTable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -242,11 +242,12 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+
+      let main = Object.assign(this.model, allValues.formValue)
 
       return {
         ...main, // 展开
-        baseCheckDescList: allValues.tablesValue[1].values
+        baseCheckDescList: allValues.tablesValue[1].values,
       }
     },
     validateError(msg) {
@@ -259,8 +260,8 @@ export default {
     },
     popupCallback(value, row) {
       this.model = Object.assign(this.model, row)
-    }
-  }
+    },
+  },
 }
 </script>
 

@@ -29,11 +29,11 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('计费对象名称')">
-                <a-input :placeholder="$t('请输入计费对象名称')" v-model="queryParam.costObjName"></a-input>
-              </a-form-item>
-            </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('计费对象名称')">
+              <a-input :placeholder="$t('请输入计费对象名称')" v-model="queryParam.costObjName"></a-input>
+            </a-form-item>
+          </a-col>
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('费用描述')">
                 <a-input :placeholder="$t('请输入费用描述')" v-model="queryParam.costDesc"></a-input>
@@ -42,13 +42,13 @@
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -63,7 +63,7 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button type="primary" icon="download" @click="handleExportXls('费用详情')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('费用详情')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -86,39 +86,38 @@
         </a-menu>
         <a-button style="margin-left: 8px"> 批量操作 <a-icon type="down" /></a-button>
       </a-dropdown>-->
-      <a-button type="primary" icon="mail" @click="genarateBill('生成账单')">{{ $t('生成账单') }}</a-button>
+      <a-button type="primary" icon="mail" @click="genarateBill('生成账单')">{{$t('生成账单')}}</a-button>
     </div>
 
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-tabs @change="tabChange" defaultActiveKey="未生成">
         <a-tab-pane :tab="$t('未生成')+'('+total1+')'" key="未生成" >
-          <e-table
-            headingCode="BmsCostDetailList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-            @change="handleTableChange"
-          >
+          <e-table headingCode="BmsCostDetailList"
+          ref="table"
+          size="middle"
+          bordered
+          rowKey="id"
+          class="j-table-force-nowrap"
+          :loading="loading"
+          :columns="columns"
+          
+          :dataSource="dataSource"
+          :pagination="ipagination"
+          :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+          @change="handleTableChange"
+        >
             <template slot="htmlSlot" slot-scope="text">
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -128,7 +127,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -136,7 +135,7 @@
                 icon="download"
                 size="small"
                 @click="downloadFile(text)"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
@@ -156,7 +155,7 @@
               </a-menu-item>
             </a-menu>
               </a-dropdown>-->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
               <!-- <a-divider type="vertical" />
             <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
              <a>{{$t('删除')}}</a>
@@ -165,26 +164,25 @@
           </e-table>
         </a-tab-pane>
         <a-tab-pane :tab="$t('已生成')+'('+total2+')'" key="已生成" >
-          <e-table
-            headingCode="BmsCostDetailList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-            @change="handleTableChange"
-          >
+          <e-table headingCode="BmsCostDetailList"
+          ref="table"
+          size="middle"
+          bordered
+          rowKey="id"
+          class="j-table-force-nowrap"
+          :loading="loading"
+          :columns="columns"
+          
+          :dataSource="dataSource"
+          :pagination="ipagination"
+          :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+          @change="handleTableChange"
+        >
             <template slot="htmlSlot" slot-scope="text">
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -194,7 +192,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -202,13 +200,13 @@
                 icon="download"
                 size="small"
                 @click="downloadFile(text)"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
               <a @click="handleEdit(record)">费用调整</a>
               <a-divider type="vertical" />
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
             </span>
           </e-table>
         </a-tab-pane>
@@ -255,7 +253,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -427,7 +425,7 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
 
@@ -439,9 +437,10 @@ export default {
         param.selections = this.selectedRowKeys.join(',')
       }
       // console.log(param,'000900')
-      getAction('bms/bmsCostDetail/genbill', param).then(res => {
+      getAction(`bms/bmsCostDetail/genbill`, param).then(res => {
         if (res.success) {
           this.$message.success('账单已生成')
+
         }
       })
     },
@@ -454,16 +453,16 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未生成') {
             this.total1 = res.result.total
@@ -473,7 +472,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -483,7 +482,7 @@ export default {
     },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({
         type: 'popup',
         value: 'costNo',

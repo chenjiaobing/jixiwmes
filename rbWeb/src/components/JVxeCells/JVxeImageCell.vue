@@ -61,7 +61,7 @@
       v-bind="cellProps"
       @change="handleChangeUpload"
     >
-      <a-button icon="upload">{{ originColumn.btnText || '上传图片' }}</a-button>
+      <a-button icon="upload">{{originColumn.btnText || '上传图片'}}</a-button>
     </a-upload>
     <j-file-pop ref="filePop" @ok="handleFileSuccess" :number="number"/>
   </div>
@@ -78,19 +78,19 @@
   export default {
     name: 'JVxeImageCell',
     mixins: [JVxeCellMixins],
-    components: { JFilePop },
+    components: {JFilePop},
     props: {},
     data() {
       return {
         innerFile: null,
-        number: 0
+        number:0
       }
     },
     computed: {
       /** upload headers */
       uploadHeaders() {
-        const { originColumn: col } = this
-        const headers = {}
+        let {originColumn: col} = this
+        let headers = {}
         if (col.token === true) {
           headers['X-Access-Token'] = this.$ls.get(ACCESS_TOKEN)
         }
@@ -100,7 +100,7 @@
       /** 上传请求地址 */
       uploadAction() {
         if (!this.originColumn.action) {
-          return window._CONFIG.domianURL + '/sys/common/upload'
+          return window._CONFIG['domianURL'] + '/sys/common/upload'
         } else {
           return this.originColumn.action
         }
@@ -113,10 +113,10 @@
       /** 预览图片地址 */
       imgSrc() {
         if (this.innerFile) {
-          if (this.innerFile.url) {
-            return this.innerFile.url
-          } else if (this.innerFile.path) {
-            const path = this.innerFile.path.split(',')[0]
+          if (this.innerFile['url']) {
+            return this.innerFile['url']
+          } else if (this.innerFile['path']) {
+            let path = this.innerFile['path'].split(',')[0]
             return getFileAccessHttpUrl(path)
           }
         }
@@ -129,7 +129,7 @@
         } else {
           return 'message'
         }
-      }
+      },
 
     },
     watch: {
@@ -141,23 +141,23 @@
           } else {
             this.innerFile = null
           }
-        }
-      }
+        },
+      },
     },
     methods: {
 
       // 点击更多按钮
       handleMoreOperation(originColumn) {
-        // update-begin-author:wangshuai date:20201021 for:LOWCOD-969 判断传过来的字段是否存在number，用于控制上传文件
+        //update-begin-author:wangshuai date:20201021 for:LOWCOD-969 判断传过来的字段是否存在number，用于控制上传文件
         if (originColumn.number) {
           this.number = originColumn.number
         } else {
           this.number = 0
         }
-        // update-end-author:wangshuai date:20201021 for:LOWCOD-969 判断传过来的字段是否存在number，用于控制上传文件
-        if (originColumn && originColumn.fieldExtendJson) {
-          const json = JSON.parse(originColumn.fieldExtendJson)
-          this.number = json.uploadnum ? json.uploadnum : 0
+        //update-end-author:wangshuai date:20201021 for:LOWCOD-969 判断传过来的字段是否存在number，用于控制上传文件
+        if(originColumn && originColumn.fieldExtendJson){
+          let json = JSON.parse(originColumn.fieldExtendJson);
+          this.number = json.uploadnum?json.uploadnum:0;
         }
         let path = ''
         if (this.innerFile) {
@@ -176,16 +176,16 @@
 
       // 弹出上传出错详细信息
       handleClickShowImageError() {
-        const file = this.innerFile || null
-        if (file && file.message) {
-          this.$error({ title: '上传出错', content: '错误信息：' + file.message, maskClosable: true })
+        let file = this.innerFile || null
+        if (file && file['message']) {
+          this.$error({title: '上传出错', content: '错误信息：' + file['message'], maskClosable: true})
         }
       },
 
       handleChangeUpload(info) {
-        const { originColumn: col } = this
-        const { file } = info
-        const value = {
+        let {originColumn: col} = this
+        let {file} = info
+        let value = {
           name: file.name,
           type: file.type,
           size: file.size,
@@ -193,13 +193,13 @@
           percent: file.percent
         }
         if (file.response) {
-          value.responseName = file.response[this.responseName]
+          value['responseName'] = file.response[this.responseName]
         }
         if (file.status === 'done') {
-          value.path = file.response[this.responseName]
+          value['path'] = file.response[this.responseName]
           this.handleChangeCommon(value)
         } else if (file.status === 'error') {
-          value.message = file.response.message || '未知错误'
+          value['message'] = file.response.message || '未知错误'
         }
         this.innerFile = value
       },
@@ -212,14 +212,14 @@
 
       handleClickDeleteFile() {
         this.handleChangeCommon(null)
-      }
+      },
 
     },
     // 【组件增强】注释详见：JVxeCellMixins.js
     enhanced: {
-      switches: { visible: true },
+      switches: {visible: true},
       getValue: value => JVxeUploadCell.enhanced.getValue(value),
-      setValue: value => JVxeUploadCell.enhanced.setValue(value)
+      setValue: value => JVxeUploadCell.enhanced.setValue(value),
     }
   }
 </script>

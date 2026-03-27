@@ -1,102 +1,40 @@
-// 应用状态mixin（Vue 3 Composition API风格）
-import { computed } from 'vue'
-import useAppStore from '@/stores/app'
+// import Vue from 'vue'
+import { mapState } from "vuex";
 
-// 创建组合式函数，替代传统的mixin
-export function useAppState() {
-  const appStore = useAppStore()
+// const mixinsComputed = Vue.config.optionMergeStrategies.computed
+// const mixinsMethods = Vue.config.optionMergeStrategies.methods
 
-  return {
-    layoutMode: computed(() => appStore.layout),
-    navTheme: computed(() => appStore.theme),
-    primaryColor: computed(() => appStore.color),
-    colorWeak: computed(() => appStore.colorWeak),
-    multipage: computed(() => appStore.multiPage), // 多页签设置
-    fixedHeader: computed(() => appStore.fixedHeader),
-    fixSiderbar: computed(() => appStore.fixedSiderbar),
-    contentWidth: computed(() => appStore.contentWidth),
-    autoHideHeader: computed(() => appStore.fixedHeaderHidden),
-    sidebarOpened: computed(() => appStore.sidebar.opened),
-    device: computed(() => appStore.device),
-
-    // 设备判断方法
-    isMobile() {
-      return appStore.device === 'mobile'
-    },
-
-    isDesktop() {
-      return appStore.device === 'desktop'
-    }
+const mixin = {
+  computed: {
+    ...mapState({
+      layoutMode: state => state.app.layout,
+      navTheme: state => state.app.theme,
+      primaryColor: state => state.app.color,
+      colorWeak: state => state.app.weak,
+      multipage: state => state.app.multipage,//多页签设置
+      fixedHeader: state => state.app.fixedHeader,
+      fixSiderbar: state => state.app.fixSiderbar,
+      contentWidth: state => state.app.contentWidth,
+      autoHideHeader: state => state.app.autoHideHeader,
+      sidebarOpened: state => state.app.sidebar.opened
+    })
   }
 }
 
-// 保留传统mixin形式，用于兼容旧组件
-export const mixin = {
+const mixinDevice = {
   computed: {
-    layoutMode: {
-      get() {
-        return this.$store.layout
-      }
-    },
-    navTheme: {
-      get() {
-        return this.$store.theme
-      }
-    },
-    primaryColor: {
-      get() {
-        return this.$store.color
-      }
-    },
-    colorWeak: {
-      get() {
-        return this.$store.colorWeak
-      }
-    },
-    multipage: {
-      get() {
-        return this.$store.multiPage
-      }
-    },
-    fixedHeader: {
-      get() {
-        return this.$store.fixedHeader
-      }
-    },
-    fixSiderbar: {
-      get() {
-        return this.$store.fixedSiderbar
-      }
-    },
-    contentWidth: {
-      get() {
-        return this.$store.contentWidth
-      }
-    },
-    autoHideHeader: {
-      get() {
-        return this.$store.fixedHeaderHidden
-      }
-    },
-    sidebarOpened: {
-      get() {
-        return this.$store.sidebar.opened
-      }
-    },
-    device: {
-      get() {
-        return this.$store.device
-      }
-    }
+    ...mapState({
+      device: state => state.app.device,
+    })
   },
   methods: {
-    isMobile() {
+    isMobile () {
       return this.device === 'mobile'
     },
-    isDesktop() {
+    isDesktop () {
       return this.device === 'desktop'
     }
   }
 }
 
-export const mixinDevice = mixin
+export { mixin, mixinDevice }

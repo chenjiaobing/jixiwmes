@@ -13,32 +13,31 @@
   </div>
 </template>
 
-<script setup>
-import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
-import types from './type'
+<script>
+  import types from './type'
 
-// 路由
-const router = useRouter()
-
-// 属性
-const props = defineProps({
-  type: {
-    type: String,
-    default: '404'
+  export default {
+    name: "Exception",
+    props: {
+      type: {
+        type: String,
+        default: '404'
+      }
+    },
+    data() {
+      return {
+        config: types
+      }
+    },
+    methods: {
+      handleToHome () {
+        this.$router.push({ name: 'dashboard' })
+      }
+    }
   }
-})
-
-// 配置
-const config = types
-
-// 方法
-const handleToHome = () => {
-  router.push({ name: 'dashboard' })
-}
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .exception {
     min-height: 500px;
     height: 80%;

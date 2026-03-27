@@ -52,8 +52,8 @@
               class="table-page-search-submitButtons"
               :style="advanced && { float: 'right', overflow: 'hidden' } || {} "
             >
-              <a-button type="primary">{{ $t('查询') }}</a-button>
-              <a-button style="margin-left: 8px" @click="resetSearchForm">{{ $t('重置') }}</a-button>
+              <a-button type="primary">{{$t('查询')}}</a-button>
+              <a-button style="margin-left: 8px" @click="resetSearchForm">{{$t('重置')}}</a-button>
               <a @click="toggleAdvanced" style="margin-left: 8px">
                 {{ advanced ? '收起' : '展开' }}
                 <a-icon :type="advanced ? 'up' : 'down'" />
@@ -69,7 +69,7 @@
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1">
-            <a-icon type="delete" />{{ $t('删除') }}
+            <a-icon type="delete" />{{$t('删除')}}
           </a-menu-item>
           <!-- lock | unlock -->
           <a-menu-item key="2">
@@ -92,7 +92,7 @@
       @onSelect="onChange"
     >
       <span slot="action" slot-scope="text, record">
-        <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+        <a @click="handleEdit(record)">{{$t('编辑')}}</a>
         <a-divider type="vertical" />
         <a-dropdown>
           <a class="ant-dropdown-link">
@@ -101,20 +101,20 @@
           </a>
           <a-menu slot="overlay">
             <a-menu-item>
-              <a href="javascript:;">{{ $t('详情') }}</a>
+              <a href="javascript:">{{$t('详情')}}</a>
             </a-menu-item>
             <a-menu-item>
-              <a href="javascript:;">禁用</a>
+              <a href="javascript:">禁用</a>
             </a-menu-item>
             <a-menu-item>
-              <a href="javascript:;">{{ $t('删除') }}</a>
+              <a href="javascript:">{{$t('删除')}}</a>
             </a-menu-item>
           </a-menu>
         </a-dropdown>
       </span>
     </s-table>
 
-    <a-modal title="操作" :width="800" v-model:open="visible" @ok="handleOk">
+    <a-modal title="操作" :width="800" v-model="visible" @ok="handleOk">
       <a-form :autoFormCreate="(form)=>{this.form = form}">
         <a-form-item
           :labelCol="labelCol"
@@ -180,7 +180,7 @@
     <a-modal
       title="新建规则"
       destroyOnClose
-      :open="visibleCreateModal"
+      :visible="visibleCreateModal"
       @ok="handleCreateModalOk"
       @cancel="handleCreateModalCancel"
     >
@@ -290,7 +290,7 @@ export default {
     },
     handleOk() {},
 
-    // 添加逻辑
+    //添加逻辑
     handleModalVisible(isVisible) {
       this.visibleCreateModal = isVisible
     },

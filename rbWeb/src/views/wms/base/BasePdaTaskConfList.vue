@@ -16,13 +16,13 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -36,8 +36,8 @@
 
     <!-- 操作按钮区域 begin -->
     <div class="table-operator">
-      <a-button type="primary" icon="plus" @click="handleAdd">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('任务配置表')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="plus" @click="handleAdd">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('任务配置表')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -46,7 +46,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
@@ -58,11 +58,11 @@
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            <span>{{ $t('删除') }}</span>
+            <span>{{$t('删除')}}</span>
           </a-menu-item>
         </a-menu>
         <a-button>
-          <span>{{ $t('批量操作') }}</span>
+          <span>{{$t('批量操作')}}</span>
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -73,21 +73,20 @@
     <div>
       <a-alert type="info" showIcon style="margin-bottom: 16px;">
         <template slot="message">
-          <span>{{ $t('已选择') }}</span>
+          <span>{{$t('已选择')}}</span>
           <a style="font-weight: 600;padding: 0 4px;">{{ selectedRowKeys.length }}</a>
-          <span>{{ $t('项') }}</span>
-          <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+          <span>{{$t('项')}}</span>
+          <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
         </template>
       </a-alert>
 
-      <e-table
-        headingCode="BasePdaTaskConfList"
+      <e-table headingCode="BasePdaTaskConfList"
         ref="table"
         size="middle"
         bordered
         rowKey="id"
         class="j-table-force-nowrap"
-
+        
         :loading="loading"
         :columns="columns"
         :dataSource="dataSource"
@@ -113,13 +112,13 @@
 
         <template slot="imgSlot" slot-scope="text">
           <div style="font-size: 12px;font-style: italic;">
-            <span v-if="!text">{{ $t('无图片') }}</span>
+            <span v-if="!text">{{$t('无图片')}}</span>
             <img v-else :src="getImgView(text)" alt style="max-width:80px;height:25px;" />
           </div>
         </template>
 
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             ghost
@@ -128,12 +127,12 @@
             size="small"
             @click="downloadFile(text)"
           >
-            <span>{{ $t('下载') }}</span>
+            <span>{{$t('下载')}}</span>
           </a-button>
         </template>
 
         <template slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">
@@ -147,10 +146,10 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+            <a>{{$t('删除')}}</a>
           </a-popconfirm>
         </template>
       </e-table>
@@ -191,7 +190,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -215,21 +214,21 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('SQL'),
           align: 'center',
           dataIndex: 'querySql',
-          width: 150,
+          width:150,
           customCell: () => {
             return {
               style: {
@@ -237,15 +236,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 20 ? text.substring(0, 20) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数1'),
@@ -258,15 +257,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数2'),
@@ -279,15 +278,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数3'),
@@ -300,15 +299,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数4'),
@@ -321,15 +320,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数5'),
@@ -342,15 +341,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数6'),
@@ -363,15 +362,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数7'),
@@ -384,15 +383,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数8'),
@@ -405,15 +404,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数9'),
@@ -426,15 +425,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('参数10'),
@@ -447,15 +446,15 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         }
       ],
       // 字典选项
@@ -477,7 +476,7 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     }
   },
   methods: {
@@ -490,7 +489,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'operType', text: '操作类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'operName', text: '名称', dictCode: '' })
       fieldList.push({ type: 'Text', value: 'remark', text: '备注', dictCode: '' })
@@ -510,6 +509,6 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

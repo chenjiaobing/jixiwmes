@@ -1,33 +1,32 @@
 <template>
   <a-card :bordered="false" >
-    <a-form layout="inline" @keyup.enter.native="searchQuery">
-      <a-form-item :label="$t('袋号')">
-        <a-input :placeholder="$t('请输扫描单号')" v-model="value" ref="aInput"></a-input>
-      </a-form-item>
-    </a-form>
-    <a-table
-      headingCode=""
-      ref="table"
-      size="middle"
-      :scroll="{ x: true }"
-      bordered
-      rowKey="id"
-      :columns="columns"
-      :dataSource="dataSource"
-      :pagination="ipagination"
-      :loading="loading"
-      :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
-      class="j-table-force-nowrap"
-      @change="handleTableChange"
-    >
+      <a-form layout="inline"   @keyup.enter.native="searchQuery">
+        <a-form-item :label="$t('袋号')">
+          <a-input :placeholder="$t('请输扫描单号')" v-model="value" ref="aInput"></a-input>
+        </a-form-item>
+      </a-form>
+      <a-table headingCode=""
+        ref="table"
+        size="middle"
+        :scroll="{ x: true }"
+        bordered
+        rowKey="id"
+        :columns="columns"
+        :dataSource="dataSource"
+        :pagination="ipagination"
+        :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
+        class="j-table-force-nowrap"
+        @change="handleTableChange"
+      >
       <template slot="action" slot-scope="text, record">
-        <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+        <a @click="handleDetail(record)">{{$t('详情')}}</a>
       </template>
-    </a-table>
-    <div class="but">
-      <a-button>{{ $t('重置') }}</a-button>
-      <a-button type="primary" @click="save">出库</a-button>
-    </div>
+      </a-table>
+      <div class="but">
+        <a-button>{{$t('重置')}}</a-button>
+        <a-button type="primary" @click="save">出库</a-button>
+      </div>
   </a-card>
 </template>
 <script>
@@ -43,31 +42,31 @@ data() {
   return {
     value: '',
     dataSource: [],
-    url: { list: '' },
+    url:{list: ''},
     columns: [
       {
         title: this.$t('操作'),
         dataIndex: 'action',
         align: 'center',
-        fixed: 'left',
-        scopedSlots: { customRender: 'action' }
+        fixed:'left',
+        scopedSlots: { customRender: 'action' },
       },
       {
         title: this.$t('袋号'),
         align: 'center',
-        dataIndex: 'scanType1'
+        dataIndex: 'scanType1',
       },
       {
         title: this.$t('面单数量'),
         align: 'center',
-        dataIndex: 'scanType2'
+        dataIndex: 'scanType2',
       },
       {
         title: this.$t('总重量'),
         align: 'center',
-        dataIndex: 'scanType3'
-      }
-    ]
+        dataIndex: 'scanType3',
+      },
+    ],
   }
 },
 mounted() {
@@ -75,21 +74,21 @@ mounted() {
 },
 
 methods: {
-  searchQuery() {
-      // 模拟数据
-      if (this.value) {
+  searchQuery() { 
+      //模拟数据
+      if(this.value) {
         let arr = []
         arr = test.chuku
-        arr.map((item, index) => {
-          if (item.scanType1 == this.value) {
-            if (!this.dataSource.some(i => i.id === item.id)) {
+        arr.map((item,index)=>{
+          if(item.scanType1 == this.value) {
+            if(!this.dataSource.some(i => i.id === item.id )) {
               this.dataSource.push(item)
               this.value = ''
               this.focus()
             }
           }
         })
-      }
+      }  
 
       // 发送请求
       // if(this.value) {
@@ -102,10 +101,11 @@ methods: {
       //       }
       //     }
       //   })
-      // }
+      // }   
+
   },
   focus() {
-      this.$nextTick(() => {
+      this.$nextTick(()=>{
         this.$refs.aInput.focus()
       })
   },
@@ -126,7 +126,8 @@ methods: {
       //     this.dataSource = []
       //   }
       // })
-    }
+    
+    },
 }
 }
 </script>

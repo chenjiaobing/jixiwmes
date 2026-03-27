@@ -2,7 +2,7 @@
   <a-modal
     title="导入EXCEL"
     :width="600"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="uploading"
     @cancel="handleClose">
 
@@ -37,78 +37,78 @@
   import { postAction } from '@/api/manage'
   export default {
     name: 'JImportModal',
-    props: {
-      url: {
+    props:{
+      url:{
         type: String,
         default: '',
         required: false
       },
-      biz: {
+      biz:{
         type: String,
         default: '',
         required: false
       }
     },
-    data() {
+    data(){
       return {
-        visible: false,
-        uploading: false,
-        fileList: [],
-        uploadAction: '',
-        foreignKeys: ''
+        visible:false,
+        uploading:false,
+        fileList:[],
+        uploadAction:'',
+        foreignKeys:''
       }
     },
     watch: {
       url (val) {
-        if (val) {
-         this.uploadAction = window._CONFIG.domianURL + val
+        if(val){
+         this.uploadAction = window._CONFIG['domianURL']+val
         }
       }
     },
     created () {
-      this.uploadAction = window._CONFIG.domianURL + this.url
+      this.uploadAction = window._CONFIG['domianURL']+this.url
     },
 
-    methods: {
-      handleClose() {
-        this.visible = false
+    methods:{
+      handleClose(){
+        this.visible=false
       },
-      show(arg) {
+      show(arg){
         this.fileList = []
         this.uploading = false
         this.visible = true
-        this.foreignKeys = arg
+        this.foreignKeys = arg;
       },
       handleRemove(file) {
-        const index = this.fileList.indexOf(file)
-        const newFileList = this.fileList.slice()
-        newFileList.splice(index, 1)
+        const index = this.fileList.indexOf(file);
+        const newFileList = this.fileList.slice();
+        newFileList.splice(index, 1);
         this.fileList = newFileList
       },
       beforeUpload(file) {
         this.fileList = [...this.fileList, file]
-        return false
+        return false;
       },
       handleImport() {
-        const { fileList } = this
-        const formData = new FormData()
-        if (this.biz) {
-          formData.append('isSingleTableImport', this.biz)
+        const { fileList } = this;
+        const formData = new FormData();
+        if(this.biz){
+          formData.append('isSingleTableImport',this.biz);
         }
-        if (this.foreignKeys && this.foreignKeys.length > 0) {
-          formData.append('foreignKeys', this.foreignKeys)
+        if(this.foreignKeys && this.foreignKeys.length>0){
+          formData.append('foreignKeys',this.foreignKeys);
         }
         fileList.forEach((file) => {
-          formData.append('files[]', file)
-        })
+          formData.append('files[]', file);
+        });
         this.uploading = true
         postAction(this.uploadAction, formData).then((res) => {
           this.uploading = false
-          if (res.success) {
+          if(res.success){
             this.$message.success(res.message)
-            this.visible = false
+            this.visible=false
             this.$emit('ok')
-          } else {
+          }else{
             this.$message.warning(res.message)
           }
         })

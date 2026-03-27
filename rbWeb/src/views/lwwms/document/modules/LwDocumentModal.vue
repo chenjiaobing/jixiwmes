@@ -2,7 +2,7 @@
   <j-modal
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     switchFullscreen
     @ok="handleOk"
@@ -188,86 +188,87 @@
   import { validateDuplicateValue } from '@/utils/util'
 
   export default {
-    name: 'LwDocumentModal',
+    name: "LwDocumentModal",
     components: {
     },
     data () {
       return {
-        title: '操作',
-        width: 800,
+        title:"操作",
+        width:800,
         visible: false,
-        model: {
+        model:{
         },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 5 }
+          sm: { span: 5 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
 
         confirmLoading: false,
         validatorRules: {
         },
         url: {
-          add: '/document/lwDocument/add',
-          edit: '/document/lwDocument/edit'
+          add: "/document/lwDocument/add",
+          edit: "/document/lwDocument/edit",
         }
 
       }
     },
     created () {
-    // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+    //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       close () {
-        this.$emit('close')
-        this.visible = false
-        this.$refs.form.clearValidate()
+        this.$emit('close');
+        this.visible = false;
+        this.$refs.form.clearValidate();
       },
       handleOk () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
-              that.close()
+              that.confirmLoading = false;
+              that.close();
             })
-          } else {
+          }else{
              return false
           }
         })
       },
       handleCancel () {
         this.close()
-      }
+      },
+
 
     }
   }

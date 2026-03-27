@@ -12274,7 +12274,7 @@ ORYX.Editor = {
 			
 			ORYX.Log.trace("Rule #2 applied for mouse down on %0", element.id);
 
-			return;
+
 
 		// Rule #7: When the current object is not selectable but movable,
 		// it is probably a control. Leave the selection unchanged but set

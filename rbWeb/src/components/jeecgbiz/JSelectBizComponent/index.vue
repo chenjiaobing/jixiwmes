@@ -23,12 +23,12 @@
         icon="search"
         :disabled="disabled"
         @click="visible=true"
-      >{{ $t(selectButtonText) }}</a-button>
+      >{{$t(selectButtonText)}}</a-button>
     </a-col>
 
     <j-select-biz-component-modal
       v-model="selectValue"
-      :open.sync="visible"
+      :visible.sync="visible"
       v-bind="modalProps"
       @options="handleOptions"
     />
@@ -124,8 +124,8 @@ export default {
     selectValue: {
       deep: true,
       handler(val) {
-        const rows = val.map(key => this.dataSourceMap[key])
-        const data = val.join(',')
+        let rows = val.map(key => this.dataSourceMap[key])
+        let data = val.join(',')
         if (data !== this.value) {
           this.$emit('select', rows)
           this.$emit('input', data)
@@ -150,7 +150,7 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .j-select-biz-component-box {
   @width: 82px;
 

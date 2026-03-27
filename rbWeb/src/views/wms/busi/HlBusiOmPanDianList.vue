@@ -30,16 +30,16 @@
               </a-select>
             </a-form-item>
           </a-col>
-          <!--          <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
-          <!--            <a-form-item :label="$t('订单类型')">-->
-          <!--              <j-search-select-tag-->
-          <!--                type="list"-->
-          <!--                v-model="queryParam.omType"-->
-          <!--                dict="order_types"-->
-          <!--                :placeholder="$t('请输入订单类型')"-->
-          <!--              />-->
-          <!--            </a-form-item>-->
-          <!--          </a-col>-->
+<!--          <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
+<!--            <a-form-item :label="$t('订单类型')">-->
+<!--              <j-search-select-tag-->
+<!--                type="list"-->
+<!--                v-model="queryParam.omType"-->
+<!--                dict="order_types"-->
+<!--                :placeholder="$t('请输入订单类型')"-->
+<!--              />-->
+<!--            </a-form-item>-->
+<!--          </a-col>-->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库')">
               <a-input v-model="queryParam.whNo" :placeholder="$t('请输入仓库')" />
@@ -110,15 +110,10 @@
       >
         <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
       </a-upload>
-      <a-button
-        type="primary"
-        icon
-        @click="generateFlTask"
-        :loading="loading1"
-        v-has="'admin:ckGeFl'"
-      >{{ $t('生成盘点任务') }}
+      <a-button type="primary" icon @click="generateFlTask" :loading="loading1" v-has="'admin:ckGeFl'"
+        >{{ $t('生成盘点任务') }}
       </a-button>
-      <!--      <a-button type="primary" icon @click="generateXiajiaTask" :loading="loading1" v-has="'admin:ckGeXIAJIA'"-->
+<!--      <a-button type="primary" icon @click="generateXiajiaTask" :loading="loading1" v-has="'admin:ckGeXIAJIA'"-->
       <!--        >{{ $t('批量下架') }}-->
       <!--      </a-button>-->
       <!--      <a-button type="primary" icon @click="generateJipeiTask" :loading="loading1" v-has="'admin:ckGeJIPEI'"-->
@@ -132,6 +127,8 @@
       ></j-super-query>
     </div>
     <!-- 操作按钮区域 end -->
+
+
 
     <!-- table区域 begin -->
     <div>
@@ -174,23 +171,23 @@
           <div v-html="text"></div>
         </template>
 
-        <!--        <template slot="imgSlot" slot-scope="text">-->
-        <!--          <span v-if="!text" style="font-size: 12px; font-style: italic">无图片</span>-->
-        <!--          <img-->
-        <!--            v-else-->
-        <!--            :src="getImgView(text)"-->
-        <!--            height="25px"-->
-        <!--            alt=""-->
-        <!--            style="max-width: 80px; font-size: 12px; font-style: italic"-->
-        <!--          />-->
-        <!--        </template>-->
+<!--        <template slot="imgSlot" slot-scope="text">-->
+<!--          <span v-if="!text" style="font-size: 12px; font-style: italic">无图片</span>-->
+<!--          <img-->
+<!--            v-else-->
+<!--            :src="getImgView(text)"-->
+<!--            height="25px"-->
+<!--            alt=""-->
+<!--            style="max-width: 80px; font-size: 12px; font-style: italic"-->
+<!--          />-->
+<!--        </template>-->
 
-        <!--        <template slot="fileSlot" slot-scope="text">-->
-        <!--          <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>-->
-        <!--          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">-->
-        <!--            下载-->
-        <!--          </a-button>-->
-        <!--        </template>-->
+<!--        <template slot="fileSlot" slot-scope="text">-->
+<!--          <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>-->
+<!--          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">-->
+<!--            下载-->
+<!--          </a-button>-->
+<!--        </template>-->
 
         <template slot="action" slot-scope="text, record">
           <a-popconfirm :title="$t('确定编辑?')" @confirm="() => handleEdit(record)">
@@ -246,7 +243,7 @@ export default {
     OperateGuidance,
     print,
     PrePackageTag,
-    SortOutPrint
+    SortOutPrint,
   },
   data() {
     return {
@@ -256,28 +253,28 @@ export default {
       linkNo: '',
       linkType: 'HT',
       formData: {
-        userId: ''
+        userId: '',
       },
       formCJHT: {
         baseSupplyOne: {
           attr2: '',
           attr3: '',
-          supplyZhName: ''
+          supplyZhName: '',
         },
         baseSupplyTwo: {
           attr2: '',
           attr3: '',
-          supplyZhName: ''
-        }
+          supplyZhName: '',
+        },
       },
       formHCFJCKD: {},
       labelCol: {
         xs: { span: 28 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 28 },
-        sm: { span: 12 }
+        sm: { span: 12 },
       },
       visibleCJHT: false,
       visibleHCFJCKD: false,
@@ -300,44 +297,44 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           // width: 174,
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('创建日期'),
           align: 'center',
-          dataIndex: 'createTime'
+          dataIndex: 'createTime',
         },
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'whNo',
         },
         {
           title: this.$t('盘点单号'),
           align: 'center',
-          dataIndex: 'omNo'
+          dataIndex: 'omNo',
         },
         {
           title: this.$t('是否已盘点任务'),
           align: 'center',
-          dataIndex: 'isGenerate_dictText'
+          dataIndex: 'isGenerate_dictText',
         },
         {
           title: this.$t('订单类型'),
           align: 'center',
-          dataIndex: 'omType_dictText'
+          dataIndex: 'omType_dictText',
         },
         {
           title: this.$t('计划编号'),
           align: 'center',
-          dataIndex: 'planNo'
+          dataIndex: 'planNo',
         },
         {
           title: this.$t('计划行项目'),
           align: 'center',
-          dataIndex: 'planId'
+          dataIndex: 'planId',
         },
         // {
         //   title: this.$t('货品ID数量'),
@@ -357,17 +354,17 @@ export default {
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('出库类型'),
           align: 'center',
-          dataIndex: 'outmType'
+          dataIndex: 'outmType',
         },
         {
           title: this.$t('优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         // {
         //   title: this.$t('附件'),
@@ -393,8 +390,8 @@ export default {
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
-        }
+          dataIndex: 'remark',
+        },
         // {
         //   title: this.$t('创建人'),
         //   align: 'center',
@@ -422,11 +419,11 @@ export default {
         cfca3201: 'busi/busiOm/cfca3201',
         cfca3203: 'busi/busiOm/cfca3203',
         queryBusiOmAndSupply: 'busi/busiOm/queryBusiOmAndSupply',
-        updateByIdBusiOm: 'busi/busiOm/updateByIdBusiOm'
+        updateByIdBusiOm: 'busi/busiOm/updateByIdBusiOm',
       },
       superFieldList: [],
       Ids: [],
-      busiOm: {}
+      busiOm: {},
     }
   },
   created() {
@@ -438,8 +435,8 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
-    }
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
+    },
   },
   methods: {
     statusTotal() {
@@ -450,7 +447,7 @@ export default {
       })
     },
     printOm3(record, type) {
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.omNo = record.omNo
       params.type = type
       getAction(this.url.getBusiOmPrintInfoUrl, params).then((res) => {
@@ -481,8 +478,8 @@ export default {
       this.$refs.print.show('om', record.omNo)
     },
     printOm1(record) {
-      const url =
-        window._CONFIG.domianURL +
+      let url =
+        window._CONFIG['domianURL'] +
         '/jmreport/view/818714644574883840?dataId=' +
         record.omNo +
         '&token=' +
@@ -496,8 +493,8 @@ export default {
       this.$refs.printExpressOrd.show('ecfj', record.omNo)
     },
     deWeight(arr) {
-      for (let i = 0; i < arr.length - 1; i++) {
-        for (let j = i + 1; j < arr.length; j++) {
+      for (var i = 0; i < arr.length - 1; i++) {
+        for (var j = i + 1; j < arr.length; j++) {
           if (arr[i].expressNo == arr[j].expressNo) {
             arr.splice(j, 1)
             j--
@@ -507,26 +504,26 @@ export default {
       return arr
     },
     async printOm2(record) {
-      const arrIt = []
+      let arrIt = []
       await getAction('/busi/busiTaskIm/list2', {
         taskType: 'fanbao',
         linkNo: record.omNo,
         pageNo: 1,
-        pageSize: 10000
+        pageSize: 10000,
       }).then((res) => {
-        const arr = this.deWeight(JSON.parse(JSON.stringify(res.result.records)))
+        let arr = this.deWeight(JSON.parse(JSON.stringify(res.result.records)))
         arr.map((item, index) => {
-          const obj = {
+          let obj = {
             expressNo: item.stackNo,
             omNo: record.omNo,
-            list: []
+            list: [],
           }
           res.result.records.map((v, i) => {
             if (obj.expressNo == v.stackNo) {
               obj.list.push({
                 goodsName: '11508-02A',
                 goodsNo: '11508-02A',
-                num: v.taskNum
+                num: v.taskNum,
               })
             }
           })
@@ -550,17 +547,17 @@ export default {
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
 
       // params.status = null
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           // if (this.imStatus == '未完成') {
           //   this.total1 = res.result.total
@@ -577,7 +574,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -604,7 +601,7 @@ export default {
       this.$refs.modalForm.flag = 1
     },
     handleClose: function (record) {
-      const that = this
+      var that = this
       getAction('/busi/busiOm/close', { id: record.id }).then((res) => {
         if (res.success) {
           that.$message.success(res.message)
@@ -621,7 +618,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'omNo', text: '出库单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'planNo', text: '计划编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'planId', text: '计划行项目', dictCode: '' })
@@ -656,8 +653,8 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
-            id: item.omNo
+          let choseId = {
+            id: item.omNo,
           }
           this.Ids.push(choseId)
         })
@@ -672,15 +669,15 @@ export default {
           }
         }
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否生成发料任务?'),
         onOk: function () {
           that.loading1 = true
-          postAction('/base/webPapi/postdata', {
+          postAction(`/base/webPapi/postdata`, {
             list01: that.Ids,
-            sourceType: 'faliao'
+            sourceType: 'faliao',
           }).then((res) => {
             if (res.success) {
               that.loading1 = false
@@ -692,7 +689,7 @@ export default {
               that.$message.error(res.message)
             }
           })
-        }
+        },
       })
     },
     generateXiajiaTask() {
@@ -702,8 +699,8 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
-            id: item.id
+          let choseId = {
+            id: item.id,
           }
           this.Ids.push(choseId)
         })
@@ -722,15 +719,15 @@ export default {
           }
         }
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否批量下架?'),
         onOk: function () {
           that.loading1 = true
-          postAction('/base/webPapi/postdata', {
+          postAction(`/base/webPapi/postdata`, {
             list01: that.Ids,
-            sourceType: 'xiajia'
+            sourceType: 'xiajia',
           }).then((res) => {
             if (res.success) {
               that.loading1 = false
@@ -742,7 +739,7 @@ export default {
               that.$message.error(res.message)
             }
           })
-        }
+        },
       })
     },
     generateJipeiTask() {
@@ -752,8 +749,8 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
-            id: item.id
+          let choseId = {
+            id: item.id,
           }
           this.Ids.push(choseId)
         })
@@ -768,15 +765,15 @@ export default {
           }
         }
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否批量归位?'),
         onOk: function () {
           that.loading1 = true
-          postAction('/base/webPapi/postdata', {
+          postAction(`/base/webPapi/postdata`, {
             list01: that.Ids,
-            sourceType: 'jipei'
+            sourceType: 'jipei',
           }).then((res) => {
             if (res.success) {
               that.loading1 = false
@@ -787,10 +784,10 @@ export default {
               that.$message.error(res.message)
             }
           })
-        }
+        },
       })
-    }
-  }
+    },
+  },
 }
 </script>
 <style lang='less' scoped>

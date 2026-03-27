@@ -1,253 +1,258 @@
 package com.base.common.util;
 
-import java.io.*;
+import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.extension.toolkit.JdbcUtils;
+import com.base.common.constant.CommonConstant;
+import com.base.common.constant.DataBaseConstant;
+import com.base.common.util.filter.FileTypeFilter;
+import com.base.common.util.oss.OssBootUtil;
+import lombok.extern.slf4j.Slf4j;
+import org.jeecg.common.util.SpringContextUtils;
+import org.jeecgframework.poi.util.PoiPublicUtil;
+import org.springframework.util.FileCopyUtils;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.sql.DataSource;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.sql.DataSource;
-
-import com.base.common.util.filter.FileTypeFilter;
-import com.base.common.util.oss.OssBootUtil;
-import com.base.common.constant.CommonConstant;
-import com.base.common.constant.DataBaseConstant;
-import org.jeecg.common.util.SpringContextUtils;
-import org.jeecgframework.poi.util.PoiPublicUtil;
-import org.springframework.util.FileCopyUtils;
-import org.springframework.web.multipart.MultipartFile;
-
-import com.baomidou.mybatisplus.annotation.DbType;
-import com.baomidou.mybatisplus.extension.toolkit.JdbcUtils;
-
-import lombok.extern.slf4j.Slf4j;
-
+/**
+ * 通用工具类
+ * 功能：文件上传、文件名处理、中文判断、数据库类型获取
+ *
+ * @author base-boot
+ */
 @Slf4j
 public class CommonUtils {
 
-   //中文正则
-    private static final Pattern ZHONGWEN_PATTERN = Pattern.compile("[\u4e00-\u9fa5]");
+    /**
+     * 中文字符正则
+     */
+    private static final Pattern ZHONGWEN_PATTERN = Pattern.compile("[一-龥]");
 
-    public static String uploadOnlineImage(byte[] data,String basePath,String bizPath,String uploadType){
-        String dbPath = null;
+    /**
+     * 当前系统数据库类型（缓存）
+     */
+    private static String DB_TYPE = "";
+    private static DbType dbTypeEnum = null;
+
+    // ===================== 在线图片上传 =====================
+
+    /**
+     * 在线图片上传（支持本地/OSS/Minio）
+     */
+    public static String uploadOnlineImage(byte[] data, String basePath, String bizPath, String uploadType) {
         String fileName = "image" + Math.round(Math.random() * 100000000000L);
         fileName += "." + PoiPublicUtil.getFileExtendName(data);
+        String dbPath = null;
+
         try {
-            if(CommonConstant.UPLOAD_TYPE_LOCAL.equals(uploadType)){
-                File file = new File(basePath + File.separator + bizPath + File.separator );
+            if (CommonConstant.UPLOAD_TYPE_LOCAL.equals(uploadType)) {
+                // 本地上传
+                File file = new File(basePath + File.separator + bizPath + File.separator);
                 if (!file.exists()) {
-                    file.mkdirs();// 创建文件根目录
+                    file.mkdirs();
                 }
                 String savePath = file.getPath() + File.separator + fileName;
-                File savefile = new File(savePath);
-                FileCopyUtils.copy(data, savefile);
+                File saveFile = new File(savePath);
+                FileCopyUtils.copy(data, saveFile);
                 dbPath = bizPath + File.separator + fileName;
-            }else {
+            } else {
+                // OSS / Minio
                 InputStream in = new ByteArrayInputStream(data);
-                String relativePath = bizPath+"/"+fileName;
-                if(CommonConstant.UPLOAD_TYPE_MINIO.equals(uploadType)){
-                    dbPath = MinioUtil.upload(in,relativePath);
-                }else if(CommonConstant.UPLOAD_TYPE_OSS.equals(uploadType)){
-                    dbPath = OssBootUtil.upload(in,relativePath);
+                String relativePath = bizPath + "/" + fileName;
+                if (CommonConstant.UPLOAD_TYPE_MINIO.equals(uploadType)) {
+                    dbPath = MinioUtil.upload(in, relativePath);
+                } else if (CommonConstant.UPLOAD_TYPE_OSS.equals(uploadType)) {
+                    dbPath = OssBootUtil.upload(in, relativePath);
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("在线图片上传失败", e);
         }
         return dbPath;
     }
 
+    // ===================== 文件名处理 =====================
+
     /**
-     * 判断文件名是否带盘符，重新处理
-     * @param fileName
-     * @return
+     * 清理文件名（去除路径、特殊字符、空格）
      */
-    public static String getFileName(String fileName){
-        //判断是否带有盘符信息
-        // Check for Unix-style path
+    public static String getFileName(String fileName) {
+        // 去掉路径
         int unixSep = fileName.lastIndexOf('/');
-        // Check for Windows-style path
         int winSep = fileName.lastIndexOf('\\');
-        // Cut off at latest possible point
-        int pos = (winSep > unixSep ? winSep : unixSep);
-        if (pos != -1)  {
-            // Any sort of path separator found...
+        int pos = Math.max(winSep, unixSep);
+        if (pos != -1) {
             fileName = fileName.substring(pos + 1);
         }
-        //替换上传文件名字的特殊字符
-        fileName = fileName.replace("=","").replace(",","").replace("&","")
-                .replace("#", "").replace("“", "").replace("”", "");
-        //替换上传文件名字中的空格
-        fileName=fileName.replaceAll("\\s","");
+
+        // 过滤特殊字符
+        fileName = fileName.replace("=", "")
+                .replace(",", "")
+                .replace("&", "")
+                .replace("#", "")
+                .replace("“", "")
+                .replace("”", "");
+
+        // 去掉空格
+        fileName = fileName.replaceAll("\\s", "");
         return fileName;
     }
 
-    // java 判断字符串里是否包含中文字符
+    // ===================== 中文判断 =====================
+
+    /**
+     * 判断字符串是否包含中文
+     */
     public static boolean ifContainChinese(String str) {
-        if(str.getBytes().length == str.length()){
+        if (str.getBytes().length == str.length()) {
             return false;
-        }else{
-            Matcher m = ZHONGWEN_PATTERN.matcher(str);
-            return m.find();
+        }
+        Matcher m = ZHONGWEN_PATTERN.matcher(str);
+        return m.find();
+    }
+
+    // ===================== 文件上传 =====================
+
+    /**
+     * 统一全局上传（OSS/Minio）
+     */
+    public static String upload(MultipartFile file, String bizPath, String uploadType) {
+        if (CommonConstant.UPLOAD_TYPE_MINIO.equals(uploadType)) {
+            return MinioUtil.upload(file, bizPath);
+        } else {
+            return OssBootUtil.upload(file, bizPath);
         }
     }
 
     /**
-     * 统一全局上传
-     * @Return: java.lang.String
+     * 统一全局上传（带自定义桶）
      */
-    public static String upload(MultipartFile file, String bizPath, String uploadType) {
-        String url = "";
-        if(CommonConstant.UPLOAD_TYPE_MINIO.equals(uploadType)){
-            url = MinioUtil.upload(file,bizPath);
-        }else{
-            url = OssBootUtil.upload(file,bizPath);
+    public static String upload(MultipartFile file, String bizPath, String uploadType, String customBucket) {
+        if (CommonConstant.UPLOAD_TYPE_MINIO.equals(uploadType)) {
+            return MinioUtil.upload(file, bizPath, customBucket);
+        } else {
+            return OssBootUtil.upload(file, bizPath, customBucket);
         }
-        return url;
     }
+
     /**
      * 本地文件上传
-     * @param mf 文件
-     * @param bizPath  自定义路径
-     * @return
      */
-    public static String uploadLocal(MultipartFile mf,String bizPath,String uploadpath){
+    public static String uploadLocal(MultipartFile mf, String bizPath, String uploadpath) {
         try {
-            //update-begin-author:liusq date:20210809 for: 过滤上传文件类型
+            // 文件类型安全过滤
             FileTypeFilter.fileTypeFilter(mf);
-            //update-end-author:liusq date:20210809 for: 过滤上传文件类型
-            String fileName = null;
-            File file = new File(uploadpath + File.separator + bizPath + File.separator );
-            if (!file.exists()) {
-                file.mkdirs();// 创建文件根目录
-            }
-            String orgName = mf.getOriginalFilename();// 获取文件名
+            String orgName = mf.getOriginalFilename();
             orgName = CommonUtils.getFileName(orgName);
-            if(orgName.indexOf(".")!=-1){
-                fileName = orgName.substring(0, orgName.lastIndexOf(".")) + "_" + System.currentTimeMillis() + orgName.substring(orgName.lastIndexOf("."));
-            }else{
-                fileName = orgName+ "_" + System.currentTimeMillis();
+
+            // 生成文件名
+            String fileName;
+            if (orgName.contains(".")) {
+                fileName = orgName.substring(0, orgName.lastIndexOf("."))
+                        + "_" + System.currentTimeMillis()
+                        + orgName.substring(orgName.lastIndexOf("."));
+            } else {
+                fileName = orgName + "_" + System.currentTimeMillis();
             }
+
+            // 创建目录
+            File file = new File(uploadpath + File.separator + bizPath + File.separator);
+            if (!file.exists()) {
+                file.mkdirs();
+            }
+
+            // 保存文件
             String savePath = file.getPath() + File.separator + fileName;
-            File savefile = new File(savePath);
-            FileCopyUtils.copy(mf.getBytes(), savefile);
-            String dbpath = null;
-            if(oConvertUtils.isNotEmpty(bizPath)){
-                dbpath = bizPath + File.separator + fileName;
-            }else{
-                dbpath = fileName;
-            }
-            if (dbpath.contains("\\")) {
-                dbpath = dbpath.replace("\\", "/");
-            }
-            return dbpath;
-        } catch (IOException e) {
-            log.error(e.getMessage(), e);
-        }catch (Exception e) {
-            log.error(e.getMessage(), e);
+            File saveFile = new File(savePath);
+            FileCopyUtils.copy(mf.getBytes(), saveFile);
+
+            // 拼接DB路径
+            String dbPath = oConvertUtils.isNotEmpty(bizPath) ? bizPath + File.separator + fileName : fileName;
+            return dbPath.replace("\\", "/");
+
+        } catch (Exception e) {
+            log.error("本地文件上传失败", e);
         }
         return "";
     }
 
-    /**
-     * 统一全局上传 带桶
-     * @Return: java.lang.String
-     */
-    public static String upload(MultipartFile file, String bizPath, String uploadType, String customBucket) {
-        String url = "";
-        if(CommonConstant.UPLOAD_TYPE_MINIO.equals(uploadType)){
-            url = MinioUtil.upload(file,bizPath,customBucket);
-        }else{
-            url = OssBootUtil.upload(file,bizPath,customBucket);
-        }
-        return url;
-    }
-
-    /** 当前系统数据库类型 */
-    private static String DB_TYPE = "";
-    private static DbType dbTypeEnum = null;
+    // ===================== 数据库类型获取 =====================
 
     /**
-     * 全局获取平台数据库类型（作废了）
-     * @return
+     * 获取数据库类型（已废弃，推荐用 getDatabaseTypeEnum）
      */
     @Deprecated
     public static String getDatabaseType() {
-        if(oConvertUtils.isNotEmpty(DB_TYPE)){
+        if (oConvertUtils.isNotEmpty(DB_TYPE)) {
             return DB_TYPE;
         }
-        DataSource dataSource = SpringContextUtils.getApplicationContext().getBean(DataSource.class);
         try {
+            DataSource dataSource = SpringContextUtils.getBean(DataSource.class);
             return getDatabaseTypeByDataSource(dataSource);
-        } catch (SQLException e) {
-            //e.printStackTrace();
-            log.warn(e.getMessage(),e);
+        } catch (Exception e) {
+            log.warn("获取数据库类型失败", e);
             return "";
         }
     }
 
     /**
-     * 全局获取平台数据库类型（对应mybaisPlus枚举）
-     * @return
+     * 获取数据库类型（MyBatis-Plus 枚举）
      */
     public static DbType getDatabaseTypeEnum() {
-        if (oConvertUtils.isNotEmpty(dbTypeEnum)) {
+        if (dbTypeEnum != null) {
             return dbTypeEnum;
         }
         Connection connection = null;
         try {
-            DataSource dataSource = SpringContextUtils.getApplicationContext().getBean(DataSource.class);
+            DataSource dataSource = SpringContextUtils.getBean(DataSource.class);
             connection = dataSource.getConnection();
-            dbTypeEnum = JdbcUtils.getDbType(connection.getMetaData().getURL());
+            String url = connection.getMetaData().getURL();
+            dbTypeEnum = JdbcUtils.getDbType(url);
             return dbTypeEnum;
-        } catch (SQLException e) {
-            log.warn(e.getMessage(), e);
+        } catch (Exception e) {
+            log.warn("获取数据库类型失败", e);
             return null;
-        }finally {
-            if (connection != null){
-                try {
-                    connection.close();
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                }
+        } finally {
+            try {
+                if (connection != null) connection.close();
+            } catch (SQLException e) {
+                log.error("关闭连接失败", e);
             }
         }
     }
 
     /**
-     * 获取数据库类型
-     * @param dataSource
-     * @return
-     * @throws SQLException
+     * 根据数据源获取数据库类型
      */
-    private static String getDatabaseTypeByDataSource(DataSource dataSource) throws SQLException{
-        if("".equals(DB_TYPE)) {
-            Connection connection = dataSource.getConnection();
-            try {
+    private static String getDatabaseTypeByDataSource(DataSource dataSource) throws SQLException {
+        if (oConvertUtils.isEmpty(DB_TYPE)) {
+            try (Connection connection = dataSource.getConnection()) {
                 DatabaseMetaData md = connection.getMetaData();
                 String dbType = md.getDatabaseProductName().toLowerCase();
-                if(dbType.indexOf("mysql")>=0) {
+
+                if (dbType.contains("mysql")) {
                     DB_TYPE = DataBaseConstant.DB_TYPE_MYSQL;
-                }else if(dbType.indexOf("oracle")>=0 ||dbType.indexOf("dm")>=0) {
+                } else if (dbType.contains("oracle") || dbType.contains("dm")) {
                     DB_TYPE = DataBaseConstant.DB_TYPE_ORACLE;
-                }else if(dbType.indexOf("sqlserver")>=0||dbType.indexOf("sql server")>=0) {
+                } else if (dbType.contains("sqlserver")) {
                     DB_TYPE = DataBaseConstant.DB_TYPE_SQLSERVER;
-                }else if(dbType.indexOf("postgresql")>=0) {
+                } else if (dbType.contains("postgresql")) {
                     DB_TYPE = DataBaseConstant.DB_TYPE_POSTGRESQL;
-                }else if(dbType.indexOf("mariadb")>=0) {
+                } else if (dbType.contains("mariadb")) {
                     DB_TYPE = DataBaseConstant.DB_TYPE_MARIADB;
-                }else {
-                    log.error("数据库类型:[" + dbType + "]不识别!");
-                    //throw new JeecgBootException("数据库类型:["+dbType+"]不识别!");
+                } else {
+                    log.error("不支持的数据库类型: {}", dbType);
                 }
-            } catch (Exception e) {
-                log.error(e.getMessage(), e);
-            }finally {
-                connection.close();
             }
         }
         return DB_TYPE;
-
     }
 }

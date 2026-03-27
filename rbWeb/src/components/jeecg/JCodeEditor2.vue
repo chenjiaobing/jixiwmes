@@ -48,15 +48,15 @@
         type: String,
         default: ''
       },
-      minHeight: {
-        type: Number,
+      minHeight:{
+        type:Number,
         default: 100,
-        required: false
+        required:false
       },
-      maxHeight: {
-        type: Number,
+      maxHeight:{
+        type:Number,
         default: 320,
-        required: false
+        required:false
       }
     },
     data () {
@@ -65,7 +65,7 @@
         // 内部真实的内容
         code: '',
         iconType: 'fullscreen',
-        hasCode: false,
+        hasCode:false,
         // 默认的语法类型
         mode: 'javascript',
         // 编辑器实例
@@ -83,7 +83,7 @@
               users: ['name', 'score', 'birthDate'],
               countries: ['name', 'population', 'size']
             }
-          }
+          },
         },
 
         // code 编辑器 是否全屏
@@ -91,12 +91,12 @@
       }
     },
     watch: {
-      fullCoder: {
+      fullCoder:{
         handler(value) {
-          if (value) {
-            this.iconType = 'fullscreen-exit'
-          } else {
-            this.iconType = 'fullscreen'
+          if(value){
+            this.iconType="fullscreen-exit"
+          }else{
+            this.iconType="fullscreen"
           }
         }
       }
@@ -104,13 +104,13 @@
     computed: {
       placeholderShow() {
         if (this.placeholder == null) {
-          return '请在此输入代码'
+          return `请在此输入代码`
         } else {
           return this.placeholder
         }
       },
       isAutoHeight() {
-        let { autoHeight } = this
+        let {autoHeight} = this
         if (typeof autoHeight === 'string' && autoHeight.toLowerCase().trim() === '!ie') {
           autoHeight = !(isIE() || isIE11())
         } else {
@@ -119,7 +119,7 @@
         return autoHeight
       },
       fullScreenParentProps() {
-        const props = {
+        let props = {
           class: {
             'full-screen-parent': true,
             'full-screen': this.fullCoder,
@@ -131,7 +131,7 @@
           props.style['z-index'] = this.zIndex
         }
         if (!this.isAutoHeight) {
-          props.style.height = (typeof this.height === 'number' ? this.height + 'px' : this.height)
+          props.style['height'] = (typeof this.height === 'number' ? this.height + 'px' : this.height)
         }
         return props
       }
@@ -145,22 +145,22 @@
       _initialize () {
         this.setCodeContent(this.value)
       },
-      handleChange(e) {
+      handleChange(e){
         this.$emit('input', e.target.value)
       },
-      getCodeContent() {
+      getCodeContent(){
         return this.value
       },
-      setCodeContent(val) {
-        setTimeout(() => {
-          if (!val) {
+      setCodeContent(val){
+        setTimeout(()=>{
+          if(!val){
             this.textareaValue = ''
-          } else {
+          }else{
             this.textareaValue = val
           }
-        }, 300)
+        },300)
       },
-      nullTipClick() {
+      nullTipClick(){
         this.coder.focus()
       }
     }

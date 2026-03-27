@@ -40,16 +40,10 @@ import LicenseKeyboard from "*.vue";
             </a-col>
             <a-col :xl="10" :lg="14" :md="12" :sm="24">
               <a-form-item :label="$t('创建日期')">
-                <j-date
-                  :placeholder="$t('请选择开始时间')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD HH:mm:ss"
+                <j-date :placeholder="$t('请选择开始时间')" class="query-group-cust" dateFormat="YYYY-MM-DD HH:mm:ss"
                   v-model="queryParam.createTime_begin"></j-date>
                 <span class="query-group-split-cust"></span>
-                <j-date
-                  :placeholder="$t('请选择结束时间')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD HH:mm:ss"
+                <j-date :placeholder="$t('请选择结束时间')" class="query-group-cust" dateFormat="YYYY-MM-DD HH:mm:ss"
                   v-model="queryParam.createTime_end"></j-date>
               </a-form-item>
             </a-col>
@@ -60,16 +54,10 @@ import LicenseKeyboard from "*.vue";
             </a-col>
             <a-col :xl="10" :lg="14" :md="12" :sm="24">
               <a-form-item :label="$t('计划生产时间')">
-                <j-date
-                  :placeholder="$t('请选择开始时间')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD HH:mm:ss"
+                <j-date :placeholder="$t('请选择开始时间')" class="query-group-cust" dateFormat="YYYY-MM-DD HH:mm:ss"
                   v-model="queryParam.planTime_begin"></j-date>
                 <span class="query-group-split-cust"></span>
-                <j-date
-                  :placeholder="$t('请选择结束时间')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD HH:mm:ss"
+                <j-date :placeholder="$t('请选择结束时间')" class="query-group-cust" dateFormat="YYYY-MM-DD HH:mm:ss"
                   v-model="queryParam.planTime_end"></j-date>
               </a-form-item>
             </a-col>
@@ -97,52 +85,37 @@ import LicenseKeyboard from "*.vue";
     <!-- 操作按钮区域 begin -->
     <div class="table-operator">
       <a-button type="primary" v-has="'admin:jiagongAdd'" icon="plus" @click="handleAdd">{{ $t('新增') }}</a-button>
-      <a-button
-        type="primary"
-        v-has="'admin:jiagongExp'"
-        icon="download"
+      <a-button type="primary" v-has="'admin:jiagongExp'" icon="download"
         @click="handleExportXls('加工主表')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <a-button type="primary" icon="import" v-has="'admin:jiagongImp'">{{ $t('导入') }}</a-button>
       </a-upload>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelkouliaoUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader"
+        :action="importExcelkouliaoUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import" v-has="'admin:jiagongkouliaoImp'">{{ $t('导入扣料') }}</a-button>
       </a-upload>
 
-      <a-button type="primary" icon @click="generatePldTask" :loading="loadingPLd" v-has="'admin:batchPld'">{{
+      <a-button type='primary' icon @click='generatePldTask' :loading='loadingPLd' v-has="'admin:batchPld'">{{
         $t('生成配料单')
-      }}
+        }}
       </a-button>
 
-      <a-button type="primary" icon @click="generateFlTask" :loading="loading1" v-has="'admin:batchom'">{{
+      <a-button type='primary' icon @click='generateFlTask' :loading='loading1' v-has="'admin:batchom'">{{
         $t('生成发料任务并完成')
-      }}
+        }}
       </a-button>
 
-      <a-button type="primary" icon @click="generatexjTask" :loading="loading3" v-has="'admin:batchom'">{{
+      <a-button type='primary' icon @click='generatexjTask' :loading='loading3' v-has="'admin:batchom'">{{
         $t('下架')
-      }}
+        }}
       </a-button>
-      <a-button type="primary" icon @click="generateSAPTask" :loading="loading2" v-has="'admin:batchSAP'">{{
+      <a-button type='primary' icon @click='generateSAPTask' :loading='loading2' v-has="'admin:batchSAP'">{{
         $t('推送')
-      }}
+        }}
       </a-button>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -160,12 +133,7 @@ import LicenseKeyboard from "*.vue";
     <!-- 操作按钮区域 end -->
 
     <div class="hqts">
-      <a-modal
-        id="htqsmodal"
-        width="40%"
-        :form="formCJHT"
-        :open="visibleCJHT"
-        @ok="handleOkCJHT"
+      <a-modal id="htqsmodal" width="40%" :form="formCJHT" :visible="visibleCJHT" @ok="handleOkCJHT"
         @cancel="handleCancelCJHT">
         <p>装箱</p>
         <a-form :form="formCJHT" :label-col="labelCol" :wrapper-col="wrapperCol">
@@ -252,22 +220,11 @@ import LicenseKeyboard from "*.vue";
 
       <a-tabs @change="tabChange" defaultActiveKey="未完成">
         <a-tab-pane :tab="$t('未完成') + '(' + statusTotal1.wwc + ')'" key="未完成">
-          <e-table
-            headingCode="BusiWorkList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
-            @change="handleTableChange"
-            @setChange="handleSetChange">
+          <e-table headingCode="BusiWorkList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
+            @change="handleTableChange" @setChange="handleSetChange">
             <!-- 内嵌table区域 begin -->
             <template slot="expandedRowRender" slot-scope="record">
               <a-tabs tabPosition="top" class="infoTabsTable">
@@ -297,13 +254,7 @@ import LicenseKeyboard from "*.vue";
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:jiagongDwLoad'">
                 <span>{{ $t('下载') }}</span>
               </a-button>
@@ -348,20 +299,10 @@ import LicenseKeyboard from "*.vue";
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成') + '(' + statusTotal1.ywc + ')'" key="已完成">
-          <e-table
-            headingCode="BusiWorkList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BusiWorkList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
 
             <!-- 内嵌table区域 begin -->
@@ -385,15 +326,10 @@ import LicenseKeyboard from "*.vue";
               </div>
             </template>
 
+
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:jiagongDwLoad'">
                 <span>{{ $t('下载') }}</span>
               </a-button>
@@ -412,20 +348,10 @@ import LicenseKeyboard from "*.vue";
           </e-table>
         </a-tab-pane>
         <a-tab-pane :tab="$t('部分取消') + '(' + statusTotal1.bfqx + ')'" key="部分取消">
-          <e-table
-            headingCode="BusiWorkList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
+          <e-table headingCode="BusiWorkList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
             @change="handleTableChange">
 
             <!-- 内嵌table区域 begin -->
@@ -449,15 +375,10 @@ import LicenseKeyboard from "*.vue";
               </div>
             </template>
 
+
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:jiagongDwLoad'">
                 <span>{{ $t('下载') }}</span>
               </a-button>
@@ -476,23 +397,13 @@ import LicenseKeyboard from "*.vue";
           </e-table>
         </a-tab-pane>
 
+
         <a-tab-pane :tab="$t('已取消') + '(' + statusTotal1.yqx + ')'" key="已取消">
-          <e-table
-            headingCode="BusiWorkList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @expand="handleExpand"
-            @change="handleTableChange"
-            @setChange="handleSetChange">
+          <e-table headingCode="BusiWorkList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @expand="handleExpand"
+            @change="handleTableChange" @setChange="handleSetChange">
 
             <!-- 内嵌table区域 begin -->
             <template slot="expandedRowRender" slot-scope="record">
@@ -515,15 +426,10 @@ import LicenseKeyboard from "*.vue";
               </div>
             </template>
 
+
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:jiagongDwLoad'">
                 <span>{{ $t('下载') }}</span>
               </a-button>
@@ -545,6 +451,9 @@ import LicenseKeyboard from "*.vue";
     <!-- table区域 end -->
 
     <!-- 装箱-->
+
+
+
 
     <!-- 表单区域 -->
     <busi-work-modal ref="modalForm" @ok="modalFormOk" />
@@ -596,136 +505,136 @@ export default {
         {
           title: this.$t('收货仓库'),
           align: 'center',
-          dataIndex: 'attr2'
+          dataIndex: 'attr2',
         },
         {
           title: this.$t('投料仓库'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'whNo',
         },
         {
           title: this.$t('加工编号'),
           align: 'center',
-          dataIndex: 'workNo'
+          dataIndex: 'workNo',
         },
         {
           title: this.$t('计划编号'),
           align: 'center',
-          dataIndex: 'planNo'
+          dataIndex: 'planNo',
         },
         {
           title: this.$t('加工车间'),
           align: 'center',
-          dataIndex: 'workFarm'
+          dataIndex: 'workFarm',
         },
         {
           title: this.$t('计划ID'),
           align: 'center',
-          dataIndex: 'planId'
+          dataIndex: 'planId',
         },
         {
           title: this.$t('计划生产时间'),
           align: 'center',
-          dataIndex: 'planTime'
+          dataIndex: 'planTime',
         },
         {
           title: this.$t('生产线'),
           align: 'center',
-          dataIndex: 'workLine'
+          dataIndex: 'workLine',
         },
         {
           title: this.$t('班次'),
           align: 'center',
-          dataIndex: 'workClass_dictText'
+          dataIndex: 'workClass_dictText',
         },
 
         {
           title: this.$t('加工件号'),
           align: 'center',
-          dataIndex: 'workGoodsNo'
+          dataIndex: 'workGoodsNo',
         },
         {
           title: this.$t('件号名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('供应商代码'),
-          align: 'center',
+          align: "center",
           dataIndex: 'suplyCode'
         },
         {
           title: this.$t('供应商名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'suplyName'
         },
         {
           title: this.$t('加工数量'),
           align: 'center',
-          dataIndex: 'planNum'
+          dataIndex: 'planNum',
         },
         {
           title: this.$t('未配料数量'),
           align: 'center',
-          dataIndex: 'clearNum'
+          dataIndex: 'clearNum',
         },
         {
           title: this.$t('完成数量'),
           align: 'center',
-          dataIndex: 'conpleteNum'
+          dataIndex: 'conpleteNum',
         },
         {
           title: this.$t('单位'),
           align: 'center',
-          dataIndex: 'unit'
+          dataIndex: 'unit',
         },
         {
           title: this.$t('加工完成时间'),
           align: 'center',
-          dataIndex: 'endTime'
+          dataIndex: 'endTime',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('加工类型'),
           align: 'center',
-          dataIndex: 'workType_dictText'
+          dataIndex: 'workType_dictText',
         },
         {
           title: this.$t('优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: this.$t('创建人'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createBy_dictText'
         },
         {
           title: this.$t('创建日期'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createTime'
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('预留号'),
           align: 'center',
-          dataIndex: 'attr4'
+          dataIndex: 'attr4',
         },
         {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
           fixed: 'right',
-          scopedSlots: { customRender: 'action' }
-        }
+          scopedSlots: { customRender: 'action' },
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -748,7 +657,7 @@ export default {
   },
   created() {
     this.loadData()
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     getOperateList('wms/busi/BusiWorkList').then(res => {
       console.log(res, 'aoaoaoaoao')
       this.imgUrl = res
@@ -756,17 +665,17 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     },
     importExcelkouliaoUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelkouliaoUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelkouliaoUrl
     }
   },
   methods: {
     WorkPidTaskOk() {
       this.loadData(1)
-      this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectedRowKeys = [];
+      this.selectionRows = [];
     },
     printIm(record) {
       this.$refs.print.show('jiagong', record.id)
@@ -775,7 +684,7 @@ export default {
       this.$refs.print.show('gongyi', record.id)
     },
     printIm1(record) {
-      const url = window._CONFIG.domianURL + '/jmreport/view/819359431141347328?dataId=' + record.workNo + '&token=' + this.tokenHeader['X-Access-Token']
+      let url = window._CONFIG['domianURL'] + "/jmreport/view/819359431141347328?dataId=" + record.workNo + "&token=" + this.tokenHeader['X-Access-Token']
       window.open(url)
     },
     tabChange(active) {
@@ -792,36 +701,36 @@ export default {
     loadData(arg) {
       this.statusTotal()
       if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.status = this.imStatus
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
           if (this.imStatus == '未完成') {
-            this.total1 = res.result.total
+            this.total1 = res.result.total;
           } else if (this.imStatus == '已完成') {
-            this.total2 = res.result.total
+            this.total2 = res.result.total;
           } else if (this.imStatus == '已取消') {
-            this.total3 = res.result.total
+            this.total3 = res.result.total;
           }
           if (res.result.total) {
-            this.ipagination.total = res.result.total
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     initDictConfig() {
@@ -879,20 +788,20 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
+          let choseId = {
             id: item.id
           }
           this.Ids.push(choseId)
         })
         console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否生成发料任务?'),
         onOk: function () {
           that.loading1 = true
-          postAction('/busi/busiWork/BatchOm', {
+          postAction(`/busi/busiWork/BatchOm`, {
             list01: that.Ids,
             sourceType: 'faliao'
           }).then((res) => {
@@ -915,20 +824,20 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
+          let choseId = {
             id: item.id
           }
           this.Ids.push(choseId)
         })
         console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否完成下架任务?'),
         onOk: function () {
           that.loading3 = true
-          postAction('/busi/busiWork/Batchxiajia', {
+          postAction(`/busi/busiWork/Batchxiajia`, {
             list01: that.Ids,
             sourceType: 'xiajia'
           }).then((res) => {
@@ -945,6 +854,7 @@ export default {
       })
     },
 
+
     generateSAPTask() {
       if (!this.selectionRows || this.selectionRows.length == 0) {
         this.$message.warn(this.$t('请至少选择一条数据'))
@@ -952,20 +862,20 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
+          let choseId = {
             id: item.id
           }
           this.Ids.push(choseId)
         })
         console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: this.$t('是否推送?'),
         onOk: function () {
           that.loading2 = true
-          postAction('/busi/busiWork/BatchSAP', {
+          postAction(`/busi/busiWork/BatchSAP`, {
             list01: that.Ids,
             sourceType: 'sap'
           }).then((res) => {
@@ -984,8 +894,8 @@ export default {
     showModalCJHT(id) {
       this.formCJHT = []
       this.formCJHT.id = id
-      const params = this.formCJHT
-      getAction(this.url.busiworkByid, { id }).then((res) => {
+      let params = this.formCJHT
+      getAction(this.url.busiworkByid, { id: id }).then((res) => {
         if (res.success) {
           this.formCJHT = res.result
         }
@@ -994,7 +904,7 @@ export default {
     },
     handleOkCJHT() {
       // 处理确定按钮点击事件
-      const that = this
+      var that = this
       postAction(that.url.busiworkImBox, this.formCJHT).then((res) => {
         if (res.code == 200) {
           this.$message.success(res.message)
@@ -1012,7 +922,7 @@ export default {
     },
 
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'workNo', text: '加工编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'planNo', text: '计划编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'workFarm', text: '加工车间', dictCode: '' })
@@ -1036,6 +946,6 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

@@ -5,7 +5,7 @@
       placement="right"
       :closable="false"
       @close="onClose"
-      :open="visible"
+      :visible="visible"
       :style="{}"
     >
       <div class="setting-drawer-index-content">
@@ -21,19 +21,19 @@
             <a-select-option value="ja_JP">にほんご</a-select-option>
           </a-select>
         </a-list-item> -->
-          <a-list-item class="language-box">
-            <a-select
-              size="small"
-              style="width: 80px;"
-              :defaultValue="$t('langValue')"
-              @change="handleLanguageChange"
-              dropdownClassName="language-box2-langValue1"
-            >
-              <a-select-option value="zh">{{ $t('中文') }}</a-select-option>
-              <a-select-option value="en">{{ $t('英文') }}</a-select-option>
-              <!-- <a-select-option value="ja">にほんご</a-select-option> -->
-            </a-select>
-          </a-list-item>
+         <a-list-item class="language-box">
+        <a-select
+          size="small"
+          style="width: 80px;"
+          :defaultValue="$t('langValue')"
+          @change="handleLanguageChange"
+          dropdownClassName="language-box2-langValue1"
+        >
+          <a-select-option value="zh">{{$t('中文')}}</a-select-option>
+          <a-select-option value="en">{{$t('英文')}}</a-select-option>
+          <!-- <a-select-option value="ja">にほんご</a-select-option> -->
+        </a-select>
+      </a-list-item>
         </div>
 
         <!-- <div :style="{ marginBottom: '24px' }">
@@ -67,7 +67,7 @@
         </div> -->
 
         <div :style="{ marginBottom: '24px' }">
-          <h3 class="setting-drawer-index-title">{{ $t('主题色') }}</h3>
+          <h3 class="setting-drawer-index-title">{{$t('主题色')}}</h3>
 
           <div style="height: 20px">
             <a-tooltip class="setting-drawer-theme-color-colorBlock" v-for="(item, index) in colorList" :key="index">
@@ -151,37 +151,37 @@
         <!-- <a-divider /> -->
 
         <div :style="{ marginBottom: '24px' }">
-          <h3 class="setting-drawer-index-title">{{ $t('其他设置') }}</h3>
+          <h3 class="setting-drawer-index-title">{{$t('其他设置')}}</h3>
           <div>
             <a-list :split="false">
               <a-list-item>
                 <a-switch slot="actions" size="small" :defaultChecked="colorWeak" @change="onColorWeak" />
                 <a-list-item-meta>
-                  <div slot="title">{{ $t('色弱模式') }}</div>
+                  <div slot="title">{{$t('色弱模式')}}</div>
                 </a-list-item-meta>
               </a-list-item>
               <a-list-item>
                 <a-switch slot="actions" size="small" :defaultChecked="multipage" @change="onMultipageWeak" />
                 <a-list-item-meta>
-                  <div slot="title">{{ $t('多页签模式') }}</div>
+                  <div slot="title">{{$t('多页签模式')}}</div>
                 </a-list-item-meta>
               </a-list-item>
 
               <a-list-item>
                 <a-select slot="actions" size="small" style="width: 80px;" :defaultValue="lengthUnit" @change="handleContentLengthChange">
-                  <a-select-option :value="item.text" v-for="(item,index) in lengthItem" :key="index">{{ item.text }}</a-select-option>
+                  <a-select-option :value="item.text" v-for="(item,index) in lengthItem" :key="index">{{item.text}}</a-select-option>
                 </a-select>
                 <a-list-item-meta>
-                  <div slot="title">{{ $t('长度单位') }}</div>
+                  <div slot="title">{{$t('长度单位')}}</div>
                 </a-list-item-meta>
               </a-list-item>
 
               <a-list-item>
                 <a-select slot="actions" size="small" style="width: 80px;" :defaultValue="weightUnit" @change="handleContentWeightChange">
-                  <a-select-option :value="item.text" v-for="(item,index) in weightItem" :key="index">{{ item.text }}</a-select-option>
+                  <a-select-option :value="item.text" v-for="(item,index) in weightItem" :key="index">{{item.text}}</a-select-option>
                 </a-select>
                 <a-list-item-meta>
-                  <div slot="title">{{ $t('重量单位') }}</div>
+                  <div slot="title">{{$t('重量单位')}}</div>
                 </a-list-item-meta>
               </a-list-item>
 
@@ -207,146 +207,136 @@
   </div>
 </template>
 
-<script setup>
-  import { ref, onMounted } from 'vue'
-  import { message } from 'ant-design-vue'
-  import { ajaxGetDictItems } from '@/api/api'
-  import SettingItem from '@/components/setting/SettingItem.vue'
+<script>
+  import {ajaxGetDictItems} from '@/api/api'
+  import DetailList from '@/components/tools/DetailList'
+  import SettingItem from '@/components/setting/SettingItem'
   import config from '@/defaultSettings'
   import { updateTheme, updateColorWeak, colorList } from '@/components/tools/setting'
   import { mixin, mixinDevice } from '@/utils/mixin.js'
   import { triggerWindowResizeEvent } from '@/utils/util'
   import { setup } from '@/components/lang/locale'
-  import useAppStore from '@/stores/app'
-
-  // 获取store实例
-  const appStore = useAppStore()
-
-  // 使用ref创建响应式数据
-  const visible = ref(true)
-  const dataFixSiderbar = ref(false)
-  const lengthItem = ref([])
-  const weightItem = ref([])
-  const weightUnit = ref(window.localStorage.getItem('weightUnit') ? window.localStorage.getItem('weightUnit') : 'KG')
-  const lengthUnit = ref(window.localStorage.getItem('lengthUnit') ? window.localStorage.getItem('lengthUnit') : 'CM')
-
-  // 生命周期钩子
-  onMounted(() => {
-    setTimeout(() => {
-      visible.value = false
-    }, 16)
-    
-    // 当主题色不是默认色时，才进行主题编译
-    if (appStore.color !== config.primaryColor) {
-      updateTheme(appStore.color)
+  export default {
+    components: {
+      DetailList,
+      SettingItem
+    },
+    inject: ['reload'], //注入reload方法
+    mixins: [mixin, mixinDevice],
+    data() {
+      return {
+        visible: true,
+        colorList,
+        dataFixSiderbar: false,
+        lengthItem: [],
+        weightItem: [],
+        weightUnit: window.localStorage.getItem('weightUnit') ? window.localStorage.getItem('weightUnit') : 'KG' ,
+        lengthUnit: window.localStorage.getItem('lengthUnit') ? window.localStorage.getItem('lengthUnit') : 'CM'
     }
-    if (appStore.colorWeak !== config.colorWeak) {
-      updateColorWeak(appStore.colorWeak)
-    }
-    if (appStore.multiPage !== config.multipage) {
-      appStore.toggleMultiPage(appStore.multiPage)
-    }
-    
-    GetDictItem('length_unit')
-    GetDictItem('weight_unit')
-  })
+    },
+    watch: {
 
-  // 方法定义
-  const GetDictItem = (dictCode) => {
-    ajaxGetDictItems(dictCode, null).then((res) => {
-      if (res.success && res.result) {
-        if (dictCode == 'length_unit') {
-          lengthItem.value = res.result
-        } else {
-          weightItem.value = res.result
-        }
+    },
+    mounted () {
+      const vm = this
+      setTimeout(() => {
+        vm.visible = false
+      }, 16)
+      // 当主题色不是默认色时，才进行主题编译
+      if (this.primaryColor !== config.primaryColor) {
+        updateTheme(this.primaryColor)
       }
-    })
-  }
+      if (this.colorWeak !== config.colorWeak) {
+        updateColorWeak(this.colorWeak)
+      }
+      if (this.multipage !== config.multipage) {
+        this.$store.dispatch('ToggleMultipage', this.multipage)
+      }
+      this.GetDictItem('length_unit')
+      this.GetDictItem('weight_unit')
+    },
+    methods: {
+      GetDictItem(dictCode){
+        ajaxGetDictItems(dictCode, null).then((res) => {
+          if (res.success && res.result) {
+            if(dictCode == 'length_unit') {
+              this.lengthItem = res.result
+            } else {
+              this.weightItem = res.result
 
-  const handleContentLengthChange = (newLengthUnit) => {
-    appStore.ToggleLengthUnit(newLengthUnit)
-    window.localStorage.setItem('lengthUnit', newLengthUnit)
-  }
-
-  const handleContentWeightChange = (newWeightUnit) => {
-    appStore.ToggleWeightUnit(newWeightUnit)
-    window.localStorage.setItem('weightUnit', newWeightUnit)
-  }
-
-  const handleLanguageChange = (lang) => {
-    window.localStorage.setItem('Language', lang)
-    appStore.setLanguage(lang)
-    appStore.lang = lang
-    setup(lang)
-    
-    // 触发页面刷新
-    window.location.reload()
-    message.success('操作成功')
-  }
-
-  const showDrawer = () => {
-    visible.value = true
-  }
-
-  const onClose = () => {
-    visible.value = false
-  }
-
-  const toggle = () => {
-    visible.value = !visible.value
-  }
-
-  const onColorWeak = (checked) => {
-    appStore.toggleColorWeak(checked)
-    updateColorWeak(checked)
-  }
-
-  const onMultipageWeak = (checked) => {
-    appStore.toggleMultiPage(checked)
-  }
-
-  const handleMenuTheme = (theme) => {
-    appStore.toggleTheme(theme)
-  }
-
-  const handleLayout = (mode) => {
-    appStore.toggleLayoutMode(mode)
-    // 因为顶部菜单不能固定左侧菜单栏，所以强制关闭
-    handleFixSiderbar(false)
-    // 触发窗口resize事件
-    triggerWindowResizeEvent()
-  }
-
-  const handleContentWidthChange = (type) => {
-    appStore.toggleContentWidth(type)
-  }
-
-  const changeColor = (color) => {
-    if (appStore.color !== color) {
-      appStore.toggleColor(color)
-      updateTheme(color)
-    }
-  }
-
-  const handleFixedHeader = (fixed) => {
-    appStore.toggleFixedHeader(fixed)
-  }
-
-  const handleFixedHeaderHidden = (autoHidden) => {
-    appStore.toggleFixedHeaderHidden(autoHidden)
-  }
-
-  const handleFixSiderbar = (fixed) => {
-    if (appStore.layout === 'topmenu') {
-      fixed = false
-    }
-    dataFixSiderbar.value = fixed
-    appStore.toggleFixedSiderbar(fixed)
+            }
+          }
+        })
+      },
+      handleContentLengthChange(lengthUnit) {
+        this.$store.dispatch('ToggleLengthUnit', lengthUnit)
+        window.localStorage.setItem('lengthUnit', lengthUnit)
+      },
+      handleContentWeightChange(weightUnit) {
+        this.$store.dispatch('ToggleWeightUnit', weightUnit)
+        window.localStorage.setItem('weightUnit', weightUnit)
+      },
+      handleLanguageChange(lang) {
+        window.localStorage.setItem('Language', lang)
+        this.$store.dispatch('setLanguage', lang)
+        this.$i18n.locale = lang
+        setup(lang)
+        this.reload()
+        this.$message.success(this.$t('操作成功'))
+      },
+      showDrawer() {
+        this.visible = true
+      },
+      onClose() {
+        this.visible = false
+      },
+      toggle() {
+        this.visible = !this.visible
+      },
+      onColorWeak (checked) {
+        this.$store.dispatch('ToggleWeak', checked)
+        updateColorWeak(checked)
+      },
+      onMultipageWeak (checked) {
+        this.$store.dispatch('ToggleMultipage', checked)
+      },
+      handleMenuTheme (theme) {
+        this.$store.dispatch('ToggleTheme', theme)
+      },
+      handleLayout (mode) {
+        this.$store.dispatch('ToggleLayoutMode', mode)
+        // 因为顶部菜单不能固定左侧菜单栏，所以强制关闭
+        this.handleFixSiderbar(false)
+        // 触发窗口resize事件
+        triggerWindowResizeEvent()
+      },
+      handleContentWidthChange (type) {
+        this.$store.dispatch('ToggleContentWidth', type)
+      },
+      changeColor (color) {
+        if (this.primaryColor !== color) {
+          this.$store.dispatch('ToggleColor', color)
+          updateTheme(color)
+        }
+      },
+      handleFixedHeader (fixed) {
+        this.$store.dispatch('ToggleFixedHeader', fixed)
+      },
+      handleFixedHeaderHidden (autoHidden) {
+        this.$store.dispatch('ToggleFixedHeaderHidden', autoHidden)
+      },
+      handleFixSiderbar (fixed) {
+        if (this.layoutMode === 'topmenu') {
+          fixed = false
+        }
+        this.dataFixSiderbar = fixed
+        this.$store.dispatch('ToggleFixSiderbar', fixed)
+      }
+    },
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 
   .setting-drawer-index-content {
 

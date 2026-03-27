@@ -16,22 +16,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -48,7 +48,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -61,7 +61,7 @@
           {
             title: this.$t('齐套编号'),
             align: 'center',
-            dataIndex: 'qtmNo'
+            dataIndex: 'qtmNo',
           },
           {
             title: this.$t('齐套状态'),
@@ -71,73 +71,74 @@
           {
             title: this.$t('物料件号'),
             align: 'center',
-            dataIndex: 'goodsNo'
+            dataIndex: 'goodsNo',
           },
           {
             title: this.$t('物料名称'),
             align: 'center',
-            dataIndex: 'goodsName'
+            dataIndex: 'goodsName',
           },
           {
             title: this.$t('供应商'),
             align: 'center',
-            dataIndex: 'suplyCode'
+            dataIndex: 'suplyCode',
           },
           {
             title: this.$t('供应商名称'),
             align: 'center',
-            dataIndex: 'suplyName'
+            dataIndex: 'suplyName',
           },
           {
             title: this.$t('单个需求量'),
             align: 'center',
-            dataIndex: 'unitNum'
+            dataIndex: 'unitNum',
           },
           {
             title: this.$t('总需求量'),
             align: 'center',
-            dataIndex: 'totalNum'
+            dataIndex: 'totalNum',
           },
+
 
           {
             title: this.$t('占用数量'),
             align: 'center',
-            dataIndex: 'zyNum'
+            dataIndex: 'zyNum',
           },
           {
             title: this.$t('套数'),
             align: 'center',
-            dataIndex: 'qtNum'
+            dataIndex: 'qtNum',
           },
           {
             title: this.$t('单位'),
             align: 'center',
-            dataIndex: 'unit'
+            dataIndex: 'unit',
           },
           {
             title: this.$t('仓位需求'),
             align: 'center',
-            dataIndex: 'cwNum'
+            dataIndex: 'cwNum',
           },
           {
             title: this.$t('盛具需求'),
             align: 'center',
-            dataIndex: 'sjNum'
+            dataIndex: 'sjNum',
           },
           {
             title: this.$t('工时需求'),
             align: 'center',
-            dataIndex: 'gsNum'
+            dataIndex: 'gsNum',
           },
           {
             title: this.$t('需求编号'),
             align: 'center',
-            dataIndex: 'xuqiuId'
-          }
+            dataIndex: 'xuqiuId',
+          },
         ],
         url: {
-          listByMainId: '/aps/busiQitaoMain/queryBusiQitaoItem1ByMainId'
-        }
+          listByMainId: '/aps/busiQitaoMain/queryBusiQitaoItem1ByMainId',
+        },
       }
     },
     watch: {
@@ -153,35 +154,36 @@
     },
     methods: {
 
-    loadData(arg, record) {
-      if (!this.url.listByMainId) {
-        this.$message.error('请设置url.list属性!')
+    loadData(arg,record) {
+      if(!this.url.listByMainId){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.id = this.mainId
-      this.loading = true
+      this.loading = true;
       getAction(this.url.listByMainId, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
-    }
+    },
 
-    }
+    },
   }
 </script>
 

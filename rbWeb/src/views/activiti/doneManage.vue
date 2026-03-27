@@ -18,19 +18,17 @@
               </a-form-item>
             </a-col>
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-col :md="6" :sm="12" >
-                <a-button @click="handleSearch" type="primary" icon="search">{{ $t('搜索') }}</a-button>
-                <a-button @click="handleReset" style="margin-left: 10px;">{{ $t('重置') }}</a-button>
-              </a-col>
-            </span>
+            <a-col :md="6" :sm="12" >
+                <a-button @click="handleSearch" type="primary" icon="search">{{$t('搜索')}}</a-button>
+                <a-button @click="handleReset" style="margin-left: 10px;">{{$t('重置')}}</a-button>
+            </a-col>
+          </span>
           </a-row>
         </a-form>
       </div>
 
       <a-row>
-        <a-table
-          :scroll="scroll"
-          bordered
+        <a-table :scroll="scroll" bordered
           :loading="loading"
           rowKey="id"
           :dataSource="data"
@@ -38,38 +36,33 @@
           @change="handleTableChange"
           ref="table"
         >
-          <a-table-column title="#" :width="50">
+          <a-table-column title="#"  :width="50">
             <template slot-scope="t,r,i" >
-              <span> {{ i+1 }} </span>
+              <span> {{i+1}} </span>
             </template>
           </a-table-column>
-          <a-table-column :title="$t('任务名称')" dataIndex="name" :width="150" align="center">
+          <a-table-column :title="$t('任务名称')" dataIndex="name"  :width="150" align="center">
             <template slot-scope="t,r,i">
-              <span> {{ t }} </span>
+              <span> {{t}} </span>
             </template>
           </a-table-column>
-          <a-table-column :title="$t('所属流程')" dataIndex="processName" :width="150" align="center">
+          <a-table-column :title="$t('所属流程')" dataIndex="processName"  :width="150" align="center">
             <template slot-scope="t,r,i">
-              <span> {{ t }} </span>
+              <span> {{t}} </span>
             </template>
           </a-table-column>
-          <a-table-column :title="$t('委托人')" dataIndex="owner" :width="130" align="center">
+          <a-table-column :title="$t('委托人')" dataIndex="owner"  :width="130" align="center">
             <template slot-scope="t,r,i">
-              <span> {{ t }} </span>
+              <span> {{t}} </span>
             </template>
           </a-table-column>
-          <a-table-column :title="$t('流程发起人')" dataIndex="applyer" :width="130" align="center">
+          <a-table-column :title="$t('流程发起人')" dataIndex="applyer"  :width="130" align="center">
             <template slot-scope="t,r,i">
-              <span> {{ t }} </span>
+              <span> {{t}} </span>
             </template>
           </a-table-column>
-          <a-table-column
-            :title="$t('优先级')"
-            dataIndex="priority"
-            :width="100"
-            align="center"
-            key="priority"
-            :sorter="(a,b)=>a.priority - b.priority"
+          <a-table-column :title="$t('优先级')" dataIndex="priority"  :width="100" align="center"
+                          key="priority" :sorter="(a,b)=>a.priority - b.priority"
           >
             <template slot-scope="t">
               <span v-if="t==0" style="color: green;"> 普通 </span>
@@ -78,41 +71,36 @@
               <span v-else style="color: #999;"> 无 </span>
             </template>
           </a-table-column>
-          <a-table-column :title="$t('审批操作')" dataIndex="deleteReason" :width="100" align="center">
+          <a-table-column :title="$t('审批操作')" dataIndex="deleteReason"  :width="100" align="center">
             <template slot-scope="t">
-              <span> {{ t }} </span>
+              <span> {{t}} </span>
             </template>
           </a-table-column>
-          <a-table-column :title="$t('审批意见')" dataIndex="comment" :width="100" align="center">
+          <a-table-column :title="$t('审批意见')" dataIndex="comment"  :width="100" align="center">
             <template slot-scope="t">
               <j-ellipsis :value="t" :length="10"/>
             </template>
           </a-table-column>
-          <a-table-column
-            :title="$t('耗时')"
-            dataIndex="duration"
-            :width="100"
-            align="center"
-            key="duration"
-            :sorter="(a,b)=>a.duration - b.duration"
-          >
+          <a-table-column :title="$t('耗时')" dataIndex="duration"  :width="100" align="center"
+                          key="duration" :sorter="(a,b)=>a.duration - b.duration"
+                          >
             <template slot-scope="t">
-              <span> {{ millsToTime(t) }} </span>
+              <span> {{millsToTime(t)}} </span>
             </template>
           </a-table-column>
-          <a-table-column :title="$t('创建时间')" dataIndex="createTime" :width="150" align="center">
+          <a-table-column :title="$t('创建时间')" dataIndex="createTime"  :width="150" align="center">
             <template slot-scope="t">
-              <span> {{ t }} </span>
+              <span> {{t}} </span>
             </template>
           </a-table-column>
-          <a-table-column :title="$t('操作')" dataIndex="action" align="center">
+          <a-table-column :title="$t('操作')" dataIndex="action"   align="center">
             <template slot-scope="t,r,i">
-              <a href="javascript:void(0);" @click="detail(r)" >{{ $t('表单数据') }}</a>
+              <a href="javascript:void(0);" @click="detail(r)" >{{$t('表单数据')}}</a>
               <a-divider type="vertical" />
-              <a href="javascript:void(0);" @click="history(r)" >{{ $t('审批历史') }}</a>
+              <a href="javascript:void(0);" @click="history(r)" >{{$t('审批历史')}}</a>
               <a-divider type="vertical" />
               <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => remove(r)">
-                <a style="color: red;">{{ $t('删除') }}</a>
+                <a style="color: red;">{{$t('删除')}}</a>
               </a-popconfirm>
             </template>
           </a-table-column>
@@ -127,13 +115,9 @@
     </a-modal>
     <!--流程表单-->
     <a-modal :title="lcModa.title" v-model="lcModa.visible" :footer="null" :maskClosable="false" width="80%">
-      <component
-        :disabled="lcModa.disabled"
-        v-if="lcModa.visible"
-        :is="lcModa.formComponent"
-        :processData="lcModa.processData"
-        :isNew="lcModa.isNew"
-        @close="lcModa.visible=false,lcModa.disabled = false"></component>
+      <component :disabled="lcModa.disabled" v-if="lcModa.visible" :is="lcModa.formComponent"
+                 :processData="lcModa.processData" :isNew = "lcModa.isNew"
+                 @close="lcModa.visible=false,lcModa.disabled = false"></component>
     </a-modal>
   </div>
 </template>
@@ -142,8 +126,8 @@
   import { JeecgListMixin } from '@/mixins/JeecgListMixin'
   import { activitiMixin } from '@/views/activiti/mixins/activitiMixin'
 export default {
-  name: 'DoneManage',
-  mixins: [activitiMixin, JeecgListMixin],
+  name: "done-manage",
+  mixins:[activitiMixin,JeecgListMixin],
   data() {
     return {
       openSearch: true,
@@ -153,18 +137,18 @@ export default {
       selectList: [], // 多选数据
       searchForm: {
         // 搜索框对应data对象
-        name: '',
+        name: "",
         pageNumber: 1, // 当前页数
         pageSize: 10, // 页面大小
-        sort: 'createTime', // 默认排序字段
-        order: 'desc' // 默认排序方式
+        sort: "createTime", // 默认排序字段
+        order: "desc" // 默认排序方式
       },
       modalType: 0, // 添加或编辑标识
       modalVisible: false, // 添加或编辑显示
-      modalTitle: '', // 添加或编辑标题
+      modalTitle: "", // 添加或编辑标题
       form: {
         // 添加或编辑表单对象初始化数据
-        reason: ''
+        reason: ""
       },
       formValidate: {
         // 表单验证规则
@@ -172,70 +156,71 @@ export default {
       submitLoading: false, // 添加或编辑提交状态
       data: [], // 表数据
       total: 0, // 表数据总数
-      deleteId: '',
-      url: {
-        doneList: '/actTask/doneList',
-        deleteHistoricTask: '/actTask/deleteHistoric/'
+      deleteId: "",
+      url:{
+        doneList:'/actTask/doneList',
+        deleteHistoricTask:'/actTask/deleteHistoric/'
       },
       modalLsVisible: false,
       procInstId: '',
       lcModa: {
-        title: '',
-        disabled: false,
-        visible: false,
-        formComponent: null,
-        isNew: false
-      }
-    }
+        title:'',
+        disabled:false,
+        visible:false,
+        formComponent : null,
+        isNew : false
+      },
+    };
   },
   mounted() {
-    this.init()
+    this.init();
   },
   methods: {
-    loadData() {},
+    loadData(){},
     init() {
-      this.getDataList()
+      this.getDataList();
     },
     getDataList() {
-      this.loading = true
-      this.getAction(this.url.doneList, this.searchForm).then(res => {
-        this.loading = false
+      this.loading = true;
+      this.getAction(this.url.doneList,this.searchForm).then(res => {
+        this.loading = false;
         if (res.success) {
-          this.data = res.result || []
-        } else {
+          this.data = res.result||[];
+        }else {
           this.$message.error(res.message)
         }
-      })
+      });
     },
     handleSearch() {
-      this.searchForm.pageNumber = 1
-      this.searchForm.pageSize = 10
-      this.getDataList()
+      this.searchForm.pageNumber = 1;
+      this.searchForm.pageSize = 10;
+      this.getDataList();
     },
     handleReset() {
-      this.searchForm = {}
-      this.searchForm.pageNumber = 1
-      this.searchForm.pageSize = 10
+      this.searchForm={};
+      this.searchForm.pageNumber = 1;
+      this.searchForm.pageSize = 10;
       // 重新加载数据
-      this.getDataList()
+      this.getDataList();
     },
     handelCancel() {
-      this.modalVisible = false
+      this.modalVisible = false;
     },
     detail(r) {
       if (!r.routeName) {
         this.$message.warning(
-          '该流程信息未配置表单，请联系开发人员！'
-        )
+          "该流程信息未配置表单，请联系开发人员！"
+        );
+
       }
     },
     history(r) {
       if (!r.procInstId) {
-        this.$message.error('流程实例ID不存在')
-        return
+        this.$message.error("流程实例ID不存在");
+        return;
       }
-      this.procInstId = r.procInstId
-      this.modalLsVisible = true
+      this.procInstId = r.procInstId;
+      this.modalLsVisible = true;
 
       this.lcModa.disabled = true
       this.lcModa.title = this.$t('查看流程业务信息：') + r.processName
@@ -244,29 +229,30 @@ export default {
       this.lcModa.isNew = false
       this.lcModa.isTask = true
       this.lcModa.visible = true
+
     },
     remove(v) {
-      this.postFormAction(this.url.deleteHistoricTask + v.id).then(res => {
+      this.postFormAction(this.url.deleteHistoricTask+v.id).then(res => {
         if (res.success) {
-          this.$message.success('操作成功')
-          this.getDataList()
-        } else {
-          this.$message.error(res.message)
+          this.$message.success("操作成功");
+          this.getDataList();
+        }else {
+          this.$message.error(res.message);
         }
-      })
+      });
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
+      this.ipagination = pagination;
       // this.loadData();
-    }
+    },
   },
   watch: {
   }
-}
+};
 </script>

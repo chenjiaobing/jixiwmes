@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     switchFullscreen
     :footer="null"
@@ -37,8 +37,8 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -48,10 +48,10 @@
         </a-row>
       </a-form>
     </div>
-    <div class="ant-alert1 ant-alert-info1">
-      <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{ table1.selectedRowKeys.length }}</a>{{ $t('项') }}
-      <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
-    </div>
+      <div class="ant-alert1 ant-alert-info1">
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}} <a style="font-weight: 600">{{ table1.selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
+      </div>
     <a-card :bordered="false" class="ant-card1">
       <a-row :gutter="24">
         <!-- 这里是左侧节点 -->
@@ -95,11 +95,11 @@
       </a-row>
     </a-card>
     <a-row class="btns">
-      <a-button type="primary" @click="handleOk(1,'品质原因')" :class="status == 1 ? 'orange' : 'blue'">{{ $t('品质原因') }}</a-button>
-      <a-button type="primary" @click="handleOk(2,'供应商原因')" :class="status == 2 ? 'orange' : 'blue'">{{ $t('供应商原因') }}</a-button>
-      <a-button type="primary" @click="handleOk(3,'设变原因')" :class="status == 3 ? 'orange' : 'blue'">{{ $t('设变原因') }}</a-button>
-      <a-button type="primary" @click="handleOk(4,'其他原因')" :class="status == 4 ? 'orange' : 'blue'">{{ $t('其他原因') }}</a-button>
-      <a-button type="primary" @click="handleOk(5,'质押冻结')" :class="status == 5 ? 'orange' : 'blue'">{{ $t('质押冻结') }}</a-button>
+      <a-button type="primary" @click="handleOk(1,'品质原因')"  :class="status == 1 ? 'orange' : 'blue'">{{$t('品质原因')}}</a-button>
+      <a-button type="primary" @click="handleOk(2,'供应商原因')" :class="status == 2 ? 'orange' : 'blue'">{{$t('供应商原因')}}</a-button>
+      <a-button type="primary" @click="handleOk(3,'设变原因')" :class="status == 3 ? 'orange' : 'blue'">{{$t('设变原因')}}</a-button>
+      <a-button type="primary" @click="handleOk(4,'其他原因')" :class="status == 4 ? 'orange' : 'blue'">{{$t('其他原因')}}</a-button>
+      <a-button type="primary" @click="handleOk(5,'质押冻结')" :class="status == 5 ? 'orange' : 'blue'">{{$t('质押冻结')}}</a-button>
     </a-row>
   </j-modal>
 </template>
@@ -109,52 +109,50 @@
 import pick from 'lodash.pick'
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-import { getAction, postAction } from '@/api/manage'
+import { getAction,postAction } from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModallwpda',
+  name: "ReconciledRecordModallwpda",
   components: {
     JDate,
     JeecgListMixin
   },
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '操作',
-      width: 1080,
+      title:"操作",
+      width:1080,
       visible: false,
       model: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
       validatorRules: {},
       // 左侧表的配置信息
       table1: {
-        queryParam: {},
+        queryParam:{},
         loading: false,
-        pagination: {
-current: 1,
+        pagination: {current: 1,
           pageSize: 10,
           pageSizeOptions: ['10', '50', '100'],
           showTotal: (total, range) => {
-            return range[0] + '-' + range[1] + ' 共' + total + '条'
+            return range[0] + "-" + range[1] + " 共" + total + "条"
           },
           showQuickJumper: true,
           showSizeChanger: true,
-          total: 0
-},
+          total: 0},
         // 最后选中的行
         lastRow: null,
         selectedRows: [],
@@ -162,140 +160,138 @@ current: 1,
         selectedRowKeys: [],
         columns: [
           {
-            title: this.$t('供应商代码'),
-            align: 'center',
+            title:this.$t('供应商代码'),
+            align:"center",
             // dataIndex: 'supplyNo',
             dataIndex: 'suplyCode',
-            width: 100
+            width:100
           },
           {
-            title: this.$t('供应商名称'),
-            align: 'center',
+            title:this.$t('供应商名称'),
+            align:"center",
             dataIndex: 'suplyName',
-            width: 100,
-            ellipsis: true
+            width:100,
+            ellipsis: true,
           },
           {
-            title: this.$t('物料件号'),
-            align: 'center',
+            title:this.$t('物料件号'),
+            align:"center",
             dataIndex: 'goodsNo',
-            width: 100,
-            ellipsis: true
+            width:100,
+            ellipsis: true,
           },
           {
-            title: this.$t('物料名称'),
-            align: 'center',
+            title:this.$t('物料名称'),
+            align:"center",
             dataIndex: 'goodsName',
-            width: 100,
-            ellipsis: true
+            width:100,
+            ellipsis: true,
           },
           {
-            title: this.$t('单位'),
-            align: 'center',
+            title:this.$t('单位'),
+            align:"center",
             dataIndex: 'unit',
             ellipsis: true,
-            width: 100
-          }
-        ]
+            width:100
+          },
+        ],
       },
       // 右侧表的配置信息
       table2: {
         loading: false,
-        pagination: {
-current: 1,
+        pagination: {current: 1,
           pageSize: 10,
           pageSizeOptions: ['10', '50', '100'],
           showTotal: (total, range) => {
-            return range[0] + '-' + range[1] + ' 共' + total + '条'
+            return range[0] + "-" + range[1] + " 共" + total + "条"
           },
           showQuickJumper: true,
           showSizeChanger: true,
-          total: 0
-},
+          total: 0},
         selectedRows: [],
         dataSource: [],
         selectedRowKeys: [],
         columns: [
            {
-            title: this.$t('库位编码'),
-            align: 'center',
+            title:this.$t('库位编码'),
+            align:"center",
             dataIndex: 'storageCode'
           },
           {
-            title: this.$t('载具码'),
-            align: 'center',
-            dataIndex: 'stackNo'
+            title:this.$t('载具码'),
+            align:"center",
+            dataIndex: 'stackNo',
           },
           {
-            title: this.$t('库存数量'),
-            align: 'center',
+            title:this.$t('库存数量'),
+            align:"center",
             dataIndex: 'stockNum'
           },
           {
-            title: this.$t('生产日期'),
-            align: 'center',
+            title:this.$t('生产日期'),
+            align:"center",
             dataIndex: 'imBatchNo'
-          }
-        ]
+          },
+        ],
       },
       url: {
         // getBaseGoodsSupplyList: "/base/baseGoods/baseGoodsSupplyList",
-        getBaseGoodsSupplyList: '/busi/busiStock/getgoodsBystock',
-        getStockListPage: '/busi/busiStock/getStockListPage'
+        getBaseGoodsSupplyList: "/busi/busiStock/getgoodsBystock",
+        getStockListPage: "/busi/busiStock/getStockListPage"
       },
-      isPenalty: '否',
+      isPenalty:"否",
       useList: [],
       useInfo: {},
       customerId: '',
       useNo: '',
-      selectedMainId: '',
-      paramRepayDate: '',
-      status: 0
+      selectedMainId:'',
+      paramRepayDate:'',
+      status:0
     }
   },
   created () {
   },
   methods: {
     add () {
-      this.edit({})
+      this.edit({});
     },
     edit () {
-      this.visible = true
-      this.getBaseGoodsSupplyList()
+      this.visible = true;
+      this.getBaseGoodsSupplyList();
     },
-    searchReset() {
-      Object.keys(this.table1.queryParam).forEach(key => {
-        this.table1.queryParam[key] = ''
+    searchReset(){
+      Object.keys(this.table1.queryParam).forEach(key=>{
+        this.table1.queryParam[key]=""
       })
-      this.getBaseGoodsSupplyList()
+      this.getBaseGoodsSupplyList();
     },
-    searchQuery() {
-      this.getBaseGoodsSupplyList()
+    searchQuery(){
+      this.getBaseGoodsSupplyList();
     },
     close () {
       this.table1.queryParam = {}
       this.paramRepayDate = ''
-      this.$emit('close')
-      this.visible = false
+      this.$emit('close');
+      this.visible = false;
       this.clearList()
     },
-    handleOk (tag, type) {
-      const that = this
-      if (!that.table1.selectionRows || that.table1.selectionRows.length == 0) {
-        that.$message.error('请选中一条物料')
+    handleOk (tag,type) {
+      let that = this
+      if(!that.table1.selectionRows || that.table1.selectionRows.length == 0){
+        that.$message.error("请选中一条物料")
         return
       }
 
       let confirmTitle = ''
-      const goodsSupply = that.table1.selectionRows[0]
-      const param = {
+      let goodsSupply = that.table1.selectionRows[0]
+      let param = {
         goodsNo: goodsSupply.goodsNo,
         suplyCode: goodsSupply.supplyGoodsNo,
         freezeType: type
       }
-      if (!that.table2.selectionRows || that.table2.selectionRows.length == 0) {
+      if(!that.table2.selectionRows || that.table2.selectionRows.length == 0){
         confirmTitle = '确认冻结全部库存？'
-      } else {
+      }else{
         confirmTitle = '确认冻结选中库存？'
         param.stocks = that.table2.selectionRows
       }
@@ -305,53 +301,53 @@ current: 1,
         title: '提示',
         content: confirmTitle,
         onOk() {
-            postAction('/busi/busiStockFreeze/addStockFreezelw', param).then(res => {
-              if (res.success) {
+            postAction('/busi/busiStockFreeze/addStockFreezelw',param).then(res => {
+              if(res.success){
                 that.status = 0
                 that.$message.success(res.message)
                 that.close()
-              } else {
-                that.$message.error(res.message)
+              }else{
+                that.$message.error(res.message);
               }
             })
         },
         onCancel() {
-        }
-      })
+        },
+      });
     },
     handleCancel () {
       this.close()
     },
-    popupCallback(row) {
-      this.form.setFieldsValue(pick(row, 'createBy', 'createTime', 'updateBy', 'updateTime', 'recordId', 'registerId', 'lendId', 'periodNum', 'repayDate', 'repayCapitalMoney', 'repayInterestMoney', 'overdueInterestMoney'))
+    popupCallback(row){
+      this.form.setFieldsValue(pick(row,'createBy','createTime','updateBy','updateTime','recordId','registerId','lendId','periodNum','repayDate','repayCapitalMoney','repayInterestMoney','overdueInterestMoney'))
     },
-    clearList() {
-      this.table1.dataSource = []
-      this.table1.selectedRowKeys = []
-      this.table1.pagination.current = 1
-      this.table2.dataSource = []
-      this.table2.selectedRowKeys = []
-      this.table2.pagination.current = 1
+    clearList(){
+      this.table1.dataSource=[];
+      this.table1.selectedRowKeys=[];
+      this.table1.pagination.current = 1;
+      this.table2.dataSource=[];
+      this.table2.selectedRowKeys=[];
+      this.table2.pagination.current = 1;
     },
     handleChangeTable1(event) {
       // 重新赋值
       this.table1.pagination.current = event.current
       this.table1.pagination.pageSize = event.pageSize
       // 查询数据
-      this.getBaseGoodsSupplyList()
+      this.getBaseGoodsSupplyList();
     },
     handleChangeTable2(event) {
       // 重新赋值
       this.table2.pagination.current = event.current
       this.table2.pagination.pageSize = event.pageSize
       // 查询数据
-      this.getBaseGoodsStockList()
+      this.getBaseGoodsStockList();
     },
-    clickThenSelect(record, index) {
+    clickThenSelect(record,index) {
       return {
         on: {
           click: () => {
-            const data = []
+            let data = [];
             data.push(index)
             this.onSelectChange(data, [record])
           }
@@ -364,10 +360,10 @@ current: 1,
           click: () => {
             // let data = [];
             // data.push(record.id)
-            if (this.table2.selectedRowKeys.indexOf(record.id) == -1) {
+            if(this.table2.selectedRowKeys.indexOf(record.id) == -1){
               this.table2.selectedRowKeys.push(record.id)
               this.table2.selectionRows.push(record)
-            } else {
+            }else{
                this.table2.selectedRowKeys = this.table2.selectedRowKeys.filter(item => {
                  return item != record.id
                })
@@ -381,81 +377,81 @@ current: 1,
       }
     },
     onClearSelected() {
-      this.table1.selectedRowKeys = []
-      this.table1.selectionRows = []
-      this.selectedMainId = ''
+      this.table1.selectedRowKeys = [];
+      this.table1.selectionRows = [];
+      this.selectedMainId='';
     },
     onClearSelected2() {
-      this.table2.selectedRowKeys = []
-      this.table2.selectionRows = []
+      this.table2.selectedRowKeys = [];
+      this.table2.selectionRows = [];
     },
     onSelectChange(selectedRowKeys, selectionRows) {
-      this.selectedMainId = selectedRowKeys[0]
-      this.table1.selectedRowKeys = selectedRowKeys
-      this.table1.selectionRows = selectionRows
+      this.selectedMainId=selectedRowKeys[0];
+      this.table1.selectedRowKeys = selectedRowKeys;
+      this.table1.selectionRows = selectionRows;
       // console.log(this.table1.selectionRows,this.table1.selectedRowKeys,'我是选中得数据')
       this.getBaseGoodsStockList()
     },
     onSelectChange2(selectedRowKeys, selectionRows) {
-      this.table2.selectedRowKeys = selectedRowKeys
-      this.table2.selectionRows = selectionRows
+      this.table2.selectedRowKeys = selectedRowKeys;
+      this.table2.selectionRows = selectionRows;
     },
     getQueryParams() {
-      const param = Object.assign({}, this.table1.queryParam, this.isorter)
-      param.pageNo = this.table1.pagination.current
-      param.pageSize = this.table1.pagination.pageSize
-      return param
+      let param = Object.assign({}, this.table1.queryParam, this.isorter);
+      param.pageNo = this.table1.pagination.current;
+      param.pageSize = this.table1.pagination.pageSize;
+      return param;
     },
     getQueryParams2() {
-      const param = Object.assign({}, this.table2.queryParam, this.isorter)
-      param.pageNo = this.table2.pagination.current
-      param.pageSize = this.table2.pagination.pageSize
-      return param
+      let param = Object.assign({}, this.table2.queryParam, this.isorter);
+      param.pageNo = this.table2.pagination.current;
+      param.pageSize = this.table2.pagination.pageSize;
+      return param;
     },
     getBaseGoodsSupplyList(arg) {
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.table1.pagination.current = 1
+        this.table1.pagination.current = 1;
       }
       this.onClearSelected()
-      const params = this.getQueryParams()// 查询条件
+      let params = this.getQueryParams();//查询条件
 
-      this.table1.loading = true
+      this.table1.loading = true;
       getAction(this.url.getBaseGoodsSupplyList, params).then((res) => {
         if (res.success) {
-          this.table1.dataSource = res.result.records
-          this.table1.pagination.total = res.result.total
+          this.table1.dataSource = res.result.records;
+          this.table1.pagination.total = res.result.total;
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.table1.loading = false
+        this.table1.loading = false;
       })
     },
     getBaseGoodsStockList(arg) {
-      const param = this.table1.selectionRows[0]
-      // 加载数据 若传入参数1则加载第一页的内容
+      let param = this.table1.selectionRows[0]
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.table2.pagination.current = 1
+        this.table2.pagination.current = 1;
       }
       this.onClearSelected2()
-      const params = this.getQueryParams2()// 查询条件
+      let params = this.getQueryParams2();//查询条件
       params.goodsNo = param.goodsNo
       params.suplyCode = param.supplyNo
-      this.table2.loading = true
+      this.table2.loading = true;
       getAction(this.url.getStockListPage, params).then((res) => {
         if (res.success) {
-          this.table2.dataSource = res.result.records
-          let i = 0
+          this.table2.dataSource = res.result.records;
+          let i = 0;
           this.table2.dataSource.forEach(item => {
             item.id = i++
           })
-          this.table2.pagination.total = res.result.total
+          this.table2.pagination.total = res.result.total;
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.table2.loading = false
+        this.table2.loading = false;
       })
     }
   }

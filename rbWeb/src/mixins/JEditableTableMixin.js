@@ -30,7 +30,7 @@ export const JEditableTableMixin = {
       if (!(this.refKeys instanceof Array)) {
         throw this.throwNotArray('refKeys')
       }
-      const values = this.refKeys.map(key => getRefPromise(this, key))
+      let values = this.refKeys.map(key => getRefPromise(this, key))
       return Promise.all(values)
     },
 
@@ -48,9 +48,9 @@ export const JEditableTableMixin = {
 
     /** 当点击新增按钮时调用此方法 */
     add() {
-      // update-begin-author:lvdandan date:20201113 for:LOWCOD-1049 JEditaTable,子表默认添加一条数据，addDefaultRowNum设置无效 #1930
+      //update-begin-author:lvdandan date:20201113 for:LOWCOD-1049 JEditaTable,子表默认添加一条数据，addDefaultRowNum设置无效 #1930
       return new Promise((resolve) => {
-        resolve()
+        resolve();
       }).then(() => {
         // 默认新增空数据
         let rowNum = this.addDefaultRowNum
@@ -64,7 +64,7 @@ export const JEditableTableMixin = {
         if (typeof this.addAfter === 'function') this.addAfter(this.model)
         this.edit({})
       })
-      // update-end-author:lvdandan date:20201113 for:LOWCOD-1049 JEditaTable,子表默认添加一条数据，addDefaultRowNum设置无效 #1930
+      //update-end-author:lvdandan date:20201113 for:LOWCOD-1049 JEditaTable,子表默认添加一条数据，addDefaultRowNum设置无效 #1930
     },
     /** 当点击了编辑（修改）按钮时调用此方法 */
     edit(record) {
@@ -88,7 +88,7 @@ export const JEditableTableMixin = {
     requestSubTableData(url, params, tab, success) {
       tab.loading = true
       getAction(url, params).then(res => {
-        const { result } = res
+        let { result } = res
         let dataSource = []
         if (result) {
           if (Array.isArray(result)) {
@@ -105,7 +105,7 @@ export const JEditableTableMixin = {
     },
     /** 发起请求，自动判断是执行新增还是修改操作 */
     request(formData) {
-      let url = this.url.add; let method = 'post'
+      let url = this.url.add, method = 'post'
       if (this.model.id) {
         url = this.url.edit
         method = 'put'
@@ -147,7 +147,7 @@ export const JEditableTableMixin = {
         if (typeof this.classifyIntoFormData !== 'function') {
           throw this.throwNotFunction('classifyIntoFormData')
         }
-        const formData = this.classifyIntoFormData(allValues)
+        let formData = this.classifyIntoFormData(allValues)
         // 发起请求
         return this.request(formData)
       }).catch(e => {

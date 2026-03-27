@@ -17,22 +17,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -49,7 +49,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -58,52 +58,52 @@
         disableMixinCreated: true,
         loading: false,
         dataSource: [],
-        mainId: '',
+        mainId:'',
         columns: [
           {
             title: this.$t('箱号'),
             align: 'center',
-            dataIndex: 'boxNo'
+            dataIndex: 'boxNo',
           },
           {
             title: this.$t('箱数量'),
             align: 'center',
-            dataIndex: 'boxNum'
+            dataIndex: 'boxNum',
           },
           {
             title: this.$t('托盘号'),
             align: 'center',
-            dataIndex: 'stackNo'
+            dataIndex: 'stackNo',
           },
           {
             title: this.$t('托盘数量'),
             align: 'center',
-            dataIndex: 'stackNum'
+            dataIndex: 'stackNum',
           },
           {
             title: this.$t('关联单号'),
             align: 'center',
-            dataIndex: 'linkNo'
+            dataIndex: 'linkNo',
           },
           {
             title: this.$t('关联类型'),
             align: 'center',
-            dataIndex: 'linkType'
+            dataIndex: 'linkType',
           },
           {
             title: this.$t('关联行项目号'),
             align: 'center',
-            dataIndex: 'lineLinkItemNo'
+            dataIndex: 'lineLinkItemNo',
           },
           {
             title: this.$t('imInfoId'),
             align: 'center',
-            dataIndex: 'imInfoId'
-          }
+            dataIndex: 'imInfoId',
+          },
         ],
         url: {
-          list: '/busi/busiIm/queryBusiImBoxByMainId2'
-        }
+          list: '/busi/busiIm/queryBusiImBoxByMainId2',
+        },
       }
     },
     watch: {
@@ -112,42 +112,43 @@
         handler() {
           if (this.record != null) {
             this.mainId = this.record.id
-            this.loadData(1, this.record)
+            this.loadData(1,this.record)
           }
         }
       }
     },
     methods: {
 
-     loadData(arg, record) {
-      if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+      
+     loadData(arg,record) {
+      if(!this.url.list){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.id = this.mainId
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
         }
         this.loading = false
       })
-     }
-    }
+     },
+    },
   }
 </script>
 

@@ -16,22 +16,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -48,7 +48,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -61,102 +61,102 @@
           {
             title: this.$t('出库单号'),
             align: 'center',
-            dataIndex: 'omNo'
+            dataIndex: 'omNo',
           },
           {
             title: this.$t('是否已生成发料'),
             align: 'center',
-            dataIndex: 'isGenerate_dictText'
+            dataIndex: 'isGenerate_dictText',
           },
           {
             title: this.$t('物料件号'),
             align: 'center',
-            dataIndex: 'goodsNo'
+            dataIndex: 'goodsNo',
           },
           {
             title: this.$t('物料名称'),
             align: 'center',
-            dataIndex: 'goodsName'
+            dataIndex: 'goodsName',
           },
           {
             title: this.$t('计划数量'),
             align: 'center',
-            dataIndex: 'planNum'
+            dataIndex: 'planNum',
           },
           {
             title: this.$t('已生成数量'),
             align: 'center',
-            dataIndex: 'genNum'
+            dataIndex: 'genNum',
           },
           {
             title: this.$t('供应商代码'),
             align: 'center',
-            dataIndex: 'suplyCode'
+            dataIndex: 'suplyCode',
           },
           {
             title: this.$t('供应商名称'),
             align: 'center',
-            dataIndex: 'suplyName'
+            dataIndex: 'suplyName',
           },
           {
             title: this.$t('生产日期'),
             align: 'center',
-            dataIndex: 'batchNo'
+            dataIndex: 'batchNo',
           },
           {
             title: this.$t('单位'),
             align: 'center',
-            dataIndex: 'unit'
+            dataIndex: 'unit',
           },
           {
             title: this.$t('完成数量'),
             align: 'center',
-            dataIndex: 'completeNum'
+            dataIndex: 'completeNum',
           },
           {
             title: this.$t('状态'),
             align: 'center',
-            dataIndex: 'status'
+            dataIndex: 'status',
           },
           {
             title: this.$t('行项目号'),
             align: 'center',
-            dataIndex: 'lineItemNo'
+            dataIndex: 'lineItemNo',
           },
           {
             title: this.$t('库存唯一编号'),
             align: 'center',
-            dataIndex: 'uniqueNo'
+            dataIndex: 'uniqueNo',
           },
           {
             title: this.$t('关联单号'),
             align: 'center',
-            dataIndex: 'linkNo'
+            dataIndex: 'linkNo',
           },
           {
             title: this.$t('binv'),
             align: 'center',
-            dataIndex: 'binv'
+            dataIndex: 'binv',
           },
           {
             title: this.$t('物料类型'),
             align: 'center',
-            dataIndex: 'imGoodsType_dictText'
+            dataIndex: 'imGoodsType_dictText',
           },
           {
             title: this.$t('备注'),
             align: 'center',
-            dataIndex: 'remark'
+            dataIndex: 'remark',
           },
           {
             title: this.$t('预留项目'),
             align: 'center',
-            dataIndex: 'attr2'
-          }
+            dataIndex: 'attr2',
+          },
         ],
         url: {
-          listByMainId: '/busi/busiOm/queryBusiOmInfoByMainId'
-        }
+          listByMainId: '/busi/busiOm/queryBusiOmInfoByMainId',
+        },
       }
     },
     watch: {
@@ -183,9 +183,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

@@ -7,84 +7,84 @@
 <script>
 import { getAction } from '@api/manage'
 export default {
-  name: 'TodayProduction',
-  props: {
-    centerCode: {
-      type: String,
-      default: ''
+  name: "TodayProduction",
+  props:{
+    centerCode:{
+      type:String,
+      default:''
     }
   },
-  watch: {
-    centerCode: {
-      immediate: true,
-      handler(newVal) {
+  watch:{
+    centerCode:{
+      immediate:true,
+      handler(newVal){
         this.getList()
       }
-    }
+    },
   },
-  data() {
+  data(){
     return {
-      myChart: null,
-      id: '1442754260896325634',
-      reportData: {},
-      total: 0,
-      percent: 0,
-      color: ['#3985C7', '#BABBBD']
+      myChart:null,
+      id:'1442754260896325634',
+      reportData:{},
+      total:0,
+      percent:0,
+      color:['#3985C7','#BABBBD'],
     }
   },
-  methods: {
-    getList() {
-      getAction('/onl_cgreport_head/onlCgreportHead/queryListByParam', { id: this.id, par: this.centerCode }).then(res => {
-        if (res.success) {
+  methods:{
+    getList(){
+      getAction('/onl_cgreport_head/onlCgreportHead/queryListByParam',{id:this.id,par:this.centerCode}).then(res=>{
+        if (res.success){
           this.total = res.result[0].production_quantity
-          const a = res.result[0].complete_quantity
-          const b = res.result[0].uncomplete_quantity
-          const c = res.result[0].complete_quantity + res.result[0].uncomplete_quantity
+          let a = res.result[0].complete_quantity
+          let b = res.result[0].uncomplete_quantity
+          let c = res.result[0].complete_quantity + res.result[0].uncomplete_quantity
 
           this.percent = (a / c * 100).toFixed(2)
           this.reportData = [
             {
               name: '已完成',
               value: a,
-              itemStyle: {
-                color: '#3985C7'
+              itemStyle:{
+                color:'#3985C7'
               }
             },
             {
               name: '未完成',
               value: b,
-              itemStyle: {
-                color: '#BABBBD'
+              itemStyle:{
+                color:'#BABBBD'
               }
             }
           ]
           this.initEchart()
-        } else {
+        }else{
           this.$message.error(this.title + ':' + res.message)
         }
       })
     },
-    initEchart() {
+    initEchart(){
       this.myChart = this.$echarts.init(document.getElementById('todayProductChart'))
       this.setOption()
     },
-    setOption() {
-      const that = this
-      const option = {
-        title: {
-          text: this.total,
-          subtext: '任务总量',
-          textStyle: {
-            color: '#3985C7',
+    setOption(){
+      let that = this
+      let option = {
+        title:{
+          text:this.total,
+          subtext:'任务总量',
+          textStyle:{
+            color:'#3985C7',
             fontSize: 26
           },
-          subtextStyle: {
-            color: '#3985C7'
+          subtextStyle:{
+            color:'#3985C7'
           },
-          itemGap: 0,
-          top: 'center',
-          left: '34%',
-          textAlign: 'center'
+          itemGap:0,
+          top:'center',
+          left:'34%',
+          textAlign :'center'
         },
         tooltip: {
           trigger: 'item'
@@ -96,12 +96,12 @@ export default {
           itemGap: 50,
           formatter: function(name) {
             let num = 0
-            that.reportData.forEach(item => {
-              if (item.name === name) {
+            that.reportData.forEach(item=>{
+              if (item.name === name){
                 num = item.value
               }
             })
-            return name + ' ' + num
+            return name + ' ' + num;
           }
         },
         series: [
@@ -134,8 +134,8 @@ export default {
           }
         ]
       }
-      this.myChart.setOption(option)
-    }
+      this.myChart.setOption(option);
+    },
   }
 }
 </script>

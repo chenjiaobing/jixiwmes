@@ -23,10 +23,7 @@
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
+              <a-button type="primary" @click="searchReset" icon="reload"
                 style="margin-left: 8px">{{ $t('重置') }}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开') }}
@@ -43,19 +40,12 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('print_temp')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -69,45 +59,25 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{
-          selectedRowKeys.length }}</a>{{ $t('项') }}
+    selectedRowKeys.length }}</a>{{ $t('项') }}
         <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="PrintTempList"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        class="j-table-force-nowrap"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-        @change="handleTableChange">
+      <e-table headingCode="PrintTempList" ref="table" size="middle" bordered rowKey="id" class="j-table-force-nowrap"
+        :columns="columns" :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" @change="handleTableChange">
 
         <template slot="htmlSlot" slot-scope="text">
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt=""
+          <img v-else :src="getImgView(text)" height="25px" alt=""
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
             {{ $t('下载') }}
           </a-button>
         </template>
@@ -150,12 +120,12 @@ import PrintNotice from '@/components/PrintConfiguration/PrintNotice.vue'
 import '@/assets/less/TableExpand.less'
 
 export default {
-  name: 'PrintTempList',
+  name: "PrintTempList",
   mixins: [JeecgListMixin],
   components: {
     PrintTempModal,
     PrintLable,
-    PrintNotice
+    PrintNotice,
   },
   data() {
     return {
@@ -167,39 +137,39 @@ export default {
           dataIndex: '',
           key: 'rowIndex',
           width: 60,
-          align: 'center',
+          align: "center",
           customRender: function (t, r, index) {
-            return parseInt(index) + 1
+            return parseInt(index) + 1;
           }
         },
         {
           title: this.$t('模板编号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'tempNo'
         },
         {
           title: this.$t('模板名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'tempName'
         },
         {
           title: this.$t('模板类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'tempType'
         },
         {
           title: this.$t('前端或后台'),
-          align: 'center',
+          align: "center",
           dataIndex: 'serverClient'
         },
         {
           title: this.$t('模板附件'),
-          align: 'center',
+          align: "center",
           dataIndex: 'tempAtta'
         },
         {
           title: this.$t('主表SQL'),
-          align: 'center',
+          align: "center",
           dataIndex: 'dataApi',
           customCell: () => {
             return {
@@ -208,19 +178,19 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('模板数据'),
-          align: 'center',
+          align: "center",
           dataIndex: 'tempData',
           customCell: () => {
             return {
@@ -229,19 +199,19 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('子表SQL'),
-          align: 'center',
+          align: "center",
           dataIndex: 'dataApiDetails',
           customCell: () => {
             return {
@@ -250,98 +220,98 @@ export default {
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
-                cursor: 'pointer'
-              }
+                cursor: 'pointer',
+              },
             }
           },
           customRender: (text, record) => (
             <a-tooltip placement="topLeft" title={text}>
               {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
             </a-tooltip>
-          )
+          ),
         },
         {
           title: this.$t('主表参数1'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param1'
         },
         {
           title: this.$t('主表参数2'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param2'
         },
         {
           title: this.$t('主表参数3'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param3'
         },
         {
           title: this.$t('主表参数4'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param4'
         },
         {
           title: this.$t('主表参数5'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param5'
         },
         {
           title: this.$t('子表参数6'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param6'
         },
         {
           title: this.$t('子表参数7'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param7'
         },
         {
           title: this.$t('子表参数8'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param8'
         },
         {
           title: this.$t('子表参数9'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param9'
         },
         {
           title: this.$t('子表参数10'),
-          align: 'center',
+          align: "center",
           dataIndex: 'param10'
         },
         {
           title: this.$t('末尾SQL'),
-          align: 'center',
+          align: "center",
           dataIndex: 'endsql'
         },
         {
           title: this.$t('操作'),
           dataIndex: 'action',
-          align: 'center',
-          fixed: 'right',
+          align: "center",
+          fixed: "right",
 
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         }
       ],
       url: {
-        list: '/print/printTemp/list',
-        delete: '/print/printTemp/delete',
-        deleteBatch: '/print/printTemp/deleteBatch',
-        exportXlsUrl: '/print/printTemp/exportXls',
-        importExcelUrl: 'print/printTemp/importExcel'
+        list: "/print/printTemp/list",
+        delete: "/print/printTemp/delete",
+        deleteBatch: "/print/printTemp/deleteBatch",
+        exportXlsUrl: "/print/printTemp/exportXls",
+        importExcelUrl: "print/printTemp/importExcel",
 
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
     }
   },
   methods: {
@@ -356,7 +326,7 @@ export default {
     initDictConfig() {
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = [];
       fieldList.push({ type: 'string', value: 'tempNo', text: '模板编号', dictCode: '' })
       fieldList.push({ type: 'Text', value: 'tempName', text: '模板名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'tempType', text: '模板类型', dictCode: '' })

@@ -1,12 +1,12 @@
 <template>
-  <a-card :bordered="false">
+  <a-card :bordered='false'>
     <!-- 查询区域 -->
-    <div class="table-page-search-wrapper">
-      <a-form layout="inline" @keyup.enter.native="searchQuery">
-        <a-row :gutter="24">
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="单号">
-              <a-input placeholder="请输入单号" v-model="queryParam.ordercode"></a-input>
+    <div class='table-page-search-wrapper'>
+      <a-form layout='inline' @keyup.enter.native='searchQuery'>
+        <a-row :gutter='24'>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <a-form-item label='单号'>
+              <a-input placeholder='请输入单号' v-model='queryParam.ordercode'></a-input>
             </a-form-item>
           </a-col>
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -19,14 +19,14 @@
                 <a-input placeholder="请输入采购组织" v-model="queryParam.ekorg"></a-input>
               </a-form-item>
             </a-col> -->
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="供应商代码">
-              <a-input placeholder="请输入供应商代码" v-model="queryParam.lifnr"></a-input>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <a-form-item label='供应商代码'>
+              <a-input placeholder='请输入供应商代码' v-model='queryParam.lifnr'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="库存地点">
-              <a-input placeholder="请输入库存地点" v-model="queryParam.lgort"></a-input>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <a-form-item label='库存地点'>
+              <a-input placeholder='请输入库存地点' v-model='queryParam.lgort'></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -37,10 +37,10 @@
               </a-select>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">查询</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">重置</a-button>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <span style='float: left;overflow: hidden;' class='table-page-search-submitButtons'>
+              <a-button type='primary' @click='searchQuery' icon='search'>查询</a-button>
+              <a-button type='primary' @click='searchReset' icon='reload' style='margin-left: 8px'>重置</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? '收起' : '展开' }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -53,7 +53,7 @@
     <!-- 查询区域-END -->
 
     <!-- 操作按钮区域 -->
-    <div class="table-operator">
+    <div class='table-operator'>
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button> -->
       <!-- <a-button type="primary" icon="download" @click="handleExportXls('单据表')">导出</a-button>
       <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
@@ -65,80 +65,80 @@
 
     <!-- table区域-begin -->
     <div>
-      <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> 已选择 <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>项
-        <a style="margin-left: 24px" @click="onClearSelected">清空</a>
+      <div class='ant-alert ant-alert-info' style='margin-bottom: 16px;'>
+        <i class='anticon anticon-info-circle ant-alert-icon'></i> 已选择 <a style='font-weight: 600'>{{ selectedRowKeys.length }}</a>项
+        <a style='margin-left: 24px' @click='onClearSelected'>清空</a>
       </div>
 
       <a-table
-        ref="table"
-        size="middle"
+        ref='table'
+        size='middle'
         bordered
-        rowKey="id"
-        class="j-table-force-nowrap"
-        :scroll="{x:true}"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
+        rowKey='id'
+        class='j-table-force-nowrap'
+        :scroll='{x:true}'
+        :columns='columns'
+        :dataSource='dataSource'
+        :pagination='ipagination'
+        :loading='loading'
         :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange, type:'radio'}"
-        :customRow="clickThenSelect"
-        @change="handleTableChange">
+        :customRow='clickThenSelect'
+        @change='handleTableChange'>
 
-        <template slot="htmlSlot" slot-scope="text">
-          <div v-html="text"></div>
+        <template slot='htmlSlot' slot-scope='text'>
+          <div v-html='text'></div>
         </template>
-        <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">无图片</span>
-          <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;" />
+        <template slot='imgSlot' slot-scope='text'>
+          <span v-if='!text' style='font-size: 12px;font-style: italic;'>无图片</span>
+          <img v-else :src='getImgView(text)' height='25px' alt='' style='max-width:80px;font-size: 12px;font-style: italic;' />
         </template>
-        <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">无文件</span>
+        <template slot='fileSlot' slot-scope='text'>
+          <span v-if='!text' style='font-size: 12px;font-style: italic;'>无文件</span>
           <a-button
             v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+            :ghost='true'
+            type='primary'
+            icon='download'
+            size='small'
+            @click='downloadFile(text)'>
             下载
           </a-button>
         </template>
 
-        <span slot="action" slot-scope="text, record">
+        <span slot='action' slot-scope='text, record'>
           <a-popconfirm :title="$t('确定编辑?')" v-has="'admin:busiEdit'" @confirm="() => handleDetail(record)">
-            <a>{{ $t('编辑') }}</a>
+            <a>{{$t('编辑')}}</a>
           </a-popconfirm>
-          <!--          <a @click="handleDetail(record)" v-has="'admin:busiEdit'">编辑</a>-->
+<!--          <a @click="handleDetail(record)" v-has="'admin:busiEdit'">编辑</a>-->
           <a-divider type="vertical" />
-          <a-dropdown>
-            <a class="ant-dropdown-link">打印<a-icon type="down" />
-            </a>
-            <a-menu slot="overlay">
-              <a-menu-item>
-                <!--                    <a @click="printOm(record,'sjd')">{{ $t('送检单') }} </a>-->
-                <a @click="printDh(record)">{{ $t('送检单') }} </a>
-              </a-menu-item>
-              <a-menu-item v-has="'admin:ckPrCko1'">
-                <!--                    <a @click="printOm(record,'sjd')">{{ $t('送检单') }} </a>-->
-                <a @click="printDh2(record)">{{ $t('采购产品送检单') }} </a>
-              </a-menu-item>
-            </a-menu>
-          </a-dropdown>
-          <a-divider type="vertical" />
-          <a @click="distribute(record)" v-show="record.statusorder == '已获取'">下发</a>
-        </span>
+           <a-dropdown>
+                <a class='ant-dropdown-link'>打印<a-icon type='down' />
+                </a>
+                <a-menu slot='overlay'>
+                  <a-menu-item>
+<!--                    <a @click="printOm(record,'sjd')">{{ $t('送检单') }} </a>-->
+                    <a @click="printDh(record)">{{ $t('送检单') }} </a>
+                  </a-menu-item>
+                  <a-menu-item v-has="'admin:ckPrCko1'">
+<!--                    <a @click="printOm(record,'sjd')">{{ $t('送检单') }} </a>-->
+                    <a @click="printDh2(record)">{{ $t('采购产品送检单') }} </a>
+                  </a-menu-item>
+                </a-menu>
+              </a-dropdown>
+          <a-divider type='vertical' />
+          <a @click='distribute(record)' v-show="record.statusorder == '已获取'">下发</a>
+      </span>
 
       </a-table>
     </div>
 
-    <a-tabs defaultActiveKey="1">
-      <a-tab-pane tab="单据明细" key="1">
-        <FhLwDocumentItemList :mainId="selectedMainId" />
+    <a-tabs defaultActiveKey='1'>
+      <a-tab-pane tab='单据明细' key='1'>
+        <FhLwDocumentItemList :mainId='selectedMainId' />
       </a-tab-pane>
     </a-tabs>
 
-    <lwDocument-modal ref="modalForm" @ok="modalFormOk"></lwDocument-modal>
+    <lwDocument-modal ref='modalForm' @ok='modalFormOk'></lwDocument-modal>
     <printSJD ref="printsjd" />
     <printSJD2 ref="printsjd2" />
   </a-card>
@@ -148,12 +148,13 @@
 
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import LwDocumentModal from './modules/LwDocumentModal'
-import { getAction, postAction } from '@/api/manage'
+import { getAction } from '@/api/manage'
 import FhLwDocumentItemList from './FhLwDocumentItemList'
 import '@/assets/less/TableExpand.less'
-
+import { postAction } from '@/api/manage'
 import printSJD from './printSJD.vue'
 import printSJD2 from './printSJD2.vue'
+
 
 export default {
   name: 'FhLwDocumentList',
@@ -170,7 +171,7 @@ export default {
         type: 'FHD,FHD-STO'
       },
       description: '单据表管理页面',
-      isAddPoint: false,
+      isAddPoint:false,
       // 表头
       columns: [
         {
@@ -328,7 +329,7 @@ export default {
         deleteBatch: '/document/lwDocument/deleteBatch',
         exportXlsUrl: '/document/lwDocument/exportXls',
         importExcelUrl: 'document/lwDocument/importExcel',
-        getprintUrl: '/document/lwDocument//getprint'
+        getprintUrl: '/document/lwDocument//getprint',
       },
       dictOptions: {},
       /* 分页参数 */
@@ -352,7 +353,7 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
@@ -393,12 +394,12 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
       this.onClearSelected()
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams()//查询条件
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
@@ -412,7 +413,7 @@ export default {
       })
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'ordercode', text: '单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'line', text: '行项目', dictCode: '' })
       fieldList.push({ type: 'string', value: 'werks', text: '工厂', dictCode: '' })
@@ -455,7 +456,7 @@ export default {
       }
       this.$refs.printsjd.show(this.selectionRows)
 
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams()//查询条件
       params.id = record.id
       getAction(this.url.getprintUrl, params).then((res) => {
         if (res.success) {
@@ -474,7 +475,7 @@ export default {
       }
       this.$refs.printsjd2.show(this.selectionRows)
 
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams()//查询条件
       params.id = record.id
       getAction(this.url.getprintUrl, params).then((res) => {
         if (res.success) {
@@ -485,7 +486,7 @@ export default {
         }
         this.loading = false
       })
-    }
+    },
     // printOm(record, type) {
     //   var params = this.getQueryParams()//查询条件
     //   params.ordercode = record.ordercode
@@ -498,6 +499,7 @@ export default {
     //     }
     //   })
     // }
+
 
   }
 }

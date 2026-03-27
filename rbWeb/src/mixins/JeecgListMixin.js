@@ -11,7 +11,7 @@ import {
   getFileAccessHttpUrl,
   getFileAccessHttpUrl9000,
   postAction,
-  postActionBlob
+  postActionBlob,
 } from '@/api/manage'
 import Vue from 'vue'
 import { ACCESS_TOKEN } from '@/store/mutation-types'
@@ -20,7 +20,7 @@ import { ExportTemplate } from '@/utils/ExportTemplate'
 export const JeecgListMixin = {
   data() {
     return {
-      // token header
+      //token header
       tokenHeader: { 'X-Access-Token': Vue.ls.get(ACCESS_TOKEN) },
       /* 查询条件-请不要在queryParam中声明非字符串值的属性 */
       queryParam: {},
@@ -36,20 +36,20 @@ export const JeecgListMixin = {
         },
         showQuickJumper: true,
         showSizeChanger: true,
-        total: 0
+        total: 0,
       },
       /* 排序参数 */
       isorter: {
         column: 'createTime,id',
-        order: 'desc,desc'
+        order: 'desc,desc',
       },
       /* 筛选参数 */
       filters: {},
       /* table加载状态 */
       loading: false,
-      /* table选中keys */
+      /* table选中keys*/
       selectedRowKeys: [],
-      /* table选中records */
+      /* table选中records*/
       selectionRows: [],
       /* 查询折叠 */
       toggleSearchStatus: false,
@@ -62,21 +62,21 @@ export const JeecgListMixin = {
       /* 是否允许搜索条件拼接 ”*“ ，默认允许 */
       isAddPoint: false,
       selectExcel: [],
-      disableMixinCreated: true
+      disableMixinCreated: true,
     }
   },
   created() {
     if (!this.disableMixinCreated) {
       console.log(' -- mixin created -- ')
       this.loadData()
-      // 初始化字典配置 在自己页面定义
+      //初始化字典配置 在自己页面定义
       this.initDictConfig()
     }
   },
   computed: {
     scroll: function () {
-      let width = window.innerWidth
-      const $antTable = window.document.getElementsByClassName('ant-row')
+      var width = window.innerWidth
+      let $antTable = window.document.getElementsByClassName('ant-row')
       if ($antTable[0]) {
         width = $antTable[0].clientWidth
       }
@@ -84,13 +84,13 @@ export const JeecgListMixin = {
       return {
         // x:'max-content',
         x: width,
-        y: window.innerHeight / 2
+        y: window.innerHeight / 2,
       }
     },
     innerHeight: function () {
-      const innerHeight = window.innerHeight
+      var innerHeight = window.innerHeight
       return innerHeight
-    }
+    },
   },
   methods: {
     loadData(arg) {
@@ -98,20 +98,20 @@ export const JeecgListMixin = {
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -121,26 +121,26 @@ export const JeecgListMixin = {
     },
     // add wujunyang 判断导出时是否选择了时间段
     hasTimeProps(obj) {
-      for (const key in obj) {
+      for (let key in obj) {
         if ((key.includes('_begin') || key.includes('_end'))) {
           return true
         }
       }
       return false
     },
-    // add wujunyang 辅助函数：获取时间戳
+    //add wujunyang 辅助函数：获取时间戳
     getTimeStamp(dateString) {
       return new Date(dateString).getTime()
     },
-    // 根据选中的列数据导出表格
+    //根据选中的列数据导出表格
     handleExportSetXls(e) {
-      const param = this.getQueryParams()
+      let param = this.getQueryParams()
       if (!this.hasTimeProps(param)) {
         this.$message.error('请选择开始时间和结束时间')
         return
       }
       let begin, end
-      const timeProps = ['workClassDate', 'createTime', 'approTime', 'reqTime', 'operTime']
+      const timeProps = ['workClassDate', 'createTime', 'approTime', 'reqTime','operTime']
       for (const prop of timeProps) {
         if (Object.keys(param).includes(`${prop}_begin`)) {
           begin = this.getTimeStamp(param[`${prop}_begin`])
@@ -164,7 +164,7 @@ export const JeecgListMixin = {
       }
 
       if (this.selectedRowKeys && this.selectedRowKeys.length > 0) {
-        param.id = this.selectedRowKeys.join(',')
+        param['id'] = this.selectedRowKeys.join(',')
       }
       param.pageSize = 9999
       param.pageNo = ''
@@ -178,7 +178,7 @@ export const JeecgListMixin = {
       })
     },
     handleSetChange(e) {
-      const arr = JSON.parse(JSON.stringify(e))
+      let arr = JSON.parse(JSON.stringify(e))
       this.selectExcel = []
       arr.shift()
       arr.forEach((item) => {
@@ -189,7 +189,7 @@ export const JeecgListMixin = {
       console.log('--这是一个假的方法!')
     },
     handleSuperQuery(params, matchType) {
-      // 高级查询方法
+      //高级查询方法
       if (!params) {
         this.superQueryParams = ''
         this.superQueryFlag = false
@@ -201,16 +201,16 @@ export const JeecgListMixin = {
       this.loadData(1)
     },
     getQueryParams() {
-      // 获取查询条件
-      const sqp = {}
+      //获取查询条件
+      let sqp = {}
       if (this.superQueryParams) {
-        sqp.superQueryParams = encodeURI(this.superQueryParams)
-        sqp.superQueryMatchType = this.superQueryMatchType
+        sqp['superQueryParams'] = encodeURI(this.superQueryParams)
+        sqp['superQueryMatchType'] = this.superQueryMatchType
       }
-      const myparam = {}
+      let myparam = {}
       Object.assign(myparam, this.queryParam)
       console.log(myparam)
-      for (const mkey in myparam) {
+      for (var mkey in myparam) {
         if (
           myparam[mkey] &&
           myparam[mkey].indexOf('_nlike') == -1 &&
@@ -221,8 +221,8 @@ export const JeecgListMixin = {
           if (this.isAddPoint) {
             myparam[mkey] = '*' + myparam[mkey] + '*'
           } else {
-            const str = myparam[mkey]
-            const arr = str.split(' ')
+            let str = myparam[mkey]
+            let arr = str.split(' ')
             if (arr.length > 1) {
               myparam[mkey] = arr.join(',')
             } else {
@@ -237,15 +237,15 @@ export const JeecgListMixin = {
 
       // let param = {...myparam};
 
-      const param = Object.assign(sqp, myparam, this.isorter, this.filters)
+      var param = Object.assign(sqp, myparam, this.isorter, this.filters)
       param.field = this.getQueryField()
       param.pageNo = this.ipagination.current
       param.pageSize = this.ipagination.pageSize
       return filterObj(param)
     },
     getQueryField() {
-      // TODO 字段权限控制
-      let str = 'id,'
+      //TODO 字段权限控制
+      var str = 'id,'
       this.columns.forEach(function (value) {
         str += ',' + value.dataIndex
       })
@@ -277,18 +277,19 @@ export const JeecgListMixin = {
       }
       if (this.selectedRowKeys.length <= 0) {
         this.$message.warning(this.$t('请选择一条记录！'))
+
       } else {
-        let ids = ''
-        for (let a = 0; a < this.selectedRowKeys.length; a++) {
+        var ids = ''
+        for (var a = 0; a < this.selectedRowKeys.length; a++) {
           ids += this.selectedRowKeys[a] + ','
         }
-        const that = this
+        var that = this
         this.$confirm({
           title: this.$t('确认删除'),
           content: this.$t('是否删除选中数据?'),
           onOk: function () {
             that.loading = true
-            deleteAction(that.url.deleteBatch, { ids })
+            deleteAction(that.url.deleteBatch, { ids: ids })
               .then((res) => {
                 if (res.success) {
                   that.$message.success(res.message)
@@ -301,7 +302,7 @@ export const JeecgListMixin = {
               .finally(() => {
                 that.loading = false
               })
-          }
+          },
         })
       }
     },
@@ -310,8 +311,8 @@ export const JeecgListMixin = {
         this.$message.error(this.$t('请设置url.delete属性!'))
         return
       }
-      const that = this
-      deleteAction(that.url.delete, { id }).then((res) => {
+      var that = this
+      deleteAction(that.url.delete, { id: id }).then((res) => {
         if (res.success) {
           that.$message.success(res.message)
           that.loadData()
@@ -331,11 +332,11 @@ export const JeecgListMixin = {
       this.$refs.modalForm.disableSubmit = false
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       this.loadData()
@@ -358,18 +359,18 @@ export const JeecgListMixin = {
     },
     /* 导出 */
     handleExportXls2() {
-      const paramsStr = encodeURI(JSON.stringify(this.getQueryParams()))
-      const url = `${window._CONFIG.domianURL}/${this.url.exportXlsUrl}?paramsStr=${paramsStr}`
+      let paramsStr = encodeURI(JSON.stringify(this.getQueryParams()))
+      let url = `${window._CONFIG['domianURL']}/${this.url.exportXlsUrl}?paramsStr=${paramsStr}`
       window.location.href = url
     },
     handleExportXls(fileName) {
-      if (!fileName || typeof fileName !== 'string') {
+      if (!fileName || typeof fileName != 'string') {
         fileName = '导出文件'
       }
-      const myparam = {}
+      let myparam = {}
       Object.assign(myparam, this.queryParam)
       console.log(this.queryParam)
-      for (const mkey in myparam) {
+      for (var mkey in myparam) {
         if (
           myparam[mkey] != null &&
           myparam[mkey] != '' &&
@@ -389,9 +390,9 @@ export const JeecgListMixin = {
         }
       }
 
-      const param = { ...myparam }
+      let param = { ...myparam }
       if (this.selectedRowKeys && this.selectedRowKeys.length > 0) {
-        param.selections = this.selectedRowKeys.join(',')
+        param['selections'] = this.selectedRowKeys.join(',')
       }
       console.log('导出参数', param)
       downFile(this.url.exportXlsUrl, param).then((data) => {
@@ -402,32 +403,32 @@ export const JeecgListMixin = {
         if (typeof window.navigator.msSaveBlob !== 'undefined') {
           window.navigator.msSaveBlob(new Blob([data], { type: 'application/vnd.ms-excel' }), fileName + '.xls')
         } else {
-          const url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
-          const link = document.createElement('a')
+          let url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
+          let link = document.createElement('a')
           link.style.display = 'none'
           link.href = url
           link.setAttribute('download', fileName + '.xls')
           document.body.appendChild(link)
           link.click()
-          document.body.removeChild(link) // 下载完成移除元素
-          window.URL.revokeObjectURL(url) // 释放掉blob对象
+          document.body.removeChild(link) //下载完成移除元素
+          window.URL.revokeObjectURL(url) //释放掉blob对象
         }
       })
     },
     /* 导出 */
     handleExportXls5() {
-      const paramsStr = encodeURI(JSON.stringify(this.getQueryParams()))
-      const url = `${window._CONFIG.domianURL}/${this.url.exportXlsUrl}?paramsStr=${paramsStr}`
+      let paramsStr = encodeURI(JSON.stringify(this.getQueryParams()))
+      let url = `${window._CONFIG['domianURL']}/${this.url.exportXlsUrl}?paramsStr=${paramsStr}`
       window.location.href = url
     },
     /* 报表选择部分导出和条件导出 */
     handleExportXls3(fileName) {
-      if (!fileName || typeof fileName !== 'string') {
+      if (!fileName || typeof fileName != 'string') {
         fileName = '导出文件'
       }
-      const myparam = {
+      let myparam = {
         ...this.queryParam,
-        ids: this.selectedRowKeys
+        ids: this.selectedRowKeys,
       }
       console.log('导出参数', myparam)
       postActionBlob(this.url.exportXlsUrl, myparam).then((data) => {
@@ -438,15 +439,15 @@ export const JeecgListMixin = {
         if (typeof window.navigator.msSaveBlob !== 'undefined') {
           window.navigator.msSaveBlob(new Blob([data], { type: 'application/vnd.ms-excel' }), fileName + '.xls')
         } else {
-          const url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
-          const link = document.createElement('a')
+          let url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
+          let link = document.createElement('a')
           link.style.display = 'none'
           link.href = url
           link.setAttribute('download', fileName + '.xls')
           document.body.appendChild(link)
           link.click()
-          document.body.removeChild(link) // 下载完成移除元素
-          window.URL.revokeObjectURL(url) // 释放掉blob对象
+          document.body.removeChild(link) //下载完成移除元素
+          window.URL.revokeObjectURL(url) //释放掉blob对象
         }
       })
     },
@@ -459,11 +460,11 @@ export const JeecgListMixin = {
         if (info.file.response.success) {
           // this.$message.success(`${info.file.name} 文件上传成功`);
           if (info.file.response.code === 201) {
-            const {
+            let {
               message,
-              result: { msg, fileUrl, fileName }
+              result: { msg, fileUrl, fileName },
             } = info.file.response
-            const href = window._CONFIG.domianURL + fileUrl
+            let href = window._CONFIG['domianURL'] + fileUrl
             this.$warning({
               title: message,
               content: (
@@ -477,7 +478,7 @@ export const JeecgListMixin = {
                     </a>{' '}
                   </span>
                 </div>
-              )
+              ),
             })
           } else {
             this.$message.success(info.file.response.message || `${info.file.name} 文件上传成功`)
@@ -488,7 +489,7 @@ export const JeecgListMixin = {
         }
       } else if (info.file.status === 'error') {
         if (info.file.response.status === 500) {
-          const data = info.file.response
+          let data = info.file.response
           const token = Vue.ls.get(ACCESS_TOKEN)
           if (token && data.message.includes('Token失效')) {
             Modal.error({
@@ -501,7 +502,7 @@ export const JeecgListMixin = {
                   Vue.ls.remove(ACCESS_TOKEN)
                   window.location.reload()
                 })
-              }
+              },
             })
           }
         } else {
@@ -519,7 +520,7 @@ export const JeecgListMixin = {
     },
     /* 图片预览 */
     getImgView9000(text) {
-      const arr = text.split('/')
+      let arr = text.split('/')
       if (arr[0] === '') {
         arr.splice(0, 1)
       }
@@ -539,7 +540,7 @@ export const JeecgListMixin = {
       if (text.indexOf(',') > 0) {
         text = text.substring(0, text.indexOf(','))
       }
-      const url = getFileAccessHttpUrl(text)
+      let url = getFileAccessHttpUrl(text)
       window.open(url)
     },
     downloadFileList(text) {
@@ -549,9 +550,9 @@ export const JeecgListMixin = {
       }
       text = text.split(',')
       text.map((item, index) => {
-        const url = getFileAccessHttpUrl(item)
+        let url = getFileAccessHttpUrl(item)
         window.open(url)
       })
-    }
-  }
+    },
+  },
 }

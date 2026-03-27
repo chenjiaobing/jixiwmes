@@ -102,11 +102,11 @@
                   <a-input v-model="model.unit" :placeholder="$t('请输入单位')" disabled></a-input>
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
-                <a-form-model-item :label="$t('收货仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr2">
-                  <j-search-select-tag v-model="model.attr2" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择收货仓库')" />
-                </a-form-model-item>
-              </a-col>
+<a-col :span="span">
+  <a-form-model-item :label="$t('收货仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr2">
+  <j-search-select-tag v-model="model.attr2" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择收货仓库')" />
+  </a-form-model-item>
+  </a-col>
               <a-col :span="span">
                 <a-form-model-item :label="$t('投料仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
                   <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择投料仓库')" />
@@ -219,15 +219,15 @@ export default {
     return {
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 8 }
+        sm: { span: 8 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 15 }
+        sm: { span: 15 },
       },
       span: '6',
       model: {
-        status: '未完成'
+        status: '未完成',
       },
       validatorRules: {
         workNo: [{ required: true, message: '请输入加工编号!' }],
@@ -241,12 +241,12 @@ export default {
         planNum: [{ required: true, message: '请输入加工数量!' }],
         endTime: [{ required: true, message: '请选择加工完成时间!' }],
         workType: [{ required: true, message: '请选择加工类型!' }],
-        whNo: [{ required: true, message: '请选择加工类型!' }]
+        whNo: [{ required: true, message: '请选择加工类型!' }],
       },
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
-      refKeys: ['form', 'busiWorkInfo'],
-      tableKeys: ['form', 'busiWorkInfo'],
+      refKeys: ['form','busiWorkInfo'],
+      tableKeys: ['form','busiWorkInfo'],
       activeKey: 'form',
       // 加工用料详细
       busiWorkInfoTable: {
@@ -271,7 +271,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: this.$t('物料名称'),
@@ -280,7 +280,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: this.$t('单位'),
@@ -289,7 +289,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: this.$t('单个耗材'),
@@ -298,7 +298,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: false, message: '${title}不能为空' }]
+            validateRules: [{ required: false, message: '${title}不能为空' }],
           },
           {
             title: this.$t('计划数量'),
@@ -307,7 +307,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: this.$t('完成数量'),
@@ -316,7 +316,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: this.$t('供应商代码'),
@@ -329,7 +329,7 @@ export default {
             placeholder: '请输入${title}',
             defaultValue: '',
             validateRules: [{ required: false, message: '${title}不能为空' }],
-            className: 'title'
+            className: 'title',
           },
           {
             title: this.$t('供应商名称'),
@@ -338,41 +338,41 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: false, message: '${title}不能为空' }]
+            validateRules: [{ required: false, message: '${title}不能为空' }],
           },
           {
             title: this.$t('预留项目'),
             key: 'attr2',
             type: FormTypes.input,
-            width: '200px',
+            width:"200px",
             placeholder: '请输入${title}',
-            defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
-          }
-        ]
+            defaultValue:'',
+            validateRules: [{ required: true, message: '${title}不能为空' }],
+          },
+        ],
       },
       url: {
         add: '/busi/busiWork/add',
         edit: '/busi/busiWork/edit',
         bomSonList: '/base/baseBom/queryBaseBomChildrenByMainId',
         busiWorkInfo: {
-          list: '/busi/busiWork/queryBusiWorkInfoByMainId'
-        }
-      }
+          list: '/busi/busiWork/queryBusiWorkInfoByMainId',
+        },
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {},
   methods: {
@@ -380,7 +380,7 @@ export default {
       this.busiWorkInfoTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -388,11 +388,11 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.workNo }
+        let params = { id: this.model.workNo }
         this.requestSubTableData(this.url.busiWorkInfo.list, params, this.busiWorkInfoTable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -411,11 +411,11 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
 
       return {
         ...main, // 展开
-        busiWorkInfoList: allValues.tablesValue[1].values
+        busiWorkInfoList: allValues.tablesValue[1].values,
       }
     },
     validateError(msg) {
@@ -435,7 +435,7 @@ export default {
       console.log(row, '999000')
       this.model = Object.assign(this.model, row)
       if (row.seq) {
-        const params = { id: row.seq }
+        let params = { id: row.seq }
         this.requestSubTableData1(this.url.bomSonList, params, this.busiWorkInfoTable)
       }
     },
@@ -446,7 +446,7 @@ export default {
       tab.loading = true
       getAction(url, params)
         .then((res) => {
-          const { result } = res
+          let { result } = res
           let dataSource = []
           if (result) {
             if (Array.isArray(result)) {
@@ -456,9 +456,9 @@ export default {
             }
           }
           console.log(dataSource, '数据')
-          const dataSource1 = []
+          let dataSource1 = []
           dataSource.forEach((item) => {
-            const obj = {}
+            let obj = {}
             obj.goodsNo = item.sonNo1
             obj.goodsName = item.goodsZhName
             obj.unit = item.unit
@@ -475,8 +475,8 @@ export default {
         .finally(() => {
           tab.loading = false
         })
-    }
-  }
+    },
+  },
 }
 </script>
 

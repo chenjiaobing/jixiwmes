@@ -72,7 +72,7 @@
               :wrapperCol="wrapperCol"
               prop="tempData"
             >
-              <!-- disabled -->
+            <!-- disabled -->
               <a-textarea v-model="model.tempData" :placeholder="$t('请输入模板数据')" />
             </a-form-model-item>
           </a-col>
@@ -176,13 +176,13 @@ export default {
   components: {},
   data() {
     return {
-      tempTypeOptions: [
+      tempTypeOptions:[
         { text: '标签', value: '1' },
         { text: '单据', value: '2' },
         { text: '文件打印', value: '3' },
-        { text: '命令行', value: '4' }
+        { text: '命令行', value: '4' },
       ],
-      span: 12,
+      span:12,
       labelCol: {
         xs: { span: 24 },
         sm: { span: 6 }
@@ -232,7 +232,7 @@ export default {
               { title: this.$t('主表详情'), value: 'TabMainCon' },
               { title: this.$t('表头'), value: 'TabHea' },
               { title: this.$t('表内容'), value: 'TabCon' },
-              { title: this.$t('页脚'), value: 'TabFoo' }
+              { title: this.$t('页脚'), value: 'TabFoo' },
             ],
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -268,7 +268,7 @@ export default {
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
@@ -286,7 +286,7 @@ export default {
       this.printTempDetailTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map(key => getRefPromise(this, key))
+      let values = this.tableKeys.map(key => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -294,11 +294,11 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.id }
+        let params = { id: this.model.id }
         this.requestSubTableData(this.url.printTempDetail.list, params, this.printTempDetailTable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -317,7 +317,7 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
       return {
         ...main, // 展开
         printTempDetailList: allValues.tablesValue[0].values

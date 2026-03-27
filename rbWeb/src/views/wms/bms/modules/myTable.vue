@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="modalWidth"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     switchFullscreen
     wrapClassName="j-popup-modal"
@@ -88,15 +88,15 @@
     ></a-table>
     <template slot="footer">
       <a-button @click="selectAllCus">
-        {{ $t('选择全部客户') }}
-      </a-button>
-      <a-button key="back" @click="handleCancel">
-        {{ $t('取消') }}
-      </a-button>
-      <a-button key="submit" type="primary" @click="handleSubmit">
-        {{ $t('确定') }}
-      </a-button>
-    </template>
+          {{ $t('选择全部客户') }}
+        </a-button>
+        <a-button key="back" @click="handleCancel">
+          {{ $t('取消') }}
+        </a-button>
+        <a-button key="submit" type="primary" @click="handleSubmit">
+          {{ $t('确定') }}
+        </a-button>
+      </template>
   </j-modal>
 </template>
 
@@ -109,7 +109,7 @@ import { httpGroupRequest } from '@/api/GroupRequest.js'
 const MODAL_WIDTH = 1200
 export default {
   name: 'JPopupOnlReport',
-  props: ['multi', 'code', 'groupId', 'param', 'showText', 'costObjName'],
+  props: ['multi', 'code', 'groupId', 'param', 'showText','costObjName'],
   components: {},
   data() {
     return {
@@ -123,13 +123,13 @@ export default {
       url: {
         getColumns: '/online/cgreport/api/getRpColumns/',
         getData: '/online/cgreport/api/getData/',
-        getQueryInfo: '/online/cgreport/api/getQueryInfo/'
+        getQueryInfo: '/online/cgreport/api/getQueryInfo/',
       },
       table: {
         loading: true,
         // 表头
         columns: [],
-        // 数据集
+        //数据集
         dataSource: [],
         // 选择器
         selectedRowKeys: [],
@@ -144,17 +144,17 @@ export default {
           },
           showQuickJumper: true,
           showSizeChanger: true,
-          total: 0
-        }
+          total: 0,
+        },
       },
       cgRpConfigId: '',
       modalWidth: MODAL_WIDTH,
       tableScroll: { x: MODAL_WIDTH - 100 },
-      dynamicParam: {}
+      dynamicParam: {},
     }
   },
   mounted() {
-    // this.loadColumnsInfo()
+    //this.loadColumnsInfo()
   },
   watch: {
     code() {
@@ -162,47 +162,49 @@ export default {
     },
     visible() {
       if (this.showText) {
-        const arr = this.showText.split(',')
+        let arr = this.showText.split(',')
         this.table.selectedRowKeys = arr
-        if (this.costObjName) {
-            const arr2 = this.costObjName.split(',')
-            const arr3 = []
-            arr.map((item, index) => {
+        if(this.costObjName){
+            let arr2 = this.costObjName.split(',')
+            let arr3 = []
+            arr.map((item,index)=>{
                 arr3.push({
-                    supply_no: item,
-                    supply_zh_name: arr2[index]
+                    supply_no:item,
+                    supply_zh_name:arr2[index]
                 })
             })
             this.table.selectionRows = arr3
         }
-      } else {
+      }else{
         this.onClearSelected()
       }
-        console.log('0-0-0-0-0-0-', this.table.selectionRows)
+        console.log('0-0-0-0-0-0-',this.table.selectionRows);
+
+
     },
     param: {
       deep: true,
       handler() {
         this.dynamicParamHandler()
         this.loadData()
-      }
-    }
+      },
+    },
   },
   computed: {
     showSearchFlag() {
       return this.queryInfo && this.queryInfo.length > 0
-    }
+    },
   },
   methods: {
     selectAllCus() {
-      getAction('/base/baseSupply/list', { pageSize: 9999 }).then(res => {
-        const clientList = res.result.records
-        const arr = []
-        clientList.map((v) => {
+      getAction('/base/baseSupply/list',{pageSize:9999}).then(res=> {
+        let clientList = res.result.records
+        let arr = []
+        clientList.map((v)=>{
           arr.push({
-            id: v.id,
-            supply_no: v.supplyNo,
-            supply_zh_name: v.supplyZhName
+            id:v.id,
+            supply_no:v.supplyNo,
+            supply_zh_name:v.supplyZhName
           })
         })
         // console.log(arr,'909090909');
@@ -213,8 +215,8 @@ export default {
       })
     },
     loadColumnsInfo() {
-      const url = `${this.url.getColumns}${this.code}`
-      // 缓存key
+      let url = `${this.url.getColumns}${this.code}`
+      //缓存key
       let groupIdKey
       if (this.groupId) {
         groupIdKey = this.groupId + url
@@ -224,12 +226,12 @@ export default {
           this.initDictOptionData(res.result.dictOptions)
           this.cgRpConfigId = res.result.cgRpConfigId
           this.title = this.$t(res.result.cgRpConfigName) // 弹窗标题翻译
-          const currColumns = res.result.columns
+          let currColumns = res.result.columns
           for (let a = 0; a < currColumns.length; a++) {
             console.log(currColumns[a].title)
             currColumns[a].title = this.$t(currColumns[a].title) // 弹窗表格字段翻译
             if (currColumns[a].customRender) {
-              const dictCode = currColumns[a].customRender
+              let dictCode = currColumns[a].customRender
               currColumns[a].customRender = (text) => {
                 return filterMultiDictText(this.dictOptions[dictCode], text + '')
               }
@@ -241,8 +243,8 @@ export default {
       })
     },
     initQueryInfo() {
-      const url = `${this.url.getQueryInfo}${this.cgRpConfigId}`
-      // 缓存key
+      let url = `${this.url.getQueryInfo}${this.cgRpConfigId}`
+      //缓存key
       let groupIdKey
       if (this.groupId) {
         groupIdKey = this.groupId + url
@@ -255,26 +257,26 @@ export default {
             item.label = this.$t(item.label) // 弹窗查询字段翻译
           })
           this.queryInfo = res.result
-          // 查询条件加载后再请求数据
+          //查询条件加载后再请求数据
           this.loadData(1)
         } else {
           this.$message.warning(res.message)
         }
       })
     },
-    // 处理动态参数
+    //处理动态参数
     dynamicParamHandler(arr) {
       if (arr && arr.length > 0) {
-        // 第一次加载查询条件前 初始化queryParam为空对象
-        const queryTemp = {}
-        for (const item of arr) {
+        //第一次加载查询条件前 初始化queryParam为空对象
+        let queryTemp = {}
+        for (let item of arr) {
           if (item.mode === 'single') {
             queryTemp[item.field] = ''
           }
         }
         this.queryParam = { ...queryTemp }
       }
-      const dynamicTemp = {}
+      let dynamicTemp = {}
       if (this.param) {
         Object.keys(this.param).map((key) => {
           let str = this.param[key]
@@ -282,7 +284,7 @@ export default {
             if (str && str.startsWith("'") && str.endsWith("'")) {
               str = str.substring(1, str.length - 1)
             }
-            // 如果查询条件包含参数 设置值
+            //如果查询条件包含参数 设置值
             this.queryParam[key] = str
           }
           dynamicTemp[key] = this.param[key]
@@ -294,7 +296,7 @@ export default {
       if (arg == 1) {
         this.table.pagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      let params = this.getQueryParams() //查询条件
       this.table.loading = true
 
       if (!this.cgRpConfigId) {
@@ -302,8 +304,8 @@ export default {
         return
       }
 
-      const url = `${this.url.getData}${this.cgRpConfigId}`
-      // 缓存key
+      let url = `${this.url.getData}${this.cgRpConfigId}`
+      //缓存key
       let groupIdKey
       if (this.groupId) {
         groupIdKey = this.groupId + url + JSON.stringify(params)
@@ -311,7 +313,7 @@ export default {
       httpGroupRequest(() => getAction(url, params), groupIdKey).then((res) => {
         this.table.loading = false
         // console.log("daa",res)
-        const data = res.result
+        let data = res.result
         if (data) {
           this.table.pagination.total = Number(data.total)
           this.table.dataSource = data.records
@@ -322,51 +324,51 @@ export default {
       })
     },
     getQueryParams() {
-      const paramTarget = {}
+      let paramTarget = {}
       if (this.dynamicParam) {
-        // 处理自定义参数
+        //处理自定义参数
         Object.keys(this.dynamicParam).map((key) => {
           paramTarget['self_' + key] = this.dynamicParam[key]
         })
       }
-      const param = Object.assign(paramTarget, this.queryParam, this.sorter)
+      let param = Object.assign(paramTarget, this.queryParam, this.sorter)
       param.pageNo = this.table.pagination.current
       param.pageSize = this.table.pagination.pageSize
       return filterObj(param)
     },
     handleChangeInTableSelect(selectedRowKeys, selectionRows) {
-      // update-begin-author:taoyan date:2020902 for:【issue】开源online的几个问题 LOWCOD-844
+      //update-begin-author:taoyan date:2020902 for:【issue】开源online的几个问题 LOWCOD-844
       if (!selectedRowKeys || selectedRowKeys.length == 0) {
         this.table.selectionRows = []
       } else if (selectedRowKeys.length == selectionRows.length) {
         this.table.selectionRows = selectionRows
       } else {
-        // 当两者长度不一的时候 需要判断
-        const keys = this.table.selectedRowKeys
-        const rows = this.table.selectionRows
-        // 这个循环 添加新的记录
+        //当两者长度不一的时候 需要判断
+        let keys = this.table.selectedRowKeys
+        let rows = this.table.selectionRows
+        //这个循环 添加新的记录
         for (let i = 0; i < selectionRows.length; i++) {
-          const combineKey = this.combineRowKey(selectionRows[i])
+          let combineKey = this.combineRowKey(selectionRows[i])
           if (keys.indexOf(combineKey) < 0) {
-            // 如果 原来的key 不包含当前记录 push
+            //如果 原来的key 不包含当前记录 push
             rows.push(selectionRows[i])
           }
         }
-        // 这个循环 移除取消选中的数据
+        //这个循环 移除取消选中的数据
         this.table.selectionRows = rows.filter((item) => {
-          const combineKey = this.combineRowKey(item)
+          let combineKey = this.combineRowKey(item)
           return selectedRowKeys.indexOf(combineKey) >= 0
         })
       }
-      // update-end-author:taoyan date:2020902 for:【issue】开源online的几个问题 LOWCOD-844
+      //update-end-author:taoyan date:2020902 for:【issue】开源online的几个问题 LOWCOD-844
       this.table.selectedRowKeys = selectedRowKeys
-      console.log(this.table.selectedRowKeys, '---------')
+      console.log(this.table.selectedRowKeys,'---------');
     },
     handleChangeInTable(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
+      //分页、排序、筛选变化时触发
       if (Object.keys(sorter).length > 0) {
         this.sorter.column = sorter.field
-        this.sorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.sorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.table.pagination = pagination
       this.loadData()
@@ -385,7 +387,7 @@ export default {
         this.$message.warning('请选择一条记录')
         return false
       }
-      console.log(this.table.selectionRows, '====')
+      console.log(this.table.selectionRows,'====');
       this.$emit('ok', this.table.selectionRows)
       this.close()
     },
@@ -419,7 +421,7 @@ export default {
     },
     combineRowKey(record) {
       // console.log(record,'pp');
-      const res = record.supply_no
+      let res = record.supply_no
       //   Object.keys(record).forEach(key => {
       //     res += record[key]
       //   })
@@ -434,10 +436,10 @@ export default {
         on: {
           click: () => {
             // console.log(record, '-----')
-            const rowKey = this.combineRowKey(record)
+            let rowKey = this.combineRowKey(record)
             if (!this.table.selectedRowKeys || this.table.selectedRowKeys.length == 0) {
-              const arr1 = []
-                const arr2 = []
+              let arr1 = [],
+                arr2 = []
               arr1.push(record)
               arr2.push(rowKey)
               this.table.selectedRowKeys = arr2
@@ -448,7 +450,7 @@ export default {
                   this.table.selectedRowKeys.push(rowKey)
                   this.table.selectionRows.push(record)
                 } else {
-                  const rowKey_index = this.table.selectedRowKeys.indexOf(rowKey)
+                  let rowKey_index = this.table.selectedRowKeys.indexOf(rowKey)
                   this.table.selectedRowKeys.splice(rowKey_index, 1)
                   this.table.selectionRows.splice(rowKey_index, 1)
                 }
@@ -457,27 +459,27 @@ export default {
                   this.table.selectedRowKeys = [rowKey]
                   this.table.selectionRows = [record]
                 } else {
-                  const rowKey_index = this.table.selectedRowKeys.indexOf(rowKey)
+                  let rowKey_index = this.table.selectedRowKeys.indexOf(rowKey)
                   this.table.selectedRowKeys.splice(rowKey_index, 1)
                   this.table.selectionRows.splice(rowKey_index, 1)
                 }
               }
             }
-          }
-        }
+          },
+        },
       }
     },
-    // 防止字典中有垃圾数据
+    //防止字典中有垃圾数据
     initDictOptionData(dictOptions) {
-      const obj = {}
+      let obj = {}
       Object.keys(dictOptions).map((k) => {
         obj[k] = dictOptions[k].filter((item) => {
           return item != null
         })
       })
       this.dictOptions = obj
-    }
-  }
+    },
+  },
 }
 </script>
 

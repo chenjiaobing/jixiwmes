@@ -65,11 +65,11 @@
               <a-input v-model="model.remark" :placeholder="$t('请输入备注')"></a-input>
             </a-form-model-item>
           </a-col>
-          <a-col :span="span">
-            <a-form-model-item :label="$t('计算优先级')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="remark">
-              <a-input v-model="model.attr1" :placeholder="$t('请输入')"></a-input>
-            </a-form-model-item>
-          </a-col>
+  <a-col :span="span">
+  <a-form-model-item :label="$t('计算优先级')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="remark">
+  <a-input v-model="model.attr1" :placeholder="$t('请输入')"></a-input>
+  </a-form-model-item>
+  </a-col>
         </a-row>
       </a-form-model>
     </j-form-container>
@@ -119,19 +119,19 @@ export default {
       span: 12,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 3 }
+        sm: { span: 3 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 20 }
+        sm: { span: 20 },
       },
       model: {},
       validatorRules: {},
@@ -151,7 +151,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('齐套状态'),
@@ -159,7 +159,7 @@ export default {
             type: FormTypes.select,
              width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('物料件号'),
@@ -167,7 +167,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('物料名称'),
@@ -175,7 +175,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('供应商'),
@@ -183,7 +183,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('供应商名称'),
@@ -191,7 +191,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('单个需求量'),
@@ -199,7 +199,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('总需求量'),
@@ -207,8 +207,9 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
+
 
           {
             title: this.$t('占用数量'),
@@ -216,7 +217,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('套数'),
@@ -224,7 +225,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('单位'),
@@ -232,7 +233,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('需求编号'),
@@ -240,9 +241,9 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
-          }
-        ]
+            defaultValue: '',
+          },
+        ],
       },
       // 齐套详情
       busiQitaoItem2Table: {
@@ -255,7 +256,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('齐套状态'),
@@ -263,7 +264,7 @@ export default {
             type: FormTypes.select,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('物料件号'),
@@ -271,7 +272,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('物料名称'),
@@ -279,7 +280,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('存储类型编码'),
@@ -287,7 +288,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('存储类型描述'),
@@ -295,7 +296,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('库存类型'),
@@ -303,7 +304,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('储位'),
@@ -311,7 +312,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('托盘号'),
@@ -319,7 +320,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('供应商'),
@@ -327,7 +328,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('供应商名称'),
@@ -335,7 +336,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('仓库代码'),
@@ -343,7 +344,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('库存数量'),
@@ -351,7 +352,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('可用数量'),
@@ -359,7 +360,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('单个需求量'),
@@ -367,7 +368,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('总需求量'),
@@ -375,7 +376,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('齐套数量'),
@@ -383,7 +384,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('单位'),
@@ -391,7 +392,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('需求编号'),
@@ -399,34 +400,34 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
-          }
-        ]
+            defaultValue: '',
+          },
+        ],
       },
       url: {
         add: '/aps/busiQitaoMain/add',
         edit: '/aps/busiQitaoMain/edit',
         busiQitaoItem1: {
-          list: '/aps/busiQitaoMain/queryBusiQitaoItem1ByMainId'
+          list: '/aps/busiQitaoMain/queryBusiQitaoItem1ByMainId',
         },
         busiQitaoItem2: {
-          list: '/aps/busiQitaoMain/queryBusiQitaoItem2ByMainId'
-        }
-      }
+          list: '/aps/busiQitaoMain/queryBusiQitaoItem2ByMainId',
+        },
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {},
   methods: {
@@ -435,7 +436,7 @@ export default {
       this.busiQitaoItem2Table.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -443,12 +444,12 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.id }
+        let params = { id: this.model.id }
         this.requestSubTableData(this.url.busiQitaoItem1.list, params, this.busiQitaoItem1Table)
         this.requestSubTableData(this.url.busiQitaoItem2.list, params, this.busiQitaoItem2Table)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -467,12 +468,12 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
 
       return {
         ...main, // 展开
         busiQitaoItem1List: allValues.tablesValue[0].values,
-        busiQitaoItem2List: allValues.tablesValue[1].values
+        busiQitaoItem2List: allValues.tablesValue[1].values,
       }
     },
     validateError(msg) {
@@ -485,8 +486,8 @@ export default {
     },
     popupCallback(value, row) {
       this.model = Object.assign(this.model, row)
-    }
-  }
+    },
+  },
 }
 </script>
 

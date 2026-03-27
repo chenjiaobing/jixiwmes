@@ -262,7 +262,7 @@
 					if (!res.length) {
 						setTimeout(() => {
 							this.getTabsInfo();
-							return;
+
 						}, 10);
 					}
 					// 将分段器每个item的宽度，放入listInfo数组

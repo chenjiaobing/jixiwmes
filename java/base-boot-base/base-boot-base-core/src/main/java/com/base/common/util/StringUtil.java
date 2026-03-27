@@ -29,15 +29,15 @@ import java.util.regex.Pattern;
  */
 public class StringUtil {
 	private static final Pattern numericPattern = Pattern.compile("^[0-9\\-]+$");
-	private static final Pattern numericStringPattern = Pattern.compile("^[0-9\\-\\-]+$");
-	private static final Pattern floatNumericPattern = Pattern.compile("^[0-9\\-\\.]+$");
+	private static final Pattern numericStringPattern = Pattern.compile("^[0-9\\-]+$");
+	private static final Pattern floatNumericPattern = Pattern.compile("^[0-9\\-.]+$");
 	private static final Pattern abcPattern = Pattern.compile("^[a-z|A-Z]+$");
 	public static final String splitStrPattern = ",|，|;|；|、|\\.|。|-|_|\\(|\\)|\\[|\\]|\\{|\\}|\\\\|/| |　|\"";
 	private static final Log logger = LogFactory.getLog(StringUtil.class);
 
 
 	public static String leftPad(int num, final int maxLen, char filledChar) {
-		StringBuffer sb = new StringBuffer();
+		StringBuilder sb = new StringBuilder();
 		String str = String.valueOf(num);
 		for(int i = str.length(); i < maxLen; i++){
 			sb.append(filledChar);
@@ -53,7 +53,7 @@ public class StringUtil {
 	 */
 	public static boolean isNumeric(String src) {
 		boolean return_value = false;
-		if (src != null && src.length() > 0) {
+		if (src != null && !src.isEmpty()) {
 			Matcher m = numericPattern.matcher(src);
 			if (m.find()) {
 				return_value = true;
@@ -71,7 +71,7 @@ public class StringUtil {
 	 */
 	public static boolean isNumericString(String src) {
 		boolean return_value = false;
-		if (src != null && src.length() > 0) {
+		if (src != null && !src.isEmpty()) {
 			Matcher m = numericStringPattern.matcher(src);
 			if (m.find()) {
 				return_value = true;
@@ -91,7 +91,7 @@ public class StringUtil {
 	 */
 	public static boolean isABC(String src) {
 		boolean return_value = false;
-		if (src != null && src.length() > 0) {
+		if (src != null && !src.isEmpty()) {
 			Matcher m = abcPattern.matcher(src);
 			if (m.find()) {
 				return_value = true;
@@ -109,7 +109,7 @@ public class StringUtil {
 	 */
 	public static boolean isFloatNumeric(String src) {
 		boolean return_value = false;
-		if (src != null && src.length() > 0) {
+		if (src != null && !src.isEmpty()) {
 			Matcher m = floatNumericPattern.matcher(src);
 			if (m.find()) {
 				return_value = true;
@@ -126,17 +126,17 @@ public class StringUtil {
 	 * @return
 	 */
 	public static String joinString(List array, String symbol) {
-		String result = "";
+		StringBuilder result = new StringBuilder();
 		if (array != null) {
-			for (int i = 0; i < array.size(); i++) {
-				String temp = array.get(i).toString();
-				if (temp != null && temp.trim().length() > 0)
-					result += (temp + symbol);
-			}
+            for (Object o : array) {
+                String temp = o.toString();
+                if (temp != null && !temp.trim().isEmpty())
+                    result.append(temp).append(symbol);
+            }
 			if (result.length() > 1)
-				result = result.substring(0, result.length() - 1);
+				result = new StringBuilder(result.substring(0, result.length() - 1));
 		}
-		return result;
+		return result.toString();
 	}
 
 	public static String subStringNotEncode(String subject, int size) {
@@ -193,7 +193,6 @@ public class StringUtil {
 	 * @param len
 	 *            　字符串长度　长度计量单位为一个GBK汉字　　两个英文字母计算为一个单位长度
 	 * @param str
-	 * @param symbol
 	 * @return12
 	 */
 	public static String getLimitLengthString(String str, int len) {
@@ -223,17 +222,16 @@ public class StringUtil {
 	 * @return
 	 */
 	public static String joinString(String[] array, String symbol) {
-		String result = "";
+		StringBuilder result = new StringBuilder();
 		if (array != null) {
-			for (int i = 0; i < array.length; i++) {
-				String temp = array[i];
-				if (temp != null && temp.trim().length() > 0)
-					result += (temp + symbol);
-			}
+            for (String temp : array) {
+                if (temp != null && !temp.trim().isEmpty())
+                    result.append(temp).append(symbol);
+            }
 			if (result.length() > 1)
-				result = result.substring(0, result.length() - 1);
+				result = new StringBuilder(result.substring(0, result.length() - 1));
 		}
-		return result;
+		return result.toString();
 	}
 
 	/**
@@ -247,9 +245,9 @@ public class StringUtil {
 		int return_value = 0;
 		if (SrcStr != null) {
 			char[] theChars = SrcStr.toCharArray();
-			for (int i = 0; i < theChars.length; i++) {
-				return_value += (theChars[i] <= 255) ? 1 : 2;
-			}
+            for (char theChar : theChars) {
+                return_value += (theChar <= 255) ? 1 : 2;
+            }
 		}
 		return return_value;
 	}
@@ -302,7 +300,7 @@ public class StringUtil {
 	 * @version 1.0 (2006.10.10) Wilson Lin
 	 **************************************************************************/
 	public static String repeat(String src, int num) {
-		StringBuffer s = new StringBuffer();
+		StringBuilder s = new StringBuilder();
 		for (int i = 0; i < num; i++)
 			s.append(src);
 		return s.toString();
@@ -355,7 +353,7 @@ public class StringUtil {
 	 * @return
 	 */
 	public static boolean isEmpty(String s) {
-        return s == null || s.equals("");
+        return s == null || s.isEmpty();
     }
 
 	/**
@@ -379,11 +377,11 @@ public class StringUtil {
 		if(objs == null || objs.length <= 0){
 			return "";
 		}
-		StringBuffer result = new StringBuffer();
-		for(int i=0; i<objs.length; i++){
-			result.append(formatEmpty(objs[i]));
-			result.append("_");
-		}
+		StringBuilder result = new StringBuilder();
+        for (Object obj : objs) {
+            result.append(formatEmpty(obj));
+            result.append("_");
+        }
 		return result.toString();
 	}
 
@@ -409,7 +407,7 @@ public class StringUtil {
 		List<String> r = new ArrayList<String>();
 		int lastIndex = -1;
 		int index = src.indexOf(sp);
-		if (-1 == index && src != null) {
+		if (-1 == index) {
 			r.add(src);
 			return r;
 		}
@@ -436,16 +434,14 @@ public class StringUtil {
 	 * @return
 	 */
 	public static String linkedHashMapToString(LinkedHashMap<String, String> map) {
-		if (map != null && map.size() > 0) {
-			String result = "";
-			Iterator it = map.keySet().iterator();
-			while (it.hasNext()) {
-				String name = (String) it.next();
-				String value = map.get(name);
-				result += (result.equals("")) ? "" : "&";
-				result += String.format("%s=%s", name, value);
-			}
-			return result;
+		if (map != null && !map.isEmpty()) {
+			StringBuilder result = new StringBuilder();
+            for (String name : map.keySet()) {
+                String value = map.get(name);
+                result.append((result.length() == 0) ? "" : "&");
+                result.append(String.format("%s=%s", name, value));
+            }
+			return result.toString();
 		}
 		return null;
 	}
@@ -456,17 +452,15 @@ public class StringUtil {
 	 * @return
 	 */
 	public static String HashMapToJsonContent(HashMap<String, String> map) {
-		if (map != null && map.size() > 0) {
-			String result = "{";
-			Iterator it = map.keySet().iterator();
-			while (it.hasNext()) {
-				String name = (String) it.next();
-				String value = map.get(name);
-				result += (result.equals("{")) ? "" : ", ";
-				result += String.format("\"%s\":\"%s\"", name, value);
-			}
-			result += "}";
-			return result;
+		if (map != null && !map.isEmpty()) {
+			StringBuilder result = new StringBuilder("{");
+            for (String name : map.keySet()) {
+                String value = map.get(name);
+                result.append((result.toString().equals("{")) ? "" : ", ");
+                result.append(String.format("\"%s\":\"%s\"", name, value));
+            }
+			result.append("}");
+			return result.toString();
 		}
 		return null;
 	}
@@ -475,34 +469,33 @@ public class StringUtil {
 	/**
 	 * 解析字符串返回 名称=值的参数表 (a=1&b=2 => a=1,b=2)
 	 *
-	 * @see test.koubei.util.StringUtilTest#testParseStr()
 	 * @param str
 	 * @return
 	 */
 	@SuppressWarnings("unchecked")
 	public static LinkedHashMap<String, String> toLinkedHashMap(String str) {
-		if (str != null && !str.equals("") && str.indexOf("=") > 0) {
+		if (str != null && !str.isEmpty() && str.indexOf("=") > 0) {
 			LinkedHashMap result = new LinkedHashMap();
 
 			String name = null;
-			String value = null;
+			StringBuilder value = null;
 			int i = 0;
 			while (i < str.length()) {
 				char c = str.charAt(i);
 				switch (c) {
 				case 61: // =
-					value = "";
+					value = new StringBuilder();
 					break;
 				case 38: // &
-					if (name != null && value != null && !name.equals("")) {
-						result.put(name, value);
+					if (name != null && value != null && !name.isEmpty()) {
+						result.put(name, value.toString());
 					}
 					name = null;
 					value = null;
 					break;
 				default:
 					if (value != null) {
-						value = (value != null) ? (value + c) : "" + c;
+						value.append(c);
 					} else {
 						name = (name != null) ? (name + c) : "" + c;
 					}
@@ -511,8 +504,8 @@ public class StringUtil {
 
 			}
 
-			if (name != null && value != null && !name.equals("")) {
-				result.put(name, value);
+			if (name != null && value != null && !name.isEmpty()) {
+				result.put(name, value.toString());
 			}
 
 			return result;
@@ -531,9 +524,9 @@ public class StringUtil {
 	 * @return 一般
 	 */
 	public static String getCaption(String captions, int index) {
-		if (index > 0 && captions != null && !captions.equals("")) {
+		if (index > 0 && captions != null && !captions.isEmpty()) {
 			String[] ss = captions.split(",");
-			if (ss != null && ss.length > 0 && index < ss.length) {
+			if (ss.length > 0 && index < ss.length) {
 				return ss[index];
 			}
 		}
@@ -572,7 +565,7 @@ public class StringUtil {
 	 */
 
 	public static String moneyToString(Object money, String style) {
-		if (money != null && style != null && (money instanceof Double || money instanceof Float)) {
+		if (style != null && (money instanceof Double || money instanceof Float)) {
 			Double num = (Double) money;
 
 			if (style.equalsIgnoreCase("default")) {
@@ -600,23 +593,23 @@ public class StringUtil {
 	 * 在sou中是否存在finds 如果指定的finds字符串有一个在sou中找到,返回true;
 	 *
 	 * @param sou
-	 * @param find
+	 * @param finds
 	 * @return
 	 */
 	public static boolean strPos(String sou, String... finds) {
-		if (sou != null && finds != null && finds.length > 0) {
-			for (int i = 0; i < finds.length; i++) {
-				if (sou.indexOf(finds[i]) > -1)
-					return true;
-			}
+		if (sou != null && finds != null) {
+            for (String find : finds) {
+                if (sou.contains(find))
+                    return true;
+            }
 		}
 		return false;
 	}
 
 	public static boolean strPos(String sou, List<String> finds) {
-		if (sou != null && finds != null && finds.size() > 0) {
+		if (sou != null && finds != null && !finds.isEmpty()) {
 			for (String s : finds) {
-				if (sou.indexOf(s) > -1)
+				if (sou.contains(s))
 					return true;
 			}
 		}
@@ -645,7 +638,7 @@ public class StringUtil {
 	}
 
 	public static int toInt(String s) {
-		if (s != null && !"".equals(s.trim())) {
+		if (s != null && !s.trim().isEmpty()) {
 			try {
 				return Integer.parseInt(s);
 			} catch (Exception e) {
@@ -656,7 +649,7 @@ public class StringUtil {
 	}
 
 	public static double toDouble(String s) {
-		if (s != null && !"".equals(s.trim())) {
+		if (s != null && !s.trim().isEmpty()) {
 			return Double.parseDouble(s);
 		}
 		return 0;
@@ -681,25 +674,26 @@ public class StringUtil {
 
 	public static long toLong(String s) {
 		try {
-			if (s != null && !"".equals(s.trim()))
+			if (s != null && !s.trim().isEmpty())
 				return Long.parseLong(s);
 		} catch (Exception exception) {
-		}
+            throw new RuntimeException(exception);
+        }
 		return 0L;
 	}
 
 	public static String simpleEncrypt(String str) {
-		if (str != null && str.length() > 0) {
+		if (str != null && !str.isEmpty()) {
 			// str = str.replaceAll("0","a");
-			str = str.replaceAll("1", "b");
+			str = str.replace("1", "b");
 			// str = str.replaceAll("2","c");
-			str = str.replaceAll("3", "d");
+			str = str.replace("3", "d");
 			// str = str.replaceAll("4","e");
-			str = str.replaceAll("5", "f");
-			str = str.replaceAll("6", "g");
-			str = str.replaceAll("7", "h");
-			str = str.replaceAll("8", "i");
-			str = str.replaceAll("9", "j");
+			str = str.replace("5", "f");
+			str = str.replace("6", "g");
+			str = str.replace("7", "h");
+			str = str.replace("8", "i");
+			str = str.replace("9", "j");
 		}
 		return str;
 
@@ -765,15 +759,15 @@ public class StringUtil {
 	 */
 	public static String replaceWapStr(String str) {
 		if (str != null) {
-			str = str.replaceAll("<span class=\"keyword\">", "");
-			str = str.replaceAll("</span>", "");
-			str = str.replaceAll("<strong class=\"keyword\">", "");
-			str = str.replaceAll("<strong>", "");
-			str = str.replaceAll("</strong>", "");
+			str = str.replace("<span class=\"keyword\">", "");
+			str = str.replace("</span>", "");
+			str = str.replace("<strong class=\"keyword\">", "");
+			str = str.replace("<strong>", "");
+			str = str.replace("</strong>", "");
 
 			str = str.replace('$', '＄');
 
-			str = str.replaceAll("&amp;", "＆");
+			str = str.replace("&amp;", "＆");
 			str = str.replace('&', '＆');
 
 			str = str.replace('<', '＜');
@@ -821,11 +815,11 @@ public class StringUtil {
 	 *
 	 * @author bailong
 	 * @date 2007-08-29
-	 * @param str
+	 * @param QJstr
 	 * @return
 	 */
 	public static String Q2B(String QJstr) {
-		String outStr = "";
+		StringBuilder outStr = new StringBuilder();
 		String Tstr = "";
 		byte[] b = null;
 		for (int i = 0; i < QJstr.length(); i++) {
@@ -841,17 +835,17 @@ public class StringUtil {
 				b[2] = (byte) (b[2] + 32);
 				b[3] = 0;
 				try {
-					outStr = outStr + new String(b, "unicode");
+					outStr.append(new String(b, "unicode"));
 				} catch (UnsupportedEncodingException ex) {
 					if (logger.isErrorEnabled()) {
 						logger.error(ex);
 					}
 				}
 			} else {
-				outStr = outStr + Tstr;
+				outStr.append(Tstr);
 			}
 		}
-		return outStr;
+		return outStr.toString();
 	}
 
 	/**
@@ -1035,7 +1029,7 @@ public class StringUtil {
 	/**
 	 * 根据正则表达式提取字符串,相同的字符串只返回一个
 	 *
-	 * @param str源字符串
+	 * @param str
 	 * @param pattern
 	 *            正则表达式
 	 * @return 目标字符串数据组
@@ -1059,7 +1053,7 @@ public class StringUtil {
 			}
 		}
 		String[] resultStr = null;
-		if (result.size() > 0) {
+		if (!result.isEmpty()) {
 			resultStr = new String[result.size()];
 			return result.toArray(resultStr);// 将Set result转化为String[] resultStr
 		}
@@ -1156,24 +1150,24 @@ public class StringUtil {
 		int l = sf.length();
 		boolean b = true;
 		boolean o = true;
-		String str = "";
+		StringBuilder str = new StringBuilder();
 		do {
 			j = i;
 			i = s.indexOf(sf, j);
 			if (i > j) {
-				str += s.substring(j, i);
-				str += sb;
+				str.append(s, j, i);
+				str.append(sb);
 				i += l;
 				o = false;
 			} else {
-				str += s.substring(j);
+				str.append(s.substring(j));
 				b = false;
 			}
 		} while (b);
 		if (o) {
-			str = s;
+			str = new StringBuilder(s);
 		}
-		return str;
+		return str.toString();
 	}
 
 	// 字符串的替换
@@ -1186,7 +1180,7 @@ public class StringUtil {
 			char[] cSrc = strSource.toCharArray();
 			char[] cTo = strNew.toCharArray();
 			int len = strOld.length();
-			StringBuffer buf = new StringBuffer(cSrc.length);
+			StringBuilder buf = new StringBuilder(cSrc.length);
 			buf.append(cSrc, 0, i).append(cTo);
 			i += len;
 			int j = i;
@@ -1256,7 +1250,7 @@ public class StringUtil {
 	/**
 	 * ************************************************************************* 用要通过URL传输的内容进行编码
 	 *
-	 * @param 源字符串
+	 * @param src
 	 * @return 经过编码的内容
 	 *************************************************************************
 	 */
@@ -1279,7 +1273,7 @@ public class StringUtil {
 	 * *************************************************************************
 	 *
 	 * @author 李锋 2007.4.18
-	 * @param 传入
+	 * @param str
 	 *            &#31119;test&#29031;&#27004;&#65288;&#21271;&#22823;&#38376;&# 24635 ;&#24215;&#65289;&#31119;
 	 * @return 经过解码的内容
 	 *************************************************************************
@@ -1310,7 +1304,7 @@ public class StringUtil {
 	 *
 	 * @author yxg
 	 * @date 2007-09-17
-	 * @param str
+	 * @param size
 	 * @return
 	 */
 	public static String subYhooString(String subject, int size) {
@@ -1335,7 +1329,7 @@ public class StringUtil {
 	 * @return 以“,”相隔的字符串
 	 */
 	public static <T> String listTtoString(List<T> list) {
-		if (list == null || list.size() < 1)
+		if (list == null || list.isEmpty())
 			return "";
 		Iterator<T> i = list.iterator();
 		if (!i.hasNext())
@@ -1389,11 +1383,11 @@ public class StringUtil {
 		String nextStr = "";
 		boolean result = false;
 		float endNum = (float) 0.0;
-		if (content != null && content.length() > 0) {
+		if (content != null && !content.isEmpty()) {
 			if (content.length() % 1000 > 0)
-				thousandNum = (int) Math.floor(content.length() / 1000) + 1;
+				thousandNum = (int) Math.floor((double) content.length() / 1000) + 1;
 			else
-				thousandNum = (int) Math.floor(content.length() / 1000);
+				thousandNum = (int) Math.floor((double) content.length() / 1000);
 			if (thousandNum < 3)
 				subNum = 100 * thousandNum;
 			else if (thousandNum < 6)
@@ -1404,9 +1398,9 @@ public class StringUtil {
 				subNum = 3000;
 			for (int j = 1; j < subNum; j++) {
 				if (content.length() % j > 0)
-					forNum = (int) Math.floor(content.length() / j) + 1;
+					forNum = (int) Math.floor((double) content.length() / j) + 1;
 				else
-					forNum = (int) Math.floor(content.length() / j);
+					forNum = (int) Math.floor((double) content.length() / j);
 				if (result || j >= content.length())
 					break;
 				else {
@@ -1438,7 +1432,7 @@ public class StringUtil {
 	 * @return
 	 */
 	public static String isEmpty(String s, String result) {
-		if (s != null && !s.equals("")) {
+		if (s != null && !s.isEmpty()) {
 			return s;
 		}
 		return result;
@@ -1453,7 +1447,7 @@ public class StringUtil {
 	public static boolean isNotEmpty(Object str) {
 		boolean flag = true;
 		if (str != null && !str.equals("")) {
-			if (str.toString().length() > 0) {
+			if (!str.toString().isEmpty()) {
 				flag = true;
 			}
 		} else {
@@ -1471,9 +1465,9 @@ public class StringUtil {
 	 * @return
 	 */
 	public static String full2Half(String str) {
-		if (str == null || "".equals(str))
+		if (str == null || str.isEmpty())
 			return "";
-		StringBuffer sb = new StringBuffer();
+		StringBuilder sb = new StringBuilder();
 
 		for (int i = 0; i < str.length(); i++) {
 			char c = str.charAt(i);
@@ -1497,9 +1491,9 @@ public class StringUtil {
 	 * @return
 	 */
 	public static String replaceBracketStr(String str) {
-		if (str != null && str.length() > 0) {
-			str = str.replaceAll("（", "(");
-			str = str.replaceAll("）", ")");
+		if (str != null && !str.isEmpty()) {
+			str = str.replace("（", "(");
+			str = str.replace("）", ")");
 		}
 		return str;
 	}
@@ -1524,27 +1518,27 @@ public class StringUtil {
 			Map<String, String> result = new HashMap();
 
 			String name = null;
-			String value = null;
+			StringBuilder value = null;
 			String tempValue = "";
 			int len = query.length();
 			for (int i = 0; i < len; i++) {
 				char c = query.charAt(i);
 				if (c == split2) {
-					value = "";
+					value = new StringBuilder();
 				} else if (c == split1) {
 					if (!isEmpty(name) && value != null) {
 						if (dupLink != null) {
 							tempValue = result.get(name);
 							if (tempValue != null) {
-								value += dupLink + tempValue;
+								value.append(dupLink).append(tempValue);
 							}
 						}
-						result.put(name, value);
+						result.put(name, value.toString());
 					}
 					name = null;
 					value = null;
 				} else if (value != null) {
-					value += c;
+					value.append(c);
 				} else {
 					name = (name != null) ? (name + c) : "" + c;
 				}
@@ -1554,10 +1548,10 @@ public class StringUtil {
 				if (dupLink != null) {
 					tempValue = result.get(name);
 					if (tempValue != null) {
-						value += dupLink + tempValue;
+						value.append(dupLink).append(tempValue);
 					}
 				}
-				result.put(name, value);
+				result.put(name, value.toString());
 			}
 
 			return result;
@@ -1574,13 +1568,13 @@ public class StringUtil {
 	 */
 	@SuppressWarnings("unchecked")
 	public static String listToStringSlipStr(List list, String slipStr) {
-		StringBuffer returnStr = new StringBuffer();
-		if (list != null && list.size() > 0) {
-			for (int i = 0; i < list.size(); i++) {
-				returnStr.append(list.get(i)).append(slipStr);
-			}
+		StringBuilder returnStr = new StringBuilder();
+		if (list != null && !list.isEmpty()) {
+            for (Object o : list) {
+                returnStr.append(o).append(slipStr);
+            }
 		}
-		if (returnStr.toString().length() > 0)
+		if (!returnStr.toString().isEmpty())
 			return returnStr.substring(0, returnStr.toString().lastIndexOf(slipStr));
 		else
 			return "";
@@ -1606,7 +1600,7 @@ public class StringUtil {
 		}
 
 		// 获取*之前的字符串
-		String ret = str.substring(0, start);
+		StringBuilder ret = new StringBuilder(str.substring(0, start));
 
 		// 获取最多能打的*个数
 		int strLen = str.length();
@@ -1616,15 +1610,15 @@ public class StringUtil {
 
 		// 替换成*
 		for (int i = 0; i < len; i++) {
-			ret += "*";
+			ret.append("*");
 		}
 
 		// 加上*之后的字符串
 		if (strLen > start + len) {
-			ret += str.substring(start + len);
+			ret.append(str.substring(start + len));
 		}
 
-		return ret;
+		return ret.toString();
 	}
 
 	/**
@@ -1666,7 +1660,7 @@ public class StringUtil {
 		String tag = null;
 		String name = null;
 		int size = 0;
-		String result = "";
+		StringBuilder result = new StringBuilder();
 		boolean isTag = false;
 		List<String> tags = new ArrayList<String>();
 		int i = 0;
@@ -1694,7 +1688,7 @@ public class StringUtil {
 					spanEnd = tag.indexOf(' ');
 					spanEnd = spanEnd > 0 ? spanEnd : n;
 					name = tag.substring(1, spanEnd);
-					if (name.trim().length() > 0) {
+					if (!name.trim().isEmpty()) {
 						// 如果有结束符则为html标签
 						spanEnd = str.indexOf("</" + name + ">", end);
 						if (spanEnd > 0) {
@@ -1706,30 +1700,30 @@ public class StringUtil {
 				// 非html标签字符
 				if (!isTag) {
 					if (n >= len) {
-						result += tag.substring(0, len);
+						result.append(tag, 0, len);
 						break;
 					} else {
 						len -= n;
 					}
 				}
 
-				result += tag;
+				result.append(tag);
 				isTag = false;
 				i = end;
 				end = 0;
 			} else { // 非html标签字符
 				len--;
-				result += c;
+				result.append(c);
 			}
 		}
 		// 添加未结束的html标签
 		for (String endTag : tags) {
-			result += "</" + endTag + ">";
+			result.append("</").append(endTag).append(">");
 		}
 		if (i < length) {
-			result += tail;
+			result.append(tail);
 		}
-		return result;
+		return result.toString();
 	}
 
 	public static String getProperty(String property) {
@@ -1742,7 +1736,7 @@ public class StringUtil {
 	/**
 	 * 解析前台encodeURIComponent编码后的参数
 	 *
-	 * @param encodeURIComponent
+	 * @param property
 	 *            (encodeURIComponent(no))
 	 * @return
 	 */
@@ -2049,7 +2043,6 @@ public class StringUtil {
 
 	/**
 	 * 判断这个类是不是java自带的类
-	 * @param clazz
 	 * @return
 	 */
 	public static String getEmptyString() {

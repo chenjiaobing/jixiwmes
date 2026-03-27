@@ -1,17 +1,16 @@
 package com.base.common.util;
 
+import lombok.var;
 import org.apache.commons.io.IOUtils;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.NameValuePair;
-import org.apache.http.client.HttpClient;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.conn.ssl.TrustStrategy;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
@@ -23,60 +22,48 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ByteArrayResource;
 
-import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSession;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
-import java.security.cert.CertificateException;
-import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
- * @Package com.base.common.util
+ * HTTP 请求工具类（支持 HTTP/HTTPS、GET/POST、文件下载）
+ * 使用连接池，线程安全，适合生产环境
+ *
+ * @author base-boot
  * @date 2021/11/2 4:35 下午
- * @description
  */
 public class HttpUtils {
-    private static final PoolingHttpClientConnectionManager connMgr;
-    private static final RequestConfig requestConfig;
-    private static final int MAX_TIMEOUT = 50000;
-
     private static final Logger logger = LoggerFactory.getLogger(HttpUtils.class);
 
-    static {
-        // 设置连接池
-        connMgr = new PoolingHttpClientConnectionManager();
-        // 设置连接池大小
-        connMgr.setMaxTotal(100);
-        connMgr.setDefaultMaxPerRoute(connMgr.getMaxTotal());
-        // Validate connections after 1 sec of inactivity
-        connMgr.setValidateAfterInactivity(5000);
-        RequestConfig.Builder configBuilder = RequestConfig.custom();
-        // 设置连接超时
-        configBuilder.setConnectTimeout(MAX_TIMEOUT);
-        // 设置读取超时
-        configBuilder.setSocketTimeout(MAX_TIMEOUT);
-        // 设置从连接池获取连接实例的超时
-        configBuilder.setConnectionRequestTimeout(MAX_TIMEOUT);
+    // 连接池配置
+    private static final PoolingHttpClientConnectionManager CONNECTION_MANAGER;
+    private static final RequestConfig DEFAULT_REQUEST_CONFIG;
+    private static final int MAX_TIMEOUT = 50000;
 
-        requestConfig = configBuilder.build();
+    static {
+        // 初始化连接池
+        CONNECTION_MANAGER = new PoolingHttpClientConnectionManager();
+        CONNECTION_MANAGER.setMaxTotal(100);
+        CONNECTION_MANAGER.setDefaultMaxPerRoute(100);
+        CONNECTION_MANAGER.setValidateAfterInactivity(5000);
+
+        // 默认请求配置
+        DEFAULT_REQUEST_CONFIG = RequestConfig.custom()
+                .setConnectTimeout(MAX_TIMEOUT)
+                .setSocketTimeout(MAX_TIMEOUT)
+                .setConnectionRequestTimeout(MAX_TIMEOUT)
+                .build();
     }
 
-    /**
-     * 发送 GET 请求（HTTP），不带输入数据
-     *
-     * @param url
-     * @return
-     */
+    // ===================== GET 请求 =====================
     public static String doGet(String url) {
-        return doGet(url, new HashMap<String, Object>());
+        return doGet(url, new HashMap<>());
     }
 
     /**
@@ -87,262 +74,153 @@ public class HttpUtils {
      */
     public static String doGet(String url,int timeOut) throws IOException {
 
-        return doGet(url, new HashMap<String, Object>(),timeOut);
+        return doGet(url, new HashMap<>(),timeOut);
     }
 
-
-    /**
-     * 发送 GET 请求（HTTP），K-V形式
-     *
-     * @param url
-     * @param params
-     * @return
-     */
     public static String doGet(String url, Map<String, Object> params) {
-        String apiUrl = url;
-        StringBuffer param = new StringBuffer();
-        int i = 0;
-        for (String key : params.keySet()) {
-            if (i == 0) {
-                param.append("?");
-            } else {
-                param.append("&");
-                param.append(key).append("=").append(params.get(key));
-                i++;
-            }
-        }
-        apiUrl += param;
-        String result = null;
-        HttpClient httpClient = null;
-        if (apiUrl.startsWith("https")) {
-            httpClient = HttpClients.custom().setSSLSocketFactory(createSSLConnSocketFactory())
-                    .setConnectionManager(connMgr).setDefaultRequestConfig(requestConfig).build();
-        } else {
-            httpClient = HttpClients.createDefault();
-        }
         try {
-            HttpGet httpGet = new HttpGet(apiUrl);
-            HttpResponse response = httpClient.execute(httpGet);
-            HttpEntity entity = response.getEntity();
-            if (entity != null) {
-                InputStream instream = entity.getContent();
-                result = IOUtils.toString(instream, StandardCharsets.UTF_8);
-            }
+            return doGet(url, params, MAX_TIMEOUT);
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.error("GET 请求异常", e);
+            return null;
         }
-        return result;
     }
 
-    /**
-     * 发送 GET 请求（HTTP），K-V形式
-     *
-     * @param url
-     * @param params
-     * @return
-     */
-    public static String doGet(String url, Map<String, Object> params,int timeOut) throws IOException {
-        String apiUrl = url;
-        StringBuffer param = new StringBuffer();
-        int i = 0;
-        for (String key : params.keySet()) {
-            if (i == 0) {
-                param.append("?");
-            } else {
-                param.append("&");
-                param.append(key).append("=").append(params.get(key));
-                i++;
-            }
-        }
-        apiUrl += param;
-        String result = null;
-        HttpClient httpClient = null;
-        if (apiUrl.startsWith("https")) {
-            httpClient = HttpClients.custom().setSSLSocketFactory(createSSLConnSocketFactory())
-                    .setConnectionManager(connMgr).setDefaultRequestConfig(requestConfig).build();
-        } else {
-            httpClient = HttpClients.createDefault();
-        }
+    public static String doGet(String url, Map<String, Object> params, int timeout) throws IOException {
+        String apiUrl = buildGetUrl(url, params);
+        CloseableHttpClient client = getHttpClient(apiUrl);
+
         HttpGet httpGet = new HttpGet(apiUrl);
-
-        RequestConfig requestConfig = RequestConfig.custom()
-                .setConnectTimeout(timeOut).setConnectionRequestTimeout(timeOut)
-                .setSocketTimeout(timeOut).build();
-        httpGet.setConfig(requestConfig);
-
-        HttpResponse response = httpClient.execute(httpGet);
+        httpGet.setConfig(buildRequestConfig(timeout));
+        HttpResponse response = client.execute(httpGet);
         HttpEntity entity = response.getEntity();
+
         if (entity != null) {
-            InputStream instream = entity.getContent();
-            result = IOUtils.toString(instream, StandardCharsets.UTF_8);
-        }
-
-        return result;
-    }
-
-
-    public static ByteArrayResource downfile(String url, Map<String, Object> params,String token) {
-        String apiUrl = url;
-        StringBuffer param = new StringBuffer();
-        int i = 0;
-        for (String key : params.keySet()) {
-            if (i == 0) {
-                param.append("?");
-            } else {
-                param.append("&");
-                param.append(key).append("=").append(params.get(key));
-                i++;
+            try (InputStream is = entity.getContent()) {
+                return IOUtils.toString(is, StandardCharsets.UTF_8);
             }
         }
-        apiUrl += param;
-        ByteArrayResource result = null;
-        CloseableHttpClient httpClient = null;
-        if (apiUrl.startsWith("https")) {
-            httpClient = HttpClients.custom().setSSLSocketFactory(createSSLConnSocketFactory())
-                    .setConnectionManager(connMgr).setDefaultRequestConfig(requestConfig).build();
-        } else {
-            httpClient = HttpClients.createDefault();
-        }
+        return null;
+    }
+
+    // ===================== 文件下载 =====================
+    public static ByteArrayResource downfile(String url, Map<String, Object> params, String token) {
+        String apiUrl = buildGetUrl(url, params);
+        CloseableHttpClient client = getHttpClient(apiUrl);
+
         try {
             HttpGet httpGet = new HttpGet(apiUrl);
-            httpGet.addHeader("X-Access-Token",token);
-            httpGet.addHeader("USER-AGENT","Chrome");
-            CloseableHttpResponse response = httpClient.execute(httpGet);
-            HttpEntity entity = response.getEntity();
-            if (entity != null) {
-//                result = entity.getContent();
-                result =  new ByteArrayResource(IOUtils.toByteArray( entity.getContent()));
+            httpGet.addHeader("X-Access-Token", token);
+            httpGet.addHeader("USER-AGENT", "Chrome");
+
+            try (CloseableHttpResponse response = client.execute(httpGet)) {
+                HttpEntity entity = response.getEntity();
+                if (entity != null) {
+                    try (InputStream is = entity.getContent()) {
+                        return new ByteArrayResource(IOUtils.toByteArray(is));
+                    }
+                }
             }
-            response.close();
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.error("文件下载失败", e);
         }
-        return result;
+        return null;
     }
 
-    /**
-     * 发送 POST 请求（HTTP），不带输入数据
-     *
-     * @param apiUrl
-     * @return
-     */
+    // ===================== POST 请求 =====================
     public static String doPost(String apiUrl) {
-        return doPost(apiUrl, new HashMap<String, Object>());
+        return doPost(apiUrl, new HashMap<>());
     }
 
-    /**
-     * 发送 POST 请求，K-V形式
-     *
-     * @param apiUrl API接口URL
-     * @param params 参数map
-     * @return
-     */
     public static String doPost(String apiUrl, Map<String, Object> params) {
-        CloseableHttpClient httpClient = null;
-        if (apiUrl.startsWith("https")) {
-            httpClient = HttpClients.custom().setSSLSocketFactory(createSSLConnSocketFactory())
-                    .setConnectionManager(connMgr).setDefaultRequestConfig(requestConfig).build();
-        } else {
-            httpClient = HttpClients.createDefault();
-        }
-        String httpStr = null;
+        CloseableHttpClient client = getHttpClient(apiUrl);
         HttpPost httpPost = new HttpPost(apiUrl);
-        CloseableHttpResponse response = null;
+        httpPost.setConfig(DEFAULT_REQUEST_CONFIG);
 
         try {
-            httpPost.setConfig(requestConfig);
-            List<NameValuePair> pairList = new ArrayList<>(params.size());
-            for (Map.Entry<String, Object> entry : params.entrySet()) {
-                NameValuePair pair = new BasicNameValuePair(entry.getKey(), entry.getValue() != null ? entry.getValue().toString() : "");
-                pairList.add(pair);
-            }
+            // form 表单参数
+            var pairList = new ArrayList<NameValuePair>();
+            params.forEach((k, v) ->
+                    pairList.add(new BasicNameValuePair(k, v == null ? "" : v.toString()))
+            );
             httpPost.setEntity(new UrlEncodedFormEntity(pairList, StandardCharsets.UTF_8));
-            httpPost.setHeader("Content-Type","application/x-www-form-urlencoded;charset=utf-8");
-            response = httpClient.execute(httpPost);
-            HttpEntity entity = response.getEntity();
-            httpStr = EntityUtils.toString(entity, "UTF-8");
-        } catch (IOException e) {
-            e.printStackTrace();
-        } finally {
-            if (response != null) {
-                try {
-                    EntityUtils.consume(response.getEntity());
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
+            httpPost.setHeader("Content-Type", "application/x-www-form-urlencoded;charset=utf-8");
+
+            try (CloseableHttpResponse response = client.execute(httpPost)) {
+                return EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
             }
+        } catch (IOException e) {
+            logger.error("POST 请求异常", e);
+            return null;
         }
-        return httpStr;
     }
 
-    /**
-     * 发送 POST 请求，JSON形式，接收端需要支持json形式，否则取不到数据
-     *
-     * @param apiUrl
-     * @param json   json对象
-     * @return
-     */
     public static String doPost(String apiUrl, String json) {
-        CloseableHttpClient httpClient = null;
-        if (apiUrl.startsWith("https")) {
-            httpClient = HttpClients.custom().setSSLSocketFactory(createSSLConnSocketFactory()).setConnectionManager(connMgr).setDefaultRequestConfig(requestConfig).build();
-        } else {
-            httpClient = HttpClients.createDefault();
-        }
-        String httpStr = null;
+        CloseableHttpClient client = getHttpClient(apiUrl);
         HttpPost httpPost = new HttpPost(apiUrl);
-        CloseableHttpResponse response = null;
+        httpPost.setConfig(DEFAULT_REQUEST_CONFIG);
 
         try {
-            httpPost.setConfig(requestConfig);
-            StringEntity stringEntity = new StringEntity(json, "UTF-8");// 解决中文乱码问题
-            stringEntity.setContentEncoding("UTF-8");
-            stringEntity.setContentType("application/json");
-            httpPost.setEntity(stringEntity);
-            response = httpClient.execute(httpPost);
-            HttpEntity entity = response.getEntity();
-            httpStr = EntityUtils.toString(entity, "UTF-8");
-            logger.info("http请求返回:{}",httpStr);
-        } catch (IOException e) {
-            e.printStackTrace();
-        } finally {
-            if (response != null) {
-                try {
-                    EntityUtils.consume(response.getEntity());
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
+            StringEntity entity = new StringEntity(json, StandardCharsets.UTF_8);
+            entity.setContentType("application/json;charset=utf-8");
+            httpPost.setEntity(entity);
+
+            try (CloseableHttpResponse response = client.execute(httpPost)) {
+                String result = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
+                logger.info("POST JSON 返回: {}", result);
+                return result;
             }
+        } catch (IOException e) {
+            logger.error("POST JSON 请求异常", e);
+            return null;
         }
-        return httpStr;
+    }
+
+    // ===================== 工具方法 =====================
+    private static String buildGetUrl(String url, Map<String, Object> params) {
+        if (params == null || params.isEmpty()) {
+            return url;
+        }
+
+        StringBuilder sb = new StringBuilder(url);
+        sb.append("?");
+        params.forEach((k, v) -> sb.append(k).append("=").append(v).append("&"));
+        return sb.deleteCharAt(sb.length() - 1).toString();
+    }
+
+    private static CloseableHttpClient getHttpClient(String url) {
+        if (url.startsWith("https")) {
+            return HttpClients.custom()
+                    .setSSLSocketFactory(createSSLFactory())
+                    .setConnectionManager(CONNECTION_MANAGER)
+                    .setDefaultRequestConfig(DEFAULT_REQUEST_CONFIG)
+                    .build();
+        } else {
+            return HttpClients.createDefault();
+        }
+    }
+
+    private static RequestConfig buildRequestConfig(int timeout) {
+        return RequestConfig.custom()
+                .setConnectTimeout(timeout)
+                .setSocketTimeout(timeout)
+                .setConnectionRequestTimeout(timeout)
+                .build();
     }
 
     /**
-     * 创建SSL安全连接
-     *
-     * @return
+     * 创建忽略证书的 SSL 工厂
      */
-    private static SSLConnectionSocketFactory createSSLConnSocketFactory() {
-        SSLConnectionSocketFactory sslsf = null;
+    private static SSLConnectionSocketFactory createSSLFactory() {
         try {
-            SSLContext sslContext = new SSLContextBuilder().loadTrustMaterial(null, new TrustStrategy() {
+            SSLContext sslContext = new SSLContextBuilder()
+                    .loadTrustMaterial(null, (chain, authType) -> true)
+                    .build();
 
-                @Override
-                public boolean isTrusted(X509Certificate[] chain, String authType) throws CertificateException {
-                    return true;
-                }
-            }).build();
-            sslsf = new SSLConnectionSocketFactory(sslContext, new HostnameVerifier() {
-
-                @Override
-                public boolean verify(String arg0, SSLSession arg1) {
-                    return true;
-                }
-            });
+            return new SSLConnectionSocketFactory(sslContext, (host, session) -> true);
         } catch (GeneralSecurityException e) {
-            e.printStackTrace();
+            logger.error("SSL 初始化失败", e);
+            return null;
         }
-        return sslsf;
     }
-
 }

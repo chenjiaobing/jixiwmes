@@ -1,5 +1,4 @@
-(function() { function e(t, n, r) { function s(o, u) { if (!n[o]) { if (!t[o]) { const a = typeof require === 'function' && require; if (!u && a) return a(o, !0); if (i) return i(o, !0); const f = new Error("Cannot find module '" + o + "'"); throw f.code = 'MODULE_NOT_FOUND', f } const l = n[o] = { exports: {} }; t[o][0].call(l.exports, function(e) { const n = t[o][1][e]; return s(n || e) }, l, l.exports, e, t, n, r) } return n[o].exports } var i = typeof require === 'function' && require; for (let o = 0; o < r.length; o++)s(r[o]); return s } return e })()({
- 1: [function(_dereq_, module, exports) {
+(function() { function e(t, n, r) { function s(o, u) { if (!n[o]) { if (!t[o]) { var a = typeof require === 'function' && require; if (!u && a) return a(o, !0); if (i) return i(o, !0); var f = new Error("Cannot find module '" + o + "'"); throw f.code = 'MODULE_NOT_FOUND', f } var l = n[o] = { exports: {} }; t[o][0].call(l.exports, function(e) { var n = t[o][1][e]; return s(n || e) }, l, l.exports, e, t, n, r) } return n[o].exports } var i = typeof require === 'function' && require; for (var o = 0; o < r.length; o++)s(r[o]); return s } return e })()({ 1: [function(_dereq_, module, exports) {
 (function (global) {
 'use strict'
 
@@ -31,7 +30,7 @@ if (global._babelPolyfill && typeof console !== 'undefined' && console.warn) {
 
 global._babelPolyfill = true
 }).call(this, typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : typeof window !== 'undefined' ? window : {})
-}, { 10: 10, 2: 2, 279: 279, 280: 280, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9 }],
+}, { '10': 10, '2': 2, '279': 279, '280': 280, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9 }],
 2: [function(_dereq_, module, exports) {
 _dereq_(254)
 _dereq_(190)
@@ -172,41 +171,41 @@ _dereq_(220)
 _dereq_(222)
 _dereq_(221)
 module.exports = _dereq_(30)
-}, { 130: 130, 131: 131, 132: 132, 133: 133, 134: 134, 135: 135, 136: 136, 137: 137, 138: 138, 139: 139, 140: 140, 141: 141, 142: 142, 143: 143, 144: 144, 145: 145, 146: 146, 147: 147, 148: 148, 149: 149, 150: 150, 151: 151, 152: 152, 153: 153, 154: 154, 155: 155, 156: 156, 157: 157, 158: 158, 159: 159, 160: 160, 161: 161, 162: 162, 163: 163, 164: 164, 165: 165, 166: 166, 167: 167, 168: 168, 169: 169, 170: 170, 171: 171, 172: 172, 173: 173, 174: 174, 175: 175, 176: 176, 177: 177, 178: 178, 179: 179, 180: 180, 181: 181, 182: 182, 183: 183, 184: 184, 185: 185, 186: 186, 187: 187, 188: 188, 189: 189, 190: 190, 191: 191, 192: 192, 193: 193, 194: 194, 195: 195, 196: 196, 197: 197, 198: 198, 199: 199, 200: 200, 201: 201, 202: 202, 203: 203, 204: 204, 205: 205, 206: 206, 207: 207, 208: 208, 209: 209, 210: 210, 211: 211, 212: 212, 213: 213, 214: 214, 215: 215, 216: 216, 217: 217, 218: 218, 219: 219, 220: 220, 221: 221, 222: 222, 223: 223, 224: 224, 225: 225, 226: 226, 227: 227, 228: 228, 229: 229, 230: 230, 231: 231, 232: 232, 233: 233, 234: 234, 235: 235, 236: 236, 237: 237, 238: 238, 239: 239, 240: 240, 241: 241, 242: 242, 243: 243, 244: 244, 245: 245, 246: 246, 247: 247, 248: 248, 249: 249, 250: 250, 251: 251, 252: 252, 253: 253, 254: 254, 255: 255, 256: 256, 257: 257, 258: 258, 259: 259, 260: 260, 261: 261, 262: 262, 263: 263, 264: 264, 265: 265, 266: 266, 267: 267, 30: 30 }],
+}, { '130': 130, '131': 131, '132': 132, '133': 133, '134': 134, '135': 135, '136': 136, '137': 137, '138': 138, '139': 139, '140': 140, '141': 141, '142': 142, '143': 143, '144': 144, '145': 145, '146': 146, '147': 147, '148': 148, '149': 149, '150': 150, '151': 151, '152': 152, '153': 153, '154': 154, '155': 155, '156': 156, '157': 157, '158': 158, '159': 159, '160': 160, '161': 161, '162': 162, '163': 163, '164': 164, '165': 165, '166': 166, '167': 167, '168': 168, '169': 169, '170': 170, '171': 171, '172': 172, '173': 173, '174': 174, '175': 175, '176': 176, '177': 177, '178': 178, '179': 179, '180': 180, '181': 181, '182': 182, '183': 183, '184': 184, '185': 185, '186': 186, '187': 187, '188': 188, '189': 189, '190': 190, '191': 191, '192': 192, '193': 193, '194': 194, '195': 195, '196': 196, '197': 197, '198': 198, '199': 199, '200': 200, '201': 201, '202': 202, '203': 203, '204': 204, '205': 205, '206': 206, '207': 207, '208': 208, '209': 209, '210': 210, '211': 211, '212': 212, '213': 213, '214': 214, '215': 215, '216': 216, '217': 217, '218': 218, '219': 219, '220': 220, '221': 221, '222': 222, '223': 223, '224': 224, '225': 225, '226': 226, '227': 227, '228': 228, '229': 229, '230': 230, '231': 231, '232': 232, '233': 233, '234': 234, '235': 235, '236': 236, '237': 237, '238': 238, '239': 239, '240': 240, '241': 241, '242': 242, '243': 243, '244': 244, '245': 245, '246': 246, '247': 247, '248': 248, '249': 249, '250': 250, '251': 251, '252': 252, '253': 253, '254': 254, '255': 255, '256': 256, '257': 257, '258': 258, '259': 259, '260': 260, '261': 261, '262': 262, '263': 263, '264': 264, '265': 265, '266': 266, '267': 267, '30': 30 }],
 3: [function(_dereq_, module, exports) {
 _dereq_(268)
 module.exports = _dereq_(30).Array.includes
-}, { 268: 268, 30: 30 }],
+}, { '268': 268, '30': 30 }],
 4: [function(_dereq_, module, exports) {
 _dereq_(269)
 module.exports = _dereq_(30).Object.entries
-}, { 269: 269, 30: 30 }],
+}, { '269': 269, '30': 30 }],
 5: [function(_dereq_, module, exports) {
 _dereq_(270)
 module.exports = _dereq_(30).Object.getOwnPropertyDescriptors
-}, { 270: 270, 30: 30 }],
+}, { '270': 270, '30': 30 }],
 6: [function(_dereq_, module, exports) {
 _dereq_(271)
 module.exports = _dereq_(30).Object.values
-}, { 271: 271, 30: 30 }],
+}, { '271': 271, '30': 30 }],
 7: [function(_dereq_, module, exports) {
 'use strict'
 _dereq_(208)
 _dereq_(272)
-module.exports = _dereq_(30).Promise.finally
-}, { 208: 208, 272: 272, 30: 30 }],
+module.exports = _dereq_(30).Promise['finally']
+}, { '208': 208, '272': 272, '30': 30 }],
 8: [function(_dereq_, module, exports) {
 _dereq_(273)
 module.exports = _dereq_(30).String.padEnd
-}, { 273: 273, 30: 30 }],
+}, { '273': 273, '30': 30 }],
 9: [function(_dereq_, module, exports) {
 _dereq_(274)
 module.exports = _dereq_(30).String.padStart
-}, { 274: 274, 30: 30 }],
+}, { '274': 274, '30': 30 }],
 10: [function(_dereq_, module, exports) {
 _dereq_(275)
 module.exports = _dereq_(127).f('asyncIterator')
-}, { 127: 127, 275: 275 }],
+}, { '127': 127, '275': 275 }],
 11: [function(_dereq_, module, exports) {
 module.exports = function (it) {
   if (typeof it !== 'function') throw TypeError(it + ' is not a function!')
@@ -214,31 +213,31 @@ module.exports = function (it) {
 }
 }, {}],
 12: [function(_dereq_, module, exports) {
-const cof = _dereq_(26)
+var cof = _dereq_(26)
 module.exports = function (it, msg) {
   if (typeof it !== 'number' && cof(it) != 'Number') throw TypeError(msg)
   return +it
 }
-}, { 26: 26 }],
+}, { '26': 26 }],
 13: [function(_dereq_, module, exports) {
 // 22.1.3.31 Array.prototype[@@unscopables]
-const UNSCOPABLES = _dereq_(128)('unscopables')
-const ArrayProto = Array.prototype
+var UNSCOPABLES = _dereq_(128)('unscopables')
+var ArrayProto = Array.prototype
 if (ArrayProto[UNSCOPABLES] == undefined) _dereq_(48)(ArrayProto, UNSCOPABLES, {})
 module.exports = function (key) {
   ArrayProto[UNSCOPABLES][key] = true
 }
-}, { 128: 128, 48: 48 }],
+}, { '128': 128, '48': 48 }],
 14: [function(_dereq_, module, exports) {
 'use strict'
-const at = _dereq_(105)(true)
+var at = _dereq_(105)(true)
 
  // `AdvanceStringIndex` abstract operation
 // https://tc39.github.io/ecma262/#sec-advancestringindex
 module.exports = function (S, index, unicode) {
   return index + (unicode ? at(S, index).length : 1)
 }
-}, { 105: 105 }],
+}, { '105': 105 }],
 15: [function(_dereq_, module, exports) {
 module.exports = function (it, Constructor, name, forbiddenField) {
   if (!(it instanceof Constructor) || (forbiddenField !== undefined && forbiddenField in it)) {
@@ -247,27 +246,27 @@ module.exports = function (it, Constructor, name, forbiddenField) {
 }
 }, {}],
 16: [function(_dereq_, module, exports) {
-const isObject = _dereq_(57)
+var isObject = _dereq_(57)
 module.exports = function (it) {
   if (!isObject(it)) throw TypeError(it + ' is not an object!')
   return it
 }
-}, { 57: 57 }],
+}, { '57': 57 }],
 17: [function(_dereq_, module, exports) {
 // 22.1.3.3 Array.prototype.copyWithin(target, start, end = this.length)
 'use strict'
-const toObject = _dereq_(118)
-const toAbsoluteIndex = _dereq_(113)
-const toLength = _dereq_(117)
+var toObject = _dereq_(118)
+var toAbsoluteIndex = _dereq_(113)
+var toLength = _dereq_(117)
 
 module.exports = [].copyWithin || function copyWithin(target /* = 0 */, start /* = 0, end = @length */) {
-  const O = toObject(this)
-  const len = toLength(O.length)
-  let to = toAbsoluteIndex(target, len)
-  let from = toAbsoluteIndex(start, len)
-  const end = arguments.length > 2 ? arguments[2] : undefined
-  let count = Math.min((end === undefined ? len : toAbsoluteIndex(end, len)) - from, len - to)
-  let inc = 1
+  var O = toObject(this)
+  var len = toLength(O.length)
+  var to = toAbsoluteIndex(target, len)
+  var from = toAbsoluteIndex(start, len)
+  var end = arguments.length > 2 ? arguments[2] : undefined
+  var count = Math.min((end === undefined ? len : toAbsoluteIndex(end, len)) - from, len - to)
+  var inc = 1
   if (from < to && to < from + count) {
     inc = -1
     from += count - 1
@@ -280,36 +279,36 @@ module.exports = [].copyWithin || function copyWithin(target /* = 0 */, start /*
     from += inc
   } return O
 }
-}, { 113: 113, 117: 117, 118: 118 }],
+}, { '113': 113, '117': 117, '118': 118 }],
 18: [function(_dereq_, module, exports) {
 // 22.1.3.6 Array.prototype.fill(value, start = 0, end = this.length)
 'use strict'
-const toObject = _dereq_(118)
-const toAbsoluteIndex = _dereq_(113)
-const toLength = _dereq_(117)
+var toObject = _dereq_(118)
+var toAbsoluteIndex = _dereq_(113)
+var toLength = _dereq_(117)
 module.exports = function fill(value /* , start = 0, end = @length */) {
-  const O = toObject(this)
-  const length = toLength(O.length)
-  const aLen = arguments.length
-  let index = toAbsoluteIndex(aLen > 1 ? arguments[1] : undefined, length)
-  const end = aLen > 2 ? arguments[2] : undefined
-  const endPos = end === undefined ? length : toAbsoluteIndex(end, length)
+  var O = toObject(this)
+  var length = toLength(O.length)
+  var aLen = arguments.length
+  var index = toAbsoluteIndex(aLen > 1 ? arguments[1] : undefined, length)
+  var end = aLen > 2 ? arguments[2] : undefined
+  var endPos = end === undefined ? length : toAbsoluteIndex(end, length)
   while (endPos > index) O[index++] = value
   return O
 }
-}, { 113: 113, 117: 117, 118: 118 }],
+}, { '113': 113, '117': 117, '118': 118 }],
 19: [function(_dereq_, module, exports) {
 // false -> Array#indexOf
 // true  -> Array#includes
-const toIObject = _dereq_(116)
-const toLength = _dereq_(117)
-const toAbsoluteIndex = _dereq_(113)
+var toIObject = _dereq_(116)
+var toLength = _dereq_(117)
+var toAbsoluteIndex = _dereq_(113)
 module.exports = function (IS_INCLUDES) {
   return function ($this, el, fromIndex) {
-    const O = toIObject($this)
-    const length = toLength(O.length)
-    let index = toAbsoluteIndex(fromIndex, length)
-    let value
+    var O = toIObject($this)
+    var length = toLength(O.length)
+    var index = toAbsoluteIndex(fromIndex, length)
+    var value
     // Array#includes uses SameValueZero equality algorithm
     // eslint-disable-next-line no-self-compare
     if (IS_INCLUDES && el != el) {
@@ -328,7 +327,7 @@ module.exports = function (IS_INCLUDES) {
 } return !IS_INCLUDES && -1
   }
 }
-}, { 113: 113, 116: 116, 117: 117 }],
+}, { '113': 113, '116': 116, '117': 117 }],
 20: [function(_dereq_, module, exports) {
 // 0 -> Array#forEach
 // 1 -> Array#map
@@ -337,27 +336,27 @@ module.exports = function (IS_INCLUDES) {
 // 4 -> Array#every
 // 5 -> Array#find
 // 6 -> Array#findIndex
-const ctx = _dereq_(32)
-const IObject = _dereq_(53)
-const toObject = _dereq_(118)
-const toLength = _dereq_(117)
-const asc = _dereq_(23)
+var ctx = _dereq_(32)
+var IObject = _dereq_(53)
+var toObject = _dereq_(118)
+var toLength = _dereq_(117)
+var asc = _dereq_(23)
 module.exports = function (TYPE, $create) {
-  const IS_MAP = TYPE == 1
-  const IS_FILTER = TYPE == 2
-  const IS_SOME = TYPE == 3
-  const IS_EVERY = TYPE == 4
-  const IS_FIND_INDEX = TYPE == 6
-  const NO_HOLES = TYPE == 5 || IS_FIND_INDEX
-  const create = $create || asc
+  var IS_MAP = TYPE == 1
+  var IS_FILTER = TYPE == 2
+  var IS_SOME = TYPE == 3
+  var IS_EVERY = TYPE == 4
+  var IS_FIND_INDEX = TYPE == 6
+  var NO_HOLES = TYPE == 5 || IS_FIND_INDEX
+  var create = $create || asc
   return function ($this, callbackfn, that) {
-    const O = toObject($this)
-    const self = IObject(O)
-    const f = ctx(callbackfn, that, 3)
-    const length = toLength(self.length)
-    let index = 0
-    const result = IS_MAP ? create($this, length) : IS_FILTER ? create($this, 0) : undefined
-    let val, res
+    var O = toObject($this)
+    var self = IObject(O)
+    var f = ctx(callbackfn, that, 3)
+    var length = toLength(self.length)
+    var index = 0
+    var result = IS_MAP ? create($this, length) : IS_FILTER ? create($this, 0) : undefined
+    var val, res
     for (;length > index; index++) {
  if (NO_HOLES || index in self) {
       val = self[index]
@@ -378,20 +377,20 @@ module.exports = function (TYPE, $create) {
     return IS_FIND_INDEX ? -1 : IS_SOME || IS_EVERY ? IS_EVERY : result
   }
 }
-}, { 117: 117, 118: 118, 23: 23, 32: 32, 53: 53 }],
+}, { '117': 117, '118': 118, '23': 23, '32': 32, '53': 53 }],
 21: [function(_dereq_, module, exports) {
-const aFunction = _dereq_(11)
-const toObject = _dereq_(118)
-const IObject = _dereq_(53)
-const toLength = _dereq_(117)
+var aFunction = _dereq_(11)
+var toObject = _dereq_(118)
+var IObject = _dereq_(53)
+var toLength = _dereq_(117)
 
 module.exports = function (that, callbackfn, aLen, memo, isRight) {
   aFunction(callbackfn)
-  const O = toObject(that)
-  const self = IObject(O)
-  const length = toLength(O.length)
-  let index = isRight ? length - 1 : 0
-  const i = isRight ? -1 : 1
+  var O = toObject(that)
+  var self = IObject(O)
+  var length = toLength(O.length)
+  var index = isRight ? length - 1 : 0
+  var i = isRight ? -1 : 1
   if (aLen < 2) {
  for (;;) {
     if (index in self) {
@@ -412,14 +411,14 @@ module.exports = function (that, callbackfn, aLen, memo, isRight) {
 }
   return memo
 }
-}, { 11: 11, 117: 117, 118: 118, 53: 53 }],
+}, { '11': 11, '117': 117, '118': 118, '53': 53 }],
 22: [function(_dereq_, module, exports) {
-const isObject = _dereq_(57)
-const isArray = _dereq_(55)
-const SPECIES = _dereq_(128)('species')
+var isObject = _dereq_(57)
+var isArray = _dereq_(55)
+var SPECIES = _dereq_(128)('species')
 
 module.exports = function (original) {
-  let C
+  var C
   if (isArray(original)) {
     C = original.constructor
     // cross-realm fallback
@@ -430,24 +429,24 @@ module.exports = function (original) {
     }
   } return C === undefined ? Array : C
 }
-}, { 128: 128, 55: 55, 57: 57 }],
+}, { '128': 128, '55': 55, '57': 57 }],
 23: [function(_dereq_, module, exports) {
 // 9.4.2.3 ArraySpeciesCreate(originalArray, length)
-const speciesConstructor = _dereq_(22)
+var speciesConstructor = _dereq_(22)
 
 module.exports = function (original, length) {
   return new (speciesConstructor(original))(length)
 }
-}, { 22: 22 }],
+}, { '22': 22 }],
 24: [function(_dereq_, module, exports) {
 'use strict'
-const aFunction = _dereq_(11)
-const isObject = _dereq_(57)
-const invoke = _dereq_(52)
-const arraySlice = [].slice
-const factories = {}
+var aFunction = _dereq_(11)
+var isObject = _dereq_(57)
+var invoke = _dereq_(52)
+var arraySlice = [].slice
+var factories = {}
 
-const construct = function (F, len, args) {
+var construct = function (F, len, args) {
   if (!(len in factories)) {
     for (var n = [], i = 0; i < len; i++) n[i] = 'a[' + i + ']'
     // eslint-disable-next-line no-new-func
@@ -456,32 +455,32 @@ const construct = function (F, len, args) {
 }
 
 module.exports = Function.bind || function bind(that /* , ...args */) {
-  const fn = aFunction(this)
-  const partArgs = arraySlice.call(arguments, 1)
-  const bound = function (/* args... */) {
-    const args = partArgs.concat(arraySlice.call(arguments))
+  var fn = aFunction(this)
+  var partArgs = arraySlice.call(arguments, 1)
+  var bound = function (/* args... */) {
+    var args = partArgs.concat(arraySlice.call(arguments))
     return this instanceof bound ? construct(fn, args.length, args) : invoke(fn, args, that)
   }
   if (isObject(fn.prototype)) bound.prototype = fn.prototype
   return bound
 }
-}, { 11: 11, 52: 52, 57: 57 }],
+}, { '11': 11, '52': 52, '57': 57 }],
 25: [function(_dereq_, module, exports) {
 // getting tag from 19.1.3.6 Object.prototype.toString()
-const cof = _dereq_(26)
-const TAG = _dereq_(128)('toStringTag')
+var cof = _dereq_(26)
+var TAG = _dereq_(128)('toStringTag')
 // ES3 wrong here
-const ARG = cof(function () { return arguments }()) == 'Arguments'
+var ARG = cof(function () { return arguments }()) == 'Arguments'
 
 // fallback for IE11 Script Access Denied error
-const tryGet = function (it, key) {
+var tryGet = function (it, key) {
   try {
     return it[key]
   } catch (e) { /* empty */ }
 }
 
 module.exports = function (it) {
-  let O, T, B
+  var O, T, B
   return it === undefined ? 'Undefined' : it === null ? 'Null'
     // @@toStringTag case
     : typeof (T = tryGet(O = Object(it), TAG)) === 'string' ? T
@@ -490,9 +489,9 @@ module.exports = function (it) {
     // ES3 arguments fallback
     : (B = cof(O)) == 'Object' && typeof O.callee === 'function' ? 'Arguments' : B
 }
-}, { 128: 128, 26: 26 }],
+}, { '128': 128, '26': 26 }],
 26: [function(_dereq_, module, exports) {
-const toString = {}.toString
+var toString = {}.toString
 
 module.exports = function (it) {
   return toString.call(it).slice(8, -1)
@@ -500,24 +499,24 @@ module.exports = function (it) {
 }, {}],
 27: [function(_dereq_, module, exports) {
 'use strict'
-const dP = _dereq_(75).f
-const create = _dereq_(74)
-const redefineAll = _dereq_(93)
-const ctx = _dereq_(32)
-const anInstance = _dereq_(15)
-const forOf = _dereq_(45)
-const $iterDefine = _dereq_(61)
-const step = _dereq_(63)
-const setSpecies = _dereq_(99)
-const DESCRIPTORS = _dereq_(36)
-const fastKey = _dereq_(70).fastKey
-const validate = _dereq_(125)
-const SIZE = DESCRIPTORS ? '_s' : 'size'
+var dP = _dereq_(75).f
+var create = _dereq_(74)
+var redefineAll = _dereq_(93)
+var ctx = _dereq_(32)
+var anInstance = _dereq_(15)
+var forOf = _dereq_(45)
+var $iterDefine = _dereq_(61)
+var step = _dereq_(63)
+var setSpecies = _dereq_(99)
+var DESCRIPTORS = _dereq_(36)
+var fastKey = _dereq_(70).fastKey
+var validate = _dereq_(125)
+var SIZE = DESCRIPTORS ? '_s' : 'size'
 
-const getEntry = function (that, key) {
+var getEntry = function (that, key) {
   // fast case
-  const index = fastKey(key)
-  let entry
+  var index = fastKey(key)
+  var entry
   if (index !== 'F') return that._i[index]
   // frozen object case
   for (entry = that._f; entry; entry = entry.n) {
@@ -550,12 +549,12 @@ module.exports = {
       },
       // 23.1.3.3 Map.prototype.delete(key)
       // 23.2.3.4 Set.prototype.delete(value)
-      delete: function (key) {
-        const that = validate(this, NAME)
-        const entry = getEntry(that, key)
+      'delete': function (key) {
+        var that = validate(this, NAME)
+        var entry = getEntry(that, key)
         if (entry) {
-          const next = entry.n
-          const prev = entry.p
+          var next = entry.n
+          var prev = entry.p
           delete that._i[entry.i]
           entry.r = true
           if (prev) prev.n = next
@@ -569,8 +568,8 @@ module.exports = {
       // 23.1.3.5 Map.prototype.forEach(callbackfn, thisArg = undefined)
       forEach: function forEach(callbackfn /* , that = undefined */) {
         validate(this, NAME)
-        const f = ctx(callbackfn, arguments.length > 1 ? arguments[1] : undefined, 3)
-        let entry
+        var f = ctx(callbackfn, arguments.length > 1 ? arguments[1] : undefined, 3)
+        var entry
         while (entry = entry ? entry.n : this._f) {
           f(entry.v, entry.k, this)
           // revert to the last existing entry
@@ -593,8 +592,8 @@ module.exports = {
     return C
   },
   def: function (that, key, value) {
-    let entry = getEntry(that, key)
-    let prev, index
+    var entry = getEntry(that, key)
+    var prev, index
     // change existing entry
     if (entry) {
       entry.v = value
@@ -615,7 +614,7 @@ module.exports = {
       if (index !== 'F') that._i[index] = entry
     } return that
   },
-  getEntry,
+  getEntry: getEntry,
   setStrong: function (C, NAME, IS_MAP) {
     // add .keys, .values, .entries, [@@iterator]
     // 23.1.3.4, 23.1.3.8, 23.1.3.11, 23.1.3.12, 23.2.3.5, 23.2.3.8, 23.2.3.10, 23.2.3.11
@@ -624,9 +623,9 @@ module.exports = {
       this._k = kind // kind
       this._l = undefined // previous
     }, function () {
-      const that = this
-      const kind = that._k
-      let entry = that._l
+      var that = this
+      var kind = that._k
+      var entry = that._l
       // revert to the last existing entry
       while (entry && entry.r) entry = entry.p
       // get next entry
@@ -645,49 +644,49 @@ module.exports = {
     setSpecies(NAME)
   }
 }
-}, { 125: 125, 15: 15, 32: 32, 36: 36, 45: 45, 61: 61, 63: 63, 70: 70, 74: 74, 75: 75, 93: 93, 99: 99 }],
+}, { '125': 125, '15': 15, '32': 32, '36': 36, '45': 45, '61': 61, '63': 63, '70': 70, '74': 74, '75': 75, '93': 93, '99': 99 }],
 28: [function(_dereq_, module, exports) {
 'use strict'
-const redefineAll = _dereq_(93)
-const getWeak = _dereq_(70).getWeak
-const anObject = _dereq_(16)
-const isObject = _dereq_(57)
-const anInstance = _dereq_(15)
-const forOf = _dereq_(45)
-const createArrayMethod = _dereq_(20)
-const $has = _dereq_(47)
-const validate = _dereq_(125)
-const arrayFind = createArrayMethod(5)
-const arrayFindIndex = createArrayMethod(6)
-let id = 0
+var redefineAll = _dereq_(93)
+var getWeak = _dereq_(70).getWeak
+var anObject = _dereq_(16)
+var isObject = _dereq_(57)
+var anInstance = _dereq_(15)
+var forOf = _dereq_(45)
+var createArrayMethod = _dereq_(20)
+var $has = _dereq_(47)
+var validate = _dereq_(125)
+var arrayFind = createArrayMethod(5)
+var arrayFindIndex = createArrayMethod(6)
+var id = 0
 
 // fallback for uncaught frozen keys
-const uncaughtFrozenStore = function (that) {
+var uncaughtFrozenStore = function (that) {
   return that._l || (that._l = new UncaughtFrozenStore())
 }
 var UncaughtFrozenStore = function () {
   this.a = []
 }
-const findUncaughtFrozen = function (store, key) {
+var findUncaughtFrozen = function (store, key) {
   return arrayFind(store.a, function (it) {
     return it[0] === key
   })
 }
 UncaughtFrozenStore.prototype = {
   get: function (key) {
-    const entry = findUncaughtFrozen(this, key)
+    var entry = findUncaughtFrozen(this, key)
     if (entry) return entry[1]
   },
   has: function (key) {
     return !!findUncaughtFrozen(this, key)
   },
   set: function (key, value) {
-    const entry = findUncaughtFrozen(this, key)
+    var entry = findUncaughtFrozen(this, key)
     if (entry) entry[1] = value
     else this.a.push([key, value])
   },
-  delete: function (key) {
-    const index = arrayFindIndex(this.a, function (it) {
+  'delete': function (key) {
+    var index = arrayFindIndex(this.a, function (it) {
       return it[0] === key
     })
     if (~index) this.a.splice(index, 1)
@@ -707,17 +706,17 @@ module.exports = {
     redefineAll(C.prototype, {
       // 23.3.3.2 WeakMap.prototype.delete(key)
       // 23.4.3.3 WeakSet.prototype.delete(value)
-      delete: function (key) {
+      'delete': function (key) {
         if (!isObject(key)) return false
-        const data = getWeak(key)
-        if (data === true) return uncaughtFrozenStore(validate(this, NAME)).delete(key)
+        var data = getWeak(key)
+        if (data === true) return uncaughtFrozenStore(validate(this, NAME))['delete'](key)
         return data && $has(data, this._i) && delete data[this._i]
       },
       // 23.3.3.4 WeakMap.prototype.has(key)
       // 23.4.3.4 WeakSet.prototype.has(value)
       has: function has(key) {
         if (!isObject(key)) return false
-        const data = getWeak(key)
+        var data = getWeak(key)
         if (data === true) return uncaughtFrozenStore(validate(this, NAME)).has(key)
         return data && $has(data, this._i)
       }
@@ -725,52 +724,45 @@ module.exports = {
     return C
   },
   def: function (that, key, value) {
-    const data = getWeak(anObject(key), true)
+    var data = getWeak(anObject(key), true)
     if (data === true) uncaughtFrozenStore(that).set(key, value)
     else data[that._i] = value
     return that
   },
   ufstore: uncaughtFrozenStore
 }
-}, { 125: 125, 15: 15, 16: 16, 20: 20, 45: 45, 47: 47, 57: 57, 70: 70, 93: 93 }],
+}, { '125': 125, '15': 15, '16': 16, '20': 20, '45': 45, '47': 47, '57': 57, '70': 70, '93': 93 }],
 29: [function(_dereq_, module, exports) {
 'use strict'
-const global = _dereq_(46)
-const $export = _dereq_(40)
-const redefine = _dereq_(94)
-const redefineAll = _dereq_(93)
-const meta = _dereq_(70)
-const forOf = _dereq_(45)
-const anInstance = _dereq_(15)
-const isObject = _dereq_(57)
-const fails = _dereq_(42)
-const $iterDetect = _dereq_(62)
-const setToStringTag = _dereq_(100)
-const inheritIfRequired = _dereq_(51)
+var global = _dereq_(46)
+var $export = _dereq_(40)
+var redefine = _dereq_(94)
+var redefineAll = _dereq_(93)
+var meta = _dereq_(70)
+var forOf = _dereq_(45)
+var anInstance = _dereq_(15)
+var isObject = _dereq_(57)
+var fails = _dereq_(42)
+var $iterDetect = _dereq_(62)
+var setToStringTag = _dereq_(100)
+var inheritIfRequired = _dereq_(51)
 
 module.exports = function (NAME, wrapper, methods, common, IS_MAP, IS_WEAK) {
-  const Base = global[NAME]
-  let C = Base
-  const ADDER = IS_MAP ? 'set' : 'add'
-  const proto = C && C.prototype
-  const O = {}
-  const fixMethod = function (KEY) {
-    const fn = proto[KEY]
+  var Base = global[NAME]
+  var C = Base
+  var ADDER = IS_MAP ? 'set' : 'add'
+  var proto = C && C.prototype
+  var O = {}
+  var fixMethod = function (KEY) {
+    var fn = proto[KEY]
     redefine(proto, KEY,
-      KEY == 'delete'
-? function (a) {
+      KEY == 'delete' ? function (a) {
         return IS_WEAK && !isObject(a) ? false : fn.call(this, a === 0 ? 0 : a)
-      }
-: KEY == 'has'
-? function has(a) {
+      } : KEY == 'has' ? function has(a) {
         return IS_WEAK && !isObject(a) ? false : fn.call(this, a === 0 ? 0 : a)
-      }
-: KEY == 'get'
-? function get(a) {
+      } : KEY == 'get' ? function get(a) {
         return IS_WEAK && !isObject(a) ? undefined : fn.call(this, a === 0 ? 0 : a)
-      }
-: KEY == 'add'
-? function add(a) { fn.call(this, a === 0 ? 0 : a); return this }
+      } : KEY == 'add' ? function add(a) { fn.call(this, a === 0 ? 0 : a); return this }
         : function set(a, b) { fn.call(this, a === 0 ? 0 : a, b); return this }
     )
   }
@@ -782,25 +774,25 @@ module.exports = function (NAME, wrapper, methods, common, IS_MAP, IS_WEAK) {
     redefineAll(C.prototype, methods)
     meta.NEED = true
   } else {
-    const instance = new C()
+    var instance = new C()
     // early implementations not supports chaining
-    const HASNT_CHAINING = instance[ADDER](IS_WEAK ? {} : -0, 1) != instance
+    var HASNT_CHAINING = instance[ADDER](IS_WEAK ? {} : -0, 1) != instance
     // V8 ~  Chromium 40- weak-collections throws on primitives, but should return false
-    const THROWS_ON_PRIMITIVES = fails(function () { instance.has(1) })
+    var THROWS_ON_PRIMITIVES = fails(function () { instance.has(1) })
     // most early implementations doesn't supports iterables, most modern - not close it correctly
-    const ACCEPT_ITERABLES = $iterDetect(function (iter) { new C(iter) }) // eslint-disable-line no-new
+    var ACCEPT_ITERABLES = $iterDetect(function (iter) { new C(iter) }) // eslint-disable-line no-new
     // for early implementations -0 and +0 not the same
-    const BUGGY_ZERO = !IS_WEAK && fails(function () {
+    var BUGGY_ZERO = !IS_WEAK && fails(function () {
       // V8 ~ Chromium 42- fails only with 5+ elements
-      const $instance = new C()
-      let index = 5
+      var $instance = new C()
+      var index = 5
       while (index--) $instance[ADDER](index, index)
       return !$instance.has(-0)
     })
     if (!ACCEPT_ITERABLES) {
       C = wrapper(function (target, iterable) {
         anInstance(target, C, NAME)
-        const that = inheritIfRequired(new Base(), target, C)
+        var that = inheritIfRequired(new Base(), target, C)
         if (iterable != undefined) forOf(iterable, IS_MAP, that[ADDER], that)
         return that
       })
@@ -826,24 +818,24 @@ module.exports = function (NAME, wrapper, methods, common, IS_MAP, IS_WEAK) {
 
   return C
 }
-}, { 100: 100, 15: 15, 40: 40, 42: 42, 45: 45, 46: 46, 51: 51, 57: 57, 62: 62, 70: 70, 93: 93, 94: 94 }],
+}, { '100': 100, '15': 15, '40': 40, '42': 42, '45': 45, '46': 46, '51': 51, '57': 57, '62': 62, '70': 70, '93': 93, '94': 94 }],
 30: [function(_dereq_, module, exports) {
-const core = module.exports = { version: '2.6.1' }
+var core = module.exports = { version: '2.6.1' }
 if (typeof __e === 'number') __e = core // eslint-disable-line no-undef
 }, {}],
 31: [function(_dereq_, module, exports) {
 'use strict'
-const $defineProperty = _dereq_(75)
-const createDesc = _dereq_(92)
+var $defineProperty = _dereq_(75)
+var createDesc = _dereq_(92)
 
 module.exports = function (object, index, value) {
   if (index in object) $defineProperty.f(object, index, createDesc(0, value))
   else object[index] = value
 }
-}, { 75: 75, 92: 92 }],
+}, { '75': 75, '92': 92 }],
 32: [function(_dereq_, module, exports) {
 // optional / simple context binding
-const aFunction = _dereq_(11)
+var aFunction = _dereq_(11)
 module.exports = function (fn, that, length) {
   aFunction(fn)
   if (that === undefined) return fn
@@ -862,15 +854,15 @@ module.exports = function (fn, that, length) {
     return fn.apply(that, arguments)
   }
 }
-}, { 11: 11 }],
+}, { '11': 11 }],
 33: [function(_dereq_, module, exports) {
 'use strict'
 // 20.3.4.36 / 15.9.5.43 Date.prototype.toISOString()
-const fails = _dereq_(42)
-const getTime = Date.prototype.getTime
-const $toISOString = Date.prototype.toISOString
+var fails = _dereq_(42)
+var getTime = Date.prototype.getTime
+var $toISOString = Date.prototype.toISOString
 
-const lz = function (num) {
+var lz = function (num) {
   return num > 9 ? num : '0' + num
 }
 
@@ -879,31 +871,29 @@ module.exports = (fails(function () {
   return $toISOString.call(new Date(-5e13 - 1)) != '0385-07-25T07:06:39.999Z'
 }) || !fails(function () {
   $toISOString.call(new Date(NaN))
-}))
-? function toISOString() {
+})) ? function toISOString() {
   if (!isFinite(getTime.call(this))) throw RangeError('Invalid time value')
-  const d = this
-  const y = d.getUTCFullYear()
-  const m = d.getUTCMilliseconds()
-  const s = y < 0 ? '-' : y > 9999 ? '+' : ''
+  var d = this
+  var y = d.getUTCFullYear()
+  var m = d.getUTCMilliseconds()
+  var s = y < 0 ? '-' : y > 9999 ? '+' : ''
   return s + ('00000' + Math.abs(y)).slice(s ? -6 : -4) +
     '-' + lz(d.getUTCMonth() + 1) + '-' + lz(d.getUTCDate()) +
     'T' + lz(d.getUTCHours()) + ':' + lz(d.getUTCMinutes()) +
     ':' + lz(d.getUTCSeconds()) + '.' + (m > 99 ? m : '0' + lz(m)) + 'Z'
-}
-: $toISOString
-}, { 42: 42 }],
+} : $toISOString
+}, { '42': 42 }],
 34: [function(_dereq_, module, exports) {
 'use strict'
-const anObject = _dereq_(16)
-const toPrimitive = _dereq_(119)
-const NUMBER = 'number'
+var anObject = _dereq_(16)
+var toPrimitive = _dereq_(119)
+var NUMBER = 'number'
 
 module.exports = function (hint) {
   if (hint !== 'string' && hint !== NUMBER && hint !== 'default') throw TypeError('Incorrect hint')
   return toPrimitive(anObject(this), hint != NUMBER)
 }
-}, { 119: 119, 16: 16 }],
+}, { '119': 119, '16': 16 }],
 35: [function(_dereq_, module, exports) {
 // 7.2.1 RequireObjectCoercible(argument)
 module.exports = function (it) {
@@ -916,16 +906,16 @@ module.exports = function (it) {
 module.exports = !_dereq_(42)(function () {
   return Object.defineProperty({}, 'a', { get: function () { return 7 } }).a != 7
 })
-}, { 42: 42 }],
+}, { '42': 42 }],
 37: [function(_dereq_, module, exports) {
-const isObject = _dereq_(57)
-const document = _dereq_(46).document
+var isObject = _dereq_(57)
+var document = _dereq_(46).document
 // typeof document.createElement is 'object' in old IE
-const is = isObject(document) && isObject(document.createElement)
+var is = isObject(document) && isObject(document.createElement)
 module.exports = function (it) {
   return is ? document.createElement(it) : {}
 }
-}, { 46: 46, 57: 57 }],
+}, { '46': 46, '57': 57 }],
 38: [function(_dereq_, module, exports) {
 // IE 8- don't enum bug keys
 module.exports = (
@@ -934,39 +924,39 @@ module.exports = (
 }, {}],
 39: [function(_dereq_, module, exports) {
 // all enumerable object keys, includes symbols
-const getKeys = _dereq_(83)
-const gOPS = _dereq_(80)
-const pIE = _dereq_(84)
+var getKeys = _dereq_(83)
+var gOPS = _dereq_(80)
+var pIE = _dereq_(84)
 module.exports = function (it) {
-  const result = getKeys(it)
-  const getSymbols = gOPS.f
+  var result = getKeys(it)
+  var getSymbols = gOPS.f
   if (getSymbols) {
-    const symbols = getSymbols(it)
-    const isEnum = pIE.f
-    let i = 0
-    let key
+    var symbols = getSymbols(it)
+    var isEnum = pIE.f
+    var i = 0
+    var key
     while (symbols.length > i) if (isEnum.call(it, key = symbols[i++])) result.push(key)
   } return result
 }
-}, { 80: 80, 83: 83, 84: 84 }],
+}, { '80': 80, '83': 83, '84': 84 }],
 40: [function(_dereq_, module, exports) {
-const global = _dereq_(46)
-const core = _dereq_(30)
-const hide = _dereq_(48)
-const redefine = _dereq_(94)
-const ctx = _dereq_(32)
-const PROTOTYPE = 'prototype'
+var global = _dereq_(46)
+var core = _dereq_(30)
+var hide = _dereq_(48)
+var redefine = _dereq_(94)
+var ctx = _dereq_(32)
+var PROTOTYPE = 'prototype'
 
-const $export = function (type, name, source) {
-  const IS_FORCED = type & $export.F
-  const IS_GLOBAL = type & $export.G
-  const IS_STATIC = type & $export.S
-  const IS_PROTO = type & $export.P
-  const IS_BIND = type & $export.B
-  const target = IS_GLOBAL ? global : IS_STATIC ? global[name] || (global[name] = {}) : (global[name] || {})[PROTOTYPE]
-  const exports = IS_GLOBAL ? core : core[name] || (core[name] = {})
-  const expProto = exports[PROTOTYPE] || (exports[PROTOTYPE] = {})
-  let key, own, out, exp
+var $export = function (type, name, source) {
+  var IS_FORCED = type & $export.F
+  var IS_GLOBAL = type & $export.G
+  var IS_STATIC = type & $export.S
+  var IS_PROTO = type & $export.P
+  var IS_BIND = type & $export.B
+  var target = IS_GLOBAL ? global : IS_STATIC ? global[name] || (global[name] = {}) : (global[name] || {})[PROTOTYPE]
+  var exports = IS_GLOBAL ? core : core[name] || (core[name] = {})
+  var expProto = exports[PROTOTYPE] || (exports[PROTOTYPE] = {})
+  var key, own, out, exp
   if (IS_GLOBAL) source = name
   for (key in source) {
     // contains in native
@@ -993,11 +983,11 @@ $export.W = 32 // wrap
 $export.U = 64 // safe
 $export.R = 128 // real proto method for `library`
 module.exports = $export
-}, { 30: 30, 32: 32, 46: 46, 48: 48, 94: 94 }],
+}, { '30': 30, '32': 32, '46': 46, '48': 48, '94': 94 }],
 41: [function(_dereq_, module, exports) {
-const MATCH = _dereq_(128)('match')
+var MATCH = _dereq_(128)('match')
 module.exports = function (KEY) {
-  const re = /./
+  var re = /./
   try {
     '/./'[KEY](re)
   } catch (e) {
@@ -1007,7 +997,7 @@ module.exports = function (KEY) {
     } catch (f) { /* empty */ }
   } return true
 }
-}, { 128: 128 }],
+}, { '128': 128 }],
 42: [function(_dereq_, module, exports) {
 module.exports = function (exec) {
   try {
@@ -1020,51 +1010,51 @@ module.exports = function (exec) {
 43: [function(_dereq_, module, exports) {
 'use strict'
 _dereq_(224)
-const redefine = _dereq_(94)
-const hide = _dereq_(48)
-const fails = _dereq_(42)
-const defined = _dereq_(35)
-const wks = _dereq_(128)
-const regexpExec = _dereq_(96)
+var redefine = _dereq_(94)
+var hide = _dereq_(48)
+var fails = _dereq_(42)
+var defined = _dereq_(35)
+var wks = _dereq_(128)
+var regexpExec = _dereq_(96)
 
-const SPECIES = wks('species')
+var SPECIES = wks('species')
 
-const REPLACE_SUPPORTS_NAMED_GROUPS = !fails(function () {
+var REPLACE_SUPPORTS_NAMED_GROUPS = !fails(function () {
   // #replace needs built-in support for named groups.
   // #match works fine because it just return the exec results, even if it has
   // a "grops" property.
-  const re = /./
+  var re = /./
   re.exec = function () {
-    const result = []
+    var result = []
     result.groups = { a: '7' }
     return result
   }
   return ''.replace(re, '$<a>') !== '7'
 })
 
-const SPLIT_WORKS_WITH_OVERWRITTEN_EXEC = (function () {
+var SPLIT_WORKS_WITH_OVERWRITTEN_EXEC = (function () {
   // Chrome 51 has a buggy "split" implementation when RegExp#exec !== nativeExec
-  const re = /(?:)/
-  const originalExec = re.exec
+  var re = /(?:)/
+  var originalExec = re.exec
   re.exec = function () { return originalExec.apply(this, arguments) }
-  const result = 'ab'.split(re)
+  var result = 'ab'.split(re)
   return result.length === 2 && result[0] === 'a' && result[1] === 'b'
 })()
 
 module.exports = function (KEY, length, exec) {
-  const SYMBOL = wks(KEY)
+  var SYMBOL = wks(KEY)
 
-  const DELEGATES_TO_SYMBOL = !fails(function () {
+  var DELEGATES_TO_SYMBOL = !fails(function () {
     // String methods call symbol-named RegEp methods
-    const O = {}
+    var O = {}
     O[SYMBOL] = function () { return 7 }
     return ''[KEY](O) != 7
   })
 
-  const DELEGATES_TO_EXEC = DELEGATES_TO_SYMBOL ? !fails(function () {
+  var DELEGATES_TO_EXEC = DELEGATES_TO_SYMBOL ? !fails(function () {
     // Symbol-named RegExp methods call .exec
-    let execCalled = false
-    const re = /a/
+    var execCalled = false
+    var re = /a/
     re.exec = function () { execCalled = true; return null }
     if (KEY === 'split') {
       // RegExp[@@split] doesn't call the regex's exec method, but first creates
@@ -1082,8 +1072,8 @@ module.exports = function (KEY, length, exec) {
     (KEY === 'replace' && !REPLACE_SUPPORTS_NAMED_GROUPS) ||
     (KEY === 'split' && !SPLIT_WORKS_WITH_OVERWRITTEN_EXEC)
   ) {
-    const nativeRegExpMethod = /./[SYMBOL]
-    const fns = exec(
+    var nativeRegExpMethod = /./[SYMBOL]
+    var fns = exec(
       defined,
       SYMBOL,
       ''[KEY],
@@ -1100,8 +1090,8 @@ module.exports = function (KEY, length, exec) {
         return { done: false }
       }
     )
-    const strfn = fns[0]
-    const rxfn = fns[1]
+    var strfn = fns[0]
+    var rxfn = fns[1]
 
     redefine(String.prototype, KEY, strfn)
     hide(RegExp.prototype, SYMBOL, length == 2
@@ -1114,14 +1104,14 @@ module.exports = function (KEY, length, exec) {
     )
   }
 }
-}, { 128: 128, 224: 224, 35: 35, 42: 42, 48: 48, 94: 94, 96: 96 }],
+}, { '128': 128, '224': 224, '35': 35, '42': 42, '48': 48, '94': 94, '96': 96 }],
 44: [function(_dereq_, module, exports) {
 'use strict'
 // 21.2.5.3 get RegExp.prototype.flags
-const anObject = _dereq_(16)
+var anObject = _dereq_(16)
 module.exports = function () {
-  const that = anObject(this)
-  let result = ''
+  var that = anObject(this)
+  var result = ''
   if (that.global) result += 'g'
   if (that.ignoreCase) result += 'i'
   if (that.multiline) result += 'm'
@@ -1129,21 +1119,21 @@ module.exports = function () {
   if (that.sticky) result += 'y'
   return result
 }
-}, { 16: 16 }],
+}, { '16': 16 }],
 45: [function(_dereq_, module, exports) {
-const ctx = _dereq_(32)
-const call = _dereq_(59)
-const isArrayIter = _dereq_(54)
-const anObject = _dereq_(16)
-const toLength = _dereq_(117)
-const getIterFn = _dereq_(129)
-const BREAK = {}
-const RETURN = {}
+var ctx = _dereq_(32)
+var call = _dereq_(59)
+var isArrayIter = _dereq_(54)
+var anObject = _dereq_(16)
+var toLength = _dereq_(117)
+var getIterFn = _dereq_(129)
+var BREAK = {}
+var RETURN = {}
 var exports = module.exports = function (iterable, entries, fn, that, ITERATOR) {
-  const iterFn = ITERATOR ? function () { return iterable } : getIterFn(iterable)
-  const f = ctx(fn, that, entries ? 2 : 1)
-  let index = 0
-  let length, step, iterator, result
+  var iterFn = ITERATOR ? function () { return iterable } : getIterFn(iterable)
+  var f = ctx(fn, that, entries ? 2 : 1)
+  var index = 0
+  var length, step, iterator, result
   if (typeof iterFn !== 'function') throw TypeError(iterable + ' is not iterable!')
   // fast case for arrays with default iterator
   if (isArrayIter(iterFn)) {
@@ -1160,111 +1150,102 @@ var exports = module.exports = function (iterable, entries, fn, that, ITERATOR) 
 }
 exports.BREAK = BREAK
 exports.RETURN = RETURN
-}, { 117: 117, 129: 129, 16: 16, 32: 32, 54: 54, 59: 59 }],
+}, { '117': 117, '129': 129, '16': 16, '32': 32, '54': 54, '59': 59 }],
 46: [function(_dereq_, module, exports) {
 // https://github.com/zloirock/core-js/issues/86#issuecomment-115759028
-const global = module.exports = typeof window !== 'undefined' && window.Math == Math
+var global = module.exports = typeof window !== 'undefined' && window.Math == Math
   ? window : typeof self !== 'undefined' && self.Math == Math ? self
   // eslint-disable-next-line no-new-func
   : Function('return this')()
 if (typeof __g === 'number') __g = global // eslint-disable-line no-undef
 }, {}],
 47: [function(_dereq_, module, exports) {
-const hasOwnProperty = {}.hasOwnProperty
+var hasOwnProperty = {}.hasOwnProperty
 module.exports = function (it, key) {
   return hasOwnProperty.call(it, key)
 }
 }, {}],
 48: [function(_dereq_, module, exports) {
-const dP = _dereq_(75)
-const createDesc = _dereq_(92)
-module.exports = _dereq_(36)
-? function (object, key, value) {
+var dP = _dereq_(75)
+var createDesc = _dereq_(92)
+module.exports = _dereq_(36) ? function (object, key, value) {
   return dP.f(object, key, createDesc(1, value))
-}
-: function (object, key, value) {
+} : function (object, key, value) {
   object[key] = value
   return object
 }
-}, { 36: 36, 75: 75, 92: 92 }],
+}, { '36': 36, '75': 75, '92': 92 }],
 49: [function(_dereq_, module, exports) {
-const document = _dereq_(46).document
+var document = _dereq_(46).document
 module.exports = document && document.documentElement
-}, { 46: 46 }],
+}, { '46': 46 }],
 50: [function(_dereq_, module, exports) {
 module.exports = !_dereq_(36) && !_dereq_(42)(function () {
   return Object.defineProperty(_dereq_(37)('div'), 'a', { get: function () { return 7 } }).a != 7
 })
-}, { 36: 36, 37: 37, 42: 42 }],
+}, { '36': 36, '37': 37, '42': 42 }],
 51: [function(_dereq_, module, exports) {
-const isObject = _dereq_(57)
-const setPrototypeOf = _dereq_(98).set
+var isObject = _dereq_(57)
+var setPrototypeOf = _dereq_(98).set
 module.exports = function (that, target, C) {
-  const S = target.constructor
-  let P
+  var S = target.constructor
+  var P
   if (S !== C && typeof S === 'function' && (P = S.prototype) !== C.prototype && isObject(P) && setPrototypeOf) {
     setPrototypeOf(that, P)
   } return that
 }
-}, { 57: 57, 98: 98 }],
+}, { '57': 57, '98': 98 }],
 52: [function(_dereq_, module, exports) {
 // fast apply, http://jsperf.lnkit.com/fast-apply/5
 module.exports = function (fn, args, that) {
-  const un = that === undefined
+  var un = that === undefined
   switch (args.length) {
-    case 0: return un
-? fn()
+    case 0: return un ? fn()
                       : fn.call(that)
-    case 1: return un
-? fn(args[0])
+    case 1: return un ? fn(args[0])
                       : fn.call(that, args[0])
-    case 2: return un
-? fn(args[0], args[1])
+    case 2: return un ? fn(args[0], args[1])
                       : fn.call(that, args[0], args[1])
-    case 3: return un
-? fn(args[0], args[1], args[2])
+    case 3: return un ? fn(args[0], args[1], args[2])
                       : fn.call(that, args[0], args[1], args[2])
-    case 4: return un
-? fn(args[0], args[1], args[2], args[3])
+    case 4: return un ? fn(args[0], args[1], args[2], args[3])
                       : fn.call(that, args[0], args[1], args[2], args[3])
   } return fn.apply(that, args)
 }
 }, {}],
 53: [function(_dereq_, module, exports) {
 // fallback for non-array-like ES3 and non-enumerable old V8 strings
-const cof = _dereq_(26)
+var cof = _dereq_(26)
 // eslint-disable-next-line no-prototype-builtins
-module.exports = Object('z').propertyIsEnumerable(0)
-? Object
-: function (it) {
+module.exports = Object('z').propertyIsEnumerable(0) ? Object : function (it) {
   return cof(it) == 'String' ? it.split('') : Object(it)
 }
-}, { 26: 26 }],
+}, { '26': 26 }],
 54: [function(_dereq_, module, exports) {
 // check on default Array iterator
-const Iterators = _dereq_(64)
-const ITERATOR = _dereq_(128)('iterator')
-const ArrayProto = Array.prototype
+var Iterators = _dereq_(64)
+var ITERATOR = _dereq_(128)('iterator')
+var ArrayProto = Array.prototype
 
 module.exports = function (it) {
   return it !== undefined && (Iterators.Array === it || ArrayProto[ITERATOR] === it)
 }
-}, { 128: 128, 64: 64 }],
+}, { '128': 128, '64': 64 }],
 55: [function(_dereq_, module, exports) {
 // 7.2.2 IsArray(argument)
-const cof = _dereq_(26)
+var cof = _dereq_(26)
 module.exports = Array.isArray || function isArray(arg) {
   return cof(arg) == 'Array'
 }
-}, { 26: 26 }],
+}, { '26': 26 }],
 56: [function(_dereq_, module, exports) {
 // 20.1.2.3 Number.isInteger(number)
-const isObject = _dereq_(57)
-const floor = Math.floor
+var isObject = _dereq_(57)
+var floor = Math.floor
 module.exports = function isInteger(it) {
   return !isObject(it) && isFinite(it) && floor(it) === it
 }
-}, { 57: 57 }],
+}, { '57': 57 }],
 57: [function(_dereq_, module, exports) {
 module.exports = function (it) {
   return typeof it === 'object' ? it !== null : typeof it === 'function'
@@ -1272,34 +1253,34 @@ module.exports = function (it) {
 }, {}],
 58: [function(_dereq_, module, exports) {
 // 7.2.8 IsRegExp(argument)
-const isObject = _dereq_(57)
-const cof = _dereq_(26)
-const MATCH = _dereq_(128)('match')
+var isObject = _dereq_(57)
+var cof = _dereq_(26)
+var MATCH = _dereq_(128)('match')
 module.exports = function (it) {
-  let isRegExp
+  var isRegExp
   return isObject(it) && ((isRegExp = it[MATCH]) !== undefined ? !!isRegExp : cof(it) == 'RegExp')
 }
-}, { 128: 128, 26: 26, 57: 57 }],
+}, { '128': 128, '26': 26, '57': 57 }],
 59: [function(_dereq_, module, exports) {
 // call something on iterator step with safe closing on error
-const anObject = _dereq_(16)
+var anObject = _dereq_(16)
 module.exports = function (iterator, fn, value, entries) {
   try {
     return entries ? fn(anObject(value)[0], value[1]) : fn(value)
   // 7.4.6 IteratorClose(iterator, completion)
   } catch (e) {
-    const ret = iterator.return
+    var ret = iterator['return']
     if (ret !== undefined) anObject(ret.call(iterator))
     throw e
   }
 }
-}, { 16: 16 }],
+}, { '16': 16 }],
 60: [function(_dereq_, module, exports) {
 'use strict'
-const create = _dereq_(74)
-const descriptor = _dereq_(92)
-const setToStringTag = _dereq_(100)
-const IteratorPrototype = {}
+var create = _dereq_(74)
+var descriptor = _dereq_(92)
+var setToStringTag = _dereq_(100)
+var IteratorPrototype = {}
 
 // 25.1.2.1.1 %IteratorPrototype%[@@iterator]()
 _dereq_(48)(IteratorPrototype, _dereq_(128)('iterator'), function () { return this })
@@ -1308,43 +1289,43 @@ module.exports = function (Constructor, NAME, next) {
   Constructor.prototype = create(IteratorPrototype, { next: descriptor(1, next) })
   setToStringTag(Constructor, NAME + ' Iterator')
 }
-}, { 100: 100, 128: 128, 48: 48, 74: 74, 92: 92 }],
+}, { '100': 100, '128': 128, '48': 48, '74': 74, '92': 92 }],
 61: [function(_dereq_, module, exports) {
 'use strict'
-const LIBRARY = _dereq_(65)
-const $export = _dereq_(40)
-const redefine = _dereq_(94)
-const hide = _dereq_(48)
-const Iterators = _dereq_(64)
-const $iterCreate = _dereq_(60)
-const setToStringTag = _dereq_(100)
-const getPrototypeOf = _dereq_(81)
-const ITERATOR = _dereq_(128)('iterator')
-const BUGGY = !([].keys && 'next' in [].keys()) // Safari has buggy iterators w/o `next`
-const FF_ITERATOR = '@@iterator'
-const KEYS = 'keys'
-const VALUES = 'values'
+var LIBRARY = _dereq_(65)
+var $export = _dereq_(40)
+var redefine = _dereq_(94)
+var hide = _dereq_(48)
+var Iterators = _dereq_(64)
+var $iterCreate = _dereq_(60)
+var setToStringTag = _dereq_(100)
+var getPrototypeOf = _dereq_(81)
+var ITERATOR = _dereq_(128)('iterator')
+var BUGGY = !([].keys && 'next' in [].keys()) // Safari has buggy iterators w/o `next`
+var FF_ITERATOR = '@@iterator'
+var KEYS = 'keys'
+var VALUES = 'values'
 
-const returnThis = function () { return this }
+var returnThis = function () { return this }
 
 module.exports = function (Base, NAME, Constructor, next, DEFAULT, IS_SET, FORCED) {
   $iterCreate(Constructor, NAME, next)
-  const getMethod = function (kind) {
+  var getMethod = function (kind) {
     if (!BUGGY && kind in proto) return proto[kind]
     switch (kind) {
       case KEYS: return function keys() { return new Constructor(this, kind) }
       case VALUES: return function values() { return new Constructor(this, kind) }
     } return function entries() { return new Constructor(this, kind) }
   }
-  const TAG = NAME + ' Iterator'
-  const DEF_VALUES = DEFAULT == VALUES
-  let VALUES_BUG = false
+  var TAG = NAME + ' Iterator'
+  var DEF_VALUES = DEFAULT == VALUES
+  var VALUES_BUG = false
   var proto = Base.prototype
-  const $native = proto[ITERATOR] || proto[FF_ITERATOR] || DEFAULT && proto[DEFAULT]
-  let $default = $native || getMethod(DEFAULT)
-  const $entries = DEFAULT ? !DEF_VALUES ? $default : getMethod('entries') : undefined
-  const $anyNative = NAME == 'Array' ? proto.entries || $native : $native
-  let methods, key, IteratorPrototype
+  var $native = proto[ITERATOR] || proto[FF_ITERATOR] || DEFAULT && proto[DEFAULT]
+  var $default = $native || getMethod(DEFAULT)
+  var $entries = DEFAULT ? !DEF_VALUES ? $default : getMethod('entries') : undefined
+  var $anyNative = NAME == 'Array' ? proto.entries || $native : $native
+  var methods, key, IteratorPrototype
   // Fix native
   if ($anyNative) {
     IteratorPrototype = getPrototypeOf($anyNative.call(new Base()))
@@ -1381,34 +1362,34 @@ module.exports = function (Base, NAME, Constructor, next, DEFAULT, IS_SET, FORCE
   }
   return methods
 }
-}, { 100: 100, 128: 128, 40: 40, 48: 48, 60: 60, 64: 64, 65: 65, 81: 81, 94: 94 }],
+}, { '100': 100, '128': 128, '40': 40, '48': 48, '60': 60, '64': 64, '65': 65, '81': 81, '94': 94 }],
 62: [function(_dereq_, module, exports) {
-const ITERATOR = _dereq_(128)('iterator')
-let SAFE_CLOSING = false
+var ITERATOR = _dereq_(128)('iterator')
+var SAFE_CLOSING = false
 
 try {
-  const riter = [7][ITERATOR]()
-  riter.return = function () { SAFE_CLOSING = true }
+  var riter = [7][ITERATOR]()
+  riter['return'] = function () { SAFE_CLOSING = true }
   // eslint-disable-next-line no-throw-literal
   Array.from(riter, function () { throw 2 })
 } catch (e) { /* empty */ }
 
 module.exports = function (exec, skipClosing) {
   if (!skipClosing && !SAFE_CLOSING) return false
-  let safe = false
+  var safe = false
   try {
-    const arr = [7]
-    const iter = arr[ITERATOR]()
+    var arr = [7]
+    var iter = arr[ITERATOR]()
     iter.next = function () { return { done: safe = true } }
     arr[ITERATOR] = function () { return iter }
     exec(arr)
   } catch (e) { /* empty */ }
   return safe
 }
-}, { 128: 128 }],
+}, { '128': 128 }],
 63: [function(_dereq_, module, exports) {
 module.exports = function (done, value) {
-  return { value, done: !!done }
+  return { value: value, done: !!done }
 }
 }, {}],
 64: [function(_dereq_, module, exports) {
@@ -1419,7 +1400,7 @@ module.exports = false
 }, {}],
 66: [function(_dereq_, module, exports) {
 // 20.2.2.14 Math.expm1(x)
-const $expm1 = Math.expm1
+var $expm1 = Math.expm1
 module.exports = (!$expm1 ||
   // Old FF bug
   $expm1(10) > 22025.465794806719 || $expm1(10) < 22025.4657948067165168 ||
@@ -1431,21 +1412,21 @@ module.exports = (!$expm1 ||
 }, {}],
 67: [function(_dereq_, module, exports) {
 // 20.2.2.16 Math.fround(x)
-const sign = _dereq_(69)
-const pow = Math.pow
-const EPSILON = pow(2, -52)
-const EPSILON32 = pow(2, -23)
-const MAX32 = pow(2, 127) * (2 - EPSILON32)
-const MIN32 = pow(2, -126)
+var sign = _dereq_(69)
+var pow = Math.pow
+var EPSILON = pow(2, -52)
+var EPSILON32 = pow(2, -23)
+var MAX32 = pow(2, 127) * (2 - EPSILON32)
+var MIN32 = pow(2, -126)
 
-const roundTiesToEven = function (n) {
+var roundTiesToEven = function (n) {
   return n + 1 / EPSILON - 1 / EPSILON
 }
 
 module.exports = Math.fround || function fround(x) {
-  const $abs = Math.abs(x)
-  const $sign = sign(x)
-  let a, result
+  var $abs = Math.abs(x)
+  var $sign = sign(x)
+  var a, result
   if ($abs < MIN32) return $sign * roundTiesToEven($abs / MIN32 / EPSILON32) * MIN32 * EPSILON32
   a = (1 + EPSILON32 / EPSILON) * $abs
   result = a - (a - $abs)
@@ -1453,7 +1434,7 @@ module.exports = Math.fround || function fround(x) {
   if (result > MAX32 || result != result) return $sign * Infinity
   return $sign * result
 }
-}, { 69: 69 }],
+}, { '69': 69 }],
 68: [function(_dereq_, module, exports) {
 // 20.2.2.20 Math.log1p(x)
 module.exports = Math.log1p || function log1p(x) {
@@ -1468,26 +1449,24 @@ module.exports = Math.sign || function sign(x) {
 }
 }, {}],
 70: [function(_dereq_, module, exports) {
-const META = _dereq_(123)('meta')
-const isObject = _dereq_(57)
-const has = _dereq_(47)
-const setDesc = _dereq_(75).f
-let id = 0
-const isExtensible = Object.isExtensible || function () {
+var META = _dereq_(123)('meta')
+var isObject = _dereq_(57)
+var has = _dereq_(47)
+var setDesc = _dereq_(75).f
+var id = 0
+var isExtensible = Object.isExtensible || function () {
   return true
 }
-const FREEZE = !_dereq_(42)(function () {
+var FREEZE = !_dereq_(42)(function () {
   return isExtensible(Object.preventExtensions({}))
 })
-const setMeta = function (it) {
-  setDesc(it, META, {
- value: {
+var setMeta = function (it) {
+  setDesc(it, META, { value: {
     i: 'O' + ++id, // object ID
     w: {} // weak collections IDs
-  }
-})
+  } })
 }
-const fastKey = function (it, create) {
+var fastKey = function (it, create) {
   // return primitive with prefix
   if (!isObject(it)) return typeof it === 'symbol' ? it : (typeof it === 'string' ? 'S' : 'P') + it
   if (!has(it, META)) {
@@ -1500,7 +1479,7 @@ const fastKey = function (it, create) {
   // return object ID
   } return it[META].i
 }
-const getWeak = function (it, create) {
+var getWeak = function (it, create) {
   if (!has(it, META)) {
     // can't set metadata to uncaught frozen object
     if (!isExtensible(it)) return true
@@ -1512,31 +1491,31 @@ const getWeak = function (it, create) {
   } return it[META].w
 }
 // add metadata on freeze-family methods calling
-const onFreeze = function (it) {
+var onFreeze = function (it) {
   if (FREEZE && meta.NEED && isExtensible(it) && !has(it, META)) setMeta(it)
   return it
 }
 var meta = module.exports = {
   KEY: META,
   NEED: false,
-  fastKey,
-  getWeak,
-  onFreeze
+  fastKey: fastKey,
+  getWeak: getWeak,
+  onFreeze: onFreeze
 }
-}, { 123: 123, 42: 42, 47: 47, 57: 57, 75: 75 }],
+}, { '123': 123, '42': 42, '47': 47, '57': 57, '75': 75 }],
 71: [function(_dereq_, module, exports) {
-const global = _dereq_(46)
-const macrotask = _dereq_(112).set
-const Observer = global.MutationObserver || global.WebKitMutationObserver
-const process = global.process
-const Promise = global.Promise
-const isNode = _dereq_(26)(process) == 'process'
+var global = _dereq_(46)
+var macrotask = _dereq_(112).set
+var Observer = global.MutationObserver || global.WebKitMutationObserver
+var process = global.process
+var Promise = global.Promise
+var isNode = _dereq_(26)(process) == 'process'
 
 module.exports = function () {
-  let head, last, notify
+  var head, last, notify
 
-  const flush = function () {
-    let parent, fn
+  var flush = function () {
+    var parent, fn
     if (isNode && (parent = process.domain)) parent.exit()
     while (head) {
       fn = head.fn
@@ -1559,8 +1538,8 @@ module.exports = function () {
     }
   // browsers with MutationObserver, except iOS Safari - https://github.com/zloirock/core-js/issues/339
   } else if (Observer && !(global.navigator && global.navigator.standalone)) {
-    let toggle = true
-    const node = document.createTextNode('')
+    var toggle = true
+    var node = document.createTextNode('')
     new Observer(flush).observe(node, { characterData: true }) // eslint-disable-line no-new
     notify = function () {
       node.data = toggle = !toggle
@@ -1568,7 +1547,7 @@ module.exports = function () {
   // environments with maybe non-completely correct, but existent Promise
   } else if (Promise && Promise.resolve) {
     // Promise.resolve without an argument throws an error in LG WebOS 2
-    const promise = Promise.resolve(undefined)
+    var promise = Promise.resolve(undefined)
     notify = function () {
       promise.then(flush)
     }
@@ -1586,7 +1565,7 @@ module.exports = function () {
   }
 
   return function (fn) {
-    const task = { fn, next: undefined }
+    var task = { fn: fn, next: undefined }
     if (last) last.next = task
     if (!head) {
       head = task
@@ -1594,14 +1573,14 @@ module.exports = function () {
     } last = task
   }
 }
-}, { 112: 112, 26: 26, 46: 46 }],
+}, { '112': 112, '26': 26, '46': 46 }],
 72: [function(_dereq_, module, exports) {
 'use strict'
 // 25.4.1.5 NewPromiseCapability(C)
-const aFunction = _dereq_(11)
+var aFunction = _dereq_(11)
 
 function PromiseCapability(C) {
-  let resolve, reject
+  var resolve, reject
   this.promise = new C(function ($$resolve, $$reject) {
     if (resolve !== undefined || reject !== undefined) throw TypeError('Bad Promise constructor')
     resolve = $$resolve
@@ -1614,60 +1593,60 @@ function PromiseCapability(C) {
 module.exports.f = function (C) {
   return new PromiseCapability(C)
 }
-}, { 11: 11 }],
+}, { '11': 11 }],
 73: [function(_dereq_, module, exports) {
 'use strict'
 // 19.1.2.1 Object.assign(target, source, ...)
-const getKeys = _dereq_(83)
-const gOPS = _dereq_(80)
-const pIE = _dereq_(84)
-const toObject = _dereq_(118)
-const IObject = _dereq_(53)
-const $assign = Object.assign
+var getKeys = _dereq_(83)
+var gOPS = _dereq_(80)
+var pIE = _dereq_(84)
+var toObject = _dereq_(118)
+var IObject = _dereq_(53)
+var $assign = Object.assign
 
 // should work with symbols and should have deterministic property order (V8 bug)
 module.exports = !$assign || _dereq_(42)(function () {
-  const A = {}
-  const B = {}
+  var A = {}
+  var B = {}
   // eslint-disable-next-line no-undef
-  const S = Symbol()
-  const K = 'abcdefghijklmnopqrst'
+  var S = Symbol()
+  var K = 'abcdefghijklmnopqrst'
   A[S] = 7
   K.split('').forEach(function (k) { B[k] = k })
   return $assign({}, A)[S] != 7 || Object.keys($assign({}, B)).join('') != K
 }) ? function assign(target, source) { // eslint-disable-line no-unused-vars
-  const T = toObject(target)
-  const aLen = arguments.length
-  let index = 1
-  const getSymbols = gOPS.f
-  const isEnum = pIE.f
+  var T = toObject(target)
+  var aLen = arguments.length
+  var index = 1
+  var getSymbols = gOPS.f
+  var isEnum = pIE.f
   while (aLen > index) {
-    const S = IObject(arguments[index++])
-    const keys = getSymbols ? getKeys(S).concat(getSymbols(S)) : getKeys(S)
-    const length = keys.length
-    let j = 0
+    var S = IObject(arguments[index++])
+    var keys = getSymbols ? getKeys(S).concat(getSymbols(S)) : getKeys(S)
+    var length = keys.length
+    var j = 0
     var key
     while (length > j) if (isEnum.call(S, key = keys[j++])) T[key] = S[key]
   } return T
 } : $assign
-}, { 118: 118, 42: 42, 53: 53, 80: 80, 83: 83, 84: 84 }],
+}, { '118': 118, '42': 42, '53': 53, '80': 80, '83': 83, '84': 84 }],
 74: [function(_dereq_, module, exports) {
 // 19.1.2.2 / 15.2.3.5 Object.create(O [, Properties])
-const anObject = _dereq_(16)
-const dPs = _dereq_(76)
-const enumBugKeys = _dereq_(38)
-const IE_PROTO = _dereq_(101)('IE_PROTO')
-const Empty = function () { /* empty */ }
-const PROTOTYPE = 'prototype'
+var anObject = _dereq_(16)
+var dPs = _dereq_(76)
+var enumBugKeys = _dereq_(38)
+var IE_PROTO = _dereq_(101)('IE_PROTO')
+var Empty = function () { /* empty */ }
+var PROTOTYPE = 'prototype'
 
 // Create object with fake `null` prototype: use iframe Object with cleared prototype
-let createDict = function () {
+var createDict = function () {
   // Thrash, waste and sodomy: IE GC bug
-  const iframe = _dereq_(37)('iframe')
-  let i = enumBugKeys.length
-  const lt = '<'
-  const gt = '>'
-  let iframeDocument
+  var iframe = _dereq_(37)('iframe')
+  var i = enumBugKeys.length
+  var lt = '<'
+  var gt = '>'
+  var iframeDocument
   iframe.style.display = 'none'
   _dereq_(49).appendChild(iframe)
   iframe.src = 'javascript:' // eslint-disable-line no-script-url
@@ -1683,7 +1662,7 @@ let createDict = function () {
 }
 
 module.exports = Object.create || function create(O, Properties) {
-  let result
+  var result
   if (O !== null) {
     Empty[PROTOTYPE] = anObject(O)
     result = new Empty()
@@ -1693,12 +1672,12 @@ module.exports = Object.create || function create(O, Properties) {
   } else result = createDict()
   return Properties === undefined ? result : dPs(result, Properties)
 }
-}, { 101: 101, 16: 16, 37: 37, 38: 38, 49: 49, 76: 76 }],
+}, { '101': 101, '16': 16, '37': 37, '38': 38, '49': 49, '76': 76 }],
 75: [function(_dereq_, module, exports) {
-const anObject = _dereq_(16)
-const IE8_DOM_DEFINE = _dereq_(50)
-const toPrimitive = _dereq_(119)
-const dP = Object.defineProperty
+var anObject = _dereq_(16)
+var IE8_DOM_DEFINE = _dereq_(50)
+var toPrimitive = _dereq_(119)
+var dP = Object.defineProperty
 
 exports.f = _dereq_(36) ? Object.defineProperty : function defineProperty(O, P, Attributes) {
   anObject(O)
@@ -1713,32 +1692,30 @@ exports.f = _dereq_(36) ? Object.defineProperty : function defineProperty(O, P, 
   if ('value' in Attributes) O[P] = Attributes.value
   return O
 }
-}, { 119: 119, 16: 16, 36: 36, 50: 50 }],
+}, { '119': 119, '16': 16, '36': 36, '50': 50 }],
 76: [function(_dereq_, module, exports) {
-const dP = _dereq_(75)
-const anObject = _dereq_(16)
-const getKeys = _dereq_(83)
+var dP = _dereq_(75)
+var anObject = _dereq_(16)
+var getKeys = _dereq_(83)
 
-module.exports = _dereq_(36)
-? Object.defineProperties
-: function defineProperties(O, Properties) {
+module.exports = _dereq_(36) ? Object.defineProperties : function defineProperties(O, Properties) {
   anObject(O)
-  const keys = getKeys(Properties)
-  const length = keys.length
-  let i = 0
-  let P
+  var keys = getKeys(Properties)
+  var length = keys.length
+  var i = 0
+  var P
   while (length > i) dP.f(O, P = keys[i++], Properties[P])
   return O
 }
-}, { 16: 16, 36: 36, 75: 75, 83: 83 }],
+}, { '16': 16, '36': 36, '75': 75, '83': 83 }],
 77: [function(_dereq_, module, exports) {
-const pIE = _dereq_(84)
-const createDesc = _dereq_(92)
-const toIObject = _dereq_(116)
-const toPrimitive = _dereq_(119)
-const has = _dereq_(47)
-const IE8_DOM_DEFINE = _dereq_(50)
-const gOPD = Object.getOwnPropertyDescriptor
+var pIE = _dereq_(84)
+var createDesc = _dereq_(92)
+var toIObject = _dereq_(116)
+var toPrimitive = _dereq_(119)
+var has = _dereq_(47)
+var IE8_DOM_DEFINE = _dereq_(50)
+var gOPD = Object.getOwnPropertyDescriptor
 
 exports.f = _dereq_(36) ? gOPD : function getOwnPropertyDescriptor(O, P) {
   O = toIObject(O)
@@ -1750,18 +1727,17 @@ exports.f = _dereq_(36) ? gOPD : function getOwnPropertyDescriptor(O, P) {
 }
   if (has(O, P)) return createDesc(!pIE.f.call(O, P), O[P])
 }
-}, { 116: 116, 119: 119, 36: 36, 47: 47, 50: 50, 84: 84, 92: 92 }],
+}, { '116': 116, '119': 119, '36': 36, '47': 47, '50': 50, '84': 84, '92': 92 }],
 78: [function(_dereq_, module, exports) {
 // fallback for IE11 buggy Object.getOwnPropertyNames with iframe and window
-const toIObject = _dereq_(116)
-const gOPN = _dereq_(79).f
-const toString = {}.toString
+var toIObject = _dereq_(116)
+var gOPN = _dereq_(79).f
+var toString = {}.toString
 
-const windowNames = typeof window === 'object' && window && Object.getOwnPropertyNames
-  ? Object.getOwnPropertyNames(window)
-: []
+var windowNames = typeof window === 'object' && window && Object.getOwnPropertyNames
+  ? Object.getOwnPropertyNames(window) : []
 
-const getWindowNames = function (it) {
+var getWindowNames = function (it) {
   try {
     return gOPN(it)
   } catch (e) {
@@ -1772,25 +1748,25 @@ const getWindowNames = function (it) {
 module.exports.f = function getOwnPropertyNames(it) {
   return windowNames && toString.call(it) == '[object Window]' ? getWindowNames(it) : gOPN(toIObject(it))
 }
-}, { 116: 116, 79: 79 }],
+}, { '116': 116, '79': 79 }],
 79: [function(_dereq_, module, exports) {
 // 19.1.2.7 / 15.2.3.4 Object.getOwnPropertyNames(O)
-const $keys = _dereq_(82)
-const hiddenKeys = _dereq_(38).concat('length', 'prototype')
+var $keys = _dereq_(82)
+var hiddenKeys = _dereq_(38).concat('length', 'prototype')
 
 exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
   return $keys(O, hiddenKeys)
 }
-}, { 38: 38, 82: 82 }],
+}, { '38': 38, '82': 82 }],
 80: [function(_dereq_, module, exports) {
 exports.f = Object.getOwnPropertySymbols
 }, {}],
 81: [function(_dereq_, module, exports) {
 // 19.1.2.9 / 15.2.3.2 Object.getPrototypeOf(O)
-const has = _dereq_(47)
-const toObject = _dereq_(118)
-const IE_PROTO = _dereq_(101)('IE_PROTO')
-const ObjectProto = Object.prototype
+var has = _dereq_(47)
+var toObject = _dereq_(118)
+var IE_PROTO = _dereq_(101)('IE_PROTO')
+var ObjectProto = Object.prototype
 
 module.exports = Object.getPrototypeOf || function (O) {
   O = toObject(O)
@@ -1799,18 +1775,18 @@ module.exports = Object.getPrototypeOf || function (O) {
     return O.constructor.prototype
   } return O instanceof Object ? ObjectProto : null
 }
-}, { 101: 101, 118: 118, 47: 47 }],
+}, { '101': 101, '118': 118, '47': 47 }],
 82: [function(_dereq_, module, exports) {
-const has = _dereq_(47)
-const toIObject = _dereq_(116)
-const arrayIndexOf = _dereq_(19)(false)
-const IE_PROTO = _dereq_(101)('IE_PROTO')
+var has = _dereq_(47)
+var toIObject = _dereq_(116)
+var arrayIndexOf = _dereq_(19)(false)
+var IE_PROTO = _dereq_(101)('IE_PROTO')
 
 module.exports = function (object, names) {
-  const O = toIObject(object)
-  let i = 0
-  const result = []
-  let key
+  var O = toIObject(object)
+  var i = 0
+  var result = []
+  var key
   for (key in O) if (key != IE_PROTO) has(O, key) && result.push(key)
   // Don't enum bug & hidden keys
   while (names.length > i) {
@@ -1820,43 +1796,43 @@ module.exports = function (object, names) {
 }
   return result
 }
-}, { 101: 101, 116: 116, 19: 19, 47: 47 }],
+}, { '101': 101, '116': 116, '19': 19, '47': 47 }],
 83: [function(_dereq_, module, exports) {
 // 19.1.2.14 / 15.2.3.14 Object.keys(O)
-const $keys = _dereq_(82)
-const enumBugKeys = _dereq_(38)
+var $keys = _dereq_(82)
+var enumBugKeys = _dereq_(38)
 
 module.exports = Object.keys || function keys(O) {
   return $keys(O, enumBugKeys)
 }
-}, { 38: 38, 82: 82 }],
+}, { '38': 38, '82': 82 }],
 84: [function(_dereq_, module, exports) {
 exports.f = {}.propertyIsEnumerable
 }, {}],
 85: [function(_dereq_, module, exports) {
 // most Object methods by ES6 should accept primitives
-const $export = _dereq_(40)
-const core = _dereq_(30)
-const fails = _dereq_(42)
+var $export = _dereq_(40)
+var core = _dereq_(30)
+var fails = _dereq_(42)
 module.exports = function (KEY, exec) {
-  const fn = (core.Object || {})[KEY] || Object[KEY]
-  const exp = {}
+  var fn = (core.Object || {})[KEY] || Object[KEY]
+  var exp = {}
   exp[KEY] = exec(fn)
   $export($export.S + $export.F * fails(function () { fn(1) }), 'Object', exp)
 }
-}, { 30: 30, 40: 40, 42: 42 }],
+}, { '30': 30, '40': 40, '42': 42 }],
 86: [function(_dereq_, module, exports) {
-const getKeys = _dereq_(83)
-const toIObject = _dereq_(116)
-const isEnum = _dereq_(84).f
+var getKeys = _dereq_(83)
+var toIObject = _dereq_(116)
+var isEnum = _dereq_(84).f
 module.exports = function (isEntries) {
   return function (it) {
-    const O = toIObject(it)
-    const keys = getKeys(O)
-    const length = keys.length
-    let i = 0
-    const result = []
-    let key
+    var O = toIObject(it)
+    var keys = getKeys(O)
+    var length = keys.length
+    var i = 0
+    var result = []
+    var key
     while (length > i) {
  if (isEnum.call(O, key = keys[i++])) {
       result.push(isEntries ? [key, O[key]] : O[key])
@@ -1864,44 +1840,40 @@ module.exports = function (isEntries) {
 } return result
   }
 }
-}, { 116: 116, 83: 83, 84: 84 }],
+}, { '116': 116, '83': 83, '84': 84 }],
 87: [function(_dereq_, module, exports) {
 // all object keys, includes non-enumerable and symbols
-const gOPN = _dereq_(79)
-const gOPS = _dereq_(80)
-const anObject = _dereq_(16)
-const Reflect = _dereq_(46).Reflect
+var gOPN = _dereq_(79)
+var gOPS = _dereq_(80)
+var anObject = _dereq_(16)
+var Reflect = _dereq_(46).Reflect
 module.exports = Reflect && Reflect.ownKeys || function ownKeys(it) {
-  const keys = gOPN.f(anObject(it))
-  const getSymbols = gOPS.f
+  var keys = gOPN.f(anObject(it))
+  var getSymbols = gOPS.f
   return getSymbols ? keys.concat(getSymbols(it)) : keys
 }
-}, { 16: 16, 46: 46, 79: 79, 80: 80 }],
+}, { '16': 16, '46': 46, '79': 79, '80': 80 }],
 88: [function(_dereq_, module, exports) {
-const $parseFloat = _dereq_(46).parseFloat
-const $trim = _dereq_(110).trim
+var $parseFloat = _dereq_(46).parseFloat
+var $trim = _dereq_(110).trim
 
-module.exports = 1 / $parseFloat(_dereq_(111) + '-0') !== -Infinity
-? function parseFloat(str) {
-  const string = $trim(String(str), 3)
-  const result = $parseFloat(string)
+module.exports = 1 / $parseFloat(_dereq_(111) + '-0') !== -Infinity ? function parseFloat(str) {
+  var string = $trim(String(str), 3)
+  var result = $parseFloat(string)
   return result === 0 && string.charAt(0) == '-' ? -0 : result
-}
-: $parseFloat
-}, { 110: 110, 111: 111, 46: 46 }],
+} : $parseFloat
+}, { '110': 110, '111': 111, '46': 46 }],
 89: [function(_dereq_, module, exports) {
-const $parseInt = _dereq_(46).parseInt
-const $trim = _dereq_(110).trim
-const ws = _dereq_(111)
-const hex = /^[-+]?0[xX]/
+var $parseInt = _dereq_(46).parseInt
+var $trim = _dereq_(110).trim
+var ws = _dereq_(111)
+var hex = /^[-+]?0[xX]/
 
-module.exports = $parseInt(ws + '08') !== 8 || $parseInt(ws + '0x16') !== 22
-? function parseInt(str, radix) {
-  const string = $trim(String(str), 3)
+module.exports = $parseInt(ws + '08') !== 8 || $parseInt(ws + '0x16') !== 22 ? function parseInt(str, radix) {
+  var string = $trim(String(str), 3)
   return $parseInt(string, (radix >>> 0) || (hex.test(string) ? 16 : 10))
-}
-: $parseInt
-}, { 110: 110, 111: 111, 46: 46 }],
+} : $parseInt
+}, { '110': 110, '111': 111, '46': 46 }],
 90: [function(_dereq_, module, exports) {
 module.exports = function (exec) {
   try {
@@ -1912,51 +1884,51 @@ module.exports = function (exec) {
 }
 }, {}],
 91: [function(_dereq_, module, exports) {
-const anObject = _dereq_(16)
-const isObject = _dereq_(57)
-const newPromiseCapability = _dereq_(72)
+var anObject = _dereq_(16)
+var isObject = _dereq_(57)
+var newPromiseCapability = _dereq_(72)
 
 module.exports = function (C, x) {
   anObject(C)
   if (isObject(x) && x.constructor === C) return x
-  const promiseCapability = newPromiseCapability.f(C)
-  const resolve = promiseCapability.resolve
+  var promiseCapability = newPromiseCapability.f(C)
+  var resolve = promiseCapability.resolve
   resolve(x)
   return promiseCapability.promise
 }
-}, { 16: 16, 57: 57, 72: 72 }],
+}, { '16': 16, '57': 57, '72': 72 }],
 92: [function(_dereq_, module, exports) {
 module.exports = function (bitmap, value) {
   return {
     enumerable: !(bitmap & 1),
     configurable: !(bitmap & 2),
     writable: !(bitmap & 4),
-    value
+    value: value
   }
 }
 }, {}],
 93: [function(_dereq_, module, exports) {
-const redefine = _dereq_(94)
+var redefine = _dereq_(94)
 module.exports = function (target, src, safe) {
-  for (const key in src) redefine(target, key, src[key], safe)
+  for (var key in src) redefine(target, key, src[key], safe)
   return target
 }
-}, { 94: 94 }],
+}, { '94': 94 }],
 94: [function(_dereq_, module, exports) {
-const global = _dereq_(46)
-const hide = _dereq_(48)
-const has = _dereq_(47)
-const SRC = _dereq_(123)('src')
-const TO_STRING = 'toString'
-const $toString = Function[TO_STRING]
-const TPL = ('' + $toString).split(TO_STRING)
+var global = _dereq_(46)
+var hide = _dereq_(48)
+var has = _dereq_(47)
+var SRC = _dereq_(123)('src')
+var TO_STRING = 'toString'
+var $toString = Function[TO_STRING]
+var TPL = ('' + $toString).split(TO_STRING)
 
 _dereq_(30).inspectSource = function (it) {
   return $toString.call(it)
 };
 
 (module.exports = function (O, key, val, safe) {
-  const isFunction = typeof val === 'function'
+  var isFunction = typeof val === 'function'
   if (isFunction) has(val, 'name') || hide(val, 'name', key)
   if (O[key] === val) return
   if (isFunction) has(val, SRC) || hide(val, SRC, O[key] ? '' + O[key] : TPL.join(String(key)))
@@ -1974,19 +1946,19 @@ _dereq_(30).inspectSource = function (it) {
 })(Function.prototype, TO_STRING, function toString() {
   return typeof this === 'function' && this[SRC] || $toString.call(this)
 })
-}, { 123: 123, 30: 30, 46: 46, 47: 47, 48: 48 }],
+}, { '123': 123, '30': 30, '46': 46, '47': 47, '48': 48 }],
 95: [function(_dereq_, module, exports) {
 'use strict'
 
-const classof = _dereq_(25)
-const builtinExec = RegExp.prototype.exec
+var classof = _dereq_(25)
+var builtinExec = RegExp.prototype.exec
 
  // `RegExpExec` abstract operation
 // https://tc39.github.io/ecma262/#sec-regexpexec
 module.exports = function (R, S) {
-  const exec = R.exec
+  var exec = R.exec
   if (typeof exec === 'function') {
-    const result = exec.call(R, S)
+    var result = exec.call(R, S)
     if (typeof result !== 'object') {
       throw new TypeError('RegExp exec method returned something other than an Object or null')
     }
@@ -1997,39 +1969,39 @@ module.exports = function (R, S) {
   }
   return builtinExec.call(R, S)
 }
-}, { 25: 25 }],
+}, { '25': 25 }],
 96: [function(_dereq_, module, exports) {
 'use strict'
 
-const regexpFlags = _dereq_(44)
+var regexpFlags = _dereq_(44)
 
-const nativeExec = RegExp.prototype.exec
+var nativeExec = RegExp.prototype.exec
 // This always refers to the native implementation, because the
 // String#replace polyfill uses ./fix-regexp-well-known-symbol-logic.js,
 // which loads this file before patching the method.
-const nativeReplace = String.prototype.replace
+var nativeReplace = String.prototype.replace
 
-let patchedExec = nativeExec
+var patchedExec = nativeExec
 
-const LAST_INDEX = 'lastIndex'
+var LAST_INDEX = 'lastIndex'
 
-const UPDATES_LAST_INDEX_WRONG = (function () {
-  const re1 = /a/
-      const re2 = /b*/g
+var UPDATES_LAST_INDEX_WRONG = (function () {
+  var re1 = /a/
+      var re2 = /b*/g
   nativeExec.call(re1, 'a')
   nativeExec.call(re2, 'a')
   return re1[LAST_INDEX] !== 0 || re2[LAST_INDEX] !== 0
 })()
 
 // nonparticipating capturing group, copied from es5-shim's String#split patch.
-const NPCG_INCLUDED = /()??/.exec('')[1] !== undefined
+var NPCG_INCLUDED = /()??/.exec('')[1] !== undefined
 
-const PATCH = UPDATES_LAST_INDEX_WRONG || NPCG_INCLUDED
+var PATCH = UPDATES_LAST_INDEX_WRONG || NPCG_INCLUDED
 
 if (PATCH) {
   patchedExec = function exec(str) {
-    const re = this
-    let lastIndex, reCopy, match, i
+    var re = this
+    var lastIndex, reCopy, match, i
 
     if (NPCG_INCLUDED) {
       reCopy = new RegExp('^' + re.source + '$(?!\\s)', regexpFlags.call(re))
@@ -2057,7 +2029,7 @@ if (PATCH) {
 }
 
 module.exports = patchedExec
-}, { 44: 44 }],
+}, { '44': 44 }],
 97: [function(_dereq_, module, exports) {
 // 7.2.9 SameValue(x, y)
 module.exports = Object.is || function is(x, y) {
@@ -2068,9 +2040,9 @@ module.exports = Object.is || function is(x, y) {
 98: [function(_dereq_, module, exports) {
 // Works with __proto__ only. Old v8 can't work with null proto objects.
 /* eslint-disable no-proto */
-const isObject = _dereq_(57)
-const anObject = _dereq_(16)
-const check = function (O, proto) {
+var isObject = _dereq_(57)
+var anObject = _dereq_(16)
+var check = function (O, proto) {
   anObject(O)
   if (!isObject(proto) && proto !== null) throw TypeError(proto + ": can't set as prototype!")
 }
@@ -2089,18 +2061,18 @@ module.exports = {
         return O
       }
     }({}, false)) : undefined),
-  check
+  check: check
 }
-}, { 16: 16, 32: 32, 57: 57, 77: 77 }],
+}, { '16': 16, '32': 32, '57': 57, '77': 77 }],
 99: [function(_dereq_, module, exports) {
 'use strict'
-const global = _dereq_(46)
-const dP = _dereq_(75)
-const DESCRIPTORS = _dereq_(36)
-const SPECIES = _dereq_(128)('species')
+var global = _dereq_(46)
+var dP = _dereq_(75)
+var DESCRIPTORS = _dereq_(36)
+var SPECIES = _dereq_(128)('species')
 
 module.exports = function (KEY) {
-  const C = global[KEY]
+  var C = global[KEY]
   if (DESCRIPTORS && C && !C[SPECIES]) {
  dP.f(C, SPECIES, {
     configurable: true,
@@ -2108,28 +2080,28 @@ module.exports = function (KEY) {
   })
 }
 }
-}, { 128: 128, 36: 36, 46: 46, 75: 75 }],
+}, { '128': 128, '36': 36, '46': 46, '75': 75 }],
 100: [function(_dereq_, module, exports) {
-const def = _dereq_(75).f
-const has = _dereq_(47)
-const TAG = _dereq_(128)('toStringTag')
+var def = _dereq_(75).f
+var has = _dereq_(47)
+var TAG = _dereq_(128)('toStringTag')
 
 module.exports = function (it, tag, stat) {
   if (it && !has(it = stat ? it : it.prototype, TAG)) def(it, TAG, { configurable: true, value: tag })
 }
-}, { 128: 128, 47: 47, 75: 75 }],
+}, { '128': 128, '47': 47, '75': 75 }],
 101: [function(_dereq_, module, exports) {
-const shared = _dereq_(102)('keys')
-const uid = _dereq_(123)
+var shared = _dereq_(102)('keys')
+var uid = _dereq_(123)
 module.exports = function (key) {
   return shared[key] || (shared[key] = uid(key))
 }
-}, { 102: 102, 123: 123 }],
+}, { '102': 102, '123': 123 }],
 102: [function(_dereq_, module, exports) {
-const core = _dereq_(30)
-const global = _dereq_(46)
-const SHARED = '__core-js_shared__'
-const store = global[SHARED] || (global[SHARED] = {});
+var core = _dereq_(30)
+var global = _dereq_(46)
+var SHARED = '__core-js_shared__'
+var store = global[SHARED] || (global[SHARED] = {});
 
 (module.exports = function (key, value) {
   return store[key] || (store[key] = value !== undefined ? value : {})
@@ -2138,21 +2110,21 @@ const store = global[SHARED] || (global[SHARED] = {});
   mode: _dereq_(65) ? 'pure' : 'global',
   copyright: '© 2018 Denis Pushkarev (zloirock.ru)'
 })
-}, { 30: 30, 46: 46, 65: 65 }],
+}, { '30': 30, '46': 46, '65': 65 }],
 103: [function(_dereq_, module, exports) {
 // 7.3.20 SpeciesConstructor(O, defaultConstructor)
-const anObject = _dereq_(16)
-const aFunction = _dereq_(11)
-const SPECIES = _dereq_(128)('species')
+var anObject = _dereq_(16)
+var aFunction = _dereq_(11)
+var SPECIES = _dereq_(128)('species')
 module.exports = function (O, D) {
-  const C = anObject(O).constructor
-  let S
+  var C = anObject(O).constructor
+  var S
   return C === undefined || (S = anObject(C)[SPECIES]) == undefined ? D : aFunction(S)
 }
-}, { 11: 11, 128: 128, 16: 16 }],
+}, { '11': 11, '128': 128, '16': 16 }],
 104: [function(_dereq_, module, exports) {
 'use strict'
-const fails = _dereq_(42)
+var fails = _dereq_(42)
 
 module.exports = function (method, arg) {
   return !!method && fails(function () {
@@ -2160,18 +2132,18 @@ module.exports = function (method, arg) {
     arg ? method.call(null, function () { /* empty */ }, 1) : method.call(null)
   })
 }
-}, { 42: 42 }],
+}, { '42': 42 }],
 105: [function(_dereq_, module, exports) {
-const toInteger = _dereq_(115)
-const defined = _dereq_(35)
+var toInteger = _dereq_(115)
+var defined = _dereq_(35)
 // true  -> String#at
 // false -> String#codePointAt
 module.exports = function (TO_STRING) {
   return function (that, pos) {
-    const s = String(defined(that))
-    const i = toInteger(pos)
-    const l = s.length
-    let a, b
+    var s = String(defined(that))
+    var i = toInteger(pos)
+    var l = s.length
+    var a, b
     if (i < 0 || i >= l) return TO_STRING ? '' : undefined
     a = s.charCodeAt(i)
     return a < 0xd800 || a > 0xdbff || i + 1 === l || (b = s.charCodeAt(i + 1)) < 0xdc00 || b > 0xdfff
@@ -2179,86 +2151,86 @@ module.exports = function (TO_STRING) {
       : TO_STRING ? s.slice(i, i + 2) : (a - 0xd800 << 10) + (b - 0xdc00) + 0x10000
   }
 }
-}, { 115: 115, 35: 35 }],
+}, { '115': 115, '35': 35 }],
 106: [function(_dereq_, module, exports) {
 // helper for String#{startsWith, endsWith, includes}
-const isRegExp = _dereq_(58)
-const defined = _dereq_(35)
+var isRegExp = _dereq_(58)
+var defined = _dereq_(35)
 
 module.exports = function (that, searchString, NAME) {
   if (isRegExp(searchString)) throw TypeError('String#' + NAME + " doesn't accept regex!")
   return String(defined(that))
 }
-}, { 35: 35, 58: 58 }],
+}, { '35': 35, '58': 58 }],
 107: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const fails = _dereq_(42)
-const defined = _dereq_(35)
-const quot = /"/g
+var $export = _dereq_(40)
+var fails = _dereq_(42)
+var defined = _dereq_(35)
+var quot = /"/g
 // B.2.3.2.1 CreateHTML(string, tag, attribute, value)
-const createHTML = function (string, tag, attribute, value) {
-  const S = String(defined(string))
-  let p1 = '<' + tag
+var createHTML = function (string, tag, attribute, value) {
+  var S = String(defined(string))
+  var p1 = '<' + tag
   if (attribute !== '') p1 += ' ' + attribute + '="' + String(value).replace(quot, '&quot;') + '"'
   return p1 + '>' + S + '</' + tag + '>'
 }
 module.exports = function (NAME, exec) {
-  const O = {}
+  var O = {}
   O[NAME] = exec(createHTML)
   $export($export.P + $export.F * fails(function () {
-    const test = ''[NAME]('"')
+    var test = ''[NAME]('"')
     return test !== test.toLowerCase() || test.split('"').length > 3
   }), 'String', O)
 }
-}, { 35: 35, 40: 40, 42: 42 }],
+}, { '35': 35, '40': 40, '42': 42 }],
 108: [function(_dereq_, module, exports) {
 // https://github.com/tc39/proposal-string-pad-start-end
-const toLength = _dereq_(117)
-const repeat = _dereq_(109)
-const defined = _dereq_(35)
+var toLength = _dereq_(117)
+var repeat = _dereq_(109)
+var defined = _dereq_(35)
 
 module.exports = function (that, maxLength, fillString, left) {
-  const S = String(defined(that))
-  const stringLength = S.length
-  const fillStr = fillString === undefined ? ' ' : String(fillString)
-  const intMaxLength = toLength(maxLength)
+  var S = String(defined(that))
+  var stringLength = S.length
+  var fillStr = fillString === undefined ? ' ' : String(fillString)
+  var intMaxLength = toLength(maxLength)
   if (intMaxLength <= stringLength || fillStr == '') return S
-  const fillLen = intMaxLength - stringLength
-  let stringFiller = repeat.call(fillStr, Math.ceil(fillLen / fillStr.length))
+  var fillLen = intMaxLength - stringLength
+  var stringFiller = repeat.call(fillStr, Math.ceil(fillLen / fillStr.length))
   if (stringFiller.length > fillLen) stringFiller = stringFiller.slice(0, fillLen)
   return left ? stringFiller + S : S + stringFiller
 }
-}, { 109: 109, 117: 117, 35: 35 }],
+}, { '109': 109, '117': 117, '35': 35 }],
 109: [function(_dereq_, module, exports) {
 'use strict'
-const toInteger = _dereq_(115)
-const defined = _dereq_(35)
+var toInteger = _dereq_(115)
+var defined = _dereq_(35)
 
 module.exports = function repeat(count) {
-  let str = String(defined(this))
-  let res = ''
-  let n = toInteger(count)
+  var str = String(defined(this))
+  var res = ''
+  var n = toInteger(count)
   if (n < 0 || n == Infinity) throw RangeError("Count can't be negative")
   for (;n > 0; (n >>>= 1) && (str += str)) if (n & 1) res += str
   return res
 }
-}, { 115: 115, 35: 35 }],
+}, { '115': 115, '35': 35 }],
 110: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const defined = _dereq_(35)
-const fails = _dereq_(42)
-const spaces = _dereq_(111)
-const space = '[' + spaces + ']'
-const non = '\u200b\u0085'
-const ltrim = RegExp('^' + space + space + '*')
-const rtrim = RegExp(space + space + '*$')
+var $export = _dereq_(40)
+var defined = _dereq_(35)
+var fails = _dereq_(42)
+var spaces = _dereq_(111)
+var space = '[' + spaces + ']'
+var non = '\u200b\u0085'
+var ltrim = RegExp('^' + space + space + '*')
+var rtrim = RegExp(space + space + '*$')
 
-const exporter = function (KEY, exec, ALIAS) {
-  const exp = {}
-  const FORCE = fails(function () {
+var exporter = function (KEY, exec, ALIAS) {
+  var exp = {}
+  var FORCE = fails(function () {
     return !!spaces[KEY]() || non[KEY]() != non
   })
-  const fn = exp[KEY] = FORCE ? exec(trim) : spaces[KEY]
+  var fn = exp[KEY] = FORCE ? exec(trim) : spaces[KEY]
   if (ALIAS) exp[ALIAS] = fn
   $export($export.P + $export.F * FORCE, 'String', exp)
 }
@@ -2274,43 +2246,43 @@ var trim = exporter.trim = function (string, TYPE) {
 }
 
 module.exports = exporter
-}, { 111: 111, 35: 35, 40: 40, 42: 42 }],
+}, { '111': 111, '35': 35, '40': 40, '42': 42 }],
 111: [function(_dereq_, module, exports) {
 module.exports = '\x09\x0A\x0B\x0C\x0D\x20\xA0\u1680\u180E\u2000\u2001\u2002\u2003' +
   '\u2004\u2005\u2006\u2007\u2008\u2009\u200A\u202F\u205F\u3000\u2028\u2029\uFEFF'
 }, {}],
 112: [function(_dereq_, module, exports) {
-const ctx = _dereq_(32)
-const invoke = _dereq_(52)
-const html = _dereq_(49)
-const cel = _dereq_(37)
-const global = _dereq_(46)
-const process = global.process
-let setTask = global.setImmediate
-let clearTask = global.clearImmediate
-const MessageChannel = global.MessageChannel
-const Dispatch = global.Dispatch
-let counter = 0
-const queue = {}
-const ONREADYSTATECHANGE = 'onreadystatechange'
-let defer, channel, port
-const run = function () {
-  const id = +this
+var ctx = _dereq_(32)
+var invoke = _dereq_(52)
+var html = _dereq_(49)
+var cel = _dereq_(37)
+var global = _dereq_(46)
+var process = global.process
+var setTask = global.setImmediate
+var clearTask = global.clearImmediate
+var MessageChannel = global.MessageChannel
+var Dispatch = global.Dispatch
+var counter = 0
+var queue = {}
+var ONREADYSTATECHANGE = 'onreadystatechange'
+var defer, channel, port
+var run = function () {
+  var id = +this
   // eslint-disable-next-line no-prototype-builtins
   if (queue.hasOwnProperty(id)) {
-    const fn = queue[id]
+    var fn = queue[id]
     delete queue[id]
     fn()
   }
 }
-const listener = function (event) {
+var listener = function (event) {
   run.call(event.data)
 }
 // Node.js 0.9+ & IE10+ has setImmediate, otherwise:
 if (!setTask || !clearTask) {
   setTask = function setImmediate(fn) {
-    const args = []
-    let i = 1
+    var args = []
+    var i = 1
     while (arguments.length > i) args.push(arguments[i++])
     queue[++counter] = function () {
       // eslint-disable-next-line no-new-func
@@ -2364,174 +2336,174 @@ module.exports = {
   set: setTask,
   clear: clearTask
 }
-}, { 26: 26, 32: 32, 37: 37, 46: 46, 49: 49, 52: 52 }],
+}, { '26': 26, '32': 32, '37': 37, '46': 46, '49': 49, '52': 52 }],
 113: [function(_dereq_, module, exports) {
-const toInteger = _dereq_(115)
-const max = Math.max
-const min = Math.min
+var toInteger = _dereq_(115)
+var max = Math.max
+var min = Math.min
 module.exports = function (index, length) {
   index = toInteger(index)
   return index < 0 ? max(index + length, 0) : min(index, length)
 }
-}, { 115: 115 }],
+}, { '115': 115 }],
 114: [function(_dereq_, module, exports) {
 // https://tc39.github.io/ecma262/#sec-toindex
-const toInteger = _dereq_(115)
-const toLength = _dereq_(117)
+var toInteger = _dereq_(115)
+var toLength = _dereq_(117)
 module.exports = function (it) {
   if (it === undefined) return 0
-  const number = toInteger(it)
-  const length = toLength(number)
+  var number = toInteger(it)
+  var length = toLength(number)
   if (number !== length) throw RangeError('Wrong length!')
   return length
 }
-}, { 115: 115, 117: 117 }],
+}, { '115': 115, '117': 117 }],
 115: [function(_dereq_, module, exports) {
 // 7.1.4 ToInteger
-const ceil = Math.ceil
-const floor = Math.floor
+var ceil = Math.ceil
+var floor = Math.floor
 module.exports = function (it) {
   return isNaN(it = +it) ? 0 : (it > 0 ? floor : ceil)(it)
 }
 }, {}],
 116: [function(_dereq_, module, exports) {
 // to indexed object, toObject with fallback for non-array-like ES3 strings
-const IObject = _dereq_(53)
-const defined = _dereq_(35)
+var IObject = _dereq_(53)
+var defined = _dereq_(35)
 module.exports = function (it) {
   return IObject(defined(it))
 }
-}, { 35: 35, 53: 53 }],
+}, { '35': 35, '53': 53 }],
 117: [function(_dereq_, module, exports) {
 // 7.1.15 ToLength
-const toInteger = _dereq_(115)
-const min = Math.min
+var toInteger = _dereq_(115)
+var min = Math.min
 module.exports = function (it) {
   return it > 0 ? min(toInteger(it), 0x1fffffffffffff) : 0 // pow(2, 53) - 1 == 9007199254740991
 }
-}, { 115: 115 }],
+}, { '115': 115 }],
 118: [function(_dereq_, module, exports) {
 // 7.1.13 ToObject(argument)
-const defined = _dereq_(35)
+var defined = _dereq_(35)
 module.exports = function (it) {
   return Object(defined(it))
 }
-}, { 35: 35 }],
+}, { '35': 35 }],
 119: [function(_dereq_, module, exports) {
 // 7.1.1 ToPrimitive(input [, PreferredType])
-const isObject = _dereq_(57)
+var isObject = _dereq_(57)
 // instead of the ES6 spec version, we didn't implement @@toPrimitive case
 // and the second argument - flag - preferred type is a string
 module.exports = function (it, S) {
   if (!isObject(it)) return it
-  let fn, val
+  var fn, val
   if (S && typeof (fn = it.toString) === 'function' && !isObject(val = fn.call(it))) return val
   if (typeof (fn = it.valueOf) === 'function' && !isObject(val = fn.call(it))) return val
   if (!S && typeof (fn = it.toString) === 'function' && !isObject(val = fn.call(it))) return val
   throw TypeError("Can't convert object to primitive value")
 }
-}, { 57: 57 }],
+}, { '57': 57 }],
 120: [function(_dereq_, module, exports) {
 'use strict'
 if (_dereq_(36)) {
-  const LIBRARY = _dereq_(65)
-  const global = _dereq_(46)
-  const fails = _dereq_(42)
-  const $export = _dereq_(40)
-  const $typed = _dereq_(122)
-  const $buffer = _dereq_(121)
-  const ctx = _dereq_(32)
-  const anInstance = _dereq_(15)
-  const propertyDesc = _dereq_(92)
-  const hide = _dereq_(48)
-  const redefineAll = _dereq_(93)
-  const toInteger = _dereq_(115)
-  const toLength = _dereq_(117)
-  const toIndex = _dereq_(114)
-  const toAbsoluteIndex = _dereq_(113)
-  const toPrimitive = _dereq_(119)
-  const has = _dereq_(47)
-  const classof = _dereq_(25)
-  const isObject = _dereq_(57)
-  const toObject = _dereq_(118)
-  const isArrayIter = _dereq_(54)
-  const create = _dereq_(74)
-  const getPrototypeOf = _dereq_(81)
-  const gOPN = _dereq_(79).f
-  const getIterFn = _dereq_(129)
-  const uid = _dereq_(123)
-  const wks = _dereq_(128)
-  const createArrayMethod = _dereq_(20)
-  const createArrayIncludes = _dereq_(19)
-  const speciesConstructor = _dereq_(103)
-  const ArrayIterators = _dereq_(140)
-  const Iterators = _dereq_(64)
-  const $iterDetect = _dereq_(62)
-  const setSpecies = _dereq_(99)
-  const arrayFill = _dereq_(18)
-  const arrayCopyWithin = _dereq_(17)
-  const $DP = _dereq_(75)
-  const $GOPD = _dereq_(77)
-  const dP = $DP.f
-  const gOPD = $GOPD.f
-  const RangeError = global.RangeError
-  const TypeError = global.TypeError
-  const Uint8Array = global.Uint8Array
-  const ARRAY_BUFFER = 'ArrayBuffer'
-  const SHARED_BUFFER = 'Shared' + ARRAY_BUFFER
-  const BYTES_PER_ELEMENT = 'BYTES_PER_ELEMENT'
-  const PROTOTYPE = 'prototype'
-  const ArrayProto = Array[PROTOTYPE]
-  const $ArrayBuffer = $buffer.ArrayBuffer
-  const $DataView = $buffer.DataView
-  const arrayForEach = createArrayMethod(0)
-  const arrayFilter = createArrayMethod(2)
-  const arraySome = createArrayMethod(3)
-  const arrayEvery = createArrayMethod(4)
-  const arrayFind = createArrayMethod(5)
-  const arrayFindIndex = createArrayMethod(6)
-  const arrayIncludes = createArrayIncludes(true)
-  const arrayIndexOf = createArrayIncludes(false)
-  const arrayValues = ArrayIterators.values
-  const arrayKeys = ArrayIterators.keys
-  const arrayEntries = ArrayIterators.entries
-  const arrayLastIndexOf = ArrayProto.lastIndexOf
-  const arrayReduce = ArrayProto.reduce
-  const arrayReduceRight = ArrayProto.reduceRight
-  const arrayJoin = ArrayProto.join
-  const arraySort = ArrayProto.sort
-  const arraySlice = ArrayProto.slice
-  let arrayToString = ArrayProto.toString
-  let arrayToLocaleString = ArrayProto.toLocaleString
-  const ITERATOR = wks('iterator')
-  const TAG = wks('toStringTag')
-  const TYPED_CONSTRUCTOR = uid('typed_constructor')
-  const DEF_CONSTRUCTOR = uid('def_constructor')
-  const ALL_CONSTRUCTORS = $typed.CONSTR
-  const TYPED_ARRAY = $typed.TYPED
-  const VIEW = $typed.VIEW
-  const WRONG_LENGTH = 'Wrong length!'
+  var LIBRARY = _dereq_(65)
+  var global = _dereq_(46)
+  var fails = _dereq_(42)
+  var $export = _dereq_(40)
+  var $typed = _dereq_(122)
+  var $buffer = _dereq_(121)
+  var ctx = _dereq_(32)
+  var anInstance = _dereq_(15)
+  var propertyDesc = _dereq_(92)
+  var hide = _dereq_(48)
+  var redefineAll = _dereq_(93)
+  var toInteger = _dereq_(115)
+  var toLength = _dereq_(117)
+  var toIndex = _dereq_(114)
+  var toAbsoluteIndex = _dereq_(113)
+  var toPrimitive = _dereq_(119)
+  var has = _dereq_(47)
+  var classof = _dereq_(25)
+  var isObject = _dereq_(57)
+  var toObject = _dereq_(118)
+  var isArrayIter = _dereq_(54)
+  var create = _dereq_(74)
+  var getPrototypeOf = _dereq_(81)
+  var gOPN = _dereq_(79).f
+  var getIterFn = _dereq_(129)
+  var uid = _dereq_(123)
+  var wks = _dereq_(128)
+  var createArrayMethod = _dereq_(20)
+  var createArrayIncludes = _dereq_(19)
+  var speciesConstructor = _dereq_(103)
+  var ArrayIterators = _dereq_(140)
+  var Iterators = _dereq_(64)
+  var $iterDetect = _dereq_(62)
+  var setSpecies = _dereq_(99)
+  var arrayFill = _dereq_(18)
+  var arrayCopyWithin = _dereq_(17)
+  var $DP = _dereq_(75)
+  var $GOPD = _dereq_(77)
+  var dP = $DP.f
+  var gOPD = $GOPD.f
+  var RangeError = global.RangeError
+  var TypeError = global.TypeError
+  var Uint8Array = global.Uint8Array
+  var ARRAY_BUFFER = 'ArrayBuffer'
+  var SHARED_BUFFER = 'Shared' + ARRAY_BUFFER
+  var BYTES_PER_ELEMENT = 'BYTES_PER_ELEMENT'
+  var PROTOTYPE = 'prototype'
+  var ArrayProto = Array[PROTOTYPE]
+  var $ArrayBuffer = $buffer.ArrayBuffer
+  var $DataView = $buffer.DataView
+  var arrayForEach = createArrayMethod(0)
+  var arrayFilter = createArrayMethod(2)
+  var arraySome = createArrayMethod(3)
+  var arrayEvery = createArrayMethod(4)
+  var arrayFind = createArrayMethod(5)
+  var arrayFindIndex = createArrayMethod(6)
+  var arrayIncludes = createArrayIncludes(true)
+  var arrayIndexOf = createArrayIncludes(false)
+  var arrayValues = ArrayIterators.values
+  var arrayKeys = ArrayIterators.keys
+  var arrayEntries = ArrayIterators.entries
+  var arrayLastIndexOf = ArrayProto.lastIndexOf
+  var arrayReduce = ArrayProto.reduce
+  var arrayReduceRight = ArrayProto.reduceRight
+  var arrayJoin = ArrayProto.join
+  var arraySort = ArrayProto.sort
+  var arraySlice = ArrayProto.slice
+  var arrayToString = ArrayProto.toString
+  var arrayToLocaleString = ArrayProto.toLocaleString
+  var ITERATOR = wks('iterator')
+  var TAG = wks('toStringTag')
+  var TYPED_CONSTRUCTOR = uid('typed_constructor')
+  var DEF_CONSTRUCTOR = uid('def_constructor')
+  var ALL_CONSTRUCTORS = $typed.CONSTR
+  var TYPED_ARRAY = $typed.TYPED
+  var VIEW = $typed.VIEW
+  var WRONG_LENGTH = 'Wrong length!'
 
-  const $map = createArrayMethod(1, function (O, length) {
+  var $map = createArrayMethod(1, function (O, length) {
     return allocate(speciesConstructor(O, O[DEF_CONSTRUCTOR]), length)
   })
 
-  const LITTLE_ENDIAN = fails(function () {
+  var LITTLE_ENDIAN = fails(function () {
     // eslint-disable-next-line no-undef
     return new Uint8Array(new Uint16Array([1]).buffer)[0] === 1
   })
 
-  const FORCED_SET = !!Uint8Array && !!Uint8Array[PROTOTYPE].set && fails(function () {
+  var FORCED_SET = !!Uint8Array && !!Uint8Array[PROTOTYPE].set && fails(function () {
     new Uint8Array(1).set({})
   })
 
-  const toOffset = function (it, BYTES) {
-    const offset = toInteger(it)
+  var toOffset = function (it, BYTES) {
+    var offset = toInteger(it)
     if (offset < 0 || offset % BYTES) throw RangeError('Wrong offset!')
     return offset
   }
 
-  const validate = function (it) {
+  var validate = function (it) {
     if (isObject(it) && TYPED_ARRAY in it) return it
     throw TypeError(it + ' is not a typed array!')
   }
@@ -2542,29 +2514,29 @@ if (_dereq_(36)) {
     } return new C(length)
   }
 
-  const speciesFromList = function (O, list) {
+  var speciesFromList = function (O, list) {
     return fromList(speciesConstructor(O, O[DEF_CONSTRUCTOR]), list)
   }
 
   var fromList = function (C, list) {
-    let index = 0
-    const length = list.length
-    const result = allocate(C, length)
+    var index = 0
+    var length = list.length
+    var result = allocate(C, length)
     while (length > index) result[index] = list[index++]
     return result
   }
 
-  const addGetter = function (it, key, internal) {
+  var addGetter = function (it, key, internal) {
     dP(it, key, { get: function () { return this._d[internal] } })
   }
 
-  const $from = function from(source /* , mapfn, thisArg */) {
-    let O = toObject(source)
-    const aLen = arguments.length
-    let mapfn = aLen > 1 ? arguments[1] : undefined
-    const mapping = mapfn !== undefined
-    const iterFn = getIterFn(O)
-    let i, length, values, result, step, iterator
+  var $from = function from(source /* , mapfn, thisArg */) {
+    var O = toObject(source)
+    var aLen = arguments.length
+    var mapfn = aLen > 1 ? arguments[1] : undefined
+    var mapping = mapfn !== undefined
+    var iterFn = getIterFn(O)
+    var i, length, values, result, step, iterator
     if (iterFn != undefined && !isArrayIter(iterFn)) {
       for (iterator = iterFn.call(O), values = [], i = 0; !(step = iterator.next()).done; i++) {
         values.push(step.value)
@@ -2577,22 +2549,22 @@ if (_dereq_(36)) {
     return result
   }
 
-  const $of = function of(/* ...items */) {
-    let index = 0
-    const length = arguments.length
-    const result = allocate(this, length)
+  var $of = function of(/* ...items */) {
+    var index = 0
+    var length = arguments.length
+    var result = allocate(this, length)
     while (length > index) result[index] = arguments[index++]
     return result
   }
 
   // iOS Safari 6.x fails here
-  const TO_LOCALE_BUG = !!Uint8Array && fails(function () { arrayToLocaleString.call(new Uint8Array(1)) })
+  var TO_LOCALE_BUG = !!Uint8Array && fails(function () { arrayToLocaleString.call(new Uint8Array(1)) })
 
-  const $toLocaleString = function toLocaleString() {
+  var $toLocaleString = function toLocaleString() {
     return arrayToLocaleString.apply(TO_LOCALE_BUG ? arraySlice.call(validate(this)) : validate(this), arguments)
   }
 
-  const proto = {
+  var proto = {
     copyWithin: function copyWithin(target, start /* , end */) {
       return arrayCopyWithin.call(validate(this), target, start, arguments.length > 2 ? arguments[2] : undefined)
     },
@@ -2637,11 +2609,11 @@ if (_dereq_(36)) {
       return arrayReduceRight.apply(validate(this), arguments)
     },
     reverse: function reverse() {
-      const that = this
-      let length = validate(that).length
-      const middle = Math.floor(length / 2)
-      let index = 0
-      let value
+      var that = this
+      var length = validate(that).length
+      var middle = Math.floor(length / 2)
+      var index = 0
+      var value
       while (index < middle) {
         value = that[index]
         that[index++] = that[--length]
@@ -2655,9 +2627,9 @@ if (_dereq_(36)) {
       return arraySort.call(validate(this), comparefn)
     },
     subarray: function subarray(begin, end) {
-      const O = validate(this)
-      const length = O.length
-      const $begin = toAbsoluteIndex(begin, length)
+      var O = validate(this)
+      var length = O.length
+      var $begin = toAbsoluteIndex(begin, length)
       return new (speciesConstructor(O, O[DEF_CONSTRUCTOR]))(
         O.buffer,
         O.byteOffset + $begin * O.BYTES_PER_ELEMENT,
@@ -2666,22 +2638,22 @@ if (_dereq_(36)) {
     }
   }
 
-  const $slice = function slice(start, end) {
+  var $slice = function slice(start, end) {
     return speciesFromList(this, arraySlice.call(validate(this), start, end))
   }
 
-  const $set = function set(arrayLike /* , offset */) {
+  var $set = function set(arrayLike /* , offset */) {
     validate(this)
-    const offset = toOffset(arguments[1], 1)
-    const length = this.length
-    const src = toObject(arrayLike)
-    const len = toLength(src.length)
-    let index = 0
+    var offset = toOffset(arguments[1], 1)
+    var length = this.length
+    var src = toObject(arrayLike)
+    var len = toLength(src.length)
+    var index = 0
     if (len + offset > length) throw RangeError(WRONG_LENGTH)
     while (index < len) this[offset + index] = src[index++]
   }
 
-  const $iterators = {
+  var $iterators = {
     entries: function entries() {
       return arrayEntries.call(validate(this))
     },
@@ -2693,19 +2665,19 @@ if (_dereq_(36)) {
     }
   }
 
-  const isTAIndex = function (target, key) {
+  var isTAIndex = function (target, key) {
     return isObject(target) &&
       target[TYPED_ARRAY] &&
       typeof key !== 'symbol' &&
       key in target &&
       String(+key) == String(key)
   }
-  const $getDesc = function getOwnPropertyDescriptor(target, key) {
+  var $getDesc = function getOwnPropertyDescriptor(target, key) {
     return isTAIndex(target, key = toPrimitive(key, true))
       ? propertyDesc(2, target[key])
       : gOPD(target, key)
   }
-  const $setDesc = function defineProperty(target, key, desc) {
+  var $setDesc = function defineProperty(target, key, desc) {
     if (isTAIndex(target, key = toPrimitive(key, true)) &&
       isObject(desc) &&
       has(desc, 'value') &&
@@ -2737,7 +2709,7 @@ if (_dereq_(36)) {
     }
   }
 
-  const $TypedArrayPrototype$ = redefineAll({}, proto)
+  var $TypedArrayPrototype$ = redefineAll({}, proto)
   redefineAll($TypedArrayPrototype$, $iterators)
   hide($TypedArrayPrototype$, ITERATOR, $iterators.values)
   redefineAll($TypedArrayPrototype$, {
@@ -2758,25 +2730,25 @@ if (_dereq_(36)) {
   // eslint-disable-next-line max-statements
   module.exports = function (KEY, BYTES, wrapper, CLAMPED) {
     CLAMPED = !!CLAMPED
-    const NAME = KEY + (CLAMPED ? 'Clamped' : '') + 'Array'
-    const GETTER = 'get' + KEY
-    const SETTER = 'set' + KEY
-    let TypedArray = global[NAME]
-    const Base = TypedArray || {}
-    const TAC = TypedArray && getPrototypeOf(TypedArray)
-    const FORCED = !TypedArray || !$typed.ABV
-    const O = {}
-    let TypedArrayPrototype = TypedArray && TypedArray[PROTOTYPE]
-    const getter = function (that, index) {
-      const data = that._d
+    var NAME = KEY + (CLAMPED ? 'Clamped' : '') + 'Array'
+    var GETTER = 'get' + KEY
+    var SETTER = 'set' + KEY
+    var TypedArray = global[NAME]
+    var Base = TypedArray || {}
+    var TAC = TypedArray && getPrototypeOf(TypedArray)
+    var FORCED = !TypedArray || !$typed.ABV
+    var O = {}
+    var TypedArrayPrototype = TypedArray && TypedArray[PROTOTYPE]
+    var getter = function (that, index) {
+      var data = that._d
       return data.v[GETTER](index * BYTES + data.o, LITTLE_ENDIAN)
     }
-    const setter = function (that, index, value) {
-      const data = that._d
+    var setter = function (that, index, value) {
+      var data = that._d
       if (CLAMPED) value = (value = Math.round(value)) < 0 ? 0 : value > 0xff ? 0xff : value & 0xff
       data.v[SETTER](index * BYTES + data.o, value, LITTLE_ENDIAN)
     }
-    const addElement = function (that, index) {
+    var addElement = function (that, index) {
       dP(that, index, {
         get: function () {
           return getter(this, index)
@@ -2790,9 +2762,9 @@ if (_dereq_(36)) {
     if (FORCED) {
       TypedArray = wrapper(function (that, data, $offset, $length) {
         anInstance(that, TypedArray, NAME, '_d')
-        let index = 0
-        let offset = 0
-        let buffer, byteLength, length, klass
+        var index = 0
+        var offset = 0
+        var buffer, byteLength, length, klass
         if (!isObject(data)) {
           length = toIndex(data)
           byteLength = length * BYTES
@@ -2800,7 +2772,7 @@ if (_dereq_(36)) {
         } else if (data instanceof $ArrayBuffer || (klass = classof(data)) == ARRAY_BUFFER || klass == SHARED_BUFFER) {
           buffer = data
           offset = toOffset($offset, BYTES)
-          const $len = data.byteLength
+          var $len = data.byteLength
           if ($length === undefined) {
             if ($len % BYTES) throw RangeError(WRONG_LENGTH)
             byteLength = $len - offset
@@ -2838,7 +2810,7 @@ if (_dereq_(36)) {
     }, true)) {
       TypedArray = wrapper(function (that, data, $offset, $length) {
         anInstance(that, TypedArray, NAME)
-        let klass
+        var klass
         // `ws` module bug, temporarily remove validation length for Uint8Array
         // https://github.com/websockets/ws/pull/645
         if (!isObject(data)) return new Base(toIndex(data))
@@ -2858,10 +2830,10 @@ if (_dereq_(36)) {
       TypedArray[PROTOTYPE] = TypedArrayPrototype
       if (!LIBRARY) TypedArrayPrototype.constructor = TypedArray
     }
-    const $nativeIterator = TypedArrayPrototype[ITERATOR]
-    const CORRECT_ITER_NAME = !!$nativeIterator &&
+    var $nativeIterator = TypedArrayPrototype[ITERATOR]
+    var CORRECT_ITER_NAME = !!$nativeIterator &&
       ($nativeIterator.name == 'values' || $nativeIterator.name == undefined)
-    const $iterator = $iterators.values
+    var $iterator = $iterators.values
     hide(TypedArray, TYPED_CONSTRUCTOR, true)
     hide(TypedArrayPrototype, TYPED_ARRAY, NAME)
     hide(TypedArrayPrototype, VIEW, true)
@@ -2912,58 +2884,58 @@ if (_dereq_(36)) {
     if (!LIBRARY && !CORRECT_ITER_NAME) hide(TypedArrayPrototype, ITERATOR, $iterator)
   }
 } else module.exports = function () { /* empty */ }
-}, { 103: 103, 113: 113, 114: 114, 115: 115, 117: 117, 118: 118, 119: 119, 121: 121, 122: 122, 123: 123, 128: 128, 129: 129, 140: 140, 15: 15, 17: 17, 18: 18, 19: 19, 20: 20, 25: 25, 32: 32, 36: 36, 40: 40, 42: 42, 46: 46, 47: 47, 48: 48, 54: 54, 57: 57, 62: 62, 64: 64, 65: 65, 74: 74, 75: 75, 77: 77, 79: 79, 81: 81, 92: 92, 93: 93, 99: 99 }],
+}, { '103': 103, '113': 113, '114': 114, '115': 115, '117': 117, '118': 118, '119': 119, '121': 121, '122': 122, '123': 123, '128': 128, '129': 129, '140': 140, '15': 15, '17': 17, '18': 18, '19': 19, '20': 20, '25': 25, '32': 32, '36': 36, '40': 40, '42': 42, '46': 46, '47': 47, '48': 48, '54': 54, '57': 57, '62': 62, '64': 64, '65': 65, '74': 74, '75': 75, '77': 77, '79': 79, '81': 81, '92': 92, '93': 93, '99': 99 }],
 121: [function(_dereq_, module, exports) {
 'use strict'
-const global = _dereq_(46)
-const DESCRIPTORS = _dereq_(36)
-const LIBRARY = _dereq_(65)
-const $typed = _dereq_(122)
-const hide = _dereq_(48)
-const redefineAll = _dereq_(93)
-const fails = _dereq_(42)
-const anInstance = _dereq_(15)
-const toInteger = _dereq_(115)
-const toLength = _dereq_(117)
-const toIndex = _dereq_(114)
-const gOPN = _dereq_(79).f
-const dP = _dereq_(75).f
-const arrayFill = _dereq_(18)
-const setToStringTag = _dereq_(100)
-const ARRAY_BUFFER = 'ArrayBuffer'
-const DATA_VIEW = 'DataView'
-const PROTOTYPE = 'prototype'
-const WRONG_LENGTH = 'Wrong length!'
-const WRONG_INDEX = 'Wrong index!'
-let $ArrayBuffer = global[ARRAY_BUFFER]
-let $DataView = global[DATA_VIEW]
-const Math = global.Math
-const RangeError = global.RangeError
+var global = _dereq_(46)
+var DESCRIPTORS = _dereq_(36)
+var LIBRARY = _dereq_(65)
+var $typed = _dereq_(122)
+var hide = _dereq_(48)
+var redefineAll = _dereq_(93)
+var fails = _dereq_(42)
+var anInstance = _dereq_(15)
+var toInteger = _dereq_(115)
+var toLength = _dereq_(117)
+var toIndex = _dereq_(114)
+var gOPN = _dereq_(79).f
+var dP = _dereq_(75).f
+var arrayFill = _dereq_(18)
+var setToStringTag = _dereq_(100)
+var ARRAY_BUFFER = 'ArrayBuffer'
+var DATA_VIEW = 'DataView'
+var PROTOTYPE = 'prototype'
+var WRONG_LENGTH = 'Wrong length!'
+var WRONG_INDEX = 'Wrong index!'
+var $ArrayBuffer = global[ARRAY_BUFFER]
+var $DataView = global[DATA_VIEW]
+var Math = global.Math
+var RangeError = global.RangeError
 // eslint-disable-next-line no-shadow-restricted-names
-const Infinity = global.Infinity
-const BaseBuffer = $ArrayBuffer
-const abs = Math.abs
-const pow = Math.pow
-const floor = Math.floor
-const log = Math.log
-const LN2 = Math.LN2
-const BUFFER = 'buffer'
-const BYTE_LENGTH = 'byteLength'
-const BYTE_OFFSET = 'byteOffset'
-const $BUFFER = DESCRIPTORS ? '_b' : BUFFER
-const $LENGTH = DESCRIPTORS ? '_l' : BYTE_LENGTH
-const $OFFSET = DESCRIPTORS ? '_o' : BYTE_OFFSET
+var Infinity = global.Infinity
+var BaseBuffer = $ArrayBuffer
+var abs = Math.abs
+var pow = Math.pow
+var floor = Math.floor
+var log = Math.log
+var LN2 = Math.LN2
+var BUFFER = 'buffer'
+var BYTE_LENGTH = 'byteLength'
+var BYTE_OFFSET = 'byteOffset'
+var $BUFFER = DESCRIPTORS ? '_b' : BUFFER
+var $LENGTH = DESCRIPTORS ? '_l' : BYTE_LENGTH
+var $OFFSET = DESCRIPTORS ? '_o' : BYTE_OFFSET
 
 // IEEE754 conversions based on https://github.com/feross/ieee754
 function packIEEE754(value, mLen, nBytes) {
-  const buffer = new Array(nBytes)
-  let eLen = nBytes * 8 - mLen - 1
-  const eMax = (1 << eLen) - 1
-  const eBias = eMax >> 1
-  const rt = mLen === 23 ? pow(2, -24) - pow(2, -77) : 0
-  let i = 0
-  const s = value < 0 || value === 0 && 1 / value < 0 ? 1 : 0
-  let e, m, c
+  var buffer = new Array(nBytes)
+  var eLen = nBytes * 8 - mLen - 1
+  var eMax = (1 << eLen) - 1
+  var eBias = eMax >> 1
+  var rt = mLen === 23 ? pow(2, -24) - pow(2, -77) : 0
+  var i = 0
+  var s = value < 0 || value === 0 && 1 / value < 0 ? 1 : 0
+  var e, m, c
   value = abs(value)
   // eslint-disable-next-line no-self-compare
   if (value != value || value === Infinity) {
@@ -3004,14 +2976,14 @@ function packIEEE754(value, mLen, nBytes) {
   return buffer
 }
 function unpackIEEE754(buffer, mLen, nBytes) {
-  const eLen = nBytes * 8 - mLen - 1
-  const eMax = (1 << eLen) - 1
-  const eBias = eMax >> 1
-  let nBits = eLen - 7
-  let i = nBytes - 1
-  let s = buffer[i--]
-  let e = s & 127
-  let m
+  var eLen = nBytes * 8 - mLen - 1
+  var eMax = (1 << eLen) - 1
+  var eBias = eMax >> 1
+  var nBits = eLen - 7
+  var i = nBytes - 1
+  var s = buffer[i--]
+  var e = s & 127
+  var m
   s >>= 7
   for (; nBits > 0; e = e * 256 + buffer[i], i--, nBits -= 8);
   m = e & (1 << -nBits) - 1
@@ -3052,28 +3024,28 @@ function addGetter(C, key, internal) {
 }
 
 function get(view, bytes, index, isLittleEndian) {
-  const numIndex = +index
-  const intIndex = toIndex(numIndex)
+  var numIndex = +index
+  var intIndex = toIndex(numIndex)
   if (intIndex + bytes > view[$LENGTH]) throw RangeError(WRONG_INDEX)
-  const store = view[$BUFFER]._b
-  const start = intIndex + view[$OFFSET]
-  const pack = store.slice(start, start + bytes)
+  var store = view[$BUFFER]._b
+  var start = intIndex + view[$OFFSET]
+  var pack = store.slice(start, start + bytes)
   return isLittleEndian ? pack : pack.reverse()
 }
 function set(view, bytes, index, conversion, value, isLittleEndian) {
-  const numIndex = +index
-  const intIndex = toIndex(numIndex)
+  var numIndex = +index
+  var intIndex = toIndex(numIndex)
   if (intIndex + bytes > view[$LENGTH]) throw RangeError(WRONG_INDEX)
-  const store = view[$BUFFER]._b
-  const start = intIndex + view[$OFFSET]
-  const pack = conversion(+value)
-  for (let i = 0; i < bytes; i++) store[start + i] = pack[isLittleEndian ? i : bytes - i - 1]
+  var store = view[$BUFFER]._b
+  var start = intIndex + view[$OFFSET]
+  var pack = conversion(+value)
+  for (var i = 0; i < bytes; i++) store[start + i] = pack[isLittleEndian ? i : bytes - i - 1]
 }
 
 if (!$typed.ABV) {
   $ArrayBuffer = function ArrayBuffer(length) {
     anInstance(this, $ArrayBuffer, ARRAY_BUFFER)
-    const byteLength = toIndex(length)
+    var byteLength = toIndex(length)
     this._b = arrayFill.call(new Array(byteLength), 0)
     this[$LENGTH] = byteLength
   }
@@ -3081,8 +3053,8 @@ if (!$typed.ABV) {
   $DataView = function DataView(buffer, byteOffset, byteLength) {
     anInstance(this, $DataView, DATA_VIEW)
     anInstance(buffer, $ArrayBuffer, DATA_VIEW)
-    const bufferLength = buffer[$LENGTH]
-    const offset = toInteger(byteOffset)
+    var bufferLength = buffer[$LENGTH]
+    var offset = toInteger(byteOffset)
     if (offset < 0 || offset > bufferLength) throw RangeError('Wrong offset!')
     byteLength = byteLength === undefined ? bufferLength - offset : toLength(byteLength)
     if (offset + byteLength > bufferLength) throw RangeError(WRONG_LENGTH)
@@ -3106,11 +3078,11 @@ if (!$typed.ABV) {
       return get(this, 1, byteOffset)[0]
     },
     getInt16: function getInt16(byteOffset /* , littleEndian */) {
-      const bytes = get(this, 2, byteOffset, arguments[1])
+      var bytes = get(this, 2, byteOffset, arguments[1])
       return (bytes[1] << 8 | bytes[0]) << 16 >> 16
     },
     getUint16: function getUint16(byteOffset /* , littleEndian */) {
-      const bytes = get(this, 2, byteOffset, arguments[1])
+      var bytes = get(this, 2, byteOffset, arguments[1])
       return bytes[1] << 8 | bytes[0]
     },
     getInt32: function getInt32(byteOffset /* , littleEndian */) {
@@ -3165,15 +3137,15 @@ if (!$typed.ABV) {
       anInstance(this, $ArrayBuffer)
       return new BaseBuffer(toIndex(length))
     }
-    const ArrayBufferProto = $ArrayBuffer[PROTOTYPE] = BaseBuffer[PROTOTYPE]
+    var ArrayBufferProto = $ArrayBuffer[PROTOTYPE] = BaseBuffer[PROTOTYPE]
     for (var keys = gOPN(BaseBuffer), j = 0, key; keys.length > j;) {
       if (!((key = keys[j++]) in $ArrayBuffer)) hide($ArrayBuffer, key, BaseBuffer[key])
     }
     if (!LIBRARY) ArrayBufferProto.constructor = $ArrayBuffer
   }
   // iOS Safari 7.x bug
-  const view = new $DataView(new $ArrayBuffer(2))
-  const $setInt8 = $DataView[PROTOTYPE].setInt8
+  var view = new $DataView(new $ArrayBuffer(2))
+  var $setInt8 = $DataView[PROTOTYPE].setInt8
   view.setInt8(0, 2147483648)
   view.setInt8(1, 2147483649)
   if (view.getInt8(0) || !view.getInt8(1)) {
@@ -3192,20 +3164,20 @@ setToStringTag($DataView, DATA_VIEW)
 hide($DataView[PROTOTYPE], $typed.VIEW, true)
 exports[ARRAY_BUFFER] = $ArrayBuffer
 exports[DATA_VIEW] = $DataView
-}, { 100: 100, 114: 114, 115: 115, 117: 117, 122: 122, 15: 15, 18: 18, 36: 36, 42: 42, 46: 46, 48: 48, 65: 65, 75: 75, 79: 79, 93: 93 }],
+}, { '100': 100, '114': 114, '115': 115, '117': 117, '122': 122, '15': 15, '18': 18, '36': 36, '42': 42, '46': 46, '48': 48, '65': 65, '75': 75, '79': 79, '93': 93 }],
 122: [function(_dereq_, module, exports) {
-const global = _dereq_(46)
-const hide = _dereq_(48)
-const uid = _dereq_(123)
-const TYPED = uid('typed_array')
-const VIEW = uid('view')
-const ABV = !!(global.ArrayBuffer && global.DataView)
-let CONSTR = ABV
-let i = 0
-const l = 9
-let Typed
+var global = _dereq_(46)
+var hide = _dereq_(48)
+var uid = _dereq_(123)
+var TYPED = uid('typed_array')
+var VIEW = uid('view')
+var ABV = !!(global.ArrayBuffer && global.DataView)
+var CONSTR = ABV
+var i = 0
+var l = 9
+var Typed
 
-const TypedArrayConstructors = (
+var TypedArrayConstructors = (
   'Int8Array,Uint8Array,Uint8ClampedArray,Int16Array,Uint16Array,Int32Array,Uint32Array,Float32Array,Float64Array'
 ).split(',')
 
@@ -3217,63 +3189,63 @@ while (i < l) {
 }
 
 module.exports = {
-  ABV,
-  CONSTR,
-  TYPED,
-  VIEW
+  ABV: ABV,
+  CONSTR: CONSTR,
+  TYPED: TYPED,
+  VIEW: VIEW
 }
-}, { 123: 123, 46: 46, 48: 48 }],
+}, { '123': 123, '46': 46, '48': 48 }],
 123: [function(_dereq_, module, exports) {
-let id = 0
-const px = Math.random()
+var id = 0
+var px = Math.random()
 module.exports = function (key) {
   return 'Symbol('.concat(key === undefined ? '' : key, ')_', (++id + px).toString(36))
 }
 }, {}],
 124: [function(_dereq_, module, exports) {
-const global = _dereq_(46)
-const navigator = global.navigator
+var global = _dereq_(46)
+var navigator = global.navigator
 
 module.exports = navigator && navigator.userAgent || ''
-}, { 46: 46 }],
+}, { '46': 46 }],
 125: [function(_dereq_, module, exports) {
-const isObject = _dereq_(57)
+var isObject = _dereq_(57)
 module.exports = function (it, TYPE) {
   if (!isObject(it) || it._t !== TYPE) throw TypeError('Incompatible receiver, ' + TYPE + ' required!')
   return it
 }
-}, { 57: 57 }],
+}, { '57': 57 }],
 126: [function(_dereq_, module, exports) {
-const global = _dereq_(46)
-const core = _dereq_(30)
-const LIBRARY = _dereq_(65)
-const wksExt = _dereq_(127)
-const defineProperty = _dereq_(75).f
+var global = _dereq_(46)
+var core = _dereq_(30)
+var LIBRARY = _dereq_(65)
+var wksExt = _dereq_(127)
+var defineProperty = _dereq_(75).f
 module.exports = function (name) {
-  const $Symbol = core.Symbol || (core.Symbol = LIBRARY ? {} : global.Symbol || {})
+  var $Symbol = core.Symbol || (core.Symbol = LIBRARY ? {} : global.Symbol || {})
   if (name.charAt(0) != '_' && !(name in $Symbol)) defineProperty($Symbol, name, { value: wksExt.f(name) })
 }
-}, { 127: 127, 30: 30, 46: 46, 65: 65, 75: 75 }],
+}, { '127': 127, '30': 30, '46': 46, '65': 65, '75': 75 }],
 127: [function(_dereq_, module, exports) {
 exports.f = _dereq_(128)
-}, { 128: 128 }],
+}, { '128': 128 }],
 128: [function(_dereq_, module, exports) {
-const store = _dereq_(102)('wks')
-const uid = _dereq_(123)
-const Symbol = _dereq_(46).Symbol
-const USE_SYMBOL = typeof Symbol === 'function'
+var store = _dereq_(102)('wks')
+var uid = _dereq_(123)
+var Symbol = _dereq_(46).Symbol
+var USE_SYMBOL = typeof Symbol === 'function'
 
-const $exports = module.exports = function (name) {
+var $exports = module.exports = function (name) {
   return store[name] || (store[name] =
     USE_SYMBOL && Symbol[name] || (USE_SYMBOL ? Symbol : uid)('Symbol.' + name))
 }
 
 $exports.store = store
-}, { 102: 102, 123: 123, 46: 46 }],
+}, { '102': 102, '123': 123, '46': 46 }],
 129: [function(_dereq_, module, exports) {
-const classof = _dereq_(25)
-const ITERATOR = _dereq_(128)('iterator')
-const Iterators = _dereq_(64)
+var classof = _dereq_(25)
+var ITERATOR = _dereq_(128)('iterator')
+var Iterators = _dereq_(64)
 module.exports = _dereq_(30).getIteratorMethod = function (it) {
   if (it != undefined) {
  return it[ITERATOR] ||
@@ -3281,19 +3253,19 @@ module.exports = _dereq_(30).getIteratorMethod = function (it) {
     Iterators[classof(it)]
 }
 }
-}, { 128: 128, 25: 25, 30: 30, 64: 64 }],
+}, { '128': 128, '25': 25, '30': 30, '64': 64 }],
 130: [function(_dereq_, module, exports) {
 // 22.1.3.3 Array.prototype.copyWithin(target, start, end = this.length)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.P, 'Array', { copyWithin: _dereq_(17) })
 
 _dereq_(13)('copyWithin')
-}, { 13: 13, 17: 17, 40: 40 }],
+}, { '13': 13, '17': 17, '40': 40 }],
 131: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $every = _dereq_(20)(4)
+var $export = _dereq_(40)
+var $every = _dereq_(20)(4)
 
 $export($export.P + $export.F * !_dereq_(104)([].every, true), 'Array', {
   // 22.1.3.5 / 15.4.4.16 Array.prototype.every(callbackfn [, thisArg])
@@ -3301,19 +3273,19 @@ $export($export.P + $export.F * !_dereq_(104)([].every, true), 'Array', {
     return $every(this, callbackfn, arguments[1])
   }
 })
-}, { 104: 104, 20: 20, 40: 40 }],
+}, { '104': 104, '20': 20, '40': 40 }],
 132: [function(_dereq_, module, exports) {
 // 22.1.3.6 Array.prototype.fill(value, start = 0, end = this.length)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.P, 'Array', { fill: _dereq_(18) })
 
 _dereq_(13)('fill')
-}, { 13: 13, 18: 18, 40: 40 }],
+}, { '13': 13, '18': 18, '40': 40 }],
 133: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $filter = _dereq_(20)(2)
+var $export = _dereq_(40)
+var $filter = _dereq_(20)(2)
 
 $export($export.P + $export.F * !_dereq_(104)([].filter, true), 'Array', {
   // 22.1.3.7 / 15.4.4.20 Array.prototype.filter(callbackfn [, thisArg])
@@ -3321,14 +3293,14 @@ $export($export.P + $export.F * !_dereq_(104)([].filter, true), 'Array', {
     return $filter(this, callbackfn, arguments[1])
   }
 })
-}, { 104: 104, 20: 20, 40: 40 }],
+}, { '104': 104, '20': 20, '40': 40 }],
 134: [function(_dereq_, module, exports) {
 'use strict'
 // 22.1.3.9 Array.prototype.findIndex(predicate, thisArg = undefined)
-const $export = _dereq_(40)
-const $find = _dereq_(20)(6)
-const KEY = 'findIndex'
-let forced = true
+var $export = _dereq_(40)
+var $find = _dereq_(20)(6)
+var KEY = 'findIndex'
+var forced = true
 // Shouldn't skip holes
 if (KEY in []) Array(1)[KEY](function () { forced = false })
 $export($export.P + $export.F * forced, 'Array', {
@@ -3337,14 +3309,14 @@ $export($export.P + $export.F * forced, 'Array', {
   }
 })
 _dereq_(13)(KEY)
-}, { 13: 13, 20: 20, 40: 40 }],
+}, { '13': 13, '20': 20, '40': 40 }],
 135: [function(_dereq_, module, exports) {
 'use strict'
 // 22.1.3.8 Array.prototype.find(predicate, thisArg = undefined)
-const $export = _dereq_(40)
-const $find = _dereq_(20)(5)
-const KEY = 'find'
-let forced = true
+var $export = _dereq_(40)
+var $find = _dereq_(20)(5)
+var KEY = 'find'
+var forced = true
 // Shouldn't skip holes
 if (KEY in []) Array(1)[KEY](function () { forced = false })
 $export($export.P + $export.F * forced, 'Array', {
@@ -3353,12 +3325,12 @@ $export($export.P + $export.F * forced, 'Array', {
   }
 })
 _dereq_(13)(KEY)
-}, { 13: 13, 20: 20, 40: 40 }],
+}, { '13': 13, '20': 20, '40': 40 }],
 136: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $forEach = _dereq_(20)(0)
-const STRICT = _dereq_(104)([].forEach, true)
+var $export = _dereq_(40)
+var $forEach = _dereq_(20)(0)
+var STRICT = _dereq_(104)([].forEach, true)
 
 $export($export.P + $export.F * !STRICT, 'Array', {
   // 22.1.3.10 / 15.4.4.18 Array.prototype.forEach(callbackfn [, thisArg])
@@ -3366,29 +3338,29 @@ $export($export.P + $export.F * !STRICT, 'Array', {
     return $forEach(this, callbackfn, arguments[1])
   }
 })
-}, { 104: 104, 20: 20, 40: 40 }],
+}, { '104': 104, '20': 20, '40': 40 }],
 137: [function(_dereq_, module, exports) {
 'use strict'
-const ctx = _dereq_(32)
-const $export = _dereq_(40)
-const toObject = _dereq_(118)
-const call = _dereq_(59)
-const isArrayIter = _dereq_(54)
-const toLength = _dereq_(117)
-const createProperty = _dereq_(31)
-const getIterFn = _dereq_(129)
+var ctx = _dereq_(32)
+var $export = _dereq_(40)
+var toObject = _dereq_(118)
+var call = _dereq_(59)
+var isArrayIter = _dereq_(54)
+var toLength = _dereq_(117)
+var createProperty = _dereq_(31)
+var getIterFn = _dereq_(129)
 
 $export($export.S + $export.F * !_dereq_(62)(function (iter) { Array.from(iter) }), 'Array', {
   // 22.1.2.1 Array.from(arrayLike, mapfn = undefined, thisArg = undefined)
   from: function from(arrayLike /* , mapfn = undefined, thisArg = undefined */) {
-    const O = toObject(arrayLike)
-    const C = typeof this === 'function' ? this : Array
-    const aLen = arguments.length
-    let mapfn = aLen > 1 ? arguments[1] : undefined
-    const mapping = mapfn !== undefined
-    let index = 0
-    const iterFn = getIterFn(O)
-    let length, result, step, iterator
+    var O = toObject(arrayLike)
+    var C = typeof this === 'function' ? this : Array
+    var aLen = arguments.length
+    var mapfn = aLen > 1 ? arguments[1] : undefined
+    var mapping = mapfn !== undefined
+    var index = 0
+    var iterFn = getIterFn(O)
+    var length, result, step, iterator
     if (mapping) mapfn = ctx(mapfn, aLen > 2 ? arguments[2] : undefined, 2)
     // if object isn't iterable or it's array with default iterator - use simple case
     if (iterFn != undefined && !(C == Array && isArrayIter(iterFn))) {
@@ -3405,13 +3377,13 @@ $export($export.S + $export.F * !_dereq_(62)(function (iter) { Array.from(iter) 
     return result
   }
 })
-}, { 117: 117, 118: 118, 129: 129, 31: 31, 32: 32, 40: 40, 54: 54, 59: 59, 62: 62 }],
+}, { '117': 117, '118': 118, '129': 129, '31': 31, '32': 32, '40': 40, '54': 54, '59': 59, '62': 62 }],
 138: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $indexOf = _dereq_(19)(false)
-const $native = [].indexOf
-const NEGATIVE_ZERO = !!$native && 1 / [1].indexOf(1, -0) < 0
+var $export = _dereq_(40)
+var $indexOf = _dereq_(19)(false)
+var $native = [].indexOf
+var NEGATIVE_ZERO = !!$native && 1 / [1].indexOf(1, -0) < 0
 
 $export($export.P + $export.F * (NEGATIVE_ZERO || !_dereq_(104)($native)), 'Array', {
   // 22.1.3.11 / 15.4.4.14 Array.prototype.indexOf(searchElement [, fromIndex])
@@ -3422,19 +3394,19 @@ $export($export.P + $export.F * (NEGATIVE_ZERO || !_dereq_(104)($native)), 'Arra
       : $indexOf(this, searchElement, arguments[1])
   }
 })
-}, { 104: 104, 19: 19, 40: 40 }],
+}, { '104': 104, '19': 19, '40': 40 }],
 139: [function(_dereq_, module, exports) {
 // 22.1.2.2 / 15.4.3.2 Array.isArray(arg)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Array', { isArray: _dereq_(55) })
-}, { 40: 40, 55: 55 }],
+}, { '40': 40, '55': 55 }],
 140: [function(_dereq_, module, exports) {
 'use strict'
-const addToUnscopables = _dereq_(13)
-const step = _dereq_(63)
-const Iterators = _dereq_(64)
-const toIObject = _dereq_(116)
+var addToUnscopables = _dereq_(13)
+var step = _dereq_(63)
+var Iterators = _dereq_(64)
+var toIObject = _dereq_(116)
 
 // 22.1.3.4 Array.prototype.entries()
 // 22.1.3.13 Array.prototype.keys()
@@ -3446,9 +3418,9 @@ module.exports = _dereq_(61)(Array, 'Array', function (iterated, kind) {
   this._k = kind // kind
 // 22.1.5.2.1 %ArrayIteratorPrototype%.next()
 }, function () {
-  const O = this._t
-  const kind = this._k
-  const index = this._i++
+  var O = this._t
+  var kind = this._k
+  var index = this._i++
   if (!O || index >= O.length) {
     this._t = undefined
     return step(1)
@@ -3464,13 +3436,13 @@ Iterators.Arguments = Iterators.Array
 addToUnscopables('keys')
 addToUnscopables('values')
 addToUnscopables('entries')
-}, { 116: 116, 13: 13, 61: 61, 63: 63, 64: 64 }],
+}, { '116': 116, '13': 13, '61': 61, '63': 63, '64': 64 }],
 141: [function(_dereq_, module, exports) {
 'use strict'
 // 22.1.3.13 Array.prototype.join(separator)
-const $export = _dereq_(40)
-const toIObject = _dereq_(116)
-const arrayJoin = [].join
+var $export = _dereq_(40)
+var toIObject = _dereq_(116)
+var arrayJoin = [].join
 
 // fallback for not array-like strings
 $export($export.P + $export.F * (_dereq_(53) != Object || !_dereq_(104)(arrayJoin)), 'Array', {
@@ -3478,35 +3450,35 @@ $export($export.P + $export.F * (_dereq_(53) != Object || !_dereq_(104)(arrayJoi
     return arrayJoin.call(toIObject(this), separator === undefined ? ',' : separator)
   }
 })
-}, { 104: 104, 116: 116, 40: 40, 53: 53 }],
+}, { '104': 104, '116': 116, '40': 40, '53': 53 }],
 142: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const toIObject = _dereq_(116)
-const toInteger = _dereq_(115)
-const toLength = _dereq_(117)
-const $native = [].lastIndexOf
-const NEGATIVE_ZERO = !!$native && 1 / [1].lastIndexOf(1, -0) < 0
+var $export = _dereq_(40)
+var toIObject = _dereq_(116)
+var toInteger = _dereq_(115)
+var toLength = _dereq_(117)
+var $native = [].lastIndexOf
+var NEGATIVE_ZERO = !!$native && 1 / [1].lastIndexOf(1, -0) < 0
 
 $export($export.P + $export.F * (NEGATIVE_ZERO || !_dereq_(104)($native)), 'Array', {
   // 22.1.3.14 / 15.4.4.15 Array.prototype.lastIndexOf(searchElement [, fromIndex])
   lastIndexOf: function lastIndexOf(searchElement /* , fromIndex = @[*-1] */) {
     // convert -0 to +0
     if (NEGATIVE_ZERO) return $native.apply(this, arguments) || 0
-    const O = toIObject(this)
-    const length = toLength(O.length)
-    let index = length - 1
+    var O = toIObject(this)
+    var length = toLength(O.length)
+    var index = length - 1
     if (arguments.length > 1) index = Math.min(index, toInteger(arguments[1]))
     if (index < 0) index = length + index
     for (;index >= 0; index--) if (index in O) if (O[index] === searchElement) return index || 0
     return -1
   }
 })
-}, { 104: 104, 115: 115, 116: 116, 117: 117, 40: 40 }],
+}, { '104': 104, '115': 115, '116': 116, '117': 117, '40': 40 }],
 143: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $map = _dereq_(20)(1)
+var $export = _dereq_(40)
+var $map = _dereq_(20)(1)
 
 $export($export.P + $export.F * !_dereq_(104)([].map, true), 'Array', {
   // 22.1.3.15 / 15.4.4.19 Array.prototype.map(callbackfn [, thisArg])
@@ -3514,11 +3486,11 @@ $export($export.P + $export.F * !_dereq_(104)([].map, true), 'Array', {
     return $map(this, callbackfn, arguments[1])
   }
 })
-}, { 104: 104, 20: 20, 40: 40 }],
+}, { '104': 104, '20': 20, '40': 40 }],
 144: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const createProperty = _dereq_(31)
+var $export = _dereq_(40)
+var createProperty = _dereq_(31)
 
 // WebKit Array.of isn't generic
 $export($export.S + $export.F * _dereq_(42)(function () {
@@ -3527,19 +3499,19 @@ $export($export.S + $export.F * _dereq_(42)(function () {
 }), 'Array', {
   // 22.1.2.3 Array.of( ...items)
   of: function of(/* ...args */) {
-    let index = 0
-    const aLen = arguments.length
-    const result = new (typeof this === 'function' ? this : Array)(aLen)
+    var index = 0
+    var aLen = arguments.length
+    var result = new (typeof this === 'function' ? this : Array)(aLen)
     while (aLen > index) createProperty(result, index, arguments[index++])
     result.length = aLen
     return result
   }
 })
-}, { 31: 31, 40: 40, 42: 42 }],
+}, { '31': 31, '40': 40, '42': 42 }],
 145: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $reduce = _dereq_(21)
+var $export = _dereq_(40)
+var $reduce = _dereq_(21)
 
 $export($export.P + $export.F * !_dereq_(104)([].reduceRight, true), 'Array', {
   // 22.1.3.19 / 15.4.4.22 Array.prototype.reduceRight(callbackfn [, initialValue])
@@ -3547,11 +3519,11 @@ $export($export.P + $export.F * !_dereq_(104)([].reduceRight, true), 'Array', {
     return $reduce(this, callbackfn, arguments.length, arguments[1], true)
   }
 })
-}, { 104: 104, 21: 21, 40: 40 }],
+}, { '104': 104, '21': 21, '40': 40 }],
 146: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $reduce = _dereq_(21)
+var $export = _dereq_(40)
+var $reduce = _dereq_(21)
 
 $export($export.P + $export.F * !_dereq_(104)([].reduce, true), 'Array', {
   // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])
@@ -3559,30 +3531,30 @@ $export($export.P + $export.F * !_dereq_(104)([].reduce, true), 'Array', {
     return $reduce(this, callbackfn, arguments.length, arguments[1], false)
   }
 })
-}, { 104: 104, 21: 21, 40: 40 }],
+}, { '104': 104, '21': 21, '40': 40 }],
 147: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const html = _dereq_(49)
-const cof = _dereq_(26)
-const toAbsoluteIndex = _dereq_(113)
-const toLength = _dereq_(117)
-const arraySlice = [].slice
+var $export = _dereq_(40)
+var html = _dereq_(49)
+var cof = _dereq_(26)
+var toAbsoluteIndex = _dereq_(113)
+var toLength = _dereq_(117)
+var arraySlice = [].slice
 
 // fallback for not array-like ES3 strings and DOM objects
 $export($export.P + $export.F * _dereq_(42)(function () {
   if (html) arraySlice.call(html)
 }), 'Array', {
   slice: function slice(begin, end) {
-    const len = toLength(this.length)
-    const klass = cof(this)
+    var len = toLength(this.length)
+    var klass = cof(this)
     end = end === undefined ? len : end
     if (klass == 'Array') return arraySlice.call(this, begin, end)
-    const start = toAbsoluteIndex(begin, len)
-    const upTo = toAbsoluteIndex(end, len)
-    const size = toLength(upTo - start)
-    const cloned = new Array(size)
-    let i = 0
+    var start = toAbsoluteIndex(begin, len)
+    var upTo = toAbsoluteIndex(end, len)
+    var size = toLength(upTo - start)
+    var cloned = new Array(size)
+    var i = 0
     for (; i < size; i++) {
  cloned[i] = klass == 'String'
       ? this.charAt(start + i)
@@ -3591,11 +3563,11 @@ $export($export.P + $export.F * _dereq_(42)(function () {
     return cloned
   }
 })
-}, { 113: 113, 117: 117, 26: 26, 40: 40, 42: 42, 49: 49 }],
+}, { '113': 113, '117': 117, '26': 26, '40': 40, '42': 42, '49': 49 }],
 148: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $some = _dereq_(20)(3)
+var $export = _dereq_(40)
+var $some = _dereq_(20)(3)
 
 $export($export.P + $export.F * !_dereq_(104)([].some, true), 'Array', {
   // 22.1.3.23 / 15.4.4.17 Array.prototype.some(callbackfn [, thisArg])
@@ -3603,15 +3575,15 @@ $export($export.P + $export.F * !_dereq_(104)([].some, true), 'Array', {
     return $some(this, callbackfn, arguments[1])
   }
 })
-}, { 104: 104, 20: 20, 40: 40 }],
+}, { '104': 104, '20': 20, '40': 40 }],
 149: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const aFunction = _dereq_(11)
-const toObject = _dereq_(118)
-const fails = _dereq_(42)
-const $sort = [].sort
-const test = [1, 2, 3]
+var $export = _dereq_(40)
+var aFunction = _dereq_(11)
+var toObject = _dereq_(118)
+var fails = _dereq_(42)
+var $sort = [].sort
+var test = [1, 2, 3]
 
 $export($export.P + $export.F * (fails(function () {
   // IE8-
@@ -3628,31 +3600,31 @@ $export($export.P + $export.F * (fails(function () {
       : $sort.call(toObject(this), aFunction(comparefn))
   }
 })
-}, { 104: 104, 11: 11, 118: 118, 40: 40, 42: 42 }],
+}, { '104': 104, '11': 11, '118': 118, '40': 40, '42': 42 }],
 150: [function(_dereq_, module, exports) {
 _dereq_(99)('Array')
-}, { 99: 99 }],
+}, { '99': 99 }],
 151: [function(_dereq_, module, exports) {
 // 20.3.3.1 / 15.9.4.4 Date.now()
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Date', { now: function () { return new Date().getTime() } })
-}, { 40: 40 }],
+}, { '40': 40 }],
 152: [function(_dereq_, module, exports) {
 // 20.3.4.36 / 15.9.5.43 Date.prototype.toISOString()
-const $export = _dereq_(40)
-const toISOString = _dereq_(33)
+var $export = _dereq_(40)
+var toISOString = _dereq_(33)
 
 // PhantomJS / old WebKit has a broken implementations
 $export($export.P + $export.F * (Date.prototype.toISOString !== toISOString), 'Date', {
-  toISOString
+  toISOString: toISOString
 })
-}, { 33: 33, 40: 40 }],
+}, { '33': 33, '40': 40 }],
 153: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const toObject = _dereq_(118)
-const toPrimitive = _dereq_(119)
+var $export = _dereq_(40)
+var toObject = _dereq_(118)
+var toPrimitive = _dereq_(119)
 
 $export($export.P + $export.F * _dereq_(42)(function () {
   return new Date(NaN).toJSON() !== null ||
@@ -3660,62 +3632,60 @@ $export($export.P + $export.F * _dereq_(42)(function () {
 }), 'Date', {
   // eslint-disable-next-line no-unused-vars
   toJSON: function toJSON(key) {
-    const O = toObject(this)
-    const pv = toPrimitive(O)
+    var O = toObject(this)
+    var pv = toPrimitive(O)
     return typeof pv === 'number' && !isFinite(pv) ? null : O.toISOString()
   }
 })
-}, { 118: 118, 119: 119, 40: 40, 42: 42 }],
+}, { '118': 118, '119': 119, '40': 40, '42': 42 }],
 154: [function(_dereq_, module, exports) {
-const TO_PRIMITIVE = _dereq_(128)('toPrimitive')
-const proto = Date.prototype
+var TO_PRIMITIVE = _dereq_(128)('toPrimitive')
+var proto = Date.prototype
 
 if (!(TO_PRIMITIVE in proto)) _dereq_(48)(proto, TO_PRIMITIVE, _dereq_(34))
-}, { 128: 128, 34: 34, 48: 48 }],
+}, { '128': 128, '34': 34, '48': 48 }],
 155: [function(_dereq_, module, exports) {
-const DateProto = Date.prototype
-const INVALID_DATE = 'Invalid Date'
-const TO_STRING = 'toString'
-const $toString = DateProto[TO_STRING]
-const getTime = DateProto.getTime
+var DateProto = Date.prototype
+var INVALID_DATE = 'Invalid Date'
+var TO_STRING = 'toString'
+var $toString = DateProto[TO_STRING]
+var getTime = DateProto.getTime
 if (new Date(NaN) + '' != INVALID_DATE) {
   _dereq_(94)(DateProto, TO_STRING, function toString() {
-    const value = getTime.call(this)
+    var value = getTime.call(this)
     // eslint-disable-next-line no-self-compare
     return value === value ? $toString.call(this) : INVALID_DATE
   })
 }
-}, { 94: 94 }],
+}, { '94': 94 }],
 156: [function(_dereq_, module, exports) {
 // 19.2.3.2 / 15.3.4.5 Function.prototype.bind(thisArg, args...)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.P, 'Function', { bind: _dereq_(24) })
-}, { 24: 24, 40: 40 }],
+}, { '24': 24, '40': 40 }],
 157: [function(_dereq_, module, exports) {
 'use strict'
-const isObject = _dereq_(57)
-const getPrototypeOf = _dereq_(81)
-const HAS_INSTANCE = _dereq_(128)('hasInstance')
-const FunctionProto = Function.prototype
+var isObject = _dereq_(57)
+var getPrototypeOf = _dereq_(81)
+var HAS_INSTANCE = _dereq_(128)('hasInstance')
+var FunctionProto = Function.prototype
 // 19.2.3.6 Function.prototype[@@hasInstance](V)
 if (!(HAS_INSTANCE in FunctionProto)) {
- _dereq_(75).f(FunctionProto, HAS_INSTANCE, {
- value: function (O) {
+ _dereq_(75).f(FunctionProto, HAS_INSTANCE, { value: function (O) {
   if (typeof this !== 'function' || !isObject(O)) return false
   if (!isObject(this.prototype)) return O instanceof this
   // for environment w/o native `@@hasInstance` logic enough `instanceof`, but add this:
   while (O = getPrototypeOf(O)) if (this.prototype === O) return true
   return false
+} })
 }
-})
-}
-}, { 128: 128, 57: 57, 75: 75, 81: 81 }],
+}, { '128': 128, '57': 57, '75': 75, '81': 81 }],
 158: [function(_dereq_, module, exports) {
-const dP = _dereq_(75).f
-const FProto = Function.prototype
-const nameRE = /^\s*function ([^ (]*)/
-const NAME = 'name'
+var dP = _dereq_(75).f
+var FProto = Function.prototype
+var nameRE = /^\s*function ([^ (]*)/
+var NAME = 'name'
 
 // 19.2.4.2 name
 NAME in FProto || _dereq_(36) && dP(FProto, NAME, {
@@ -3728,12 +3698,12 @@ NAME in FProto || _dereq_(36) && dP(FProto, NAME, {
     }
   }
 })
-}, { 36: 36, 75: 75 }],
+}, { '36': 36, '75': 75 }],
 159: [function(_dereq_, module, exports) {
 'use strict'
-const strong = _dereq_(27)
-const validate = _dereq_(125)
-const MAP = 'Map'
+var strong = _dereq_(27)
+var validate = _dereq_(125)
+var MAP = 'Map'
 
 // 23.1 Map Objects
 module.exports = _dereq_(29)(MAP, function (get) {
@@ -3741,7 +3711,7 @@ module.exports = _dereq_(29)(MAP, function (get) {
 }, {
   // 23.1.3.6 Map.prototype.get(key)
   get: function get(key) {
-    const entry = strong.getEntry(validate(this, MAP), key)
+    var entry = strong.getEntry(validate(this, MAP), key)
     return entry && entry.v
   },
   // 23.1.3.9 Map.prototype.set(key, value)
@@ -3749,13 +3719,13 @@ module.exports = _dereq_(29)(MAP, function (get) {
     return strong.def(validate(this, MAP), key === 0 ? 0 : key, value)
   }
 }, strong, true)
-}, { 125: 125, 27: 27, 29: 29 }],
+}, { '125': 125, '27': 27, '29': 29 }],
 160: [function(_dereq_, module, exports) {
 // 20.2.2.3 Math.acosh(x)
-const $export = _dereq_(40)
-const log1p = _dereq_(68)
-const sqrt = Math.sqrt
-const $acosh = Math.acosh
+var $export = _dereq_(40)
+var log1p = _dereq_(68)
+var sqrt = Math.sqrt
+var $acosh = Math.acosh
 
 $export($export.S + $export.F * !($acosh &&
   // V8 bug: https://code.google.com/p/v8/issues/detail?id=3509
@@ -3764,30 +3734,28 @@ $export($export.S + $export.F * !($acosh &&
   $acosh(Infinity) == Infinity
 ), 'Math', {
   acosh: function acosh(x) {
-    return (x = +x) < 1
-? NaN
-: x > 94906265.62425156
+    return (x = +x) < 1 ? NaN : x > 94906265.62425156
       ? Math.log(x) + Math.LN2
       : log1p(x - 1 + sqrt(x - 1) * sqrt(x + 1))
   }
 })
-}, { 40: 40, 68: 68 }],
+}, { '40': 40, '68': 68 }],
 161: [function(_dereq_, module, exports) {
 // 20.2.2.5 Math.asinh(x)
-const $export = _dereq_(40)
-const $asinh = Math.asinh
+var $export = _dereq_(40)
+var $asinh = Math.asinh
 
 function asinh(x) {
   return !isFinite(x = +x) || x == 0 ? x : x < 0 ? -asinh(-x) : Math.log(x + Math.sqrt(x * x + 1))
 }
 
 // Tor Browser bug: Math.asinh(0) -> -0
-$export($export.S + $export.F * !($asinh && 1 / $asinh(0) > 0), 'Math', { asinh })
-}, { 40: 40 }],
+$export($export.S + $export.F * !($asinh && 1 / $asinh(0) > 0), 'Math', { asinh: asinh })
+}, { '40': 40 }],
 162: [function(_dereq_, module, exports) {
 // 20.2.2.7 Math.atanh(x)
-const $export = _dereq_(40)
-const $atanh = Math.atanh
+var $export = _dereq_(40)
+var $atanh = Math.atanh
 
 // Tor Browser bug: Math.atanh(-0) -> 0
 $export($export.S + $export.F * !($atanh && 1 / $atanh(-0) < 0), 'Math', {
@@ -3795,64 +3763,64 @@ $export($export.S + $export.F * !($atanh && 1 / $atanh(-0) < 0), 'Math', {
     return (x = +x) == 0 ? x : Math.log((1 + x) / (1 - x)) / 2
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 163: [function(_dereq_, module, exports) {
 // 20.2.2.9 Math.cbrt(x)
-const $export = _dereq_(40)
-const sign = _dereq_(69)
+var $export = _dereq_(40)
+var sign = _dereq_(69)
 
 $export($export.S, 'Math', {
   cbrt: function cbrt(x) {
     return sign(x = +x) * Math.pow(Math.abs(x), 1 / 3)
   }
 })
-}, { 40: 40, 69: 69 }],
+}, { '40': 40, '69': 69 }],
 164: [function(_dereq_, module, exports) {
 // 20.2.2.11 Math.clz32(x)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Math', {
   clz32: function clz32(x) {
     return (x >>>= 0) ? 31 - Math.floor(Math.log(x + 0.5) * Math.LOG2E) : 32
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 165: [function(_dereq_, module, exports) {
 // 20.2.2.12 Math.cosh(x)
-const $export = _dereq_(40)
-const exp = Math.exp
+var $export = _dereq_(40)
+var exp = Math.exp
 
 $export($export.S, 'Math', {
   cosh: function cosh(x) {
     return (exp(x = +x) + exp(-x)) / 2
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 166: [function(_dereq_, module, exports) {
 // 20.2.2.14 Math.expm1(x)
-const $export = _dereq_(40)
-const $expm1 = _dereq_(66)
+var $export = _dereq_(40)
+var $expm1 = _dereq_(66)
 
 $export($export.S + $export.F * ($expm1 != Math.expm1), 'Math', { expm1: $expm1 })
-}, { 40: 40, 66: 66 }],
+}, { '40': 40, '66': 66 }],
 167: [function(_dereq_, module, exports) {
 // 20.2.2.16 Math.fround(x)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Math', { fround: _dereq_(67) })
-}, { 40: 40, 67: 67 }],
+}, { '40': 40, '67': 67 }],
 168: [function(_dereq_, module, exports) {
 // 20.2.2.17 Math.hypot([value1[, value2[, … ]]])
-const $export = _dereq_(40)
-const abs = Math.abs
+var $export = _dereq_(40)
+var abs = Math.abs
 
 $export($export.S, 'Math', {
   hypot: function hypot(value1, value2) { // eslint-disable-line no-unused-vars
-    let sum = 0
-    let i = 0
-    const aLen = arguments.length
-    let larg = 0
-    let arg, div
+    var sum = 0
+    var i = 0
+    var aLen = arguments.length
+    var larg = 0
+    var arg, div
     while (i < aLen) {
       arg = abs(arguments[i++])
       if (larg < arg) {
@@ -3867,63 +3835,63 @@ $export($export.S, 'Math', {
     return larg === Infinity ? Infinity : larg * Math.sqrt(sum)
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 169: [function(_dereq_, module, exports) {
 // 20.2.2.18 Math.imul(x, y)
-const $export = _dereq_(40)
-const $imul = Math.imul
+var $export = _dereq_(40)
+var $imul = Math.imul
 
 // some WebKit versions fails with big numbers, some has wrong arity
 $export($export.S + $export.F * _dereq_(42)(function () {
   return $imul(0xffffffff, 5) != -5 || $imul.length != 2
 }), 'Math', {
   imul: function imul(x, y) {
-    const UINT16 = 0xffff
-    const xn = +x
-    const yn = +y
-    const xl = UINT16 & xn
-    const yl = UINT16 & yn
+    var UINT16 = 0xffff
+    var xn = +x
+    var yn = +y
+    var xl = UINT16 & xn
+    var yl = UINT16 & yn
     return 0 | xl * yl + ((UINT16 & xn >>> 16) * yl + xl * (UINT16 & yn >>> 16) << 16 >>> 0)
   }
 })
-}, { 40: 40, 42: 42 }],
+}, { '40': 40, '42': 42 }],
 170: [function(_dereq_, module, exports) {
 // 20.2.2.21 Math.log10(x)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Math', {
   log10: function log10(x) {
     return Math.log(x) * Math.LOG10E
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 171: [function(_dereq_, module, exports) {
 // 20.2.2.20 Math.log1p(x)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Math', { log1p: _dereq_(68) })
-}, { 40: 40, 68: 68 }],
+}, { '40': 40, '68': 68 }],
 172: [function(_dereq_, module, exports) {
 // 20.2.2.22 Math.log2(x)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Math', {
   log2: function log2(x) {
     return Math.log(x) / Math.LN2
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 173: [function(_dereq_, module, exports) {
 // 20.2.2.28 Math.sign(x)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Math', { sign: _dereq_(69) })
-}, { 40: 40, 69: 69 }],
+}, { '40': 40, '69': 69 }],
 174: [function(_dereq_, module, exports) {
 // 20.2.2.30 Math.sinh(x)
-const $export = _dereq_(40)
-const expm1 = _dereq_(66)
-const exp = Math.exp
+var $export = _dereq_(40)
+var expm1 = _dereq_(66)
+var exp = Math.exp
 
 // V8 near Chromium 38 has a problem with very small numbers
 $export($export.S + $export.F * _dereq_(42)(function () {
@@ -3935,58 +3903,58 @@ $export($export.S + $export.F * _dereq_(42)(function () {
       : (exp(x - 1) - exp(-x - 1)) * (Math.E / 2)
   }
 })
-}, { 40: 40, 42: 42, 66: 66 }],
+}, { '40': 40, '42': 42, '66': 66 }],
 175: [function(_dereq_, module, exports) {
 // 20.2.2.33 Math.tanh(x)
-const $export = _dereq_(40)
-const expm1 = _dereq_(66)
-const exp = Math.exp
+var $export = _dereq_(40)
+var expm1 = _dereq_(66)
+var exp = Math.exp
 
 $export($export.S, 'Math', {
   tanh: function tanh(x) {
-    const a = expm1(x = +x)
-    const b = expm1(-x)
+    var a = expm1(x = +x)
+    var b = expm1(-x)
     return a == Infinity ? 1 : b == Infinity ? -1 : (a - b) / (exp(x) + exp(-x))
   }
 })
-}, { 40: 40, 66: 66 }],
+}, { '40': 40, '66': 66 }],
 176: [function(_dereq_, module, exports) {
 // 20.2.2.34 Math.trunc(x)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Math', {
   trunc: function trunc(it) {
     return (it > 0 ? Math.floor : Math.ceil)(it)
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 177: [function(_dereq_, module, exports) {
 'use strict'
-const global = _dereq_(46)
-const has = _dereq_(47)
-const cof = _dereq_(26)
-const inheritIfRequired = _dereq_(51)
-const toPrimitive = _dereq_(119)
-const fails = _dereq_(42)
-const gOPN = _dereq_(79).f
-const gOPD = _dereq_(77).f
-const dP = _dereq_(75).f
-const $trim = _dereq_(110).trim
-const NUMBER = 'Number'
-let $Number = global[NUMBER]
-const Base = $Number
-const proto = $Number.prototype
+var global = _dereq_(46)
+var has = _dereq_(47)
+var cof = _dereq_(26)
+var inheritIfRequired = _dereq_(51)
+var toPrimitive = _dereq_(119)
+var fails = _dereq_(42)
+var gOPN = _dereq_(79).f
+var gOPD = _dereq_(77).f
+var dP = _dereq_(75).f
+var $trim = _dereq_(110).trim
+var NUMBER = 'Number'
+var $Number = global[NUMBER]
+var Base = $Number
+var proto = $Number.prototype
 // Opera ~12 has broken Object#toString
-const BROKEN_COF = cof(_dereq_(74)(proto)) == NUMBER
-const TRIM = 'trim' in String.prototype
+var BROKEN_COF = cof(_dereq_(74)(proto)) == NUMBER
+var TRIM = 'trim' in String.prototype
 
 // 7.1.3 ToNumber(argument)
-const toNumber = function (argument) {
-  let it = toPrimitive(argument, false)
+var toNumber = function (argument) {
+  var it = toPrimitive(argument, false)
   if (typeof it === 'string' && it.length > 2) {
     it = TRIM ? it.trim() : $trim(it, 3)
-    const first = it.charCodeAt(0)
-    let third, radix, maxCode
+    var first = it.charCodeAt(0)
+    var third, radix, maxCode
     if (first === 43 || first === 45) {
       third = it.charCodeAt(2)
       if (third === 88 || third === 120) return NaN // Number('+0x1') should be NaN, old V8 fix
@@ -4008,8 +3976,8 @@ const toNumber = function (argument) {
 
 if (!$Number(' 0o1') || !$Number('0b1') || $Number('+0x1')) {
   $Number = function Number(value) {
-    const it = arguments.length < 1 ? 0 : value
-    const that = this
+    var it = arguments.length < 1 ? 0 : value
+    var that = this
     return that instanceof $Number &&
       // check on 1..constructor(foo) case
       (BROKEN_COF ? fails(function () { proto.valueOf.call(that) }) : cof(that) != NUMBER)
@@ -4030,33 +3998,33 @@ if (!$Number(' 0o1') || !$Number('0b1') || $Number('+0x1')) {
   proto.constructor = $Number
   _dereq_(94)(global, NUMBER, $Number)
 }
-}, { 110: 110, 119: 119, 26: 26, 36: 36, 42: 42, 46: 46, 47: 47, 51: 51, 74: 74, 75: 75, 77: 77, 79: 79, 94: 94 }],
+}, { '110': 110, '119': 119, '26': 26, '36': 36, '42': 42, '46': 46, '47': 47, '51': 51, '74': 74, '75': 75, '77': 77, '79': 79, '94': 94 }],
 178: [function(_dereq_, module, exports) {
 // 20.1.2.1 Number.EPSILON
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Number', { EPSILON: Math.pow(2, -52) })
-}, { 40: 40 }],
+}, { '40': 40 }],
 179: [function(_dereq_, module, exports) {
 // 20.1.2.2 Number.isFinite(number)
-const $export = _dereq_(40)
-const _isFinite = _dereq_(46).isFinite
+var $export = _dereq_(40)
+var _isFinite = _dereq_(46).isFinite
 
 $export($export.S, 'Number', {
   isFinite: function isFinite(it) {
     return typeof it === 'number' && _isFinite(it)
   }
 })
-}, { 40: 40, 46: 46 }],
+}, { '40': 40, '46': 46 }],
 180: [function(_dereq_, module, exports) {
 // 20.1.2.3 Number.isInteger(number)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Number', { isInteger: _dereq_(56) })
-}, { 40: 40, 56: 56 }],
+}, { '40': 40, '56': 56 }],
 181: [function(_dereq_, module, exports) {
 // 20.1.2.4 Number.isNaN(number)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Number', {
   isNaN: function isNaN(number) {
@@ -4064,89 +4032,89 @@ $export($export.S, 'Number', {
     return number != number
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 182: [function(_dereq_, module, exports) {
 // 20.1.2.5 Number.isSafeInteger(number)
-const $export = _dereq_(40)
-const isInteger = _dereq_(56)
-const abs = Math.abs
+var $export = _dereq_(40)
+var isInteger = _dereq_(56)
+var abs = Math.abs
 
 $export($export.S, 'Number', {
   isSafeInteger: function isSafeInteger(number) {
     return isInteger(number) && abs(number) <= 0x1fffffffffffff
   }
 })
-}, { 40: 40, 56: 56 }],
+}, { '40': 40, '56': 56 }],
 183: [function(_dereq_, module, exports) {
 // 20.1.2.6 Number.MAX_SAFE_INTEGER
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Number', { MAX_SAFE_INTEGER: 0x1fffffffffffff })
-}, { 40: 40 }],
+}, { '40': 40 }],
 184: [function(_dereq_, module, exports) {
 // 20.1.2.10 Number.MIN_SAFE_INTEGER
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Number', { MIN_SAFE_INTEGER: -0x1fffffffffffff })
-}, { 40: 40 }],
+}, { '40': 40 }],
 185: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const $parseFloat = _dereq_(88)
+var $export = _dereq_(40)
+var $parseFloat = _dereq_(88)
 // 20.1.2.12 Number.parseFloat(string)
 $export($export.S + $export.F * (Number.parseFloat != $parseFloat), 'Number', { parseFloat: $parseFloat })
-}, { 40: 40, 88: 88 }],
+}, { '40': 40, '88': 88 }],
 186: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const $parseInt = _dereq_(89)
+var $export = _dereq_(40)
+var $parseInt = _dereq_(89)
 // 20.1.2.13 Number.parseInt(string, radix)
 $export($export.S + $export.F * (Number.parseInt != $parseInt), 'Number', { parseInt: $parseInt })
-}, { 40: 40, 89: 89 }],
+}, { '40': 40, '89': 89 }],
 187: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const toInteger = _dereq_(115)
-const aNumberValue = _dereq_(12)
-const repeat = _dereq_(109)
-const $toFixed = 1.0.toFixed
-const floor = Math.floor
-const data = [0, 0, 0, 0, 0, 0]
-const ERROR = 'Number.toFixed: incorrect invocation!'
-const ZERO = '0'
+var $export = _dereq_(40)
+var toInteger = _dereq_(115)
+var aNumberValue = _dereq_(12)
+var repeat = _dereq_(109)
+var $toFixed = 1.0.toFixed
+var floor = Math.floor
+var data = [0, 0, 0, 0, 0, 0]
+var ERROR = 'Number.toFixed: incorrect invocation!'
+var ZERO = '0'
 
-const multiply = function (n, c) {
-  let i = -1
-  let c2 = c
+var multiply = function (n, c) {
+  var i = -1
+  var c2 = c
   while (++i < 6) {
     c2 += n * data[i]
     data[i] = c2 % 1e7
     c2 = floor(c2 / 1e7)
   }
 }
-const divide = function (n) {
-  let i = 6
-  let c = 0
+var divide = function (n) {
+  var i = 6
+  var c = 0
   while (--i >= 0) {
     c += data[i]
     data[i] = floor(c / n)
     c = (c % n) * 1e7
   }
 }
-const numToString = function () {
-  let i = 6
-  let s = ''
+var numToString = function () {
+  var i = 6
+  var s = ''
   while (--i >= 0) {
     if (s !== '' || i === 0 || data[i] !== 0) {
-      const t = String(data[i])
+      var t = String(data[i])
       s = s === '' ? t : s + repeat.call(ZERO, 7 - t.length) + t
     }
   } return s
 }
-const pow = function (x, n, acc) {
+var pow = function (x, n, acc) {
   return n === 0 ? acc : n % 2 === 1 ? pow(x, n - 1, acc * x) : pow(x * x, n / 2, acc)
 }
-const log = function (x) {
-  let n = 0
-  let x2 = x
+var log = function (x) {
+  var n = 0
+  var x2 = x
   while (x2 >= 4096) {
     n += 12
     x2 /= 4096
@@ -4167,11 +4135,11 @@ $export($export.P + $export.F * (!!$toFixed && (
   $toFixed.call({})
 })), 'Number', {
   toFixed: function toFixed(fractionDigits) {
-    let x = aNumberValue(this, ERROR)
-    const f = toInteger(fractionDigits)
-    let s = ''
-    let m = ZERO
-    let e, z, j, k
+    var x = aNumberValue(this, ERROR)
+    var f = toInteger(fractionDigits)
+    var s = ''
+    var m = ZERO
+    var e, z, j, k
     if (f < 0 || f > 20) throw RangeError(ERROR)
     // eslint-disable-next-line no-self-compare
     if (x != x) return 'NaN'
@@ -4216,13 +4184,13 @@ $export($export.P + $export.F * (!!$toFixed && (
     } return m
   }
 })
-}, { 109: 109, 115: 115, 12: 12, 40: 40, 42: 42 }],
+}, { '109': 109, '115': 115, '12': 12, '40': 40, '42': 42 }],
 188: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $fails = _dereq_(42)
-const aNumberValue = _dereq_(12)
-const $toPrecision = 1.0.toPrecision
+var $export = _dereq_(40)
+var $fails = _dereq_(42)
+var aNumberValue = _dereq_(12)
+var $toPrecision = 1.0.toPrecision
 
 $export($export.P + $export.F * ($fails(function () {
   // IE7-
@@ -4232,202 +4200,202 @@ $export($export.P + $export.F * ($fails(function () {
   $toPrecision.call({})
 })), 'Number', {
   toPrecision: function toPrecision(precision) {
-    const that = aNumberValue(this, 'Number#toPrecision: incorrect invocation!')
+    var that = aNumberValue(this, 'Number#toPrecision: incorrect invocation!')
     return precision === undefined ? $toPrecision.call(that) : $toPrecision.call(that, precision)
   }
 })
-}, { 12: 12, 40: 40, 42: 42 }],
+}, { '12': 12, '40': 40, '42': 42 }],
 189: [function(_dereq_, module, exports) {
 // 19.1.3.1 Object.assign(target, source)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S + $export.F, 'Object', { assign: _dereq_(73) })
-}, { 40: 40, 73: 73 }],
+}, { '40': 40, '73': 73 }],
 190: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 // 19.1.2.2 / 15.2.3.5 Object.create(O [, Properties])
 $export($export.S, 'Object', { create: _dereq_(74) })
-}, { 40: 40, 74: 74 }],
+}, { '40': 40, '74': 74 }],
 191: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 // 19.1.2.3 / 15.2.3.7 Object.defineProperties(O, Properties)
 $export($export.S + $export.F * !_dereq_(36), 'Object', { defineProperties: _dereq_(76) })
-}, { 36: 36, 40: 40, 76: 76 }],
+}, { '36': 36, '40': 40, '76': 76 }],
 192: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 // 19.1.2.4 / 15.2.3.6 Object.defineProperty(O, P, Attributes)
 $export($export.S + $export.F * !_dereq_(36), 'Object', { defineProperty: _dereq_(75).f })
-}, { 36: 36, 40: 40, 75: 75 }],
+}, { '36': 36, '40': 40, '75': 75 }],
 193: [function(_dereq_, module, exports) {
 // 19.1.2.5 Object.freeze(O)
-const isObject = _dereq_(57)
-const meta = _dereq_(70).onFreeze
+var isObject = _dereq_(57)
+var meta = _dereq_(70).onFreeze
 
 _dereq_(85)('freeze', function ($freeze) {
   return function freeze(it) {
     return $freeze && isObject(it) ? $freeze(meta(it)) : it
   }
 })
-}, { 57: 57, 70: 70, 85: 85 }],
+}, { '57': 57, '70': 70, '85': 85 }],
 194: [function(_dereq_, module, exports) {
 // 19.1.2.6 Object.getOwnPropertyDescriptor(O, P)
-const toIObject = _dereq_(116)
-const $getOwnPropertyDescriptor = _dereq_(77).f
+var toIObject = _dereq_(116)
+var $getOwnPropertyDescriptor = _dereq_(77).f
 
 _dereq_(85)('getOwnPropertyDescriptor', function () {
   return function getOwnPropertyDescriptor(it, key) {
     return $getOwnPropertyDescriptor(toIObject(it), key)
   }
 })
-}, { 116: 116, 77: 77, 85: 85 }],
+}, { '116': 116, '77': 77, '85': 85 }],
 195: [function(_dereq_, module, exports) {
 // 19.1.2.7 Object.getOwnPropertyNames(O)
 _dereq_(85)('getOwnPropertyNames', function () {
   return _dereq_(78).f
 })
-}, { 78: 78, 85: 85 }],
+}, { '78': 78, '85': 85 }],
 196: [function(_dereq_, module, exports) {
 // 19.1.2.9 Object.getPrototypeOf(O)
-const toObject = _dereq_(118)
-const $getPrototypeOf = _dereq_(81)
+var toObject = _dereq_(118)
+var $getPrototypeOf = _dereq_(81)
 
 _dereq_(85)('getPrototypeOf', function () {
   return function getPrototypeOf(it) {
     return $getPrototypeOf(toObject(it))
   }
 })
-}, { 118: 118, 81: 81, 85: 85 }],
+}, { '118': 118, '81': 81, '85': 85 }],
 197: [function(_dereq_, module, exports) {
 // 19.1.2.11 Object.isExtensible(O)
-const isObject = _dereq_(57)
+var isObject = _dereq_(57)
 
 _dereq_(85)('isExtensible', function ($isExtensible) {
   return function isExtensible(it) {
     return isObject(it) ? $isExtensible ? $isExtensible(it) : true : false
   }
 })
-}, { 57: 57, 85: 85 }],
+}, { '57': 57, '85': 85 }],
 198: [function(_dereq_, module, exports) {
 // 19.1.2.12 Object.isFrozen(O)
-const isObject = _dereq_(57)
+var isObject = _dereq_(57)
 
 _dereq_(85)('isFrozen', function ($isFrozen) {
   return function isFrozen(it) {
     return isObject(it) ? $isFrozen ? $isFrozen(it) : false : true
   }
 })
-}, { 57: 57, 85: 85 }],
+}, { '57': 57, '85': 85 }],
 199: [function(_dereq_, module, exports) {
 // 19.1.2.13 Object.isSealed(O)
-const isObject = _dereq_(57)
+var isObject = _dereq_(57)
 
 _dereq_(85)('isSealed', function ($isSealed) {
   return function isSealed(it) {
     return isObject(it) ? $isSealed ? $isSealed(it) : false : true
   }
 })
-}, { 57: 57, 85: 85 }],
+}, { '57': 57, '85': 85 }],
 200: [function(_dereq_, module, exports) {
 // 19.1.3.10 Object.is(value1, value2)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 $export($export.S, 'Object', { is: _dereq_(97) })
-}, { 40: 40, 97: 97 }],
+}, { '40': 40, '97': 97 }],
 201: [function(_dereq_, module, exports) {
 // 19.1.2.14 Object.keys(O)
-const toObject = _dereq_(118)
-const $keys = _dereq_(83)
+var toObject = _dereq_(118)
+var $keys = _dereq_(83)
 
 _dereq_(85)('keys', function () {
   return function keys(it) {
     return $keys(toObject(it))
   }
 })
-}, { 118: 118, 83: 83, 85: 85 }],
+}, { '118': 118, '83': 83, '85': 85 }],
 202: [function(_dereq_, module, exports) {
 // 19.1.2.15 Object.preventExtensions(O)
-const isObject = _dereq_(57)
-const meta = _dereq_(70).onFreeze
+var isObject = _dereq_(57)
+var meta = _dereq_(70).onFreeze
 
 _dereq_(85)('preventExtensions', function ($preventExtensions) {
   return function preventExtensions(it) {
     return $preventExtensions && isObject(it) ? $preventExtensions(meta(it)) : it
   }
 })
-}, { 57: 57, 70: 70, 85: 85 }],
+}, { '57': 57, '70': 70, '85': 85 }],
 203: [function(_dereq_, module, exports) {
 // 19.1.2.17 Object.seal(O)
-const isObject = _dereq_(57)
-const meta = _dereq_(70).onFreeze
+var isObject = _dereq_(57)
+var meta = _dereq_(70).onFreeze
 
 _dereq_(85)('seal', function ($seal) {
   return function seal(it) {
     return $seal && isObject(it) ? $seal(meta(it)) : it
   }
 })
-}, { 57: 57, 70: 70, 85: 85 }],
+}, { '57': 57, '70': 70, '85': 85 }],
 204: [function(_dereq_, module, exports) {
 // 19.1.3.19 Object.setPrototypeOf(O, proto)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 $export($export.S, 'Object', { setPrototypeOf: _dereq_(98).set })
-}, { 40: 40, 98: 98 }],
+}, { '40': 40, '98': 98 }],
 205: [function(_dereq_, module, exports) {
 'use strict'
 // 19.1.3.6 Object.prototype.toString()
-const classof = _dereq_(25)
-const test = {}
+var classof = _dereq_(25)
+var test = {}
 test[_dereq_(128)('toStringTag')] = 'z'
 if (test + '' != '[object z]') {
   _dereq_(94)(Object.prototype, 'toString', function toString() {
     return '[object ' + classof(this) + ']'
   }, true)
 }
-}, { 128: 128, 25: 25, 94: 94 }],
+}, { '128': 128, '25': 25, '94': 94 }],
 206: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const $parseFloat = _dereq_(88)
+var $export = _dereq_(40)
+var $parseFloat = _dereq_(88)
 // 18.2.4 parseFloat(string)
 $export($export.G + $export.F * (parseFloat != $parseFloat), { parseFloat: $parseFloat })
-}, { 40: 40, 88: 88 }],
+}, { '40': 40, '88': 88 }],
 207: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const $parseInt = _dereq_(89)
+var $export = _dereq_(40)
+var $parseInt = _dereq_(89)
 // 18.2.5 parseInt(string, radix)
 $export($export.G + $export.F * (parseInt != $parseInt), { parseInt: $parseInt })
-}, { 40: 40, 89: 89 }],
+}, { '40': 40, '89': 89 }],
 208: [function(_dereq_, module, exports) {
 'use strict'
-const LIBRARY = _dereq_(65)
-const global = _dereq_(46)
-const ctx = _dereq_(32)
-const classof = _dereq_(25)
-const $export = _dereq_(40)
-const isObject = _dereq_(57)
-const aFunction = _dereq_(11)
-const anInstance = _dereq_(15)
-const forOf = _dereq_(45)
-const speciesConstructor = _dereq_(103)
-const task = _dereq_(112).set
-const microtask = _dereq_(71)()
-const newPromiseCapabilityModule = _dereq_(72)
-const perform = _dereq_(90)
-const userAgent = _dereq_(124)
-const promiseResolve = _dereq_(91)
-const PROMISE = 'Promise'
-const TypeError = global.TypeError
-const process = global.process
-const versions = process && process.versions
-const v8 = versions && versions.v8 || ''
-let $Promise = global[PROMISE]
-const isNode = classof(process) == 'process'
-const empty = function () { /* empty */ }
-let Internal, newGenericPromiseCapability, OwnPromiseCapability, Wrapper
-let newPromiseCapability = newGenericPromiseCapability = newPromiseCapabilityModule.f
+var LIBRARY = _dereq_(65)
+var global = _dereq_(46)
+var ctx = _dereq_(32)
+var classof = _dereq_(25)
+var $export = _dereq_(40)
+var isObject = _dereq_(57)
+var aFunction = _dereq_(11)
+var anInstance = _dereq_(15)
+var forOf = _dereq_(45)
+var speciesConstructor = _dereq_(103)
+var task = _dereq_(112).set
+var microtask = _dereq_(71)()
+var newPromiseCapabilityModule = _dereq_(72)
+var perform = _dereq_(90)
+var userAgent = _dereq_(124)
+var promiseResolve = _dereq_(91)
+var PROMISE = 'Promise'
+var TypeError = global.TypeError
+var process = global.process
+var versions = process && process.versions
+var v8 = versions && versions.v8 || ''
+var $Promise = global[PROMISE]
+var isNode = classof(process) == 'process'
+var empty = function () { /* empty */ }
+var Internal, newGenericPromiseCapability, OwnPromiseCapability, Wrapper
+var newPromiseCapability = newGenericPromiseCapability = newPromiseCapabilityModule.f
 
-const USE_NATIVE = !!(function () {
+var USE_NATIVE = !!(function () {
   try {
     // correct subclassing with @@species support
-    const promise = $Promise.resolve(1)
-    const FakePromise = (promise.constructor = {})[_dereq_(128)('species')] = function (exec) {
+    var promise = $Promise.resolve(1)
+    var FakePromise = (promise.constructor = {})[_dereq_(128)('species')] = function (exec) {
       exec(empty, empty)
     }
     // unhandled rejections tracking support, NodeJS Promise without it fails @@species test
@@ -4442,24 +4410,24 @@ const USE_NATIVE = !!(function () {
 }())
 
 // helpers
-const isThenable = function (it) {
-  let then
+var isThenable = function (it) {
+  var then
   return isObject(it) && typeof (then = it.then) === 'function' ? then : false
 }
-const notify = function (promise, isReject) {
+var notify = function (promise, isReject) {
   if (promise._n) return
   promise._n = true
-  const chain = promise._c
+  var chain = promise._c
   microtask(function () {
-    const value = promise._v
-    const ok = promise._s == 1
-    let i = 0
-    const run = function (reaction) {
-      const handler = ok ? reaction.ok : reaction.fail
-      const resolve = reaction.resolve
-      const reject = reaction.reject
-      const domain = reaction.domain
-      let result, then, exited
+    var value = promise._v
+    var ok = promise._s == 1
+    var i = 0
+    var run = function (reaction) {
+      var handler = ok ? reaction.ok : reaction.fail
+      var resolve = reaction.resolve
+      var reject = reaction.reject
+      var domain = reaction.domain
+      var result, then, exited
       try {
         if (handler) {
           if (!ok) {
@@ -4494,15 +4462,15 @@ const notify = function (promise, isReject) {
 }
 var onUnhandled = function (promise) {
   task.call(global, function () {
-    const value = promise._v
-    const unhandled = isUnhandled(promise)
-    let result, handler, console
+    var value = promise._v
+    var unhandled = isUnhandled(promise)
+    var result, handler, console
     if (unhandled) {
       result = perform(function () {
         if (isNode) {
           process.emit('unhandledRejection', value, promise)
         } else if (handler = global.onunhandledrejection) {
-          handler({ promise, reason: value })
+          handler({ promise: promise, reason: value })
         } else if ((console = global.console) && console.error) {
           console.error('Unhandled promise rejection', value)
         }
@@ -4518,16 +4486,16 @@ var isUnhandled = function (promise) {
 }
 var onHandleUnhandled = function (promise) {
   task.call(global, function () {
-    let handler
+    var handler
     if (isNode) {
       process.emit('rejectionHandled', promise)
     } else if (handler = global.onrejectionhandled) {
-      handler({ promise, reason: promise._v })
+      handler({ promise: promise, reason: promise._v })
     }
   })
 }
-const $reject = function (value) {
-  let promise = this
+var $reject = function (value) {
+  var promise = this
   if (promise._d) return
   promise._d = true
   promise = promise._w || promise // unwrap
@@ -4536,9 +4504,9 @@ const $reject = function (value) {
   if (!promise._a) promise._a = promise._c.slice()
   notify(promise, true)
 }
-const $resolve = function (value) {
-  let promise = this
-  let then
+var $resolve = function (value) {
+  var promise = this
+  var then
   if (promise._d) return
   promise._d = true
   promise = promise._w || promise // unwrap
@@ -4546,7 +4514,7 @@ const $resolve = function (value) {
     if (promise === value) throw TypeError("Promise can't be resolved itself")
     if (then = isThenable(value)) {
       microtask(function () {
-        const wrapper = { _w: promise, _d: false } // wrap
+        var wrapper = { _w: promise, _d: false } // wrap
         try {
           then.call(value, ctx($resolve, wrapper, 1), ctx($reject, wrapper, 1))
         } catch (e) {
@@ -4589,7 +4557,7 @@ if (!USE_NATIVE) {
   Internal.prototype = _dereq_(93)($Promise.prototype, {
     // 25.4.5.3 Promise.prototype.then(onFulfilled, onRejected)
     then: function then(onFulfilled, onRejected) {
-      const reaction = newPromiseCapability(speciesConstructor(this, $Promise))
+      var reaction = newPromiseCapability(speciesConstructor(this, $Promise))
       reaction.ok = typeof onFulfilled === 'function' ? onFulfilled : true
       reaction.fail = typeof onRejected === 'function' && onRejected
       reaction.domain = isNode ? process.domain : undefined
@@ -4599,12 +4567,12 @@ if (!USE_NATIVE) {
       return reaction.promise
     },
     // 25.4.5.1 Promise.prototype.catch(onRejected)
-    catch: function (onRejected) {
+    'catch': function (onRejected) {
       return this.then(undefined, onRejected)
     }
   })
   OwnPromiseCapability = function () {
-    const promise = new Internal()
+    var promise = new Internal()
     this.promise = promise
     this.resolve = ctx($resolve, promise, 1)
     this.reject = ctx($reject, promise, 1)
@@ -4625,8 +4593,8 @@ Wrapper = _dereq_(30)[PROMISE]
 $export($export.S + $export.F * !USE_NATIVE, PROMISE, {
   // 25.4.4.5 Promise.reject(r)
   reject: function reject(r) {
-    const capability = newPromiseCapability(this)
-    const $$reject = capability.reject
+    var capability = newPromiseCapability(this)
+    var $$reject = capability.reject
     $$reject(r)
     return capability.promise
   }
@@ -4638,21 +4606,21 @@ $export($export.S + $export.F * (LIBRARY || !USE_NATIVE), PROMISE, {
   }
 })
 $export($export.S + $export.F * !(USE_NATIVE && _dereq_(62)(function (iter) {
-  $Promise.all(iter).catch(empty)
+  $Promise.all(iter)['catch'](empty)
 })), PROMISE, {
   // 25.4.4.1 Promise.all(iterable)
   all: function all(iterable) {
-    const C = this
-    const capability = newPromiseCapability(C)
-    const resolve = capability.resolve
-    const reject = capability.reject
-    const result = perform(function () {
-      const values = []
-      let index = 0
-      let remaining = 1
+    var C = this
+    var capability = newPromiseCapability(C)
+    var resolve = capability.resolve
+    var reject = capability.reject
+    var result = perform(function () {
+      var values = []
+      var index = 0
+      var remaining = 1
       forOf(iterable, false, function (promise) {
-        const $index = index++
-        let alreadyCalled = false
+        var $index = index++
+        var alreadyCalled = false
         values.push(undefined)
         remaining++
         C.resolve(promise).then(function (value) {
@@ -4669,10 +4637,10 @@ $export($export.S + $export.F * !(USE_NATIVE && _dereq_(62)(function (iter) {
   },
   // 25.4.4.4 Promise.race(iterable)
   race: function race(iterable) {
-    const C = this
-    const capability = newPromiseCapability(C)
-    const reject = capability.reject
-    const result = perform(function () {
+    var C = this
+    var capability = newPromiseCapability(C)
+    var reject = capability.reject
+    var result = perform(function () {
       forOf(iterable, false, function (promise) {
         C.resolve(promise).then(capability.resolve, reject)
       })
@@ -4681,43 +4649,43 @@ $export($export.S + $export.F * !(USE_NATIVE && _dereq_(62)(function (iter) {
     return capability.promise
   }
 })
-}, { 100: 100, 103: 103, 11: 11, 112: 112, 124: 124, 128: 128, 15: 15, 25: 25, 30: 30, 32: 32, 40: 40, 45: 45, 46: 46, 57: 57, 62: 62, 65: 65, 71: 71, 72: 72, 90: 90, 91: 91, 93: 93, 99: 99 }],
+}, { '100': 100, '103': 103, '11': 11, '112': 112, '124': 124, '128': 128, '15': 15, '25': 25, '30': 30, '32': 32, '40': 40, '45': 45, '46': 46, '57': 57, '62': 62, '65': 65, '71': 71, '72': 72, '90': 90, '91': 91, '93': 93, '99': 99 }],
 209: [function(_dereq_, module, exports) {
 // 26.1.1 Reflect.apply(target, thisArgument, argumentsList)
-const $export = _dereq_(40)
-const aFunction = _dereq_(11)
-const anObject = _dereq_(16)
-const rApply = (_dereq_(46).Reflect || {}).apply
-const fApply = Function.apply
+var $export = _dereq_(40)
+var aFunction = _dereq_(11)
+var anObject = _dereq_(16)
+var rApply = (_dereq_(46).Reflect || {}).apply
+var fApply = Function.apply
 // MS Edge argumentsList argument is optional
 $export($export.S + $export.F * !_dereq_(42)(function () {
   rApply(function () { /* empty */ })
 }), 'Reflect', {
   apply: function apply(target, thisArgument, argumentsList) {
-    const T = aFunction(target)
-    const L = anObject(argumentsList)
+    var T = aFunction(target)
+    var L = anObject(argumentsList)
     return rApply ? rApply(T, thisArgument, L) : fApply.call(T, thisArgument, L)
   }
 })
-}, { 11: 11, 16: 16, 40: 40, 42: 42, 46: 46 }],
+}, { '11': 11, '16': 16, '40': 40, '42': 42, '46': 46 }],
 210: [function(_dereq_, module, exports) {
 // 26.1.2 Reflect.construct(target, argumentsList [, newTarget])
-const $export = _dereq_(40)
-const create = _dereq_(74)
-const aFunction = _dereq_(11)
-const anObject = _dereq_(16)
-const isObject = _dereq_(57)
-const fails = _dereq_(42)
-const bind = _dereq_(24)
-const rConstruct = (_dereq_(46).Reflect || {}).construct
+var $export = _dereq_(40)
+var create = _dereq_(74)
+var aFunction = _dereq_(11)
+var anObject = _dereq_(16)
+var isObject = _dereq_(57)
+var fails = _dereq_(42)
+var bind = _dereq_(24)
+var rConstruct = (_dereq_(46).Reflect || {}).construct
 
 // MS Edge supports only 2 arguments and argumentsList argument is optional
 // FF Nightly sets third argument as `new.target`, but does not create `this` from it
-const NEW_TARGET_BUG = fails(function () {
+var NEW_TARGET_BUG = fails(function () {
   function F() { /* empty */ }
   return !(rConstruct(function () { /* empty */ }, [], F) instanceof F)
 })
-const ARGS_BUG = !fails(function () {
+var ARGS_BUG = !fails(function () {
   rConstruct(function () { /* empty */ })
 })
 
@@ -4725,7 +4693,7 @@ $export($export.S + $export.F * (NEW_TARGET_BUG || ARGS_BUG), 'Reflect', {
   construct: function construct(Target, args /* , newTarget */) {
     aFunction(Target)
     anObject(args)
-    const newTarget = arguments.length < 3 ? Target : aFunction(arguments[2])
+    var newTarget = arguments.length < 3 ? Target : aFunction(arguments[2])
     if (ARGS_BUG && !NEW_TARGET_BUG) return rConstruct(Target, args, newTarget)
     if (Target == newTarget) {
       // w/o altered newTarget, optimization for 0-4 arguments
@@ -4737,24 +4705,24 @@ $export($export.S + $export.F * (NEW_TARGET_BUG || ARGS_BUG), 'Reflect', {
         case 4: return new Target(args[0], args[1], args[2], args[3])
       }
       // w/o altered newTarget, lot of arguments case
-      const $args = [null]
+      var $args = [null]
       $args.push.apply($args, args)
       return new (bind.apply(Target, $args))()
     }
     // with altered newTarget, not support built-in constructors
-    const proto = newTarget.prototype
-    const instance = create(isObject(proto) ? proto : Object.prototype)
-    const result = Function.apply.call(Target, instance, args)
+    var proto = newTarget.prototype
+    var instance = create(isObject(proto) ? proto : Object.prototype)
+    var result = Function.apply.call(Target, instance, args)
     return isObject(result) ? result : instance
   }
 })
-}, { 11: 11, 16: 16, 24: 24, 40: 40, 42: 42, 46: 46, 57: 57, 74: 74 }],
+}, { '11': 11, '16': 16, '24': 24, '40': 40, '42': 42, '46': 46, '57': 57, '74': 74 }],
 211: [function(_dereq_, module, exports) {
 // 26.1.3 Reflect.defineProperty(target, propertyKey, attributes)
-const dP = _dereq_(75)
-const $export = _dereq_(40)
-const anObject = _dereq_(16)
-const toPrimitive = _dereq_(119)
+var dP = _dereq_(75)
+var $export = _dereq_(40)
+var anObject = _dereq_(16)
+var toPrimitive = _dereq_(119)
 
 // MS Edge has broken Reflect.defineProperty - throwing instead of returning false
 $export($export.S + $export.F * _dereq_(42)(function () {
@@ -4773,36 +4741,36 @@ $export($export.S + $export.F * _dereq_(42)(function () {
     }
   }
 })
-}, { 119: 119, 16: 16, 40: 40, 42: 42, 75: 75 }],
+}, { '119': 119, '16': 16, '40': 40, '42': 42, '75': 75 }],
 212: [function(_dereq_, module, exports) {
 // 26.1.4 Reflect.deleteProperty(target, propertyKey)
-const $export = _dereq_(40)
-const gOPD = _dereq_(77).f
-const anObject = _dereq_(16)
+var $export = _dereq_(40)
+var gOPD = _dereq_(77).f
+var anObject = _dereq_(16)
 
 $export($export.S, 'Reflect', {
   deleteProperty: function deleteProperty(target, propertyKey) {
-    const desc = gOPD(anObject(target), propertyKey)
+    var desc = gOPD(anObject(target), propertyKey)
     return desc && !desc.configurable ? false : delete target[propertyKey]
   }
 })
-}, { 16: 16, 40: 40, 77: 77 }],
+}, { '16': 16, '40': 40, '77': 77 }],
 213: [function(_dereq_, module, exports) {
 'use strict'
 // 26.1.5 Reflect.enumerate(target)
-const $export = _dereq_(40)
-const anObject = _dereq_(16)
-const Enumerate = function (iterated) {
+var $export = _dereq_(40)
+var anObject = _dereq_(16)
+var Enumerate = function (iterated) {
   this._t = anObject(iterated) // target
   this._i = 0 // next index
-  const keys = this._k = [] // keys
-  let key
+  var keys = this._k = [] // keys
+  var key
   for (key in iterated) keys.push(key)
 }
 _dereq_(60)(Enumerate, 'Object', function () {
-  const that = this
-  const keys = that._k
-  let key
+  var that = this
+  var keys = that._k
+  var key
   do {
     if (that._i >= keys.length) return { value: undefined, done: true }
   } while (!((key = keys[that._i++]) in that._t))
@@ -4814,43 +4782,43 @@ $export($export.S, 'Reflect', {
     return new Enumerate(target)
   }
 })
-}, { 16: 16, 40: 40, 60: 60 }],
+}, { '16': 16, '40': 40, '60': 60 }],
 214: [function(_dereq_, module, exports) {
 // 26.1.7 Reflect.getOwnPropertyDescriptor(target, propertyKey)
-const gOPD = _dereq_(77)
-const $export = _dereq_(40)
-const anObject = _dereq_(16)
+var gOPD = _dereq_(77)
+var $export = _dereq_(40)
+var anObject = _dereq_(16)
 
 $export($export.S, 'Reflect', {
   getOwnPropertyDescriptor: function getOwnPropertyDescriptor(target, propertyKey) {
     return gOPD.f(anObject(target), propertyKey)
   }
 })
-}, { 16: 16, 40: 40, 77: 77 }],
+}, { '16': 16, '40': 40, '77': 77 }],
 215: [function(_dereq_, module, exports) {
 // 26.1.8 Reflect.getPrototypeOf(target)
-const $export = _dereq_(40)
-const getProto = _dereq_(81)
-const anObject = _dereq_(16)
+var $export = _dereq_(40)
+var getProto = _dereq_(81)
+var anObject = _dereq_(16)
 
 $export($export.S, 'Reflect', {
   getPrototypeOf: function getPrototypeOf(target) {
     return getProto(anObject(target))
   }
 })
-}, { 16: 16, 40: 40, 81: 81 }],
+}, { '16': 16, '40': 40, '81': 81 }],
 216: [function(_dereq_, module, exports) {
 // 26.1.6 Reflect.get(target, propertyKey [, receiver])
-const gOPD = _dereq_(77)
-const getPrototypeOf = _dereq_(81)
-const has = _dereq_(47)
-const $export = _dereq_(40)
-const isObject = _dereq_(57)
-const anObject = _dereq_(16)
+var gOPD = _dereq_(77)
+var getPrototypeOf = _dereq_(81)
+var has = _dereq_(47)
+var $export = _dereq_(40)
+var isObject = _dereq_(57)
+var anObject = _dereq_(16)
 
 function get(target, propertyKey /* , receiver */) {
-  const receiver = arguments.length < 3 ? target : arguments[2]
-  let desc, proto
+  var receiver = arguments.length < 3 ? target : arguments[2]
+  var desc, proto
   if (anObject(target) === receiver) return target[propertyKey]
   if (desc = gOPD.f(target, propertyKey)) {
  return has(desc, 'value')
@@ -4862,23 +4830,23 @@ function get(target, propertyKey /* , receiver */) {
   if (isObject(proto = getPrototypeOf(target))) return get(proto, propertyKey, receiver)
 }
 
-$export($export.S, 'Reflect', { get })
-}, { 16: 16, 40: 40, 47: 47, 57: 57, 77: 77, 81: 81 }],
+$export($export.S, 'Reflect', { get: get })
+}, { '16': 16, '40': 40, '47': 47, '57': 57, '77': 77, '81': 81 }],
 217: [function(_dereq_, module, exports) {
 // 26.1.9 Reflect.has(target, propertyKey)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Reflect', {
   has: function has(target, propertyKey) {
     return propertyKey in target
   }
 })
-}, { 40: 40 }],
+}, { '40': 40 }],
 218: [function(_dereq_, module, exports) {
 // 26.1.10 Reflect.isExtensible(target)
-const $export = _dereq_(40)
-const anObject = _dereq_(16)
-const $isExtensible = Object.isExtensible
+var $export = _dereq_(40)
+var anObject = _dereq_(16)
+var $isExtensible = Object.isExtensible
 
 $export($export.S, 'Reflect', {
   isExtensible: function isExtensible(target) {
@@ -4886,18 +4854,18 @@ $export($export.S, 'Reflect', {
     return $isExtensible ? $isExtensible(target) : true
   }
 })
-}, { 16: 16, 40: 40 }],
+}, { '16': 16, '40': 40 }],
 219: [function(_dereq_, module, exports) {
 // 26.1.11 Reflect.ownKeys(target)
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.S, 'Reflect', { ownKeys: _dereq_(87) })
-}, { 40: 40, 87: 87 }],
+}, { '40': 40, '87': 87 }],
 220: [function(_dereq_, module, exports) {
 // 26.1.12 Reflect.preventExtensions(target)
-const $export = _dereq_(40)
-const anObject = _dereq_(16)
-const $preventExtensions = Object.preventExtensions
+var $export = _dereq_(40)
+var anObject = _dereq_(16)
+var $preventExtensions = Object.preventExtensions
 
 $export($export.S, 'Reflect', {
   preventExtensions: function preventExtensions(target) {
@@ -4910,11 +4878,11 @@ $export($export.S, 'Reflect', {
     }
   }
 })
-}, { 16: 16, 40: 40 }],
+}, { '16': 16, '40': 40 }],
 221: [function(_dereq_, module, exports) {
 // 26.1.14 Reflect.setPrototypeOf(target, proto)
-const $export = _dereq_(40)
-const setProto = _dereq_(98)
+var $export = _dereq_(40)
+var setProto = _dereq_(98)
 
 if (setProto) {
  $export($export.S, 'Reflect', {
@@ -4929,22 +4897,22 @@ if (setProto) {
   }
 })
 }
-}, { 40: 40, 98: 98 }],
+}, { '40': 40, '98': 98 }],
 222: [function(_dereq_, module, exports) {
 // 26.1.13 Reflect.set(target, propertyKey, V [, receiver])
-const dP = _dereq_(75)
-const gOPD = _dereq_(77)
-const getPrototypeOf = _dereq_(81)
-const has = _dereq_(47)
-const $export = _dereq_(40)
-const createDesc = _dereq_(92)
-const anObject = _dereq_(16)
-const isObject = _dereq_(57)
+var dP = _dereq_(75)
+var gOPD = _dereq_(77)
+var getPrototypeOf = _dereq_(81)
+var has = _dereq_(47)
+var $export = _dereq_(40)
+var createDesc = _dereq_(92)
+var anObject = _dereq_(16)
+var isObject = _dereq_(57)
 
 function set(target, propertyKey, V /* , receiver */) {
-  const receiver = arguments.length < 4 ? target : arguments[3]
-  let ownDesc = gOPD.f(anObject(target), propertyKey)
-  let existingDescriptor, proto
+  var receiver = arguments.length < 4 ? target : arguments[3]
+  var ownDesc = gOPD.f(anObject(target), propertyKey)
+  var existingDescriptor, proto
   if (!ownDesc) {
     if (isObject(proto = getPrototypeOf(target))) {
       return set(proto, propertyKey, V, receiver)
@@ -4963,22 +4931,22 @@ function set(target, propertyKey, V /* , receiver */) {
   return ownDesc.set === undefined ? false : (ownDesc.set.call(receiver, V), true)
 }
 
-$export($export.S, 'Reflect', { set })
-}, { 16: 16, 40: 40, 47: 47, 57: 57, 75: 75, 77: 77, 81: 81, 92: 92 }],
+$export($export.S, 'Reflect', { set: set })
+}, { '16': 16, '40': 40, '47': 47, '57': 57, '75': 75, '77': 77, '81': 81, '92': 92 }],
 223: [function(_dereq_, module, exports) {
-const global = _dereq_(46)
-const inheritIfRequired = _dereq_(51)
-const dP = _dereq_(75).f
-const gOPN = _dereq_(79).f
-const isRegExp = _dereq_(58)
-const $flags = _dereq_(44)
-let $RegExp = global.RegExp
-const Base = $RegExp
-const proto = $RegExp.prototype
-const re1 = /a/g
-const re2 = /a/g
+var global = _dereq_(46)
+var inheritIfRequired = _dereq_(51)
+var dP = _dereq_(75).f
+var gOPN = _dereq_(79).f
+var isRegExp = _dereq_(58)
+var $flags = _dereq_(44)
+var $RegExp = global.RegExp
+var Base = $RegExp
+var proto = $RegExp.prototype
+var re1 = /a/g
+var re2 = /a/g
 // "new" creates a new object, old webkit buggy here
-const CORRECT_NEW = new $RegExp(re1) !== re1
+var CORRECT_NEW = new $RegExp(re1) !== re1
 
 if (_dereq_(36) && (!CORRECT_NEW || _dereq_(42)(function () {
   re2[_dereq_(128)('match')] = false
@@ -4986,34 +4954,33 @@ if (_dereq_(36) && (!CORRECT_NEW || _dereq_(42)(function () {
   return $RegExp(re1) != re1 || $RegExp(re2) == re2 || $RegExp(re1, 'i') != '/a/i'
 }))) {
   $RegExp = function RegExp(p, f) {
-    const tiRE = this instanceof $RegExp
-    let piRE = isRegExp(p)
-    const fiU = f === undefined
-    return !tiRE && piRE && p.constructor === $RegExp && fiU
-? p
+    var tiRE = this instanceof $RegExp
+    var piRE = isRegExp(p)
+    var fiU = f === undefined
+    return !tiRE && piRE && p.constructor === $RegExp && fiU ? p
       : inheritIfRequired(CORRECT_NEW
         ? new Base(piRE && !fiU ? p.source : p, f)
         : Base((piRE = p instanceof $RegExp) ? p.source : p, piRE && fiU ? $flags.call(p) : f)
       , tiRE ? this : proto, $RegExp)
   }
-  const proxy = function (key) {
+  var proxy = function (key) {
     key in $RegExp || dP($RegExp, key, {
       configurable: true,
       get: function () { return Base[key] },
       set: function (it) { Base[key] = it }
     })
   }
-  for (let keys = gOPN(Base), i = 0; keys.length > i;) proxy(keys[i++])
+  for (var keys = gOPN(Base), i = 0; keys.length > i;) proxy(keys[i++])
   proto.constructor = $RegExp
   $RegExp.prototype = proto
   _dereq_(94)(global, 'RegExp', $RegExp)
 }
 
 _dereq_(99)('RegExp')
-}, { 128: 128, 36: 36, 42: 42, 44: 44, 46: 46, 51: 51, 58: 58, 75: 75, 79: 79, 94: 94, 99: 99 }],
+}, { '128': 128, '36': 36, '42': 42, '44': 44, '46': 46, '51': 51, '58': 58, '75': 75, '79': 79, '94': 94, '99': 99 }],
 224: [function(_dereq_, module, exports) {
 'use strict'
-const regexpExec = _dereq_(96)
+var regexpExec = _dereq_(96)
 _dereq_(40)({
   target: 'RegExp',
   proto: true,
@@ -5021,7 +4988,7 @@ _dereq_(40)({
 }, {
   exec: regexpExec
 })
-}, { 40: 40, 96: 96 }],
+}, { '40': 40, '96': 96 }],
 225: [function(_dereq_, module, exports) {
 // 21.2.5.3 get RegExp.prototype.flags()
 if (_dereq_(36) && /./g.flags != 'g') {
@@ -5030,14 +4997,14 @@ if (_dereq_(36) && /./g.flags != 'g') {
   get: _dereq_(44)
 })
 }
-}, { 36: 36, 44: 44, 75: 75 }],
+}, { '36': 36, '44': 44, '75': 75 }],
 226: [function(_dereq_, module, exports) {
 'use strict'
 
-const anObject = _dereq_(16)
-const toLength = _dereq_(117)
-const advanceStringIndex = _dereq_(14)
-const regExpExec = _dereq_(95)
+var anObject = _dereq_(16)
+var toLength = _dereq_(117)
+var advanceStringIndex = _dereq_(14)
+var regExpExec = _dereq_(95)
 
 // @@match logic
 _dereq_(43)('match', 1, function (defined, MATCH, $match, maybeCallNative) {
@@ -5045,25 +5012,25 @@ _dereq_(43)('match', 1, function (defined, MATCH, $match, maybeCallNative) {
     // `String.prototype.match` method
     // https://tc39.github.io/ecma262/#sec-string.prototype.match
     function match(regexp) {
-      const O = defined(this)
-      const fn = regexp == undefined ? undefined : regexp[MATCH]
+      var O = defined(this)
+      var fn = regexp == undefined ? undefined : regexp[MATCH]
       return fn !== undefined ? fn.call(regexp, O) : new RegExp(regexp)[MATCH](String(O))
     },
     // `RegExp.prototype[@@match]` method
     // https://tc39.github.io/ecma262/#sec-regexp.prototype-@@match
     function (regexp) {
-      const res = maybeCallNative($match, regexp, this)
+      var res = maybeCallNative($match, regexp, this)
       if (res.done) return res.value
-      const rx = anObject(regexp)
-      const S = String(this)
+      var rx = anObject(regexp)
+      var S = String(this)
       if (!rx.global) return regExpExec(rx, S)
-      const fullUnicode = rx.unicode
+      var fullUnicode = rx.unicode
       rx.lastIndex = 0
-      const A = []
-      let n = 0
-      let result
+      var A = []
+      var n = 0
+      var result
       while ((result = regExpExec(rx, S)) !== null) {
-        const matchStr = String(result[0])
+        var matchStr = String(result[0])
         A[n] = matchStr
         if (matchStr === '') rx.lastIndex = advanceStringIndex(S, toLength(rx.lastIndex), fullUnicode)
         n++
@@ -5072,23 +5039,23 @@ _dereq_(43)('match', 1, function (defined, MATCH, $match, maybeCallNative) {
     }
   ]
 })
-}, { 117: 117, 14: 14, 16: 16, 43: 43, 95: 95 }],
+}, { '117': 117, '14': 14, '16': 16, '43': 43, '95': 95 }],
 227: [function(_dereq_, module, exports) {
 'use strict'
 
-const anObject = _dereq_(16)
-const toObject = _dereq_(118)
-const toLength = _dereq_(117)
-const toInteger = _dereq_(115)
-const advanceStringIndex = _dereq_(14)
-const regExpExec = _dereq_(95)
-const max = Math.max
-const min = Math.min
-const floor = Math.floor
-const SUBSTITUTION_SYMBOLS = /\$([$&`']|\d\d?|<[^>]*>)/g
-const SUBSTITUTION_SYMBOLS_NO_NAMED = /\$([$&`']|\d\d?)/g
+var anObject = _dereq_(16)
+var toObject = _dereq_(118)
+var toLength = _dereq_(117)
+var toInteger = _dereq_(115)
+var advanceStringIndex = _dereq_(14)
+var regExpExec = _dereq_(95)
+var max = Math.max
+var min = Math.min
+var floor = Math.floor
+var SUBSTITUTION_SYMBOLS = /\$([$&`']|\d\d?|<[^>]*>)/g
+var SUBSTITUTION_SYMBOLS_NO_NAMED = /\$([$&`']|\d\d?)/g
 
-const maybeToString = function (it) {
+var maybeToString = function (it) {
   return it === undefined ? it : String(it)
 }
 
@@ -5098,8 +5065,8 @@ _dereq_(43)('replace', 2, function (defined, REPLACE, $replace, maybeCallNative)
     // `String.prototype.replace` method
     // https://tc39.github.io/ecma262/#sec-string.prototype.replace
     function replace(searchValue, replaceValue) {
-      const O = defined(this)
-      const fn = searchValue == undefined ? undefined : searchValue[REPLACE]
+      var O = defined(this)
+      var fn = searchValue == undefined ? undefined : searchValue[REPLACE]
       return fn !== undefined
         ? fn.call(searchValue, O, replaceValue)
         : $replace.call(String(O), searchValue, replaceValue)
@@ -5107,43 +5074,43 @@ _dereq_(43)('replace', 2, function (defined, REPLACE, $replace, maybeCallNative)
     // `RegExp.prototype[@@replace]` method
     // https://tc39.github.io/ecma262/#sec-regexp.prototype-@@replace
     function (regexp, replaceValue) {
-      const res = maybeCallNative($replace, regexp, this, replaceValue)
+      var res = maybeCallNative($replace, regexp, this, replaceValue)
       if (res.done) return res.value
 
-      const rx = anObject(regexp)
-      const S = String(this)
-      const functionalReplace = typeof replaceValue === 'function'
+      var rx = anObject(regexp)
+      var S = String(this)
+      var functionalReplace = typeof replaceValue === 'function'
       if (!functionalReplace) replaceValue = String(replaceValue)
-      const global = rx.global
+      var global = rx.global
       if (global) {
         var fullUnicode = rx.unicode
         rx.lastIndex = 0
       }
-      const results = []
+      var results = []
       while (true) {
         var result = regExpExec(rx, S)
         if (result === null) break
         results.push(result)
         if (!global) break
-        const matchStr = String(result[0])
+        var matchStr = String(result[0])
         if (matchStr === '') rx.lastIndex = advanceStringIndex(S, toLength(rx.lastIndex), fullUnicode)
       }
-      let accumulatedResult = ''
-      let nextSourcePosition = 0
-      for (let i = 0; i < results.length; i++) {
+      var accumulatedResult = ''
+      var nextSourcePosition = 0
+      for (var i = 0; i < results.length; i++) {
         result = results[i]
-        const matched = String(result[0])
-        const position = max(min(toInteger(result.index), S.length), 0)
-        const captures = []
+        var matched = String(result[0])
+        var position = max(min(toInteger(result.index), S.length), 0)
+        var captures = []
         // NOTE: This is equivalent to
         //   captures = result.slice(1).map(maybeToString)
         // but for some reason `nativeSlice.call(result, 1, result.length)` (called in
         // the slice polyfill when slicing native arrays) "doesn't work" in safari 9 and
         // causes a crash (https://pastebin.com/N21QzeQA) when trying to debug it.
-        for (let j = 1; j < result.length; j++) captures.push(maybeToString(result[j]))
-        const namedCaptures = result.groups
+        for (var j = 1; j < result.length; j++) captures.push(maybeToString(result[j]))
+        var namedCaptures = result.groups
         if (functionalReplace) {
-          const replacerArgs = [matched].concat(captures, position, S)
+          var replacerArgs = [matched].concat(captures, position, S)
           if (namedCaptures !== undefined) replacerArgs.push(namedCaptures)
           var replacement = String(replaceValue.apply(undefined, replacerArgs))
         } else {
@@ -5160,15 +5127,15 @@ _dereq_(43)('replace', 2, function (defined, REPLACE, $replace, maybeCallNative)
 
     // https://tc39.github.io/ecma262/#sec-getsubstitution
   function getSubstitution(matched, str, position, captures, namedCaptures, replacement) {
-    const tailPos = position + matched.length
-    const m = captures.length
-    let symbols = SUBSTITUTION_SYMBOLS_NO_NAMED
+    var tailPos = position + matched.length
+    var m = captures.length
+    var symbols = SUBSTITUTION_SYMBOLS_NO_NAMED
     if (namedCaptures !== undefined) {
       namedCaptures = toObject(namedCaptures)
       symbols = SUBSTITUTION_SYMBOLS
     }
     return $replace.call(replacement, symbols, function (match, ch) {
-      let capture
+      var capture
       switch (ch.charAt(0)) {
         case '$': return '$'
         case '&': return matched
@@ -5181,7 +5148,7 @@ _dereq_(43)('replace', 2, function (defined, REPLACE, $replace, maybeCallNative)
           var n = +ch
           if (n === 0) return ch
           if (n > m) {
-            const f = floor(n / 10)
+            var f = floor(n / 10)
             if (f === 0) return ch
             if (f <= m) return captures[f - 1] === undefined ? ch.charAt(1) : captures[f - 1] + ch.charAt(1)
             return ch
@@ -5192,13 +5159,13 @@ _dereq_(43)('replace', 2, function (defined, REPLACE, $replace, maybeCallNative)
     })
   }
 })
-}, { 115: 115, 117: 117, 118: 118, 14: 14, 16: 16, 43: 43, 95: 95 }],
+}, { '115': 115, '117': 117, '118': 118, '14': 14, '16': 16, '43': 43, '95': 95 }],
 228: [function(_dereq_, module, exports) {
 'use strict'
 
-const anObject = _dereq_(16)
-const sameValue = _dereq_(97)
-const regExpExec = _dereq_(95)
+var anObject = _dereq_(16)
+var sameValue = _dereq_(97)
+var regExpExec = _dereq_(95)
 
 // @@search logic
 _dereq_(43)('search', 1, function (defined, SEARCH, $search, maybeCallNative) {
@@ -5206,48 +5173,48 @@ _dereq_(43)('search', 1, function (defined, SEARCH, $search, maybeCallNative) {
     // `String.prototype.search` method
     // https://tc39.github.io/ecma262/#sec-string.prototype.search
     function search(regexp) {
-      const O = defined(this)
-      const fn = regexp == undefined ? undefined : regexp[SEARCH]
+      var O = defined(this)
+      var fn = regexp == undefined ? undefined : regexp[SEARCH]
       return fn !== undefined ? fn.call(regexp, O) : new RegExp(regexp)[SEARCH](String(O))
     },
     // `RegExp.prototype[@@search]` method
     // https://tc39.github.io/ecma262/#sec-regexp.prototype-@@search
     function (regexp) {
-      const res = maybeCallNative($search, regexp, this)
+      var res = maybeCallNative($search, regexp, this)
       if (res.done) return res.value
-      const rx = anObject(regexp)
-      const S = String(this)
-      const previousLastIndex = rx.lastIndex
+      var rx = anObject(regexp)
+      var S = String(this)
+      var previousLastIndex = rx.lastIndex
       if (!sameValue(previousLastIndex, 0)) rx.lastIndex = 0
-      const result = regExpExec(rx, S)
+      var result = regExpExec(rx, S)
       if (!sameValue(rx.lastIndex, previousLastIndex)) rx.lastIndex = previousLastIndex
       return result === null ? -1 : result.index
     }
   ]
 })
-}, { 16: 16, 43: 43, 95: 95, 97: 97 }],
+}, { '16': 16, '43': 43, '95': 95, '97': 97 }],
 229: [function(_dereq_, module, exports) {
 'use strict'
 
-const isRegExp = _dereq_(58)
-const anObject = _dereq_(16)
-const speciesConstructor = _dereq_(103)
-const advanceStringIndex = _dereq_(14)
-const toLength = _dereq_(117)
-const callRegExpExec = _dereq_(95)
-const regexpExec = _dereq_(96)
-const $min = Math.min
-const $push = [].push
-const $SPLIT = 'split'
-const LENGTH = 'length'
-const LAST_INDEX = 'lastIndex'
+var isRegExp = _dereq_(58)
+var anObject = _dereq_(16)
+var speciesConstructor = _dereq_(103)
+var advanceStringIndex = _dereq_(14)
+var toLength = _dereq_(117)
+var callRegExpExec = _dereq_(95)
+var regexpExec = _dereq_(96)
+var $min = Math.min
+var $push = [].push
+var $SPLIT = 'split'
+var LENGTH = 'length'
+var LAST_INDEX = 'lastIndex'
 
 // eslint-disable-next-line no-empty
-const SUPPORTS_Y = !!(function () { try { return new RegExp('x', 'y') } catch (e) {} })()
+var SUPPORTS_Y = !!(function () { try { return new RegExp('x', 'y') } catch (e) {} })()
 
 // @@split logic
 _dereq_(43)('split', 2, function (defined, SPLIT, $split, maybeCallNative) {
-  let internalSplit
+  var internalSplit
   if (
     'abbc'[$SPLIT](/(b)*/)[1] == 'c' ||
     'test'[$SPLIT](/(?:)/, -1)[LENGTH] != 4 ||
@@ -5258,20 +5225,20 @@ _dereq_(43)('split', 2, function (defined, SPLIT, $split, maybeCallNative) {
   ) {
     // based on es5-shim implementation, need to rework it
     internalSplit = function (separator, limit) {
-      const string = String(this)
+      var string = String(this)
       if (separator === undefined && limit === 0) return []
       // If `separator` is not a regex, use native split
       if (!isRegExp(separator)) return $split.call(string, separator, limit)
-      const output = []
-      const flags = (separator.ignoreCase ? 'i' : '') +
+      var output = []
+      var flags = (separator.ignoreCase ? 'i' : '') +
                   (separator.multiline ? 'm' : '') +
                   (separator.unicode ? 'u' : '') +
                   (separator.sticky ? 'y' : '')
-      let lastLastIndex = 0
-      const splitLimit = limit === undefined ? 4294967295 : limit >>> 0
+      var lastLastIndex = 0
+      var splitLimit = limit === undefined ? 4294967295 : limit >>> 0
       // Make `global` and avoid `lastIndex` issues by working with a copy
-      const separatorCopy = new RegExp(separator.source, flags + 'g')
-      let match, lastIndex, lastLength
+      var separatorCopy = new RegExp(separator.source, flags + 'g')
+      var match, lastIndex, lastLength
       while (match = regexpExec.call(separatorCopy, string)) {
         lastIndex = separatorCopy[LAST_INDEX]
         if (lastIndex > lastLastIndex) {
@@ -5301,8 +5268,8 @@ _dereq_(43)('split', 2, function (defined, SPLIT, $split, maybeCallNative) {
     // `String.prototype.split` method
     // https://tc39.github.io/ecma262/#sec-string.prototype.split
     function split(separator, limit) {
-      const O = defined(this)
-      const splitter = separator == undefined ? undefined : separator[SPLIT]
+      var O = defined(this)
+      var splitter = separator == undefined ? undefined : separator[SPLIT]
       return splitter !== undefined
         ? splitter.call(separator, O, limit)
         : internalSplit.call(String(O), separator, limit)
@@ -5313,31 +5280,31 @@ _dereq_(43)('split', 2, function (defined, SPLIT, $split, maybeCallNative) {
     // NOTE: This cannot be properly polyfilled in engines that don't support
     // the 'y' flag.
     function (regexp, limit) {
-      const res = maybeCallNative(internalSplit, regexp, this, limit, internalSplit !== $split)
+      var res = maybeCallNative(internalSplit, regexp, this, limit, internalSplit !== $split)
       if (res.done) return res.value
 
-      const rx = anObject(regexp)
-      const S = String(this)
-      const C = speciesConstructor(rx, RegExp)
+      var rx = anObject(regexp)
+      var S = String(this)
+      var C = speciesConstructor(rx, RegExp)
 
-      const unicodeMatching = rx.unicode
-      const flags = (rx.ignoreCase ? 'i' : '') +
+      var unicodeMatching = rx.unicode
+      var flags = (rx.ignoreCase ? 'i' : '') +
                     (rx.multiline ? 'm' : '') +
                     (rx.unicode ? 'u' : '') +
                     (SUPPORTS_Y ? 'y' : 'g')
 
       // ^(? + rx + ) is needed, in combination with some S slicing, to
       // simulate the 'y' flag.
-      const splitter = new C(SUPPORTS_Y ? rx : '^(?:' + rx.source + ')', flags)
-      const lim = limit === undefined ? 0xffffffff : limit >>> 0
+      var splitter = new C(SUPPORTS_Y ? rx : '^(?:' + rx.source + ')', flags)
+      var lim = limit === undefined ? 0xffffffff : limit >>> 0
       if (lim === 0) return []
       if (S.length === 0) return callRegExpExec(splitter, S) === null ? [S] : []
-      let p = 0
-      let q = 0
-      const A = []
+      var p = 0
+      var q = 0
+      var A = []
       while (q < S.length) {
         splitter.lastIndex = SUPPORTS_Y ? q : 0
-        const z = callRegExpExec(splitter, SUPPORTS_Y ? S : S.slice(q))
+        var z = callRegExpExec(splitter, SUPPORTS_Y ? S : S.slice(q))
         var e
         if (
           z === null ||
@@ -5347,7 +5314,7 @@ _dereq_(43)('split', 2, function (defined, SPLIT, $split, maybeCallNative) {
         } else {
           A.push(S.slice(p, q))
           if (A.length === lim) return A
-          for (let i = 1; i <= z.length - 1; i++) {
+          for (var i = 1; i <= z.length - 1; i++) {
             A.push(z[i])
             if (A.length === lim) return A
           }
@@ -5359,24 +5326,24 @@ _dereq_(43)('split', 2, function (defined, SPLIT, $split, maybeCallNative) {
     }
   ]
 })
-}, { 103: 103, 117: 117, 14: 14, 16: 16, 43: 43, 58: 58, 95: 95, 96: 96 }],
+}, { '103': 103, '117': 117, '14': 14, '16': 16, '43': 43, '58': 58, '95': 95, '96': 96 }],
 230: [function(_dereq_, module, exports) {
 'use strict'
 _dereq_(225)
-const anObject = _dereq_(16)
-const $flags = _dereq_(44)
-const DESCRIPTORS = _dereq_(36)
-const TO_STRING = 'toString'
-const $toString = /./[TO_STRING]
+var anObject = _dereq_(16)
+var $flags = _dereq_(44)
+var DESCRIPTORS = _dereq_(36)
+var TO_STRING = 'toString'
+var $toString = /./[TO_STRING]
 
-const define = function (fn) {
+var define = function (fn) {
   _dereq_(94)(RegExp.prototype, TO_STRING, fn, true)
 }
 
 // 21.2.5.14 RegExp.prototype.toString()
 if (_dereq_(42)(function () { return $toString.call({ source: 'a', flags: 'b' }) != '/a/b' })) {
   define(function toString() {
-    const R = anObject(this)
+    var R = anObject(this)
     return '/'.concat(R.source, '/',
       'flags' in R ? R.flags : !DESCRIPTORS && R instanceof RegExp ? $flags.call(R) : undefined)
   })
@@ -5386,12 +5353,12 @@ if (_dereq_(42)(function () { return $toString.call({ source: 'a', flags: 'b' })
     return $toString.call(this)
   })
 }
-}, { 16: 16, 225: 225, 36: 36, 42: 42, 44: 44, 94: 94 }],
+}, { '16': 16, '225': 225, '36': 36, '42': 42, '44': 44, '94': 94 }],
 231: [function(_dereq_, module, exports) {
 'use strict'
-const strong = _dereq_(27)
-const validate = _dereq_(125)
-const SET = 'Set'
+var strong = _dereq_(27)
+var validate = _dereq_(125)
+var SET = 'Set'
 
 // 23.2 Set Objects
 module.exports = _dereq_(29)(SET, function (get) {
@@ -5402,7 +5369,7 @@ module.exports = _dereq_(29)(SET, function (get) {
     return strong.def(validate(this, SET), value = value === 0 ? 0 : value, value)
   }
 }, strong)
-}, { 125: 125, 27: 27, 29: 29 }],
+}, { '125': 125, '27': 27, '29': 29 }],
 232: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.2 String.prototype.anchor(name)
@@ -5411,7 +5378,7 @@ _dereq_(107)('anchor', function (createHTML) {
     return createHTML(this, 'a', 'name', name)
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 233: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.3 String.prototype.big()
@@ -5420,7 +5387,7 @@ _dereq_(107)('big', function (createHTML) {
     return createHTML(this, 'big', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 234: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.4 String.prototype.blink()
@@ -5429,7 +5396,7 @@ _dereq_(107)('blink', function (createHTML) {
     return createHTML(this, 'blink', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 235: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.5 String.prototype.bold()
@@ -5438,40 +5405,40 @@ _dereq_(107)('bold', function (createHTML) {
     return createHTML(this, 'b', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 236: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $at = _dereq_(105)(false)
+var $export = _dereq_(40)
+var $at = _dereq_(105)(false)
 $export($export.P, 'String', {
   // 21.1.3.3 String.prototype.codePointAt(pos)
   codePointAt: function codePointAt(pos) {
     return $at(this, pos)
   }
 })
-}, { 105: 105, 40: 40 }],
+}, { '105': 105, '40': 40 }],
 237: [function(_dereq_, module, exports) {
 // 21.1.3.6 String.prototype.endsWith(searchString [, endPosition])
 'use strict'
-const $export = _dereq_(40)
-const toLength = _dereq_(117)
-const context = _dereq_(106)
-const ENDS_WITH = 'endsWith'
-const $endsWith = ''[ENDS_WITH]
+var $export = _dereq_(40)
+var toLength = _dereq_(117)
+var context = _dereq_(106)
+var ENDS_WITH = 'endsWith'
+var $endsWith = ''[ENDS_WITH]
 
 $export($export.P + $export.F * _dereq_(41)(ENDS_WITH), 'String', {
   endsWith: function endsWith(searchString /* , endPosition = @length */) {
-    const that = context(this, searchString, ENDS_WITH)
-    const endPosition = arguments.length > 1 ? arguments[1] : undefined
-    const len = toLength(that.length)
-    const end = endPosition === undefined ? len : Math.min(toLength(endPosition), len)
-    const search = String(searchString)
+    var that = context(this, searchString, ENDS_WITH)
+    var endPosition = arguments.length > 1 ? arguments[1] : undefined
+    var len = toLength(that.length)
+    var end = endPosition === undefined ? len : Math.min(toLength(endPosition), len)
+    var search = String(searchString)
     return $endsWith
       ? $endsWith.call(that, search, end)
       : that.slice(end - search.length, end) === search
   }
 })
-}, { 106: 106, 117: 117, 40: 40, 41: 41 }],
+}, { '106': 106, '117': 117, '40': 40, '41': 41 }],
 238: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.6 String.prototype.fixed()
@@ -5480,7 +5447,7 @@ _dereq_(107)('fixed', function (createHTML) {
     return createHTML(this, 'tt', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 239: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.7 String.prototype.fontcolor(color)
@@ -5489,7 +5456,7 @@ _dereq_(107)('fontcolor', function (createHTML) {
     return createHTML(this, 'font', 'color', color)
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 240: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.8 String.prototype.fontsize(size)
@@ -5498,21 +5465,21 @@ _dereq_(107)('fontsize', function (createHTML) {
     return createHTML(this, 'font', 'size', size)
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 241: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const toAbsoluteIndex = _dereq_(113)
-const fromCharCode = String.fromCharCode
-const $fromCodePoint = String.fromCodePoint
+var $export = _dereq_(40)
+var toAbsoluteIndex = _dereq_(113)
+var fromCharCode = String.fromCharCode
+var $fromCodePoint = String.fromCodePoint
 
 // length should be 1, old FF problem
 $export($export.S + $export.F * (!!$fromCodePoint && $fromCodePoint.length != 1), 'String', {
   // 21.1.2.2 String.fromCodePoint(...codePoints)
   fromCodePoint: function fromCodePoint(x) { // eslint-disable-line no-unused-vars
-    const res = []
-    const aLen = arguments.length
-    let i = 0
-    let code
+    var res = []
+    var aLen = arguments.length
+    var i = 0
+    var code
     while (aLen > i) {
       code = +arguments[i++]
       if (toAbsoluteIndex(code, 0x10ffff) !== code) throw RangeError(code + ' is not a valid code point')
@@ -5523,13 +5490,13 @@ $export($export.S + $export.F * (!!$fromCodePoint && $fromCodePoint.length != 1)
     } return res.join('')
   }
 })
-}, { 113: 113, 40: 40 }],
+}, { '113': 113, '40': 40 }],
 242: [function(_dereq_, module, exports) {
 // 21.1.3.7 String.prototype.includes(searchString, position = 0)
 'use strict'
-const $export = _dereq_(40)
-const context = _dereq_(106)
-const INCLUDES = 'includes'
+var $export = _dereq_(40)
+var context = _dereq_(106)
+var INCLUDES = 'includes'
 
 $export($export.P + $export.F * _dereq_(41)(INCLUDES), 'String', {
   includes: function includes(searchString /* , position = 0 */) {
@@ -5537,7 +5504,7 @@ $export($export.P + $export.F * _dereq_(41)(INCLUDES), 'String', {
       .indexOf(searchString, arguments.length > 1 ? arguments[1] : undefined)
   }
 })
-}, { 106: 106, 40: 40, 41: 41 }],
+}, { '106': 106, '40': 40, '41': 41 }],
 243: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.9 String.prototype.italics()
@@ -5546,10 +5513,10 @@ _dereq_(107)('italics', function (createHTML) {
     return createHTML(this, 'i', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 244: [function(_dereq_, module, exports) {
 'use strict'
-const $at = _dereq_(105)(true)
+var $at = _dereq_(105)(true)
 
 // 21.1.3.27 String.prototype[@@iterator]()
 _dereq_(61)(String, 'String', function (iterated) {
@@ -5557,15 +5524,15 @@ _dereq_(61)(String, 'String', function (iterated) {
   this._i = 0 // next index
 // 21.1.5.2.1 %StringIteratorPrototype%.next()
 }, function () {
-  const O = this._t
-  const index = this._i
-  let point
+  var O = this._t
+  var index = this._i
+  var point
   if (index >= O.length) return { value: undefined, done: true }
   point = $at(O, index)
   this._i += point.length
   return { value: point, done: false }
 })
-}, { 105: 105, 61: 61 }],
+}, { '105': 105, '61': 61 }],
 245: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.10 String.prototype.link(url)
@@ -5574,35 +5541,35 @@ _dereq_(107)('link', function (createHTML) {
     return createHTML(this, 'a', 'href', url)
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 246: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const toIObject = _dereq_(116)
-const toLength = _dereq_(117)
+var $export = _dereq_(40)
+var toIObject = _dereq_(116)
+var toLength = _dereq_(117)
 
 $export($export.S, 'String', {
   // 21.1.2.4 String.raw(callSite, ...substitutions)
   raw: function raw(callSite) {
-    const tpl = toIObject(callSite.raw)
-    const len = toLength(tpl.length)
-    const aLen = arguments.length
-    const res = []
-    let i = 0
+    var tpl = toIObject(callSite.raw)
+    var len = toLength(tpl.length)
+    var aLen = arguments.length
+    var res = []
+    var i = 0
     while (len > i) {
       res.push(String(tpl[i++]))
       if (i < aLen) res.push(String(arguments[i]))
     } return res.join('')
   }
 })
-}, { 116: 116, 117: 117, 40: 40 }],
+}, { '116': 116, '117': 117, '40': 40 }],
 247: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 
 $export($export.P, 'String', {
   // 21.1.3.13 String.prototype.repeat(count)
   repeat: _dereq_(109)
 })
-}, { 109: 109, 40: 40 }],
+}, { '109': 109, '40': 40 }],
 248: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.11 String.prototype.small()
@@ -5611,27 +5578,27 @@ _dereq_(107)('small', function (createHTML) {
     return createHTML(this, 'small', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 249: [function(_dereq_, module, exports) {
 // 21.1.3.18 String.prototype.startsWith(searchString [, position ])
 'use strict'
-const $export = _dereq_(40)
-const toLength = _dereq_(117)
-const context = _dereq_(106)
-const STARTS_WITH = 'startsWith'
-const $startsWith = ''[STARTS_WITH]
+var $export = _dereq_(40)
+var toLength = _dereq_(117)
+var context = _dereq_(106)
+var STARTS_WITH = 'startsWith'
+var $startsWith = ''[STARTS_WITH]
 
 $export($export.P + $export.F * _dereq_(41)(STARTS_WITH), 'String', {
   startsWith: function startsWith(searchString /* , position = 0 */) {
-    const that = context(this, searchString, STARTS_WITH)
-    const index = toLength(Math.min(arguments.length > 1 ? arguments[1] : undefined, that.length))
-    const search = String(searchString)
+    var that = context(this, searchString, STARTS_WITH)
+    var index = toLength(Math.min(arguments.length > 1 ? arguments[1] : undefined, that.length))
+    var search = String(searchString)
     return $startsWith
       ? $startsWith.call(that, search, index)
       : that.slice(index, index + search.length) === search
   }
 })
-}, { 106: 106, 117: 117, 40: 40, 41: 41 }],
+}, { '106': 106, '117': 117, '40': 40, '41': 41 }],
 250: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.12 String.prototype.strike()
@@ -5640,7 +5607,7 @@ _dereq_(107)('strike', function (createHTML) {
     return createHTML(this, 'strike', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 251: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.13 String.prototype.sub()
@@ -5649,7 +5616,7 @@ _dereq_(107)('sub', function (createHTML) {
     return createHTML(this, 'sub', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 252: [function(_dereq_, module, exports) {
 'use strict'
 // B.2.3.14 String.prototype.sup()
@@ -5658,7 +5625,7 @@ _dereq_(107)('sup', function (createHTML) {
     return createHTML(this, 'sup', '', '')
   }
 })
-}, { 107: 107 }],
+}, { '107': 107 }],
 253: [function(_dereq_, module, exports) {
 'use strict'
 // 21.1.3.25 String.prototype.trim()
@@ -5667,83 +5634,79 @@ _dereq_(110)('trim', function ($trim) {
     return $trim(this, 3)
   }
 })
-}, { 110: 110 }],
+}, { '110': 110 }],
 254: [function(_dereq_, module, exports) {
 'use strict'
 // ECMAScript 6 symbols shim
-const global = _dereq_(46)
-const has = _dereq_(47)
-const DESCRIPTORS = _dereq_(36)
-const $export = _dereq_(40)
-const redefine = _dereq_(94)
-const META = _dereq_(70).KEY
-const $fails = _dereq_(42)
-const shared = _dereq_(102)
-const setToStringTag = _dereq_(100)
-const uid = _dereq_(123)
-const wks = _dereq_(128)
-const wksExt = _dereq_(127)
-const wksDefine = _dereq_(126)
-const enumKeys = _dereq_(39)
-const isArray = _dereq_(55)
-const anObject = _dereq_(16)
-const isObject = _dereq_(57)
-const toIObject = _dereq_(116)
-const toPrimitive = _dereq_(119)
-const createDesc = _dereq_(92)
-const _create = _dereq_(74)
-const gOPNExt = _dereq_(78)
-const $GOPD = _dereq_(77)
-const $DP = _dereq_(75)
-const $keys = _dereq_(83)
-const gOPD = $GOPD.f
-const dP = $DP.f
-const gOPN = gOPNExt.f
-let $Symbol = global.Symbol
-const $JSON = global.JSON
-const _stringify = $JSON && $JSON.stringify
-const PROTOTYPE = 'prototype'
-const HIDDEN = wks('_hidden')
-const TO_PRIMITIVE = wks('toPrimitive')
-const isEnum = {}.propertyIsEnumerable
-const SymbolRegistry = shared('symbol-registry')
-const AllSymbols = shared('symbols')
-const OPSymbols = shared('op-symbols')
-const ObjectProto = Object[PROTOTYPE]
-const USE_NATIVE = typeof $Symbol === 'function'
-const QObject = global.QObject
+var global = _dereq_(46)
+var has = _dereq_(47)
+var DESCRIPTORS = _dereq_(36)
+var $export = _dereq_(40)
+var redefine = _dereq_(94)
+var META = _dereq_(70).KEY
+var $fails = _dereq_(42)
+var shared = _dereq_(102)
+var setToStringTag = _dereq_(100)
+var uid = _dereq_(123)
+var wks = _dereq_(128)
+var wksExt = _dereq_(127)
+var wksDefine = _dereq_(126)
+var enumKeys = _dereq_(39)
+var isArray = _dereq_(55)
+var anObject = _dereq_(16)
+var isObject = _dereq_(57)
+var toIObject = _dereq_(116)
+var toPrimitive = _dereq_(119)
+var createDesc = _dereq_(92)
+var _create = _dereq_(74)
+var gOPNExt = _dereq_(78)
+var $GOPD = _dereq_(77)
+var $DP = _dereq_(75)
+var $keys = _dereq_(83)
+var gOPD = $GOPD.f
+var dP = $DP.f
+var gOPN = gOPNExt.f
+var $Symbol = global.Symbol
+var $JSON = global.JSON
+var _stringify = $JSON && $JSON.stringify
+var PROTOTYPE = 'prototype'
+var HIDDEN = wks('_hidden')
+var TO_PRIMITIVE = wks('toPrimitive')
+var isEnum = {}.propertyIsEnumerable
+var SymbolRegistry = shared('symbol-registry')
+var AllSymbols = shared('symbols')
+var OPSymbols = shared('op-symbols')
+var ObjectProto = Object[PROTOTYPE]
+var USE_NATIVE = typeof $Symbol === 'function'
+var QObject = global.QObject
 // Don't use setters in Qt Script, https://github.com/zloirock/core-js/issues/173
-let setter = !QObject || !QObject[PROTOTYPE] || !QObject[PROTOTYPE].findChild
+var setter = !QObject || !QObject[PROTOTYPE] || !QObject[PROTOTYPE].findChild
 
 // fallback for old Android, https://code.google.com/p/v8/issues/detail?id=687
-const setSymbolDesc = DESCRIPTORS && $fails(function () {
+var setSymbolDesc = DESCRIPTORS && $fails(function () {
   return _create(dP({}, 'a', {
     get: function () { return dP(this, 'a', { value: 7 }).a }
   })).a != 7
-})
-? function (it, key, D) {
-  const protoDesc = gOPD(ObjectProto, key)
+}) ? function (it, key, D) {
+  var protoDesc = gOPD(ObjectProto, key)
   if (protoDesc) delete ObjectProto[key]
   dP(it, key, D)
   if (protoDesc && it !== ObjectProto) dP(ObjectProto, key, protoDesc)
-}
-: dP
+} : dP
 
-const wrap = function (tag) {
-  const sym = AllSymbols[tag] = _create($Symbol[PROTOTYPE])
+var wrap = function (tag) {
+  var sym = AllSymbols[tag] = _create($Symbol[PROTOTYPE])
   sym._k = tag
   return sym
 }
 
-const isSymbol = USE_NATIVE && typeof $Symbol.iterator === 'symbol'
-? function (it) {
+var isSymbol = USE_NATIVE && typeof $Symbol.iterator === 'symbol' ? function (it) {
   return typeof it === 'symbol'
-}
-: function (it) {
+} : function (it) {
   return it instanceof $Symbol
 }
 
-const $defineProperty = function defineProperty(it, key, D) {
+var $defineProperty = function defineProperty(it, key, D) {
   if (it === ObjectProto) $defineProperty(OPSymbols, key, D)
   anObject(it)
   key = toPrimitive(key, true)
@@ -5758,46 +5721,46 @@ const $defineProperty = function defineProperty(it, key, D) {
     } return setSymbolDesc(it, key, D)
   } return dP(it, key, D)
 }
-const $defineProperties = function defineProperties(it, P) {
+var $defineProperties = function defineProperties(it, P) {
   anObject(it)
-  const keys = enumKeys(P = toIObject(P))
-  let i = 0
-  const l = keys.length
-  let key
+  var keys = enumKeys(P = toIObject(P))
+  var i = 0
+  var l = keys.length
+  var key
   while (l > i) $defineProperty(it, key = keys[i++], P[key])
   return it
 }
-const $create = function create(it, P) {
+var $create = function create(it, P) {
   return P === undefined ? _create(it) : $defineProperties(_create(it), P)
 }
-const $propertyIsEnumerable = function propertyIsEnumerable(key) {
-  const E = isEnum.call(this, key = toPrimitive(key, true))
+var $propertyIsEnumerable = function propertyIsEnumerable(key) {
+  var E = isEnum.call(this, key = toPrimitive(key, true))
   if (this === ObjectProto && has(AllSymbols, key) && !has(OPSymbols, key)) return false
   return E || !has(this, key) || !has(AllSymbols, key) || has(this, HIDDEN) && this[HIDDEN][key] ? E : true
 }
-const $getOwnPropertyDescriptor = function getOwnPropertyDescriptor(it, key) {
+var $getOwnPropertyDescriptor = function getOwnPropertyDescriptor(it, key) {
   it = toIObject(it)
   key = toPrimitive(key, true)
   if (it === ObjectProto && has(AllSymbols, key) && !has(OPSymbols, key)) return
-  const D = gOPD(it, key)
+  var D = gOPD(it, key)
   if (D && has(AllSymbols, key) && !(has(it, HIDDEN) && it[HIDDEN][key])) D.enumerable = true
   return D
 }
-const $getOwnPropertyNames = function getOwnPropertyNames(it) {
-  const names = gOPN(toIObject(it))
-  const result = []
-  let i = 0
-  let key
+var $getOwnPropertyNames = function getOwnPropertyNames(it) {
+  var names = gOPN(toIObject(it))
+  var result = []
+  var i = 0
+  var key
   while (names.length > i) {
     if (!has(AllSymbols, key = names[i++]) && key != HIDDEN && key != META) result.push(key)
   } return result
 }
-const $getOwnPropertySymbols = function getOwnPropertySymbols(it) {
-  const IS_OP = it === ObjectProto
-  const names = gOPN(IS_OP ? OPSymbols : toIObject(it))
-  const result = []
-  let i = 0
-  let key
+var $getOwnPropertySymbols = function getOwnPropertySymbols(it) {
+  var IS_OP = it === ObjectProto
+  var names = gOPN(IS_OP ? OPSymbols : toIObject(it))
+  var result = []
+  var i = 0
+  var key
   while (names.length > i) {
     if (has(AllSymbols, key = names[i++]) && (IS_OP ? has(ObjectProto, key) : true)) result.push(AllSymbols[key])
   } return result
@@ -5807,8 +5770,8 @@ const $getOwnPropertySymbols = function getOwnPropertySymbols(it) {
 if (!USE_NATIVE) {
   $Symbol = function Symbol() {
     if (this instanceof $Symbol) throw TypeError('Symbol is not a constructor!')
-    const tag = uid(arguments.length > 0 ? arguments[0] : undefined)
-    const $set = function (value) {
+    var tag = uid(arguments.length > 0 ? arguments[0] : undefined)
+    var $set = function (value) {
       if (this === ObjectProto) $set.call(OPSymbols, value)
       if (has(this, HIDDEN) && has(this[HIDDEN], tag)) this[HIDDEN][tag] = false
       setSymbolDesc(this, tag, createDesc(1, value))
@@ -5837,16 +5800,16 @@ if (!USE_NATIVE) {
 
 $export($export.G + $export.W + $export.F * !USE_NATIVE, { Symbol: $Symbol })
 
-for (let es6Symbols = (
+for (var es6Symbols = (
   // 19.4.2.2, 19.4.2.3, 19.4.2.4, 19.4.2.6, 19.4.2.8, 19.4.2.9, 19.4.2.10, 19.4.2.11, 19.4.2.12, 19.4.2.13, 19.4.2.14
   'hasInstance,isConcatSpreadable,iterator,match,replace,search,species,split,toPrimitive,toStringTag,unscopables'
 ).split(','), j = 0; es6Symbols.length > j;)wks(es6Symbols[j++])
 
-for (let wellKnownSymbols = $keys(wks.store), k = 0; wellKnownSymbols.length > k;) wksDefine(wellKnownSymbols[k++])
+for (var wellKnownSymbols = $keys(wks.store), k = 0; wellKnownSymbols.length > k;) wksDefine(wellKnownSymbols[k++])
 
 $export($export.S + $export.F * !USE_NATIVE, 'Symbol', {
   // 19.4.2.1 Symbol.for(key)
-  for: function (key) {
+  'for': function (key) {
     return has(SymbolRegistry, key += '')
       ? SymbolRegistry[key]
       : SymbolRegistry[key] = $Symbol(key)
@@ -5854,7 +5817,7 @@ $export($export.S + $export.F * !USE_NATIVE, 'Symbol', {
   // 19.4.2.5 Symbol.keyFor(sym)
   keyFor: function keyFor(sym) {
     if (!isSymbol(sym)) throw TypeError(sym + ' is not a symbol!')
-    for (const key in SymbolRegistry) if (SymbolRegistry[key] === sym) return key
+    for (var key in SymbolRegistry) if (SymbolRegistry[key] === sym) return key
   },
   useSetter: function () { setter = true },
   useSimple: function () { setter = false }
@@ -5877,16 +5840,16 @@ $export($export.S + $export.F * !USE_NATIVE, 'Object', {
 
 // 24.3.2 JSON.stringify(value [, replacer [, space]])
 $JSON && $export($export.S + $export.F * (!USE_NATIVE || $fails(function () {
-  const S = $Symbol()
+  var S = $Symbol()
   // MS Edge converts symbol values to JSON as {}
   // WebKit converts symbol values to JSON as null
   // V8 throws on boxed symbols
   return _stringify([S]) != '[null]' || _stringify({ a: S }) != '{}' || _stringify(Object(S)) != '{}'
 })), 'JSON', {
   stringify: function stringify(it) {
-    const args = [it]
-    let i = 1
-    let replacer, $replacer
+    var args = [it]
+    var i = 1
+    var replacer, $replacer
     while (arguments.length > i) args.push(arguments[i++])
     $replacer = replacer = args[1]
     if (!isObject(replacer) && it === undefined || isSymbol(it)) return // IE8 returns string on undefined
@@ -5909,24 +5872,24 @@ setToStringTag($Symbol, 'Symbol')
 setToStringTag(Math, 'Math', true)
 // 24.3.3 JSON[@@toStringTag]
 setToStringTag(global.JSON, 'JSON', true)
-}, { 100: 100, 102: 102, 116: 116, 119: 119, 123: 123, 126: 126, 127: 127, 128: 128, 16: 16, 36: 36, 39: 39, 40: 40, 42: 42, 46: 46, 47: 47, 48: 48, 55: 55, 57: 57, 65: 65, 70: 70, 74: 74, 75: 75, 77: 77, 78: 78, 79: 79, 80: 80, 83: 83, 84: 84, 92: 92, 94: 94 }],
+}, { '100': 100, '102': 102, '116': 116, '119': 119, '123': 123, '126': 126, '127': 127, '128': 128, '16': 16, '36': 36, '39': 39, '40': 40, '42': 42, '46': 46, '47': 47, '48': 48, '55': 55, '57': 57, '65': 65, '70': 70, '74': 74, '75': 75, '77': 77, '78': 78, '79': 79, '80': 80, '83': 83, '84': 84, '92': 92, '94': 94 }],
 255: [function(_dereq_, module, exports) {
 'use strict'
-const $export = _dereq_(40)
-const $typed = _dereq_(122)
-const buffer = _dereq_(121)
-const anObject = _dereq_(16)
-const toAbsoluteIndex = _dereq_(113)
-const toLength = _dereq_(117)
-const isObject = _dereq_(57)
-const ArrayBuffer = _dereq_(46).ArrayBuffer
-const speciesConstructor = _dereq_(103)
-const $ArrayBuffer = buffer.ArrayBuffer
-const $DataView = buffer.DataView
-const $isView = $typed.ABV && ArrayBuffer.isView
-const $slice = $ArrayBuffer.prototype.slice
-const VIEW = $typed.VIEW
-const ARRAY_BUFFER = 'ArrayBuffer'
+var $export = _dereq_(40)
+var $typed = _dereq_(122)
+var buffer = _dereq_(121)
+var anObject = _dereq_(16)
+var toAbsoluteIndex = _dereq_(113)
+var toLength = _dereq_(117)
+var isObject = _dereq_(57)
+var ArrayBuffer = _dereq_(46).ArrayBuffer
+var speciesConstructor = _dereq_(103)
+var $ArrayBuffer = buffer.ArrayBuffer
+var $DataView = buffer.DataView
+var $isView = $typed.ABV && ArrayBuffer.isView
+var $slice = $ArrayBuffer.prototype.slice
+var VIEW = $typed.VIEW
+var ARRAY_BUFFER = 'ArrayBuffer'
 
 $export($export.G + $export.W + $export.F * (ArrayBuffer !== $ArrayBuffer), { ArrayBuffer: $ArrayBuffer })
 
@@ -5943,13 +5906,13 @@ $export($export.P + $export.U + $export.F * _dereq_(42)(function () {
   // 24.1.4.3 ArrayBuffer.prototype.slice(start, end)
   slice: function slice(start, end) {
     if ($slice !== undefined && end === undefined) return $slice.call(anObject(this), start) // FF fix
-    const len = anObject(this).byteLength
-    let first = toAbsoluteIndex(start, len)
-    const fin = toAbsoluteIndex(end === undefined ? len : end, len)
-    const result = new (speciesConstructor(this, $ArrayBuffer))(toLength(fin - first))
-    const viewS = new $DataView(this)
-    const viewT = new $DataView(result)
-    let index = 0
+    var len = anObject(this).byteLength
+    var first = toAbsoluteIndex(start, len)
+    var fin = toAbsoluteIndex(end === undefined ? len : end, len)
+    var result = new (speciesConstructor(this, $ArrayBuffer))(toLength(fin - first))
+    var viewS = new $DataView(this)
+    var viewT = new $DataView(result)
+    var index = 0
     while (first < fin) {
       viewT.setUint8(index++, viewS.getUint8(first++))
     } return result
@@ -5957,104 +5920,104 @@ $export($export.P + $export.U + $export.F * _dereq_(42)(function () {
 })
 
 _dereq_(99)(ARRAY_BUFFER)
-}, { 103: 103, 113: 113, 117: 117, 121: 121, 122: 122, 16: 16, 40: 40, 42: 42, 46: 46, 57: 57, 99: 99 }],
+}, { '103': 103, '113': 113, '117': 117, '121': 121, '122': 122, '16': 16, '40': 40, '42': 42, '46': 46, '57': 57, '99': 99 }],
 256: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
+var $export = _dereq_(40)
 $export($export.G + $export.W + $export.F * !_dereq_(122).ABV, {
   DataView: _dereq_(121).DataView
 })
-}, { 121: 121, 122: 122, 40: 40 }],
+}, { '121': 121, '122': 122, '40': 40 }],
 257: [function(_dereq_, module, exports) {
 _dereq_(120)('Float32', 4, function (init) {
   return function Float32Array(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 })
-}, { 120: 120 }],
+}, { '120': 120 }],
 258: [function(_dereq_, module, exports) {
 _dereq_(120)('Float64', 8, function (init) {
   return function Float64Array(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 })
-}, { 120: 120 }],
+}, { '120': 120 }],
 259: [function(_dereq_, module, exports) {
 _dereq_(120)('Int16', 2, function (init) {
   return function Int16Array(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 })
-}, { 120: 120 }],
+}, { '120': 120 }],
 260: [function(_dereq_, module, exports) {
 _dereq_(120)('Int32', 4, function (init) {
   return function Int32Array(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 })
-}, { 120: 120 }],
+}, { '120': 120 }],
 261: [function(_dereq_, module, exports) {
 _dereq_(120)('Int8', 1, function (init) {
   return function Int8Array(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 })
-}, { 120: 120 }],
+}, { '120': 120 }],
 262: [function(_dereq_, module, exports) {
 _dereq_(120)('Uint16', 2, function (init) {
   return function Uint16Array(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 })
-}, { 120: 120 }],
+}, { '120': 120 }],
 263: [function(_dereq_, module, exports) {
 _dereq_(120)('Uint32', 4, function (init) {
   return function Uint32Array(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 })
-}, { 120: 120 }],
+}, { '120': 120 }],
 264: [function(_dereq_, module, exports) {
 _dereq_(120)('Uint8', 1, function (init) {
   return function Uint8Array(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 })
-}, { 120: 120 }],
+}, { '120': 120 }],
 265: [function(_dereq_, module, exports) {
 _dereq_(120)('Uint8', 1, function (init) {
   return function Uint8ClampedArray(data, byteOffset, length) {
     return init(this, data, byteOffset, length)
   }
 }, true)
-}, { 120: 120 }],
+}, { '120': 120 }],
 266: [function(_dereq_, module, exports) {
 'use strict'
-const each = _dereq_(20)(0)
-const redefine = _dereq_(94)
-const meta = _dereq_(70)
-const assign = _dereq_(73)
-const weak = _dereq_(28)
-const isObject = _dereq_(57)
-const fails = _dereq_(42)
-const validate = _dereq_(125)
-const WEAK_MAP = 'WeakMap'
-const getWeak = meta.getWeak
-const isExtensible = Object.isExtensible
-const uncaughtFrozenStore = weak.ufstore
-const tmp = {}
-let InternalMap
+var each = _dereq_(20)(0)
+var redefine = _dereq_(94)
+var meta = _dereq_(70)
+var assign = _dereq_(73)
+var weak = _dereq_(28)
+var isObject = _dereq_(57)
+var fails = _dereq_(42)
+var validate = _dereq_(125)
+var WEAK_MAP = 'WeakMap'
+var getWeak = meta.getWeak
+var isExtensible = Object.isExtensible
+var uncaughtFrozenStore = weak.ufstore
+var tmp = {}
+var InternalMap
 
-const wrapper = function (get) {
+var wrapper = function (get) {
   return function WeakMap() {
     return get(this, arguments.length > 0 ? arguments[0] : undefined)
   }
 }
 
-const methods = {
+var methods = {
   // 23.3.3.3 WeakMap.prototype.get(key)
   get: function get(key) {
     if (isObject(key)) {
-      const data = getWeak(key)
+      var data = getWeak(key)
       if (data === true) return uncaughtFrozenStore(validate(this, WEAK_MAP)).get(key)
       return data ? data[this._i] : undefined
     }
@@ -6066,7 +6029,7 @@ const methods = {
 }
 
 // 23.3 WeakMap Objects
-const $WeakMap = module.exports = _dereq_(29)(WEAK_MAP, wrapper, methods, weak, true, true)
+var $WeakMap = module.exports = _dereq_(29)(WEAK_MAP, wrapper, methods, weak, true, true)
 
 // IE11 WeakMap frozen keys fix
 if (fails(function () { return new $WeakMap().set((Object.freeze || Object)(tmp), 7).get(tmp) != 7 })) {
@@ -6074,25 +6037,25 @@ if (fails(function () { return new $WeakMap().set((Object.freeze || Object)(tmp)
   assign(InternalMap.prototype, methods)
   meta.NEED = true
   each(['delete', 'has', 'get', 'set'], function (key) {
-    const proto = $WeakMap.prototype
-    const method = proto[key]
+    var proto = $WeakMap.prototype
+    var method = proto[key]
     redefine(proto, key, function (a, b) {
       // store frozen objects on internal weakmap shim
       if (isObject(a) && !isExtensible(a)) {
         if (!this._f) this._f = new InternalMap()
-        const result = this._f[key](a, b)
+        var result = this._f[key](a, b)
         return key == 'set' ? this : result
       // store all the rest on native weakmap
       } return method.call(this, a, b)
     })
   })
 }
-}, { 125: 125, 20: 20, 28: 28, 29: 29, 42: 42, 57: 57, 70: 70, 73: 73, 94: 94 }],
+}, { '125': 125, '20': 20, '28': 28, '29': 29, '42': 42, '57': 57, '70': 70, '73': 73, '94': 94 }],
 267: [function(_dereq_, module, exports) {
 'use strict'
-const weak = _dereq_(28)
-const validate = _dereq_(125)
-const WEAK_SET = 'WeakSet'
+var weak = _dereq_(28)
+var validate = _dereq_(125)
+var WEAK_SET = 'WeakSet'
 
 // 23.4 WeakSet Objects
 _dereq_(29)(WEAK_SET, function (get) {
@@ -6103,12 +6066,12 @@ _dereq_(29)(WEAK_SET, function (get) {
     return weak.def(validate(this, WEAK_SET), value, true)
   }
 }, weak, false, true)
-}, { 125: 125, 28: 28, 29: 29 }],
+}, { '125': 125, '28': 28, '29': 29 }],
 268: [function(_dereq_, module, exports) {
 'use strict'
 // https://github.com/tc39/Array.prototype.includes
-const $export = _dereq_(40)
-const $includes = _dereq_(19)(true)
+var $export = _dereq_(40)
+var $includes = _dereq_(19)(true)
 
 $export($export.P, 'Array', {
   includes: function includes(el /* , fromIndex = 0 */) {
@@ -6117,34 +6080,34 @@ $export($export.P, 'Array', {
 })
 
 _dereq_(13)('includes')
-}, { 13: 13, 19: 19, 40: 40 }],
+}, { '13': 13, '19': 19, '40': 40 }],
 269: [function(_dereq_, module, exports) {
 // https://github.com/tc39/proposal-object-values-entries
-const $export = _dereq_(40)
-const $entries = _dereq_(86)(true)
+var $export = _dereq_(40)
+var $entries = _dereq_(86)(true)
 
 $export($export.S, 'Object', {
   entries: function entries(it) {
     return $entries(it)
   }
 })
-}, { 40: 40, 86: 86 }],
+}, { '40': 40, '86': 86 }],
 270: [function(_dereq_, module, exports) {
 // https://github.com/tc39/proposal-object-getownpropertydescriptors
-const $export = _dereq_(40)
-const ownKeys = _dereq_(87)
-const toIObject = _dereq_(116)
-const gOPD = _dereq_(77)
-const createProperty = _dereq_(31)
+var $export = _dereq_(40)
+var ownKeys = _dereq_(87)
+var toIObject = _dereq_(116)
+var gOPD = _dereq_(77)
+var createProperty = _dereq_(31)
 
 $export($export.S, 'Object', {
   getOwnPropertyDescriptors: function getOwnPropertyDescriptors(object) {
-    const O = toIObject(object)
-    const getDesc = gOPD.f
-    const keys = ownKeys(O)
-    const result = {}
-    let i = 0
-    let key, desc
+    var O = toIObject(object)
+    var getDesc = gOPD.f
+    var keys = ownKeys(O)
+    var result = {}
+    var i = 0
+    var key, desc
     while (keys.length > i) {
       desc = getDesc(O, key = keys[i++])
       if (desc !== undefined) createProperty(result, key, desc)
@@ -6152,52 +6115,46 @@ $export($export.S, 'Object', {
     return result
   }
 })
-}, { 116: 116, 31: 31, 40: 40, 77: 77, 87: 87 }],
+}, { '116': 116, '31': 31, '40': 40, '77': 77, '87': 87 }],
 271: [function(_dereq_, module, exports) {
 // https://github.com/tc39/proposal-object-values-entries
-const $export = _dereq_(40)
-const $values = _dereq_(86)(false)
+var $export = _dereq_(40)
+var $values = _dereq_(86)(false)
 
 $export($export.S, 'Object', {
   values: function values(it) {
     return $values(it)
   }
 })
-}, { 40: 40, 86: 86 }],
+}, { '40': 40, '86': 86 }],
 272: [function(_dereq_, module, exports) {
 // https://github.com/tc39/proposal-promise-finally
 'use strict'
-const $export = _dereq_(40)
-const core = _dereq_(30)
-const global = _dereq_(46)
-const speciesConstructor = _dereq_(103)
-const promiseResolve = _dereq_(91)
+var $export = _dereq_(40)
+var core = _dereq_(30)
+var global = _dereq_(46)
+var speciesConstructor = _dereq_(103)
+var promiseResolve = _dereq_(91)
 
-$export($export.P + $export.R, 'Promise', {
- finally: function (onFinally) {
-  const C = speciesConstructor(this, core.Promise || global.Promise)
-  const isFunction = typeof onFinally === 'function'
+$export($export.P + $export.R, 'Promise', { 'finally': function (onFinally) {
+  var C = speciesConstructor(this, core.Promise || global.Promise)
+  var isFunction = typeof onFinally === 'function'
   return this.then(
-    isFunction
-? function (x) {
+    isFunction ? function (x) {
       return promiseResolve(C, onFinally()).then(function () { return x })
-    }
-: onFinally,
-    isFunction
-? function (e) {
+    } : onFinally,
+    isFunction ? function (e) {
       return promiseResolve(C, onFinally()).then(function () { throw e })
-    }
-: onFinally
+    } : onFinally
   )
-}
-})
-}, { 103: 103, 30: 30, 40: 40, 46: 46, 91: 91 }],
+} })
+}, { '103': 103, '30': 30, '40': 40, '46': 46, '91': 91 }],
 273: [function(_dereq_, module, exports) {
 'use strict'
 // https://github.com/tc39/proposal-string-pad-start-end
-const $export = _dereq_(40)
-const $pad = _dereq_(108)
-const userAgent = _dereq_(124)
+var $export = _dereq_(40)
+var $pad = _dereq_(108)
+var userAgent = _dereq_(124)
 
 // https://github.com/zloirock/core-js/issues/280
 $export($export.P + $export.F * /Version\/10\.\d+(\.\d+)? Safari\//.test(userAgent), 'String', {
@@ -6205,13 +6162,13 @@ $export($export.P + $export.F * /Version\/10\.\d+(\.\d+)? Safari\//.test(userAge
     return $pad(this, maxLength, arguments.length > 1 ? arguments[1] : undefined, false)
   }
 })
-}, { 108: 108, 124: 124, 40: 40 }],
+}, { '108': 108, '124': 124, '40': 40 }],
 274: [function(_dereq_, module, exports) {
 'use strict'
 // https://github.com/tc39/proposal-string-pad-start-end
-const $export = _dereq_(40)
-const $pad = _dereq_(108)
-const userAgent = _dereq_(124)
+var $export = _dereq_(40)
+var $pad = _dereq_(108)
+var userAgent = _dereq_(124)
 
 // https://github.com/zloirock/core-js/issues/280
 $export($export.P + $export.F * /Version\/10\.\d+(\.\d+)? Safari\//.test(userAgent), 'String', {
@@ -6219,23 +6176,23 @@ $export($export.P + $export.F * /Version\/10\.\d+(\.\d+)? Safari\//.test(userAge
     return $pad(this, maxLength, arguments.length > 1 ? arguments[1] : undefined, true)
   }
 })
-}, { 108: 108, 124: 124, 40: 40 }],
+}, { '108': 108, '124': 124, '40': 40 }],
 275: [function(_dereq_, module, exports) {
 _dereq_(126)('asyncIterator')
-}, { 126: 126 }],
+}, { '126': 126 }],
 276: [function(_dereq_, module, exports) {
-const $iterators = _dereq_(140)
-const getKeys = _dereq_(83)
-const redefine = _dereq_(94)
-const global = _dereq_(46)
-const hide = _dereq_(48)
-const Iterators = _dereq_(64)
-const wks = _dereq_(128)
-const ITERATOR = wks('iterator')
-const TO_STRING_TAG = wks('toStringTag')
-const ArrayValues = Iterators.Array
+var $iterators = _dereq_(140)
+var getKeys = _dereq_(83)
+var redefine = _dereq_(94)
+var global = _dereq_(46)
+var hide = _dereq_(48)
+var Iterators = _dereq_(64)
+var wks = _dereq_(128)
+var ITERATOR = wks('iterator')
+var TO_STRING_TAG = wks('toStringTag')
+var ArrayValues = Iterators.Array
 
-const DOMIterables = {
+var DOMIterables = {
   CSSRuleList: true, // TODO: Not spec compliant, should be false.
   CSSStyleDeclaration: false,
   CSSValueList: false,
@@ -6269,11 +6226,11 @@ const DOMIterables = {
   TouchList: false
 }
 
-for (let collections = getKeys(DOMIterables), i = 0; i < collections.length; i++) {
-  const NAME = collections[i]
-  const explicit = DOMIterables[NAME]
-  const Collection = global[NAME]
-  const proto = Collection && Collection.prototype
+for (var collections = getKeys(DOMIterables), i = 0; i < collections.length; i++) {
+  var NAME = collections[i]
+  var explicit = DOMIterables[NAME]
+  var Collection = global[NAME]
+  var proto = Collection && Collection.prototype
   var key
   if (proto) {
     if (!proto[ITERATOR]) hide(proto, ITERATOR, ArrayValues)
@@ -6282,26 +6239,26 @@ for (let collections = getKeys(DOMIterables), i = 0; i < collections.length; i++
     if (explicit) for (key in $iterators) if (!proto[key]) redefine(proto, key, $iterators[key], true)
   }
 }
-}, { 128: 128, 140: 140, 46: 46, 48: 48, 64: 64, 83: 83, 94: 94 }],
+}, { '128': 128, '140': 140, '46': 46, '48': 48, '64': 64, '83': 83, '94': 94 }],
 277: [function(_dereq_, module, exports) {
-const $export = _dereq_(40)
-const $task = _dereq_(112)
+var $export = _dereq_(40)
+var $task = _dereq_(112)
 $export($export.G + $export.B, {
   setImmediate: $task.set,
   clearImmediate: $task.clear
 })
-}, { 112: 112, 40: 40 }],
+}, { '112': 112, '40': 40 }],
 278: [function(_dereq_, module, exports) {
 // ie9- setTimeout & setInterval additional parameters fix
-const global = _dereq_(46)
-const $export = _dereq_(40)
-const userAgent = _dereq_(124)
-const slice = [].slice
-const MSIE = /MSIE .\./.test(userAgent) // <- dirty ie9- check
-const wrap = function (set) {
+var global = _dereq_(46)
+var $export = _dereq_(40)
+var userAgent = _dereq_(124)
+var slice = [].slice
+var MSIE = /MSIE .\./.test(userAgent) // <- dirty ie9- check
+var wrap = function (set) {
   return function (fn, time /* , ...args */) {
-    const boundArgs = arguments.length > 2
-    const args = boundArgs ? slice.call(arguments, 2) : false
+    var boundArgs = arguments.length > 2
+    var args = boundArgs ? slice.call(arguments, 2) : false
     return set(boundArgs ? function () {
       // eslint-disable-next-line no-new-func
       (typeof fn === 'function' ? fn : Function(fn)).apply(this, args)
@@ -6312,13 +6269,13 @@ $export($export.G + $export.B + $export.F * MSIE, {
   setTimeout: wrap(global.setTimeout),
   setInterval: wrap(global.setInterval)
 })
-}, { 124: 124, 40: 40, 46: 46 }],
+}, { '124': 124, '40': 40, '46': 46 }],
 279: [function(_dereq_, module, exports) {
 _dereq_(278)
 _dereq_(277)
 _dereq_(276)
 module.exports = _dereq_(30)
-}, { 276: 276, 277: 277, 278: 278, 30: 30 }],
+}, { '276': 276, '277': 277, '278': 278, '30': 30 }],
 280: [function(_dereq_, module, exports) {
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
@@ -6330,16 +6287,16 @@ module.exports = _dereq_(30)
 !(function(global) {
   'use strict'
 
-  const Op = Object.prototype
-  const hasOwn = Op.hasOwnProperty
-  let undefined // More compressible than void 0.
-  const $Symbol = typeof Symbol === 'function' ? Symbol : {}
-  const iteratorSymbol = $Symbol.iterator || '@@iterator'
-  const asyncIteratorSymbol = $Symbol.asyncIterator || '@@asyncIterator'
-  const toStringTagSymbol = $Symbol.toStringTag || '@@toStringTag'
+  var Op = Object.prototype
+  var hasOwn = Op.hasOwnProperty
+  var undefined // More compressible than void 0.
+  var $Symbol = typeof Symbol === 'function' ? Symbol : {}
+  var iteratorSymbol = $Symbol.iterator || '@@iterator'
+  var asyncIteratorSymbol = $Symbol.asyncIterator || '@@asyncIterator'
+  var toStringTagSymbol = $Symbol.toStringTag || '@@toStringTag'
 
-  const inModule = typeof module === 'object'
-  let runtime = global.regeneratorRuntime
+  var inModule = typeof module === 'object'
+  var runtime = global.regeneratorRuntime
   if (runtime) {
     if (inModule) {
       // If regeneratorRuntime is defined globally and we're in a module,
@@ -6357,9 +6314,9 @@ module.exports = _dereq_(30)
 
   function wrap(innerFn, outerFn, self, tryLocsList) {
     // If outerFn provided and outerFn.prototype is a Generator, then outerFn.prototype instanceof Generator.
-    const protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator
-    const generator = Object.create(protoGenerator.prototype)
-    const context = new Context(tryLocsList || [])
+    var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator
+    var generator = Object.create(protoGenerator.prototype)
+    var context = new Context(tryLocsList || [])
 
     // The ._invoke method unifies the implementations of the .next,
     // .throw, and .return methods.
@@ -6387,14 +6344,14 @@ module.exports = _dereq_(30)
     }
   }
 
-  const GenStateSuspendedStart = 'suspendedStart'
-  const GenStateSuspendedYield = 'suspendedYield'
-  const GenStateExecuting = 'executing'
-  const GenStateCompleted = 'completed'
+  var GenStateSuspendedStart = 'suspendedStart'
+  var GenStateSuspendedYield = 'suspendedYield'
+  var GenStateExecuting = 'executing'
+  var GenStateCompleted = 'completed'
 
   // Returning this object from the innerFn has the same effect as
   // breaking out of the dispatch switch statement.
-  const ContinueSentinel = {}
+  var ContinueSentinel = {}
 
   // Dummy constructor functions that we use as the .constructor and
   // .constructor.prototype properties for functions that return Generator
@@ -6406,13 +6363,13 @@ module.exports = _dereq_(30)
 
   // This is a polyfill for %IteratorPrototype% for environments that
   // don't natively support it.
-  let IteratorPrototype = {}
+  var IteratorPrototype = {}
   IteratorPrototype[iteratorSymbol] = function () {
     return this
   }
 
-  const getProto = Object.getPrototypeOf
-  const NativeIteratorPrototype = getProto && getProto(getProto(values([])))
+  var getProto = Object.getPrototypeOf
+  var NativeIteratorPrototype = getProto && getProto(getProto(values([])))
   if (NativeIteratorPrototype &&
       NativeIteratorPrototype !== Op &&
       hasOwn.call(NativeIteratorPrototype, iteratorSymbol)) {
@@ -6421,7 +6378,7 @@ module.exports = _dereq_(30)
     IteratorPrototype = NativeIteratorPrototype
   }
 
-  const Gp = GeneratorFunctionPrototype.prototype =
+  var Gp = GeneratorFunctionPrototype.prototype =
     Generator.prototype = Object.create(IteratorPrototype)
   GeneratorFunction.prototype = Gp.constructor = GeneratorFunctionPrototype
   GeneratorFunctionPrototype.constructor = GeneratorFunction
@@ -6439,7 +6396,7 @@ module.exports = _dereq_(30)
   }
 
   runtime.isGeneratorFunction = function(genFun) {
-    const ctor = typeof genFun === 'function' && genFun.constructor
+    var ctor = typeof genFun === 'function' && genFun.constructor
     return ctor
       ? ctor === GeneratorFunction ||
         // For the native GeneratorFunction constructor, the best we can
@@ -6471,12 +6428,12 @@ module.exports = _dereq_(30)
 
   function AsyncIterator(generator) {
     function invoke(method, arg, resolve, reject) {
-      const record = tryCatch(generator[method], generator, arg)
+      var record = tryCatch(generator[method], generator, arg)
       if (record.type === 'throw') {
         reject(record.arg)
       } else {
-        const result = record.arg
-        const value = result.value
+        var result = record.arg
+        var value = result.value
         if (value &&
             typeof value === 'object' &&
             hasOwn.call(value, '__await')) {
@@ -6501,7 +6458,7 @@ module.exports = _dereq_(30)
       }
     }
 
-    let previousPromise
+    var previousPromise
 
     function enqueue(method, arg) {
       function callInvokeWithMethodAndArg() {
@@ -6546,7 +6503,7 @@ module.exports = _dereq_(30)
   // AsyncIterator objects; they just return a Promise for the value of
   // the final result produced by the iterator.
   runtime.async = function(innerFn, outerFn, self, tryLocsList) {
-    const iter = new AsyncIterator(
+    var iter = new AsyncIterator(
       wrap(innerFn, outerFn, self, tryLocsList)
     )
 
@@ -6558,7 +6515,7 @@ module.exports = _dereq_(30)
   }
 
   function makeInvokeMethod(innerFn, self, context) {
-    let state = GenStateSuspendedStart
+    var state = GenStateSuspendedStart
 
     return function invoke(method, arg) {
       if (state === GenStateExecuting) {
@@ -6579,9 +6536,9 @@ module.exports = _dereq_(30)
       context.arg = arg
 
       while (true) {
-        const delegate = context.delegate
+        var delegate = context.delegate
         if (delegate) {
-          const delegateResult = maybeInvokeDelegate(delegate, context)
+          var delegateResult = maybeInvokeDelegate(delegate, context)
           if (delegateResult) {
             if (delegateResult === ContinueSentinel) continue
             return delegateResult
@@ -6605,7 +6562,7 @@ module.exports = _dereq_(30)
 
         state = GenStateExecuting
 
-        const record = tryCatch(innerFn, self, context)
+        var record = tryCatch(innerFn, self, context)
         if (record.type === 'normal') {
           // If an exception is thrown from innerFn, we leave state ===
           // GenStateExecuting and loop back for another invocation.
@@ -6637,7 +6594,7 @@ module.exports = _dereq_(30)
   // delegate iterator, or by modifying context.method and context.arg,
   // setting context.delegate to null, and returning the ContinueSentinel.
   function maybeInvokeDelegate(delegate, context) {
-    const method = delegate.iterator[context.method]
+    var method = delegate.iterator[context.method]
     if (method === undefined) {
       // A .throw or .return when the delegate iterator has no .throw
       // method always terminates the yield* loop.
@@ -6666,7 +6623,7 @@ module.exports = _dereq_(30)
       return ContinueSentinel
     }
 
-    const record = tryCatch(method, delegate.iterator, context.arg)
+    var record = tryCatch(method, delegate.iterator, context.arg)
 
     if (record.type === 'throw') {
       context.method = 'throw'
@@ -6675,7 +6632,7 @@ module.exports = _dereq_(30)
       return ContinueSentinel
     }
 
-    const info = record.arg
+    var info = record.arg
 
     if (!info) {
       context.method = 'throw'
@@ -6733,7 +6690,7 @@ module.exports = _dereq_(30)
   }
 
   function pushTryEntry(locs) {
-    const entry = { tryLoc: locs[0] }
+    var entry = { tryLoc: locs[0] }
 
     if (1 in locs) {
       entry.catchLoc = locs[1]
@@ -6748,7 +6705,7 @@ module.exports = _dereq_(30)
   }
 
   function resetTryEntry(entry) {
-    const record = entry.completion || {}
+    var record = entry.completion || {}
     record.type = 'normal'
     delete record.arg
     entry.completion = record
@@ -6764,8 +6721,8 @@ module.exports = _dereq_(30)
   }
 
   runtime.keys = function(object) {
-    const keys = []
-    for (const key in object) {
+    var keys = []
+    for (var key in object) {
       keys.push(key)
     }
     keys.reverse()
@@ -6774,7 +6731,7 @@ module.exports = _dereq_(30)
     // things simple and return the next function itself.
     return function next() {
       while (keys.length) {
-        const key = keys.pop()
+        var key = keys.pop()
         if (key in object) {
           next.value = key
           next.done = false
@@ -6792,7 +6749,7 @@ module.exports = _dereq_(30)
 
   function values(iterable) {
     if (iterable) {
-      const iteratorMethod = iterable[iteratorSymbol]
+      var iteratorMethod = iterable[iteratorSymbol]
       if (iteratorMethod) {
         return iteratorMethod.call(iterable)
       }
@@ -6802,7 +6759,7 @@ module.exports = _dereq_(30)
       }
 
       if (!isNaN(iterable.length)) {
-        let i = -1; const next = function next() {
+        var i = -1; var next = function next() {
           while (++i < iterable.length) {
             if (hasOwn.call(iterable, i)) {
               next.value = iterable[i]
@@ -6848,7 +6805,7 @@ module.exports = _dereq_(30)
       this.tryEntries.forEach(resetTryEntry)
 
       if (!skipTempReset) {
-        for (const name in this) {
+        for (var name in this) {
           // Not sure about the optimal order of these conditions:
           if (name.charAt(0) === 't' &&
               hasOwn.call(this, name) &&
@@ -6862,8 +6819,8 @@ module.exports = _dereq_(30)
     stop: function() {
       this.done = true
 
-      const rootEntry = this.tryEntries[0]
-      const rootRecord = rootEntry.completion
+      var rootEntry = this.tryEntries[0]
+      var rootRecord = rootEntry.completion
       if (rootRecord.type === 'throw') {
         throw rootRecord.arg
       }
@@ -6876,7 +6833,7 @@ module.exports = _dereq_(30)
         throw exception
       }
 
-      const context = this
+      var context = this
       function handle(loc, caught) {
         record.type = 'throw'
         record.arg = exception
@@ -6892,8 +6849,8 @@ module.exports = _dereq_(30)
         return !!caught
       }
 
-      for (let i = this.tryEntries.length - 1; i >= 0; --i) {
-        const entry = this.tryEntries[i]
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i]
         var record = entry.completion
 
         if (entry.tryLoc === 'root') {
@@ -6904,8 +6861,8 @@ module.exports = _dereq_(30)
         }
 
         if (entry.tryLoc <= this.prev) {
-          const hasCatch = hasOwn.call(entry, 'catchLoc')
-          const hasFinally = hasOwn.call(entry, 'finallyLoc')
+          var hasCatch = hasOwn.call(entry, 'catchLoc')
+          var hasFinally = hasOwn.call(entry, 'finallyLoc')
 
           if (hasCatch && hasFinally) {
             if (this.prev < entry.catchLoc) {
@@ -6929,8 +6886,8 @@ module.exports = _dereq_(30)
     },
 
     abrupt: function(type, arg) {
-      for (let i = this.tryEntries.length - 1; i >= 0; --i) {
-        const entry = this.tryEntries[i]
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i]
         if (entry.tryLoc <= this.prev &&
             hasOwn.call(entry, 'finallyLoc') &&
             this.prev < entry.finallyLoc) {
@@ -6949,7 +6906,7 @@ module.exports = _dereq_(30)
         finallyEntry = null
       }
 
-      const record = finallyEntry ? finallyEntry.completion : {}
+      var record = finallyEntry ? finallyEntry.completion : {}
       record.type = type
       record.arg = arg
 
@@ -6982,8 +6939,8 @@ module.exports = _dereq_(30)
     },
 
     finish: function(finallyLoc) {
-      for (let i = this.tryEntries.length - 1; i >= 0; --i) {
-        const entry = this.tryEntries[i]
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i]
         if (entry.finallyLoc === finallyLoc) {
           this.complete(entry.completion, entry.afterLoc)
           resetTryEntry(entry)
@@ -6992,11 +6949,11 @@ module.exports = _dereq_(30)
       }
     },
 
-    catch: function(tryLoc) {
-      for (let i = this.tryEntries.length - 1; i >= 0; --i) {
-        const entry = this.tryEntries[i]
+    'catch': function(tryLoc) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i]
         if (entry.tryLoc === tryLoc) {
-          const record = entry.completion
+          var record = entry.completion
           if (record.type === 'throw') {
             var thrown = record.arg
             resetTryEntry(entry)
@@ -7013,8 +6970,8 @@ module.exports = _dereq_(30)
     delegateYield: function(iterable, resultName, nextLoc) {
       this.delegate = {
         iterator: values(iterable),
-        resultName,
-        nextLoc
+        resultName: resultName,
+        nextLoc: nextLoc
       }
 
       if (this.method === 'next') {
@@ -7034,5 +6991,4 @@ module.exports = _dereq_(30)
     return this || (typeof self === 'object' && self)
   })() || Function('return this')()
 )
-}, {}]
-}, {}, [1])
+}, {}] }, {}, [1])

@@ -76,7 +76,7 @@ export default {
 					style.justifyContent = 'flex-end';
 					break;
 				default: style.justifyContent = 'flex-start';
-			};
+			}
 			return style;
 		}
 	},

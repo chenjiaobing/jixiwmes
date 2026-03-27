@@ -6,37 +6,32 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- *  类描述:  字典注解
- * 作    者： dangzhenghui
- * 日    期： 2019年03月17日-下午9:37:16
+ * 【字典翻译注解】
+ * 作用：标记实体类字段，AOP自动进行字典翻译（code → text）
+ * 支持：普通字典、表字典
+ *
+ * @author dangzhenghui
+ * @date 2019年03月17日
  */
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Dict {
+
     /**
-     * 方法描述:  数据code
-     * 作    者： dangzhenghui
-     * 日    期： 2019年03月17日-下午9:37:16
-     *
-     * @return 返回类型： String
+     * 字典编码（普通字典专用）
+     * 示例：sex, user_status
      */
     String dicCode();
 
     /**
-     * 方法描述:  数据Text
-     * 作    者： dangzhenghui
-     * 日    期： 2019年03月17日-下午9:37:16
-     *
-     * @return 返回类型： String
+     * 字典显示文本字段（表字典专用）
+     * 示例：name, realname
      */
     String dicText() default "";
 
     /**
-     * 方法描述: 数据字典表
-     * 作    者： dangzhenghui
-     * 日    期： 2019年03月17日-下午9:37:16
-     *
-     * @return 返回类型： String
+     * 字典表名（表字典专用）
+     * 示例：sys_user, sys_dict_item
      */
     String dictTable() default "";
 }

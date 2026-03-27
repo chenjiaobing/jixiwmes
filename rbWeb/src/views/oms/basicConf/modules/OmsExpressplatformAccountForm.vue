@@ -5,12 +5,12 @@
         <a-row>
           <a-col :span="8">
             <a-form-model-item label="快递平台" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="omsExpressCode">
-              <j-dict-select-tag v-model="model.omsExpressCode" placeholder="请选择快递平台" dictCode="delivery_platform" @input="formTypeChange"/>
+              <j-dict-select-tag  v-model="model.omsExpressCode" placeholder="请选择快递平台" dictCode="delivery_platform" @input="formTypeChange"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
             <a-form-model-item label="账号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="omsExpressAccount">
-              <a-input v-model="model.omsExpressAccount" placeholder="请输入账号" ></a-input>
+              <a-input v-model="model.omsExpressAccount" placeholder="请输入账号"  ></a-input>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="8">
@@ -20,7 +20,7 @@
           </a-col> -->
           <a-col :span="8" v-for="(item,index) in ParamList" :key="index">
             <a-form-model-item :label="item.title" :labelCol="labelCol" :wrapperCol="wrapperCol" :prop="item.key">
-              <a-input v-model="model[item.key]" :placeholder="$t('请输入')" ></a-input>
+              <a-input v-model="model[item.key]" :placeholder="$t('请输入')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="8">
@@ -60,12 +60,12 @@
           </a-col>
           <a-col :span="8">
             <a-form-model-item label="责任人" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="omsDutyOfficer">
-              <a-input v-model="model.omsDutyOfficer" placeholder="请输入责任人" ></a-input>
+              <a-input v-model="model.omsDutyOfficer" placeholder="请输入责任人"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
             <a-form-model-item label="联系方式" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="omsExpressTel">
-              <a-input v-model="model.omsExpressTel" placeholder="请输入联系方式" ></a-input>
+              <a-input v-model="model.omsExpressTel" placeholder="请输入联系方式"  ></a-input>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="8">
@@ -80,17 +80,17 @@
           </a-col> -->
           <a-col :span="8">
             <a-form-model-item label="折扣率%" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="omsDiscountRate">
-              <a-input v-model="model.omsDiscountRate" placeholder="请输入折扣率" ></a-input>
+              <a-input v-model="model.omsDiscountRate" placeholder="请输入折扣率"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
             <a-form-model-item label="取整规则" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="omsRoundingRule">
-              <j-dict-select-tag v-model="model.omsRoundingRule" placeholder="请选择取整规则" dictCode="omsRoundingRule"/>
+              <j-dict-select-tag  v-model="model.omsRoundingRule" placeholder="请选择取整规则" dictCode="omsRoundingRule"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
             <a-form-model-item label="平台重量单位" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="unitOfMeasurement">
-              <j-dict-select-tag v-model="model.unitOfMeasurement" placeholder="请选择平台重量单位" dictCode="weight_unit"/>
+              <j-dict-select-tag  v-model="model.unitOfMeasurement" placeholder="请选择平台重量单位" dictCode="weight_unit"/>
             </a-form-model-item>
           </a-col>
 
@@ -110,7 +110,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -119,35 +119,35 @@
     },
     data () {
       return {
-        ParamList: [],
-        Param: {
-          Fedex: [
+        ParamList:[],
+        Param:{
+          Fedex:[
             // {
             //   title:'accountNumber',
             //   key:'accountNumber',
             // },
             {
-              title: 'meterNumber',
-              key: 'omsMeterNumber'
+              title:'meterNumber',
+              key:'omsMeterNumber',
             },
             {
-              title: 'omsKey',
-              key: 'omsKey'
+              title:'omsKey',
+              key:'omsKey',
             },
             {
-              title: 'password',
-              key: 'omsPassword'
+              title:'password',
+              key:'omsPassword',
             },
             {
-              title: 'parentKey',
-              key: 'omsParentKey'
+              title:'parentKey',
+              key:'omsParentKey',
             },
             {
-              title: 'parentPassword',
-              key: 'omsParentPassword'
+              title:'parentPassword',
+              key:'omsParentPassword',
             }
           ],
-          UPS: [
+          UPS:[
             // {
             //   title:'身份认证IP',
             //   key:'omsTokenUrl',
@@ -162,110 +162,111 @@
             //   key:'omsPickupUrl',
             // },
             {
-              title: 'Client ID',
-              key: 'omsAppkey'
-            }, {
-              title: 'Client Secret',
-              key: 'omsAppsecret'
+              title:'Client ID',
+              key:'omsAppkey',
+            },{
+              title:'Client Secret',
+              key:'omsAppsecret',
             }]
         },
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         confirmLoading: false,
         validatorRules: {
-           omsExpressCode: [{ required: true, message: '请选择快递平台' }],
-           omsExpressAccount: [{ required: true, message: '请输入账号' }],
-           omsAccountType: [{ required: true, message: '请输入账号类型' }],
-           omsAppkey: [{ required: true, message: '请输入appkey' }],
-           omsAppsecret: [{ required: true, message: '请输入appsecret' }],
-           omsDiscountRate: [{ required: true, message: '请输入折扣率' }],
-           omsRoundingRule: [{ required: true, message: '请选择取整规则' }],
-           omsTokenUrl: [{ required: true, message: '请输入身份认证IP' }],
-           omsAddrUrl: [{ required: true, message: '请输入地址验证IP' }],
-           omsGrantType: [{ required: true, message: '请输入请求头认证参数' }],
-           omsPickupUrl: [{ required: true, message: '请输入下单地址IP' }],
-           omsAppkey: [{ required: true, message: '请输入appkey' }],
-           omsAppsecret: [{ required: true, message: '请输入appsecret' }]
+           omsExpressCode: [ { required: true, message: '请选择快递平台'}, ],
+           omsExpressAccount: [ { required: true, message: '请输入账号'}, ],
+           omsAccountType: [ { required: true, message: '请输入账号类型'}, ],
+           omsAppkey: [ { required: true, message: '请输入appkey'}, ],
+           omsAppsecret: [ { required: true, message: '请输入appsecret'}, ],
+           omsDiscountRate: [ { required: true, message: '请输入折扣率'}, ],
+           omsRoundingRule: [ { required: true, message: '请选择取整规则'}, ],
+           omsTokenUrl: [ { required: true, message: '请输入身份认证IP'}, ],
+           omsAddrUrl: [ { required: true, message: '请输入地址验证IP'}, ],
+           omsGrantType: [ { required: true, message: '请输入请求头认证参数'}, ],
+           omsPickupUrl: [ { required: true, message: '请输入下单地址IP'}, ],
+           omsAppkey: [ { required: true, message: '请输入appkey'}, ],
+           omsAppsecret: [ { required: true, message: '请输入appsecret'}, ],
         },
         url: {
-          add: '/jeeoms/omsExpressplatformAccount/add',
-          edit: '/jeeoms/omsExpressplatformAccount/edit',
-          queryById: '/jeeoms/omsExpressplatformAccount/queryById'
+          add: "/jeeoms/omsExpressplatformAccount/add",
+          edit: "/jeeoms/omsExpressplatformAccount/edit",
+          queryById: "/jeeoms/omsExpressplatformAccount/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
-      formTypeChange(e) {
+      formTypeChange(e){
         this.ParamList = [] // 选择前先重置
-        switch (e) {
+        switch  (e) {
           case 'Fedex':
-            console.log('1')
+            console.log('1');
             this.ParamList = this.Param.Fedex
-            break
+            break;
           case 'UPS':
-            console.log('2')
+            console.log('2');
             this.ParamList = this.Param.UPS
           default:
-            break
+            break;
         }
       },
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        console.log(this.model)
-        if (this.model.omsExpressCode) {
+        this.model = Object.assign({}, record);
+        console.log(this.model);
+        if(this.model.omsExpressCode){
           this.formTypeChange(this.model.omsExpressCode)
         }
-        this.visible = true
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            this.model.omsAccountType = 'express'
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            this.model.omsAccountType = "express"
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+         
         })
-      }
+      },
     }
   }
 </script>

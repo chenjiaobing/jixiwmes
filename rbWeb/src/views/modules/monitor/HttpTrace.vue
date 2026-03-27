@@ -4,9 +4,9 @@
 
       <a-alert type="info" :showIcon="true">
         <div slot="message">
-          {{ $t('共追踪到') }} {{ dataSource.length }} {{ $t('条近期HTTP请求记录') }}
+          {{$t('共追踪到')}} {{ dataSource.length }} {{$t('条近期HTTP请求记录')}}
           <a-divider type="vertical"/>
-          <a @click="handleClickUpdate">{{ $t('立即刷新') }}</a>
+          <a @click="handleClickUpdate">{{$t('立即刷新')}}</a>
         </div>
       </a-alert>
 
@@ -126,8 +126,8 @@
       fetch() {
         this.tableLoading = true
         getAction('actuator/httptrace').then((data) => {
-          const filterData = []
-          for (const d of data.traces) {
+          let filterData = []
+          for (let d of data.traces) {
             if (d.request.method !== 'OPTIONS' && d.request.uri.indexOf('httptrace') === -1) {
               filterData.push(d)
             }

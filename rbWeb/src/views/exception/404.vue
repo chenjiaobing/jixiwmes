@@ -2,9 +2,16 @@
   <exception-page type="404" />
 </template>
 
-<script setup>
-import ExceptionPage from './ExceptionPage.vue'
+<script>
+  import ExceptionPage from './ExceptionPage'
+
+  export default {
+    components: {
+      ExceptionPage
+    }
+  }
 </script>
 
 <style scoped>
+
 </style>

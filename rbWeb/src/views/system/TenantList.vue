@@ -10,16 +10,16 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            {{ $t('删除') }}
+            {{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
-          {{ $t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -29,10 +29,10 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i>
-        {{ $t('已选择') }}
+        {{$t('已选择')}}
         <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>
-        {{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        {{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -53,7 +53,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -63,7 +63,7 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -71,11 +71,11 @@
             icon="download"
             size="small"
             @click="uploadFile(text)"
-          >{{ $t('下载') }}</a-button>
+          >{{$t('下载')}}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <!-- <a-dropdown>
@@ -94,11 +94,11 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown> -->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <a-divider type="vertical" />
-          <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
-          </a-popconfirm>
+           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
+                  <a>{{$t('删除')}}</a>
+            </a-popconfirm>
         </span>
       </a-table>
     </div>
@@ -156,7 +156,7 @@ export default {
           title: this.$t('状态'),
           align: 'center',
           dataIndex: 'status_dictText'
-        }
+        },
       ],
       url: {
         list: '/sys/tenant/list',
@@ -169,7 +169,7 @@ export default {
   created() {},
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {

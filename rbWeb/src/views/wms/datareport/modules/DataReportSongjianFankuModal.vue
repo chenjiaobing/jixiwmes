@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     :switchFullscreen="true"
     :footer="null"
@@ -41,21 +41,21 @@
     <!-- <a-button type="primary" class="print-button" @click="generateRkOrder" :loading="loading1" >生成</a-button> -->
     <!-- <print-multi-modal ref="printForm" @ok="modalFormOk" /> -->
     <a-table
-      ref="table"
-      size="middle"
-      bordered
-      class="j-table-force-nowrap"
-      :columns="columns"
-      rowKey="index"
-      :data-source="dataSource"
-      :pagination="ipagination"
-      :expandedRowKeys="expandedRowKeys"
-      :rowClassName="tableRowClass"
-      @expand="handleExpand"
-      :loading="loading"
-      :customRow="clickThenSelect"
-      :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-      @change="handleTableChange">
+        ref="table"
+        size="middle"
+        bordered
+        class="j-table-force-nowrap"
+        :columns="columns"
+        rowKey="index"
+        :data-source="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        :rowClassName="tableRowClass"
+        @expand="handleExpand"
+        :loading="loading"
+        :customRow="clickThenSelect"
+        :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+        @change="handleTableChange">
     </a-table>
     <busi-unnormal-modal ref="modalForm" @ok="modalFormOk"/>
   </j-modal>
@@ -63,88 +63,89 @@
 
 <script>
 
+
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
   import BusiUnnormalModal from '../../busi/modules/BusiUnnormalModal'
 import DataReportNaruModal1 from './DataReportNaruModal1'
-import debounce from 'lodash/debounce'
-import { getAction, postAction } from '@/api/manage'
+import debounce from 'lodash/debounce';
+import { getAction,postAction} from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
     JDate,
     DataReportNaruModal1,
     BusiUnnormalModal
   },
   mixins: [JeecgListMixin],
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '纳入详细',
-      width: 1080,
+      title:"纳入详细",
+      width:1080,
       visible: false,
       model: {
       },
-      batchNoInput: '',
-      isAddPoint: false,
+      batchNoInput:'',
+      isAddPoint:false,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
-      loading1: false,
+      loading1:false,
       confirmLoading: false,
        columns: [
 
           {
             title: this.$t('收货单号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'linkNo'
           },
          {
             title: this.$t('入库单号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskNo'
           },
           {
             title: this.$t('物料件号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'goodsNo'
           },
           {
             title: this.$t('物料名称'),
-            align: 'center',
+            align:"center",
             dataIndex: 'goodsName'
           },
           {
             title: this.$t('载具码'),
-            align: 'center',
+            align:"center",
             dataIndex: 'stackNo'
           },
           {
             title: this.$t('供应商代码'),
-            align: 'center',
+            align:"center",
             dataIndex: 'suplyCode'
           },
           {
             title: this.$t('供应商名称'),
-            align: 'center',
+            align:"center",
             dataIndex: 'suplyName'
           },
           {
             title: this.$t('任务类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskType_dictText'
           },
           // {
@@ -154,127 +155,127 @@ export default {
           // },
           {
             title: this.$t('源类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'sourceType_dictText'
           },
           {
             title: this.$t('源仓位'),
-            align: 'center',
+            align:"center",
             dataIndex: 'sourceStorage'
           },
           {
             title: this.$t('目标类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'tarType_dictText'
           },
           {
             title: this.$t('目标仓位'),
-            align: 'center',
+            align:"center",
             dataIndex: 'tarStorage'
           },
           {
             title: this.$t('任务数量'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskNum'
           },
           {
             title: this.$t('不良品数量'),
-            align: 'center',
+            align:"center",
             dataIndex: 'ngNum'
           },
           {
             title: this.$t('任务单位'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskUnit'
           },
           {
             title: this.$t('已完成数量'),
-            align: 'center',
+            align:"center",
             dataIndex: 'completeNum'
           },
           {
             title: this.$t('单位是否转换'),
-            align: 'center',
+            align:"center",
             dataIndex: 'isChange_dictText'
           },
           {
             title: this.$t('班次'),
-            align: 'center',
+            align:"center",
             dataIndex: 'workClass_dictText'
           },
           {
             title: this.$t('班次时间'),
-            align: 'center',
-            dataIndex: 'workClassDate'
+            align:"center",
+            dataIndex: 'workClassDate',
             // customRender:function (text) {
             //   return !text?"":(text.length>10?text.substr(0,10):text)
             // }
           },
           {
             title: this.$t('请求人'),
-            align: 'center',
+            align:"center",
             dataIndex: 'reqUser'
           },
           {
             title: this.$t('请求时间'),
-            align: 'center',
-            dataIndex: 'reqTime'
+            align:"center",
+            dataIndex: 'reqTime',
             // customRender:function (text) {
             //   return !text?"":(text.length>10?text.substr(0,10):text)
             // }
           },
           {
             title: this.$t('操作人'),
-            align: 'center',
+            align:"center",
             dataIndex: 'operUser'
           },
           {
             title: this.$t('最后操作时间'),
-            align: 'center',
-            dataIndex: 'operTime'
+            align:"center",
+            dataIndex: 'operTime',
             // customRender:function (text) {
             //   return !text?"":(text.length>10?text.substr(0,10):text)
             // }
           },
           {
             title: this.$t('标准工时(分)'),
-            align: 'center',
+            align:"center",
             dataIndex: 'standardHour'
           },
           {
             title: this.$t('处理时限（分）'),
-            align: 'center',
+            align:"center",
             dataIndex: 'limitHour'
           },
           {
             title: this.$t('任务优先级'),
-            align: 'center',
+            align:"center",
             dataIndex: 'priority_dictText'
           },
           {
             title: this.$t('是否异常单'),
-            align: 'center',
+            align:"center",
             dataIndex: 'isUnnormal_dictText'
           },
           {
             title: this.$t('生产批次'),
-            align: 'center',
+            align:"center",
             dataIndex: 'produceBatchNo'
           },
           {
             title: this.$t('生产日期'),
-            align: 'center',
+            align:"center",
             dataIndex: 'imBatchNo'
           },
           {
             title: this.$t('附件ID'),
-            align: 'center',
+            align:"center",
             dataIndex: 'fileId',
-            scopedSlots: { customRender: 'fileSlot' }
+            scopedSlots: {customRender: 'fileSlot'},
           },
           {
             title: this.$t('任务状态'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskStatus_dictText'
           },
           // {
@@ -284,45 +285,45 @@ export default {
           // },
           {
             title: this.$t('创建人'),
-            align: 'center',
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
             title: this.$t('创建日期'),
-            align: 'center',
+            align:"center",
             dataIndex: 'createTime'
           },
           {
             title: this.$t('备注'),
-            align: 'center',
+            align:"center",
             dataIndex: 'remark'
-          }
+          },
       ],
       expandedRowKeys: [],
-      addOrderList: [
+      addOrderList:[
       ],
-      isorter: {
+      isorter:{
         column: 'createTime,id',
-        order: 'desc,desc'
+        order: 'desc,desc',
       },
       url: {
         list: '/busi/busiTaskIm/fankulistPage',
         getUnnormal: '/busi/busiUnnormal/queryByLinkNoLineItemNo',
-        exportXlsUrl: '/busi/busiIm/exportXls2'
+        exportXlsUrl:'/busi/busiIm/exportXls2'
       },
-      goodsNo: '',
-      supplyNo: '',
-      startTime: '',
-      endTime: '',
-      taskType: ''
+      goodsNo:'',
+      supplyNo:'',
+      startTime:'',
+      endTime:'',
+      taskType:'',
     }
   },
   created () {
   },
   methods: {
-      tableRowClass(record) {
-            if (record.isUnnormal === 1) {
-              return 'rowClass1'
+      tableRowClass(record){
+            if(record.isUnnormal === 1){
+              return "rowClass1";
             }
        return ''
      },
@@ -330,28 +331,28 @@ export default {
         return {
           on: {
             click: () => {
-              this.onSelectChange(record.id.split(','), [record])
-              if (record.isUnnormal === 1) {
+              this.onSelectChange(record.id.split(","), [record]);
+              if(record.isUnnormal === 1){
                 this.getUnnormal(record)
               }
             }
           }
         }
       },
-    getUnnormal(record) {
+    getUnnormal(record){
       getAction(this.url.getUnnormal, {
-        linkNo: record.linkNo,
-        lineItemNo: record.lineItemNo
+        linkNo:record.linkNo,
+        lineItemNo:record.lineItemNo,
       }).then((res) => {
         if (res.success) {
           this.handleDetail(res.result)
-        } else {
+        }else{
           this.$message.warning(res.message)
         }
       })
     },
-    handleExportXls1(type) {
-      if (type == '未清采购订单') {
+    handleExportXls1(type){
+      if(type == '未清采购订单'){
         this.url.exportXlsUrl = '/busi/busiIm/exportXls2'
         this.handleExportXls(type)
       }
@@ -362,81 +363,82 @@ export default {
           this.expandedRowKeys.push(record.id)
         }
       },
-    list(record) {
+    list(record){
       this.goodsNo = record.query01
       this.supplyNo = record.query03
-      this.visible = true
+      this.visible = true;
       this.loadData()
     },
 
     loadData(arg) {
-      if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+      if(!this.url.list){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.goodsNo = this.goodsNo
       params.suplyCode = this.supplyNo
       params.taskType = this.taskType
       params.songjianFlag = '1'
       params.operTime_begin = this.startTime
       params.operTime_end = this.endTime
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records||res.result;
           this.dataSource.forEach(item => {
               item.cwqNum = item.wqNum
             //  item.imGoodsType = 'lcj'
-        })
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+        });
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource.forEach(item => {
                  item.cwqNum = item.wqNum
-            })
+            });
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
         onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
         // console.log(this.selectionRows,'我是采购单选择的数据')
         },
       handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
-      this.loadData()
+      this.ipagination = pagination;
+      this.loadData();
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     close () {
-      this.$emit('close')
-      this.visible = false
+      this.$emit('close');
+      this.visible = false;
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     handleCancel () {
       this.close()
     },
     handleOk () {
       this.close()
-    }
+    },
   }
 }
 </script>

@@ -315,34 +315,34 @@ export default {
   name: 'BusiTaskFaliaoForm',
   components: {},
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   data() {
     return {
       model: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 8 }
+        sm: { span: 8 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       span: 8,
       confirmLoading: false,
       validatorRules: {
-        taskNo: [{ required: true, message: '请输入任务单号!' }]
+        taskNo: [{ required: true, message: '请输入任务单号!' }],
       },
       url: {
         add: '/busi/busiTaskIm/add',
         edit: '/busi/busiTaskIm/edit',
-        queryById: '/busi/busiTaskIm/queryById'
-      }
+        queryById: '/busi/busiTaskIm/queryById',
+      },
       // flag:true,
       // flag1:false,
       // flag2:false
@@ -356,10 +356,10 @@ export default {
       //   this.flag2 = this.disabled
       // }
       return this.disabled
-    }
+    },
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {
@@ -407,11 +407,11 @@ export default {
     },
     popupCallback(value, row) {
       this.model = Object.assign(this.model, row)
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .top-info {
   padding: 0 10px;
 }

@@ -37,23 +37,23 @@
           style['text-align'] = 'center'
         }
         return style
-      }
+      },
     },
     methods: {
       handleChange(event) {
         this.handleChangeCommon(event.target.checked)
-      }
+      },
     },
     // 【组件增强】注释详见：JVxeCellMixins.js
     enhanced: {
       switches: {
-        visible: true
+        visible: true,
       },
       getValue(value) {
-        const { own: col } = this.column
+        let {own: col} = this.column
         // 处理 customValue
         if (Array.isArray(col.customValue)) {
-          const customValue = getCustomValue(col)
+          let customValue = getCustomValue(col)
           if (typeof value === 'boolean') {
             return value ? customValue[0] : customValue[1]
           } else {
@@ -64,30 +64,30 @@
         }
       },
       setValue(value) {
-        const { own: col } = this.column
+        let {own: col} = this.column
         // 判断是否设定了customValue（自定义值）
         if (Array.isArray(col.customValue)) {
-          const customValue = getCustomValue(col)
+          let customValue = getCustomValue(col)
           return neverNull(value).toString() === customValue[0].toString()
         } else {
           return !!value
         }
       },
-      createValue({ column }) {
-        const { own: col } = column
+      createValue({column}) {
+        let {own: col} = column
         if (Array.isArray(col.customValue)) {
-          const customValue = getCustomValue(col)
+          let customValue = getCustomValue(col)
           return col.defaultChecked ? customValue[0] : customValue[1]
         } else {
           return !!col.defaultChecked
         }
-      }
+      },
     }
   }
 
   function getCustomValue(col) {
-    const customTrue = neverNull(col.customValue[0], true)
-    const customFalse = neverNull(col.customValue[1], false)
+    let customTrue = neverNull(col.customValue[0], true)
+    let customFalse = neverNull(col.customValue[1], false)
     return [customTrue, customFalse]
   }
 </script>

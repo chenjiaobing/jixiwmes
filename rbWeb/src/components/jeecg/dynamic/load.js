@@ -7,28 +7,29 @@ function loadSuccess(key) {
 }
 
 const load = (src, type, callback) => {
-  if (type == 'link') {
+  if(type=='link'){
+
     loadStyle(src, callback)
-  } else {
+  }else{
     let loadKey = ''
-    if (src.indexOf('tinymce') >= 0) {
+    if(src.indexOf('tinymce')>=0){
       loadKey = 'tinymce'
-    } else if (src.indexOf('codemirror') >= 0) {
+    }else if(src.indexOf('codemirror')>=0){
       loadKey = 'CodeMirror'
     }
     const scriptTag = document.getElementById(src)
-    // const cb = callback || function() {}
+    //const cb = callback || function() {}
     if (!scriptTag) {
       const script = document.createElement('script')
       script.src = src // src url for the third-party library being loaded.
       script.id = src
-      script.onload = () => callback()
-      script.onerror = () => callback('加载失败：' + src)
+      script.onload=()=>callback()
+      script.onerror=()=>callback('加载失败：'+src)
       document.body.appendChild(script)
-      // callbacks.push(cb)
+      //callbacks.push(cb)
      // const onEnd = 'onload' in script ? stdOnEnd : ieOnEnd
      // onEnd(script)
-    } else {
+    }else{
       if (loadSuccess(loadKey)) {
         callback()
       }
@@ -37,12 +38,12 @@ const load = (src, type, callback) => {
     if (scriptTag) {
      /* else {
         callbacks.push(cb)
-      } */
+      }*/
     }
   }
 
   function stdOnEnd(script) {
-    script.onload = function() {
+    script['onload'] = function() {
       // this.onload = null here is necessary
       // because even IE9 works not like others
       this.onerror = this.onload = null
@@ -51,7 +52,7 @@ const load = (src, type, callback) => {
       }
       callbacks = null
     }
-    script.onerror = function() {
+    script['onerror'] = function() {
       this.onerror = this.onload = null
       cb(new Error('Failed to load ' + src), script)
     }
@@ -72,19 +73,20 @@ const load = (src, type, callback) => {
     const link = document.getElementById(src)
     if (!link) {
       const link = document.createElement('link')
-      link.setAttribute('rel', 'stylesheet')
-      link.setAttribute('type', 'text/css')
-      link.setAttribute('href', src)
+      link.setAttribute("rel", "stylesheet");
+      link.setAttribute("type", "text/css");
+      link.setAttribute("href", src);
       link.id = src
-      const heads = document.getElementsByTagName('head')
-      if (heads.length) {
+      let heads = document.getElementsByTagName("head")
+      if(heads.length){
         heads[0].appendChild(link)
-      } else {
+      }else{
         document.documentElement.appendChild(link)
       }
     }
-    callback()
+    callback();
   }
+
 }
 
 export default load

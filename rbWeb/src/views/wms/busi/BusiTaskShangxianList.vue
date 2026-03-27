@@ -196,7 +196,7 @@
             size="small"
             @click="downloadFile(text)"
             v-has="'admin:sxTkDwLoad'"
-          >{{ $t('下载') }}</a-button
+            >{{ $t('下载') }}</a-button
           >
         </template>
 
@@ -250,7 +250,7 @@ export default {
   mixins: [JeecgListMixin, mixinDevice],
   components: {
     BusiTaskShangxianModal,
-    BusiPickUserModal
+    BusiPickUserModal,
   },
   data() {
     return {
@@ -272,48 +272,48 @@ export default {
           dataIndex: 'action',
           align: 'center',
           fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('任务单号'),
           align: 'center',
-          dataIndex: 'taskNo'
+          dataIndex: 'taskNo',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('载具码'),
           align: 'center',
-          dataIndex: 'stackNo'
+          dataIndex: 'stackNo',
         },
         {
           title: this.$t('源载具码'),
           align: 'center',
-          dataIndex: 'sourceStackNo'
+          dataIndex: 'sourceStackNo',
         },
 
         {
           title: this.$t('任务类型'),
           align: 'center',
-          dataIndex: 'taskType_dictText'
+          dataIndex: 'taskType_dictText',
         },
         // {
         //   title: this.$t('关联单号名称'),
@@ -323,52 +323,52 @@ export default {
         {
           title: this.$t('源类型'),
           align: 'center',
-          dataIndex: 'sourceType_dictText'
+          dataIndex: 'sourceType_dictText',
         },
         {
           title: this.$t('当前仓位'),
           align: 'center',
-          dataIndex: 'sourceStorage'
+          dataIndex: 'sourceStorage',
         },
         {
           title: this.$t('目标类型'),
           align: 'center',
-          dataIndex: 'tarType_dictText'
+          dataIndex: 'tarType_dictText',
         },
         {
           title: this.$t('目标仓位'),
           align: 'center',
-          dataIndex: 'tarStorage'
+          dataIndex: 'tarStorage',
         },
         {
           title: this.$t('任务数量'),
           align: 'center',
-          dataIndex: 'taskNum'
+          dataIndex: 'taskNum',
         },
         {
           title: this.$t('任务单位'),
           align: 'center',
-          dataIndex: 'taskUnit'
+          dataIndex: 'taskUnit',
         },
         {
           title: this.$t('已完成数量'),
           align: 'center',
-          dataIndex: 'completeNum'
+          dataIndex: 'completeNum',
         },
         {
           title: this.$t('单位是否转换'),
           align: 'center',
-          dataIndex: 'isChange_dictText'
+          dataIndex: 'isChange_dictText',
         },
         {
           title: this.$t('上线时间'),
           align: 'center',
-          dataIndex: 'approTime'
+          dataIndex: 'approTime',
         },
         {
           title: this.$t('班次时间'),
           align: 'center',
-          dataIndex: 'workClassDate'
+          dataIndex: 'workClassDate',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -376,17 +376,17 @@ export default {
         {
           title: this.$t('班次'),
           align: 'center',
-          dataIndex: 'workClass_dictText'
+          dataIndex: 'workClass_dictText',
         },
         {
           title: this.$t('请求人'),
           align: 'center',
-          dataIndex: 'reqUser_dictText'
+          dataIndex: 'reqUser_dictText',
         },
         {
           title: this.$t('请求时间'),
           align: 'center',
-          dataIndex: 'reqTime'
+          dataIndex: 'reqTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -394,12 +394,12 @@ export default {
         {
           title: this.$t('操作人'),
           align: 'center',
-          dataIndex: 'operUser_dictText'
+          dataIndex: 'operUser_dictText',
         },
         {
           title: this.$t('最后操作时间'),
           align: 'center',
-          dataIndex: 'operTime'
+          dataIndex: 'operTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -407,27 +407,27 @@ export default {
         {
           title: this.$t('标准工时(分)'),
           align: 'center',
-          dataIndex: 'standardHour'
+          dataIndex: 'standardHour',
         },
         {
           title: this.$t('处理时限（分）'),
           align: 'center',
-          dataIndex: 'limitHour'
+          dataIndex: 'limitHour',
         },
         {
           title: this.$t('任务优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: this.$t('出库类型'),
           align: 'center',
-          dataIndex: 'approUser'
+          dataIndex: 'approUser',
         },
         {
           title: this.$t('最后审核时间'),
           align: 'center',
-          dataIndex: 'approTime'
+          dataIndex: 'approTime',
           // customRender:function (text) {
           //   return !text?"":(text.length>10?text.substr(0,10):text)
           // }
@@ -435,37 +435,37 @@ export default {
         {
           title: this.$t('处理状态'),
           align: 'center',
-          dataIndex: 'dealStatus_dictText'
+          dataIndex: 'dealStatus_dictText',
         },
         {
           title: this.$t('是否异常单'),
           align: 'center',
-          dataIndex: 'isUnnormal_dictText'
+          dataIndex: 'isUnnormal_dictText',
         },
         {
           title: this.$t('生产批次'),
           align: 'center',
-          dataIndex: 'produceBatchNo'
+          dataIndex: 'produceBatchNo',
         },
         {
           title: this.$t('生产日期'),
           align: 'center',
-          dataIndex: 'imBatchNo'
+          dataIndex: 'imBatchNo',
         },
         {
           title: this.$t('附件ID'),
           align: 'center',
-          dataIndex: 'fileId'
+          dataIndex: 'fileId',
         },
         {
           title: this.$t('任务状态'),
           align: 'center',
-          dataIndex: 'taskStatus_dictText'
+          dataIndex: 'taskStatus_dictText',
         },
         {
           title: this.$t('关联单号'),
           align: 'center',
-          dataIndex: 'linkNo'
+          dataIndex: 'linkNo',
         },
         // {
         //   title: this.$t('关联类型'),
@@ -475,7 +475,7 @@ export default {
         {
           title: this.$t('关联行项目号'),
           align: 'center',
-          dataIndex: 'linkLineItemNo'
+          dataIndex: 'linkLineItemNo',
         },
         // {
         //   title: this.$t('创建人'),
@@ -490,8 +490,8 @@ export default {
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
-        }
+          dataIndex: 'remark',
+        },
       ],
       url: {
         // list: "/busi/busiTaskShangxian/list",
@@ -501,12 +501,12 @@ export default {
         // exportXlsUrl: "/busi/busiTaskShangxian/exportXls",
         exportXlsUrl: '/busi/busiTaskIm/exportXls',
         importExcelUrl: 'busi/busiTaskShangxian/importExcel',
-        pickTaskUrl: '/busi/busiTaskIm/pickTask'
+        pickTaskUrl: '/busi/busiTaskIm/pickTask',
       },
       dictOptions: {},
       superFieldList: [],
       taskIds: '',
-      taskType: 'shangxian'
+      taskType: 'shangxian',
     }
   },
   created() {
@@ -515,8 +515,8 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
     // ADD wujunyang 2024-06-19 批量完成上线任务
@@ -530,18 +530,18 @@ export default {
           await postAction('base/pdaPapi/postdata', {
             listType: `${item.taskType}_one`,
             query01: item.linkNo,
-            query02: item.stackNo
+            query02: item.stackNo,
           })
 
           await getAction('base/pdaGapi/getTaskImByStackNo', {
             stackNo: item.stackNo,
             linkNo: item.linkNo,
-            taskType: item.taskType
+            taskType: item.taskType,
           })
 
           await getAction('base/pdaGapi/checkByTarbinNo', {
             binNo: item.tarStorage,
-            taskNo: item.taskNo
+            taskNo: item.taskNo,
           })
 
           await postAction('base/pdaPapi/postdata', {
@@ -551,7 +551,7 @@ export default {
             query04: 0,
             query05: '0',
             query06: item.stackNo,
-            query07: item.taskNo
+            query07: item.taskNo,
           })
         } catch (error) {
           console.error('Error processing item:', error)
@@ -573,7 +573,7 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
@@ -582,7 +582,7 @@ export default {
       }
       this.queryParam.taskType = this.taskType + '_nlike'
       this.queryParam.taskStatus = 'dcl,dsx,wwc_nlike'
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.taskType = this.taskType
       this.loading = true
       getAction(this.url.list, params).then((res) => {
@@ -598,7 +598,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -615,7 +615,7 @@ export default {
       this.taskIds = selectedRowKeys.join(',')
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'taskNo', text: '任务单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
@@ -653,8 +653,8 @@ export default {
       fieldList.push({ type: 'string', value: 'linkLineItemNo', text: '关联行项目号', dictCode: '' })
       fieldList.push({ type: 'Text', value: 'remark', text: '备注', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped lang="less">

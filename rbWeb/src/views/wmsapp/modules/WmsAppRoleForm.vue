@@ -75,7 +75,7 @@ export default {
   name: 'WmsAppRoleForm',
   components: {},
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
@@ -86,7 +86,7 @@ export default {
     return {
       model: {},
       labelCol: {
-        span: 12,
+        span:12,
         xs: { span: 24 },
         sm: { span: 5 }
       },
@@ -109,7 +109,7 @@ export default {
     }
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {

@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class: { 'jee-hidden': disableSubmit } }"
@@ -16,14 +16,14 @@
 <script>
 import busiVehicleContaForm from './index.vue'
 export default {
-  name: 'TemplatesForm',
+  name: 'templatesForm',
   components: { busiVehicleContaForm },
   data() {
     return {
       title: '',
       width: 850,
       visible: false,
-      disableSubmit: false
+      disableSubmit: false,
     }
   },
   // 计算属性
@@ -56,8 +56,8 @@ export default {
     },
     handleCancel() {
       this.close()
-    }
-  }
+    },
+  },
 }
 </script>
 <style lang="scss" scoped></style>

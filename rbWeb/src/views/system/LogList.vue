@@ -47,13 +47,13 @@
                 style="left: 10px"
                 @click="searchQuery"
                 icon="search"
-              >{{ $t('查询') }}</a-button>
+              >{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px;left: 10px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </a-col>
           </span>
         </a-row>
@@ -79,11 +79,11 @@
       >
         <div style="margin-bottom: 5px">
           <a-badge status="success" style="vertical-align: middle;" />
-          <span style="vertical-align: middle;">{{ $t('请求方法:') }}{{ record.method }}</span>
+          <span style="vertical-align: middle;">{{$t('请求方法:')}}{{ record.method }}</span>
         </div>
         <div>
           <a-badge status="processing" style="vertical-align: middle;" />
-          <span style="vertical-align: middle;">{{ $t('请求参数:') }}{{ record.requestParam }}</span>
+          <span style="vertical-align: middle;">{{$t('请求参数:')}}{{ record.requestParam }}</span>
         </div>
       </div>
       <!-- 字符串超长截取省略号显示-->
@@ -162,7 +162,7 @@ export default {
         {
           title: this.$t('日志类型'),
           dataIndex: 'logType_dictText',
-          /* customRender:function (text) {
+          /*customRender:function (text) {
               if(text==1){
                 return "登录日志";
               }else if(text==2){
@@ -170,7 +170,7 @@ export default {
               }else{
                 return text;
               }
-            }, */
+            },*/
           align: 'center'
         },
         {
@@ -200,23 +200,23 @@ export default {
   },
   methods: {
     getQueryParams() {
-      const param = Object.assign({}, this.queryParam, this.isorter)
+      var param = Object.assign({}, this.queryParam, this.isorter)
       param.field = this.getQueryField()
       param.pageNo = this.ipagination.current
       param.pageSize = this.ipagination.pageSize
       delete param.createTimeRange // 时间参数不传递后台
       if (this.superQueryParams) {
-        param.superQueryParams = encodeURI(this.superQueryParams)
-        param.superQueryMatchType = this.superQueryMatchType
+        param['superQueryParams'] = encodeURI(this.superQueryParams)
+        param['superQueryMatchType'] = this.superQueryMatchType
       }
       return filterObj(param)
     },
 
     // 重置
     searchReset() {
-      const that = this
-      const logType = that.queryParam.logType
-      that.queryParam = {} // 清空查询区域参数
+      var that = this
+      var logType = that.queryParam.logType
+      that.queryParam = {} //清空查询区域参数
       that.queryParam.logType = logType
       that.loadData(this.ipagination.current)
     },
@@ -231,7 +231,7 @@ export default {
         this.columns.splice(7, 1)
       }
 
-      const that = this
+      let that = this
       that.queryParam.logType = key
       that.loadData()
     },

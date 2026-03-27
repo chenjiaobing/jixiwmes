@@ -12,7 +12,7 @@ export const VALIDATE_FAILED = Symbol()
 export function getRefPromise(vm, name) {
   return new Promise((resolve) => {
     (function next() {
-      const ref = vm.$refs[name]
+      let ref = vm.$refs[name]
       if (ref) {
         resolve(ref)
       } else {
@@ -28,7 +28,7 @@ export function getRefPromise(vm, name) {
 export function getInputNumberMaxValue(col, rowsValues) {
   let maxNum = 0
   Object.values(rowsValues).forEach((rowValue, index) => {
-    const val = rowValue[col.key]; let num
+    let val = rowValue[col.key], num
     try {
       num = Number.parseFloat(val)
     } catch {
@@ -75,10 +75,10 @@ export function getParentNodeByTagName(dom, tagName = 'body') {
 export function vxePackageToSuperQuery(columns, handler) {
   if (Array.isArray(columns)) {
     // 高级查询所需要的参数
-    const fieldList = []
+    let fieldList = []
     // 遍历列
     for (let i = 0; i < columns.length; i++) {
-      const col = columns[i]
+      let col = columns[i]
       if (col.type === JVXETypes.rowCheckbox ||
         col.type === JVXETypes.rowRadio ||
         col.type === JVXETypes.rowExpand ||
@@ -86,11 +86,11 @@ export function vxePackageToSuperQuery(columns, handler) {
       ) {
         continue
       }
-      const field = {
+      let field = {
         type: 'string',
         value: col.key,
         text: col.title,
-        dictCode: col.dictCode || col.dict
+        dictCode: col.dictCode || col.dict,
       }
       if (col.type === JVXETypes.date || col.type === JVXETypes.datetime) {
         field.type = col.type
@@ -127,17 +127,17 @@ export async function validateFormAndTables(form, cases, autoJumpTab) {
     throw `form 参数需要的是一个form对象，而传入的却是${typeof form}`
   }
   let dataMap = {}
-  const values = await new Promise((resolve, reject) => {
+  let values = await new Promise((resolve, reject) => {
     // 验证主表表单
     form.validateFields((err, values) => {
-      err ? reject({ error: VALIDATE_FAILED, originError: err }) : resolve(values)
+      err ? reject({error: VALIDATE_FAILED, originError: err}) : resolve(values)
     })
   })
-  Object.assign(dataMap, { formValue: values })
+  Object.assign(dataMap, {formValue: values})
   // 验证所有子表的表单
-  const subData = await validateTables(cases, autoJumpTab)
+  let subData = await validateTables(cases, autoJumpTab)
   // 合并最终数据
-  dataMap = Object.assign(dataMap, { tablesValue: subData })
+  dataMap = Object.assign(dataMap, {tablesValue: subData})
   return dataMap
 }
 
@@ -152,13 +152,13 @@ export function validateTables(cases, autoJumpTab = true) {
     throw `'validateTables'函数的'cases'参数需要的是一个数组，而传入的却是${typeof cases}`
   }
   return new Promise((resolve, reject) => {
-    const tablesData = []
+    let tablesData = []
     let index = 0
     if (!cases || cases.length === 0) {
       resolve()
     }
     (function next() {
-      const vm = cases[index]
+      let vm = cases[index]
       vm.validateTable().then(errMap => {
         // 校验通过
         if (!errMap) {
@@ -166,25 +166,23 @@ export function validateTables(cases, autoJumpTab = true) {
           // 判断校验是否全部完成，完成返回成功，否则继续进行下一步校验
           if (++index === cases.length) {
             resolve(tablesData)
-          } else {
- (
+          } else (
             next()
           )
-}
         } else {
           // 尝试获取tabKey，如果在ATab组件内即可获取
           let paneKey
-          const tabPane = getVmParentByName(vm, 'ATabPane')
+          let tabPane = getVmParentByName(vm, 'ATabPane')
           if (tabPane) {
             paneKey = tabPane.$vnode.key
             // 自动跳转到该表格
             if (autoJumpTab) {
-              const tabs = getVmParentByName(tabPane, 'Tabs')
+              let tabs = getVmParentByName(tabPane, 'Tabs')
               tabs && tabs.setActiveKey && tabs.setActiveKey(paneKey)
             }
           }
           // 出现未验证通过的表单，不再进行下一步校验，直接返回失败
-          reject({ error: VALIDATE_FAILED, index, paneKey, errMap })
+          reject({error: VALIDATE_FAILED, index, paneKey, errMap})
         }
       })
     })()

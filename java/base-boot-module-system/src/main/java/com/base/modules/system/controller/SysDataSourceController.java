@@ -74,7 +74,7 @@ public class SysDataSourceController extends BaseController<SysDataSource, ISysD
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
     @GetMapping(value = "/options")
@@ -89,7 +89,7 @@ public class SysDataSourceController extends BaseController<SysDataSource, ISysD
             option.put("text", item.getName());
             array.add(option);
         }
-        return Result.ok(array);
+        return Result.ok(String.valueOf(array));
     }
 
     /**
@@ -186,7 +186,7 @@ public class SysDataSourceController extends BaseController<SysDataSource, ISysD
     @GetMapping(value = "/queryById")
     public Result<?> queryById(@RequestParam(name = "id") String id) {
         SysDataSource sysDataSource = sysDataSourceService.getById(id);
-        return Result.ok(sysDataSource);
+        return Result.ok(String.valueOf(sysDataSource));
     }
 
     /**

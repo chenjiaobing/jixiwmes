@@ -1,12 +1,6 @@
 <template>
   <j-modal
-    :maskClosable="false"
-    :title="title"
-    :width="width"
-    :open="visible"
-    switchFullscreen
-    @ok="handleOk"
-    @cancel="close">
+    :maskClosable="false" :title="title" :width="width" :visible="visible" switchFullscreen @ok="handleOk" @cancel="close">
     <a-row :gutter="8">
       <a-col :span="20">
         <div class="printBody" id="printPutIn2" style="padding: 10px">
@@ -72,23 +66,23 @@
       <a-col :span="4">
         <div class="action">
           <p>
-            {{ $t('字体大小') }}：
+            {{$t('字体大小')}}：
             <a-input v-model="styleObj.fontSize"></a-input>
           </p>
           <p>
-            {{ $t('字体行高') }}：
+            {{$t('字体行高')}}：
             <a-input v-model="styleObj.lineHeight"></a-input>
           </p>
           <p>
-            {{ $t('字体加粗') }}：
+            {{$t('字体加粗')}}：
             <a-input v-model="styleObj.fontWeight"></a-input>
           </p>
           <p>
-            {{ $t('宽度') }}：
+            {{$t('宽度')}}：
             <a-input v-model="styleObj.width"></a-input>
           </p>
           <p>
-            {{ $t('高度') }}：
+            {{$t('高度')}}：
             <a-input v-model="styleObj.height"></a-input>
           </p>
           <p>
@@ -103,9 +97,9 @@
       </a-col>
     </a-row>
     <template #footer>
-      <a-button @click="close">{{ $t('取消') }}</a-button>
-      <a-button type="primary" v-print="'#printPutIn2'">{{ $t('预览') }}</a-button>
-      <a-button type="primary" @click="handleOk">{{ $t('保存') }}</a-button>
+      <a-button @click="close">{{$t('取消')}}</a-button>
+      <a-button type="primary" v-print="'#printPutIn2'">{{$t('预览')}}</a-button>
+      <a-button type="primary" @click="handleOk">{{$t('保存')}}</a-button>
     </template>
   </j-modal>
 </template>
@@ -130,13 +124,13 @@ export default {
       TabCon: [],
       TabFoo: [],
       TabTitle: [],
-      qrCode: []
+      qrCode: [],
     }
   },
   watch: {
     pitchOn: {
       handler: function (n, y) {
-        const cla = n[0]
+        let cla = n[0]
         this.styleObj = {
           fontSize: $(cla).css('font-size'),
           lineHeight: $(cla).css('line-height'),
@@ -145,32 +139,32 @@ export default {
           width: $(cla).css('width'),
           height: $(cla).css('height'),
           left: $(cla).css('left'),
-          top: $(cla).css('top')
+          top: $(cla).css('top'),
         }
       },
-      deep: true // 开启深度监控
+      deep: true, // 开启深度监控
     },
     styleObj: {
       handler: function (n, y) {
         this.pitchOn.map((v, i) => {
-          const top = $(v).css('top')
+          let top = $(v).css('top')
           $(v).css({ ...n, top })
         })
       },
-      deep: true // 开启深度监控
-    }
+      deep: true, // 开启深度监控
+    },
   },
 
   directives: {
     drag: function (el) {
-      const dragBox = el
+      let dragBox = el
       dragBox.onmousedown = (e) => {
-        const disX = e.clientX - dragBox.offsetLeft
-        const disY = e.clientY - dragBox.offsetTop
+        let disX = e.clientX - dragBox.offsetLeft
+        let disY = e.clientY - dragBox.offsetTop
         console.log(151, disX, disY)
         document.onmousemove = (e) => {
-          const left = e.clientX - disX
-          const top = e.clientY - disY
+          let left = e.clientX - disX
+          let top = e.clientY - disY
           dragBox.style.left = left + 'px'
           dragBox.style.top = top + 'px'
           console.log(157, (dragBox.style.left = left + 'px'), (dragBox.style.top = top + 'px'))
@@ -180,14 +174,14 @@ export default {
           document.onmouseup = null
         }
       }
-    }
+    },
   },
 
   created() {},
 
   mounted() {
     this.watchKeyEvent()
-    const that = this
+    let that = this
     $(document).on('click', '.Dialog', function (e) {
       that.clickPrintBody(e, this)
     })
@@ -212,11 +206,11 @@ export default {
     },
     clickPrintBody(e, that) {
       if (e.target === $(that)[0]) {
-        const str = $(that).attr('class')
-        const i = str.indexOf('p_')
-        const len = str.substring(i + 2, str.length)
+        let str = $(that).attr('class')
+        let i = str.indexOf('p_')
+        let len = str.substring(i + 2, str.length)
         if (this.onShfit) {
-          const index = this.pitchOn.indexOf('.p_' + len)
+          let index = this.pitchOn.indexOf('.p_' + len)
           if (index == -1) {
             this.pitchOn.push('.p_' + len)
           }
@@ -225,7 +219,7 @@ export default {
           this.pitchOn.push('.p_' + len)
         }
         this.domList.map((item, index) => {
-          const cla = '.p_' + item.id
+          let cla = '.p_' + item.id
           $(cla).css('background', '#fff')
           this.pitchOn.map((v, i) => {
             $(v).css('background', '#ececec')
@@ -234,13 +228,13 @@ export default {
       }
     },
     mouseDown(event) {
-      const screenX = event.screenX
-      const screenY = event.screenY
-      const width = $(event.path[0]).width()
-      const height = $(event.path[0]).height()
+      let screenX = event.screenX
+      let screenY = event.screenY
+      let width = $(event.path[0]).width()
+      let height = $(event.path[0]).height()
       document.onmousemove = (e) => {
-        const width2 = width - (screenX - e.screenX)
-        const height2 = height - (screenY - e.screenY)
+        let width2 = width - (screenX - e.screenX)
+        let height2 = height - (screenY - e.screenY)
         $(event.path[0]).width(width2)
         $(event.path[0]).height(height2)
       }
@@ -250,10 +244,10 @@ export default {
       }
     },
     mouseDown2(event) {
-      const screenY = event.screenY
-      const height = $(event.path[0]).height()
+      let screenY = event.screenY
+      let height = $(event.path[0]).height()
       document.onmousemove = (e) => {
-        const height2 = height - (screenY - e.screenY)
+        let height2 = height - (screenY - e.screenY)
         $(event.path[0]).height(height2)
       }
       document.onmouseup = (e) => {
@@ -267,7 +261,7 @@ export default {
 
     pClick(item, id) {
       if (this.onShfit) {
-        const index = this.pitchOn.indexOf('.p_' + item.id)
+        let index = this.pitchOn.indexOf('.p_' + item.id)
         if (index > -1) {
           this.pitchOn.splice(index, 1, '.p_' + item.id)
         } else {
@@ -278,7 +272,7 @@ export default {
         this.pitchOn.push('.p_' + id)
       }
       this.domList.map((item, index) => {
-        const cla = '.p_' + item.id
+        let cla = '.p_' + item.id
         $(cla).css('background', '#ececec')
         this.pitchOn.map((v, i) => {
           $(v).css('background', '#fff')
@@ -334,22 +328,22 @@ export default {
       this.mouseUp()
     },
     handleOk() {
-      const printTempDetailList = []
+      let printTempDetailList = []
       this.domList.map((item, index) => {
-        const cla = '.p_' + item.id
-        const sty = $(cla).attr('style')
+        let cla = '.p_' + item.id
+        let sty = $(cla).attr('style')
         console.log(sty)
         printTempDetailList.push({
           ...item,
           vueStyle: sty
         })
       })
-      const prom = { ...this.model, printTempDetailList }
+      let prom = { ...this.model, printTempDetailList }
       putAction('/print/printTemp/edit', prom).then(res => {
         this.close()
       })
     }
-  }
+  },
 }
 </script>
 

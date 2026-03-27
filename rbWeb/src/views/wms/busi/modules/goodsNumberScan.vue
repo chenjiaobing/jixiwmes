@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     :cancelText="$t('关闭')"
     @cancel="handleCancel"
@@ -44,7 +44,7 @@ export default {
           align: 'center',
           customRender: function (t, r, index) {
             return parseInt(index) + 1
-          }
+          },
         },
        {
           title: this.$t('物料名称'),
@@ -80,34 +80,34 @@ export default {
           title: this.$t('物料分类'),
           align: 'center',
           dataIndex: 'goodsType'
-        }
+        },
       ],
       dataSource: [],
-      selectedRowKeys: [],
-      selectionRows: []
+      selectedRowKeys:[],
+      selectionRows:[],
     }
   },
   methods: {
     onSelectChange(selectedRowKeys, selectionRows) {
-      this.selectedRowKeys = selectedRowKeys
-      this.selectionRows = selectionRows
+      this.selectedRowKeys = selectedRowKeys;
+      this.selectionRows = selectionRows;
     },
     open(e) {
       this.visible = true
       this.dataSource = e
-      this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectedRowKeys = [];
+      this.selectionRows = [];
     },
     handleOk() {
-      this.$emit('goodsNumberCallBack', this.selectionRows[0].goodsNo)
+      this.$emit("goodsNumberCallBack",this.selectionRows[0].goodsNo)
       this.handleCancel()
     },
     handleCancel() {
       this.visible = false
-    }
-  }
+    },
+  },
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 </style>

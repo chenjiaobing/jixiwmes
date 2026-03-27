@@ -1,19 +1,19 @@
 <template>
   <div>
     <!--<div class="user-login-other">-->
-    <!--<span>其他登录方式</span>-->
-    <!--<a @click="onThirdLogin('github')" title="github"><a-icon class="item-icon" type="github"></a-icon></a>-->
-    <!--<a @click="onThirdLogin('wechat_enterprise')" title="企业微信"><a-icon class="item-icon" type="wechat"></a-icon></a>-->
-    <!--<a @click="onThirdLogin('dingtalk')" title="钉钉"><a-icon class="item-icon" type="dingding"></a-icon></a>-->
-    <!--<a @click="onThirdLogin('wechat_open')" title="微信"><a-icon class="item-icon" type="wechat"></a-icon></a>-->
+      <!--<span>其他登录方式</span>-->
+      <!--<a @click="onThirdLogin('github')" title="github"><a-icon class="item-icon" type="github"></a-icon></a>-->
+      <!--<a @click="onThirdLogin('wechat_enterprise')" title="企业微信"><a-icon class="item-icon" type="wechat"></a-icon></a>-->
+      <!--<a @click="onThirdLogin('dingtalk')" title="钉钉"><a-icon class="item-icon" type="dingding"></a-icon></a>-->
+      <!--<a @click="onThirdLogin('wechat_open')" title="微信"><a-icon class="item-icon" type="wechat"></a-icon></a>-->
     <!--</div>-->
     <!-- 第三方登录绑定账号密码输入弹框 -->
-    <a-modal title="请输入密码" :open="thirdPasswordShow" @ok="thirdLoginCheckPassword" @cancel="thirdLoginNoPassword">
+    <a-modal title="请输入密码" :visible="thirdPasswordShow" @ok="thirdLoginCheckPassword" @cancel="thirdLoginNoPassword">
       <a-input-password placeholder="请输入密码" v-model="thirdLoginPassword" />
     </a-modal>
 
     <!-- 第三方登录提示是否绑定账号弹框 -->
-    <a-modal :footer="null" :closable="false" :open="thirdConfirmShow" :class="'ant-modal-confirm'">
+    <a-modal :footer="null" :closable="false" :visible="thirdConfirmShow" :class="'ant-modal-confirm'">
       <div class="ant-modal-confirm-body-wrapper">
         <div class="ant-modal-confirm-body">
           <a-icon type="question-circle" style="color:#faad14"/>
@@ -30,7 +30,7 @@
     </a-modal>
 
     <!-- 第三方登录绑定手机号 -->
-    <a-modal :open="bindingPhoneModal" :class="'ant-modal-confirm'">
+    <a-modal :visible="bindingPhoneModal" :class="'ant-modal-confirm'">
       <template slot="footer">
         <a-button key="submit" type="primary" @click="thirdHandleOk">
           确定
@@ -42,10 +42,10 @@
         </a-form-item>
         <a-form-item>
           <a-input
-            size="large"
-            type="text"
-            placeholder="手机号"
-            v-model="thirdPhone">
+              size="large"
+              type="text"
+              placeholder="手机号"
+              v-model="thirdPhone">
             <a-icon slot="prefix" type="mobile" :style="{ color: 'rgba(0,0,0,.25)' }"/>
           </a-input>
         </a-form-item>
@@ -54,21 +54,21 @@
           <a-col class="gutter-row" :span="16">
             <a-form-item>
               <a-input
-                size="large"
-                type="text"
-                placeholder="请输入验证码"
-                v-model="thirdCaptcha">
+                  size="large"
+                  type="text"
+                  placeholder="请输入验证码"
+                  v-model="thirdCaptcha">
                 <a-icon slot="prefix" type="mail" :style="{ color: 'rgba(0,0,0,.25)' }"/>
               </a-input>
             </a-form-item>
           </a-col>
           <a-col class="gutter-row" :span="8">
             <a-button
-              class="getCaptcha"
-              tabindex="-1"
-              :disabled="thirdState.smsSendBtn"
-              @click.stop.prevent="getThirdCaptcha"
-              v-text="!thirdState.smsSendBtn && '获取验证码' || (thirdState.time+' s')"></a-button>
+                class="getCaptcha"
+                tabindex="-1"
+                :disabled="thirdState.smsSendBtn"
+                @click.stop.prevent="getThirdCaptcha"
+                v-text="!thirdState.smsSendBtn && '获取验证码' || (thirdState.time+' s')"></a-button>
           </a-col>
         </a-row>
       </div>
@@ -77,14 +77,14 @@
 </template>
 
 <script>
-import { JeecgThirdLoginMixin } from '@/views/user/third/JeecgThirdLoginMixin'
+import { JeecgThirdLoginMixin } from '@views/user/third/JeecgThirdLoginMixin'
 export default {
-  name: 'ThirdLogin',
-  mixins: [JeecgThirdLoginMixin]
+  name: 'thirdLogin',
+  mixins: [JeecgThirdLoginMixin],
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .user-login-other {
   text-align: left;
   margin-top: 24px;

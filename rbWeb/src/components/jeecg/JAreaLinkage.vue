@@ -23,7 +23,7 @@
       @change="handleChange"
     />
     <div v-else>
-      <span style="color:red;"> Bad type value: {{ _type }}</span>
+      <span style="color:red;"> Bad type value: {{_type}}</span>
     </div>
   </div>
 </template>
@@ -37,7 +37,7 @@
     props: {
       value: {
         type: String,
-        required: false
+        required:false
       },
       // 组件的类型，可选值：
       // select 下拉样式
@@ -60,12 +60,12 @@
           type: ['cascader', 'select']
         },
         reloading: false,
-        areaData: ''
+        areaData:''
       }
     },
     computed: {
       _listeners() {
-        const listeners = { ...this.$listeners }
+        let listeners = { ...this.$listeners }
         // 去掉已使用的事件，防止冲突
         this.usedListeners.forEach(key => {
           delete listeners[key]
@@ -79,7 +79,7 @@
           console.error(`JAreaLinkage的type属性只能接收指定的值（${this.enums.type.join('|')}）`)
           return this.enums.type[0]
         }
-      }
+      },
     },
     watch: {
       value: {
@@ -87,10 +87,10 @@
         handler() {
           this.loadDataByValue(this.value)
         }
-      }
+      },
     },
     created() {
-      this.initAreaData()
+      this.initAreaData();
     },
     methods: {
 
@@ -106,19 +106,19 @@
           this.innerValue = []
         } else {
           this.initAreaData()
-          const arr = this.areaData.getRealCode(value)
+          let arr = this.areaData.getRealCode(value)
           this.innerValue = arr
         }
         this.reload()
       },
       /** 通过地区code获取子级 */
       loadDataByCode(value) {
-        const options = []
-        const data = pcaa[value]
+        let options = []
+        let data = pcaa[value]
         if (data) {
-          for (const key in data) {
+          for (let key in data) {
             if (data.hasOwnProperty(key)) {
-              options.push({ value: key, label: data[key] })
+              options.push({ value: key, label: data[key], })
             }
           }
           return options
@@ -129,26 +129,26 @@
       /** 判断是否有子节点 */
       hasChildren(options) {
         options.forEach(option => {
-          const data = this.loadDataByCode(option.value)
+          let data = this.loadDataByCode(option.value)
           option.isLeaf = data.length === 0
         })
       },
       handleChange(values) {
-        const value = values[values.length - 1]
+        let value = values[values.length - 1]
         this.$emit('change', value)
       },
-      initAreaData() {
-        if (!this.areaData) {
-          this.areaData = new Area()
+      initAreaData(){
+        if(!this.areaData){
+          this.areaData = new Area();
         }
-      }
+      },
 
     },
-    model: { prop: 'value', event: 'change' }
+    model: { prop: 'value', event: 'change' },
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .j-area-linkage {
     height:40px;
     ::v-deep .area-cascader-wrap .area-select {

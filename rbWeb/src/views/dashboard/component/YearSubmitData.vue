@@ -8,40 +8,40 @@
 import { getAction } from '@api/manage'
 
 export default {
-  name: 'YearSubmitData',
-  props: {
-    centerCode: {
-      type: String,
-      default: ''
+  name: "YearSubmitData",
+  props:{
+    centerCode:{
+      type:String,
+      default:''
     }
   },
-  watch: {
-    centerCode: {
+  watch:{
+    centerCode:{
       // immediate:true,
-      handler(newVal) {
+      handler(newVal){
         this.getList()
       }
-    }
+    },
   },
   data() {
     return {
       myChart: null,
-      id: '1452913622277283842',
-      xAxisData: [],
-      serierData: [],
-      color: ['#1F7EC2', '#16A3AD', '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc']
+      id:'1452913622277283842',
+      xAxisData:[],
+      serierData:[],
+      color: ['#1F7EC2', '#16A3AD', '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc'],
     }
   },
   methods: {
-    getList() {
-      getAction('/onl_cgreport_head/onlCgreportHead/queryListByCond', { id: this.id, par: this.centerCode }).then(res => {
-        if (res.success) {
-          res.result.forEach(item => {
+    getList(){
+      getAction('/onl_cgreport_head/onlCgreportHead/queryListByCond',{id:this.id,par:this.centerCode}).then(res=>{
+        if (res.success){
+          res.result.forEach(item=>{
             this.xAxisData.push(item.machine_name)
-            this.serierData.push((item.total / 3600).toFixed(1))
+            this.serierData.push((item.total/3600).toFixed(1))
           })
           this.initEchart()
-        } else {
+        }else{
           this.$message.error(this.title + ':' + res.message)
         }
       })
@@ -51,9 +51,9 @@ export default {
       this.setOption()
     },
     setOption() {
-      const that = this
-      const option = {
-        color: this.color,
+      let that = this
+      let option = {
+        color:this.color,
         grid: {
           top: '15%',
           left: '3%',
@@ -81,7 +81,7 @@ export default {
             show: false
           },
           axisLine: {
-            show: true,
+            show:true,
             lineStyle: {
               color: '#BABBBD',
               opacity: 0.5
@@ -93,16 +93,16 @@ export default {
             textStyle: {
               fontSize: 14
             }
-          }
+          },
         },
         yAxis: {
           type: 'value',
-          name: '小时',
+          name:'小时',
           axisTick: {
             show: false
           },
           axisLine: {
-            show: true,
+            show:true,
             lineStyle: {
               color: '#BABBBD',
               opacity: 0.5
@@ -116,7 +116,7 @@ export default {
             }
           },
           splitLine: {
-            show: false,
+            show:false,
             lineStyle: {
               color: '#57617B'
             }
@@ -132,17 +132,17 @@ export default {
             label: {
               show: true,
               position: 'top',
-              fontSize: 14
+              fontSize: 14,
               // color: '#56DAFD'
             },
             itemStyle: {
-              borderRadius: [5, 5, 0, 0]
-            }
+              borderRadius: [5, 5, 0, 0],
+            },
           }
         ]
       }
-      this.myChart.setOption(option)
-    }
+      this.myChart.setOption(option);
+    },
   }
 }
 </script>

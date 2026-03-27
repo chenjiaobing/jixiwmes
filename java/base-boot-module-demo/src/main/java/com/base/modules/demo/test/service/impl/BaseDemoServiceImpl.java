@@ -3,14 +3,12 @@ package com.base.modules.demo.test.service.impl;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.base.common.constant.CacheConstant;
+import com.base.modules.demo.test.entity.BaseDemo;
 import com.base.modules.demo.test.mapper.BaseDemoMapper;
 import com.base.modules.demo.test.service.IBaseDemoService;
 import org.apache.shiro.SecurityUtils;
-import com.base.common.constant.CacheConstant;
-import com.base.common.system.query.QueryGenerator;
-import com.base.modules.demo.test.entity.BaseDemo;
 import org.jeecg.common.system.vo.LoginUser;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,19 +19,17 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * @Description: sshuang 测试demo
+ * @Description: sshuang 测试 demo
  * @Author: base-boot
  * @Date:  2018-12-29
  * @Version: V1.0
  */
 @Service
 public class BaseDemoServiceImpl extends ServiceImpl<BaseDemoMapper, BaseDemo> implements IBaseDemoService {
-	@Autowired
-	BaseDemoMapper baseDemoMapper;
 	
 	/**
-	 * 事务控制在service层面
-	 * 加上注解：@Transactional，声明的方法就是一个独立的事务（有异常DB操作全部回滚）
+	 * 事务控制在 service 层面
+	 * 加上注解：@Transactional，声明的方法就是一个独立的事务（有异常 DB 操作全部回滚）
 	 */
 	@Override
 	@Transactional
@@ -41,29 +37,29 @@ public class BaseDemoServiceImpl extends ServiceImpl<BaseDemoMapper, BaseDemo> i
 		BaseDemo pp = new BaseDemo();
 		pp.setAge(1111);
 		pp.setName("测试事务  小白兔 1");
-		baseDemoMapper.insert(pp);
+		this.baseMapper.insert(pp);
 		
 		BaseDemo pp2 = new BaseDemo();
 		pp2.setAge(2222);
 		pp2.setName("测试事务  小白兔 2");
-		baseDemoMapper.insert(pp2);
+		this.baseMapper.insert(pp2);
 		
 		Integer.parseInt("hello");//自定义异常
 		
 		BaseDemo pp3 = new BaseDemo();
 		pp3.setAge(3333);
 		pp3.setName("测试事务  小白兔 3");
-		baseDemoMapper.insert(pp3);
+		this.baseMapper.insert(pp3);
     }
 
 
 	/**
-	 * 缓存注解测试： redis
+	 * 缓存注解测试：redis
 	 */
 	@Override
 	@Cacheable(cacheNames = CacheConstant.TEST_DEMO_CACHE, key = "#id")
 	public BaseDemo getByIdCacheable(String id) {
-		BaseDemo t = baseDemoMapper.selectById(id);
+		BaseDemo t = this.baseMapper.selectById(id);
 		System.err.println("---未读缓存，读取数据库---");
 		System.err.println(t);
 		return t;
@@ -73,8 +69,8 @@ public class BaseDemoServiceImpl extends ServiceImpl<BaseDemoMapper, BaseDemo> i
 	@Override
 	public IPage<BaseDemo> queryListWithPermission(int pageSize, int pageNo) {
 		Page<BaseDemo> page = new Page<>(pageNo, pageSize);
-		//编程方式，获取当前请求的数据权限规则SQL片段
-		String sql = QueryGenerator.installAuthJdbc(BaseDemo.class);
+		//编程方式，获取当前请求的数据权限规则 SQL 片段
+		String sql = com.base.common.system.util.BaseDataAutorUtils.loadDataSearchConditonSQLString();
 		return this.baseMapper.queryListWithPermission(page, sql);
 	}
 
@@ -87,9 +83,9 @@ public class BaseDemoServiceImpl extends ServiceImpl<BaseDemoMapper, BaseDemo> i
 		List<String> exportFieldsList = new ArrayList<>();
 		String permsPrefix = "testdemo:";
 		//查询配置菜单有效字段
-		List<String> allAuth = this.baseDemoMapper.queryAllAuth(permsPrefix);
+		List<String> allAuth = this.baseMapper.queryAllAuth(permsPrefix);
 		//查询已授权字段
-		List<String> userAuth = this.baseDemoMapper.queryUserAuth(sysUser.getId(),permsPrefix);
+		List<String> userAuth = this.baseMapper.queryUserAuth(sysUser.getId(),permsPrefix);
 		//列出未授权字段
 		for(String perms : allAuth){
 			if(!userAuth.contains(perms)){

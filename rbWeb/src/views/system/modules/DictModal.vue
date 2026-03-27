@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="600"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -66,7 +66,7 @@ export default {
   methods: {
     validateDictCode(rule, value, callback) {
       // 重复校验
-      const params = {
+      var params = {
         tableName: 'sys_dict',
         fieldName: 'dict_code',
         fieldVal: value,
@@ -109,7 +109,7 @@ export default {
           values.dictName = (values.dictName || '').trim()
           values.dictCode = (values.dictCode || '').trim()
           values.description = (values.description || '').trim()
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           let obj
           console.log(formData)
           if (!this.model.id) {

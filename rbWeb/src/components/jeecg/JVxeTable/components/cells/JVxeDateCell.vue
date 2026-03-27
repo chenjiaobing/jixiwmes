@@ -23,7 +23,7 @@
     props: {},
     data() {
       return {
-        innerDateValue: null
+        innerDateValue: null,
       }
     },
     computed: {
@@ -31,9 +31,9 @@
         return this.$type === JVXETypes.datetime
       },
       dateFormat() {
-        const format = this.originColumn.format
-        return format || (this.isDatetime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD')
-      }
+        let format = this.originColumn.format
+        return format ? format : (this.isDatetime ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD')
+      },
     },
     watch: {
       innerValue: {
@@ -55,8 +55,8 @@
     // 【组件增强】注释详见：JVxeCellMixins.js
     enhanced: {
       aopEvents: {
-        editActived: event => dispatchEvent(event, 'ant-calendar-picker', el => el.children[0].dispatchEvent(event.$event))
-      }
+        editActived: event => dispatchEvent(event, 'ant-calendar-picker', el => el.children[0].dispatchEvent(event.$event)),
+      },
     }
   }
 </script>

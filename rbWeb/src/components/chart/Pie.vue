@@ -9,8 +9,8 @@
 </template>
 
 <script>
-  import { ChartEventMixins } from './mixins/ChartMixins'
   const DataSet = require('@antv/data-set')
+  import { ChartEventMixins } from './mixins/ChartMixins'
 
   export default {
     name: 'Pie',
@@ -55,7 +55,7 @@
     },
     computed: {
       data() {
-        const dv = new DataSet.View().source(this.dataSource)
+        let dv = new DataSet.View().source(this.dataSource)
         // 计算数据百分比
         dv.transform({
           type: 'percent',

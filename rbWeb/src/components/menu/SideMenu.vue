@@ -3,12 +3,11 @@
     :class="['sider', isDesktop() ? null : 'shadow', theme, fixSiderbar ? 'ant-fixed-sidemenu' : null ]"
     width="210px"
     :collapsible="collapsible"
-    :collapsed="localCollapsed"
-    @update:collapsed="handleCollapsedChange"
+    v-model="collapsed"
     :trigger="null">
     <logo />
     <s-menu
-      :collapsed="localCollapsed"
+      :collapsed="collapsed"
       :menu="menus"
       :theme="theme"
       @select="onSelect"
@@ -19,75 +18,61 @@
 
 </template>
 
-<script setup>
-  import { ref, computed, watch } from 'vue'
-  import ALayoutSider from 'ant-design-vue/es/layout/Sider'
-  import Logo from '../tools/Logo.vue'
-  import SMenu from './index.js'
+<script>
+  import ALayoutSider from "ant-design-vue/es/layout/Sider"
+  import Logo from '../tools/Logo'
+  import SMenu from './index'
   import { mixin, mixinDevice } from '@/utils/mixin.js'
 
-  // 定义属性
-  const props = defineProps({
-    mode: {
-      type: String,
-      required: false,
-      default: 'inline'
+  export default {
+    name: "SideMenu",
+    components: { ALayoutSider, Logo, SMenu },
+    mixins: [mixin, mixinDevice],
+    props: {
+      mode: {
+        type: String,
+        required: false,
+        default: 'inline'
+      },
+      theme: {
+        type: String,
+        required: false,
+        default: 'dark'
+      },
+      collapsible: {
+        type: Boolean,
+        required: false,
+        default: false
+      },
+      collapsed: {
+        type: Boolean,
+        required: false,
+        default: false
+      },
+      menus: {
+        type: Array,
+        required: true
+      }
     },
-    theme: {
-      type: String,
-      required: false,
-      default: 'dark'
+    computed:{
+      smenuStyle() {
+        let style = { 'padding': '0' }
+        if (this.fixSiderbar) {
+          style['height'] = 'calc(100% - 45px)'
+          style['overflow'] = 'auto'
+          style['overflow-x'] = 'hidden'
+        }
+        return style
+      }
     },
-    collapsible: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    collapsed: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    menus: {
-      type: Array,
-      required: true
+    methods: {
+      onSelect (obj) {
+        this.$emit('menuSelect', obj)
+      }
     }
-  })
-
-  // 定义emit事件
-  const emit = defineEmits(['menuSelect', 'update:collapsed'])
-
-  // 使用ref创建本地collapsed状态
-  const localCollapsed = ref(props.collapsed)
-
-  // 监听props.collapsed变化，更新本地状态
-  watch(() => props.collapsed, (newVal) => {
-    localCollapsed.value = newVal
-  })
-
-  // 处理collapsed变化事件
-  const handleCollapsedChange = (value) => {
-    localCollapsed.value = value
-    emit('update:collapsed', value)
   }
-
-  // 处理菜单选择事件
-  const onSelect = (obj) => {
-    emit('menuSelect', obj)
-  }
-
-  // 计算属性
-  const smenuStyle = computed(() => {
-    const style = { padding: '0' }
-    if (props.fixSiderbar) {
-      style.height = 'calc(100% - 45px)'
-      style.overflow = 'auto'
-      style['overflow-x'] = 'hidden'
-    }
-    return style
-  })
 </script>
-<style lang="less">
+<style lang="less" scoped>
 
   /* update_begin author:sunjianlei date:20190509 for: 修改侧边导航栏滚动条的样式 */
   .sider {
@@ -203,7 +188,7 @@
 
       &.ant-menu-item-selected {
         & > a, & > a:hover {
-          color: #1890ff;
+          color: @primary-color;
         }
       }
     }

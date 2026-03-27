@@ -43,16 +43,10 @@
           </a-col>-->
             <a-col :xl="9" :lg="14" :md="12" :sm="24">
               <a-form-item :label="$t('创建时间')">
-                <j-date
-                  :placeholder="$t('请选择开始时间')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD HH:mm:ss"
+                <j-date :placeholder="$t('请选择开始时间')" class="query-group-cust" dateFormat="YYYY-MM-DD HH:mm:ss"
                   v-model="queryParam.createTime_begin"></j-date>
                 <span class="query-group-split-cust"></span>
-                <j-date
-                  :placeholder="$t('请选择结束时间')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD HH:mm:ss"
+                <j-date :placeholder="$t('请选择结束时间')" class="query-group-cust" dateFormat="YYYY-MM-DD HH:mm:ss"
                   v-model="queryParam.createTime_end"></j-date>
               </a-form-item>
             </a-col>
@@ -64,16 +58,10 @@
 
             <a-col :xl="9" :lg="14" :md="12" :sm="24">
               <a-form-item :label="$t('入库日期')">
-                <j-date
-                  :placeholder="$t('请选择开始日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD HH:mm:ss"
+                <j-date :placeholder="$t('请选择开始日期')" class="query-group-cust" dateFormat="YYYY-MM-DD HH:mm:ss"
                   v-model="queryParam.rkrq_begin"></j-date>
                 <span class="query-group-split-cust"></span>
-                <j-date
-                  :placeholder="$t('请选择结束日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD HH:mm:ss"
+                <j-date :placeholder="$t('请选择结束日期')" class="query-group-cust" dateFormat="YYYY-MM-DD HH:mm:ss"
                   v-model="queryParam.rkrq_end"></j-date>
               </a-form-item>
             </a-col>
@@ -154,6 +142,9 @@
       <!-- <a-button @click="handlePrint('rk')">批量打印标签</a-button> -->
       <a-button @click="handlePrint('box')">批量打印标签</a-button>
 
+
+
+
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" v-has="'admin:busiimboxbatchdel'" @click="batchDel">
@@ -181,21 +172,10 @@
         </template>
       </a-alert>
 
-      <e-table
-        ref="table"
-        size="middle"
-        bordered
-        headingCode="LwBusiImBoxList"
-        rowKey="id"
-        class="j-table-force-nowrap"
-        :loading="loading"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :expandedRowKeys="expandedRowKeys"
-        :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-        @expand="handleExpand"
-        @change="handleTableChange">
+      <e-table ref="table" size="middle" bordered headingCode="LwBusiImBoxList" rowKey="id" class="j-table-force-nowrap"
+        :loading="loading" :columns="columns" :dataSource="dataSource" :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys" :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
+        @expand="handleExpand" @change="handleTableChange">
 
         <template slot="htmlSlot" slot-scope="text">
           <div v-html="text"></div>
@@ -210,13 +190,7 @@
 
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            ghost
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+          <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
             <span>{{ $t('下载') }}</span>
           </a-button>
         </template>
@@ -283,117 +257,117 @@ export default {
                   width: 60,
                   align: 'center',
                   customRender: (t, r, index) => parseInt(index) + 1
-                }, */
+                },*/
         {
           title: this.$t('箱码'),
           align: 'center',
           // dataIndex: 'goodsGroupOut_dictText'
-          dataIndex: 'boxNo'
+          dataIndex: 'boxNo',
         },
         {
           title: this.$t('关联箱码'),
           align: 'center',
-          dataIndex: 'assboxno'
+          dataIndex: 'assboxno',
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('数量'),
           align: 'center',
-          dataIndex: 'boxNum'
+          dataIndex: 'boxNum',
         },
         {
           title: this.$t('关联单号'),
           align: 'center',
-          dataIndex: 'linkNo'
+          dataIndex: 'linkNo',
         },
         {
           title: this.$t('单位'),
           align: 'center',
-          dataIndex: 'unit'
+          dataIndex: 'unit',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'statusitem'
+          dataIndex: 'statusitem',
         },
         {
           title: this.$t('生产批次号'),
           align: 'center',
-          dataIndex: 'procharg'
+          dataIndex: 'procharg',
         },
         {
           title: this.$t('批次号'),
           align: 'center',
-          dataIndex: 'charg'
+          dataIndex: 'charg',
         },
         {
           title: this.$t('生产订单号'),
           align: 'center',
-          dataIndex: 'procode'
+          dataIndex: 'procode',
         },
         {
           title: this.$t('类型'),
           align: 'center',
-          dataIndex: 'type'
+          dataIndex: 'type',
         },
         {
           title: this.$t('工厂'),
           align: 'center',
-          dataIndex: 'werks'
+          dataIndex: 'werks',
         },
         {
           title: this.$t('库存地点'),
           align: 'center',
-          dataIndex: 'lgort'
+          dataIndex: 'lgort',
         },
         {
           title: this.$t('bin值'),
           align: 'center',
-          dataIndex: 'binv'
+          dataIndex: 'binv',
         },
         {
           title: this.$t('储位'),
           align: 'center',
-          dataIndex: 'binNo'
+          dataIndex: 'binNo',
         },
         {
           title: this.$t('盘点数量'),
           align: 'center',
-          dataIndex: 'pdNum'
+          dataIndex: 'pdNum',
         },
         {
           title: this.$t('托盘号'),
           align: 'center',
-          dataIndex: 'stackNo'
+          dataIndex: 'stackNo',
         },
         {
           title: this.$t('库存标识'),
           align: 'center',
-          dataIndex: 'attr3'
+          dataIndex: 'attr3',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         {
           title: this.$t('箱号'),
           align: 'center',
-          dataIndex: 'attr1'
+          dataIndex: 'attr1',
         },
         {
           title: this.$t('入库日期'),
@@ -408,7 +382,7 @@ export default {
         {
           title: this.$t('完成状态'),
           align: 'center',
-          dataIndex: 'attr2'
+          dataIndex: 'attr2',
         },
         {
           title: this.$t('创建日期'),
@@ -433,31 +407,31 @@ export default {
         {
           title: this.$t('客户编码'),
           align: 'center',
-          dataIndex: 'omsCusCode'
+          dataIndex: 'omsCusCode',
         },
         {
           title: this.$t('预留号'),
           align: 'center',
-          dataIndex: 'rsnum'
+          dataIndex: 'rsnum',
         },
         {
           title: this.$t('序列号'),
           align: 'center',
-          dataIndex: 'qrCode'
+          dataIndex: 'qrCode',
         },
         {
           title: this.$t('来源仓库或系统'),
           align: 'center',
-          dataIndex: 'source'
+          dataIndex: 'source',
         },
         {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'right',
+          fixed: "right",
           // width: 147,
-          scopedSlots: { customRender: 'action' }
-        }
+          scopedSlots: { customRender: 'action' },
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -471,9 +445,9 @@ export default {
         importExcelUrl: '/busi/busiIm/importExcelbox',
         importExcelMain: '/base/baseGoods/importExcelMain',
         importExcelSup: '/base/baseGoods/importExcelSup',
-        importExcelTrans: '/base/baseGoods/importExcelTrans'
+        importExcelTrans: '/base/baseGoods/importExcelTrans',
       },
-      superFieldList: []
+      superFieldList: [],
     }
   },
   watch: {
@@ -503,17 +477,17 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
     },
     importExcelMainUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelMain
+      return window._CONFIG['domianURL'] + this.url.importExcelMain
     },
     importExcelSupUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelSup
+      return window._CONFIG['domianURL'] + this.url.importExcelSup
     },
     importExcelTransUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelTrans
-    }
+      return window._CONFIG['domianURL'] + this.url.importExcelTrans
+    },
   },
   methods: {
     handleDelete: function (id) {
@@ -521,35 +495,35 @@ export default {
         this.$message.error(this.$t('请设置url.delete属性!'))
         return
       }
-      const that = this
+      var that = this;
       deleteAction(that.url.delete, { ids: id }).then((res) => {
         if (res.success) {
-          that.$message.success(res.message)
-          that.loadData()
+          that.$message.success(res.message);
+          that.loadData();
         } else {
-          that.$message.warning(res.message)
+          that.$message.warning(res.message);
         }
-      })
+      });
     },
     handlePrint(e) {
       if (this.selectedRowKeys.length < 1) {
         this.$message.warning(this.$t('请选择一条记录!'))
         return
       }
-      const ids = this.selectedRowKeys.join(',')
+      let ids = this.selectedRowKeys.join(',')
       // this.selectionRows.map((item, index) => {
       //   // item.goodsId = item.goodsCode
       //   item.eachBox = item.baseGoodscount
       //   item.goodsCode = item.goodsId
       //   item.proData = item.createTime
       // })
-      const data = {
+      let data = {
         list: this.selectionRows,
         param: {
           id: ids,
           type: e,
-          pageType: 'SHDJ'
-        }
+          pageType: 'SHDJ',
+        },
       }
       this.$refs.ShippingMark.onShow(data)
     },
@@ -573,7 +547,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'attr3', text: '备用3', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
@@ -591,11 +565,11 @@ export default {
       fieldList.push({ type: 'string', value: 'minStock', text: '库存下限', dictCode: '' })
       fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

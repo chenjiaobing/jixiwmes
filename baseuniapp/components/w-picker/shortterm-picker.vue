@@ -73,7 +73,7 @@
 				let totalDays=new Date(year,month,0).getDate();//计算当月有几天;
 				for(let month=1;month<=monthsLen;month++){
 					months.push(this.formatNum(month));
-				};
+				}
 				for(let day=1;day<=daysLen;day++){
 					days.push(this.formatNum(day));
 				}
@@ -114,7 +114,7 @@
 						label:label,
 						value:year+"-"+this.formatNum(month)+"-"+this.formatNum(day)
 					})
-				};
+				}
 				for(let i=0;i<24;i++){
 					hours.push({
 						label:this.formatNum(i),

@@ -188,28 +188,28 @@ export default {
   name: 'BusiPlanForm',
   components: {},
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   data() {
     return {
       model: {
         isXuni: 0,
         isReverse: 0,
-        status: '未上线'
+        status: '未上线',
       },
       span: '12',
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 10 }
+        sm: { span: 10 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 14 }
+        sm: { span: 14 },
       },
       confirmLoading: false,
       validatorRules: {
@@ -230,22 +230,22 @@ export default {
         status: [{ required: true, message: '请输入状态!' }],
         priority: [{ required: true, message: '请输入优先级!' }],
         whNo: [{ required: true, message: '请输入仓库代码!' }],
-        beforePlanDate: [{ required: true, message: '请输入提前准备时间(小时)!' }]
+        beforePlanDate: [{ required: true, message: '请输入提前准备时间(小时)!' }],
       },
       url: {
         add: '/busi/busiPlan/add',
         edit: '/busi/busiPlan/edit',
-        queryById: '/busi/busiPlan/queryById'
-      }
+        queryById: '/busi/busiPlan/queryById',
+      },
     }
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {
@@ -288,7 +288,7 @@ export default {
     },
     popupCallback(value, row) {
       this.model = Object.assign(this.model, row)
-    }
-  }
+    },
+  },
 }
 </script>

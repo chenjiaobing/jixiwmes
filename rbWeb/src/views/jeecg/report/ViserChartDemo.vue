@@ -91,21 +91,9 @@
   export default {
     name: 'ViserChartDemo',
     components: {
-      Bar,
-MiniBar,
-BarMultid,
-AreaChartTy,
-LineChartMultid,
-      Pie,
-Radar,
-DashChartDemo,
-MiniProgress,
-RankList,
-      TransferBar,
-Trend,
-Liquid,
-MiniArea,
-BarAndLine
+      Bar, MiniBar, BarMultid, AreaChartTy, LineChartMultid,
+      Pie, Radar, DashChartDemo, MiniProgress, RankList,
+      TransferBar, Trend, Liquid, MiniArea, BarAndLine
     },
     data() {
       return {
@@ -124,7 +112,7 @@ BarAndLine
     },
     methods: {
       loadData(x, y, max, min, before = '', after = '月') {
-        const data = []
+        let data = []
         for (let i = 0; i < 12; i += 1) {
           data.push({
             [x]: `${before}${i + 1}${after}`,

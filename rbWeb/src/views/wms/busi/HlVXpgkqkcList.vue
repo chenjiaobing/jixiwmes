@@ -1,37 +1,37 @@
 <template>
-  <a-card :bordered="false">
-    <OperateGuidance :wfUrl="imgUrl"></OperateGuidance>
+  <a-card :bordered='false'>
+    <OperateGuidance :wfUrl='imgUrl'></OperateGuidance>
     <!-- 查询区域 -->
-    <div class="table-page-search-wrapper">
-      <a-form layout="inline" @keyup.enter.native="searchQuery">
-        <a-row :gutter="24">
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+    <div class='table-page-search-wrapper'>
+      <a-form layout='inline' @keyup.enter.native='searchQuery'>
+        <a-row :gutter='24'>
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('卷烟编码')">
-              <a-input :placeholder="$t('请输入')" v-model="queryParam.productcode"></a-input>
+              <a-input :placeholder="$t('请输入')" v-model='queryParam.productcode'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('卷烟名称')">
-              <a-input :placeholder="$t('请输入')" v-model="queryParam.productname"></a-input>
+              <a-input :placeholder="$t('请输入')" v-model='queryParam.productname'></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('库区名称')">
               <j-multi-select-tag
-                v-model="queryParam.kuqu"
-                dictCode="kuqutype"
+                v-model='queryParam.kuqu'
+                dictCode='kuqutype'
                 :placeholder="$t('请选择')"
               >
               </j-multi-select-tag>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <span style="float: left; overflow: hidden" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{
-                $t('重置')
-              }}</a-button>
-              <a @click="handleToggleSearch" style="margin-left: 8px">
+          <a-col :xl='6' :lg='7' :md='8' :sm='24'>
+            <span style='float: left; overflow: hidden' class='table-page-search-submitButtons'>
+              <a-button type='primary' @click='searchQuery' icon='search'>{{ $t('查询') }}</a-button>
+              <a-button type='primary' @click='searchReset' icon='reload' style='margin-left: 8px'>{{
+                  $t('重置')
+                }}</a-button>
+              <a @click='handleToggleSearch' style='margin-left: 8px'>
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
               </a>
@@ -42,75 +42,75 @@
     </div>
     <!-- 查询区域-END -->
     <!-- 操作按钮区域 -->
-    <div class="table-operator">
-      <a-button @click="printBusiStock()">{{ $t('打印清单') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('小品规盘点表')">{{ $t('导出') }}</a-button>
+    <div class='table-operator'>
+      <a-button @click='printBusiStock()'>{{ $t('打印清单') }}</a-button>
+      <a-button type='primary' icon='download' @click="handleExportXls('小品规盘点表')">{{ $t('导出') }}</a-button>
     </div>
 
     <!-- table区域-begin -->
     <div>
-      <div class="ant-alert ant-alert-info" style="margin-bottom: 16px">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a
+      <div class='ant-alert ant-alert-info' style='margin-bottom: 16px'>
+        <i class='anticon anticon-info-circle ant-alert-icon'></i> {{ $t('已选择') }}
+        <a style='font-weight: 600'>{{ selectedRowKeys.length }}</a
         >{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
-        <!--        <a style='margin-left: 24px' @click='onLoadSumGoodsStockNum'>{{ $t('刷新统计') }}</a>-->
-        <!--        <span style='margin-left: 30px'>{{ $t('条数：'+ reduceT) }}</span>-->
-        <!--        <span style='margin-left: 30px'>{{ $t('件数：'+ reduceJ) }}</span>-->
-        <!--        <span style='margin-left: 30px'>{{ $t('万支数：'+ reduceW) }}</span>-->
+        <a style='margin-left: 24px' @click='onClearSelected'>{{ $t('清空') }}</a>
+<!--        <a style='margin-left: 24px' @click='onLoadSumGoodsStockNum'>{{ $t('刷新统计') }}</a>-->
+<!--        <span style='margin-left: 30px'>{{ $t('条数：'+ reduceT) }}</span>-->
+<!--        <span style='margin-left: 30px'>{{ $t('件数：'+ reduceJ) }}</span>-->
+<!--        <span style='margin-left: 30px'>{{ $t('万支数：'+ reduceW) }}</span>-->
       </div>
 
       <e-table
-        headingCode="HlVXpgkqkcList"
-        ref="table"
-        size="middle"
+        headingCode='HlVXpgkqkcList'
+        ref='table'
+        size='middle'
         bordered
-        rowKey="index"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        class="j-table-force-nowrap"
-        @change="handleTableChange"
-        :rowSelection="{ fixed: true, selectedRowKeys, onChange: onSelectChange }"
-        @setChange="handleSetChange"
+        rowKey='index'
+        :columns='columns'
+        :dataSource='dataSource'
+        :pagination='ipagination'
+        :loading='loading'
+        class='j-table-force-nowrap'
+        @change='handleTableChange'
+        :rowSelection='{ fixed: true, selectedRowKeys, onChange: onSelectChange }'
+        @setChange='handleSetChange'
       >
-        <template slot="htmlSlot" slot-scope="text">
-          <div v-html="text"></div>
+        <template slot='htmlSlot' slot-scope='text'>
+          <div v-html='text'></div>
         </template>
-        <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无图片') }}</span>
+        <template slot='imgSlot' slot-scope='text'>
+          <span v-if='!text' style='font-size: 12px; font-style: italic'>{{ $t('无图片') }}</span>
           <img
             v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt=""
-            style="max-width: 80px; font-size: 12px; font-style: italic"
+            :src='getImgView(text)'
+            height='25px'
+            alt=''
+            style='max-width: 80px; font-size: 12px; font-style: italic'
           />
         </template>
-        <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
+        <template slot='fileSlot' slot-scope='text'>
+          <span v-if='!text' style='font-size: 12px; font-style: italic'>{{ $t('无文件') }}</span>
           <a-button
             v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)"
+            :ghost='true'
+            type='primary'
+            icon='download'
+            size='small'
+            @click='downloadFile(text)'
             v-has="'admin:sskcDwLoad'"
           >
             {{ $t('下载') }}
           </a-button>
         </template>
 
-        <span slot="action" slot-scope="text, record">
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+        <span slot='action' slot-scope='text, record'>
+          <a @click='handleDetail(record)'>{{ $t('详情') }}</a>
         </span>
       </e-table>
     </div>
-    <ShippingMark ref="ShippingMark" />
-    <busi-stock-modal ref="modalForm" @ok="modalFormOk"></busi-stock-modal>
-    <print-v-xpgkqkc-list ref="printVXpgkqkc"/>
+    <ShippingMark ref='ShippingMark' />
+    <busi-stock-modal ref='modalForm' @ok='modalFormOk'></busi-stock-modal>
+    <print-v-xpgkqkc-list ref='printVXpgkqkc'/>
   </a-card>
 </template>
 
@@ -172,7 +172,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -213,14 +213,14 @@ export default {
       ],
       url: {
         list: '/Hl/vBusiStock/getXpgkqkcPage',
-        exportXlsUrl: '/Hl/vBusiStock/exportXlsVXpgkqkc'
+        exportXlsUrl: '/Hl/vBusiStock/exportXlsVXpgkqkc',
         // sumGoodsStockNum: '/Hl/vBusiStock/sumGoodsStockNum',
       },
       dictOptions: {},
       superFieldList: [],
-      reduceT: 0,
-      reduceJ: 0,
-      reduceW: 0
+      reduceT : 0,
+      reduceJ : 0,
+      reduceW : 0,
     }
   },
   created() {
@@ -233,31 +233,31 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   watch: {
-    'queryParam'(newVal, oldVal) {
-      this.onLoadSumGoodsStockNum()
+    "queryParam"(newVal,oldVal){
+      this.onLoadSumGoodsStockNum();
     }
   },
   methods: {
     onLoadSumGoodsStockNum() {
-      const that = this
-      getAction(this.url.sumGoodsStockNum, that.queryParam).then(res => {
+      let that = this;
+      getAction(this.url.sumGoodsStockNum,that.queryParam).then(res => {
         if (res.success) {
           console.log('onLoadSumGoodsStockNum-万州所有库区物料详细汇总统计：' + JSON.stringify(res))
-          that.reduceT = res.result.reduceT
-          that.reduceJ = res.result.reduceJ
-          that.reduceW = res.result.reduceW
+          that.reduceT = res.result.reduceT;
+          that.reduceJ = res.result.reduceJ;
+          that.reduceW = res.result.reduceW;
         }
       })
     },
     printBusiStock() {
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams()//查询条件
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          const datas = res.result.records || res.result
+          let datas = res.result.records || res.result
           console.log('盘点库存清单：' + JSON.stringify(datas))
           this.$refs.printVXpgkqkc.show(datas)
         }
@@ -266,7 +266,7 @@ export default {
     initDictConfig() {
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'productcode', text: '物料编码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'productname', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'ycqty', text: '烟仓库存(条)', dictCode: '' })

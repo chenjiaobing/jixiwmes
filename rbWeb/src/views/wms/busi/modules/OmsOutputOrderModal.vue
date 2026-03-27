@@ -2,7 +2,7 @@
   <j-modal
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     switchFullscreen
     @ok="handleOk"
@@ -98,7 +98,7 @@
             prop="omsOrderCode"
           >
             <span class="icon">$</span>
-            <span class="line">{{ totalPrice }}</span>
+            <span class="line">{{totalPrice}}</span>
           </a-form-model-item>
         </a-col>
       </a-row>
@@ -108,7 +108,7 @@
 
 <script>
 import OmsOutputOrderForm from './OmsOutputOrderForm'
-import { getAction, postAction } from '@/api/manage'
+import { getAction,postAction } from '@/api/manage'
 
 export default {
   name: 'OmsOutputOrderModal',
@@ -156,7 +156,7 @@ export default {
       console.log('4444444444')
       this.visible = true
       this.model = e
-      console.log(this.model, 777)
+      console.log(this.model,777)
       this.getWeight()
     },
     close() {
@@ -191,7 +191,7 @@ export default {
     handleOk() {
       // this.$refs.form.validate(valid => {
         // if (valid) {
-          const obj = {
+          let obj = {
             // ...this.model,
             id: this.model.id,
             omsShipmentsTrackingName: this.model.omsShipmentsTrackingName,
@@ -218,7 +218,7 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .total {
   margin-top: 5px;
 }

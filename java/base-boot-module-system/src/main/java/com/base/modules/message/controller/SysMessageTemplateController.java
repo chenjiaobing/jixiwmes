@@ -1,11 +1,9 @@
 package com.base.modules.message.controller;
 
-import java.util.Arrays;
-import java.util.Map;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
+import com.alibaba.fastjson.JSON;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.base.common.api.vo.Result;
 import com.base.common.system.base.controller.BaseController;
 import com.base.common.system.query.QueryGenerator;
@@ -13,23 +11,15 @@ import com.base.modules.message.entity.MsgParams;
 import com.base.modules.message.entity.SysMessageTemplate;
 import com.base.modules.message.service.ISysMessageTemplateService;
 import com.base.modules.message.util.PushMsgUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.alibaba.fastjson.JSON;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-
-import lombok.extern.slf4j.Slf4j;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.Arrays;
+import java.util.Map;
 
 /**
  * @Description: 消息模板
@@ -61,7 +51,7 @@ public class SysMessageTemplateController extends BaseController<SysMessageTempl
 		QueryWrapper<SysMessageTemplate> queryWrapper = QueryGenerator.initQueryWrapper(sysMessageTemplate, req.getParameterMap());
 		Page<SysMessageTemplate> page = new Page<SysMessageTemplate>(pageNo, pageSize);
 		IPage<SysMessageTemplate> pageList = sysMessageTemplateService.page(page, queryWrapper);
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
 	}
 
 	/**
@@ -121,7 +111,7 @@ public class SysMessageTemplateController extends BaseController<SysMessageTempl
 	@GetMapping(value = "/queryById")
 	public Result<?> queryById(@RequestParam(name = "id", required = true) String id) {
 		SysMessageTemplate sysMessageTemplate = sysMessageTemplateService.getById(id);
-        return Result.ok(sysMessageTemplate);
+        return Result.ok(String.valueOf(sysMessageTemplate));
 	}
 
 	/**

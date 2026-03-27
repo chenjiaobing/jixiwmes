@@ -103,7 +103,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 
   .avatar-upload-wrapper {
     height: 200px;

@@ -11,11 +11,11 @@
 
 <script>
   export default {
-    name: 'FooterToolBar'
+    name: "FooterToolBar"
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .toolbar {
     position: fixed;
     width: 100%;

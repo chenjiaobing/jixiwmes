@@ -192,7 +192,7 @@ public class DlMockController {
             return Result.error("读取数据失败！");
         }
         IPage<JSONObject> page = this.queryDataPage(dataList, parentId, pageNo, pageSize);
-        return Result.ok(page);
+        return Result.ok(String.valueOf(page));
     }
 
     /**
@@ -326,7 +326,7 @@ public class DlMockController {
             record.put("tug_status", tugStatusMap);
         }
         page.setRecords(records);
-        return Result.ok(page);
+        return Result.ok(String.valueOf(page));
     }
 
     /**

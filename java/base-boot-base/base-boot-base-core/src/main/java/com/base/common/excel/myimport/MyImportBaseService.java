@@ -17,17 +17,27 @@ import org.jeecgframework.poi.util.PoiPublicUtil;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
+/**
+ * Excel 导入基础服务类
+ * 提供注解解析、字段反射、字典处理、保存等公共能力
+ */
 public class MyImportBaseService {
+
     public MyImportBaseService() {
     }
 
-    public void addEntityToMap(String targetId, Field field, ExcelImportEntity excelEntity, Class<?> pojoClass, List<Method> getMethods, Map<String, ExcelImportEntity> temp) throws Exception {
+    /**
+     * 将实体字段解析并加入导入映射
+     */
+    public void addEntityToMap(String targetId, Field field, ExcelImportEntity excelEntity, Class<?> pojoClass,
+                               List<Method> getMethods, Map<String, ExcelImportEntity> temp) throws Exception {
         Excel excel = field.getAnnotation(Excel.class);
         excelEntity = new ExcelImportEntity();
         excelEntity.setType(excel.type());
@@ -35,31 +45,31 @@ public class MyImportBaseService {
         excelEntity.setSaveType(excel.imageType());
         excelEntity.setReplace(excel.replace());
         excelEntity.setDatabaseFormat(excel.databaseFormat());
-        excelEntity.setVerify(this.getImportVerify(field));
+        excelEntity.setVerify(getImportVerify(field));
         excelEntity.setSuffix(excel.suffix());
         excelEntity.setNumFormat(excel.numFormat());
         excelEntity.setGroupName(excel.groupName());
         excelEntity.setMultiReplace(excel.multiReplace());
+
+        // 字典替换
         if (StringUtils.isNotEmpty(excel.dicCode())) {
-            AutoPoiDictServiceI jeecgDictService = null;
-
+            AutoPoiDictServiceI dictService;
             try {
-                jeecgDictService = ApplicationContextUtil.getContext().getBean(AutoPoiDictServiceI.class);
-            } catch (Exception var10) {
+                dictService = ApplicationContextUtil.getContext().getBean(AutoPoiDictServiceI.class);
+            } catch (Exception e) {
+                dictService = null;
             }
-
-            if (jeecgDictService != null) {
-                String[] dictReplace = jeecgDictService.queryDict(excel.dictTable(), excel.dicCode(), excel.dicText());
-                if (excelEntity.getReplace() != null && dictReplace != null && dictReplace.length != 0) {
+            if (dictService != null) {
+                String[] dictReplace = dictService.queryDict(excel.dictTable(), excel.dicCode(), excel.dicText());
+                if (excelEntity.getReplace() != null && dictReplace != null && dictReplace.length > 0) {
                     excelEntity.setReplace(dictReplace);
                 }
             }
         }
 
-        this.getExcelField(targetId, field, excelEntity, excel, pojoClass);
+        getExcelField(targetId, field, excelEntity, excel, pojoClass);
         if (getMethods != null) {
-            List<Method> newMethods = new ArrayList();
-            newMethods.addAll(getMethods);
+            List<Method> newMethods = new ArrayList<>(getMethods);
             newMethods.add(excelEntity.getMethod());
             excelEntity.setMethods(newMethods);
         }
@@ -67,6 +77,9 @@ public class MyImportBaseService {
         temp.put(excelEntity.getName(), excelEntity);
     }
 
+    /**
+     * 解析字段校验注解
+     */
     public ExcelVerifyEntity getImportVerify(Field field) {
         ExcelVerify verify = field.getAnnotation(ExcelVerify.class);
         if (verify != null) {
@@ -81,72 +94,76 @@ public class MyImportBaseService {
             entity.setRegexTip(verify.regexTip());
             entity.setTel(verify.isTel());
             return entity;
-        } else {
-            return null;
         }
+        return null;
     }
 
-    public void getAllExcelField(String targetId, Field[] fields, Map<String, ExcelImportEntity> excelParams, List<ExcelCollectionParams> excelCollection, Class<?> pojoClass, List<Method> getMethods) throws Exception {
-        ExcelImportEntity excelEntity = null;
-
-        for(int i = 0; i < fields.length; ++i) {
-            Field field = fields[i];
+    /**
+     * 递归获取所有 Excel 导入字段
+     */
+    public void getAllExcelField(String targetId, Field[] fields, Map<String, ExcelImportEntity> excelParams,
+                                 List<ExcelCollectionParams> excelCollection, Class<?> pojoClass,
+                                 List<Method> getMethods) throws Exception {
+        for (Field field : fields) {
             if (!PoiPublicUtil.isNotUserExcelUserThis(null, field, targetId)) {
+                // 集合类型（子表）
                 if (PoiPublicUtil.isCollection(field.getType())) {
                     ExcelCollectionParams collection = new ExcelCollectionParams();
                     collection.setName(field.getName());
-                    Map<String, ExcelImportEntity> temp = new HashMap();
-                    ParameterizedType pt = (ParameterizedType)field.getGenericType();
-                    Class<?> clz = (Class)pt.getActualTypeArguments()[0];
+                    Map<String, ExcelImportEntity> temp = new HashMap<>();
+                    ParameterizedType pt = (ParameterizedType) field.getGenericType();
+                    Class<?> clz = (Class<?>) pt.getActualTypeArguments()[0];
                     collection.setType(clz);
-                    this.getExcelFieldList(targetId, PoiPublicUtil.getClassFields(clz), clz, temp, (List)null);
+                    getExcelFieldList(targetId, PoiPublicUtil.getClassFields(clz), clz, temp, null);
                     collection.setExcelParams(temp);
                     collection.setExcelName(field.getAnnotation(ExcelCollection.class).name());
-                    this.additionalCollectionName(collection);
+                    additionalCollectionName(collection);
                     excelCollection.add(collection);
-                } else if (PoiPublicUtil.isJavaClass(field)) {
-                    this.addEntityToMap(targetId, field, (ExcelImportEntity)excelEntity, pojoClass, getMethods, excelParams);
-                } else {
-                    List<Method> newMethods = new ArrayList();
+                }
+                // 基础类型
+                else if (PoiPublicUtil.isJavaClass(field)) {
+                    addEntityToMap(targetId, field, null, pojoClass, getMethods, excelParams);
+                }
+                // 实体嵌套类型
+                else {
+                    List<Method> newMethods = new ArrayList<>();
                     if (getMethods != null) {
                         newMethods.addAll(getMethods);
                     }
-
-                    newMethods.add(PoiPublicUtil.getMethod(field.getName(), pojoClass));
+                    newMethods.add(PoiPublicUtil.getMethod(field.getName(), pojoClass, field.getType()));
                     ExcelEntity excel = field.getAnnotation(ExcelEntity.class);
                     if (excel.show()) {
-                        Map<String, ExcelImportEntity> subExcelParams = new HashMap();
-                        this.getAllExcelField(targetId, PoiPublicUtil.getClassFields(field.getType()), subExcelParams, excelCollection, field.getType(), newMethods);
-                        Iterator var13 = subExcelParams.keySet().iterator();
-
-                        while(var13.hasNext()) {
-                            String key = (String)var13.next();
-                            excelParams.put(excel.name() + "_" + key, subExcelParams.get(key));
+                        Map<String, ExcelImportEntity> subExcelParams = new HashMap<>();
+                        getAllExcelField(targetId, PoiPublicUtil.getClassFields(field.getType()),
+                                subExcelParams, excelCollection, field.getType(), newMethods);
+                        for (Map.Entry<String, ExcelImportEntity> entry : subExcelParams.entrySet()) {
+                            excelParams.put(excel.name() + "_" + entry.getKey(), entry.getValue());
                         }
                     } else {
-                        this.getAllExcelField(targetId, PoiPublicUtil.getClassFields(field.getType()), excelParams, excelCollection, field.getType(), newMethods);
+                        getAllExcelField(targetId, PoiPublicUtil.getClassFields(field.getType()),
+                                excelParams, excelCollection, field.getType(), newMethods);
                     }
                 }
             }
         }
-
     }
 
+    /**
+     * 给集合字段增加前缀
+     */
     private void additionalCollectionName(ExcelCollectionParams collection) {
-        Set<String> keys = new HashSet();
-        keys.addAll(collection.getExcelParams().keySet());
-        Iterator var3 = keys.iterator();
-
-        while(var3.hasNext()) {
-            String key = (String)var3.next();
-            collection.getExcelParams().put(collection.getExcelName() + "_" + key, collection.getExcelParams().get(key));
-            collection.getExcelParams().remove(key);
+        Set<String> keys = new HashSet<>(collection.getExcelParams().keySet());
+        for (String key : keys) {
+            ExcelImportEntity entity = collection.getExcelParams().remove(key);
+            collection.getExcelParams().put(collection.getExcelName() + "_" + key, entity);
         }
-
     }
 
+    /**
+     * 解析单个字段配置
+     */
     public void getExcelField(String targetId, Field field, ExcelImportEntity excelEntity, Excel excel, Class<?> pojoClass) throws Exception {
-        excelEntity.setName(this.getExcelName(excel.name(), targetId));
+        excelEntity.setName(getExcelName(excel.name(), targetId));
         String fieldname = field.getName();
         excelEntity.setMethod(PoiPublicUtil.getMethod(fieldname, pojoClass, field.getType(), excel.importConvert()));
         if (StringUtils.isNotEmpty(excel.importFormat())) {
@@ -154,95 +171,108 @@ public class MyImportBaseService {
         } else {
             excelEntity.setFormat(excel.format());
         }
-
     }
 
-    public void getExcelFieldList(String targetId, Field[] fields, Class<?> pojoClass, Map<String, ExcelImportEntity> temp, List<Method> getMethods) throws Exception {
-        ExcelImportEntity excelEntity = null;
-
-        for(int i = 0; i < fields.length; ++i) {
-            Field field = fields[i];
+    /**
+     * 获取对象字段列表
+     */
+    public void getExcelFieldList(String targetId, Field[] fields, Class<?> pojoClass,
+                                  Map<String, ExcelImportEntity> temp, List<Method> getMethods) throws Exception {
+        for (Field field : fields) {
             if (!PoiPublicUtil.isNotUserExcelUserThis(null, field, targetId)) {
                 if (PoiPublicUtil.isJavaClass(field)) {
-                    this.addEntityToMap(targetId, field, (ExcelImportEntity)excelEntity, pojoClass, getMethods, temp);
+                    addEntityToMap(targetId, field, null, pojoClass, getMethods, temp);
                 } else {
-                    List<Method> newMethods = new ArrayList();
+                    List<Method> newMethods = new ArrayList<>();
                     if (getMethods != null) {
                         newMethods.addAll(getMethods);
                     }
-
                     newMethods.add(PoiPublicUtil.getMethod(field.getName(), pojoClass, field.getType()));
-                    this.getExcelFieldList(targetId, PoiPublicUtil.getClassFields(field.getType()), field.getType(), temp, newMethods);
+                    getExcelFieldList(targetId, PoiPublicUtil.getClassFields(field.getType()),
+                            field.getType(), temp, newMethods);
                 }
             }
         }
-
     }
 
+    /**
+     * 获取多语言表头名
+     */
     public String getExcelName(String exportName, String targetId) {
-        if (exportName.indexOf("_") < 0) {
+        if (exportName.indexOf('_') < 0) {
             return InterExpUtil.exp(exportName);
         } else if (StringUtils.isBlank(targetId)) {
             return InterExpUtil.exp(exportName);
         } else {
             String[] arr = exportName.split(",");
-            String[] var4 = arr;
-            int var5 = arr.length;
-
-            for(int var6 = 0; var6 < var5; ++var6) {
-                String str = var4[var6];
-                if (str.indexOf(targetId) != -1) {
+            for (String str : arr) {
+                if (str.contains(targetId)) {
                     return InterExpUtil.exp(str.replace("_" + targetId, ""));
                 }
             }
-
             return null;
         }
     }
 
+    /**
+     * 多级方法调用获取值
+     */
     public Object getFieldBySomeMethod(List<Method> list, Object t) throws Exception {
-        for(int i = 0; i < list.size() - 1; ++i) {
+        for (int i = 0; i < list.size() - 1; ++i) {
             Method m = list.get(i);
             t = m.invoke(t);
         }
-
         return t;
     }
 
+    /**
+     * 保存错误Excel到服务器
+     */
     public void saveThisExcel(ImportParams params, Class<?> pojoClass, boolean isXSSFWorkbook, Workbook book) throws Exception {
-        String path = PoiPublicUtil.getWebRootPath(this.getSaveExcelUrl(params, pojoClass));
+        String path = PoiPublicUtil.getWebRootPath(getSaveExcelUrl(params, pojoClass));
         File savefile = new File(path);
-        if (!savefile.exists()) {
-            savefile.mkdirs();
+        if (!savefile.exists() && !savefile.mkdirs()) {
+            throw new IOException("创建目录失败：" + path);
         }
 
         SimpleDateFormat format = new SimpleDateFormat("yyyMMddHHmmss");
-        FileOutputStream fos = new FileOutputStream(path + "/" + format.format(new Date()) + "_" + Math.round(Math.random() * 100000.0D) + (isXSSFWorkbook ? ".xlsx" : ".xls"));
-        book.write(fos);
-        fos.close();
+        String fileName = format.format(new Date()) + "_" + (int) (Math.random() * 100000)
+                + (isXSSFWorkbook ? ".xlsx" : ".xls");
+        File saveFile = new File(savefile, fileName);
+
+        try (FileOutputStream fos = new FileOutputStream(saveFile)) {
+            book.write(fos);
+        }
     }
 
-    public String getSaveExcelUrl(ImportParams params, Class<?> pojoClass) throws Exception {
-        String url = "";
-        if (params.getSaveUrl().equals("upload/excelUpload")) {
-            url = pojoClass.getName().split("\\.")[pojoClass.getName().split("\\.").length - 1];
-            return params.getSaveUrl() + "/" + url;
+    /**
+     * 获取Excel保存路径
+     */
+    public String getSaveExcelUrl(ImportParams params, Class<?> pojoClass) {
+        if ("upload/excelUpload".equals(params.getSaveUrl())) {
+            String className = pojoClass.getSimpleName();
+            return params.getSaveUrl() + "/" + className;
         } else {
             return params.getSaveUrl();
         }
     }
 
+    /**
+     * 多级方法赋值
+     */
     public void setFieldBySomeMethod(List<Method> setMethods, Object object, Object value) throws Exception {
-        Object t = this.getFieldBySomeMethod(setMethods, object);
+        Object t = getFieldBySomeMethod(setMethods, object);
         setMethods.get(setMethods.size() - 1).invoke(t, value);
     }
 
+    /**
+     * 给字段赋值
+     */
     public void setValues(ExcelImportEntity entity, Object object, Object value) throws Exception {
         if (entity.getMethods() != null) {
-            this.setFieldBySomeMethod(entity.getMethods(), object, value);
+            setFieldBySomeMethod(entity.getMethods(), object, value);
         } else {
             entity.getMethod().invoke(object, value);
         }
-
     }
 }

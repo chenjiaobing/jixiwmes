@@ -7,14 +7,14 @@
       :placeholder="$t('输入流程名称')"
       @search="onSearchProcess"
     />
-    <a-button @click="onSearchProcess(searchProcessKey)" type="primary">{{ $t('查询') }}</a-button>
-    <a-button @click="onSearchProcess('')" type="primary">{{ $t('重置') }}</a-button>
-    <a-button @click="handleToApplyList" type="primary" style="float: right;">{{ $t('前往我的申请列表') }}</a-button>
+    <a-button @click="onSearchProcess(searchProcessKey)" type="primary">{{$t('查询')}}</a-button>
+    <a-button @click="onSearchProcess('')" type="primary">{{$t('重置')}}</a-button>
+    <a-button @click="handleToApplyList" type="primary" style="float: right;">{{$t('前往我的申请列表')}}</a-button>
     <a-empty description="无流程可供选择" v-if="activeKeyAll.length==0" />
     <div v-else>
       <a-collapse v-model="activeKey">
         <a-collapse-panel
-          v-for="(value, index) in activeKeyAll"
+          v-for="(value, index)  in activeKeyAll"
           :header="filterDictText(dictOptions,value)||'未分类'"
           :key="value"
         >
@@ -23,17 +23,17 @@
               <a-card>
                 <div slot="title">
                   <a-row>
-                    <a-col span="12" :title="item.name">{{ $t(item.name) }}</a-col>
+                    <a-col span="12" :title="item.name">{{$t(item.name)}}</a-col>
                     <a-col span="12" style="text-align: right;">
-                      <a href="javascript:void (0)" @click="chooseProcess(item)">{{ $t('发起申请') }}</a>
+                      <a href="javascript:void (0)" @click="chooseProcess(item)">{{$t('发起申请')}}</a>
                     </a-col>
                   </a-row>
                 </div>
-                <b>{{ $t('版本：') }}</b>
-                v.{{ item.version }}
+                <b>{{$t('版本：')}}</b>
+                v.{{item.version}}
                 <br />
-                <b>{{ $t('说明：') }}</b>
-                {{ item.description }}
+                <b>{{$t('说明：')}}</b>
+                {{item.description}}
               </a-card>
             </a-list-item>
           </a-list>
@@ -69,7 +69,7 @@ import JTreeSelect from '@/components/jeecg/JTreeSelect'
 import { initDictOptions, filterDictText } from '@/components/dict/JDictSelectUtil'
 import historicDetail from '@/views/activiti/historicDetail'
 export default {
-  name: 'ApplyHome',
+  name: 'applyHome',
   mixins: [activitiMixin],
   components: {
     JEllipsis,
@@ -121,7 +121,7 @@ export default {
   },
   methods: {
     initDictConfig() {
-      // 初始化字典 - 流程分类
+      //初始化字典 - 流程分类
       initDictOptions('bpm_process_type').then(res => {
         if (res.success) {
           this.dictOptions = res.result
@@ -130,7 +130,7 @@ export default {
     },
     filterDictText(dictOptions, text) {
       if (dictOptions instanceof Array) {
-        for (const dictItem of dictOptions) {
+        for (let dictItem of dictOptions) {
           if (text === dictItem.value) {
             console.log(dictItem.text)
             return this.$t(dictItem.text)
@@ -139,18 +139,18 @@ export default {
       }
       return text || text == 'null' ? '' : text
     },
-    /* 加载流程列表 */
+    /*加载流程列表*/
     getProcessList() {
       this.addApplyLoading = true
       this.getAction(this.url.getProcessDataList, { status: 1, roles: true })
         .then(res => {
           this.activeKeyAll = []
           if (res.success) {
-            let result = res.result || []
+            var result = res.result || []
             if (result.length > 0) {
-              const searchProcessKey = this.searchProcessKey
+              let searchProcessKey = this.searchProcessKey
               if (searchProcessKey) {
-                // 过滤条件
+                //过滤条件
                 result = _.filter(result, function(o) {
                   return o.name.indexOf(searchProcessKey) > -1
                 })
@@ -184,12 +184,12 @@ export default {
       this.lcModa.visible = true
       console.log('发起', v)
     },
-    /* 提交成功申请后 */
+    /*提交成功申请后*/
     afterSub(formData) {
       this.lcModa.visible = false
       this.$message(this.$t('请前往我的申请列表提交审批！'))
     },
-    /* 前往我的申请页面 */
+    /*前往我的申请页面*/
     handleToApplyList() {
       this.$router.push({ path: '/activiti/applyList' })
     }

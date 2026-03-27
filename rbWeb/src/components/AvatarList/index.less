@@ -1,6 +1,7 @@
-// 使用具体数值替换ant-design-vue变量
-@avatar-list-prefix-cls: ant-pro-avatar-list;
-@avatar-list-item-prefix-cls: ant-pro-avatar-list-item;
+@import "../index";
+
+@avatar-list-prefix-cls: ~"@{ant-pro-prefix}-avatar-list";
+@avatar-list-item-prefix-cls: ~"@{ant-pro-prefix}-avatar-list-item";
 
 .@{avatar-list-prefix-cls} {
   display: inline-block;
@@ -16,10 +17,10 @@
 
 .@{avatar-list-item-prefix-cls} {
   display: inline-block;
-  font-size: 14px; /* @font-size-base */
+  font-size: @font-size-base;
   margin-left: -8px;
-  width: 32px; /* @avatar-size-base */
-  height: 32px; /* @avatar-size-base */
+  width: @avatar-size-base;
+  height: @avatar-size-base;
 
   :global {
     .ant-avatar {
@@ -29,13 +30,13 @@
   }
 
   &.large {
-    width: 40px; /* @avatar-size-lg */
-    height: 40px; /* @avatar-size-lg */
+    width: @avatar-size-lg;
+    height: @avatar-size-lg;
   }
 
   &.small {
-    width: 24px; /* @avatar-size-sm */
-    height: 24px; /* @avatar-size-sm */
+    width: @avatar-size-sm;
+    height: @avatar-size-sm;
   }
 
   &.mini {

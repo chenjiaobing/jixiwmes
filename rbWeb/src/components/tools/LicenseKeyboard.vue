@@ -1,71 +1,53 @@
 <template>
-  <div class="app-license-keyboard" :class="[customClass]">
-    <span @click="show()">
-      <slot>
-        <i class="el-icon-s-grid icon" />
-        <font>{{ $t('软键盘') }}</font>
-      </slot>
-    </span>
-    <div v-if="isShow" class="license-container" :class="[customLicenseClass]" :style="{background:keyboardBg,opacity,fontSize}">
-      <div class="license-bar">
-        <span class="res-view" :style="{fontSize}">{{ $t('预览') }}: {{ licenseNumber }}</span>
-        <div>
-          <span class="confirm" :style="{fontSize}" @click="confirm()">{{ $t('完成') }}</span>
-          <span class="close" :style="{fontSize}" @click="close()">{{ $t('关闭') }}</span>
+    <div class="app-license-keyboard" :class="[customClass]">
+        <span @click="show()">
+            <slot>
+                <i class="el-icon-s-grid icon" /> 
+                <font>{{ $t('软键盘') }}</font>
+            </slot>
+        </span>
+        <div v-if="isShow" class="license-container" :class="[customLicenseClass]" :style="{background:keyboardBg,opacity,fontSize}">
+            <div class="license-bar">
+                <span class="res-view" :style="{fontSize}">{{ $t('预览') }}: {{ licenseNumber }}</span>
+                <div>
+                    <span class="confirm" :style="{fontSize}" @click="confirm()">{{ $t('完成') }}</span>
+                    <span class="close" :style="{fontSize}" @click="close()">{{ $t('关闭') }}</span>
+                </div>
+            </div>
+            <template v-if="type">
+                <template v-for="(items,k) in licenseNumberModels">
+                    <div :key="k" class="license-buttons">
+                        <span v-if="k== 3" :disabled="!licenseNumber" class="model" :class="{'disabled-btn':!licenseNumber}" :style="keyStyle" @click="toggle()">
+                            {{ $t('切换') }}
+                        </span>
+                        <template v-for="(item,j) in items">
+                            <span :key="j" @click="handleChinese(item)" :style="keyStyle">{{ item }}</span>
+                        </template>
+                        <span v-if="k== 3" class="delete" :disabled="!licenseNumber" :class="{'disabled-btn':!licenseNumber}" :style="keyStyle">{{$t('删除')}}</span>
+                    </div>
+                </template>
+            </template>
+            <template v-else>
+                <template v-for="(items,k) in abcAndNums">
+                    <div :key="k" class="license-buttons">
+                        <span v-if="k== 3" :disabled="!licenseNumber" class="model" :class="{'disabled-btn':!licenseNumber}" :style="keyStyle" @click="toggle()">
+                            {{ $t('切换') }}
+                        </span>
+                        <template v-for="(item,j) in items">
+                            <span :key="j" @click="handleAbcNum(item)" :style="keyStyle">{{ item }}</span>
+                        </template>
+                        <span v-if="k== 3" class="delete" :disabled="!licenseNumber" :class="{'disabled-btn':!licenseNumber}" :style="keyStyle" @click="deleteLicense()">{{$t('删除')}}</span>
+                    </div>
+                </template>
+            </template>
         </div>
-      </div>
-      <template v-if="type">
-        <template v-for="(items,k) in licenseNumberModels">
-          <div :key="k" class="license-buttons">
-            <span
-              v-if="k== 3"
-              :disabled="!licenseNumber"
-              class="model"
-              :class="{'disabled-btn':!licenseNumber}"
-              :style="keyStyle"
-              @click="toggle()">
-              {{ $t('切换') }}
-            </span>
-            <template v-for="(item,j) in items">
-              <span :key="j" @click="handleChinese(item)" :style="keyStyle">{{ item }}</span>
-            </template>
-            <span v-if="k== 3" class="delete" :disabled="!licenseNumber" :class="{'disabled-btn':!licenseNumber}" :style="keyStyle">{{ $t('删除') }}</span>
-          </div>
-        </template>
-      </template>
-      <template v-else>
-        <template v-for="(items,k) in abcAndNums">
-          <div :key="k" class="license-buttons">
-            <span
-              v-if="k== 3"
-              :disabled="!licenseNumber"
-              class="model"
-              :class="{'disabled-btn':!licenseNumber}"
-              :style="keyStyle"
-              @click="toggle()">
-              {{ $t('切换') }}
-            </span>
-            <template v-for="(item,j) in items">
-              <span :key="j" @click="handleAbcNum(item)" :style="keyStyle">{{ item }}</span>
-            </template>
-            <span
-              v-if="k== 3"
-              class="delete"
-              :disabled="!licenseNumber"
-              :class="{'disabled-btn':!licenseNumber}"
-              :style="keyStyle"
-              @click="deleteLicense()">{{ $t('删除') }}</span>
-          </div>
-        </template>
-      </template>
     </div>
-  </div>
 </template>
 <script>
-  import { ajaxGetDictItems } from '@/api/api'
-const theme = '#3d51aa'
+  import {ajaxGetDictItems} from '@/api/api'
+const theme = '#3d51aa';
 export default {
-    name: 'LicenseKeyboard',
+    name:'LicenseKeyboard',
     model: {
         value: 'license',
         event: 'confirm'
@@ -76,74 +58,74 @@ export default {
             type: [String],
             default: null
         },
-        // 顶级节点自定义的class
+        //顶级节点自定义的class
         customClass: {
             required: false,
             type: [String],
             default: null
         },
-        // 键盘容器节点自定义的class
+        //键盘容器节点自定义的class
         customLicenseClass: {
             required: false,
             type: [String],
             default: null
         },
-        // 键盘背景
-        keyboardBg: {
+        //键盘背景
+        keyboardBg:{
             required: false,
             type: [String],
             default: null
         },
-        // 键盘字体颜色
-        fontColor: {
+        //键盘字体颜色
+        fontColor:{
             required: false,
             type: [String],
             default: null
         },
-        // 键盘按钮的边框颜色
-        keyBorderColor: {
+        //键盘按钮的边框颜色
+        keyBorderColor:{
             required: false,
             type: [String],
             default: theme
         },
-        // 键盘背景
-        keyBg: {
+        //键盘背景
+        keyBg:{ 
             required: false,
             type: [String],
             default: null
         },
-        // 键盘的透明度
-        opacity: {
+        //键盘的透明度
+        opacity:{
             required: false,
             type: [Number],
             default: 1
         },
-        // 默认的字体大小 16px => 1rem
-        fontSize: {
+        //默认的字体大小 16px => 1rem
+        fontSize:{
             required: false,
             type: [String],
             default: '1rem'
         },
-        // 键盘的默认圆角
-        borderRadius: {
+        //键盘的默认圆角
+        borderRadius:{  
             required: false,
             type: [String],
             default: null
         },
-        // 是否只在移动端使用 默认false,在pc端使用的时候,建议全部使用手动配置字体大小的方法,区别在于是否会开启字体响应,其中使用了autosize的方法,会改变跟元素的font-size
-        isMobile: {
+        //是否只在移动端使用 默认false,在pc端使用的时候,建议全部使用手动配置字体大小的方法,区别在于是否会开启字体响应,其中使用了autosize的方法,会改变跟元素的font-size
+        isMobile:{
             required: false,
             type: [Boolean],
             default: false
         }
     },
-    computed: {
-        keyStyle() {
+    computed:{
+        keyStyle(){
             return {
-                color: this.fontColor,
-                background: this.keyBg,
-                borderColor: this.keyBorderColor,
-                fontSize: this.fontSize,
+                color:this.fontColor,
+                background:this.keyBg,
+                borderColor:this.keyBorderColor,
+                fontSize:this.fontSize,
                 borderRadius: this.borderRadius
             }
         }
@@ -159,92 +141,94 @@ export default {
             ],
             abcAndNums: [
                 [1, 2, 3, 4, 5, 6, 7, 8, 9, 0],
-                ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-                ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-                ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
+                [`Q`, `W`, `E`, `R`, `T`, `Y`, `U`, `I`, `O`,`P`],
+                [`A`, `S`, `D`, `F`, `G`, `H`, `J`, `K`, `L`],
+                [`Z`, `X`, `C`, `V`, `B`, `N`, `M`]
             ],
             type: true,
-            licenseNumber: null // 车牌输入的值
-        }
+            licenseNumber: null //车牌输入的值
+        };
     },
     watch: {
         licenseNumber(val) {
-            // 删除完的时候返回到初始界面
+            //删除完的时候返回到初始界面
             if (!val) {
-                this.type = true
+                this.type = true;
             }
         }
     },
-    mounted() {
-        if (this.isMobile) {
-            this.init()
+    mounted(){
+        if(this.isMobile){
+            this.init();
             // this.GetDictItem();
             // this.GetDictItem();
         }
+      
     },
     methods: {
-        GetDictItem(dictCode) {
+        GetDictItem(dictCode){
             ajaxGetDictItems(dictCode, null).then((res) => {
                 if (res.success && res.result) {
-                    if (dictCode == '') { this.licenseNumberModels = res.result }
+                    if(dictCode == '')
+                    this.licenseNumberModels = res.result
                 }
             })
         },
-        init() {
-            !(function(win, doc) {
-                const setFontSize = () => {
+        init(){
+            !(function(win, doc){
+                const setFontSize = ()=> {
                     // 获取window 宽度
                     // zepto实现 $(window).width()就是这么干的
-                    const winWidth = window.innerWidth
-                    const size = (winWidth / 375) * 16
-                    doc.documentElement.style.fontSize = size + 'px'
+                    let winWidth = window.innerWidth;
+                    let size = (winWidth / 375) * 16;
+                    doc.documentElement.style.fontSize =  size + 'px';
                 }
-                const evt = 'onorientationchange' in win ? 'orientationchange' : 'onresize'
-                let timer = null
+                let evt = 'onorientationchange' in win ? 'orientationchange' : 'onresize';
+                let timer = null;
                 win.addEventListener(evt, function() {
-                    clearTimeout(timer)
-                    timer = setTimeout(setFontSize, 300)
-                }, false)
+                    clearTimeout(timer);
+                    timer = setTimeout(setFontSize, 300);
+                }, false);
                 win.addEventListener('pageshow', function(e) {
                     if (e.persisted) {
-                        clearTimeout(timer)
-                        timer = setTimeout(setFontSize, 300)
+                        clearTimeout(timer);
+                        timer = setTimeout(setFontSize, 300);
                     }
-                }, false)
-                // 初始化
-                setFontSize()
-            }(window, document))
+                }, false);
+                //初始化
+                setFontSize();
+            }(window, document));
         },
         /**
          * 弹出键盘
          */
         show() {
-            this.isShow = true
-            this.licenseNumber = null
-            this.type = true
+            this.isShow = true;
+            this.licenseNumber = null;
+            this.type = true;
         },
         /**
          * 切换
          */
         toggle() {
             if (this.licenseNumber) {
-                this.type = !this.type
+                this.type = !this.type;
             }
         },
         /**
          * 汉字输入
          */
         handleChinese(key) {
-            this.licenseNumber = key
-            // 输入1个汉字切换到英文输入
-            this.type = false
+            this.licenseNumber = key;
+            //输入1个汉字切换到英文输入
+            this.type = false;
         },
         /**
          * 数字和字母输入
          */
         handleAbcNum(key) {
-            if (this.licenseNumber.length < 8) { // 最多允许输入8位
-                this.licenseNumber += key
+            if (this.licenseNumber.length < 8) { //最多允许输入8位
+                this.licenseNumber += key;
             }
         },
         /**
@@ -252,7 +236,7 @@ export default {
          */
         deleteLicense() {
             if (this.licenseNumber) {
-                this.licenseNumber = this.licenseNumber.substring(0, this.licenseNumber.length - 1)
+                this.licenseNumber = this.licenseNumber.substring(0, this.licenseNumber.length - 1);
             }
         },
         /**
@@ -260,20 +244,20 @@ export default {
          */
         confirm() {
             if (this.licenseNumber) {
-                this.$emit('confirm', this.licenseNumber)
+                this.$emit('confirm', this.licenseNumber);
             }
-            this.isShow = false
+            this.isShow = false;
         },
         /**
          * 关闭
          */
         close() {
-            this.isShow = false
+            this.isShow = false;
         }
     }
-}
+};
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .app-license-keyboard{
     .icon{
         font-size: 1.125rem;

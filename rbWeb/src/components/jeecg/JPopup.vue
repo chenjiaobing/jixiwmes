@@ -3,13 +3,7 @@
     <!---->
     <a-input @click="openModal" :placeholder="$t('请选择')" v-model="showText" readOnly :disabled="disabled">
       <a-icon slot="prefix" type="cluster" :title="title"/>
-      <a-icon
-        v-if="showText"
-        slot="suffix"
-        type="close-circle"
-        @click="handleEmpty"
-        :title="$t('清空')"
-        v-show="!disabled"/>
+      <a-icon v-if="showText" slot="suffix" type="close-circle" @click="handleEmpty" :title="$t('清空')" v-show="!disabled"/>
     </a-input>
 
     <j-popup-onl-report
@@ -82,11 +76,11 @@
         required: false,
         default: false
       },
-      // popup动态参数 支持系统变量语法
-      param: {
+      //popup动态参数 支持系统变量语法
+      param:{
         type: Object,
         required: false,
-        default: () => {}
+        default: ()=>{}
       },
       /** 分组ID，用于将多个popup的请求合并到一起，不传不分组 */
       groupId: String
@@ -102,7 +96,7 @@
     computed: {
       uniqGroupId() {
         if (this.groupId) {
-          const { groupId, code, field, orgFields, destFields } = this
+          let { groupId, code, field, orgFields, destFields } = this
           return `${groupId}_${code}_${field}_${orgFields}_${destFields}`
         }
       }
@@ -139,11 +133,11 @@
       },
       handleEmpty() {
         this.showText = ''
-        const destFieldsArr = this.destFields.split(',')
+        let destFieldsArr = this.destFields.split(',')
         if (destFieldsArr.length === 0) {
           return
         }
-        const res = {}
+        let res = {}
         for (let i = 0; i < destFieldsArr.length; i++) {
           res[destFieldsArr[i]] = ''
         }
@@ -155,44 +149,44 @@
       },
       callBack(rows) {
         // update--begin--autor:lvdandan-----date:20200630------for：多选时未带回多个值------
-        const orgFieldsArr = this.orgFields.split(',')
-        const destFieldsArr = this.destFields.split(',')
+        let orgFieldsArr = this.orgFields.split(',')
+        let destFieldsArr = this.destFields.split(',')
         let resetText = false
         if (this.field && this.field.length > 0) {
           this.showText = ''
           resetText = true
         }
-        const res = {}
+        let res = {}
         if (orgFieldsArr.length > 0) {
           for (let i = 0; i < orgFieldsArr.length; i++) {
-            const tempDestArr = []
-            for (const rw of rows) {
+            let tempDestArr = []
+            for(let rw of rows){
               let val = rw[orgFieldsArr[i]]
-              if (!val) {
-                val = ''
+              if(!val){
+                val = ""
               }
               tempDestArr.push(val)
             }
-            res[destFieldsArr[i]] = tempDestArr.join(',')
+            res[destFieldsArr[i]] = tempDestArr.join(",")
           }
           if (resetText === true) {
-            const tempText = []
-            for (const rw of rows) {
+            let tempText = []
+            for(let rw of rows){
               let val = rw[orgFieldsArr[destFieldsArr.indexOf(this.field)]]
-              if (!val) {
-                val = ''
+              if(!val){
+                val = ""
               }
               tempText.push(val)
             }
-            this.showText = tempText.join(',')
+            this.showText = tempText.join(",")
           }
           // update--end--autor:lvdandan-----date:20200630------for：多选时未带回多个值------
         }
         if (this.triggerChange) {
-          // v-dec时即triggerChange为true时 将整个对象给form页面 让他自己setFieldsValue
+          //v-dec时即triggerChange为true时 将整个对象给form页面 让他自己setFieldsValue
           this.$emit('callback', res)
         } else {
-          // v-model时 需要传一个参数field 表示当前这个字段 从而根据这个字段的顺序找到原始值
+          //v-model时 需要传一个参数field 表示当前这个字段 从而根据这个字段的顺序找到原始值
           // this.$emit("input",row[orgFieldsArr[destFieldsArr.indexOf(this.field)]])
           this.$emit('input', this.showText, res)
         }

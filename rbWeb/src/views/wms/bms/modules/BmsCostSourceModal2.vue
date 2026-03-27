@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     :switchFullscreen="true"
     :footer="null"
@@ -24,8 +24,8 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset" style="margin-left: 8px">{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -34,21 +34,21 @@
     <a-button type="primary" class="print-button" @click="calculate">计算</a-button>
     <!-- <print-multi-modal ref="printForm" @ok="modalFormOk" /> -->
 
-    <a-table
-      ref="table"
-      size="middle"
-      :scroll="{x:true}"
-      bordered
-      rowKey="index"
-      :columns="columns"
-      :dataSource="dataSource"
-      :pagination="ipagination"
-      :expandedRowKeys="expandedRowKeys"
-      @expand="handleExpand"
-      :loading="loading"
-      :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange,type:'radio'}"
-      class="j-table-force-nowrap"
-      @change="handleTableChange">
+      <a-table
+        ref="table"
+        size="middle"
+        :scroll="{x:true}"
+        bordered
+        rowKey="index"
+        :columns="columns"
+        :dataSource="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        @expand="handleExpand"
+        :loading="loading"
+        :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange,type:'radio'}"
+        class="j-table-force-nowrap"
+        @change="handleTableChange">
     </a-table>
   </j-modal>
 </template>
@@ -57,36 +57,36 @@
 
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-import { getAction, postAction } from '@/api/manage'
+import { getAction,postAction} from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
-    JDate
+    JDate,
   },
   mixins: [JeecgListMixin],
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '计费规则',
-      width: 1080,
+      title:"计费规则",
+      width:1080,
       visible: false,
       model: {},
-      isAddPoint: false,
-      selectObj: {},
+      isAddPoint:false,
+      selectObj:{},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
        columns: [
@@ -169,18 +169,18 @@ export default {
           title: '有效结束时间',
           align: 'center',
           dataIndex: 'costValidEnd'
-        }
+        },
       ],
       expandedRowKeys: [],
-      dictOptions: {},
+      dictOptions:{},
       url: {
-        list: '/bms/bmsCostRuleH/list'
+        list: '/bms/bmsCostRuleH/list',
       },
       /* 排序参数 */
-      isorter: {
+      isorter:{
         column: 'createTime,id',
-        order: 'desc,desc'
-      }
+        order: 'desc,desc',
+      },
     }
   },
   created () {
@@ -193,57 +193,58 @@ export default {
           this.expandedRowKeys.push(record.id)
         }
       },
-    list() {
-      this.loadData()
-      this.visible = true
+    list(){
+      this.loadData();
+      this.visible = true;
         },
         onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
-        console.log(this.selectedRowKeys, this.selectionRows, '我是数据')
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
+        console.log(this.selectedRowKeys,this.selectionRows,'我是数据')
         },
-        calculate() {
-            if (!this.selectionRows || this.selectionRows.length == 0) {
+        calculate(){
+            if(!this.selectionRows || this.selectionRows.length == 0){
             this.$message.warn('请至少选择一条数据')
             return
           }
-          const that = this
+          var that = this;
           that.$confirm({
-          title: '确认操作',
-          content: '是否计算?',
-          onOk: function() {
-            getAction('/bms/api/run', {
-            ruleno: that.selectionRows[0].costRuleNo
-          }).then(res => {
-            if (res.success) {
+          title:"确认操作",
+          content:"是否计算?",
+          onOk: function(){
+            getAction(`/bms/api/run`,{
+            ruleno:that.selectionRows[0].costRuleNo
+          }).then(res =>{
+            if(res.success){
               that.selectedRowKeys = []
-              that.selectionRows = []
+              that.selectionRows = [];
               that.visible = false
               return that.$message.success('计算完成')
-            } else {
+            }else{
               that.$message.error(res.message)
             }
           })
           }
-        })
+        });
+
         },
       handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
-      this.loadData()
+      this.ipagination = pagination;
+      this.loadData();
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     close () {
-      this.$emit('close')
+      this.$emit('close');
       this.selectedRowKeys = []
       this.loadData(1)
-      this.visible = false
+      this.visible = false;
       this.queryParam = {}
     },
     handleCancel () {
@@ -251,7 +252,7 @@ export default {
     },
     handleOk () {
       this.close()
-    }
+    },
   }
 }
 </script>

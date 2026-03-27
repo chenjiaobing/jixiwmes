@@ -1,5 +1,5 @@
-import { message } from 'ant-design-vue'
-import service from '@/utils/request'
+import Vue from 'vue'
+import { axios } from '@/utils/request'
 
 const api = {
   user: '/mock/api/user',
@@ -11,70 +11,70 @@ const api = {
 
 export default api
 
-// post
-export function postAction(url, parameter) {
-  return service({
-    url,
-    method: 'post',
+//post
+export function postAction(url,parameter) {
+  return axios({
+    url: url,
+    method:'post' ,
     data: parameter
   })
 }
 
-// post
-export function postActionBlob(url, parameter) {
-  return service({
-    url,
-    method: 'post',
+//post
+export function postActionBlob(url,parameter) {
+  return axios({
+    url: url,
+    method:'post' ,
     data: parameter,
     responseType: 'blob'
   })
 }
 
-// post method= {post | put}
-export function httpAction(url, parameter, method) {
-  return service({
-    url,
-    method,
+//post method= {post | put}
+export function httpAction(url,parameter,method) {
+  return axios({
+    url: url,
+    method:method ,
     data: parameter
   })
 }
 
-// put
-export function putAction(url, parameter) {
-  return service({
-    url,
-    method: 'put',
+//put
+export function putAction(url,parameter) {
+  return axios({
+    url: url,
+    method:'put',
     data: parameter
   })
 }
 
-// get
-export function getAction(url, parameter) {
-  return service({
-    url,
+//get
+export function getAction(url,parameter) {
+  return axios({
+    url: url,
     method: 'get',
     params: parameter
   })
 }
-// post
-export function postFormAction(url, parameter) {
-  return service({
-    url,
-    method: 'post',
+//post
+export function postFormAction(url,parameter) {
+  return axios({
+    url: url,
+    method:'post' ,
     params: parameter
   })
 }
-// deleteAction
-export function deleteAction(url, parameter) {
-  return service({
-    url,
+//deleteAction
+export function deleteAction(url,parameter) {
+  return axios({
+    url: url,
     method: 'delete',
     params: parameter
   })
 }
 
 export function getUserList(parameter) {
-  return service({
+  return axios({
     url: api.user,
     method: 'get',
     params: parameter
@@ -82,7 +82,7 @@ export function getUserList(parameter) {
 }
 
 export function getRoleList(parameter) {
-  return service({
+  return axios({
     url: api.role,
     method: 'get',
     params: parameter
@@ -90,7 +90,7 @@ export function getRoleList(parameter) {
 }
 
 export function getServiceList(parameter) {
-  return service({
+  return axios({
     url: api.service,
     method: 'get',
     params: parameter
@@ -98,7 +98,7 @@ export function getServiceList(parameter) {
 }
 
 export function getPermissions(parameter) {
-  return service({
+  return axios({
     url: api.permissionNoPager,
     method: 'get',
     params: parameter
@@ -108,7 +108,7 @@ export function getPermissions(parameter) {
 // id == 0 add     post
 // id != 0 update  put
 export function saveService(parameter) {
-  return service({
+  return axios({
     url: api.service,
     method: parameter.id == 0 ? 'post' : 'put',
     data: parameter
@@ -121,11 +121,11 @@ export function saveService(parameter) {
  * @param parameter
  * @returns {*}
  */
-export function downFile(url, parameter) {
-  return service({
-    url,
+export function downFile(url,parameter){
+  return axios({
+    url: url,
     params: parameter,
-    method: 'get',
+    method:'get' ,
     responseType: 'blob'
   })
 }
@@ -140,21 +140,21 @@ export function downFile(url, parameter) {
 export function downloadFile(url, fileName, parameter) {
   return downFile(url, parameter).then((data) => {
     if (!data || data.size === 0) {
-      message.warning('文件下载失败')
+      Vue.prototype['$message'].warning('文件下载失败')
       return
     }
     if (typeof window.navigator.msSaveBlob !== 'undefined') {
       window.navigator.msSaveBlob(new Blob([data]), fileName)
     } else {
-      const url = window.URL.createObjectURL(new Blob([data]))
-      const link = document.createElement('a')
+      let url = window.URL.createObjectURL(new Blob([data]))
+      let link = document.createElement('a')
       link.style.display = 'none'
       link.href = url
       link.setAttribute('download', fileName)
       document.body.appendChild(link)
       link.click()
-      document.body.removeChild(link) // 下载完成移除元素
-      window.URL.revokeObjectURL(url) // 释放掉blob对象
+      document.body.removeChild(link) //下载完成移除元素
+      window.URL.revokeObjectURL(url) //释放掉blob对象
     }
   })
 }
@@ -165,14 +165,14 @@ export function downloadFile(url, fileName, parameter) {
  * @param parameter
  * @returns {*}
  */
-export function uploadAction(url, parameter) {
-  return service({
-    url,
+export function uploadAction(url,parameter){
+  return axios({
+    url: url,
     data: parameter,
-    method: 'post',
+    method:'post' ,
     headers: {
-      'Content-Type': 'multipart/form-data' // 文件上传
-    }
+      'Content-Type': 'multipart/form-data',  // 文件上传
+    },
   })
 }
 
@@ -182,28 +182,28 @@ export function uploadAction(url, parameter) {
  * @param subStr
  * @returns {*}
  */
-export function getFileAccessHttpUrl(avatar, subStr) {
-  if (!subStr) subStr = 'http'
+export function getFileAccessHttpUrl(avatar,subStr) {
+  if(!subStr) subStr = 'http'
   try {
-    if (avatar && avatar.startsWith(subStr)) {
-      return avatar
-    } else {
-      if (avatar &&　avatar.length > 0 && avatar.indexOf('[') == -1) {
-        return window._CONFIG.staticDomainURL + '/' + avatar
+    if(avatar && avatar.startsWith(subStr)){
+      return avatar;
+    }else{
+      if(avatar &&　avatar.length>0 && avatar.indexOf('[')==-1){
+        return window._CONFIG['staticDomainURL'] + "/" + avatar;
       }
     }
-  } catch (err) {
+  }catch(err){
 
   }
 }
-export function getOperateList(routerUrl) {
-    return getAction('/wmsConfig/comconfWf/list', {
-      moduleCode: routerUrl
-    }).then(res => {
-    if (res.success) {
+export function getOperateList(routerUrl){
+    return getAction(`/wmsConfig/comconfWf/list`,{
+      moduleCode:routerUrl
+    }).then(res =>{
+    if(res.success){
       // console.log(res.result.records,'我是全部数据')
       // console.log(getFileAccessHttpUrl(res.result.records[0].wfUrl),'99999')
-      if (res.result.records && res.result.records.length > 0 && res.result.records[0].wfUrl) {
+      if(res.result.records && res.result.records.length > 0 && res.result.records[0].wfUrl){
         return getFileAccessHttpUrl(res.result.records[0].wfUrl)
       }
     }
@@ -215,17 +215,17 @@ export function getOperateList(routerUrl) {
  * @param subStr
  * @returns {*}
  */
-export function getFileAccessHttpUrl9000(avatar, subStr) {
-  if (!subStr) subStr = 'http'
+export function getFileAccessHttpUrl9000(avatar,subStr) {
+  if(!subStr) subStr = 'http'
   try {
-    if (avatar && avatar.startsWith(subStr)) {
-      return avatar
-    } else {
-      if (avatar &&　avatar.length > 0 && avatar.indexOf('[') == -1) {
-        return window._CONFIG.staticDomainURL9000 + '/' + avatar
+    if(avatar && avatar.startsWith(subStr)){
+      return avatar;
+    }else{
+      if(avatar &&　avatar.length>0 && avatar.indexOf('[')==-1){
+        return window._CONFIG['staticDomainURL9000'] + "/" + avatar;
       }
     }
-  } catch (err) {
+  }catch(err){
 
   }
 }

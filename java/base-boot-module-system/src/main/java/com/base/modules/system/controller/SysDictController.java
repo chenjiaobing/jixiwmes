@@ -6,29 +6,27 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.base.common.util.RedisUtil;
-import com.base.modules.system.model.SysDictTree;
-import com.base.modules.system.model.TreeSelectModel;
-import com.base.modules.system.vo.SysDictPage;
-import com.base.modules.wms.base.entity.BaseUserConf;
-import com.base.modules.wms.base.service.impl.BaseUserConfServiceImpl;
-import lombok.extern.slf4j.Slf4j;
-import org.apache.shiro.SecurityUtils;
 import com.base.common.api.vo.Result;
 import com.base.common.constant.CacheConstant;
 import com.base.common.constant.CommonConstant;
 import com.base.common.system.query.QueryGenerator;
 import com.base.common.util.ImportExcelUtil;
+import com.base.common.util.RedisUtil;
 import com.base.common.util.oConvertUtils;
 import com.base.modules.system.entity.SysDict;
 import com.base.modules.system.entity.SysDictItem;
+import com.base.modules.system.model.SysDictTree;
+import com.base.modules.system.model.TreeSelectModel;
 import com.base.modules.system.service.ISysDictItemService;
 import com.base.modules.system.service.ISysDictService;
+import com.base.modules.system.vo.SysDictPage;
+import com.base.modules.wms.base.service.impl.BaseUserConfServiceImpl;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.shiro.SecurityUtils;
 import org.jeecg.common.system.vo.DictModel;
 import org.jeecg.common.system.vo.DictQuery;
 import org.jeecg.common.system.vo.LoginUser;
 import org.jeecg.common.util.SqlInjectionUtil;
-import org.jeecgframework.poi.excel.ExcelImportCheckUtil;
 import org.jeecgframework.poi.excel.ExcelImportUtil;
 import org.jeecgframework.poi.excel.def.NormalExcelConstants;
 import org.jeecgframework.poi.excel.entity.ExportParams;
@@ -79,10 +77,10 @@ public class SysDictController {
 		QueryWrapper<SysDict> queryWrapper = QueryGenerator.initQueryWrapper(sysDict, req.getParameterMap());
 		Page<SysDict> page = new Page<SysDict>(pageNo, pageSize);
 		IPage<SysDict> pageList = sysDictService.page(page, queryWrapper);
-		log.debug("查询当前页："+pageList.getCurrent());
-		log.debug("查询当前页数量："+pageList.getSize());
-		log.debug("查询结果数量："+pageList.getRecords().size());
-		log.debug("数据总数："+pageList.getTotal());
+        log.debug("查询当前页：{}", pageList.getCurrent());
+        log.debug("查询当前页数量：{}", pageList.getSize());
+        log.debug("查询结果数量：{}", pageList.getRecords().size());
+        log.debug("数据总数：{}", pageList.getTotal());
 		result.setSuccess(true);
 		result.setResult(pageList);
 		return result;
@@ -127,7 +125,7 @@ public class SysDictController {
 	public Result<?> queryAllDictItems(HttpServletRequest request) {
 		Map<String, List<DictModel>> res = new HashMap<String, List<DictModel>>();
 		res = sysDictService.queryAllDictItems();
-		return Result.ok(res);
+		return Result.ok(res.toString());
 	}
 
 	/**
@@ -136,8 +134,8 @@ public class SysDictController {
 	 * @return
 	 */
 	@RequestMapping(value = "/getDictText/{dictCode}/{key}", method = RequestMethod.GET)
-	public Result<String> getDictText(@PathVariable("dictCode") String dictCode, @PathVariable("key") String key) {
-		log.info(" dictCode : "+ dictCode);
+	public Result<String> getDictText(@PathVariable String dictCode, @PathVariable String key) {
+        log.info(" dictCode : {}", dictCode);
 		Result<String> result = new Result<String>();
 		String text = null;
 		try {
@@ -161,7 +159,7 @@ public class SysDictController {
 	 */
 	@RequestMapping(value = "/getDictItems/{dictCode}", method = RequestMethod.GET)
 	public Result<List<DictModel>> getDictItems(@PathVariable String dictCode, @RequestParam(value = "sign",required = false) String sign,HttpServletRequest request) {
-		log.info(" dictCode : "+ dictCode);
+        log.info(" dictCode : {}", dictCode);
 		Result<List<DictModel>> result = new Result<List<DictModel>>();
 		try {
 			List<DictModel> ls = sysDictService.getDictItems(dictCode);
@@ -192,7 +190,7 @@ public class SysDictController {
 			@RequestParam(name="keyword") String keyword,
 			@RequestParam(value = "sign",required = false) String sign,
 			@RequestParam(value = "pageSize", required = false) Integer pageSize) {
-		log.info(" 加载字典表数据,加载关键字: "+ keyword);
+        log.info(" 加载字典表数据,加载关键字: {}", keyword);
 		Result<List<DictModel>> result = new Result<List<DictModel>>();
 		try {
 			List<DictModel> ls = sysDictService.loadDict(dictCode, keyword, pageSize);

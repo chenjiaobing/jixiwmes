@@ -60,13 +60,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('物料扫描表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -86,8 +80,7 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="BusiScanGoodsList"
+      <e-table headingCode="BusiScanGoodsList"
         ref="table"
         size="middle"
 
@@ -156,7 +149,7 @@
 
   export default {
     name: 'BusiScanGoodsList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       BusiScanGoodsModal
     },
@@ -168,167 +161,167 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '逻辑删除',
-            align: 'center',
+            title:'逻辑删除',
+            align:"center",
             dataIndex: 'isDel'
           },
           {
-            title: '备用1',
-            align: 'center',
+            title:'备用1',
+            align:"center",
             dataIndex: 'attr1'
           },
           {
-            title: '备用2',
-            align: 'center',
+            title:'备用2',
+            align:"center",
             dataIndex: 'attr2'
           },
           {
-            title: '备用3',
-            align: 'center',
+            title:'备用3',
+            align:"center",
             dataIndex: 'attr3'
           },
           {
-            title: '备用4',
-            align: 'center',
+            title:'备用4',
+            align:"center",
             dataIndex: 'attr4'
           },
           {
-            title: '备用5',
-            align: 'center',
+            title:'备用5',
+            align:"center",
             dataIndex: 'attr5'
           },
           {
-            title: '租户字段',
-            align: 'center',
+            title:'租户字段',
+            align:"center",
             dataIndex: 'tenantId'
           },
           {
-            title: '页面路径',
-            align: 'center',
+            title:'页面路径',
+            align:"center",
             dataIndex: 'path'
           },
           {
-            title: '扫描类型',
-            align: 'center',
+            title:'扫描类型',
+            align:"center",
             dataIndex: 'scanType'
           },
           {
-            title: '标签类型',
-            align: 'center',
+            title:'标签类型',
+            align:"center",
             dataIndex: 'markType'
           },
           {
-            title: '标签编码',
-            align: 'center',
+            title:'标签编码',
+            align:"center",
             dataIndex: 'markNo'
           },
           {
-            title: '硬件ID',
-            align: 'center',
+            title:'硬件ID',
+            align:"center",
             dataIndex: 'macId'
           },
           {
-            title: '物料件号',
-            align: 'center',
+            title:'物料件号',
+            align:"center",
             dataIndex: 'goodsNo'
           },
           {
-            title: '物料名称',
-            align: 'center',
+            title:'物料名称',
+            align:"center",
             dataIndex: 'goodsName'
           },
           {
-            title: '供应商代码',
-            align: 'center',
+            title:'供应商代码',
+            align:"center",
             dataIndex: 'suplyCode'
           },
           {
-            title: '供应商名称',
-            align: 'center',
+            title:'供应商名称',
+            align:"center",
             dataIndex: 'suplyName'
           },
           {
-            title: '生产批次',
-            align: 'center',
+            title:'生产批次',
+            align:"center",
             dataIndex: 'produceBatchNo'
           },
           {
-            title: '物料类型',
-            align: 'center',
+            title:'物料类型',
+            align:"center",
             dataIndex: 'imGoodsType'
           },
           {
-            title: '关联单号',
-            align: 'center',
+            title:'关联单号',
+            align:"center",
             dataIndex: 'linkNo'
           },
           {
-            title: '关联行项目号',
-            align: 'center',
+            title:'关联行项目号',
+            align:"center",
             dataIndex: 'lineLinkItemNo'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
+            align:"center",
+            fixed:"right",
 
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/busi/busiScanGoods/list',
-          delete: '/busi/busiScanGoods/delete',
-          deleteBatch: '/busi/busiScanGoods/deleteBatch',
-          exportXlsUrl: '/busi/busiScanGoods/exportXls',
-          importExcelUrl: 'busi/busiScanGoods/importExcel'
+          list: "/busi/busiScanGoods/list",
+          delete: "/busi/busiScanGoods/delete",
+          deleteBatch: "/busi/busiScanGoods/deleteBatch",
+          exportXlsUrl: "/busi/busiScanGoods/exportXls",
+          importExcelUrl: "busi/busiScanGoods/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'int', value: 'isDel', text: '逻辑删除', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr1', text: '备用1', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr2', text: '备用2', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr3', text: '备用3', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr4', text: '备用4', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attr5', text: '备用5', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'tenantId', text: '租户字段', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'path', text: '页面路径', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'scanType', text: '扫描类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'markType', text: '标签类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'markNo', text: '标签编码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'macId', text: '硬件ID', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'produceBatchNo', text: '生产批次', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'imGoodsType', text: '物料类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'linkNo', text: '关联单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lineLinkItemNo', text: '关联行项目号', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'int',value:'isDel',text:'逻辑删除',dictCode:''})
+        fieldList.push({type:'string',value:'attr1',text:'备用1',dictCode:''})
+        fieldList.push({type:'string',value:'attr2',text:'备用2',dictCode:''})
+        fieldList.push({type:'string',value:'attr3',text:'备用3',dictCode:''})
+        fieldList.push({type:'string',value:'attr4',text:'备用4',dictCode:''})
+        fieldList.push({type:'string',value:'attr5',text:'备用5',dictCode:''})
+        fieldList.push({type:'string',value:'tenantId',text:'租户字段',dictCode:''})
+        fieldList.push({type:'string',value:'path',text:'页面路径',dictCode:''})
+        fieldList.push({type:'string',value:'scanType',text:'扫描类型',dictCode:''})
+        fieldList.push({type:'string',value:'markType',text:'标签类型',dictCode:''})
+        fieldList.push({type:'string',value:'markNo',text:'标签编码',dictCode:''})
+        fieldList.push({type:'string',value:'macId',text:'硬件ID',dictCode:''})
+        fieldList.push({type:'string',value:'goodsNo',text:'物料件号',dictCode:''})
+        fieldList.push({type:'string',value:'goodsName',text:'物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'suplyCode',text:'供应商代码',dictCode:''})
+        fieldList.push({type:'string',value:'suplyName',text:'供应商名称',dictCode:''})
+        fieldList.push({type:'string',value:'produceBatchNo',text:'生产批次',dictCode:''})
+        fieldList.push({type:'string',value:'imGoodsType',text:'物料类型',dictCode:''})
+        fieldList.push({type:'string',value:'linkNo',text:'关联单号',dictCode:''})
+        fieldList.push({type:'string',value:'lineLinkItemNo',text:'关联行项目号',dictCode:''})
         this.superFieldList = fieldList
       }
     }

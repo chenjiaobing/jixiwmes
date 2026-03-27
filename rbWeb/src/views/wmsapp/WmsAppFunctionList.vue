@@ -15,16 +15,16 @@
             </a-form-item>
           </a-col>
           <!-- <template v-if="toggleSearchStatus"> -->
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('类型')">
-              <a-input :placeholder="$t('请输入类型')" v-model="queryParam.type"></a-input>
-            </a-form-item>
-          </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('类型')">
+                <a-input :placeholder="$t('请输入类型')" v-model="queryParam.type"></a-input>
+              </a-form-item>
+            </a-col>
           <!-- </template> -->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -38,12 +38,12 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
       <a-button
         type="primary"
         icon="download"
         @click="handleExportXls('wms_app_function')"
-      >{{ $t('导出') }}</a-button>
+      >{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -52,7 +52,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
@@ -64,11 +64,11 @@
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            {{ $t('删除') }}
+            {{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
-          {{ $t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -78,10 +78,10 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i>
-        {{ $t('已选择') }}
+        {{$t('已选择')}}
         <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>
-        {{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        {{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -102,7 +102,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -112,7 +112,7 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -120,11 +120,11 @@
             icon="download"
             size="small"
             @click="downloadFile(text)"
-          >{{ $t('下载') }}</a-button>
+          >{{$t('下载')}}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <!-- <a-dropdown>
@@ -143,10 +143,10 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown> -->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+            <a>{{$t('删除')}}</a>
           </a-popconfirm>
         </span>
       </a-table>
@@ -227,7 +227,7 @@ export default {
           title: this.$t('是否禁用'),
           align: 'center',
           dataIndex: 'ifBind_dictText'
-        }
+        },
       ],
       url: {
         list: '/wmsapp/wmsAppFunction/list',
@@ -245,13 +245,13 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'appmodelCode', text: 'app模块编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'appmodelName', text: 'app模块名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'appmodelSort', text: 'app模块排序', dictCode: '' })

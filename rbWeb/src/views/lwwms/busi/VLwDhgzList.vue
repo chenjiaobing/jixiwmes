@@ -4,22 +4,22 @@
     <div class="table-page-search-wrapper">
       <a-form layout="inline" @keyup.enter.native="searchQuery">
         <a-row :gutter="24">
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="物料编码">
-              <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="物料名称">
-              <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="到货单号">
-              <a-input placeholder="请输入到货单号" v-model="queryParam.daohuoDn"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+             <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="物料编码">
+                <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="物料名称">
+                <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="到货单号">
+                <a-input placeholder="请输入到货单号" v-model="queryParam.daohuoDn"></a-input>
+              </a-form-item>
+            </a-col>
+           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">查询</a-button>
               <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">重置</a-button>
@@ -33,7 +33,7 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button type="primary" icon="download" @click="handleExportXls('明细库存')">导出</a-button>
+       <a-button type="primary" icon="download" @click="handleExportXls('明细库存')">导出</a-button>
 
     </div>
 
@@ -46,7 +46,7 @@
 
       <a-table
         ref="table"
-        headingCode="VLwHzcxList"
+            headingCode="VLwHzcxList"
         size="middle"
         :scroll="{x:true}"
         bordered
@@ -114,93 +114,93 @@
 
   export default {
     name: 'VLwDhgzList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       VLwHzcxModal
     },
     data () {
       return {
         disableMixinCreated: true,
-        isAddPoint: false,
+        isAddPoint:false,
         description: '到货跟踪管理页面',
         // 表头
         columns: [
           {
             title: '#',
             dataIndex: '',
-            key: '',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
 
           {
-            title: '到货单号',
-            align: 'center',
+            title:'到货单号',
+            align:"center",
             dataIndex: 'daohuoDn'
           },
           {
-            title: '物料编码',
-            align: 'center',
+            title:'物料编码',
+            align:"center",
             dataIndex: 'goodsNo'
           },
           {
-            title: '物料名称',
-            align: 'center',
+            title:'物料名称',
+            align:"center",
             dataIndex: 'goodsName'
           },
           {
-            title: '到货单数量',
-            align: 'center',
+            title:'到货单数量',
+            align:"center",
             dataIndex: 'dhSum'
           },
           {
-            title: '箱码数量',
-            align: 'center',
+            title:'箱码数量',
+            align:"center",
             dataIndex: 'xmSum'
           },
           {
-            title: '收货数量',
-            align: 'center',
+            title:'收货数量',
+            align:"center",
             dataIndex: 'shSum'
           },
           {
-            title: '上架数量',
-            align: 'center',
+            title:'上架数量',
+            align:"center",
             dataIndex: 'sjSum'
-          }
+          },
         ],
-        isorter: {
+        isorter:{
           column: '',
-          order: ''
+          order: '',
         },
         url: {
-          list: '/busi/vLDhgz/list',
-          delete: '/busi/vLDhgz/delete',
-          deleteBatch: '/busi/vLDhgz/deleteBatch',
-          exportXlsUrl: '/busi/vLDhgz/exportXls',
-          importExcelUrl: 'busi/vLDhgz/importExcel'
+          list: "/busi/vLDhgz/list",
+          delete: "/busi/vLDhgz/delete",
+          deleteBatch: "/busi/vLDhgz/deleteBatch",
+          exportXlsUrl: "/busi/vLDhgz/exportXls",
+          importExcelUrl: "busi/vLDhgz/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
+      getSuperFieldList(){
+        let fieldList=[];
         // fieldList.push({type:'string',value:'storageType',text:'类型'})
         // fieldList.push({type:'string',value:'storageCode',text:'储位'})
         // fieldList.push({type:'string',value:'goodsNo',text:'物料编码'})
@@ -209,13 +209,13 @@
         // fieldList.push({type:'string',value:'unit',text:'单位'})
         // fieldList.push({type:'string',value:'imBatchNo',text:'生产日期'})
         // fieldList.push({type:'string',value:'suplyCode',text:'供应商代码'})
-        fieldList.push({ type: 'string', value: 'daohuoDn', text: '到货单号' })
-        fieldList.push({ type: 'string', value: 'goodsNo', text: '物料编码' })
-        fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称' })
-        fieldList.push({ type: 'string', value: 'dhSum', text: '到货单数量' })
-        fieldList.push({ type: 'number', value: 'xmSum', text: '箱码数量' })
-        fieldList.push({ type: 'number', value: 'shSum', text: '收货数量' })
-        fieldList.push({ type: 'number', value: 'sjSum', text: '上架数量' })
+        fieldList.push({type:'string',value:'daohuoDn',text:'到货单号'})
+        fieldList.push({type:'string',value:'goodsNo',text:'物料编码'})
+        fieldList.push({type:'string',value:'goodsName',text:'物料名称'})
+        fieldList.push({type:'string',value:'dhSum',text:'到货单数量'})
+        fieldList.push({type:'number',value:'xmSum',text:'箱码数量'})
+        fieldList.push({type:'number',value:'shSum',text:'收货数量'})
+        fieldList.push({type:'number',value:'sjSum',text:'上架数量'})
         this.superFieldList = fieldList
       }
     }

@@ -1,5 +1,5 @@
 import api from './index'
-import service from '@/utils/request'
+import { axios } from '@/utils/request'
 
 /**
  * login func
@@ -13,7 +13,7 @@ import service from '@/utils/request'
  * @returns {*}
  */
 export function login(parameter) {
-  return service({
+  return axios({
     url: '/sys/login',
     method: 'post',
     data: parameter
@@ -21,7 +21,7 @@ export function login(parameter) {
 }
 
 export function phoneLogin(parameter) {
-  return service({
+  return axios({
     url: '/sys/phoneLogin',
     method: 'post',
     data: parameter
@@ -29,7 +29,7 @@ export function phoneLogin(parameter) {
 }
 
 export function getSmsCaptcha(parameter) {
-  return service({
+  return axios({
     url: api.SendSms,
     method: 'post',
     data: parameter
@@ -37,7 +37,7 @@ export function getSmsCaptcha(parameter) {
 }
 
 // export function getInfo() {
-//   return service({
+//   return axios({
 //     url: '/api/user/info',
 //     method: 'get',
 //     headers: {
@@ -47,12 +47,12 @@ export function getSmsCaptcha(parameter) {
 // }
 
 export function logout(logoutToken) {
-  return service({
+  return axios({
     url: '/sys/logout',
     method: 'post',
     headers: {
       'Content-Type': 'application/json;charset=UTF-8',
-      'X-Access-Token': logoutToken
+      'X-Access-Token':  logoutToken
     }
   })
 }
@@ -63,8 +63,8 @@ export function logout(logoutToken) {
  * @param thirdType
  * @returns {*}
  */
-export function thirdLogin(token, thirdType) {
-  return service({
+export function thirdLogin(token,thirdType) {
+  return axios({
     url: `/sys/thirdLogin/getLoginUser/${token}/${thirdType}`,
     method: 'get',
     headers: {

@@ -39,7 +39,7 @@ import java.util.stream.Collectors;
 @Component
 
 @WebService(serviceName = "WmsService", targetNamespace = "http://service.wms.com", endpointInterface = "com.base.modules.ws.service.SapGoodsService")
-public abstract class SapGoodsImpl implements SapGoodsService {
+public class SapGoodsImpl implements SapGoodsService {
 
     @Autowired
     private SxBasegoodsService basegoodsService;
@@ -62,7 +62,7 @@ public abstract class SapGoodsImpl implements SapGoodsService {
     private IBusiStockService iBusiStockService;
 
     @Autowired
-    private final ThreadLocal<BusiOmInfoMapper> busiOmInfoMapper = new ThreadLocal<BusiOmInfoMapper>();
+    private BusiOmInfoMapper busiOmInfoMapper;
 
     @Autowired
     private BusiWorkLogInfoMapper busiWorkLogInfoMapper;
@@ -421,17 +421,42 @@ public abstract class SapGoodsImpl implements SapGoodsService {
 
     @Override
     public List<SapGoodsResponse> SapGoods_001(List<SapGoodsItem> sapGoodsItemList) {
-        return Collections.emptyList();
+        return sapGoods001(sapGoodsItemList);
     }
 
     @Override
     public List<SapGoodsResponse> SapIssue_0015(List<SapGoodsItem> Tblips) {
-        return Collections.emptyList();
+        return sapIssue0015(Tblips);
     }
 
     @Override
     public List<SapGoodsResponse> SapShipping_0017(List<SapGoodsItem> SapShippingItemList) {
-        return Collections.emptyList();
+        return sapShipping0017(SapShippingItemList);
+    }
+
+    @Override
+    public List<SapGoodsResponse> SapMachineSt_0014(List<SapGoodsItem> SapMachineStItemList) {
+        return sapMachineSt0014(SapMachineStItemList);
+    }
+
+    @Override
+    public List<SapGoodsResponse> SapFinancial_0012(List<SapGoodsItem> SapFinancialItemList) {
+        return sapFinancial0012(SapFinancialItemList);
+    }
+
+    @Override
+    public List<SapGoodsResponse> SapDelivery_006(List<SapGoodsItem> TbLips, List<SapGoodsItem> TbPacking) {
+        return sapDelivery006(TbLips, TbPacking);
+    }
+
+    @Override
+    public List<SapGoodsResponse> Sapjiaohuo_0010(List<SapGoodsItem> tbheader, List<SapGoodsItem> tbitem) {
+        return sapjiaohuo0010(tbheader, tbitem);
+    }
+
+    @Override
+    public List<SapGoodsResponse> SapFinancial_0019(List<SapGoodsItem> SapFSNno) {
+        return sapFinancial0019(SapFSNno);
     }
 
     /**
@@ -609,7 +634,7 @@ public abstract class SapGoodsImpl implements SapGoodsService {
     }
 
 
-    public List<SapGoodsResponse> SapDelivery_006(List<SapGoodsItem> TbLips, List<SapGoodsItem> TbPacking) {
+    public List<SapGoodsResponse> sapDelivery006(List<SapGoodsItem> TbLips, List<SapGoodsItem> TbPacking) {
         LoginUser login = null;
         try {
             login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
@@ -848,7 +873,7 @@ public abstract class SapGoodsImpl implements SapGoodsService {
                 List<SapGoodsItem> value = entry.getValue();
                 for (SapGoodsItem sapGoodsItem : value) {
                     if (StringUtils.isNotBlank(sapGoodsItem.getDELFLAG()) && "X".equals(sapGoodsItem.getDELFLAG())) {
-                            busiOmInfoMapper.get().deleteOmInfos(sapGoodsItem.getVBELN(),sapGoodsItem.getPOSNR());
+                            busiOmInfoMapper.deleteOmInfos(sapGoodsItem.getVBELN(),sapGoodsItem.getPOSNR());
                     }
                 }
                 SapGoodsItem sapGoodsItem = value.get(0);
@@ -856,7 +881,7 @@ public abstract class SapGoodsImpl implements SapGoodsService {
                 busiOmInfoLambdaQueryWrapper.eq(BusiOmInfo::getOmNo, sapGoodsItem.getVBELN());
                 List<BusiOmInfo> list = iBusiOmInfoService.list(busiOmInfoLambdaQueryWrapper);
                 if(CollectionUtil.isEmpty(list)){
-                    boolean b = busiOmInfoMapper.get().deleteOm(sapGoodsItem.getVBELN());
+                    boolean b = busiOmInfoMapper.deleteOm(sapGoodsItem.getVBELN());
                     if(b){
                         ApiPDPostPage apiPDPostPage = new ApiPDPostPage();
                         apiPDPostPage.setQuery01(sapGoodsItem.getVBELN());

@@ -6,7 +6,7 @@
         <a-row :gutter="24">
           <a-col :xl="4" :lg="7" :md="8" :sm="24">
             <a-form-item label="快递平台">
-              <j-dict-select-tag v-model="queryParam.omsExpressCode" placeholder="请选择快递平台" dictCode="delivery_platform"/>
+              <j-dict-select-tag  v-model="queryParam.omsExpressCode" placeholder="请选择快递平台" dictCode="delivery_platform"/>
             </a-form-item>
           </a-col>
           <a-col :xl="4" :lg="7" :md="8" :sm="24">
@@ -32,7 +32,7 @@
             </a-col>
             <a-col :xl="4" :lg="7" :md="8" :sm="24">
               <a-form-item label="到期日">
-                <j-date v-model="queryParam.omsDueDate" :placeholder="$t('请选择到期日')" />
+              <j-date v-model="queryParam.omsDueDate" :placeholder="$t('请选择到期日')" />
               </a-form-item>
             </a-col>
             <a-col :xl="4" :lg="7" :md="8" :sm="24">
@@ -58,15 +58,15 @@
           </template>
           <a-col :xl="4" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
-                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' ) }}
+                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
               </a>
             </span>
@@ -78,12 +78,12 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
       <a-button
         type="primary"
         icon="download"
         @click="handleExportXls('oms_expressplatform_account')"
-      >{{ $t('导出') }}</a-button>
+      >{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -92,7 +92,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
@@ -103,7 +103,7 @@
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
-            <a-icon type="delete" />{{ $t('删除') }}
+            <a-icon type="delete" />{{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
@@ -116,9 +116,9 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -139,7 +139,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -149,7 +149,7 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -157,11 +157,11 @@
             icon="download"
             size="small"
             @click="downloadFile(text)"
-          >{{ $t('下载') }}</a-button>
+          >{{$t('下载')}}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <a-dropdown>
@@ -171,11 +171,11 @@
             </a>
             <a-menu slot="overlay">
               <a-menu-item>
-                <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+                <a @click="handleDetail(record)">{{$t('详情')}}</a>
               </a-menu-item>
               <a-menu-item>
                 <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-popconfirm>
               </a-menu-item>
             </a-menu>
@@ -281,7 +281,7 @@ export default {
           title: '取整规则',
           align: 'center',
           dataIndex: 'omsRoundingRule'
-        }
+        },
         // {
         //   title: '身份认证IP',
         //   align: 'center',
@@ -319,13 +319,13 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'omsExpressCode', text: '快递平台', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsExpressAccount', text: '账号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsAccountType', text: '账号类型', dictCode: '' })

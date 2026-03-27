@@ -46,13 +46,13 @@
           </template>-->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -66,12 +66,10 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:zysyExp'"
-        @click="handleExportSetXls('资源使用表')">{{ $t('导出') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download"
+      v-has="'admin:zysyExp'"
+      @click="handleExportSetXls('资源使用表')">{{$t('导出')}}</a-button>
       <!-- @click="handleExportXls('资源使用表')">{{$t('导出')}}</a-button> -->
       <a-upload
         name="file"
@@ -100,13 +98,12 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:zysyClear'">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:zysyClear'">{{$t('清空')}}</a>
       </div>
 
-      <e-table
-        headingCode="BusiResourseUseList"
+      <e-table headingCode="BusiResourseUseList"
         ref="table"
         size="middle"
 
@@ -125,7 +122,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -135,7 +132,7 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -144,13 +141,13 @@
             size="small"
             @click="downloadFile(text)"
             v-has="'admin:zysyDwLoad'"
-          >{{ $t('下载') }}</a-button>
+          >{{$t('下载')}}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
           <a-popconfirm :title="$t('释放资源?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('释放资源') }}</a>
-          </a-popconfirm>
+                  <a>{{$t('释放资源')}}</a>
+                </a-popconfirm>
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
@@ -165,7 +162,7 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <!-- <a-divider type="vertical" />
             <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
              <a>{{$t('删除')}}</a>
@@ -215,7 +212,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -232,7 +229,7 @@ export default {
         {
           title: this.$t('计划时间'),
           align: 'center',
-          dataIndex: 'beginTime'
+          dataIndex: 'beginTime',
           // customRender: function(text) {
           //   return !text ? '' : text.length > 10 ? text.substr(0, 10) : text
           // }
@@ -271,20 +268,20 @@ export default {
           dataIndex: 'linkLineItemNo'
         },
         {
-            title: this.$t('占用人员'),
-            align: 'center',
+            title:this.$t('占用人员'),
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
-            title: this.$t('占用日期'),
-            align: 'center',
+            title:this.$t('占用日期'),
+            align:"center",
             dataIndex: 'createTime'
           },
           {
           title: this.$t('备注'),
           align: 'center',
           dataIndex: 'remark'
-        }
+        },
       ],
       url: {
         list: '/busi/busiResourseUse/list',
@@ -294,7 +291,7 @@ export default {
         importExcelUrl: 'busi/busiResourseUse/importExcel'
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -306,7 +303,7 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
@@ -324,7 +321,7 @@ export default {
     // },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'resourceType', text: '资源类型', dictCode: '' })
       fieldList.push({ type: 'date', value: 'beginTime', text: '开始时间' })
       fieldList.push({ type: 'date', value: 'endTime', text: '结束时间' })

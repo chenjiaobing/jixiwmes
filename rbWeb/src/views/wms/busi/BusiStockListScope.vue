@@ -6,10 +6,10 @@
       <a-form layout="inline" @keyup.enter.native="searchQuery">
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('仓库代码')">
-              <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.whNo"></a-input>
-            </a-form-item>
-          </a-col>
+              <a-form-item :label="$t('仓库代码')">
+                <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.whNo"></a-input>
+              </a-form-item>
+            </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料编号')">
               <a-input :placeholder="$t('请输入物料编号')" v-model="queryParam.goodsNo"></a-input>
@@ -27,13 +27,13 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -46,7 +46,7 @@
       <!-- <a-button @click="handleAdd"
       v-has="'admin:kcxxInit'"
       type="primary" icon="plus">{{$t('库存初始化')}}</a-button> -->
-      <a-button type="primary" icon="download" v-has="'admin:kcxxExp'" @click="handleExportSetXls('库存表')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="download" v-has="'admin:kcxxExp'" @click="handleExportSetXls('库存表')">{{$t('导出')}}</a-button>
       <!-- <a-upload
         name="file"
         :showUploadList="false"
@@ -74,13 +74,12 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:kcxxClear'">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:kcxxClear'">{{$t('清空')}}</a>
       </div>
 
-      <e-table
-        headingCode="BusiStockListScope"
+      <e-table headingCode="BusiStockListScope"
         ref="table"
         size="middle"
 
@@ -99,7 +98,7 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -109,7 +108,7 @@
           />
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -118,7 +117,7 @@
             size="small"
             @click="downloadFile(text)"
             v-has="'admin:kcxxDwLoad'"
-          >{{ $t('下载') }}</a-button>
+          >{{$t('下载')}}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
@@ -138,7 +137,7 @@
               </a-menu-item>
             </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <!-- <a-divider type="vertical" />
             <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
              <a>{{$t('删除')}}</a>
@@ -185,7 +184,7 @@ export default {
         {
           title: this.$t('操作'),
           dataIndex: 'action',
-          fixed: 'left',
+          fixed: "left",
           align: 'center',
           scopedSlots: { customRender: 'action' }
         },
@@ -290,8 +289,8 @@ export default {
           dataIndex: 'stackNo'
         },
         {
-            title: this.$t('收货单号'),
-            align: 'center',
+            title:this.$t('收货单号'),
+            align:"center",
             dataIndex: 'imNo'
           },
         {
@@ -300,30 +299,30 @@ export default {
           dataIndex: 'freezeStatus'
         },
         {
-            title: this.$t('库存唯一编号'),
-            align: 'center',
+            title:this.$t('库存唯一编号'),
+            align:"center",
             dataIndex: 'uniqueNo'
           },
         {
-            title: this.$t('返修标志'),
-            align: 'center',
+            title:this.$t('返修标志'),
+            align:"center",
             dataIndex: 'fxFlag'
           },
         {
-            title: this.$t('bin值'),
-            align: 'center',
+            title:this.$t('bin值'),
+            align:"center",
             dataIndex: 'binv'
           },
           {
-            title: this.$t('入库日期'),
-            align: 'center',
+            title:this.$t('入库日期'),
+            align:"center",
             dataIndex: 'imDate'
           },
           {
-            title: this.$t('更新时间'),
-            align: 'center',
+            title:this.$t('更新时间'),
+            align:"center",
             dataIndex: 'updateTime'
-          }
+          },
           // {
           //   title:this.$t('源订单号'),
           //   align:"center",
@@ -344,7 +343,7 @@ export default {
       },
       dictOptions: {},
       superFieldList: [],
-      isAddPoint: false
+      isAddPoint:false
     }
   },
   created() {
@@ -356,55 +355,56 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
-    value4Change(e) {
-      console.log(e)
-      if (e && e.length > 0) {
-        this.queryParam.startTime = moment(e[0]).format('YYYY-MM-DD HH:mm:ss')
-        this.queryParam.endTime = moment(e[1]).format('YYYY-MM-DD HH:mm:ss')
-         console.log(this.queryParam)
-      } else {
+    value4Change(e){
+      console.log(e);
+      if(e && e.length > 0){
+        this.queryParam.startTime =  moment(e[0]).format('YYYY-MM-DD HH:mm:ss')
+        this.queryParam.endTime =  moment(e[1]).format('YYYY-MM-DD HH:mm:ss')
+         console.log(this.queryParam);
+      }else{
         this.queryParam.startTime = ''
-        this.queryParam.endTime = ''
+        this.queryParam.endTime =   ''
       }
     },
     loadData(arg) {
-      if (!this.url.list) {
+      if(!this.url.list){
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
-      console.log(params)
+      var params = this.getQueryParams();//查询条件
+      console.log(params);
       // if(params.value4){
       //   let str = params.value4.split(',')
       //   params.startTime =
       // }
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+          //update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'int', value: 'isXuni', text: '是否虚拟件', dictCode: '' })
@@ -419,11 +419,11 @@ export default {
       fieldList.push({ type: 'string', value: 'stackNo', text: '载具码', dictCode: '' })
       this.superFieldList = fieldList
     },
-    handleDetail: function(record) {
-      this.$refs.modalForm.edit(record)
-      this.$refs.modalForm.title = this.$t('详情')
-      this.$refs.modalForm.disableSubmit = true
-      this.$refs.modalForm.status = 2
+    handleDetail:function(record){
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title=this.$t('详情');
+      this.$refs.modalForm.disableSubmit = true;
+      this.$refs.modalForm.status = 2;
     }
   }
 }

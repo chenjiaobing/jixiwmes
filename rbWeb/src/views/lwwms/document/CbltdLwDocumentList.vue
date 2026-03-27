@@ -37,14 +37,8 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button> -->
-      <a-button type="primary" icon="download" @click="handleExportXls('单据表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+        <a-button type="primary" icon="download" @click="handleExportXls('单据表')">导出</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -95,15 +89,15 @@
 
         <span slot="action" slot-scope="text, record">
           <a @click="distribute(record)" v-show="record.statusorder == '已获取'">下发</a>
-        </span>
-        <span slot="action" slot-scope="text, record">
+      </span>
+  <span slot="action" slot-scope="text, record">
           <a-popconfirm :title="$t('确定编辑?')" v-has="'admin:busiEdit'" @confirm="() => handleDetail(record)">
-            <a>{{ $t('编辑') }}</a>
+            <a>{{$t('编辑')}}</a>
           </a-popconfirm>
-          <!--        <a @click="handleDetail(record)" v-has="'admin:busiEdit'">编辑</a>-->
-          <a-divider type="vertical" />
-          <a @click="distribute(record)" v-show="record.statusorder == '已获取'">下发</a>
-        </span>
+<!--        <a @click="handleDetail(record)" v-has="'admin:busiEdit'">编辑</a>-->
+    <a-divider type="vertical" />
+<a @click="distribute(record)" v-show="record.statusorder == '已获取'">下发</a>
+  </span>
 
       </a-table>
     </div>
@@ -122,63 +116,63 @@
 
   import { JeecgListMixin } from '@/mixins/JeecgListMixin'
   import LwDocumentModal from './modules/LwDocumentModal'
-  import { getAction, postAction } from '@/api/manage'
+  import { getAction } from '@/api/manage'
   import CbltdLwDocumentItemList from './CbltdLwDocumentItemList'
   import '@/assets/less/TableExpand.less'
-
+  import {postAction} from "@/api/manage"
   export default {
-    name: 'CbltdLwDocumentList',
-    mixins: [JeecgListMixin],
+    name: "CbltdLwDocumentList",
+    mixins:[JeecgListMixin],
     components: {
       CbltdLwDocumentItemList,
       LwDocumentModal
     },
     data () {
       return {
-        queryParam: {
-          type: 'CBLLD,CBTLD,CBLLD-Y09,CBLLD-Y10,CBTLD-Y09,CBTLD-Y10'
+        queryParam:{
+          type:'CBLLD,CBTLD,CBLLD-Y09,CBLLD-Y10,CBTLD-Y09,CBTLD-Y10'
         },
         description: '单据表管理页面',
         // 表头
         columns: [
           {
-            title: '单号',
-            align: 'center',
+            title:'单号',
+            align:"center",
             dataIndex: 'ordercode'
           },
           {
-            title: '订单状态',
-            align: 'center',
+            title:'订单状态',
+            align:"center",
             dataIndex: 'statusorder'
           },
           {
-            title: '类型',
-            align: 'center',
+            title:'类型',
+            align:"center",
             dataIndex: 'type'
           },
           {
-            title: '原因',
-            align: 'center',
+            title:'原因',
+            align:"center",
             dataIndex: 'reason'
           },
           {
-            title: '库存地点',
-            align: 'center',
+            title:'库存地点',
+            align:"center",
             dataIndex: 'lgort'
           },
           {
-            title: '审批时间',
-            align: 'center',
+            title:'审批时间',
+            align:"center",
             dataIndex: 'bedat'
           },
           {
-            title: '工厂',
-            align: 'center',
+            title:'工厂',
+            align:"center",
             dataIndex: 'werks'
           },
           {
-            title: '成本中心',
-            align: 'center',
+            title:'成本中心',
+            align:"center",
             dataIndex: 'kostl'
           },
           // {
@@ -252,13 +246,13 @@
           //   dataIndex: 'bedat'
           // },
           {
-            title: '删除标识',
-            align: 'center',
+            title:'删除标识',
+            align:"center",
             dataIndex: 'loekz'
           },
           {
-            title: '生产订单号',
-            align: 'center',
+            title:'生产订单号',
+            align:"center",
             dataIndex: 'procode'
           },
           // {
@@ -274,53 +268,53 @@
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
-            scopedSlots: { customRender: 'action' }
+            align:"center",
+            fixed:"right",
+            width:147,
+            scopedSlots: { customRender: 'action' },
           }
         ],
         url: {
-          list: '/document/lwDocument/list',
-          delete: '/document/lwDocument/delete',
-          deleteBatch: '/document/lwDocument/deleteBatch',
-          exportXlsUrl: '/document/lwDocument/exportXls',
-          importExcelUrl: 'document/lwDocument/importExcel'
+          list: "/document/lwDocument/list",
+          delete: "/document/lwDocument/delete",
+          deleteBatch: "/document/lwDocument/deleteBatch",
+          exportXlsUrl: "/document/lwDocument/exportXls",
+          importExcelUrl: "document/lwDocument/importExcel",
         },
-        dictOptions: {
+        dictOptions:{
         },
         /* 分页参数 */
-        ipagination: {
+        ipagination:{
           current: 1,
           pageSize: 5,
           pageSizeOptions: ['5', '10', '50'],
           showTotal: (total, range) => {
-            return range[0] + '-' + range[1] + ' 共' + total + '条'
+            return range[0] + "-" + range[1] + " 共" + total + "条"
           },
           showQuickJumper: true,
           showSizeChanger: true,
           total: 0
         },
-        selectedMainId: '',
-        superFieldList: []
+        selectedMainId:'',
+        superFieldList:[],
       }
     },
     created() {
-      this.getSuperFieldList()
+      this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
       }
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      distribute(record) {
+      distribute(record){
         postAction('/base/lwebapi/generateInOut', record).then((res) => {
         if (res.code == 200) {
           this.$message.success(res.message)
-          this.loadData()
+          this.loadData();
         } else {
           this.$message.error(res.message)
         }
@@ -331,79 +325,79 @@
         return {
           on: {
             click: () => {
-              this.onSelectChange(record.id.split(','), [record])
+              this.onSelectChange(record.id.split(","), [record]);
             }
           }
         }
       },
       onClearSelected() {
-        this.selectedRowKeys = []
-        this.selectionRows = []
-        this.selectedMainId = ''
+        this.selectedRowKeys = [];
+        this.selectionRows = [];
+        this.selectedMainId=''
       },
       onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedMainId = selectedRowKeys[0]
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedMainId=selectedRowKeys[0]
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
       },
       loadData(arg) {
-        if (!this.url.list) {
-          this.$message.error('请设置url.list属性!')
+        if(!this.url.list){
+          this.$message.error("请设置url.list属性!")
           return
         }
-        // 加载数据 若传入参数1则加载第一页的内容
+        //加载数据 若传入参数1则加载第一页的内容
         if (arg === 1) {
-          this.ipagination.current = 1
+          this.ipagination.current = 1;
         }
         this.onClearSelected()
-        const params = this.getQueryParams()// 查询条件
-        this.loading = true
+        var params = this.getQueryParams();//查询条件
+        this.loading = true;
         getAction(this.url.list, params).then((res) => {
           if (res.success) {
-            this.dataSource = res.result.records
-            this.ipagination.total = res.result.total
+            this.dataSource = res.result.records;
+            this.ipagination.total = res.result.total;
           }
-          if (res.code === 510) {
+          if(res.code===510){
             this.$message.warning(res.message)
           }
-          this.loading = false
+          this.loading = false;
         })
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'ordercode', text: '单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'line', text: '行项目', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'werks', text: '工厂', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lgort', text: '库存地点', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'deliverydate', text: '交货日期', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'shopcal', text: '工厂日历', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ship', text: '收货方', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'sold', text: '售达方', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'stwae', text: '统计货币', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'aedat', text: '更改日期', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'aenam', text: '更改人', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lstel', text: '装货点', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'tragr', text: '运输组', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'cmgst', text: '交货状态', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lfstk', text: '总览状态', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lfart', text: '交货类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ebeln', text: '采购订单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ebelp', text: '采购订单行项目', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'bsart', text: '凭证类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'bukrs', text: '公司代码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ekorg', text: '采购组织', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ekgrp', text: '采购组', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'lifnr', text: '供应商代码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'name1', text: '供应商名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'pstyp', text: '项目类别', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'loekz', text: '删除标识', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'procode', text: '生产订单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'proline', text: '生产订单行项目', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'asscode', text: '关联单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'assline', text: '关联行项目', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'reason', text: '原因信息', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'statusorder', text: '订单状态', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'type', text: '类型', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'ordercode',text:'单号',dictCode:''})
+        fieldList.push({type:'string',value:'line',text:'行项目',dictCode:''})
+        fieldList.push({type:'string',value:'werks',text:'工厂',dictCode:''})
+        fieldList.push({type:'string',value:'lgort',text:'库存地点',dictCode:''})
+        fieldList.push({type:'string',value:'deliverydate',text:'交货日期',dictCode:''})
+        fieldList.push({type:'string',value:'shopcal',text:'工厂日历',dictCode:''})
+        fieldList.push({type:'string',value:'ship',text:'收货方',dictCode:''})
+        fieldList.push({type:'string',value:'sold',text:'售达方',dictCode:''})
+        fieldList.push({type:'string',value:'stwae',text:'统计货币',dictCode:''})
+        fieldList.push({type:'string',value:'aedat',text:'更改日期',dictCode:''})
+        fieldList.push({type:'string',value:'aenam',text:'更改人',dictCode:''})
+        fieldList.push({type:'string',value:'lstel',text:'装货点',dictCode:''})
+        fieldList.push({type:'string',value:'tragr',text:'运输组',dictCode:''})
+        fieldList.push({type:'string',value:'cmgst',text:'交货状态',dictCode:''})
+        fieldList.push({type:'string',value:'lfstk',text:'总览状态',dictCode:''})
+        fieldList.push({type:'string',value:'lfart',text:'交货类型',dictCode:''})
+        fieldList.push({type:'string',value:'ebeln',text:'采购订单号',dictCode:''})
+        fieldList.push({type:'string',value:'ebelp',text:'采购订单行项目',dictCode:''})
+        fieldList.push({type:'string',value:'bsart',text:'凭证类型',dictCode:''})
+        fieldList.push({type:'string',value:'bukrs',text:'公司代码',dictCode:''})
+        fieldList.push({type:'string',value:'ekorg',text:'采购组织',dictCode:''})
+        fieldList.push({type:'string',value:'ekgrp',text:'采购组',dictCode:''})
+        fieldList.push({type:'string',value:'lifnr',text:'供应商代码',dictCode:''})
+        fieldList.push({type:'string',value:'name1',text:'供应商名称',dictCode:''})
+        fieldList.push({type:'string',value:'pstyp',text:'项目类别',dictCode:''})
+        fieldList.push({type:'string',value:'loekz',text:'删除标识',dictCode:''})
+        fieldList.push({type:'string',value:'procode',text:'生产订单号',dictCode:''})
+        fieldList.push({type:'string',value:'proline',text:'生产订单行项目',dictCode:''})
+        fieldList.push({type:'string',value:'asscode',text:'关联单号',dictCode:''})
+        fieldList.push({type:'string',value:'assline',text:'关联行项目',dictCode:''})
+        fieldList.push({type:'string',value:'reason',text:'原因信息',dictCode:''})
+        fieldList.push({type:'string',value:'statusorder',text:'订单状态',dictCode:''})
+        fieldList.push({type:'string',value:'type',text:'类型',dictCode:''})
         this.superFieldList = fieldList
       }
     }

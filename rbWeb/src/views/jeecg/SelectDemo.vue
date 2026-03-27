@@ -15,7 +15,7 @@
               <!--  <j-dict-select-tag title="性别" dictCode="sex" disabled/>-->
             </a-form-item>
           </a-col>
-          <a-col :span="12">选中值：{{ formData.sex }}</a-col>
+          <a-col :span="12">选中值：{{ formData.sex}}</a-col>
         </a-row>
 
         <!--  字典表下拉 -->
@@ -29,7 +29,7 @@
               />
             </a-form-item>
           </a-col>
-          <a-col :span="12">选中值：{{ formData.user }}</a-col>
+          <a-col :span="12">选中值：{{ formData.user}}</a-col>
         </a-row>
 
         <!--  带条件字典表下拉 -->
@@ -43,7 +43,7 @@
               />
             </a-form-item>
           </a-col>
-          <a-col :span="12">选中值：{{ formData.user2 }}</a-col>
+          <a-col :span="12">选中值：{{ formData.user2}}</a-col>
         </a-row>
 
         <!-- 字典搜索  -->
@@ -57,7 +57,7 @@
               ></j-search-select-tag>
             </a-form-item>
           </a-col>
-          <a-col :span="12">选中值：{{ formData.searchValue }}</a-col>
+          <a-col :span="12">选中值：{{ formData.searchValue}}</a-col>
         </a-row>
 
         <!--  字典搜索 异步加载 -->
@@ -72,7 +72,7 @@
               ></j-search-select-tag>
             </a-form-item>
           </a-col>
-          <a-col :span="12">选中值：{{ formData.asyncSelectValue }}</a-col>
+          <a-col :span="12">选中值：{{ formData.asyncSelectValue}}</a-col>
         </a-row>
 
         <!--  JMultiSelectTag -->
@@ -136,7 +136,7 @@
               <j-select-role v-model="formData.selectRole" @change="changeMe" />
             </a-form-item>
           </a-col>
-          <a-col :span="12">选中值：{{ formData.selectRole }}</a-col>
+          <a-col :span="12">选中值：{{ formData.selectRole}}</a-col>
         </a-row>
 
         <!-- 职务选择 -->
@@ -150,7 +150,7 @@
               />
             </a-form-item>
           </a-col>
-          <a-col :span="12">选中值：{{ formData.selectPosition }}</a-col>
+          <a-col :span="12">选中值：{{ formData.selectPosition}}</a-col>
         </a-row>
 
         <!--  JCheckbox -->
@@ -247,8 +247,8 @@
             </a-form-item>
 
             <j-modal
-              :maskClosable="false"
-              :open.sync="modal.visible"
+    :maskClosable="false"
+              :visible.sync="modal.visible"
               :width="1200"
               :title="modal.title"
               :fullscreen.sync="modal.fullscreen"
@@ -344,7 +344,7 @@
                           open: 打开弹窗，一个方法，可绑定点击事件
                          reset: 重置所有查询条件，一个方法，可绑定点击事件
                 -->
-                <template #button="{isActive,isMobile,open,reset}">
+                <template v-slot:button="{isActive,isMobile,open,reset}">
                   <!-- 定义的是普通状态下的按钮 -->
                   <a-button
                     v-if="!isActive"
@@ -352,12 +352,12 @@
                     ghost
                     icon="clock-circle"
                     @click="open()"
-                  >{{ $t('高级查询') }}</a-button>
+                  >{{$t('高级查询')}}</a-button>
                   <!-- 定义的当有高级查询条件生效状态下的按钮 -->
                   <a-button-group v-else>
                     <a-button type="primary" ghost @click="open()">
                       <a-icon type="plus-circle" spin />
-                      <span>{{ $t('高级查询') }}</span>
+                      <span>{{$t('高级查询')}}</span>
                     </a-button>
                     <a-button v-if="isMobile" type="primary" ghost icon="delete" @click="reset()" />
                   </a-button-group>
@@ -629,8 +629,8 @@ sayHi('hello, world!')`
   },
   computed: {
     nameList: function() {
-      const names = []
-      for (let a = 0; a < this.selectList.length; a++) {
+      var names = []
+      for (var a = 0; a < this.selectList.length; a++) {
         names.push(this.selectList[a].name)
       }
       return names
@@ -656,7 +656,7 @@ sayHi('hello, world!')`
     selectReset() {
       this.selectList = []
     },
-    // 通过组织机构筛选选择用户
+    //通过组织机构筛选选择用户
     onSearchDepUser() {
       this.$refs.JSearchUserByDep.showModal()
       this.selectedDepUsers = ''
@@ -682,7 +682,7 @@ sayHi('hello, world!')`
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .ant-card-body .table-operator {
   margin-bottom: 18px;
 }

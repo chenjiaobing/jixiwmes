@@ -1,5 +1,5 @@
 <template>
-  <a-card :open="visible">
+  <a-card :visible="visible">
     <a-form :form="form">
       <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('机构名称')">
         <a-input style="border:0px;" placeholder v-decorator="['departName', {}]" />
@@ -19,9 +19,9 @@
       </a-form-item>
       <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('机构类型')">
         <a-radio-group :disabled="true" v-decorator="['orgCategory',{}]" placeholder="请选择机构类型">
-          <a-radio value="1">{{ $t('公司') }}</a-radio>
-          <a-radio value="2">{{ $t('部门') }}</a-radio>
-          <a-radio value="3">{{ $t('岗位') }}</a-radio>
+          <a-radio value="1">{{$t('公司')}}</a-radio>
+          <a-radio value="2">{{$t('部门')}}</a-radio>
+          <a-radio value="3">{{$t('岗位')}}</a-radio>
         </a-radio-group>
       </a-form-item>
       <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('排序')">
@@ -73,7 +73,7 @@ export default {
       queryIdTree().then(res => {
         if (res.success) {
           for (let i = 0; i < res.result.length; i++) {
-            const temp = res.result[i]
+            let temp = res.result[i]
             this.treeData.push(temp)
           }
         }

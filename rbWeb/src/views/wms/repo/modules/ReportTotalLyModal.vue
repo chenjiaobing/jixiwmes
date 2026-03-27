@@ -3,79 +3,80 @@
     :maskClosable="false"
     :title="title"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :disabled="true"
     :switchFullscreen="true"
     :footer="null"
     @ok="handleOk"
     @cancel="handleCancel">
     <a-table
-      ref="table"
-      size="middle"
-      bordered
-      class="j-table-force-nowrap"
-      :columns="columns"
-      rowKey="index"
-      :data-source="dataSource"
-      :pagination="ipagination"
-      :expandedRowKeys="expandedRowKeys"
-      @expand="handleExpand"
-      :loading="loading"
-      :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-      @change="handleTableChange">
+        ref="table"
+        size="middle"
+        bordered
+        class="j-table-force-nowrap"
+        :columns="columns"
+        rowKey="index"
+        :data-source="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        @expand="handleExpand"
+        :loading="loading"
+        :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+        @change="handleTableChange">
     </a-table>
   </j-modal>
 </template>
 
 <script>
 
+
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-import debounce from 'lodash/debounce'
-import { getAction, postAction } from '@/api/manage'
+import debounce from 'lodash/debounce';
+import { getAction,postAction} from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
     JDate
   },
   mixins: [JeecgListMixin],
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '纳入详细',
-      width: 1080,
+      title:"纳入详细",
+      width:1080,
       visible: false,
       model: {
       },
-      batchNoInput: '',
-      isAddPoint: false,
+      batchNoInput:'',
+      isAddPoint:false,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
-      loading1: false,
+      loading1:false,
       confirmLoading: false,
        columns: [
         {
             title: this.$t('任务单号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskNo'
           },
           {
             title: this.$t('任务类型'),
-            align: 'center',
+            align:"center",
             dataIndex: 'taskType'
           },
           // {
@@ -90,7 +91,7 @@ export default {
           // },
           {
             title: this.$t('关联单号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'linkNo'
           },
           // {
@@ -135,22 +136,22 @@ export default {
           // },
           {
             title: this.$t('物料件号'),
-            align: 'center',
+            align:"center",
             dataIndex: 'goodsNo'
           },
           {
             title: this.$t('物料名称'),
-            align: 'center',
+            align:"center",
             dataIndex: 'goodsName'
           },
           {
             title: this.$t('单位'),
-            align: 'center',
+            align:"center",
             dataIndex: 'unit'
           },
           {
             title: this.$t('生产日期'),
-            align: 'center',
+            align:"center",
             dataIndex: 'imBatchNo'
           },
           // {
@@ -170,80 +171,80 @@ export default {
           // },
           {
             title: this.$t('不合格数量'),
-            align: 'center',
+            align:"center",
             dataIndex: 'ngNum'
           },
           {
             title: this.$t('需回收数量'),
-            align: 'center',
+            align:"center",
             dataIndex: 'returnSum'
           },
           {
             title: this.$t('责任单位编码'),
-            align: 'center',
+            align:"center",
             dataIndex: 'relDepNo'
           },
           {
             title: this.$t('责任单位名称'),
-            align: 'center',
+            align:"center",
             dataIndex: 'relDepName'
           },
           {
             title: this.$t('不良原因编码'),
-            align: 'center',
+            align:"center",
             dataIndex: 'ngNo_dictText'
           },
           {
             title: this.$t('不良原因名称'),
-            align: 'center',
+            align:"center",
             dataIndex: 'ngDesc'
           },
           {
             title: this.$t('处理建议编码'),
-            align: 'center',
+            align:"center",
             dataIndex: 'operNo'
           },
           {
             title: this.$t('处理建议名称'),
-            align: 'center',
+            align:"center",
             dataIndex: 'operDesc'
           },
           {
             title: this.$t('不合格描述'),
-            align: 'center',
+            align:"center",
             dataIndex: 'ngOperDesc'
           },
           {
             title: this.$t('状态'),
-            align: 'center',
+            align:"center",
             dataIndex: 'status'
           },
           {
             title: this.$t('创建人'),
-            align: 'center',
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
             title: this.$t('创建日期'),
-            align: 'center',
+            align:"center",
             dataIndex: 'createTime'
-          }
+          },
       ],
       expandedRowKeys: [],
-      addOrderList: [
+      addOrderList:[
       ],
-      isorter: {
+      isorter:{
         column: 'createTime,id',
-        order: 'desc,desc'
+        order: 'desc,desc',
       },
       url: {
         list: '/ot/otLyTask/list'
       },
-      goodsNo: '',
-      suplyCode: '',
-      startTime: '',
-      endTime: '',
-      taskType: ''
+      goodsNo:'',
+      suplyCode:'',
+      startTime:'',
+      endTime:'',
+      taskType:''
     }
   },
   created () {
@@ -255,72 +256,73 @@ export default {
           this.expandedRowKeys.push(record.id)
         }
       },
-    list(record) {
+    list(record){
       this.goodsNo = record.query03
       this.suplyCode = record.query01
-      this.visible = true
+      this.visible = true;
       this.loadData()
     },
 
     loadData(arg) {
-      if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+      if(!this.url.list){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.goodsNo = this.goodsNo
       params.suplyCode = this.suplyCode
       params.operTime_begin = this.startTime
       params.operTime_end = this.endTime
-      if (this.taskType == 'gfs') {
+      if(this.taskType == 'gfs'){
         params.scrapStatus = '工废'
-      } else if (this.taskType == 'lfs') {
+      }else if(this.taskType == 'lfs'){
         params.scrapStatus = '料废'
-      } else if (this.taskType == 'lys') {
+      }else if(this.taskType == 'lys'){
         params.lyType = '领用'
-      } else if (this.taskType == 'gyszclf') {
+      }else if(this.taskType == 'gyszclf'){
         params.lyType = '领料'
         params.scrapStatus = '料废'
         params.relDepName = '供应商'
-      } else if (this.taskType == 'rbwlzclf') {
+      }else if(this.taskType == 'rbwlzclf'){
         params.lyType = '领料'
         params.scrapStatus = '料废'
         params.relDepName = '睿博物流'
-      } else if (this.taskType == 'fzzclf') {
+      }else if(this.taskType == 'fzzclf'){
         params.lyType = '领料'
         params.scrapStatus = '料废'
         params.relDepName = '分装'
       }
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records||res.result;
           this.dataSource.forEach(item => {
               item.cwqNum = item.wqNum
             //  item.imGoodsType = 'lcj'
-        })
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+        });
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource.forEach(item => {
                  item.cwqNum = item.wqNum
-            })
+            });
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
         onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
         // console.log(this.selectionRows,'我是采购单选择的数据')
         },
         // generateRkOrder:debounce(function(){
@@ -377,33 +379,34 @@ export default {
         // });
         // },1000),
       handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
-      this.loadData()
+      this.ipagination = pagination;
+      this.loadData();
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     close () {
-      this.$emit('close')
-      this.visible = false
+      this.$emit('close');
+      this.visible = false;
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     handleCancel () {
       this.close()
     },
     handleOk () {
       this.close()
-    }
+    },
   }
 }
 </script>
 <style  lang="less" scoped>
+@import '~ant-design-vue/dist/antd.less';
 .print-button{
   margin-left: 1090px;
   margin-bottom: 20px;
@@ -419,8 +422,8 @@ export default {
   padding: 4px 15px 4px 37px;
 }
 .ant-alert-info1 {
-  border: 1px solid color(~`colorPalette("@{primary-color}", 3)`);
-  background-color: color(~`colorPalette("@{primary-color}", 1)`);
+  border: 1px solid #1890ff;
+  background-color: #e6f7ff;
 }
 ::v-deep {
   .ant-card-body {

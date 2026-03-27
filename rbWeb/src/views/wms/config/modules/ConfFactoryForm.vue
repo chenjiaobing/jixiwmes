@@ -69,7 +69,7 @@ export default {
     // Calendar
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
@@ -110,7 +110,7 @@ export default {
     }
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {
@@ -155,7 +155,7 @@ export default {
       console.log('我被选择了')
     },
     validate1(rule, value, callback) {
-      const params = {
+      var params = {
         tableName: 'CONF_FACTORY',
         fieldName: 'FACTORY_NO',
         fieldVal: value,

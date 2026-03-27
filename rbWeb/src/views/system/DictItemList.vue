@@ -1,7 +1,7 @@
 <template>
   <a-card :bordered="false">
     <!-- 抽屉 -->
-    <a-drawer :title="$t('字典列表')" :width="screenWidth" @close="onClose" :open="visible">
+    <a-drawer :title="$t('字典列表')" :width="screenWidth" @close="onClose" :visible="visible">
       <!-- 抽屉内容的border -->
       <div
         :style="{
@@ -11,7 +11,7 @@
         }"
       >
         <div class="table-page-search-wrapper">
-          <a-form layout="inline" @keyup.enter.native="searchQuery">
+          <a-form layout="inline" :form="form" @keyup.enter.native="searchQuery">
             <a-row :gutter="10">
               <a-col :md="8" :sm="12">
                 <a-form-item :label="$t('名称')">
@@ -19,7 +19,7 @@
                 </a-form-item>
               </a-col>
               <a-col :md="9" :sm="24">
-                <a-form-item :label="$t('状态')" style="width: 170px" :label-col="labelCol" :wrapper-col="wrapperCol">
+                <a-form-item :label="$t('状态')" style="width: 170px" :labelCol="labelCol" :wrapperCol="wrapperCol">
                   <a-select :placeholder="$t('请选择')" v-model="queryParam.status">
                     <a-select-option value="1">{{ $t('正常') }}</a-select-option>
                     <a-select-option value="0">{{ $t('禁用') }}</a-select-option>
@@ -43,22 +43,22 @@
         <div>
           <a-table
             ref="table"
-            row-key="id"
+            rowKey="id"
             size="middle"
             :columns="columns"
-            :data-source="dataSource"
+            :dataSource="dataSource"
             :pagination="ipagination"
             :loading="loading"
             @change="handleTableChange"
-            :row-class-name="getRowClassname"
+            :rowClassName="getRowClassname"
           >
-            <template #action="{ record }">
+            <span slot="action" slot-scope="text, record">
               <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
               <a-divider type="vertical" />
               <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
                 <a>{{ $t('删除') }}</a>
               </a-popconfirm>
-            </template>
+            </span>
           </a-table>
         </div>
       </div>
@@ -68,272 +68,163 @@
   </a-card>
 </template>
 
-<script setup>
-import { ref, reactive, onMounted, nextTick } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { message } from 'ant-design-vue'
-import DictItemModal from './modules/DictItemModal'
+<script>
+import pick from 'lodash.pick'
 import { filterObj } from '@/utils/util'
-import { deleteAction, httpAction } from '@/api/manage'
+import DictItemModal from './modules/DictItemModal'
+import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 
-// 国际化
-const { t } = useI18n()
+export default {
+  name: 'DictItemList',
+  mixins: [JeecgListMixin],
+  components: { DictItemModal },
+  data() {
+    return {
+      columns: [
+        {
+          title: this.$t('名称'),
+          align: 'center',
+          dataIndex: 'itemText',
+          customCell: () => {
+            return {
+              style: {
+                width: '100px',
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
+                cursor: 'pointer'
+              }
+            }
+          },
+          customRender: (text, record) => (
+            <a-tooltip placement="topLeft" title={text}>
+              {text?(text.length > 20?text.substring(0,20)+'...':text):''}
+            </a-tooltip>
+          )
+        },
+        {
+          title: this.$t('数据值'),
+          align: 'center',
+          dataIndex: 'itemValue',
+        },
+        {
+          title: this.$t('操作'),
+          dataIndex: 'action',
+          align: 'center',
+          fixed:'right',
+          scopedSlots: { customRender: 'action' },
+        },
+      ],
+      queryParam: {
+        dictId: '',
+        dictName: '',
+        itemText: '',
+        delFlag: '1',
+        status: [],
+      },
+      title: '操作',
+      visible: false,
+      screenWidth: 800,
+      model: {},
+      dictId: '',
+      status: 1,
+      labelCol: {
+        xs: { span: 5 },
+        sm: { span: 5 },
+      },
+      wrapperCol: {
+        xs: { span: 12 },
+        sm: { span: 12 },
+      },
+      form: this.$form.createForm(this),
+      validatorRules: {
+        itemText: { rules: [{ required: true, message: '请输入名称!' }] },
+        itemValue: { rules: [{ required: true, message: '请输入数据值!' }] },
+      },
+      url: {
+        list: '/sys/dictItem/list',
+        delete: '/sys/dictItem/delete',
+        deleteBatch: '/sys/dictItem/deleteBatch',
+      },
+    }
+  },
+  created() {
+    // 当页面初始化时,根据屏幕大小来给抽屉设置宽度
+    this.resetScreenSize()
+  },
+  methods: {
+    add(dictId) {
+      this.dictId = dictId
+      this.edit({})
+    },
+    edit(record) {
+      if (record.id) {
+        this.dictId = record.id
+      }
+      this.queryParam = {}
+      this.form.resetFields()
+      this.model = Object.assign({}, record)
+      this.model.dictId = this.dictId
+      this.model.status = this.status
+      this.visible = true
+      this.$nextTick(() => {
+        this.form.setFieldsValue(pick(this.model, 'itemText', 'itemValue'))
+      })
+      // 当其它模块调用该模块时,调用此方法加载字典数据
+      this.loadData()
+    },
 
-// 组件引用
-const modalForm = ref(null)
-const table = ref(null)
+    getQueryParams() {
+      var param = Object.assign({}, this.queryParam)
+      param.dictId = this.dictId
+      param.field = this.getQueryField()
+      param.pageNo = this.ipagination.current
+      param.pageSize = this.ipagination.pageSize
+      if (this.superQueryParams) {
+        param['superQueryParams'] = encodeURI(this.superQueryParams)
+        param['superQueryMatchType'] = this.superQueryMatchType
+      }
+      return filterObj(param)
+    },
 
-// 响应式数据
-const visible = ref(false)
-const screenWidth = ref(800)
-const dictId = ref('')
-const status = ref(1)
-const queryParam = reactive({
-  dictId: '',
-  dictName: '',
-  itemText: '',
-  delFlag: '1',
-  status: []
-})
-
-const dataSource = ref([])
-const loading = ref(false)
-const ipagination = reactive({
-  current: 1,
-  pageSize: 10,
-  total: 0,
-  showTotal: (total) => `共 ${total} 条记录`,
-  showSizeChanger: true,
-  pageSizeOptions: ['10', '20', '30', '40', '50']
-})
-
-const isorter = reactive({})
-const superQueryParams = ref('')
-const superQueryMatchType = ref('')
-
-// 表单配置
-const labelCol = {
-  xs: { span: 5 },
-  sm: { span: 5 }
-}
-
-const wrapperCol = {
-  xs: { span: 12 },
-  sm: { span: 12 }
-}
-
-// API地址
-const url = {
-  list: '/sys/dictItem/list',
-  delete: '/sys/dictItem/delete',
-  deleteBatch: '/sys/dictItem/deleteBatch'
-}
-
-// 表头
-const columns = [
-  {
-    title: '$t(名称)',
-    align: 'center',
-    dataIndex: 'itemText',
-    customCell: () => {
-      return {
-        style: {
-          width: '100px',
-          overflow: 'hidden',
-          whiteSpace: 'nowrap',
-          textOverflow: 'ellipsis',
-          cursor: 'pointer'
-        }
+    // 添加字典数据
+    handleAdd() {
+      this.$refs.modalForm.add(this.dictId)
+      this.$refs.modalForm.title = this.$t('新增')
+    },
+    showDrawer() {
+      this.visible = true
+    },
+    onClose() {
+      this.visible = false
+      this.form.resetFields()
+      this.dataSource = []
+    },
+    // 抽屉的宽度随着屏幕大小来改变
+    resetScreenSize() {
+      let screenWidth = document.body.clientWidth
+      if (screenWidth < 600) {
+        this.screenWidth = screenWidth
+      } else {
+        this.screenWidth = 600
       }
     },
-    customRender: (text) => {
-      return {
-        children: text
-? (
-          <a-tooltip placement="topLeft" title={text}>
-            {text.length > 20 ? text.substring(0, 20) + '...' : text}
-          </a-tooltip>
-        )
-: '',
-        attrs: {
-          style: {
-            width: '100px',
-            overflow: 'hidden',
-            whiteSpace: 'nowrap',
-            textOverflow: 'ellipsis',
-            cursor: 'pointer'
-          }
-        }
+    //update--begin--autor:wangshuai-----date:20191204------for：系统管理 数据字典禁用和正常区别开，添加背景颜色 teambition JT-22------
+    //增加样式方法返回值
+    getRowClassname(record) {
+      if (record.status == 0) {
+        return 'data-rule-invalid'
       }
-    }
+    },
+    //update--end--autor:wangshuai-----date:20191204------for：系统管理 数据字典禁用和正常区别开，添加背景颜色 teambition JT-22------
   },
-  {
-    title: '$t(数据值)',
-    align: 'center',
-    dataIndex: 'itemValue'
-  },
-  {
-    title: '$t(操作)',
-    dataIndex: 'action',
-    align: 'center',
-    fixed: 'right',
-    slots: { customRender: 'action' }
-  }
-]
-
-// 获取查询字段
-const getQueryField = () => {
-  return ''
 }
-
-// 获取查询参数
-const getQueryParams = () => {
-  const param = Object.assign({}, queryParam, isorter)
-  param.dictId = dictId.value
-  param.field = getQueryField()
-  param.pageNo = ipagination.current
-  param.pageSize = ipagination.pageSize
-  if (superQueryParams.value) {
-    param.superQueryParams = encodeURI(superQueryParams.value)
-    param.superQueryMatchType = superQueryMatchType.value
-  }
-  return filterObj(param)
-}
-
-// 加载数据
-const loadData = () => {
-  loading.value = true
-  httpAction(url.list, getQueryParams(), 'get').then(res => {
-    if (res.success) {
-      dataSource.value = res.result.records || []
-      ipagination.total = res.result.total || 0
-    }
-    loading.value = false
-  }).catch(() => {
-    loading.value = false
-  })
-}
-
-// 搜索查询
-const searchQuery = () => {
-  ipagination.current = 1
-  loadData()
-}
-
-// 重置查询
-const searchReset = () => {
-  queryParam.itemText = ''
-  queryParam.status = []
-  ipagination.current = 1
-  loadData()
-}
-
-// 处理表格变化
-const handleTableChange = (pagination, filters, sorter) => {
-  // 排序
-  if (sorter.field) {
-    isorter.field = sorter.field
-    isorter.order = sorter.order
-  } else {
-    isorter.field = ''
-    isorter.order = ''
-  }
-  ipagination.current = pagination.current
-  ipagination.pageSize = pagination.pageSize
-  loadData()
-}
-
-// 添加字典项
-const handleAdd = () => {
-  modalForm.value?.add(dictId.value)
-}
-
-// 编辑字典项
-const handleEdit = (record) => {
-  modalForm.value?.edit(record)
-}
-
-// 删除字典项
-const handleDelete = (id) => {
-  deleteAction(url.delete, { id }).then(res => {
-    if (res.success) {
-      message.success(res.message)
-      loadData()
-    }
-  })
-}
-
-// 关闭抽屉
-const onClose = () => {
-  visible.value = false
-  queryParam.itemText = ''
-  queryParam.status = []
-  dataSource.value = []
-}
-
-// 模态框确定
-const modalFormOk = () => {
-  loadData()
-}
-
-// 根据屏幕大小重置抽屉宽度
-const resetScreenSize = () => {
-  const screenWidthVal = document.body.clientWidth
-  if (screenWidthVal < 600) {
-    screenWidth.value = screenWidthVal
-  } else {
-    screenWidth.value = 600
-  }
-}
-
-// 编辑字典
-const edit = (record) => {
-  if (record.id) {
-    dictId.value = record.id
-  }
-  queryParam.dictId = dictId.value
-  visible.value = true
-
-  // 当其它模块调用该模块时,调用此方法加载字典数据
-  nextTick(() => {
-    loadData()
-  })
-}
-
-// 添加字典
-const add = (dictIdVal) => {
-  dictId.value = dictIdVal
-  edit({})
-}
-
-// 根据状态添加行样式
-const getRowClassname = (record) => {
-  if (record.status === 0) {
-    return 'data-rule-invalid'
-  }
-  return ''
-}
-
-// 初始化
-onMounted(() => {
-  // 当页面初始化时,根据屏幕大小来给抽屉设置宽度
-  resetScreenSize()
-
-  // 监听窗口大小变化，动态调整抽屉宽度
-  window.addEventListener('resize', resetScreenSize)
-})
-
-// 暴露方法给父组件
-defineExpose({
-  edit,
-  add
-})
 </script>
-
-<style lang="less">
-// 对禁用状态的字典项添加特殊样式
-:deep(.data-rule-invalid) {
+<style lang="less" scoped>
+//update--begin--autor:wangshuai-----date:20191204------for：系统管理 数据字典禁用和正常区别开，添加背景颜色 teambition JT-22------
+::v-deep .data-rule-invalid {
   background: #f4f4f4;
   color: #bababa;
 }
+//update--begin--autor:wangshuai-----date:20191204------for：系统管理 数据字典禁用和正常区别开，添加背景颜色 teambition JT-22------
 </style>

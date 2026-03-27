@@ -3,51 +3,54 @@
     :collapsible="collapsible"
     :class="['siders', isDesktop() ? null : 'shadow', theme, fixSiderbar ? 'ant-fixed-sidemenu' : null ]"
     :trigger="null"
-    :collapsed="localCollapsed"
-    @update:collapsed="handleCollapsedChange"
+    v-model="collapsed"
     :theme="navTheme"
-    :style="{ overflow: 'auto',minWidth:localCollapsed ?'80px':'200px', height: '100vh', position: 'fixed', left: 0, top: 0, bottom: 0, background: '#F2F5F8',zIndex:1000}"
+    :style="{ overflow: 'auto',minWidth:collapsed ?'80px':'200px', height: '100vh', position: 'fixed', left: 0, top: 0, bottom: 0, background: '#F2F5F8',zIndex:1000}"
   >
     <div class="logo_IN">
       <p>
-        <a-icon
-          v-if="device==='mobile'"
-          class="trigger"
-          :type="localCollapsed ? 'menu-fold' : 'menu-unfold'"
-          @click="toggle"></a-icon>
-        <a-icon
-          v-else
-          class="trigger"
-          :type="localCollapsed ? 'menu-unfold' : 'menu-fold'"
-          @click="toggle"/>
+          <a-icon
+            v-if="device==='mobile'"
+            class="trigger"
+            :type="collapsed ? 'menu-fold' : 'menu-unfold'"
+            @click="toggle"></a-icon>
+          <a-icon
+            v-else
+            class="trigger"
+            :type="collapsed ? 'menu-unfold' : 'menu-fold'"
+            @click="toggle"/>
       </p>
       <router-link :to="{name:'dashboard'}" >
 
+
         <!-- 美国 -->
         <div v-if="PROJECT_TYPE == 'MG'">
-          <span v-show="!localCollapsed" class="logo">
+          <span v-show="!collapsed" class="logo">
             <img src="@/assets/MGloso.png" alt="" class="logo_img">
-            <span class="loginName2">Shipporo <span>{{ appStore.systemPattern }}</span></span>
+            <span class="loginName2">Shipporo <span>{{ $store.state.app.systemPattern }}</span></span>
           </span>
-          <span v-show="localCollapsed" class="logo">
+          <span v-show="collapsed" class="logo">
             <img src="@/assets/MGloso.png" alt="" class="logo_img">
           </span>
         </div>
 
+
         <!-- 桂格 -->
         <div v-else>
-          <span v-show="!localCollapsed" class="logo">
-            <span class="loginName2">{{ appStore.logoName }}</span>
+          <span v-show="!collapsed" class="logo">
+            <span class="loginName2">{{ $store.getters.logoName }}</span>
           </span>
-          <span v-show="localCollapsed" class="logo">
+          <span v-show="collapsed" class="logo">
             <span class="loginName2">wms</span>
           </span>
         </div>
 
+
+
       </router-link>
     </div>
     <s-menu
-      :collapsed="localCollapsed"
+      :collapsed="collapsed"
       :menu="menus"
       :theme="theme"
       @select="onSelect"
@@ -58,91 +61,64 @@
   </a-layout-sider>
 </template>
 
-<script setup>
-import { ref, computed, watch } from 'vue'
+<script>
 import ALayoutSider from 'ant-design-vue/es/layout/Sider'
-import Logo from '../tools/Logo.vue'
-import SMenu from './index.js'
+import Logo from '../tools/Logo'
+import SMenu from './index'
 import { mixin, mixinDevice } from '@/utils/mixin.js'
-import useAppStore from '@/stores/app'
-
-// 获取store实例
-const appStore = useAppStore()
-
-// 定义属性
-const props = defineProps({
-  mode: {
-    type: String,
-    required: false,
-    default: 'inline'
+import Icon from 'ant-design-vue/es/icon'
+export default {
+  name: 'SideMenu',
+  components: { ALayoutSider, Logo, SMenu,Icon },
+  mixins: [mixin, mixinDevice],
+  props: {
+    mode: {
+      type: String,
+      required: false,
+      default: 'inline'
+    },
+    theme: {
+      type: String,
+      required: false,
+      default: 'dark'
+    },
+    collapsible: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    collapsed: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    menus: {
+      type: Array,
+      required: true
+    }
   },
-  theme: {
-    type: String,
-    required: false,
-    default: 'dark'
+  computed: {
+    smenuStyle() {
+      let style = { padding: '0' }
+      if (this.fixSiderbar) {
+        style['height'] = 'calc(100% - 100px)'
+        style['overflow'] = 'auto'
+        style['overflow-x'] = 'hidden'
+      }
+      return style
+    }
   },
-  collapsible: {
-    type: Boolean,
-    required: false,
-    default: false
-  },
-  collapsed: {
-    type: Boolean,
-    required: false,
-    default: false
-  },
-  menus: {
-    type: Array,
-    required: true
+  methods: {
+    onSelect(obj) {
+      this.$emit('menuSelect', obj)
+    },
+    toggle() {
+      this.$emit('toggle')
+    },
   }
-})
-
-// 定义emit事件
-const emit = defineEmits(['menuSelect', 'toggle', 'update:collapsed'])
-
-// 使用ref创建本地collapsed状态
-const localCollapsed = ref(props.collapsed)
-
-// 监听props.collapsed变化，更新本地状态
-watch(() => props.collapsed, (newVal) => {
-  localCollapsed.value = newVal
-})
-
-// 处理collapsed变化事件
-const handleCollapsedChange = (value) => {
-  localCollapsed.value = value
-  emit('update:collapsed', value)
 }
-
-// 计算属性
-const smenuStyle = computed(() => {
-  const style = { padding: '0' }
-  if (props.fixSiderbar) {
-    style.height = 'calc(100% - 100px)'
-    style.overflow = 'auto'
-    style['overflow-x'] = 'hidden'
-  }
-  return style
-})
-
-// 方法定义
-const onSelect = (obj) => {
-  emit('menuSelect', obj)
-}
-
-const toggle = () => {
-  emit('toggle')
-  handleCollapsedChange(!localCollapsed.value)
-}
-
-// 定义常量
-const PROJECT_TYPE = 'OTHER'
-const navTheme = computed(() => props.theme)
-
-// 混入的方法和属性
-const { isDesktop, device, fixSiderbar } = mixinDevice
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .logo{
   display: flex;
   align-items: center;
@@ -356,7 +332,7 @@ const { isDesktop, device, fixSiderbar } = mixinDevice
     &.ant-menu-item-selected {
       & > a,
       & > a:hover {
-        color: #1890ff;
+        color: @primary-color;
       }
     }
   }

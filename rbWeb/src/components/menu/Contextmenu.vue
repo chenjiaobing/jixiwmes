@@ -2,7 +2,7 @@
   <a-menu :style="style" class="contextmenu" v-show="visible" @click="handleClick" :selectedKeys="selectedKeys">
     <a-menu-item :key="item.key" v-for="item in itemList">
       <!-- <a-icon role="menuitemicon" v-if="item.icon" :type="item.icon" />{{ item.text }} -->
-      <a-icon role="menuitemicon" v-if="item.icon" :type="item.icon" />{{ $t(item.text) }}
+      <a-icon role="menuitemicon" v-if="item.icon" :type="item.icon" />{{$t(item.text)}} 
     </a-menu-item>
   </a-menu>
 </template>
@@ -45,7 +45,7 @@ export default {
   methods: {
     closeMenu (e) {
       if (this.visible === true && ['menuitemicon', 'menuitem'].indexOf(e.target.getAttribute('role')) < 0) {
-        this.$emit('update:open', false)
+        this.$emit('update:visible', false)
       }
     },
     setPosition (e) {
@@ -53,15 +53,15 @@ export default {
       this.top = e.clientY
       this.target = e.target
     },
-    handleClick ({ key }) {
+    handleClick ({key}) {
       this.$emit('select', key, this.target)
-      this.$emit('update:open', false)
+      this.$emit('update:visible', false)
     }
   }
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .contextmenu{
     position: fixed;
     z-index: 1;

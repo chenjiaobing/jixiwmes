@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :ok-text="title1"
@@ -33,11 +33,11 @@ export default {
       width: 780,
       visible: false,
       disableSubmit: false,
-      flag: false,
-      title1: '确定',
-      dataObj: {},
-      eachBoxNum: '',
-      record: {}
+      flag:false,
+      title1:'确定',
+      dataObj:{},
+      eachBoxNum:'',
+      record:{}
     }
   },
   methods: {
@@ -53,13 +53,13 @@ export default {
         this.$refs.realForm.edit(record)
       })
     },
-    edit1(record, obj) {
-        console.log(record, obj, '我是拿过来的数据')
+    edit1(record,obj) {
+        console.log(record,obj,'我是拿过来的数据')
         this.dataObj = obj
         this.record = record
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.edit(record)
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.edit(record);
         })
       },
     close() {
@@ -67,13 +67,13 @@ export default {
       this.visible = false
     },
     handleOk() {
-      if (this.title1 == '下一步') {
+      if(this.title1 == '下一步'){
         this.$refs.realForm.submitForm(true)
-        this.$refs.modalForm.edit(this.dataObj)
-        this.$refs.modalForm.title = '处理异常'
-        this.$refs.modalForm.disableSubmit = false
-        this.$refs.modalForm.getFlagInfo = true
-      } else {
+        this.$refs.modalForm.edit(this.dataObj);
+        this.$refs.modalForm.title = "处理异常";
+        this.$refs.modalForm.disableSubmit = false;
+        this.$refs.modalForm.getFlagInfo= true;
+      }else{
         this.$refs.realForm.submitForm()
       }
     },

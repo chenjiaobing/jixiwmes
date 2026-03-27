@@ -1,3 +1,4 @@
+
 <template>
   <a-spin :spinning="confirmLoading">
     <j-form-container :disabled="formDisabled">
@@ -142,7 +143,7 @@
         </a-row>
       </a-form-model>
     </j-form-container>
-    <!-- 子表单区域 -->
+      <!-- 子表单区域 -->
     <a-tabs v-model="activeKey" @change="handleChangeTabs">
       <a-tab-pane tab="pds_sortorderdtl" :key="refKeys[0]" :forceRender="true">
         <j-editable-table
@@ -163,7 +164,7 @@
 <script>
 
   import { getAction } from '@/api/manage'
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
 
@@ -176,70 +177,70 @@
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 3 }
+          sm: { span: 3 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 20 }
+          sm: { span: 20 },
         },
-        model: {
+        model:{
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
         validatorRules: {
            ordercode: [
-              { required: true, message: '请输入订单编码!' }
+              { required: true, message: '请输入订单编码!'},
            ],
            companyid: [
-              { required: true, message: '请输入公司编码!' }
+              { required: true, message: '请输入公司编码!'},
            ],
            orderdate: [
-              { required: true, message: '请输入订单日期!' }
+              { required: true, message: '请输入订单日期!'},
            ],
            linecode: [
-              { required: true, message: '请输入送货线路编码!' }
+              { required: true, message: '请输入送货线路编码!'},
            ],
            linename: [
-              { required: true, message: '请输入送货线路名称!' }
+              { required: true, message: '请输入送货线路名称!'},
            ],
            lineseqno: [
-              { required: true, message: '请输入送货线路顺序!' }
+              { required: true, message: '请输入送货线路顺序!'},
            ],
            customercode: [
-              { required: true, message: '请输入零售户编码!' }
+              { required: true, message: '请输入零售户编码!'},
            ],
            customername: [
-              { required: true, message: '请输入零售户名称!' }
+              { required: true, message: '请输入零售户名称!'},
            ],
            customerseqno: [
-              { required: true, message: '请输入订单送货顺序!' }
+              { required: true, message: '请输入订单送货顺序!'},
            ],
            distmanager: [
-              { required: true, message: '请输入法人名称!' }
+              { required: true, message: '请输入法人名称!'},
            ],
            regionid: [
-              { required: true, message: '请输入配送区域编码!' }
+              { required: true, message: '请输入配送区域编码!'},
            ],
            regionname: [
-              { required: true, message: '请输入配送区域名称!' }
+              { required: true, message: '请输入配送区域名称!'},
            ],
            regionseq: [
-              { required: true, message: '请输入配送区域顺序!' }
+              { required: true, message: '请输入配送区域顺序!'},
            ],
            deletemark: [
-              { required: true, message: '请输入删除标识（0 正常，1 删除）!' }
-           ]
+              { required: true, message: '请输入删除标识（0 正常，1 删除）!'},
+           ],
         },
-        refKeys: ['pdsSortorderdtl'],
-        tableKeys: ['pdsSortorderdtl'],
+        refKeys: ['pdsSortorderdtl', ],
+        tableKeys:['pdsSortorderdtl', ],
         activeKey: 'pdsSortorderdtl',
         // pds_sortorderdtl
         pdsSortorderdtlTable: {
@@ -250,94 +251,94 @@
               title: '卷烟编码',
               key: 'itemid',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '数量',
               key: 'qty',
               type: FormTypes.inputNumber,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '金额',
               key: 'atm',
               type: FormTypes.inputNumber,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '送货线路编码',
               key: 'linecode',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '订单编号',
               key: 'ordercode',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '批次任务',
               key: 'taskcode',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '卷烟名称',
               key: 'itemname',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: '原始物料编码',
               key: 'orgitemcode',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: '明细行号',
               key: 'num',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
-            }
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
+            },
           ]
         },
         url: {
-          add: '/Hl/pdsSortorder/add',
-          edit: '/Hl/pdsSortorder/edit',
-          queryById: '/Hl/pdsSortorder/queryById',
+          add: "/Hl/pdsSortorder/add",
+          edit: "/Hl/pdsSortorder/edit",
+          queryById: "/Hl/pdsSortorder/queryById",
           pdsSortorderdtl: {
             list: '/Hl/pdsSortorder/queryPdsSortorderdtlByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -345,18 +346,18 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-      addBefore() {
-        this.pdsSortorderdtlTable.dataSource = []
+      addBefore(){
+        this.pdsSortorderdtlTable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -365,13 +366,13 @@
         })
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.ordercode }
+          let params = { id: this.model.ordercode }
           this.requestSubTableData(this.url.pdsSortorderdtl.list, params, this.pdsSortorderdtlTable)
         }
       },
-      // 校验所有一对一子表表单
-      validateSubForm(allValues) {
-          return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+      validateSubForm(allValues){
+          return new Promise((resolve,reject)=>{
             Promise.all([
             ]).then(() => {
               resolve(allValues)
@@ -387,15 +388,15 @@
       },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
         return {
           ...main, // 展开
-          pdsSortorderdtlList: allValues.tablesValue[0].values
+          pdsSortorderdtlList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
-      }
+      },
 
     }
   }

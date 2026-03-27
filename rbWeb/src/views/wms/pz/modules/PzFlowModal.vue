@@ -2,7 +2,7 @@
   <j-modal
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     switchFullscreen
     @ok="handleOk"
@@ -21,35 +21,35 @@
     },
     data() {
       return {
-        title: '',
-        width: 880,
+        title:'',
+        width:880,
         visible: false,
         disableSubmit: false
       }
     },
-    methods: {
+    methods:{
       add () {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.add()
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.add();
         })
       },
       edit (record) {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.edit(record)
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.edit(record);
         })
       },
       close () {
-        this.$emit('close')
-        this.visible = false
+        this.$emit('close');
+        this.visible = false;
       },
       handleOk () {
-        this.$refs.realForm.handleOk()
+        this.$refs.realForm.handleOk();
       },
-      submitCallback() {
-        this.$emit('ok')
-        this.visible = false
+      submitCallback(){
+        this.$emit('ok');
+        this.visible = false;
       },
       handleCancel () {
         this.close()

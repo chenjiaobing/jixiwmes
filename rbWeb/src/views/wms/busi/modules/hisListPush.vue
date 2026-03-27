@@ -1,5 +1,5 @@
 <template>
-  <j-modal :title="$t('推送SAP')" width="500px" :open="visible" @cancel="conceal" @ok="handleOk">
+  <j-modal :title="$t('推送SAP')" width="500px" :visible="visible" @cancel="conceal" @ok="handleOk">
     <div>
       <a-form>
         <a-form-item :label="$t('ruleno')" :labelCol="labelCol" :wrapperCol="wrapperCol">
@@ -20,7 +20,7 @@
 import { getAction } from '@/api/manage'
 // 检验单，包装领料单
 export default {
-  name: 'HisListPush',
+  name: 'hisListPush',
 
   props: {},
   data() {
@@ -29,24 +29,24 @@ export default {
       ruleno: '',
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
-      linkNo: ''
+      linkNo:''
     }
   },
   methods: {
     handleOk() {
       let params = {}
-      const pushUrl = '/push/lwPushItem/migo'
+      let pushUrl = '/push/lwPushItem/migo'
       params = {
-        linkno: this.linkNo,
+        linkno:this.linkNo,
         ruleno: this.ruleno
       }
-      console.log(params, 'params')
+      console.log(params,'params');
       getAction(pushUrl, params).then((res) => {
         if (res.code === 200) {
           this.$message.success(res.message)
@@ -57,10 +57,10 @@ export default {
       })
     },
     onShow(e) {
-      console.log(e, '----')
+      console.log(e,'----');
       this.visible = true
       this.linkNo = e.linkNo
-      console.log(this.linkNo, 'ooooo')
+      console.log(this.linkNo,'ooooo');
       // if (e.param) {
       //   this.type = e.param.type
       //   this.getdata(e)
@@ -72,8 +72,8 @@ export default {
       this.visible = false
       // this.data = []
       // this.bqNum = 1
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped lang="less">

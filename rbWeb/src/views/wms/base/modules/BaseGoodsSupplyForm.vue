@@ -21,7 +21,7 @@
                 :param="param1"
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -41,7 +41,7 @@
                 :placeholder="$t('请选择')"
                 @input="popupCallback"
                 :disabled="flag"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -69,11 +69,11 @@
               <a-input v-model="model.goodsTypeDesc" :placeholder="$t('请输入流程分类描述')" disabled></a-input>
             </a-form-model-item>
           </a-col>
-          <!--          <a-col :span="12">-->
-          <!--            <a-form-model-item :label="$t('供应商物料编码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplyGoodsNo">-->
-          <!--              <a-input v-model="model.supplyGoodsNo" :placeholder="$t('请输入供应商物料编码')" :disabled="flag" ></a-input>-->
-          <!--            </a-form-model-item>-->
-          <!--          </a-col>-->
+<!--          <a-col :span="12">-->
+<!--            <a-form-model-item :label="$t('供应商物料编码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplyGoodsNo">-->
+<!--              <a-input v-model="model.supplyGoodsNo" :placeholder="$t('请输入供应商物料编码')" :disabled="flag" ></a-input>-->
+<!--            </a-form-model-item>-->
+<!--          </a-col>-->
           <a-col :span="12">
             <a-form-model-item :label="$t('堆码层数')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="dmNum">
               <a-input v-model="model.dmNum" :placeholder="$t('请输入堆码层数')" :disabled="flag" ></a-input>
@@ -91,37 +91,29 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('检验类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="mianjianType">
-              <j-dict-select-tag
-                type="select"
-                v-model="model.mianjianType"
-                dictCode="is_mianjian"
-                :placeholder="$t('请选择检验类型')"
-                :disabled="flag"/>
+              <j-dict-select-tag type="select" v-model="model.mianjianType" dictCode="is_mianjian"
+        :placeholder="$t('请选择检验类型')" :disabled="flag"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('是否带板')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="isStack">
-              <j-dict-select-tag
-                type="radio"
-                v-model="model.isStack"
-                dictCode="is_select"
-                :placeholder="$t('请选择是否带板')"
-                :disabled="flag"/>
+              <j-dict-select-tag type="radio" v-model="model.isStack" dictCode="is_select"
+               :placeholder="$t('请选择是否带板')" :disabled="flag"/>
             </a-form-model-item>
           </a-col>
-          <!--          <a-col :span="12">-->
-          <!--            <a-form-model-item :label="$t('有效开始时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="actStartDate">-->
-          <!--              <j-date :placeholder="$t('请选择有效开始时间')"  v-model="model.actStartDate"-->
-          <!--               :show-time="true" date-format="YYYY-MM-DD HH:mm:ss"-->
-          <!--                style="width: 100%" :disabled="flag" />-->
-          <!--            </a-form-model-item>-->
-          <!--          </a-col>-->
-          <!--          <a-col :span="12">-->
-          <!--            <a-form-model-item :label="$t('有效结束时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="actEndDate">-->
-          <!--              <j-date :placeholder="$t('请选择有效结束时间')"  v-model="model.actEndDate" -->
-          <!--              :show-time="true" date-format="YYYY-MM-DD HH:mm:ss" style="width: 100%" :disabled="flag"/>-->
-          <!--            </a-form-model-item>-->
-          <!--          </a-col>-->
+<!--          <a-col :span="12">-->
+<!--            <a-form-model-item :label="$t('有效开始时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="actStartDate">-->
+<!--              <j-date :placeholder="$t('请选择有效开始时间')"  v-model="model.actStartDate"-->
+<!--               :show-time="true" date-format="YYYY-MM-DD HH:mm:ss"-->
+<!--                style="width: 100%" :disabled="flag" />-->
+<!--            </a-form-model-item>-->
+<!--          </a-col>-->
+<!--          <a-col :span="12">-->
+<!--            <a-form-model-item :label="$t('有效结束时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="actEndDate">-->
+<!--              <j-date :placeholder="$t('请选择有效结束时间')"  v-model="model.actEndDate" -->
+<!--              :show-time="true" date-format="YYYY-MM-DD HH:mm:ss" style="width: 100%" :disabled="flag"/>-->
+<!--            </a-form-model-item>-->
+<!--          </a-col>-->
           <a-col :span="12">
             <a-form-model-item :label="$t('物料供应商附件')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsSupplyFileId">
               <!-- <a-input v-model="model.goodsSupplyFileId" :placeholder="$t('请输入物料供应商附件')"  ></a-input> -->
@@ -144,7 +136,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -158,86 +150,87 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 8 }
+          sm: { span: 8 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 15 }
+          sm: { span: 15 },
         },
-        param1: {
+        param1:{
           supply_no1: this.$store.getters.authSql.supplyAuthSql
           },
         confirmLoading: false,
         validatorRules: {
-          whNo: [{ required: true, message: '${title}不能为空' }],
-          goodsNo: [{ required: true, message: '${title}不能为空' }],
-          supplyNo: [{ required: true, message: '${title}不能为空' }],
-          dmNum: [{ required: true, message: '${title}不能为空' }],
-          dmBoxNum: [{ required: true, message: '${title}不能为空' }],
-          eachDBoxNum: [{ required: true, message: '${title}不能为空' }],
-          isStack: [{ required: true, message: '${title}不能为空' }]
+          whNo: [ { required: true, message: '${title}不能为空'}, ],
+          goodsNo: [ { required: true, message: '${title}不能为空'}, ],
+          supplyNo: [ { required: true, message: '${title}不能为空'}, ],
+          dmNum: [ { required: true, message: '${title}不能为空'}, ],
+          dmBoxNum: [ { required: true, message: '${title}不能为空'}, ],
+          eachDBoxNum: [ { required: true, message: '${title}不能为空'}, ],
+          isStack: [ { required: true, message: '${title}不能为空'}, ],
 
         },
         url: {
-          add: '/base/baseGoodsSupply/add',
-          edit: '/base/baseGoodsSupply/edit',
-          queryById: '/base/baseGoodsSupply/queryById'
+          add: "/base/baseGoodsSupply/add",
+          edit: "/base/baseGoodsSupply/edit",
+          queryById: "/base/baseGoodsSupply/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
-      console.log(this.$store.getters.authSql.supplyAuthSql, 'sql')
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
+      console.log(this.$store.getters.authSql.supplyAuthSql,"sql")
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm (flag) {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid || flag) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
       },
-      popupCallback(value, row) {
-         this.model = Object.assign(this.model, row)
-      }
+      popupCallback(value,row){
+         this.model = Object.assign(this.model, row);
+      },
     }
   }
 </script>

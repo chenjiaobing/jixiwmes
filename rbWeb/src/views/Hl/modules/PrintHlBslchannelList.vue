@@ -3,14 +3,14 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
   >
-    <div class="print" ref="print" v-if="visible" id="printContent">
+     <div class="print" ref="print" v-if="visible" id="printContent">
       <h2>倍速链库存清单</h2>
       <table class="table">
         <tr class="tableHeader">
@@ -22,22 +22,22 @@
           <td>{{ $t('库存数量(万支)') }}</td>
         </tr>
         <tr v-for="(item,v) in infoDatas" :key="v">
-          <td width="60px">{{ v+1 }}</td>
-          <td>{{ item.goodsNo }}</td>
-          <td>{{ item.goodsName }}</td>
-          <td>{{ item.stockNum }}</td>
-          <td>{{ item.jstockNum }}</td>
-          <td>{{ item.wstockNum }}</td>
+          <td width="60px">{{v+1}}</td>
+          <td>{{item.goodsNo}}</td>
+          <td>{{item.goodsName}}</td>
+          <td>{{item.stockNum}}</td>
+          <td>{{item.jstockNum}}</td>
+          <td>{{item.wstockNum}}</td>
         </tr>
       </table>
-      <p><span>盘点人：                               </span></p>
-      <p><span>日期：{{ date }}</span></p>
-      <h2>总条数：{{ totalTsizeNum }}</h2>
-      <h2>总万支：{{ totalWsizeNum }}</h2>
-    </div>
-    <template slot="footer">
-      <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
-    </template>
+       <p><span>盘点人：                               </span></p>
+       <p><span>日期：{{ date }}</span></p>
+      <h2>总条数：{{totalTsizeNum}}</h2>
+      <h2>总万支：{{totalWsizeNum}}</h2>
+     </div>
+     <template slot="footer">
+        <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
+     </template>
   </a-modal>
 </template>
 
@@ -51,20 +51,20 @@ export default {
       visible: false,
       disableSubmit: false,
       mainData: {},
-      infoDatas: [],
+      infoDatas:[],
       totalWsizeNum: 0,
       totalTsizeNum: 0,
-      date: ''
+      date:'',
     }
   },
   methods: {
     show(printInfo) {
       this.visible = true
-      this.date = moment().format('YYYY-MM-DD HH:mm:ss')
-      console.log('打印页面 ： ' + printInfo, '----')
-      this.infoDatas = printInfo
-      this.totalTsizeNum = 0
-      this.totalWsizeNum = 0
+      this.date = moment().format("YYYY-MM-DD HH:mm:ss");
+      console.log("打印页面 ： "+printInfo,'----');
+      this.infoDatas = printInfo;
+      this.totalTsizeNum = 0;
+      this.totalWsizeNum = 0;
       this.infoDatas.forEach((item) => {
         this.totalTsizeNum = this.totalTsizeNum + item.stockNum
         this.totalWsizeNum = this.totalWsizeNum + item.wstockNum
@@ -87,7 +87,7 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .headerContent{
   display: flex;
   justify-content: space-between;

@@ -45,13 +45,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('邮箱任务表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -137,11 +131,11 @@
   import { mixinDevice } from '@/utils/mixin'
   import { JeecgListMixin } from '@/mixins/JeecgListMixin'
   import MailTaskModal from './modules/MailTaskModal'
-  import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
+  import {filterMultiDictText} from '@/components/dict/JDictSelectUtil'
 
   export default {
     name: 'MailTaskList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       MailTaskModal
     },
@@ -153,125 +147,125 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '任务代码',
-            align: 'center',
+            title:'任务代码',
+            align:"center",
             dataIndex: 'teskCode'
           },
           {
-            title: '任务名称',
-            align: 'center',
+            title:'任务名称',
+            align:"center",
             dataIndex: 'taskName'
           },
           {
-            title: '是否在线报表',
-            align: 'center',
+            title:'是否在线报表',
+            align:"center",
             dataIndex: 'isOnline_dictText'
           },
           {
-            title: '报表id',
-            align: 'center',
+            title:'报表id',
+            align:"center",
             dataIndex: 'reportId'
           },
           {
-            title: '附件导出链接',
-            align: 'center',
+            title:'附件导出链接',
+            align:"center",
             dataIndex: 'linkUrl'
           },
           {
-            title: '邮件标题',
-            align: 'center',
+            title:'邮件标题',
+            align:"center",
             dataIndex: 'mailTitle'
           },
           {
-            title: '邮件内容',
-            align: 'center',
+            title:'邮件内容',
+            align:"center",
             dataIndex: 'mailContent'
           },
           {
-            title: '参数',
-            align: 'center',
+            title:'参数',
+            align:"center",
             dataIndex: 'params'
           },
           {
-            title: '附件名称',
-            align: 'center',
+            title:'附件名称',
+            align:"center",
             dataIndex: 'attachName'
           },
           {
-            title: '接收邮箱',
-            align: 'center',
+            title:'接收邮箱',
+            align:"center",
             dataIndex: 'toMail'
           },
           {
-            title: '抄送邮箱',
-            align: 'center',
+            title:'抄送邮箱',
+            align:"center",
             dataIndex: 'ccMail'
           },
           {
-            title: '是否启用',
-            align: 'center',
+            title:'是否启用',
+            align:"center",
             dataIndex: 'isAble_dictText'
           },
           {
-            title: '任务分组',
-            align: 'center',
+            title:'任务分组',
+            align:"center",
             dataIndex: 'taskGroup'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
+            align:"center",
+            fixed:"right",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/sys/mailTask/list',
-          delete: '/sys/mailTask/delete',
-          deleteBatch: '/sys/mailTask/deleteBatch',
-          exportXlsUrl: '/sys/mailTask/exportXls',
-          importExcelUrl: 'sys/mailTask/importExcel'
+          list: "/sys/mailTask/list",
+          delete: "/sys/mailTask/delete",
+          deleteBatch: "/sys/mailTask/deleteBatch",
+          exportXlsUrl: "/sys/mailTask/exportXls",
+          importExcelUrl: "sys/mailTask/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'teskCode', text: '任务代码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'taskName', text: '任务名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'isOnline', text: '是否在线报表', dictCode: 'yn' })
-        fieldList.push({ type: 'string', value: 'reportId', text: '报表id', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'linkUrl', text: '附件导出链接', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'mailTitle', text: '邮件标题', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'mailContent', text: '邮件内容', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'params', text: '参数', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'attachName', text: '附件名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'toMail', text: '接收邮箱', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ccMail', text: '抄送邮箱', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'isAble', text: '是否启用', dictCode: 'yn' })
-        fieldList.push({ type: 'string', value: 'taskGroup', text: '任务分组', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'teskCode',text:'任务代码',dictCode:''})
+        fieldList.push({type:'string',value:'taskName',text:'任务名称',dictCode:''})
+        fieldList.push({type:'string',value:'isOnline',text:'是否在线报表',dictCode:'yn'})
+        fieldList.push({type:'string',value:'reportId',text:'报表id',dictCode:''})
+        fieldList.push({type:'string',value:'linkUrl',text:'附件导出链接',dictCode:''})
+        fieldList.push({type:'string',value:'mailTitle',text:'邮件标题',dictCode:''})
+        fieldList.push({type:'string',value:'mailContent',text:'邮件内容',dictCode:''})
+        fieldList.push({type:'string',value:'params',text:'参数',dictCode:''})
+        fieldList.push({type:'string',value:'attachName',text:'附件名称',dictCode:''})
+        fieldList.push({type:'string',value:'toMail',text:'接收邮箱',dictCode:''})
+        fieldList.push({type:'string',value:'ccMail',text:'抄送邮箱',dictCode:''})
+        fieldList.push({type:'string',value:'isAble',text:'是否启用',dictCode:'yn'})
+        fieldList.push({type:'string',value:'taskGroup',text:'任务分组',dictCode:''})
         this.superFieldList = fieldList
       }
     }

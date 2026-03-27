@@ -11,16 +11,16 @@
           <a-col :md="8" :sm="24">
             <a-form-item :label="$t('状态')">
               <a-select :placeholder="$t('请选择')" default-value="0">
-                <a-select-option value="0">{{ $t('全部') }}</a-select-option>
-                <a-select-option value="1">{{ $t('关闭') }}</a-select-option>
-                <a-select-option value="2">{{ $t('运行中') }}</a-select-option>
+                <a-select-option value="0">{{$t('全部')}}</a-select-option>
+                <a-select-option value="1">{{$t('关闭')}}</a-select-option>
+                <a-select-option value="2">{{$t('运行中')}}</a-select-option>
               </a-select>
             </a-form-item>
           </a-col>
           <a-col :md="8" :sm="24">
             <span class="table-page-search-submitButtons">
-              <a-button type="primary">{{ $t('查询') }}</a-button>
-              <a-button style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary">{{$t('查询')}}</a-button>
+              <a-button style="margin-left: 8px">{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -35,22 +35,22 @@
       <span slot="status" slot-scope="text">{{ text | statusFilter }}</span>
 
       <span slot="action" slot-scope="text, record">
-        <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+        <a @click="handleEdit(record)">{{$t('编辑')}}</a>
         <a-divider type="vertical" />
         <a-dropdown>
           <a class="ant-dropdown-link">
-            {{ $t('更多') }}
+            {{$t('更多')}}
             <a-icon type="down" />
           </a>
           <a-menu slot="overlay">
             <a-menu-item>
-              <a href="javascript:;">{{ $t('详情') }}</a>
+              <a href="javascript:">{{$t('详情')}}</a>
             </a-menu-item>
             <a-menu-item>
-              <a href="javascript:;">{{ $t('禁用') }}</a>
+              <a href="javascript:">{{$t('禁用')}}</a>
             </a-menu-item>
             <a-menu-item>
-              <a href="javascript:;">{{ $t('删除') }}</a>
+              <a href="javascript:">{{$t('删除')}}</a>
             </a-menu-item>
           </a-menu>
         </a-dropdown>
@@ -87,8 +87,8 @@
           validateStatus="warning"
         >
           <a-select v-model="mdl.status">
-            <a-select-option value="1">{{ $t('正常') }}</a-select-option>
-            <a-select-option value="2">{{ $t('禁用') }}</a-select-option>
+            <a-select-option value="1">{{$t('正常')}}</a-select-option>
+            <a-select-option value="2">{{$t('禁用')}}</a-select-option>
           </a-select>
         </a-form-item>
 
@@ -177,7 +177,7 @@ export default {
             params: Object.assign(parameter, this.queryParam)
           })
           .then(res => {
-            const result = res.result
+            let result = res.result
             result.data.map(permission => {
               permission.actionList = JSON.parse(permission.actionData)
               return permission

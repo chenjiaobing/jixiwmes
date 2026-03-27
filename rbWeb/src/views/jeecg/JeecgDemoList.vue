@@ -27,17 +27,17 @@
               ></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="生日">
-              <a-range-picker
-                v-model="queryParam.birthdayRange"
-                format="YYYY-MM-DD"
-                :placeholder="['开始时间', '结束时间']"
-                @change="onBirthdayChange"
-              />
-            </a-form-item>
-          </a-col>
-          <template v-if="toggleSearchStatus">
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="生日">
+                <a-range-picker
+                  v-model="queryParam.birthdayRange"
+                  format="YYYY-MM-DD"
+                  :placeholder="['开始时间', '结束时间']"
+                  @change="onBirthdayChange"
+                />
+              </a-form-item>
+            </a-col>
+            <template v-if="toggleSearchStatus">
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="性别">
                 <j-dict-select-tag v-model="queryParam.sex" placeholder="请选择性别" dictCode="sex" />
@@ -55,15 +55,15 @@
           </template>
           <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
-                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' ) }}
+                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
               </a>
             </a-col>
@@ -74,10 +74,10 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
       <a-button type="primary" icon="plus" @click="jump">创建单据</a-button>
       <a-button type="primary" icon="plus" @click="onetomany">一对多</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('单表示例')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('单表示例')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -86,7 +86,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
@@ -97,7 +97,7 @@
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
-            <a-icon type="delete" />{{ $t('删除') }}
+            <a-icon type="delete" />{{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
@@ -110,12 +110,12 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
         <a style="font-weight: 600">
           {{
-            selectedRowKeys.length }}
-        </a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+          selectedRowKeys.length }}
+        </a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
         <span style="float:right;">
           <a @click="loadData()">
             <a-icon type="sync" />刷新
@@ -181,10 +181,10 @@
             </a-checkbox-group>
           </a-card>
         </div>
-        <a-icon slot="filterIcon" type="setting" :style="{ fontSize:'16px',color: '#108ee9' }" />
+        <a-icon slot="filterIcon" type="setting" :style="{ fontSize:'16px',color:  '#108ee9' }" />
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <a-dropdown>
@@ -195,7 +195,7 @@
             <a-menu slot="overlay">
               <a-menu-item>
                 <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-popconfirm>
               </a-menu-item>
             </a-menu>
@@ -223,7 +223,7 @@ import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import Vue from 'vue'
 import { filterObj } from '@/utils/util'
 
-// 高级查询modal需要参数
+//高级查询modal需要参数
 const superQueryFieldList = [
   {
     type: 'string',
@@ -253,14 +253,14 @@ export default {
   data() {
     return {
       description: '单表示例列表',
-      // 字典数组缓存
+      //字典数组缓存
       sexDictOptions: [],
-      importExcelUrl: `${window._CONFIG.domianURL}/test/baseDemo/importExcel`,
-      // 表头
+      importExcelUrl: `${window._CONFIG['domianURL']}/test/baseDemo/importExcel`,
+      //表头
       columns: [],
-      // 列设置
+      //列设置
       settingColumns: [],
-      // 列定义
+      //列定义
       defColumns: [
         {
           title: '#',
@@ -292,7 +292,7 @@ export default {
           align: 'center',
           dataIndex: 'sex',
           customRender: text => {
-            // 字典值替换通用方法
+            //字典值替换通用方法
             return filterDictTextByCache('sex', text)
           }
         },
@@ -338,23 +338,23 @@ export default {
   },
   methods: {
     getQueryParams() {
-      // 高级查询器
-      const sqp = {}
+      //高级查询器
+      let sqp = {}
       if (this.superQueryParams) {
-        sqp.superQueryParams = encodeURI(this.superQueryParams)
-        sqp.superQueryMatchType = this.superQueryMatchType
+        sqp['superQueryParams'] = encodeURI(this.superQueryParams)
+        sqp['superQueryMatchType'] = this.superQueryMatchType
       }
-      const param = Object.assign(sqp, this.queryParam, this.isorter, this.filters)
+      var param = Object.assign(sqp, this.queryParam, this.isorter, this.filters)
 
       param.field = this.getQueryField()
       param.pageNo = this.ipagination.current
       param.pageSize = this.ipagination.pageSize
-      delete param.birthdayRange // 范围参数不传递后台
+      delete param.birthdayRange //范围参数不传递后台
       return filterObj(param)
     },
     initDictConfig() {
       console.log('--我才是真的方法!--')
-      // 初始化字典 - 性别
+      //初始化字典 - 性别
       initDictOptions('sex').then(res => {
         if (res.success) {
           this.sexDictOptions = res.result
@@ -365,7 +365,7 @@ export default {
       this.$refs.jeecgDemoTabsModal.add()
       this.$refs.jeecgDemoTabsModal.title = '编辑'
     },
-    // 跳转单据页面
+    //跳转单据页面
     jump() {
       this.$router.push({ path: '/jeecg/helloworld' })
     },
@@ -374,9 +374,9 @@ export default {
       this.queryParam.birthday_begin = dateString[0]
       this.queryParam.birthday_end = dateString[1]
     },
-    // 列设置更改事件
+    //列设置更改事件
     onColSettingsChange(checkedValues) {
-      const key = this.$route.name + ':colsettings'
+      var key = this.$route.name + ':colsettings'
       Vue.ls.set(key, checkedValues, 7 * 24 * 60 * 60 * 1000)
       this.settingColumns = checkedValues
       const cols = this.defColumns.filter(item => {
@@ -391,13 +391,13 @@ export default {
       this.columns = cols
     },
     initColumns() {
-      // 权限过滤（列权限控制时打开，修改第二个参数为授权码前缀）
-      // this.defColumns = colAuthFilter(this.defColumns,'testdemo:');
+      //权限过滤（列权限控制时打开，修改第二个参数为授权码前缀）
+      //this.defColumns = colAuthFilter(this.defColumns,'testdemo:');
 
-      const key = this.$route.name + ':colsettings'
-      const colSettings = Vue.ls.get(key)
+      var key = this.$route.name + ':colsettings'
+      let colSettings = Vue.ls.get(key)
       if (colSettings == null || colSettings == undefined) {
-        const allSettingColumns = []
+        let allSettingColumns = []
         this.defColumns.forEach(function(item, i, array) {
           allSettingColumns.push(item.dataIndex)
         })

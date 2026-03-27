@@ -1,5 +1,5 @@
 <template>
-  <j-modal :title="$t('打印')" width="1200px" :open="visible" :footer="null" @cancel="conceal">
+  <j-modal :title="$t('打印')" width="1200px" :visible="visible" :footer="null" @cancel="conceal">
     <div class="But">
       <span>份数：</span>
       <a-input v-model="bqNum" class="input" />
@@ -7,16 +7,16 @@
     </div>
     <div class="But">
       <div>
-        <span>库位编码大小：</span>
-        <a-input v-model="binNoSize" class="input" />
+      <span>库位编码大小：</span>
+      <a-input v-model="binNoSize" class="input" />
       </div>
       <div>
-        <span>库位条码大小：</span>
-        <a-input v-model="binBarSize" class="input" />
+      <span>库位条码大小：</span>
+      <a-input v-model="binBarSize" class="input" />
       </div>
       <div>
-        <span>编码大小：</span>
-        <a-input v-model="codeSize" class="input" />
+      <span>编码大小：</span>
+      <a-input v-model="codeSize" class="input" />
       </div>
     </div>
     <!-- <a-button v-else class="printPutInBut" v-print="'#printPutIn'" type="primary">{{ $t('打印') }}</a-button> -->
@@ -24,19 +24,19 @@
     <div class="printBody" id="printPutIn">
       <!-- v-for="(item,index) in data" :key="index" -->
       <!-- style="page-break-after: always" 控制一页打印一个 -->
-      <div class="item" v-for="(item,index) in data" :key="index" style="page-break-after: always" v-if="type =='1'">
+      <div class="item" v-for="(item,index) in data" :key="index" style="page-break-after: always"  v-if="type =='1'">
         <div class="main">
-          <div class="code">
-            <vue-qr :text="item.binBarCode" :margin="0" colorDark="#000" colorLight="#fff" :size="codeSize"></vue-qr>
-          </div>
-          <div class="code1" :style="{fontSize:binNoSize+'px'}">
-            {{ item.binNo }}
-          </div>
-          <div class="code2":style="{fontSize:binBarSize+'px'}">
-            编码：{{ item.binBarCode }}
-          </div>
+            <div class="code">
+                <vue-qr :text="item.binBarCode" :margin="0" colorDark="#000" colorLight="#fff"  :size="codeSize"></vue-qr>
+            </div>
+            <div class="code1" :style="{fontSize:binNoSize+'px'}">
+              {{item.binNo}}
+            </div>
+            <div class="code2":style="{fontSize:binBarSize+'px'}">
+              编码：{{item.binBarCode}}
+            </div>
 
-          <!-- <tr>
+            <!-- <tr>
               <td colspan="2">物料描述:{{item.goodsName}}</td>
             </tr>
             <tr>
@@ -59,7 +59,7 @@
           <!-- </table> -->
         </div>
       </div>
-      <div class="item2" v-for="(item,index) in data" :key="index" v-if="type =='2'">
+      <div class="item2" v-for="(item,index) in data" :key="index"   v-if="type =='2'">
         <!-- <table class="table mgb" :style="(index+1) % 2 == 0 ? 'page-break-after: always':''" >
            <tr>
               <td :style="{fontSize:binNoSize+'px'}">{{item.binNo}}</td>
@@ -72,17 +72,17 @@
             </tr>
         </table> -->
         <div class="main" :style="(index+1) % 2 == 0 ? 'page-break-after: always':''" >
-          <div class="codeleft">
-            <div class="code1" :style="{fontSize:binNoSize+'px'}">
-              {{ item.binNo }}
+            <div class="codeleft">
+              <div class="code1" :style="{fontSize:binNoSize+'px'}">
+                {{item.binNo}}
+              </div>
+              <div class="code2">
+                编码：{{item.binBarCode}}
+              </div>
             </div>
-            <div class="code2">
-              编码：{{ item.binBarCode }}
+            <div class="code">
+                <vue-qr :text="item.binBarCode" :margin="0" colorDark="#000" colorLight="#fff" :size="codeSize"></vue-qr>
             </div>
-          </div>
-          <div class="code">
-            <vue-qr :text="item.binBarCode" :margin="0" colorDark="#000" colorLight="#fff" :size="codeSize"></vue-qr>
-          </div>
         </div>
       </div>
     </div>
@@ -100,9 +100,9 @@ export default {
   components: {
     vueQr
   },
-  props: {
-    typew: {
-      default: true
+  props:{
+    typew:{
+      default:true
     }
   },
   data() {
@@ -111,9 +111,9 @@ export default {
       data: [],
       type: 'rk',
       bqNum: 1,
-      binNoSize: 100,
-      codeSize: 150,
-      binBarSize: 50
+      binNoSize:100,
+      codeSize:150,
+      binBarSize:50,
     }
   },
   watch: {
@@ -126,7 +126,7 @@ export default {
   computed: {
     setSize() {
       return (text, type) => {
-        const strLen = text.length
+        let strLen = text.length
         return '44px'
       }
     }
@@ -139,7 +139,7 @@ export default {
         return arr.filter(item => !res.has(item[uniId]) && res.set(item[uniId], 1))
       }
       arr1 = uniqueFunc(arr1, 'id')
-      const list = []
+      let list = []
       arr1.map((item, index) => {
         for (let i = 0; i < n; i++) {
           list.push(item)
@@ -166,15 +166,15 @@ export default {
       this.bqNum = 1
     },
     getdata(data) {
-      const url = '/busi/busiIm/labelPrints3'
+      let url = '/busi/busiIm/labelPrints3'
       getAction(url, data.param).then(res => {
-        console.log(res, '----')
+        console.log(res,'----');
         this.Mark(data, res.result)
       })
     },
     // 箱唛/入库
     Mark(data, arr) {
-      const arr1 = []
+      let arr1 = []
       data.list.map((item, index) => {
         arr.map((v, i) => {
           if (v.id == item.id) {
@@ -200,7 +200,7 @@ export default {
     },
     // 出库
     outLabel(data, arr) {
-      const arr4 = []
+      let arr4 = []
       data.list.map((item, index) => {
         arr.map((v, i) => {
           if (v.id == item.id) {
@@ -218,13 +218,13 @@ export default {
     },
     dateData(arr) {
       arr.sort(function(s, t) {
-        let a = 'A00001'
-        let b = 'A00001'
-        if (s.data02) {
-          a = s.data02.toLowerCase()
+        var a = 'A00001'
+        var b = 'A00001'
+        if (s['data02']) {
+          a = s['data02'].toLowerCase()
         }
-        if (t.data02) {
-          b = t.data02.toLowerCase()
+        if (t['data02']) {
+          b = t['data02'].toLowerCase()
         }
         if (a.length === 2) {
           a = a.slice(0, a.length - 1) + '0' + a.slice(-1)

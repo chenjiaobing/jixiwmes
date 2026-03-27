@@ -11,13 +11,8 @@
           </a-col> -->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('任务类型')">
-              <j-dict-select-tag
-                type="list"
-                v-model="queryParam.taskType"
-                @change="taskTypeChange"
-                :triggerChange="true"
-                dictCode="operation"
-                :placeholder="$t('请选择任务类型')" />
+              <j-dict-select-tag type="list" v-model="queryParam.taskType" @change="taskTypeChange"
+                :triggerChange="true" dictCode="operation" :placeholder="$t('请选择任务类型')" />
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -60,10 +55,7 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('班次')">
-                <j-dict-select-tag
-                  type="list"
-                  v-model="queryParam.workClass"
-                  dictCode="bc"
+                <j-dict-select-tag type="list" v-model="queryParam.workClass" dictCode="bc"
                   :placeholder="$t('请选择班次')" />
               </a-form-item>
             </a-col>
@@ -88,7 +80,7 @@
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
               <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置')
-              }}</a-button>
+                }}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -103,25 +95,15 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:allTkExp'"
+      <a-button type="primary" icon="download" v-has="'admin:allTkExp'"
         @click="handleExportSetXlsOption('在线任务-全部记录')">{{
           $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <!-- <a-button type="primary" icon="import">{{$t('导入')}}</a-button> -->
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -137,13 +119,8 @@
     <a-row>
       <a-col :span="4">
         <div class="a_tree_div">
-          <a-tree
-            :expanded-keys="expandedKeys"
-            :auto-expand-parent="autoExpandParent"
-            :selected-keys="selectedKeys"
-            :tree-data="treeData"
-            @expand="onExpand"
-            @select="onSelect" />
+          <a-tree :expanded-keys="expandedKeys" :auto-expand-parent="autoExpandParent" :selected-keys="selectedKeys"
+            :tree-data="treeData" @expand="onExpand" @select="onSelect" />
         </div>
       </a-col>
       <a-col :span="20">
@@ -155,18 +132,9 @@
             {{ $t('项') }}
             <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:allTkClear'">{{ $t('清空') }}</a>
           </div>
-          <e-table
-            headingCode="BusiAllTaskImList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :loading="loading"
-            :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-            class="j-table-force-nowrap"
+          <e-table headingCode="BusiAllTaskImList" ref="table" size="middle" bordered rowKey="id" :columns="columns"
+            :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+            :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
             @change="handleTableChange">
 
             <template slot="htmlSlot" slot-scope="text">
@@ -175,23 +143,13 @@
 
             <template slot="imgSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-              <img
-                v-else
-                :src="getImgView(text)"
-                height="25px"
-                alt
+              <img v-else :src="getImgView(text)" height="25px" alt
                 style="max-width:80px;font-size: 12px;font-style: italic;" />
             </template>
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)"
+              <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)"
                 v-has="'admin:allTkDwLoad'">{{ $t('下载') }}</a-button>
             </template>
 
@@ -224,10 +182,7 @@
     </a-row>
 
     <busi-task-im-modal ref="modalForm" @ok="modalFormOk"></busi-task-im-modal>
-    <busi-pick-user-modal
-      ref="modalForm1"
-      :taskIds="taskIds"
-      :pickTaskUrl="url.pickTaskUrl"
+    <busi-pick-user-modal ref="modalForm1" :taskIds="taskIds" :pickTaskUrl="url.pickTaskUrl"
       @ok="modalFormOk"></busi-pick-user-modal>
   </a-card>
 </template>
@@ -273,7 +228,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -494,20 +449,20 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     },
     formattedTreeData() {
-      return this.transformTree(this.treeData)
+      return this.transformTree(this.treeData);
     }
   },
   methods: {
     handleExportSetXlsOption(e) {
       this.selectExcel = []
-      const arr = JSON.parse(JSON.stringify(this.columns))
+      let arr = JSON.parse(JSON.stringify(this.columns))
       arr.shift()
       arr.forEach(item => {
         this.selectExcel.push({ header: item.title, key: item.dataIndex })
-      })
+      });
       this.handleExportSetXls(e)
     },
     onExpand(expandedKeys) {
@@ -524,26 +479,26 @@ export default {
     },
     mergeDates(arr) {
       if (!Array.isArray(arr) || arr.length === 0) {
-        return []
+        return [];
       }
-      const newArr = [...arr]
-      const datePart = newArr.splice(2, 3).join('')
-      const lastPart = newArr.pop()
-      const mergedPart = `${datePart},${lastPart.split(',')[1]}`
-      newArr.push(mergedPart)
-      return newArr
+      const newArr = [...arr];
+      const datePart = newArr.splice(2, 3).join('');
+      const lastPart = newArr.pop();
+      const mergedPart = `${datePart},${lastPart.split(',')[1]}`;
+      newArr.push(mergedPart);
+      return newArr;
     },
     onSelect(selectedKeys, info) {
-      const obj = {}
-      const arr = this.mergeDates(selectedKeys[0].split('-'))
+      let obj = {}
+      let arr = this.mergeDates(selectedKeys[0].split('-'))
       arr.map((item, index) => {
-        const ar = item.split(',')
+        let ar = item.split(',')
         obj[ar[1]] = ar[0]
       })
       this.queryParam = {}
       this.queryParam = {
         ...this.queryParam,
-        ...obj
+        ...obj,
       }
       this.queryParam.taskType = this.taskType
       this.loadData()
@@ -551,7 +506,7 @@ export default {
     },
 
     searchQuery() {
-      this.loadData(1)
+      this.loadData(1);
     },
     getTreeList() {
       getAction('/busi/busiTaskIm/treeTaskImMenu', {
@@ -565,12 +520,12 @@ export default {
     },
     mapTree(org, key) {
       const haveChildren = Array.isArray(org.sonTrees) && org.sonTrees.length > 0
-      const K = key ? key + '-' + org.query01 + ',' + org.query03 : org.query01 + ',' + org.query03
+      let K = key ? key + '-' + org.query01 + ',' + org.query03 : org.query01 + ',' + org.query03
       return {
-        // 分别将我们查询出来的值做出改变他的key
+        //分别将我们查询出来的值做出改变他的key
         title: org.query02,
         key: K,
-        // 判断它是否存在子集，若果存在就进行再次进行遍历操作，知道不存在子集便对其他的元素进行操作
+        //判断它是否存在子集，若果存在就进行再次进行遍历操作，知道不存在子集便对其他的元素进行操作
         children: haveChildren ? org.sonTrees.map(i => this.mapTree(i, K)) : []
       }
     },
@@ -614,7 +569,7 @@ export default {
       this.taskIds = selectedRowKeys.join(',')
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'taskNo', text: '入库单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })

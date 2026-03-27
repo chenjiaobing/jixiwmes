@@ -57,11 +57,11 @@
     <div class="table-operator">
       <a-button type="primary" icon="plus"v-has="'admin:goodsAdd'"@click="handleAdd">{{ $t('新增') }}</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls1('物料资料(主)')">{{
-        $t('导出物料(主)')
-      }}</a-button>
+          $t('导出物料(主)')
+        }}</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls1('物料运输数据')">{{
-        $t('导出物料仓储运输信息')
-      }}</a-button>
+          $t('导出物料仓储运输信息')
+        }}</a-button>
       <!-- <a-button type="primary" icon="download" @click="handleExportXls1('全部数据')">{{$t('全部数据')}}</a-button> -->
       <!-- <a-upload
         name="file"
@@ -110,15 +110,13 @@
         @handleSuperQuery="handleSuperQuery"
       ></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
-        <template #overlay>
-          <a-menu>
-            <a-menu-item key="1" @click="batchDel">
-              v-has="'admin:goodsdelete'"
-              <a-icon type="delete" />
-              <span>{{ $t('删除') }}</span>
-            </a-menu-item>
-          </a-menu>
-        </template>
+        <a-menu slot="overlay">
+          <a-menu-item key="1" @click="batchDel">
+            v-has="'admin:goodsdelete'"
+            <a-icon type="delete" />
+            <span>{{ $t('删除') }}</span>
+          </a-menu-item>
+        </a-menu>
         <!--        <a-button>-->
         <!--          <span>{{ $t('批量操作') }}</span>-->
         <!--          <a-icon type="down" />-->
@@ -130,7 +128,7 @@
     <!-- table区域 begin -->
     <div>
       <a-alert type="info" showIcon style="margin-bottom: 16px">
-        <template #message>
+        <template slot="message">
           <span>{{ $t('已选择') }}</span>
           <a style="font-weight: 600; padding: 0 4px">{{ selectedRowKeys.length }}</a>
           <span>{{ $t('项') }}</span>
@@ -138,81 +136,72 @@
         </template>
       </a-alert>
 
-      <e-table
-        headingCode="BaseGoodsList"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        class="j-table-force-nowrap"
-        :loading="loading"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :expandedRowKeys="expandedRowKeys"
-        :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-        @expand="handleExpand"
-        @change="handleTableChange"
+      <e-table headingCode="BaseGoodsList"
+               ref="table"
+               size="middle"
+               bordered
+               rowKey="id"
+               class="j-table-force-nowrap"
+               :loading="loading"
+               :columns="columns"
+               :dataSource="dataSource"
+               :pagination="ipagination"
+               :expandedRowKeys="expandedRowKeys"
+               :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
+               @expand="handleExpand"
+               @change="handleTableChange"
       >
         <!-- 内嵌table区域 begin -->
-        <template #expanded-row-render="{ record }">
-          <a-tabs tab-position="top" class="infoTabsTable">
-            <!-- <a-tab-pane :tab="$t('物料仓储数据(子)')" key="baseGoodsStor" force-render>
+        <template slot="expandedRowRender" slot-scope="record">
+          <a-tabs tabPosition="top" class="infoTabsTable">
+            <!-- <a-tab-pane :tab="$t('物料仓储数据(子)')" key="baseGoodsStor" forceRender>
               <base-goods-stor-sub-table :record="record"/>
             </a-tab-pane>-->
-            <a-tab-pane :tab="$t('供应商物料信息(子)')" key="baseGoodsSupply" force-render>
+            <a-tab-pane :tab="$t('供应商物料信息(子)')" key="baseGoodsSupply" forceRender>
               <base-goods-supply-sub-table :record="record" />
             </a-tab-pane>
-            <!-- <a-tab-pane :tab="$t('物料转换单位(子)')" key="baseGoodsChangeUnit" force-render>
+            <!-- <a-tab-pane :tab="$t('物料转换单位(子)')" key="baseGoodsChangeUnit" forceRender>
               <base-goods-change-unit-sub-table :record="record"/>
             </a-tab-pane>-->
-            <a-tab-pane :tab="$t('物料运输仓位信息(子)')" key="baseGoodsTransportStor" force-render>
+            <a-tab-pane :tab="$t('物料运输仓位信息(子)')" key="baseGoodsTransportStor" forceRender>
               <base-goods-transport-stor-sub-table :record="record" />
             </a-tab-pane>
           </a-tabs>
         </template>
         <!-- 内嵌table区域 end -->
 
-        <template #htmlSlot="{ text }">
+        <template slot="htmlSlot" slot-scope="text">
           <div v-html="text"></div>
         </template>
 
-        <template #imgSlot="{ text }">
+        <template slot="imgSlot" slot-scope="text">
           <div style="font-size: 12px; font-style: italic">
             <span v-if="!text">{{ $t('无图片') }}</span>
             <img v-else :src="getImgView(text)" alt style="max-width: 80px; height: 25px" />
           </div>
         </template>
 
-        <template #fileSlot="{ text }">
+        <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            ghost
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+          <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
             <span>{{ $t('下载') }}</span>
           </a-button>
         </template>
 
-        <template #action="{ record }">
-          <a v-has="'admin:handleEdit'" @click="handleEdit(record)">{{ $t('编辑') }}</a>
+        <template slot="action" slot-scope="text, record">
+          <a v-has="'admin:handleEdit'"@click="handleEdit(record)">{{ $t('编辑') }}</a>
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">
               <span>更多 <a-icon type="down"/></span>
             </a>
-            <template #overlay>
-              <a-menu>
-                <a-menu-item>
-                  <a-popconfirm :title="$t('确定删除吗?')" @confirm="handleDelete(record.id)">
-                    <a>{{$t('删除')}}</a>
-                  </a-popconfirm>
-                </a-menu-item>
-              </a-menu>
-            </template>
+            <a-menu slot="overlay">
+              <a-menu-item>
+                <a-popconfirm :title="$t('确定删除吗?')" @confirm="handleDelete(record.id)">
+                  <a>{{$t('删除')}}</a>
+                </a-popconfirm>
+              </a-menu-item>
+            </a-menu>
           </a-dropdown>-->
           <a @click="handleDetail(record)">{{ $t('详情') }}</a>
           <a-divider type="vertical" />
@@ -230,8 +219,7 @@
   </a-card>
 </template>
 
-<script setup>
-import { ref, reactive, computed, onMounted } from 'vue'
+<script>
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import BaseGoodsModal from './modules/BaseGoodsModal'
 import BaseGoodsStorSubTable from './subTables/BaseGoodsStorSubTable'
@@ -243,224 +231,216 @@ import '@/assets/less/TableExpand.less'
 import { getAction, postAction, getOperateList } from '@/api/manage'
 import OperateGuidance from '@/views/wms/lc/OperateGuidance'
 
-// 组件注册
-const components = {
-  BaseGoodsModal,
-  BaseGoodsStorSubTable,
-  BaseGoodsSupplySubTable,
-  BaseGoodsChangeUnitSubTable,
-  BaseGoodsTransportStorSubTable,
-  OperateGuidance
-}
-
-// 响应式数据
-const imgUrl = ref('')
-const expandedRowKeys = ref([])
-const superFieldList = ref([])
-
-// 定义表头
-const columns = [
-  {
-    title: $t('物料名称'),
-    align: 'center',
-    dataIndex: 'goodsName'
-  },
-  {
-    title: $t('物料件号'),
-    align: 'center',
-    dataIndex: 'goodsNo'
-  },
-  {
-    title: $t('物料层次'),
-    align: 'center',
-    dataIndex: 'goodsFold'
-  },
-  {
-    title: $t('基本单位'),
-    align: 'center',
-    dataIndex: 'basicUnit'
-  },
-  {
-    title: $t('有效期（天）'),
-    align: 'center',
-    dataIndex: 'actDay'
-  },
-  {
-    title: $t('物料分类'),
-    align: 'center',
-    dataIndex: 'goodsType'
-  },
-  {
-    title: $t('物料用途'),
-    align: 'center',
-    dataIndex: 'goodsGroup_dictText'
-  },
-  {
-    title: $t('是否启用效期管理'),
-    align: 'center',
-    dataIndex: 'isActDay_dictText'
-  },
-  {
-    title: $t('是否需要复核数量'),
-    align: 'center',
-    dataIndex: 'isConfirm_dictText'
-  },
-  {
-    title: $t('是否需要稽核'),
-    align: 'center',
-    dataIndex: 'isRecheck_dictText'
-  },
-  {
-    title: $t('是否启用批次'),
-    align: 'center',
-    dataIndex: 'isBatch_dictText'
-  },
-  {
-    title: $t('是否启用原厂批次'),
-    align: 'center',
-    dataIndex: 'isSourceBatch_dictText'
-  },
-  {
-    title: $t('适用车型'),
-    align: 'center',
-    dataIndex: 'goodsGroupOut'
-  },
-  {
-    title: $t('总库存上限'),
-    align: 'center',
-    dataIndex: 'maxStock'
-  },
-  {
-    title: $t('总库存下限'),
-    align: 'center',
-    dataIndex: 'minStock'
-  },
-  {
-    title: $t('备注'),
-    align: 'center',
-    dataIndex: 'remark'
-  },
-  {
-    title: $t('操作'),
-    dataIndex: 'action',
-    align: 'center',
-    fixed: 'right',
-    slots: { customRender: 'action' }
-  }
-]
-
-// API URL配置
-const url = {
-  list: '/base/baseGoods/list',
-  delete: '/base/baseGoods/delete',
-  deleteBatch: '/base/baseGoods/deleteBatch',
-  exportXlsUrl: '/base/baseGoods/exportXls',
-  importExcelUrl: '/base/baseGoods/importExcel',
-  importExcelMain: '/base/baseGoods/importExcelMain',
-  importExcelSup: '/base/baseGoods/importExcelSup',
-  importExcelTrans: '/base/baseGoods/importExcelTrans'
-}
-
-// 计算属性
-const importExcelUrl = computed(() => {
-  return window._CONFIG.domianURL + url.importExcelUrl
-})
-
-const importExcelMainUrl = computed(() => {
-  return window._CONFIG.domianURL + url.importExcelMain
-})
-
-const importExcelSupUrl = computed(() => {
-  return window._CONFIG.domianURL + url.importExcelSup
-})
-
-const importExcelTransUrl = computed(() => {
-  return window._CONFIG.domianURL + url.importExcelTrans
-})
-
-// 使用混合器
-const {
-  dataSource,
-  loading,
-  ipagination,
-  queryParam,
-  selectedRowKeys,
-  toggleSearchStatus,
-  tokenHeader,
-  dictOptions,
-  onSelectChange,
-  onClearSelected,
-  searchQuery,
-  searchReset,
-  handleAdd,
-  handleEdit,
-  handleDelete,
-  handleDetail,
-  handleTableChange,
-  handleExportXls,
-  handleImportExcel,
-  batchDel,
-  modalFormOk
-} = JeecgListMixin({
+export default {
   name: 'BaseGoodsList',
-  columns,
-  url,
-  dictOptions: {}
-})
+  mixins: [JeecgListMixin],
+  components: {
+    BaseGoodsModal,
+    BaseGoodsStorSubTable,
+    BaseGoodsSupplySubTable,
+    BaseGoodsChangeUnitSubTable,
+    BaseGoodsTransportStorSubTable,
+    OperateGuidance,
+  },
+  data() {
+    return {
+      description: '物料资料(主)列表管理页面',
+      imgUrl: '',
+      // 表头
+      columns: [
+        // {
+        //   title: '#',
+        //   key: 'rowIndex',
+        //   width: 60,
+        //   align: 'center',
+        //   customRender: (t, r, index) => parseInt(index) + 1
+        // },
+        {
+          title: this.$t('物料名称'),
+          align: 'center',
+          dataIndex: 'goodsName',
+        },
+        {
+          title: this.$t('物料件号'),
+          align: 'center',
+          dataIndex: 'goodsNo',
+        },
+        // {
+        //   title: this.$t('物料条码'),
+        //   align: 'center',
+        //   dataIndex: 'barCode',
+        // },
+        // {
+        //   title: this.$t('物料件号外部'),
+        //   align: 'center',
+        //   dataIndex: 'goodsNoOut',
+        // },
+        {
+          title: this.$t('物料层次'),
+          align: 'center',
+          dataIndex: 'goodsFold',
+        },
+        {
+          title: this.$t('基本单位'),
+          align: 'center',
+          dataIndex: 'basicUnit',
+        },
+        {
+          title: this.$t('有效期（天）'),
+          align: 'center',
+          dataIndex: 'actDay',
+        },
+        {
+          title: this.$t('物料分类'),
+          align: 'center',
+          dataIndex: 'goodsType',
+        },
+        {
+          title: this.$t('物料用途'),
+          align: 'center',
+          dataIndex: 'goodsGroup_dictText',
+        },
+        // {
+        //   title: this.$t('是否启用序列号'),
+        //   align: 'center',
+        //   dataIndex: 'isActSeq_dictText'
+        // },
+        {
+          title: this.$t('是否启用效期管理'),
+          align: 'center',
+          dataIndex: 'isActDay_dictText'
+        },
+        {
+          title: this.$t('是否需要复核数量'),
+          align: 'center',
+          dataIndex: 'isConfirm_dictText'
+        },
+        {
+          title: this.$t('是否需要稽核'),
+          align: 'center',
+          dataIndex: 'isRecheck_dictText'
+        },
+        {
+          title: this.$t('是否启用批次'),
+          align: 'center',
+          dataIndex: 'isBatch_dictText'
+        },
+        {
+          title: this.$t('是否启用原厂批次'),
+          align: 'center',
+          dataIndex: 'isSourceBatch_dictText'
+        },
+        {
+          title: this.$t('适用车型'),
+          align: 'center',
+          // dataIndex: 'goodsGroupOut_dictText'
+          dataIndex: 'goodsGroupOut',
+        },
+        {
+          title: this.$t('总库存上限'),
+          align: 'center',
+          dataIndex: 'maxStock',
+        },
+        {
+          title: this.$t('总库存下限'),
+          align: 'center',
+          dataIndex: 'minStock',
+        },
+        {
+          title: this.$t('备注'),
+          align: 'center',
+          dataIndex: 'remark',
+        },
+        {
+          title: this.$t('操作'),
+          dataIndex: 'action',
+          align: 'center',
+          fixed: 'right',
+          scopedSlots: { customRender: 'action' },
+        },
+      ],
+      // 字典选项
+      dictOptions: {},
+      // 展开的行test
+      expandedRowKeys: [],
+      url: {
+        list: '/base/baseGoods/list',
+        delete: '/base/baseGoods/delete',
+        deleteBatch: '/base/baseGoods/deleteBatch',
+        exportXlsUrl: '/base/baseGoods/exportXls',
+        importExcelUrl: '/base/baseGoods/importExcel',
+        importExcelMain: '/base/baseGoods/importExcelMain',
+        importExcelSup: '/base/baseGoods/importExcelSup',
+        importExcelTrans: '/base/baseGoods/importExcelTrans',
+      },
+      superFieldList: [],
+    }
+  },
+  created() {
+    this.getSuperFieldList()
+    getOperateList('wms/base/BaseGoodsList').then((res) => {
+      this.imgUrl = res
+    })
+  },
+  computed: {
+    importExcelUrl() {
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
+    },
+    importExcelMainUrl() {
+      return window._CONFIG['domianURL'] + this.url.importExcelMain
+    },
+    importExcelSupUrl() {
+      return window._CONFIG['domianURL'] + this.url.importExcelSup
+    },
+    importExcelTransUrl() {
+      return window._CONFIG['domianURL'] + this.url.importExcelTrans
+    },
+  },
+  methods: {
+    handleExportXls1(type) {
+      if (type == '物料资料(主)') {
+        this.url.exportXlsUrl = '/base/baseGoods/exportXls'
+        this.handleExportXls(type)
+      } else if (type == '物料运输数据') {
+        this.url.exportXlsUrl = '/base/baseGoods/exportXls1'
+        this.handleExportXls(type)
+      } else if (type == '全部数据') {
+        this.url.exportXlsUrl = '/base/baseGoods/exportXls2'
+        this.handleExportXls(type)
+      }
+    },
+    initDictConfig() {
+    },
 
-// 自定义方法
-const handleExportXls1 = (type) => {
-  if (type == '物料资料(主)') {
-    url.exportXlsUrl = '/base/baseGoods/exportXls'
-    handleExportXls(type)
-  } else if (type == '物料运输数据') {
-    url.exportXlsUrl = '/base/baseGoods/exportXls1'
-    handleExportXls(type)
-  } else if (type == '全部数据') {
-    url.exportXlsUrl = '/base/baseGoods/exportXls2'
-    handleExportXls(type)
-  }
+    handleExpand(expanded, record) {
+      this.expandedRowKeys = []
+      if (expanded === true) {
+        this.expandedRowKeys.push(record.id)
+      }
+    },
+    getSuperFieldList() {
+      let fieldList = []
+      fieldList.push({ type: 'string', value: 'attr3', text: '备用3', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'goodsNoOut', text: '物料件号外部', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'goodsFold', text: '物料层次', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'basicUnit', text: '基本单位', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'actDay', text: '有效期（天）', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'goodsType', text: '物料分类', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'goodsGroup', text: '物料用途', dictCode: '' })
+      fieldList.push({ type: 'int', value: 'isActDay', text: '是否启用效期管理', dictCode: 'is_select' })
+      fieldList.push({ type: 'int', value: 'isBatch', text: '是否启用批次', dictCode: 'is_select' })
+      fieldList.push({ type: 'int', value: 'isSourceBatch', text: '是否启用原厂批次', dictCode: 'is_select' })
+      fieldList.push({ type: 'string', value: 'goodsGroupOut', text: '适用车型', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'maxStock', text: '总库存上限', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'minStock', text: '总库存下限', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })
+      this.superFieldList = fieldList
+    },
+  },
 }
-
-const initDictConfig = () => {
-}
-
-const handleExpand = (expanded, record) => {
-  expandedRowKeys.value = []
-  if (expanded === true) {
-    expandedRowKeys.value.push(record.id)
-  }
-}
-
-const getSuperFieldList = () => {
-  const fieldList = []
-  fieldList.push({ type: 'string', value: 'attr3', text: '备用3', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'goodsNoOut', text: '物料件号外部', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'goodsFold', text: '物料层次', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'basicUnit', text: '基本单位', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'actDay', text: '有效期（天）', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'goodsType', text: '物料分类', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'goodsGroup', text: '物料用途', dictCode: '' })
-  fieldList.push({ type: 'int', value: 'isActDay', text: '是否启用效期管理', dictCode: 'is_select' })
-  fieldList.push({ type: 'int', value: 'isBatch', text: '是否启用批次', dictCode: 'is_select' })
-  fieldList.push({ type: 'int', value: 'isSourceBatch', text: '是否启用原厂批次', dictCode: 'is_select' })
-  fieldList.push({ type: 'string', value: 'goodsGroupOut', text: '适用车型', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'maxStock', text: '总库存上限', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'minStock', text: '总库存下限', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })
-  superFieldList.value = fieldList
-}
-
-// 生命周期钩子
-onMounted(() => {
-  getSuperFieldList()
-  getOperateList('wms/base/BaseGoodsList').then((res) => {
-    imgUrl.value = res
-  })
-})
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

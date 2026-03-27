@@ -2,7 +2,7 @@
   <j-modal
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
@@ -16,41 +16,41 @@
 
   import wcsEquipmentForm from './wcsEquipmentForm'
   export default {
-    name: 'WcsEquipmentModal',
+    name: 'wcsEquipmentModal',
     components: {
       wcsEquipmentForm
     },
     data () {
       return {
-        title: '',
-        width: 896,
+        title:'',
+        width:896,
         visible: false,
         disableSubmit: false
       }
     },
     methods: {
       add () {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.add()
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.add();
         })
       },
       edit (record) {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.edit(record)
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.edit(record);
         })
       },
       close () {
-        this.$emit('close')
-        this.visible = false
+        this.$emit('close');
+        this.visible = false;
       },
       handleOk () {
-        this.$refs.realForm.submitForm()
+        this.$refs.realForm.submitForm();
       },
-      submitCallback() {
-        this.$emit('ok')
-        this.visible = false
+      submitCallback(){
+        this.$emit('ok');
+        this.visible = false;
       },
       handleCancel () {
         this.close()

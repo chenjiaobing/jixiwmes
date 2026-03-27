@@ -1,24 +1,20 @@
 package com.base.modules.demo.test.controller;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
-import com.base.modules.demo.test.service.IBaseOrderCustomerService;
-import com.base.modules.demo.test.service.IBaseOrderMainService;
-import com.base.modules.demo.test.service.IBaseOrderTicketService;
-import org.apache.shiro.SecurityUtils;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.base.common.api.vo.Result;
 import com.base.common.system.base.controller.BaseController;
 import com.base.common.system.query.QueryGenerator;
 import com.base.modules.demo.test.entity.BaseOrderCustomer;
 import com.base.modules.demo.test.entity.BaseOrderMain;
 import com.base.modules.demo.test.entity.BaseOrderTicket;
+import com.base.modules.demo.test.service.IBaseOrderCustomerService;
+import com.base.modules.demo.test.service.IBaseOrderMainService;
+import com.base.modules.demo.test.service.IBaseOrderTicketService;
 import com.base.modules.demo.test.vo.BaseOrderMainPage;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.shiro.SecurityUtils;
 import org.jeecg.common.system.vo.LoginUser;
 import org.jeecgframework.poi.excel.ExcelImportUtil;
 import org.jeecgframework.poi.excel.def.NormalExcelConstants;
@@ -27,24 +23,17 @@ import org.jeecgframework.poi.excel.entity.ImportParams;
 import org.jeecgframework.poi.excel.view.JeecgEntityExcelView;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-
-import lombok.extern.slf4j.Slf4j;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @Description: 一对多示例（JEditableTable行编辑）
@@ -78,7 +67,7 @@ public class BaseOrderMainController extends BaseController<BaseOrderMain, IBase
         QueryWrapper<BaseOrderMain> queryWrapper = QueryGenerator.initQueryWrapper(baseOrderMain, req.getParameterMap());
         Page<BaseOrderMain> page = new Page<BaseOrderMain>(pageNo, pageSize);
         IPage<BaseOrderMain> pageList = baseOrderMainService.page(page, queryWrapper);
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
     /**
@@ -142,7 +131,7 @@ public class BaseOrderMainController extends BaseController<BaseOrderMain, IBase
     @GetMapping(value = "/queryById")
     public Result<?> queryById(@RequestParam(name = "id", required = true) String id) {
         BaseOrderMain baseOrderMain = baseOrderMainService.getById(id);
-        return Result.ok(baseOrderMain);
+        return Result.ok(String.valueOf(baseOrderMain));
     }
 
     /**
@@ -154,7 +143,7 @@ public class BaseOrderMainController extends BaseController<BaseOrderMain, IBase
     @GetMapping(value = "/queryOrderCustomerListByMainId")
     public Result<?> queryOrderCustomerListByMainId(@RequestParam(name = "id", required = true) String id) {
         List<BaseOrderCustomer> baseOrderCustomerList = baseOrderCustomerService.selectCustomersByMainId(id);
-        return Result.ok(baseOrderCustomerList);
+        return Result.ok(baseOrderCustomerList.toString());
     }
 
     /**
@@ -166,7 +155,7 @@ public class BaseOrderMainController extends BaseController<BaseOrderMain, IBase
     @GetMapping(value = "/queryOrderTicketListByMainId")
     public Result<?> queryOrderTicketListByMainId(@RequestParam(name = "id", required = true) String id) {
         List<BaseOrderTicket> baseOrderTicketList = baseOrderTicketService.selectTicketsByMainId(id);
-        return Result.ok(baseOrderTicketList);
+        return Result.ok(baseOrderTicketList.toString());
     }
 
     /**

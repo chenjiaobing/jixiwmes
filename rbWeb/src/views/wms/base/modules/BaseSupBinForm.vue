@@ -86,19 +86,19 @@ export default {
     return {
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 3 }
+        sm: { span: 3 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 20 }
+        sm: { span: 20 },
       },
       model: {},
       validatorRules: {
@@ -106,14 +106,14 @@ export default {
           { required: true, message: '请输入供应商代码!' },
           {
             validator: (rule, value, callback) =>
-              validateDuplicateValue('base_sup_bin', 'supply_no', value, this.model.id, callback)
-          }
-        ]
+              validateDuplicateValue('base_sup_bin', 'supply_no', value, this.model.id, callback),
+          },
+        ],
       },
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
-      refKeys: ['form', 'baseSupBinItem'],
-      tableKeys: ['form', 'baseSupBinItem'],
+      refKeys: ["form",'baseSupBinItem'],
+      tableKeys: ["form",'baseSupBinItem'],
       activeKey: 'form',
       // 供应商固定仓位
       baseSupBinItemTable: {
@@ -129,7 +129,7 @@ export default {
             destFields: 'storeTypeNo,storTypeName',
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('仓库代码'),
@@ -138,7 +138,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('库位编码'),
@@ -149,7 +149,7 @@ export default {
             orgFields: 'wh_no,bin_no,bin_bar_code,rfid,gps_id',
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('库位条码'),
@@ -158,7 +158,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('电子标签ID'),
@@ -167,7 +167,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('定位id'),
@@ -176,55 +176,55 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
 
           {
             title: this.$t('wh_no'),
             key: 'wh_no',
-            type: 'hidden'
+            type: 'hidden',
           },
 
           {
             title: this.$t('bin_no'),
             key: 'bin_no',
-            type: 'hidden'
+            type: 'hidden',
           },
 
           {
             title: this.$t('bin_bar_code'),
             key: 'bin_bar_code',
-            type: 'hidden'
+            type: 'hidden',
           },
 
           {
             title: this.$t('gps_id'),
             key: 'gps_id',
-            type: 'hidden'
-          }
-        ]
+            type: 'hidden',
+          },
+        ],
       },
       url: {
         add: '/base/baseSupBin/add',
         edit: '/base/baseSupBin/edit',
         baseSupBinItem: {
-          list: '/base/baseSupBin/queryBaseSupBinItemByMainId'
-        }
-      }
+          list: '/base/baseSupBin/queryBaseSupBinItemByMainId',
+        },
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {},
   methods: {
@@ -232,7 +232,7 @@ export default {
       this.baseSupBinItemTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -240,21 +240,21 @@ export default {
       this.$nextTick(() => {})
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.supplyNo }
+        let params = { id: this.model.supplyNo }
         this.requestSubTableData(this.url.baseSupBinItem.list, params, this.baseSupBinItemTable)
       }
     },
-    insertedM(that) {
-      if (this.model.binSum) {
+    insertedM(that){
+      if(this.model.binSum){
         this.model.binSum = that.target.rows.length
-      } else {
+      }else{
         this.model.binSum = 1
       }
     },
-    delM(item, that) {
+    delM(item,that){
       this.model.binSum = that.rows.length
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -273,11 +273,11 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
 
       return {
         ...main, // 展开
-        baseSupBinItemList: allValues.tablesValue[1].values
+        baseSupBinItemList: allValues.tablesValue[1].values,
       }
     },
     validateError(msg) {
@@ -290,8 +290,8 @@ export default {
     },
     popupCallback(value, row) {
       this.model = Object.assign(this.model, row)
-    }
-  }
+    },
+  },
 }
 </script>
 

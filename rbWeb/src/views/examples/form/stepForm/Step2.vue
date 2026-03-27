@@ -48,7 +48,7 @@
 
 <script>
   export default {
-    name: 'Step2',
+    name: "Step2",
     data () {
       return {
         loading: false
@@ -56,7 +56,7 @@
     },
     methods: {
       nextStep () {
-        const that = this
+        let that = this
         that.loading = true
         setTimeout(function () {
           that.$emit('nextStep')
@@ -69,7 +69,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .stepFormText {
     margin-bottom: 24px;
 

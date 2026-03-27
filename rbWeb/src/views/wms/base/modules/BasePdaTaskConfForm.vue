@@ -1,9 +1,9 @@
 <template>
-  <a-spin :spinning="confirmLoading">
-    <j-form-container :disabled="formDisabled">
-      <!-- 主表单区域 -->
-      <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
-        <a-row>
+   <a-spin :spinning="confirmLoading">
+     <j-form-container :disabled="formDisabled">
+       <!-- 主表单区域 -->
+       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
+         <a-row>
           <a-col :xs="24" :sm="12">
             <a-form-model-item :label="$t('操作类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="operType">
               <!-- <j-dict-select-tag v-model="model.operType" :placeholder="$t('请选择操作类型')"  dictCode="operation"  /> -->
@@ -82,28 +82,28 @@
           </a-col>
         </a-row>
       </a-form-model>
-    </j-form-container>
-    <!-- 子表单区域 -->
-    <a-tabs v-model="activeKey" @change="handleChangeTabs">
-      <a-tab-pane :tab="$t('任务配置表子')" :key="refKeys[0]" :forceRender="true">
-        <j-editable-table
-          :ref="refKeys[0]"
-          :loading="basePdaTaskConfSonTable.loading"
-          :columns="basePdaTaskConfSonTable.columns"
-          :dataSource="basePdaTaskConfSonTable.dataSource"
-          :maxHeight="300"
-          :disabled="formDisabled"
-          :rowNumber="true"
-          :rowSelection="true"
-          :actionButton="true"/>
-      </a-tab-pane>
-    </a-tabs>
-  </a-spin>
+     </j-form-container>
+      <!-- 子表单区域 -->
+      <a-tabs v-model="activeKey" @change="handleChangeTabs">
+        <a-tab-pane :tab="$t('任务配置表子')" :key="refKeys[0]" :forceRender="true">
+          <j-editable-table
+            :ref="refKeys[0]"
+            :loading="basePdaTaskConfSonTable.loading"
+            :columns="basePdaTaskConfSonTable.columns"
+            :dataSource="basePdaTaskConfSonTable.dataSource"
+            :maxHeight="300"
+            :disabled="formDisabled"
+            :rowNumber="true"
+            :rowSelection="true"
+            :actionButton="true"/>
+        </a-tab-pane>
+      </a-tabs>
+    </a-spin>
 </template>
 
 <script>
 
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
 
@@ -116,34 +116,34 @@
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 8 }
+          sm: { span: 8 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 14 }
+          sm: { span: 14 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 4 }
+          sm: { span: 4 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 19 }
+          sm: { span: 19 },
         },
-        model: {
+        model:{
         },
         validatorRules: {
           operType: [
-              { required: true, message: '请选择操作类型!' }
+              { required: true, message: '请选择操作类型!'},
            ],
            operName: [
-              { required: true, message: '请输入名称!' }
-           ]
+              { required: true, message: '请输入名称!'},
+           ],
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
-        refKeys: ['basePdaTaskConfSon'],
-        tableKeys: ['basePdaTaskConfSon'],
+        refKeys: ['basePdaTaskConfSon', ],
+        tableKeys:['basePdaTaskConfSon', ],
         activeKey: 'basePdaTaskConfSon',
         // 任务配置表子
         basePdaTaskConfSonTable: {
@@ -155,136 +155,136 @@
               key: 'operType',
               type: FormTypes.input,
               // type: FormTypes.select,
-              width: '200px',
-              dictCode: 'operation',
+              width:"200px",
+              dictCode:"operation",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('名称'),
               key: 'operName',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('备注'),
               key: 'remark',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('SQL'),
               key: 'querySql',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数1'),
               key: 'query01',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数2'),
               key: 'query02',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数3'),
               key: 'query03',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数4'),
               key: 'query04',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数5'),
               key: 'query05',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数6'),
               key: 'query06',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数7'),
               key: 'query07',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数8'),
               key: 'query08',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数9'),
               key: 'query09',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('参数10'),
               key: 'query10',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('末尾sql'),
               key: 'lastSql',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: this.$t('请输入'),
-              defaultValue: ''
-            }
+              defaultValue:'',
+            },
           ]
         },
         url: {
-          add: '/base/basePdaTaskConf/add',
-          edit: '/base/basePdaTaskConf/edit',
+          add: "/base/basePdaTaskConf/add",
+          edit: "/base/basePdaTaskConf/edit",
           basePdaTaskConfSon: {
             list: '/base/basePdaTaskConf/queryBasePdaTaskConfSonByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -292,18 +292,18 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-     addBefore() {
-            this.basePdaTaskConfSonTable.dataSource = []
+     addBefore(){
+            this.basePdaTaskConfSonTable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -312,13 +312,13 @@
         })
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.id }
+          let params = { id: this.model.id }
           this.requestSubTableData(this.url.basePdaTaskConfSon.list, params, this.basePdaTaskConfSonTable)
         }
       },
-      // 校验所有一对一子表表单
-    validateSubForm(allValues) {
-        return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+    validateSubForm(allValues){
+        return new Promise((resolve,reject)=>{
           Promise.all([
           ]).then(() => {
             resolve(allValues)
@@ -334,21 +334,21 @@
     },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
 
         return {
           ...main, // 展开
-          basePdaTaskConfSonList: allValues.tablesValue[0].values
+          basePdaTaskConfSonList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
       },
      close() {
         this.visible = false
         this.$emit('close')
-        this.$refs.form.clearValidate()
-      }
+        this.$refs.form.clearValidate();
+      },
 
     }
   }

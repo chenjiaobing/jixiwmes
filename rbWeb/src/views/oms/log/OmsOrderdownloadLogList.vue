@@ -135,15 +135,9 @@
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">{{
-              $t('下载')
-            }}</a-button>
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">{{
+            $t('下载')
+          }}</a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
@@ -192,7 +186,7 @@ export default {
   mixins: [JeecgListMixin, mixinDevice],
   components: {
     EcommerceMpdal,
-    OmsOrderdownloadLogModal
+    OmsOrderdownloadLogModal,
   },
   data() {
     return {
@@ -208,46 +202,46 @@ export default {
           align: 'center',
           customRender: function (t, r, index) {
             return parseInt(index) + 1
-          }
+          },
         },
         {
           title: '操作',
           dataIndex: 'action',
           align: 'center',
           width: 147,
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: '平台类型',
           align: 'center',
-          dataIndex: 'omsPlatformType'
+          dataIndex: 'omsPlatformType',
         },
         {
           title: '平台账号',
           align: 'center',
-          dataIndex: 'omsPlatformCode'
+          dataIndex: 'omsPlatformCode',
         },
         {
           title: '下载时间',
           align: 'center',
-          dataIndex: 'omsDownloadTime'
+          dataIndex: 'omsDownloadTime',
         },
         {
           title: '下载内容',
           align: 'center',
           dataIndex: 'omsDownloadContent',
-          scopedSlots: { customRender: 'ellipsis' }
+          scopedSlots: { customRender: 'ellipsis' },
         },
         {
           title: '转换用时',
           align: 'center',
-          dataIndex: 'omsCovertTime'
+          dataIndex: 'omsCovertTime',
         },
         {
           title: '转换结果',
           align: 'center',
-          dataIndex: 'omsCovertStatus'
-        }
+          dataIndex: 'omsCovertStatus',
+        },
       ],
       url: {
         list: '/jeeoms/omsOrderdownloadLog/list',
@@ -259,10 +253,10 @@ export default {
         ebay2: '/jeeoms/omsThirdOrders/ebayOrderPull', // ebay订单拉取
         walmart: '/jeeoms/omsThirdOrders/walmartOrdersPull', //  walmart单据拉取
         Amazon: '/jeeoms/omsThirdOrders/amazonOrdersPull', // amazon单据拉取
-        newegg: '/jeeoms/omsThirdOrders/neweggOrdersPull' // newegg单据拉取
+        newegg: '/jeeoms/omsThirdOrders/neweggOrdersPull', // newegg单据拉取
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -270,8 +264,8 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
     EcommerceMpdalOk() {},
@@ -305,7 +299,7 @@ export default {
     },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'omsPlatformType', text: '平台类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsPlatformCode', text: '平台账号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsDownloadTime', text: '下载时间', dictCode: '' })
@@ -313,8 +307,8 @@ export default {
       fieldList.push({ type: 'string', value: 'omsCovertTime', text: '转换用时', dictCode: '' })
       fieldList.push({ type: 'string', value: 'omsCovertResult', text: '转换结果', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped>

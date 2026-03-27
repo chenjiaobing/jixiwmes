@@ -6,18 +6,10 @@
         <a-row :gutter="24">
           <a-col :xl="12" :lg="10" :md="12" :sm="24">
             <a-form-item :label="$t('时间')">
-              <j-date
-                :placeholder="$t('请选择开始时间')"
-                class="query-group-cust"
-                :showTime="false"
-                dateFormat="YYYY-MM-DD"
+              <j-date :placeholder="$t('请选择开始时间')" class="query-group-cust" :showTime="false" dateFormat="YYYY-MM-DD"
                 v-model="queryParam.startTime"></j-date>
               <span class="query-group-split-cust"></span>
-              <j-date
-                :placeholder="$t('请选择结束时间')"
-                class="query-group-cust"
-                :showTime="false"
-                dateFormat="YYYY-MM-DD"
+              <j-date :placeholder="$t('请选择结束时间')" class="query-group-cust" :showTime="false" dateFormat="YYYY-MM-DD"
                 v-model="queryParam.endTime"></j-date>
             </a-form-item>
           </a-col>
@@ -39,15 +31,10 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button
-        type="primary"
-        v-has="'admin:zygcsjExp'"
-        icon="download"
+      <a-button type="primary" v-has="'admin:zygcsjExp'" icon="download"
         @click="handleExportXls3('作业过程上架')">{{ $t('导出') }}</a-button>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
     </div>
 
@@ -59,36 +46,15 @@
         <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:rkTkClear'">{{ $t('清空') }}</a>
       </div>
 
-      <a-table
-        headingCode=""
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="index"
-        :columns="columns"
-        show-summary="true"
-        :scroll="{ x: 1910 }"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-        class="j-table-force-nowrap"
+      <a-table headingCode="" ref="table" size="middle" bordered rowKey="index" :columns="columns" show-summary="true"
+        :scroll="{ x: 1910 }" :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
         @change="handleTableChange">
         <template slot="footer">
-          <a-table
-            headingCode=""
-            size="middle"
-            bordered
-            rowKey="index"
-            :scroll="{ x: 1910 }"
-            :rowClassName="tableRowClass"
-            :dataSource="tj"
-            :loading="loading"
-            :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-            class="footerTable"
-            :columns="columns"
-            :showHeader="false"
-            :pagination="false">
+          <a-table headingCode="" size="middle" bordered rowKey="index" :scroll="{ x: 1910 }" :rowClassName="tableRowClass"
+            :dataSource="tj" :loading="loading"
+            :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="footerTable"
+            :columns="columns" :showHeader="false" :pagination="false">
           </a-table>
         </template>
       </a-table>
@@ -118,71 +84,71 @@ export default {
       columns: [
         {
           title: this.$t('操作人'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query01'
+          dataIndex: 'query01',
         },
         {
           title: this.$t('已完成数量'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query08'
+          dataIndex: 'query08',
         },
         {
           title: this.$t('未完成数量'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query09'
+          dataIndex: 'query09',
         },
         {
           title: this.$t('完成率'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query10'
+          dataIndex: 'query10',
         },
         {
           title: this.$t('上架总托盘数'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query02'
+          dataIndex: 'query02',
         },
         {
           title: this.$t('高架托盘数'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query03'
+          dataIndex: 'query03',
         },
         {
           title: this.$t('平库托盘数'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query04'
+          dataIndex: 'query04',
         },
         {
           title: this.$t('日平均托盘数'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query05'
+          dataIndex: 'query05',
         },
         {
           title: this.$t('月平均'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query06'
+          dataIndex: 'query06',
         },
         {
           title: this.$t('年平均'),
-          align: 'center',
+          align: "center",
           width: 120,
-          dataIndex: 'query07'
+          dataIndex: 'query07',
         },
 
         {
           title: this.$t('仓库'),
-          align: 'center',
+          align: "center",
           width: 120,
           dataIndex: 'query11'
-        }
+        },
         // {
         //   title: '班次',
         //   align:"center",
@@ -191,11 +157,11 @@ export default {
         // },
       ],
       url: {
-        list: '/base/reportapi/zuoyeguochenglist',
+        list: "/base/reportapi/zuoyeguochenglist",
         exportXlsUrl: '/base/reportapi/zuoyeguochengExport'
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -223,22 +189,13 @@ export default {
         sum8 = sum8 + (item.query08) * 1
         sum9 = sum9 + (item.query09) * 1
         sum10 = sum10 + (item.query10) * 1
-      })
+      });
       return [{
-        query01: this.$t('合计'),
-query02: sum2,
-query03: sum3,
-query04: sum4,
-        query05: sum5.toFixed(2),
-query06: sum6,
-query07: sum7,
-query08: sum8,
-query09: sum9,
-query10: sum10.toFixed(2),
-        query11: '/',
-query12: '/'
-      }]
-    }
+        query01: this.$t('合计'), query02: sum2, query03: sum3, query04: sum4,
+        query05: sum5.toFixed(2), query06: sum6, query07: sum7, query08: sum8, query09: sum9, query10: sum10.toFixed(2),
+        query11: '/', query12: '/'
+      }];
+    },
   },
   mounted() {
     const dom = this.$refs.table.$el.querySelectorAll('.ant-table-body')[0]
@@ -256,9 +213,9 @@ query12: '/'
     init() {
     },
     tableRowClass() {
-      return 'rowClass'
+      return "rowClass";
     },
-    initDictConfig() { }
+    initDictConfig() { },
   }
 }
 </script>

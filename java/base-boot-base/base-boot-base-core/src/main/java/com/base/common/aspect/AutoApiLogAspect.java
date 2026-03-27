@@ -32,13 +32,14 @@ import java.io.PrintWriter;
 import java.lang.reflect.Method;
 import java.util.Date;
 
-
 /**
- * 系统日志，切面处理类
+ * 【API自动日志切面】
+ * 作用：拦截带有 @AutoApiLog 注解的接口，自动记录接口调用日志
+ * 包含：请求参数、IP、耗时、请求来源、模块、操作类型
  *
- * @Author base-boot
+ * @author base-boot
  * @email baseos@163.com
- * @Date 2018年1月14日
+ * @date 2018年1月14日
  */
 @Aspect
 @Component
@@ -47,119 +48,90 @@ public class AutoApiLogAspect {
     @Resource
     private BaseCommonService baseCommonService;
 
-
+    /**
+     * 切点：拦截带有 @AutoApiLog 注解的方法
+     */
     @Pointcut("@annotation(com.base.common.aspect.annotation.AutoApiLog)")
     public void logPointCut() {
-
     }
 
-
+    /**
+     * 环绕通知
+     */
     @Around("logPointCut()")
     public Object around(ProceedingJoinPoint point) throws Throwable {
-        MethodSignature signature = (MethodSignature) point.getSignature();
-        Method method = signature.getMethod();
-        AutoApiLog syslog = method.getAnnotation(AutoApiLog.class);
-
         long beginTime = System.currentTimeMillis();
-        System.out.println("before");
-        HttpServletRequest request = SpringContextUtils.getHttpServletRequest();
-        String system = request.getHeader("system");
-        String value = syslog.value();
-        //执行方法
+        // 执行接口方法
         Object result = point.proceed();
-        //执行时长(毫秒)
+        // 计算执行耗时
         long time = System.currentTimeMillis() - beginTime;
-        System.out.println("after");
-        //保存日志
+        // 保存日志
         saveSysLog(point, time, result);
-
         return result;
     }
 
-
-    /*返回客户端数据*/
-    private void returnJson(HttpServletResponse response, String json) throws Exception{
-        PrintWriter writer = null;
-        response.setCharacterEncoding("UTF-8");
-        response.setContentType("text/html; charset=utf-8");
-        try {
-            writer = response.getWriter();
-            writer.print(json);
-
-        } catch (IOException e) {
-        } finally {
-            if (writer != null)
-                writer.close();
-        }
-    }
+    /**
+     * 保存接口日志
+     */
     private void saveSysLog(ProceedingJoinPoint joinPoint, long time, Object obj) {
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         Method method = signature.getMethod();
+        AutoApiLog syslog = method.getAnnotation(AutoApiLog.class);
 
         DiItLog dto = new DiItLog();
-        AutoApiLog syslog = method.getAnnotation(AutoApiLog.class);
-        if(syslog != null){
-            //update-begin-author:taoyan date:
-            String content = syslog.value();
-            if(syslog.module()== ModuleType.ONLINE){
-                content = getOnlineLogContent(obj, content);
+        try {
+            // 日志描述
+            if (syslog != null) {
+                String content = syslog.value();
+                // 在线表单模块日志内容拼接
+                if (syslog.module() == ModuleType.ONLINE) {
+                    content = getOnlineLogContent(obj, content);
+                }
+                dto.setAttr4(content);
             }
-            //注解上的描述,操作日志内容
-//            dto.setLogType(syslog.logType());
-            dto.setAttr4(content);
+
+            // 获取请求信息
+            HttpServletRequest request = SpringContextUtils.getHttpServletRequest();
+            // 请求来源系统
+            String system = request.getHeader("system");
+            dto.setAttr1(system);
+            // 请求参数
+            dto.setDiSdata(getReqestParams(request, joinPoint));
+            // IP地址
+            dto.setAttr5(IPUtils.getIpAddr(request));
+            // 创建时间
+            dto.setCreateTime(new Date());
+
+            // 保存日志
+            baseCommonService.addDiLog(dto);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-
-        //请求的方法名
-        String className = joinPoint.getTarget().getClass().getName();
-        String methodName = signature.getName();
-//        dto.setMethod(className + "." + methodName + "()");
-
-
-        //设置操作类型
-//        if (dto.getLogType() == CommonConstant.LOG_TYPE_2) {
-//            dto.setOperateType(getOperateType(methodName, syslog.operateType()));
-//        }
-       try{
-           //获取request
-           HttpServletRequest request = SpringContextUtils.getHttpServletRequest();
-//           Object[] paramsArray = joinPoint.getArgs();
-//           if (paramsArray.length>0){
-//               paramsArray
-//           }
-           String system = request.getHeader("system");
-//           String type = request.getHeader("type");
-           dto.setAttr1(system);
-//           dto.setAttr2(type);
-           //请求的参数
-           dto.setDiSdata(getReqestParams(request,joinPoint));
-           //设置IP地址
-           dto.setAttr5(IPUtils.getIpAddr(request));
-           //获取登录用户信息
-//           LoginUser sysUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
-//           if(sysUser!=null){
-//               dto.setUserid(sysUser.getUsername());
-//               dto.setUsername(sysUser.getRealname());
-//
-//           }
-       }catch (Exception e){
-
-       }
-        //耗时
-//        dto.setCostTime(time);
-        dto.setCreateTime(new Date());
-
-
-        baseCommonService.addDiLog(dto);
-//        sysRemoteApi.diItDsAaa(dto);
-        //保存系统日志
-//        baseCommonService.addLog(dto);
     }
 
+    /**
+     * 响应输出JSON（备用）
+     */
+    private void returnJson(HttpServletResponse response, String json) throws Exception {
+        PrintWriter writer = null;
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json;charset=utf-8");
+        try {
+            writer = response.getWriter();
+            writer.print(json);
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (writer != null) {
+                writer.close();
+            }
+        }
+    }
 
     /**
-     * 获取操作类型
+     * 获取操作类型（查询/新增/修改/删除）
      */
-    private int getOperateType(String methodName,int operateType) {
+    private int getOperateType(String methodName, int operateType) {
         if (operateType > 0) {
             return operateType;
         }
@@ -185,126 +157,63 @@ public class AutoApiLogAspect {
     }
 
     /**
-     * @Description: 获取请求参数
-     * @author: base-boot
-     * @date: 2020/4/16 0:10
-     * @param request:  request
-     * @param joinPoint:  joinPoint
-     * @Return: java.lang.String
+     * 获取请求参数（过滤无法序列化对象）
      */
     private String getReqestParams(HttpServletRequest request, JoinPoint joinPoint) {
         String httpMethod = request.getMethod();
-        String params = "";
+        StringBuilder params = new StringBuilder();
+
+        // POST / PUT / PATCH
         if ("POST".equals(httpMethod) || "PUT".equals(httpMethod) || "PATCH".equals(httpMethod)) {
             Object[] paramsArray = joinPoint.getArgs();
-            // java.lang.IllegalStateException: It is illegal to call this method if the current request is not in asynchronous mode (i.e. isAsyncStarted() returns false)
-            //  https://my.oschina.net/mengzhang6/blog/2395893
-            Object[] arguments  = new Object[paramsArray.length];
+            Object[] arguments = new Object[paramsArray.length];
+
             for (int i = 0; i < paramsArray.length; i++) {
-                if (paramsArray[i] instanceof BindingResult || paramsArray[i] instanceof ServletRequest || paramsArray[i] instanceof ServletResponse || paramsArray[i] instanceof MultipartFile) {
-                    //ServletRequest不能序列化，从入参里排除，否则报异常：java.lang.IllegalStateException: It is illegal to call this method if the current request is not in asynchronous mode (i.e. isAsyncStarted() returns false)
-                    //ServletResponse不能序列化 从入参里排除，否则报异常：java.lang.IllegalStateException: getOutputStream() has already been called for this response
+                Object arg = paramsArray[i];
+                // 过滤不能序列化的对象
+                if (arg instanceof BindingResult || arg instanceof ServletRequest || arg instanceof ServletResponse || arg instanceof MultipartFile) {
                     continue;
                 }
-                arguments[i] = paramsArray[i];
+                arguments[i] = arg;
             }
-            //update-begin-author:taoyan date:20200724 for:日志数据太长的直接过滤掉
-            PropertyFilter profilter = new PropertyFilter() {
-                @Override
-                public boolean apply(Object o, String name, Object value) {
-                    return value == null || value.toString().length() <= 500;
-                }
-            };
-            params = JSONObject.toJSONString(arguments, profilter);
-            //update-end-author:taoyan date:20200724 for:日志数据太长的直接过滤掉
+
+            // 超长参数过滤
+            PropertyFilter profilter = (o, name, value) -> value == null || value.toString().length() <= 500;
+            return JSONObject.toJSONString(arguments, profilter);
+
         } else {
+            // GET 请求参数处理
             MethodSignature signature = (MethodSignature) joinPoint.getSignature();
             Method method = signature.getMethod();
-            // 请求的方法参数值
-            Object[] args = joinPoint.getArgs();
-            // 请求的方法参数名称
             LocalVariableTableParameterNameDiscoverer u = new LocalVariableTableParameterNameDiscoverer();
             String[] paramNames = u.getParameterNames(method);
+            Object[] args = joinPoint.getArgs();
+
             if (args != null && paramNames != null) {
                 for (int i = 0; i < args.length; i++) {
-                    params += "  " + paramNames[i] + ": " + args[i];
+                    params.append(" ").append(paramNames[i]).append(": ").append(args[i]);
                 }
             }
         }
-        return params;
+        return params.toString();
     }
 
     /**
-     * online日志内容拼接
-     * @param obj
-     * @param content
-     * @return
+     * 在线表单日志内容拼接
      */
-    private String getOnlineLogContent(Object obj, String content){
-        if (obj instanceof Result){
-            Result res = (Result)obj;
-            String msg = res.getMessage();
+    private String getOnlineLogContent(Object obj, String content) {
+        if (obj instanceof Result) {
+            Result<?> res = (Result<?>) obj;
             String tableName = res.getOnlTable();
-            if(oConvertUtils.isNotEmpty(tableName)){
-                content+=",表名:"+tableName;
+            if (oConvertUtils.isNotEmpty(tableName)) {
+                content += ",表名:" + tableName;
             }
-            if(res.isSuccess()){
-                content+= ","+(oConvertUtils.isEmpty(msg)?"操作成功":msg);
-            }else{
-                content+= ","+(oConvertUtils.isEmpty(msg)?"操作失败":msg);
+            if (res.isSuccess()) {
+                content += "," + (oConvertUtils.isEmpty(res.getMessage()) ? "操作成功" : res.getMessage());
+            } else {
+                content += "," + (oConvertUtils.isEmpty(res.getMessage()) ? "操作失败" : res.getMessage());
             }
         }
         return content;
     }
-
-
-    /*    private void saveSysLog(ProceedingJoinPoint joinPoint, long time, Object obj) {
-        MethodSignature signature = (MethodSignature) joinPoint.getSignature();
-        Method method = signature.getMethod();
-
-        SysLog sysLog = new SysLog();
-        AutoLog syslog = method.getAnnotation(AutoLog.class);
-        if(syslog != null){
-            //update-begin-author:taoyan date:
-            String content = syslog.value();
-            if(syslog.module()== ModuleType.ONLINE){
-                content = getOnlineLogContent(obj, content);
-            }
-            //注解上的描述,操作日志内容
-            sysLog.setLogContent(content);
-            sysLog.setLogType(syslog.logType());
-        }
-
-        //请求的方法名
-        String className = joinPoint.getTarget().getClass().getName();
-        String methodName = signature.getName();
-        sysLog.setMethod(className + "." + methodName + "()");
-
-
-        //设置操作类型
-        if (sysLog.getLogType() == CommonConstant.LOG_TYPE_2) {
-            sysLog.setOperateType(getOperateType(methodName, syslog.operateType()));
-        }
-
-        //获取request
-        HttpServletRequest request = SpringContextUtils.getHttpServletRequest();
-        //请求的参数
-        sysLog.setRequestParam(getReqestParams(request,joinPoint));
-
-        //设置IP地址
-        sysLog.setIp(IPUtils.getIpAddr(request));
-
-        //获取登录用户信息
-        LoginUser sysUser = (LoginUser)SecurityUtils.getSubject().getPrincipal();
-        if(sysUser!=null){
-            sysLog.setUserid(sysUser.getUsername());
-            sysLog.setUsername(sysUser.getRealname());
-
-        }
-        //耗时
-        sysLog.setCostTime(time);
-        sysLog.setCreateTime(new Date());
-        //保存系统日志
-        sysLogService.save(sysLog);
-    }*/
 }

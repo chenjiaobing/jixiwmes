@@ -230,7 +230,7 @@
 						 this.$refs.uToast.show({title: res.data.message,type: 'error'}) 
 						this.form.query2 = ""
 						this.resetFocus("Focus2");
-						return
+
 					}
 					
 				})

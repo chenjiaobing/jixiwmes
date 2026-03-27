@@ -1,11 +1,12 @@
-// 使用具体数值替换ant-design-vue变量
-@numberInfo-prefix-cls: ant-pro-number-info;
+@import "../index";
+
+@numberInfo-prefix-cls: ~"@{ant-pro-prefix}-number-info";
 
 .@{numberInfo-prefix-cls} {
 
   .ant-pro-number-info-subtitle {
-    color: #666666; /* @text-color-secondary */
-    font-size: 14px; /* @font-size-base */
+    color: @text-color-secondary;
+    font-size: @font-size-base;
     height: 22px;
     line-height: 22px;
     overflow: hidden;
@@ -23,7 +24,7 @@
     white-space: nowrap;
 
     & > span {
-      color: #333333; /* @heading-color */
+      color: @heading-color;
       display: inline-block;
       line-height: 32px;
       height: 32px;
@@ -32,8 +33,8 @@
     }
 
     .sub-total {
-      color: #666666; /* @text-color-secondary */
-      font-size: 16px; /* @font-size-lg */
+      color: @text-color-secondary;
+      font-size: @font-size-lg;
       vertical-align: top;
       margin-right: 0;
       i {
@@ -43,10 +44,10 @@
       }
       :global {
         .anticon-caret-up {
-          color: #ff4d4f; /* @red-6 */
+          color: @red-6;
         }
         .anticon-caret-down {
-          color: #52c41a; /* @green-6 */
+          color: @green-6;
         }
       }
     }

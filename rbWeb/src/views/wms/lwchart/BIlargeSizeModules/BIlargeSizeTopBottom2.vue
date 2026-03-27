@@ -39,12 +39,12 @@ import AutoScroll from './AutoScroll.vue'
 
 export default {
   name: 'BIlargeSizeTopBottom2',
-  components: { AutoScroll },
+  components: {AutoScroll},
   data() {
     return {
       loading: false,
       data: [],
-      arr: [1, 2, 3, 4, 5, 6],
+      arr:[1,2,3,4,5,6],
       maxNumber: 0,
       is_SHow: false
     }
@@ -53,20 +53,20 @@ export default {
   },
   methods: {
     init(e) {
-      if (e != 1) {
+      if(e != 1){
           this.loading = true
       }
       getAction('/busi/sxBusiStock/queryDataThree').then((res) => {
         this.loading = false
         this.is_SHow = true
         if (res.success && res.result.length != 0) {
-          console.log(res.result[0])
-          const arr = []
+          console.log(res.result[0]);
+          let arr = []
           res.result.map(item => {
-            const num = item.query03 ? item.query03 : 0
+            let num = item.query03 ? item.query03 : 0
             arr.push(Number(num))
           })
-          const maxNumber = Math.max(...arr)
+          let maxNumber = Math.max(...arr);
           this.maxNumber = maxNumber
           this.data = res.result
         }
@@ -77,7 +77,7 @@ export default {
       this.$nextTick(() => {
         this.is_SHow = true
       })
-    }
+    },
   }
 }
 </script>

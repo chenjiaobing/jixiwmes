@@ -3,17 +3,11 @@
     <a-spin :spinning="loading">
       <a-form layout="inline">
         <a-form-item :label="$t('单号')">
-          <a-input
-            :placeholder="$t('请输扫描单号')"
-            @keyup.enter.native="searchQuery('1')"
-            v-model="orderNumber"
+          <a-input :placeholder="$t('请输扫描单号')" @keyup.enter.native="searchQuery('1')" v-model="orderNumber"
             ref="aInput1"></a-input>
         </a-form-item>
         <a-form-item :label="$t('物料')">
-          <a-input
-            :placeholder="$t('请输扫描物料')"
-            @keyup.enter.native="searchQuery('2')"
-            v-model="goodsNumber"
+          <a-input :placeholder="$t('请输扫描物料')" @keyup.enter.native="searchQuery('2')" v-model="goodsNumber"
             ref="aInput2"></a-input>
         </a-form-item>
         <a-form-item>
@@ -21,41 +15,22 @@
         </a-form-item>
       </a-form>
       <!-- 表格 -->
-      <a-table
-        headingCode=""
-        ref="table"
-        size="middle"
-        :scroll="{ x: true }"
-        bordered
-        rowKey="index"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
+      <a-table headingCode="" ref="table" size="middle" :scroll="{ x: true }" bordered rowKey="index" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading"
         :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange, type: 'radio' }"
-        class="j-table-force-nowrap"
-        @change="handleTableChange" />
+        class="j-table-force-nowrap" @change="handleTableChange" />
       <!-- 分拣详情 -->
       <a-tabs defaultActiveKey="1">
         <a-tab-pane :tab="$t('分拣详情')" key="1">
           <a-row :gutter="24">
-            <a-col
-              :xl="6"
-              :lg="7"
-              :md="8"
-              :sm="24"
-              v-for="(item, index) in dataLIST"
-              :key="index"
-              class="colbott">
+            <a-col :xl="6" :lg="7" :md="8" :sm="24" v-for="(item, index) in dataLIST" :key="index" class="colbott">
               <a-card :title="item.staCode + '/' + item.expressNo" style="width: 350px;min-height:250px;overflow: auto;">
-                <p
-                  v-for="(v, i) in item.list"
-                  :key="i"
-                  :style="{ color: v.num2 == v.num ? 'red' : v.num2 == 0 ? '' : '#1890FF' }">
-                  {{ v.partName }}:
-                  <span style="margin-left: 20px;font-size:17px;font-weight: 600;">{{ v.num }}{{ v.meaUnit }}</span>
-                  <span style="margin-left: 20px;">{{ $t('已扫') }}：<span style="font-size:22px;font-weight: 600;">{{ v.num2 || 0 }}</span></span>
-                </p>
+                  <p v-for="(v, i) in item.list" :key="i"
+                    :style="{ color: v.num2 == v.num ? 'red' : v.num2 == 0 ? '' : '#1890FF' }">
+                    {{ v.partName }}:
+                    <span style="margin-left: 20px;font-size:17px;font-weight: 600;">{{ v.num }}{{ v.meaUnit }}</span>
+                    <span style="margin-left: 20px;">{{ $t('已扫') }}：<span style="font-size:22px;font-weight: 600;">{{ v.num2 || 0 }}</span></span>
+                  </p>
               </a-card>
             </a-col>
           </a-row>
@@ -90,7 +65,7 @@ export default {
         pageSize: 10,
         pageSizeOptions: ['10', '30', '50', '100'],
         showTotal: (total, range) => {
-          return range[0] + '-' + range[1] + this.$t(' 共 ') + total + this.$t(' 条')
+          return range[0] + "-" + range[1] + this.$t(' 共 ') + total + this.$t(' 条')
         },
         showQuickJumper: true,
         showSizeChanger: true,
@@ -100,29 +75,29 @@ export default {
         {
           title: this.$t('出库单号'),
           align: 'center',
-          dataIndex: 'linkNo'
+          dataIndex: 'linkNo',
         },
         {
           title: this.$t('SKU'),
           align: 'center',
-          dataIndex: 'barCode'
+          dataIndex: 'barCode',
         },
         {
           title: this.$t('物料条码'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('数量'),
           align: 'center',
-          dataIndex: 'taskNum'
-        }
-      ]
+          dataIndex: 'taskNum',
+        },
+      ],
     }
   },
   mounted() {
@@ -130,14 +105,14 @@ export default {
     this.getOrder()
   },
   methods: {
-    // 分页、排序、筛选变化时触发
+    //分页、排序、筛选变化时触发
     handleTableChange(pagination, filters, sorter) {
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
-      this.getOrder()
+      this.ipagination = pagination;
+      this.getOrder();
     },
     // 扫描单号
     searchQuery(e) {
@@ -169,15 +144,15 @@ export default {
         } else {
           this.music.error()
           this.focus(2)
-          this.$message.error('未查询到此物料')
+          this.$message.error("未查询到此物料")
         }
       })
     },
     save() {
-      const data = {
+      let data = {
         listType: 'ecfj',
         query19: this.orderNumber,
-        busiDayPlan: this.dataLIST2
+        busiDayPlan: this.dataLIST2,
       }
       this.loading = true
       postAction('/base/pdaPapi/postdata2', data).then((res) => {
@@ -207,10 +182,10 @@ export default {
       })
     },
     getOrder() {
-      const param = {
+      let param = {
         linkNo: this.orderNumber,
         goodsNo: this.goodsNumber,
-        taskType: 'ecfj'
+        taskType: 'ecfj',
       }
       this.loading = true
       getAction('/busi/busiOm/getTaskListecfj', param).then((res) => {
@@ -228,17 +203,17 @@ export default {
     getGoods(e) {
       if (e == 1) {
         if (!this.orderNumber) return
-        const param = {
+        let param = {
           linkNo: this.orderNumber,
           goodsNo: this.goodsNumber,
-          taskType: 'ecfj'
+          taskType: 'ecfj',
         }
         this.loading = true
         getAction('/busi/busiOm/getTaskListecfjxq', param).then((res) => {
           this.loading = false
           if (res.success) {
             this.music.success()
-            const arr = []
+            let arr = []
             // 原始数据
             this.dataLIST2 = res.result
             // 处理数据
@@ -267,21 +242,21 @@ export default {
           for (let i = 0; i < this.dataLIST[index].list.length; i++) {
             if (this.goodsNumber == this.dataLIST[index].list[i].partCode && this.dataLIST[index].list[i].num > this.dataLIST[index].list[i].num2) {
               this.dataLIST[index].list[i].num2 = this.dataLIST[index].list[i].num2 + 1
-              bre = true
+              bre = true;
               this.music.sortingMint(this.dataLIST[index].staCode)
               this.$message.success(`请放入${this.dataLIST[index].staCode},面单号：${this.dataLIST[index].expressNo}`)
-              break
+              break;
             }
           }
           if (bre) {
-            break
+            break;
           }
           if (index == (this.dataLIST.length - 1)) {
             for (let i = 0; i < this.dataLIST[index].list.length; i++) {
               if (this.goodsNumber == this.dataLIST[index].list[i].partCode && this.dataLIST[index].list[i].num == this.dataLIST[index].list[i].num2) {
-                this.$message.error('该物料已扫完，请确认数量')
+                this.$message.error(`该物料已扫完，请确认数量`)
                 this.music.error()
-                break
+                break;
               }
             }
           }
@@ -304,10 +279,10 @@ export default {
     openNotification(title, text) {
       this.$notification.open({
         message: title,
-        description: text
-      })
+        description: text,
+      });
     }
-  }
+  },
 }
 </script>
 <style scoped lang="less">

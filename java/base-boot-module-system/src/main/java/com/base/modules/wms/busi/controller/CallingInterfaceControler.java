@@ -613,13 +613,13 @@ public class CallingInterfaceControler {
                         busiImService.updateById(busiIm);
                         BusiIm busiIm1 = new BusiIm();
                         List<String> userName = busiImService.getUserName(busiIm1.getWhNo());
-                        String str = "admin";
+                        StringBuilder str = new StringBuilder("admin");
 
                         for (String s : userName) {
-                            str = str + ',' + s;
+                            str.append(',').append(s);
                         }
                         BusMessageDTO messageDTO = new BusMessageDTO("admin",
-                                str,
+                                str.toString(),
                                 "理货申请",
                                 "您的理货请求已确认【" + bdtState.getOrderCode() + "】",
                                 "2",
@@ -652,12 +652,12 @@ public class CallingInterfaceControler {
                         busiTaskImService.updateBatchById(busiTaskImlist2);
                         BusiIm busiIm1 = new BusiIm();
                         List<String> userName = busiImService.getUserName(busiIm1.getWhNo());
-                        String str = "admin";
+                        StringBuilder str = new StringBuilder("admin");
                         for (String s : userName) {
-                            str = str + ',' + s;
+                            str.append(',').append(s);
                         }
                         BusMessageDTO messageDTO = new BusMessageDTO("admin",
-                                str,
+                                str.toString(),
                                 "理货申请",
                                 "您的理货请求已驳回【" + bdtState.getOrderCode() + "】",
                                 "2",
@@ -672,7 +672,7 @@ public class CallingInterfaceControler {
                         for (BusiDayPlan busiDayPlan : list) {
                             busiDayPlan.setOrderStatus(CommonConstant2022.DINGDAN_QX);
                             //调用取消源计划方法
-                            busiDayPlanController.cancelPlan(busiDayPlan.getId(), ~(busiDayPlan.getNum() - 1), null);
+                            busiDayPlanController.cancelPlan(busiDayPlan.getId(), -busiDayPlan.getNum(), null);
                         }
                         busiDayPlanService.updateBatchById(list);
                         //平台退款
@@ -683,7 +683,7 @@ public class CallingInterfaceControler {
                         for (BusiDayPlan busiDayPlan : list) {
                             busiDayPlan.setOrderStatus(CommonConstant2022.DINGDAN_QX);
                             //调用取消源计划方法
-                            busiDayPlanController.cancelPlan(busiDayPlan.getId(), ~(busiDayPlan.getNum() - 1), null);
+                            busiDayPlanController.cancelPlan(busiDayPlan.getId(), -busiDayPlan.getNum(), null);
                         }
                         busiDayPlanService.updateBatchById(list);
                         //清关失败
@@ -694,7 +694,7 @@ public class CallingInterfaceControler {
                         for (BusiDayPlan busiDayPlan : list) {
                             busiDayPlan.setOrderStatus(CommonConstant2022.QINGGUAN_SB);
                             //调用取消源计划方法
-                            busiDayPlanController.cancelPlan(busiDayPlan.getId(), ~(busiDayPlan.getNum() - 1), null);
+                            busiDayPlanController.cancelPlan(busiDayPlan.getId(), -busiDayPlan.getNum(), null);
                         }
                         busiDayPlanService.updateBatchById(list);
                         //清关完成
@@ -712,7 +712,7 @@ public class CallingInterfaceControler {
                         List<BusiDayPlan> list = busiDayPlanService.list(qw);
                         for (BusiDayPlan busiDayPlan : list) {
                             //调用取消源计划方法
-                            busiDayPlanController.cancelPlan(busiDayPlan.getId(), ~(busiDayPlan.getNum() - 1), null);
+                            busiDayPlanController.cancelPlan(busiDayPlan.getId(), -busiDayPlan.getNum(), null);
                         }
                         busiDayPlanService.removeByIds(list);
                     } else if (bdtState.getOrderStatusCn().equals(CommonConstant2022.DINGDAN_LJ) || bdtState.getOrderStatusCn().equals(CommonConstant2022.DINGDAN_LJQX)) {
@@ -951,7 +951,7 @@ public class CallingInterfaceControler {
             BusiIm busiIm1 = busiImService.getOne(qw, false);
             map.put("orderCode", busiImPage.getOmsOrderid());
             map.put("warehouseCodeIn", busiIm1.getImNo());
-            return Result.ok(map);
+            return Result.ok(map.toString());
         } else if ("2".equals(orderType)) {
             //入库
             BusiImPage busiImPage = (BusiImPage) this.dataTreating(result, tbdjtbrk);
@@ -1491,7 +1491,7 @@ public class CallingInterfaceControler {
         } else if ("TBTHD".equals(type)) {
             BusiLadingOrder busiLadingOrder = new BusiLadingOrder();
             JSONArray jsonarraylist = new JSONArray();
-            String bagno2 = "";
+            StringBuilder bagno2 = new StringBuilder();
             for (OmsOrderdownloadConfigDetail o : list) {
                 if ("1".equals(o.getOmsOrderType())) {
                     try {
@@ -1524,7 +1524,7 @@ public class CallingInterfaceControler {
                                 if ("2".equals(o.getOmsOrderType())) {
                                     JSONObject jsonObject = data.getJSONArray(omsOrderdownloadConfigDetail.getGather()).getJSONObject(i);
                                     String bagno = jsonObject.getString(o.getOmsPlatform());
-                                    bagno2 = bagno2 + bagno + ",";
+                                    bagno2.append(bagno).append(",");
                                 }
                             }
                         }
@@ -1532,7 +1532,7 @@ public class CallingInterfaceControler {
                 }
             }
             object = busiLadingOrder;
-            busiLadingOrder.setBagNo(bagno2);
+            busiLadingOrder.setBagNo(bagno2.toString());
             //仓库同步
         } else if ("WDZLTB".equals(type)) {
             ConfWh confWh = new ConfWh();
@@ -1641,7 +1641,7 @@ public class CallingInterfaceControler {
         LambdaQueryWrapper<SysUser> qw = new LambdaQueryWrapper<>();
         qw.eq(SysUser::getUsername, username);
         SysUser sysUser = sysUserService.getOne(qw);
-        return Result.ok(sysUser);
+        return Result.ok(String.valueOf(sysUser));
     }
 
 
@@ -1681,7 +1681,7 @@ public class CallingInterfaceControler {
         Map map = new HashMap();
         map.put("reqId", code);
         map.put("successUrl", pathurl);
-        return Result.ok(map);
+        return Result.ok(String.valueOf(map));
     }
 
 
@@ -1712,7 +1712,7 @@ public class CallingInterfaceControler {
         }
         redisUtil.del(code);
         map.put("employeeCode", employeeCode);
-        return Result.ok(map);
+        return Result.ok(String.valueOf(map));
     }
 
 
@@ -1812,7 +1812,7 @@ public class CallingInterfaceControler {
             }
             list = stockService.list(qw);
         }
-        return Result.ok(list);
+        return Result.ok(String.valueOf(list));
     }
 
     /**

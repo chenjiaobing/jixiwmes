@@ -3,7 +3,7 @@
     :title="title"
     :width="drawerWidth"
     @close="handleCancel"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
   >
     <div
@@ -16,9 +16,9 @@
               @change="onChangeMenuType"
               v-decorator="['menuType',{'initialValue':localMenuType}]"
             >
-              <a-radio :value="0">{{ $t('一级菜单') }}</a-radio>
-              <a-radio :value="1">{{ $t('子菜单') }}</a-radio>
-              <a-radio :value="2">{{ $t('按钮/权限') }}</a-radio>
+              <a-radio :value="0">{{$t('一级菜单')}}</a-radio>
+              <a-radio :value="1">{{$t('子菜单')}}</a-radio>
+              <a-radio :value="2">{{$t('按钮/权限')}}</a-radio>
             </a-radio-group>
           </a-form-item>
 
@@ -210,8 +210,8 @@
         ></icons>
       </a-spin>
       <a-row :style="{textAlign:'right'}">
-        <a-button :style="{marginRight: '8px'}" @click="handleCancel">{{ $t('关闭') }}</a-button>
-        <a-button :disabled="disableSubmit" @click="handleOk" type="primary">{{ $t('确定') }}</a-button>
+        <a-button :style="{marginRight: '8px'}" @click="handleCancel">{{$t('关闭')}}</a-button>
+        <a-button :disabled="disableSubmit" @click="handleOk" type="primary">{{$t('确定')}}</a-button>
       </a-row>
     </div>
   </a-drawer>
@@ -235,14 +235,14 @@ export default {
       disableSubmit: false,
       model: {},
       localMenuType: 0,
-      alwaysShow: false, // 表单元素-聚合路由
-      menuHidden: false, // 表单元素-隐藏路由
-      routeSwitch: true, // 是否路由菜单
-      /* update_begin author:wuxianquan date:20190908 for:定义变量，初始值代表内部打开 */
-      internalOrExternal: false, // 菜单打开方式
-      /* update_end author:wuxianquan date:20190908 for:定义变量，初始值代表内部打开 */
-      isKeepalive: true, // 是否缓存路由
-      show: true, // 根据菜单类型，动态显示隐藏表单元素
+      alwaysShow: false, //表单元素-聚合路由
+      menuHidden: false, //表单元素-隐藏路由
+      routeSwitch: true, //是否路由菜单
+      /*update_begin author:wuxianquan date:20190908 for:定义变量，初始值代表内部打开*/
+      internalOrExternal: false, //菜单打开方式
+      /*update_end author:wuxianquan date:20190908 for:定义变量，初始值代表内部打开*/
+      isKeepalive: true, //是否缓存路由
+      show: true, //根据菜单类型，动态显示隐藏表单元素
       menuLabel: '菜单名称',
       isRequrie: true, // 是否需要验证
       labelCol: {
@@ -277,15 +277,15 @@ export default {
   },
   methods: {
     loadTree() {
-      const that = this
+      var that = this
       queryTreeList().then(res => {
         if (res.success) {
           console.log('----queryTreeList---')
           console.log(res)
           that.treeData = []
-          const treeList = res.result.treeList
+          let treeList = res.result.treeList
           for (let a = 0; a < treeList.length; a++) {
-            const temp = treeList[a]
+            let temp = treeList[a]
             temp.isLeaf = temp.leaf
             that.treeData.push(temp)
           }
@@ -300,32 +300,32 @@ export default {
       this.resetScreenSize() // 调用此方法,根据屏幕宽度自适应调整抽屉的宽度
       this.form.resetFields()
       this.model = Object.assign({}, record)
-      // --------------------------------------------------------------------------------------------------
-      // 根据菜单类型，动态展示页面字段
+      //--------------------------------------------------------------------------------------------------
+      //根据菜单类型，动态展示页面字段
       console.log(record)
-      this.alwaysShow = !!record.alwaysShow
-      this.menuHidden = !!record.hidden
+      this.alwaysShow = !record.alwaysShow ? false : true
+      this.menuHidden = !record.hidden ? false : true
 
       if (record.route != null) {
-        this.routeSwitch = !!record.route
+        this.routeSwitch = record.route ? true : false
       }
 
       if (record.keepAlive != null) {
-        this.isKeepalive = !!record.keepAlive
+        this.isKeepalive = record.keepAlive ? true : false
       } else {
         this.isKeepalive = false // 升级兼容 如果没有（后台没有传过来、或者是新建）默认为false
       }
 
-      /* update_begin author:wuxianquan date:20190908 for:编辑初始化数据 */
+      /*update_begin author:wuxianquan date:20190908 for:编辑初始化数据*/
       if (record.internalOrExternal != null) {
-        this.internalOrExternal = !!record.internalOrExternal
+        this.internalOrExternal = record.internalOrExternal ? true : false
       } else {
         this.internalOrExternal = false
       }
-      /* update_end author:wuxianquan date:20190908 for:编辑初始化数据 */
+      /*update_end author:wuxianquan date:20190908 for:编辑初始化数据*/
 
-      // console.log('record.menuType', record.menuType);
-      this.show = record.menuType != 2
+      //console.log('record.menuType', record.menuType);
+      this.show = record.menuType == 2 ? false : true
       this.menuLabel = record.menuType == 2 ? '按钮/权限' : '菜单名称'
 
       if (this.model.parentId) {
@@ -333,11 +333,11 @@ export default {
       } else {
         this.localMenuType = 0
       }
-      // ----------------------------------------------------------------------------------------------
+      //----------------------------------------------------------------------------------------------
 
       this.visible = true
       this.loadTree()
-      const fieldsVal = pick(this.model, 'name', 'perms', 'permsType', 'component', 'url', 'sortNo', 'menuType', 'status')
+      let fieldsVal = pick(this.model, 'name', 'perms', 'permsType', 'component', 'url', 'sortNo', 'menuType', 'status')
       this.$nextTick(() => {
         this.form.setFieldsValue(fieldsVal)
       })
@@ -356,11 +356,11 @@ export default {
           this.model.hidden = this.menuHidden
           this.model.route = this.routeSwitch
           this.model.keepAlive = this.isKeepalive
-          /* update_begin author:wuxianquan date:20190908 for:获取值 */
+          /*update_begin author:wuxianquan date:20190908 for:获取值*/
           this.model.internalOrExternal = this.internalOrExternal
-          /* update_end author:wuxianquan date:20190908 for:获取值 */
+          /*update_end author:wuxianquan date:20190908 for:获取值*/
 
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           if ((formData.menuType == 1 || formData.menuType == 2) && !formData.parentId) {
             that.validateStatus = 'error'
             that.$message.error(this.$t('请检查你填的类型以及信息是否正确！'))
@@ -404,8 +404,8 @@ export default {
     },
     validatePerms(rule, value, callback) {
       if (value && value.length > 0) {
-        // 校验授权标识是否存在
-        const params = {
+        //校验授权标识是否存在
+        var params = {
           tableName: 'sys_permission',
           fieldName: 'perms',
           fieldVal: value,
@@ -423,7 +423,7 @@ export default {
       }
     },
     onChangeMenuType(e) {
-      // console.log('localMenuType checked', e.target.value)
+      //console.log('localMenuType checked', e.target.value)
       this.localMenuType = e.target.value
       if (e.target.value == 2) {
         this.show = false
@@ -450,7 +450,7 @@ export default {
     },
     // 根据屏幕变化,设置抽屉尺寸
     resetScreenSize() {
-      const screenWidth = document.body.clientWidth
+      let screenWidth = document.body.clientWidth
       if (screenWidth < 500) {
         this.drawerWidth = screenWidth
       } else {

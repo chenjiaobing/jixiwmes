@@ -6,7 +6,7 @@ export const TagsSpanCell = {
   mixins: [JVxeCellMixins],
   data() {
     return {
-      innerTags: []
+      innerTags: [],
     }
   },
   watch: {
@@ -14,21 +14,21 @@ export const TagsSpanCell = {
       immediate: true,
       handler(value) {
         if (value !== this.innerTags.join(';')) {
-          const rv = replaceValue(value)
+          let rv = replaceValue(value)
           this.innerTags = rv.split(';')
           this.handleChangeCommon(rv)
         }
-      }
-    }
+      },
+    },
   },
   methods: {
     renderTags(h) {
-      const tags = []
-      for (const tag of this.innerTags) {
+      let tags = []
+      for (let tag of this.innerTags) {
         if (tag) {
-          const tagProps = {}
-          const tagStyle = {}
-          const setTagColor = this.originColumn.setTagColor
+          let tagProps = {}
+          let tagStyle = {}
+          let setTagColor = this.originColumn.setTagColor
           if (typeof setTagColor === 'function') {
             /**
              * 设置 tag 颜色
@@ -41,11 +41,11 @@ export const TagsSpanCell = {
              * event.column.own 当前列的原始配置
              * @return Array | String 可以返回一个数组，数据第一项是tag背景颜色，第二项是字体颜色。也可以返回一个字符串，即tag背景颜色
              */
-            const color = setTagColor({
+            let color = setTagColor({
               tagValue: tag,
               value: this.innerValue,
               row: this.row,
-              column: this.column
+              column: this.column,
             })
             if (Array.isArray(color)) {
               tagProps.color = color[0]
@@ -56,18 +56,18 @@ export const TagsSpanCell = {
           }
           tags.push(h('a-tag', {
             props: tagProps,
-            style: tagStyle
+            style: tagStyle,
           }, [tag]))
         }
       }
       return tags
-    }
+    },
   },
   render(h) {
     return h('div', {}, [
       this.renderTags(h)
     ])
-  }
+  },
 }
 
 // tags 组件的输入框
@@ -76,7 +76,7 @@ export const TagsInputCell = {
   mixins: [JVxeCellMixins],
   data() {
     return {
-      innerTagValue: ''
+      innerTagValue: '',
     }
   },
   watch: {
@@ -86,8 +86,8 @@ export const TagsInputCell = {
         if (value !== this.innerTagValue) {
           this.handleInputChange(value)
         }
-      }
-    }
+      },
+    },
   },
   methods: {
 
@@ -95,7 +95,7 @@ export const TagsInputCell = {
       this.innerTagValue = replaceValue(value, event)
       this.handleChangeCommon(this.innerTagValue)
       return this.innerTagValue
-    }
+    },
 
   },
   render(h) {
@@ -106,15 +106,15 @@ export const TagsInputCell = {
       },
       on: {
         change: (event) => {
-          const { target, target: { value } } = event
-          const newValue = this.handleInputChange(value, event)
+          let {target, target: {value}} = event
+          let newValue = this.handleInputChange(value, event)
           if (newValue !== value) {
             target.value = newValue
           }
         }
-      }
+      },
     })
-  }
+  },
 }
 
 // 将值每隔两位加上一个分号
@@ -124,18 +124,18 @@ function replaceValue(value, event) {
     value = value.replace(/;/g, '')
     // 然后再遍历添加分号
     let rv = ''
-    const splitArr = value.split('')
+    let splitArr = value.split('')
     let count = 0
     splitArr.forEach((val, index) => {
       rv += val
-      const position = index + 1
+      let position = index + 1
       if (position % 2 === 0 && position < splitArr.length) {
         count++
         rv += ';'
       }
     })
     if (event && count > 0) {
-      const { target, target: { selectionStart } } = event
+      let {target, target: {selectionStart}} = event
       target.selectionStart = selectionStart + count
       target.selectionEnd = selectionStart + count
     }

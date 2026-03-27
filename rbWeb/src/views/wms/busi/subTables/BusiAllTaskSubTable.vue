@@ -17,22 +17,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -49,7 +49,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -58,22 +58,22 @@
         disableMixinCreated: true,
         loading: false,
         dataSource: [],
-        columns: [
+        columns: [      
           {
             title: 'Query02',
             dataIndex: 'query02',
-            key: 'query02'
+            key: 'query02',
           }
         ],
         url: {
-          treeTaskImMenu: '/busi/busiTaskIm/treeTaskImMenu'
+          treeTaskImMenu: '/busi/busiTaskIm/treeTaskImMenu',
         }
       }
     },
     created() {
       this.loadData()
     },
-
+    
     methods: {
       loadData() {
         this.loading = true
@@ -85,10 +85,10 @@
         }).finally(() => {
           this.loading = false
         })
-      }
-    }
+      },
+    },
   }
-
+  
 </script>
 
 <style scoped>

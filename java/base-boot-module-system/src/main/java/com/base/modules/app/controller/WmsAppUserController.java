@@ -54,7 +54,7 @@ public class WmsAppUserController extends BaseController<WmsAppUser, IWmsAppUser
         QueryWrapper<WmsAppUser> queryWrapper = QueryGenerator.initQueryWrapper(mesAppUser, req.getParameterMap());
         Page<WmsAppUser> page = new Page<WmsAppUser>(pageNo, pageSize);
         IPage<WmsAppUser> pageList = wmsAppUserService.page(page, queryWrapper);
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
     /**
@@ -134,7 +134,7 @@ public class WmsAppUserController extends BaseController<WmsAppUser, IWmsAppUser
         if (mesAppUser == null) {
             return Result.error("C007(01):未找到对应数据");
         }
-        return Result.ok(mesAppUser);
+        return Result.ok(String.valueOf(mesAppUser));
     }
 
     /**

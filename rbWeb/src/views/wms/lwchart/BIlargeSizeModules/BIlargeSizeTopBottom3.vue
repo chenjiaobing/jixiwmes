@@ -12,9 +12,9 @@
             <p style="width: 30%;">库存</p>
             <p style="width: 20%;">在库天数</p>
           </div>
-          <div class="content_body_item_body_zaiku">
+          <div  class="content_body_item_body_zaiku">
             <AutoScroll :list="dataList" :speed="0.3" :waitTime="100" :singleHeight="100">
-              <div v-for="item in dataList" :key="item" class="content_body_item_body_zaiku_item">
+              <div  v-for="item in dataList" :key="item" class="content_body_item_body_zaiku_item">
                 <p style="width: 50%;">{{ item.goodsNo }}</p>
                 <p style="width: 30%;">{{ item.stockNum }}</p>
                 <p style="width: 20%;">{{ item.attr2 }}</p>
@@ -31,9 +31,9 @@
             <p style="width: 30%;">库存</p>
             <p style="width: 20%;">在库天数</p>
           </div>
-          <div class="content_body_item_body_zaiku">
+          <div  class="content_body_item_body_zaiku">
             <AutoScroll :list="dataList2" :speed="0.1" :waitTime="0.1" :singleHeight="5">
-              <div v-for="item in dataList2" :key="item" class="content_body_item_body_zaiku_item">
+              <div  v-for="item in dataList2" :key="item" class="content_body_item_body_zaiku_item">
                 <p style="width: 50%;">{{ item.goodsNo }}</p>
                 <p style="width: 30%;">{{ item.stockNum }}</p>
                 <p style="width: 20%;">{{ item.attr2 }}</p>
@@ -50,9 +50,9 @@
             <p style="width: 30%;">库存</p>
             <p style="width: 20%;">在库天数</p>
           </div>
-          <div class="content_body_item_body_zaiku">
+          <div  class="content_body_item_body_zaiku">
             <AutoScroll :list="dataList3" :speed="0.1" :waitTime="0.1" :singleHeight="5">
-              <div v-for="item in dataList3" :key="item" class="content_body_item_body_zaiku_item">
+              <div  v-for="item in dataList3" :key="item" class="content_body_item_body_zaiku_item">
                 <p style="width: 50%;">{{ item.goodsNo }}</p>
                 <p style="width: 30%;">{{ item.stockNum }}</p>
                 <p style="width: 20%;">{{ item.attr2 }}</p>
@@ -71,7 +71,7 @@ import AutoScroll from './AutoScroll.vue'
 
 export default {
   name: 'BIlargeSizeTopBottom3',
-  components: { AutoScroll },
+  components: {AutoScroll},
   data() {
     return {
       // 假设原始数据长度为8，用于示例
@@ -81,29 +81,29 @@ export default {
       dataList: [],
       dataList2: [],
       dataList3: [],
-      loading: false
+      loading:false
     }
   },
   created() {
   },
   methods: {
-    init(e) {
-      if (e != 1) {
+    init(e){
+      if(e != 1){
           this.loading = true
       }
-      getAction('/busi/sxBusiStock/queryDataFour').then((res) => {
+      getAction('/busi/sxBusiStock/queryDataFour').then((res)=>{
         this.loading = false
         if (res.success && res.result.length != 0) {
           this.data = res.result
-          const arr1 = []
-          const arr2 = []
-          const arr3 = []
-          res.result.map(item => {
-            if (item.whNo == 'PMZ') {
+          let arr1 = []
+          let arr2 = []
+          let arr3 = []
+          res.result.map(item=>{
+            if(item.whNo == 'PMZ'){
               arr1.push(item)
-            } else if (item.whNo == 'PMC') {
+            }else if(item.whNo == 'PMC'){
               arr2.push(item)
-            } else if (item.whNo == 'PMP') {
+            }else if(item.whNo == 'PMP'){
               arr3.push(item)
             }
           })
@@ -112,7 +112,7 @@ export default {
           this.dataList3 = arr3
         }
       })
-    }
+    },
   }
 }
 </script>

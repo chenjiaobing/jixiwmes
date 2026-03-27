@@ -45,7 +45,7 @@
 <script>
   import PageLayout from '@/components/page/PageLayout'
   import DetailList from '@/components/tools/DetailList'
-  import ABadge from 'ant-design-vue/es/badge/Badge'
+  import ABadge from "ant-design-vue/es/badge/Badge"
   import STable from '@/components/table/'
   const DetailListItem = DetailList.Item
 
@@ -96,7 +96,7 @@
         ],
         // 加载数据方法 必须为 Promise 对象
         loadGoodsData: () => {
-          return new Promise(resolve => {
+          return new Promise((resolve => {
             resolve({
               data: [
                 {
@@ -137,7 +137,7 @@
               totalPage: 1,
               totalCount: 10
             })
-          }).then(res => {
+          })).then(res => {
             return res
           })
         },
@@ -157,7 +157,7 @@
             title: '状态',
             dataIndex: 'status',
             key: 'status',
-            scopedSlots: { customRender: 'status' }
+            scopedSlots: { customRender: 'status' },
           },
           {
             title: '操作员ID',
@@ -171,7 +171,7 @@
           }
         ],
         loadScheduleData: () => {
-          return new Promise(resolve => {
+          return new Promise((resolve => {
             resolve({
               data: [
                 {
@@ -220,18 +220,18 @@
               totalPage: 1,
               totalCount: 10
             })
-          }).then(res => {
+          })).then(res => {
             return res
           })
-        }
+        },
       }
     },
     filters: {
       statusFilter(status) {
         const statusMap = {
-          processing: '进行中',
-          success: '完成',
-          failed: '失败'
+          'processing': '进行中',
+          'success': '完成',
+          'failed': '失败'
         }
         return statusMap[status]
       }
@@ -240,12 +240,12 @@
       title () {
         return this.$route.meta.title
       }
-    }
+    },
 
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .title {
     color: rgba(0,0,0,.85);
     font-size: 16px;

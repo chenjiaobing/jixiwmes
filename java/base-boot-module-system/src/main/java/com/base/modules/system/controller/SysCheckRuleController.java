@@ -59,7 +59,7 @@ public class SysCheckRuleController extends BaseController<SysCheckRule, ISysChe
         QueryWrapper<SysCheckRule> queryWrapper = QueryGenerator.initQueryWrapper(sysCheckRule, request.getParameterMap());
         Page<SysCheckRule> page = new Page<>(pageNo, pageSize);
         IPage<SysCheckRule> pageList = sysCheckRuleService.page(page, queryWrapper);
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
 
@@ -157,7 +157,7 @@ public class SysCheckRuleController extends BaseController<SysCheckRule, ISysChe
     @GetMapping(value = "/queryById")
     public Result queryById(@RequestParam(name = "id", required = true) String id) {
         SysCheckRule sysCheckRule = sysCheckRuleService.getById(id);
-        return Result.ok(sysCheckRule);
+        return Result.ok(String.valueOf(sysCheckRule));
     }
 
     /**

@@ -36,7 +36,7 @@ public class ActuatorRedisController {
     public Result<?> getRedisInfo() throws Exception {
         List<RedisInfo> infoList = this.redisService.getRedisInfo();
         log.info(infoList.toString());
-        return Result.ok(infoList);
+        return Result.ok(String.valueOf(infoList));
     }
 
     @GetMapping("/keysSize")

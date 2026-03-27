@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     switchFullscreen
     @ok="handleOk"
@@ -11,12 +11,12 @@
     @cancel="handleCancel"
     cancelText="取消">
 
-    <a-form-model-item :label="$t('解冻原因')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="jdDesc">
-      <a-input v-model="jdDesc" :placeholder="$t('请输入解冻原因')" ></a-input>
-    </a-form-model-item>
-    <a-form-model-item :label="$t('解冻备注')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="jdRemark">
-      <a-input v-model="jdRemark" :placeholder="$t('请输入解冻备注')" ></a-input>
-    </a-form-model-item>
+      <a-form-model-item :label="$t('解冻原因')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="jdDesc">
+        <a-input v-model="jdDesc" :placeholder="$t('请输入解冻原因')" ></a-input>
+      </a-form-model-item>
+      <a-form-model-item :label="$t('解冻备注')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="jdRemark">
+        <a-input v-model="jdRemark" :placeholder="$t('请输入解冻备注')" ></a-input>
+      </a-form-model-item>
   </j-modal>
 </template>
 
@@ -26,89 +26,90 @@ import pick from 'lodash.pick'
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-import { getAction, postAction } from '@/api/manage'
+import { getAction,postAction } from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
     JDate,
     JeecgListMixin
   },
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '操作',
-      width: 480,
+      title:"操作",
+      width:480,
       visible: false,
       model: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
       url: {
-        stockThaw: '/busi/busiStockFreeze/stockThaw'
+        stockThaw: "/busi/busiStockFreeze/stockThaw"
       },
-      isPenalty: '否',
-      selectedMainId: '',
-      jdDesc: '',
-      jdRemark: '',
-      ids: ''
+      isPenalty:"否",
+      selectedMainId:'',
+      jdDesc:'',
+      jdRemark:'',
+      ids:''
     }
   },
   created () {
   },
   methods: {
     add (ids) {
-      this.visible = true
-      console.log(ids, '选中的id')
+      this.visible = true;
+      console.log(ids,'选中的id')
       this.ids = ids.join(',')
     },
     close () {
-      this.$emit('close')
-      this.visible = false
-      this.jdDesc = ''
-      this.jdRemark = ''
+      this.$emit('close');
+      this.visible = false;
+      this.jdDesc=''
+      this.jdRemark=''
     },
     handleOk () {
-      const that = this
+      let that = this
 
-      const param = {
+      let param = {
         jdDesc: this.jdDesc,
         jdRemark: this.jdRemark,
         id: this.ids
       }
 
+
       this.$confirm({
         title: this.$t('提示'),
         content: this.$t('确认解冻库存？'),
         onOk() {
-            postAction(that.url.stockThaw, param).then(res => {
-              if (res.success) {
+            postAction(that.url.stockThaw,param).then(res => {
+              if(res.success){
                 that.$message.success(res.message)
                 that.close()
-              } else {
-                that.$message.error(res.message)
+              }else{
+                that.$message.error(res.message);
               }
             })
         },
         onCancel() {
-        }
-      })
+        },
+      });
     },
     handleCancel () {
       this.close()
-    }
+    },
   }
 }
 </script>

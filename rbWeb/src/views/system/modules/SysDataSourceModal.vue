@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -93,7 +93,7 @@ export default {
             { required: true, message: '请输入数据源编码!' },
             {
               validator: (rule, value, callback) => {
-                const pattern = /^[a-z|A-Z][a-z|A-Z\d_-]{0,}$/
+                let pattern = /^[a-z|A-Z][a-z|A-Z\d_-]{0,}$/
                 if (!pattern.test(value)) {
                   callback('编码必须以字母开头，可包含数字、下划线、横杠')
                 } else {
@@ -117,19 +117,19 @@ export default {
       },
       dbDriverMap: {
         // MySQL 数据库
-        1: { dbDriver: 'com.mysql.jdbc.Driver' },
+        '1': { dbDriver: 'com.mysql.jdbc.Driver' },
         // Oracle
-        2: { dbDriver: 'oracle.jdbc.OracleDriver' },
+        '2': { dbDriver: 'oracle.jdbc.OracleDriver' },
         // SQLServer 数据库
-        3: { dbDriver: 'com.microsoft.sqlserver.jdbc.SQLServerDriver' }
+        '3': { dbDriver: 'com.microsoft.sqlserver.jdbc.SQLServerDriver' }
       },
       dbUrlMap: {
         // MySQL 数据库
-        1: { dbUrl: 'jdbc:mysql://127.0.0.1:3306/jeecg-boot?characterEncoding=UTF-8&useUnicode=true&useSSL=false' },
+        '1': { dbUrl: 'jdbc:mysql://127.0.0.1:3306/jeecg-boot?characterEncoding=UTF-8&useUnicode=true&useSSL=false' },
         // Oracle
-        2: { dbUrl: 'jdbc:oracle:thin:@127.0.0.1:1521:ORCL' },
+        '2': { dbUrl: 'jdbc:oracle:thin:@127.0.0.1:1521:ORCL' },
         // SQLServer 数据库
-        3: { dbUrl: 'jdbc:sqlserver://127.0.0.1:1433;SelectMethod=cursor;DatabaseName=jeecgboot' }
+        '3': { dbUrl: 'jdbc:sqlserver://127.0.0.1:1433;SelectMethod=cursor;DatabaseName=jeecgboot' }
       }
     }
   },
@@ -168,14 +168,14 @@ export default {
       this.form.validateFields((err, values) => {
         if (!err) {
           this.confirmLoading = true
-          const formData = Object.assign(this.model, values)
-          let httpUrl = this.url.add
-            let method = 'post'
+          let formData = Object.assign(this.model, values)
+          let httpUrl = this.url.add,
+            method = 'post'
           if (this.model.id) {
             httpUrl = this.url.edit
             method = 'put'
             // 由于编码的特殊性，所以不能更改
-            formData.code = undefined
+            formData['code'] = undefined
           }
           httpAction(httpUrl, formData, method)
             .then(res => {
@@ -198,10 +198,10 @@ export default {
     },
     // 测试数据源配置是否可以正常连接
     handleTest() {
-      const keys = ['dbType', 'dbDriver', 'dbUrl', 'dbName', 'dbUsername', 'dbPassword']
+      let keys = ['dbType', 'dbDriver', 'dbUrl', 'dbName', 'dbUsername', 'dbPassword']
       // 获取以上字段的值，并清除校验状态
-      const fieldsValues = this.form.getFieldsValue(keys)
-      const setFields = {}
+      let fieldsValues = this.form.getFieldsValue(keys)
+      let setFields = {}
       keys.forEach(key => (setFields[key] = { value: fieldsValues[key], errors: null }))
       // 清除校验状态，目的是可以让错误文字闪烁
       this.form.setFields(setFields)
@@ -209,7 +209,7 @@ export default {
       this.$nextTick(() => {
         this.form.validateFields(keys, (errors, values) => {
           if (!errors) {
-            const loading = this.$message.loading('连接中……', 0)
+            let loading = this.$message.loading('连接中……', 0)
             postAction('/online/cgreport/api/testConnection', fieldsValues)
               .then(res => {
                 if (res.success) {
@@ -226,8 +226,8 @@ export default {
     },
     // 数据库类型更改时，联动更改数据库驱动
     handleDbTypeChange(val) {
-      const dbDriver = this.dbDriverMap[val]
-      const dbUrl = this.dbUrlMap[val]
+      let dbDriver = this.dbDriverMap[val]
+      let dbUrl = this.dbUrlMap[val]
       if (dbDriver) {
         this.form.setFieldsValue(dbDriver)
       }
@@ -239,4 +239,4 @@ export default {
 }
 </script>
 
-<style lang="less"></style>
+<style lang="less" scoped></style>

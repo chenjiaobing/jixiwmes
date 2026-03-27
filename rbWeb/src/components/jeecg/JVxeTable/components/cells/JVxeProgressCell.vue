@@ -26,13 +26,13 @@
       },
       scrolling() {
         return !!this.renderOptions.scrolling
-      }
+      },
     },
     methods: {},
     // 【组件增强】注释详见：JVxeCellMixins.js
     enhanced: {
       switches: {
-        editRender: false
+        editRender: false,
       },
       setValue(value) {
         try {
@@ -44,7 +44,7 @@
         } catch {
           return 0
         }
-      }
+      },
     }
   }
 </script>

@@ -6,7 +6,7 @@
 
 <script>
   export default {
-    name: 'SearchLayout',
+    name: "SearchLayout",
     data () {
       return {
         tabs: {
@@ -22,7 +22,7 @@
             {
               key: '3',
               title: '应用'
-            }
+            },
           ],
           active: () => {
             switch (this.$route.path) {
@@ -63,7 +63,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
   .search-head{
     background-color: #fff;
     margin: -25px -24px -24px;

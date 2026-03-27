@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="modalWidth"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -101,6 +101,7 @@ export default {
     show(uname) {
       if (!uname) {
         this.$message.warning('当前系统无登录用户!')
+
       } else {
         this.username = uname
         this.form.resetFields()
@@ -122,7 +123,7 @@ export default {
       this.form.validateFields((err, values) => {
         if (!err) {
           that.confirmLoading = true
-          const params = Object.assign({ username: this.username }, values)
+          let params = Object.assign({ username: this.username }, values)
           console.log('修改密码提交数据', params)
           putAction(this.url, params)
             .then(res => {
@@ -165,3 +166,4 @@ export default {
 
 <style scoped>
 </style>
+

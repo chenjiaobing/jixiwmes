@@ -3,13 +3,20 @@ package com.base.common.system.query;
 import com.base.common.util.oConvertUtils;
 
 /**
- * 查询链接规则
+ * 查询链接规则枚举（AND / OR）
  *
- * @Author Sunjianlei
+ * @author Sunjianlei
  */
 public enum MatchTypeEnum {
 
+    /**
+     * AND 拼接
+     */
     AND("AND"),
+
+    /**
+     * OR 拼接
+     */
     OR("OR");
 
     private final String value;
@@ -22,6 +29,9 @@ public enum MatchTypeEnum {
         return value;
     }
 
+    /**
+     * 根据值获取枚举（Object）
+     */
     public static MatchTypeEnum getByValue(Object value) {
         if (oConvertUtils.isEmpty(value)) {
             return null;
@@ -29,13 +39,16 @@ public enum MatchTypeEnum {
         return getByValue(value.toString());
     }
 
+    /**
+     * 根据值获取枚举（String）
+     */
     public static MatchTypeEnum getByValue(String value) {
         if (oConvertUtils.isEmpty(value)) {
             return null;
         }
-        for (MatchTypeEnum val : values()) {
-            if (val.getValue().equalsIgnoreCase(value)) {
-                return val;
+        for (MatchTypeEnum type : values()) {
+            if (type.getValue().equalsIgnoreCase(value)) {
+                return type;
             }
         }
         return null;

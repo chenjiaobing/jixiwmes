@@ -1,9 +1,9 @@
 <template>
-  <a-spin :spinning="confirmLoading">
-    <j-form-container :disabled="formDisabled">
-      <!-- 主表单区域 -->
-      <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
-        <a-row>
+   <a-spin :spinning="confirmLoading">
+     <j-form-container :disabled="formDisabled">
+       <!-- 主表单区域 -->
+       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
+         <a-row>
           <!-- <a-col :span="span">
             <a-form-model-item :label="$t('检验单号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="checkNo">
               <a-input v-model="model.checkNo" :placeholder="$t('请输入检验单号')" ></a-input>
@@ -60,11 +60,11 @@
               <a-input-number v-model="model.imNum" :placeholder="$t('请输入良品数量')" style="width: 100%" :disabled="flag"/>
             </a-form-model-item>
           </a-col>
-          <!--          <a-col :span="span">-->
-          <!--            <a-form-model-item :label="$t('退货数量')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="backNum">-->
-          <!--              <a-input-number v-model="model.backNum" :placeholder="$t('请输入退货数量')" style="width: 100%" />-->
-          <!--            </a-form-model-item>-->
-          <!--          </a-col>-->
+<!--          <a-col :span="span">-->
+<!--            <a-form-model-item :label="$t('退货数量')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="backNum">-->
+<!--              <a-input-number v-model="model.backNum" :placeholder="$t('请输入退货数量')" style="width: 100%" />-->
+<!--            </a-form-model-item>-->
+<!--          </a-col>-->
           <a-col :span="span">
             <a-form-model-item :label="$t('确认人')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="confirmUser">
               <a-input v-model="model.confirmUser" :placeholder="$t('请输入确认人')" :disabled="flag"></a-input>
@@ -122,43 +122,43 @@
               <j-date v-model="model.createTime" :placeholder="$t('请选择创建日期')" style="width: 100%" />
             </a-form-model-item>
           </a-col>
-          <a-col :span="span">
+            <a-col :span="span">
             <a-form-model-item :label="$t('备注')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="remark">
               <a-textarea v-decorator="['remark']" rows="1" :placeholder="$t('请输入备注')" :disabled="flag"/>
             </a-form-model-item>
           </a-col>
         </a-row>
       </a-form-model>
-    </j-form-container>
-    <!-- 子表单区域 -->
-    <a-tabs v-model="activeKey" @change="handleChangeTabs">
-      <a-tab-pane :tab="$t('检验明细')" :key="refKeys[0]" :forceRender="true">
-        <j-editable-table
-          :ref="refKeys[0]"
-          :loading="busiCheckInfoTable.loading"
-          :columns="busiCheckInfoTable.columns"
-          :dataSource="busiCheckInfoTable.dataSource"
-          :maxHeight="300"
-          :disabled="formDisabled?formDisabled:flag"
-          :rowNumber="true"
-          :rowSelection="true"
-          :actionButton="true">
-          <template #action="props">
-            <a-button type="primary" icon="plus" @click="handleDelete(props)" :disabled="false">{{ $t('查看') }}</a-button>
-          </template>
-          <!-- <template v-slot:action="props"> @ok="modalFormOk"
+     </j-form-container>
+      <!-- 子表单区域 -->
+      <a-tabs v-model="activeKey" @change="handleChangeTabs">
+        <a-tab-pane :tab="$t('检验明细')" :key="refKeys[0]" :forceRender="true">
+          <j-editable-table
+            :ref="refKeys[0]"
+            :loading="busiCheckInfoTable.loading"
+            :columns="busiCheckInfoTable.columns"
+            :dataSource="busiCheckInfoTable.dataSource"
+            :maxHeight="300"
+            :disabled="formDisabled?formDisabled:flag"
+            :rowNumber="true"
+            :rowSelection="true"
+            :actionButton="true">
+            <template v-slot:action="props">
+                <a-button type="primary" icon="plus" @click="handleDelete(props)" :disabled="false">{{$t('查看')}}</a-button>
+            </template>
+            <!-- <template v-slot:action="props"> @ok="modalFormOk"
                 <a-button type="primary" icon="plus" @click="tiaozhuan(props)" :disabled="false">查看</a-button>
             </template> -->
-        </j-editable-table>
-      </a-tab-pane>
-    </a-tabs>
-    <busi-attch-modal ref="modalForm1" />
-  </a-spin>
+          </j-editable-table>
+        </a-tab-pane>
+      </a-tabs>
+      <busi-attch-modal ref="modalForm1" />
+    </a-spin>
 </template>
 
 <script>
 
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
   import BusiAttchModal from '../modules/BusiAttchModal'
@@ -166,7 +166,7 @@
 
   export default {
     name: 'BusiCheckLogForm',
-    mixins: [JEditableTableModelMixin, JeecgListMixin],
+    mixins: [JEditableTableModelMixin,JeecgListMixin],
     components: {
       BusiAttchModal
     },
@@ -174,22 +174,22 @@
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 7 }
+          sm: { span: 7 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
-        span: '8',
-        model: {
+        span:'8',
+        model:{
         },
         validatorRules: {
         },
         disableMixinCreated: true,
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
-        refKeys: ['busiCheckInfo'],
-        tableKeys: ['busiCheckInfo'],
+        refKeys: ['busiCheckInfo', ],
+        tableKeys:['busiCheckInfo', ],
         activeKey: 'busiCheckInfo',
         // 检验明细
         busiCheckInfoTable: {
@@ -200,18 +200,18 @@
               title: this.$t('检验单号'),
               key: 'checkNo',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('检验项目'),
               key: 'checkItem',
               type: FormTypes.sel_search,
-              dictCode: 'base_checkitem,check_name,check_code',
-              width: '200px',
+              dictCode:"base_checkitem,check_name,check_code",
+              width:"200px",
               placeholder: '请选择${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             // {
             //   title: this.$t('检验结果'),
@@ -225,86 +225,86 @@
               title: this.$t('不良描述'),
               key: 'ngDesc',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('不良数量'),
               key: 'ngNum',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('检验人'),
               key: 'checkUser',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('检验时间'),
               key: 'chexkTime',
               type: FormTypes.datetime,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('附件ID'),
               key: 'action',
               type: FormTypes.slot,
               slotName: 'action',
-              width: '200px'
+              width:"200px",
             },
             {
               title: this.$t('行项目号'),
               key: 'lineItemNo',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('关联单号'),
               key: 'linkNo',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('关联类型'),
               key: 'linkType',
               type: FormTypes.select,
-              width: '200px',
+              width:"200px",
               placeholder: '请选择${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('关联行项目号'),
               key: 'linkLineItemNo',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
-            }
+              defaultValue:'',
+            },
           ]
         },
         url: {
-          add: '/busi/busiCheckLog/add',
-          edit: '/busi/busiCheckLog/edit',
+          add: "/busi/busiCheckLog/add",
+          edit: "/busi/busiCheckLog/edit",
           busiCheckInfo: {
             list: '/busi/busiCheckLog/queryBusiCheckInfoByMainId'
-          }
-        }
+          },
+        },
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -317,19 +317,19 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-     addBefore() {
+     addBefore(){
       // console.log('我被调用了')
-      this.busiCheckInfoTable.dataSource = []
+      this.busiCheckInfoTable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -339,13 +339,13 @@
         // 加载子表数据
         // console.log('我被调用了')
         if (this.model.id) {
-          const params = { id: this.model.checkNo }
+          let params = { id: this.model.checkNo }
           this.requestSubTableData(this.url.busiCheckInfo.list, params, this.busiCheckInfoTable)
         }
       },
-      // 校验所有一对一子表表单
-    validateSubForm(allValues) {
-        return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+    validateSubForm(allValues){
+        return new Promise((resolve,reject)=>{
           Promise.all([
           ]).then(() => {
             resolve(allValues)
@@ -361,25 +361,25 @@
     },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
 
         return {
           ...main, // 展开
-          busiCheckInfoList: allValues.tablesValue[0].values
+          busiCheckInfoList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
       },
       close() {
         this.visible = false
         this.$emit('close')
-        this.$refs.form.clearValidate()
+        this.$refs.form.clearValidate();
 
-        this.busiCheckInfoTable.dataSource = []
+        this.busiCheckInfoTable.dataSource=[]
       },
-      popupCallback(value, row) {
-        this.model = Object.assign(this.model, row)
+      popupCallback(value,row){
+        this.model = Object.assign(this.model, row);
       },
     //   tiaozhuan(item,record){
     //     console.log(item,record,'我被点击了')
@@ -399,12 +399,12 @@
       //                  例：target.add()
 
       // 使用实例：删除当前操作的行
-      const { rowId, target } = props
-      const value = props.getValue()
+      let { rowId, target } = props
+      let value = props.getValue()
       // console.log(value,"选中的值")
-      this.$refs.modalForm1.edit(value, '1')
-      this.$refs.modalForm1.title = '附件ID'
-      this.$refs.modalForm1.disableSubmit = false
+      this.$refs.modalForm1.edit(value,'1');
+      this.$refs.modalForm1.title="附件ID";
+      this.$refs.modalForm1.disableSubmit = false;
   }
     }
   }

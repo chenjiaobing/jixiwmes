@@ -21,20 +21,20 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('操作人')">
-                <j-popup
-                  v-model="queryParam.operUser_t"
-                  field="operUser_t"
-                  org-fields="username,realname"
-                  dest-fields="operUser,operUser_t"
-                  code="sys_user"
-                  :multi="false"
-                  @input="popupCallback"
-                />
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('操作人')">
+              <j-popup
+                v-model="queryParam.operUser_t"
+                field="operUser_t"
+                org-fields="username,realname"
+                dest-fields="operUser,operUser_t"
+                code="sys_user"
+                :multi="false"
+                @input="popupCallback"
+              />
               <!-- <a-input :placeholder="$t('请输入操作人')" v-model="queryParam.operUser"></a-input> -->
-              </a-form-item>
-            </a-col>
+            </a-form-item>
+          </a-col>
           <!-- <template> -->
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="计划行项目">
@@ -109,8 +109,7 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未完成">
         <a-tab-pane :tab="$t('未完成') +'(' + statusTotal1.wwc + ')'" key="未完成">
-          <e-table
-            headingCode="BusiOmList1"
+          <e-table headingCode="BusiOmList1"
             ref="table"
             size="middle"
             bordered
@@ -190,8 +189,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成') +'(' + statusTotal1.ywc + ')'" key="已完成">
-          <e-table
-            headingCode="BusiOmList1"
+          <e-table headingCode="BusiOmList1"
             ref="table"
             size="middle"
             bordered
@@ -253,8 +251,7 @@
           </e-table>
         </a-tab-pane>
         <a-tab-pane :tab="$t('已取消')+ '(' + statusTotal1.yqx + ')'" key="已取消">
-          <e-table
-            headingCode="BusiOmList1"
+          <e-table headingCode="BusiOmList1"
             ref="table"
             size="middle"
             bordered
@@ -331,7 +328,7 @@ export default {
     BusiOmInfoSubTable,
     BusiOmCkModal,
     OperateGuidance,
-    print
+    print,
   },
   data() {
     return {
@@ -354,37 +351,37 @@ export default {
         {
           title: this.$t('出库单号'),
           align: 'center',
-          dataIndex: 'omNo'
+          dataIndex: 'omNo',
         },
         {
           title: this.$t('是否已生成发料'),
           align: 'center',
-          dataIndex: 'isGenerate_dictText'
+          dataIndex: 'isGenerate_dictText',
         },
         {
           title: this.$t('订单类型'),
           align: 'center',
-          dataIndex: 'omType_dictText'
+          dataIndex: 'omType_dictText',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         {
           title: this.$t('要求交货时间'),
           align: 'center',
-          dataIndex: 'endTime'
+          dataIndex: 'endTime',
         },
         {
           title: this.$t('发料时间'),
           align: 'center',
-          dataIndex: 'planTime'
+          dataIndex: 'planTime',
         },
         // {
         //   title: this.$t('计划编号'),
@@ -404,46 +401,46 @@ export default {
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('出库类型'),
           align: 'center',
-          dataIndex: 'outmType'
+          dataIndex: 'outmType',
         },
         {
           title: this.$t('优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: this.$t('创建人'),
           align: 'center',
-          dataIndex: 'createBy_dictText'
+          dataIndex: 'createBy_dictText',
         },
         {
           title: this.$t('创建日期'),
           align: 'center',
-          dataIndex: 'createTime'
+          dataIndex: 'createTime',
         },
         {
           title: this.$t('附件'),
           align: 'center',
           dataIndex: 'macFileId',
-          scopedSlots: { customRender: 'fileSlot' }
+          scopedSlots: { customRender: 'fileSlot' },
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'right',
-          scopedSlots: { customRender: 'action' }
-        }
+          fixed:'right',
+          scopedSlots: { customRender: 'action' },
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -455,17 +452,17 @@ export default {
         getStatusTotal: '/busi/busiOm/getStatusTotal',
         deleteBatch: '/busi/busiOm/deleteBatch',
         exportXlsUrl: '/busi/busiOm/exportXls',
-        importExcelUrl: '/busi/busiOm/importExcel'
+        importExcelUrl: '/busi/busiOm/importExcel',
       },
       superFieldList: [],
       Ids: [],
-      statusTotal1: {}
+      statusTotal1: {},
     }
   },
   created() {
     this.getSuperFieldList()
     getOperateList('wms/busi/BusiOmList', {
-      omType: '2,4,9,blpthck,dzjth'
+      omType: '2,4,9,blpthck,dzjth',
     }).then((res) => {
       // console.log(res,'aoaoaoaoao')
       this.imgUrl = res
@@ -474,13 +471,13 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
-    }
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
+    },
   },
   methods: {
     statusTotal() {
       getAction(this.url.getStatusTotal, {
-        omType: '2,4,9,blpthck,dzjth'
+        omType: '2,4,9,blpthck,dzjth',
       }).then((res) => {
         if (res.success) {
           this.statusTotal1 = res.result
@@ -516,7 +513,7 @@ export default {
       this.$refs.modalForm.flag = 0
     },
     printOm1(record) {
-      const url = window._CONFIG.domianURL + '/jmreport/view/818714644574883840?dataId=' + record.omNo + '&token=' + this.tokenHeader['X-Access-Token']
+      let url = window._CONFIG['domianURL'] + "/jmreport/view/818714644574883840?dataId="+record.omNo+"&token="+this.tokenHeader['X-Access-Token']
       window.open(url)
     },
     loadData(arg) {
@@ -525,18 +522,18 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
 
       params.omType = '2,4,9,blpthck,dzjth'
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未完成') {
             this.total1 = res.result.total
@@ -548,7 +545,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -563,7 +560,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'omNo', text: '出库单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'planNo', text: '计划编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'planId', text: '计划行项目', dictCode: '' })
@@ -594,21 +591,21 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
-            id: item.omNo
+          let choseId = {
+            id: item.omNo,
           }
           this.Ids.push(choseId)
         })
         console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: '确认操作',
         content: '是否生成发料任务?',
         onOk: function () {
-          postAction('/base/webPapi/postdata', {
+          postAction(`/base/webPapi/postdata`, {
             list01: that.Ids,
-            sourceType: 'faliao'
+            sourceType: 'faliao',
           }).then((res) => {
             if (res.success) {
               that.$message.success(res.message)
@@ -616,12 +613,12 @@ export default {
               that.$message.error(res.message)
             }
           })
-        }
+        },
       })
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

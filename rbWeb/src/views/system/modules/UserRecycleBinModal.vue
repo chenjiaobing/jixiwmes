@@ -2,7 +2,7 @@
   <a-modal
     :width="1000"
     :title="title"
-    :open="innerVisible"
+    :visible="innerVisible"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
     :okButtonProps="{style:{display:'none'}}"
@@ -120,7 +120,7 @@ export default {
       }
     },
     innerVisible(val) {
-      this.$emit('update:open', val)
+      this.$emit('update:visible', val)
     }
   },
   methods: {
@@ -167,7 +167,7 @@ export default {
         ),
         centered: true,
         onOk: () => {
-          const that = this
+          var that = this
           deleteAction(that.url.deleteRecycleBin, { userIds: userIds.join(',') }).then(res => {
             if (res.success) {
               this.loadData()
@@ -197,4 +197,4 @@ export default {
 }
 </script>
 
-<style lang="less"></style>
+<style lang="less" scoped></style>

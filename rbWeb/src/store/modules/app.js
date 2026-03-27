@@ -12,7 +12,7 @@ import {
   DEFAULT_MULTI_PAGE,
   DEFAULT_LENGTH_UNIT,
   DEFAULT_WEIGHT_UNIT
-} from '@/store/mutation-types'
+} from "@/store/mutation-types"
 
 const app = {
   state: {
@@ -29,19 +29,19 @@ const app = {
     autoHideHeader: false,
     color: null,
     weak: false,
-    multipage: true, // 默认多页签模式
-    lang: '', // antd多语言
-    systemPattern: '',
+    multipage: true, //默认多页签模式
+    lang: "", // antd多语言
+    systemPattern:'',
     weightUnit: '',
     lengthUnit: '',
     unitItem: []
   },
   mutations: {
     SET_SYSTEM_PATTERN(state, systemPattern) {
-      state.systemPattern = systemPattern
+      state.systemPattern = systemPattern;
     },
     SET_LANGUAGE(state, lang) {
-      state.lang = lang
+      state.lang = lang;
     },
     SET_SIDEBAR_TYPE: (state, type) => {
       state.sidebar.opened = type
@@ -104,6 +104,7 @@ const app = {
       // Vue.ls.set(DEFAULT_LENGTH_UNIT, lengthUnit)
       state.unitItem = unitItem
     }
+    
 
   },
   actions: {
@@ -135,7 +136,7 @@ const app = {
       commit('TOGGLE_FIXED_HEADER', fixedHeader)
     },
     ToggleFixSiderbar({ commit }, fixSiderbar) {
-      commit('TOGGLE_FIXED_SIDERBAR', fixSiderbar)
+      commit( 'TOGGLE_FIXED_SIDERBAR', fixSiderbar)
     },
     ToggleFixedHeaderHidden({ commit }, show) {
       commit('TOGGLE_FIXED_HEADER_HIDDEN', show)

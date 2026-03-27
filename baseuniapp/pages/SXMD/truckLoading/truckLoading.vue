@@ -348,14 +348,14 @@
 								this.inputIndex = 0
 								this.music.error()
 								this.$refs.uToast.show({title: 'GM-A板和机种铭板信息不匹配',type: 'error',})
-								return
+
 							}
 						}else{
 							this.form["query11"] = ""
 							this.music.error()
 							this.resetFocus('Focus11')
 							this.$refs.uToast.show({title: 'GM-A板客户物料主数据查询不到',type: 'error',})
-							return
+
 						}
 					})
 				}else if(v.key == 'query29'){
@@ -395,14 +395,14 @@
 									this.inputIndex = 1
 									this.music.error()
 									this.$refs.uToast.show({title: 'GM-A板和机种铭板信息不匹配',type: 'error',})
-									return
+
 								}
 							}else{
 								this.form["query11"] = ""
 								this.music.error()
 								this.resetFocus('Focus11')
 								this.$refs.uToast.show({title: 'GM-A板客户物料主数据查询不到',type: 'error',})
-								return
+
 							}
 						})
 				}else if(v.key == 'query30'){

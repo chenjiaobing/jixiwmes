@@ -1,21 +1,16 @@
 package com.base.modules.system.controller;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-
-import javax.annotation.Resource;
-
-import com.base.modules.system.vo.SysUserOnlineVO;
-import org.apache.commons.lang.StringUtils;
-import org.apache.shiro.SecurityUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.base.common.api.vo.Result;
 import com.base.common.constant.CacheConstant;
 import com.base.common.constant.CommonConstant;
 import com.base.common.util.RedisUtil;
 import com.base.common.util.oConvertUtils;
 import com.base.modules.system.service.ISysUserService;
+import com.base.modules.system.vo.SysUserOnlineVO;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
+import org.apache.shiro.SecurityUtils;
 import org.jeecg.common.system.api.ISysBaseAPI;
 import org.jeecg.common.system.util.JwtUtil;
 import org.jeecg.common.system.vo.LoginUser;
@@ -25,9 +20,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-
-import lombok.extern.slf4j.Slf4j;
+import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * @Description: 在线用户
@@ -105,7 +102,7 @@ public class SysUserOnlineController {
      * 强退用户
      */
     @RequestMapping(value = "/forceLogout",method = RequestMethod.POST)
-    public Result<Object> forceLogout(@RequestBody SysUserOnlineVO online) {
+    public Result<?> forceLogout(@RequestBody SysUserOnlineVO online) {
         //用户退出逻辑
         if(oConvertUtils.isEmpty(online.getToken())) {
             return Result.error("C049(01):强退用户,退出登录失败！");

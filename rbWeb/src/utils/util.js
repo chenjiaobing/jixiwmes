@@ -1,6 +1,8 @@
 import * as api from '@/api/api'
 import { isURL } from '@/utils/validate'
+import onlineCommons from '@jeecg/antd-online-mini'
 import { number } from 'echarts'
+import Vue from 'vue'
 import { getAction, postAction } from '@/api/manage'
 import store from '@/store'
 
@@ -12,7 +14,7 @@ export function timeFix() {
 
 export function welcome() {
   const arr = ['休息一会儿吧', '准备吃什么呢?', '要不要打一把 DOTA', '我猜你可能累了']
-  const index = Math.floor((Math.random() * arr.length))
+  let index = Math.floor((Math.random()*arr.length))
   return arr[index]
 }
 
@@ -20,7 +22,7 @@ export function welcome() {
  * 触发 window.resize
  */
 export function triggerWindowResizeEvent() {
-  const event = document.createEvent('HTMLEvents')
+  let event = document.createEvent('HTMLEvents')
   event.initEvent('resize', true, true)
   event.eventType = 'message'
   window.dispatchEvent(event)
@@ -32,17 +34,17 @@ export function triggerWindowResizeEvent() {
  * @returns {*}
  */
 export function filterObj(obj) {
-  if (!(typeof obj === 'object')) {
-    return
+  if (!(typeof obj == 'object')) {
+    return;
   }
 
-  for (const key in obj) {
-    if (obj.hasOwnProperty(key) &&
-      (obj[key] == null || obj[key] == undefined || obj[key] === '')) {
-      delete obj[key]
+  for ( let key in obj) {
+    if (obj.hasOwnProperty(key)
+      && (obj[key] == null || obj[key] == undefined || obj[key] === '')) {
+      delete obj[key];
     }
   }
-  return obj
+  return obj;
 }
 
 /**
@@ -52,109 +54,129 @@ export function filterObj(obj) {
  * @returns {*}
  */
 export function formatDate(value, fmt) {
-  const regPos = /^\d+(\.\d+)?$/
-  if (regPos.test(value)) {
-    // 如果是数字
-    const getDate = new Date(value)
-    const o = {
+  let regPos = /^\d+(\.\d+)?$/;
+  if(regPos.test(value)){
+    //如果是数字
+    let getDate = new Date(value);
+    let o = {
       'M+': getDate.getMonth() + 1,
       'd+': getDate.getDate(),
       'h+': getDate.getHours(),
       'm+': getDate.getMinutes(),
       's+': getDate.getSeconds(),
       'q+': Math.floor((getDate.getMonth() + 3) / 3),
-      S: getDate.getMilliseconds()
-    }
+      'S': getDate.getMilliseconds()
+    };
     if (/(y+)/.test(fmt)) {
       fmt = fmt.replace(RegExp.$1, (getDate.getFullYear() + '').substr(4 - RegExp.$1.length))
     }
-    for (const k in o) {
+    for (let k in o) {
       if (new RegExp('(' + k + ')').test(fmt)) {
         fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : (('00' + o[k]).substr(('' + o[k]).length)))
       }
     }
-    return fmt
-  } else {
-    // TODO
-    value = value.trim()
-    return value.substr(0, fmt.length)
+    return fmt;
+  }else{
+    //TODO
+    value = value.trim();
+    return value.substr(0,fmt.length);
   }
 }
 
 // 生成首页路由
 export function generateIndexRouter(data) {
-const indexRouter = [{
+let indexRouter = [{
           path: '/',
           name: 'dashboard',
-          // component: () => import('@/components/layouts/BasicLayout'),
+          //component: () => import('@/components/layouts/BasicLayout'),
           component: resolve => require(['@/components/layouts/TabLayout'], resolve),
           meta: { title: '首页' },
           redirect: '/dashboard/analysis',
           children: [
             ...generateChildRouters(data)
           ]
-        }, {
-          path: '*', redirect: '/404', hidden: true
+        },{
+          "path": "*", "redirect": "/404", "hidden": true
         }]
-  return indexRouter
+  return indexRouter;
 }
 
 // 生成嵌套路由（子路由）
 
-function generateChildRouters (data) {
-  const routers = []
-  for (const item of data) {
-    let component = ''
-    if (item.component.indexOf('layouts') >= 0) {
-       component = 'components/' + item.component
-    } else {
-       component = 'views/' + item.component
+function  generateChildRouters (data) {
+  const routers = [];
+  for (let item of data) {
+    let component = "";
+    if(item.component.indexOf("layouts")>=0){
+       component = "components/"+item.component;
+    }else{
+       component = "views/"+item.component;
     }
 
     // eslint-disable-next-line
     let URL = (item.meta.url|| '').replace(/{{([^}}]+)?}}/g, (s1, s2) => eval(s2)) // URL支持{{ window.xxx }}占位符变量
     if (isURL(URL)) {
-      item.meta.url = URL
+      item.meta.url = URL;
     }
 
     let componentPath
-    componentPath = resolve => require(['@/' + component + '.vue'], resolve)
+    if(item.component=="modules/online/cgform/OnlCgformHeadList"){
+      componentPath = onlineCommons.OnlCgformHeadList
+    }else if(item.component=="modules/online/cgform/OnlCgformCopyList"){
+      componentPath = onlineCommons.OnlCgformCopyList
+    }else if(item.component=="modules/online/cgform/auto/OnlCgformAutoList"){
+      componentPath = onlineCommons.OnlCgformAutoList
+    }else if(item.component=="modules/online/cgform/auto/OnlCgformTreeList"){
+      componentPath = onlineCommons.OnlCgformTreeList
+    }else if(item.component=="modules/online/cgform/auto/erp/OnlCgformErpList"){
+      componentPath = onlineCommons.OnlCgformErpList
+    }else if(item.component=="modules/online/cgform/auto/tab/OnlCgformTabList"){
+      componentPath = onlineCommons.OnlCgformTabList
+    }else if(item.component=="modules/online/cgform/auto/innerTable/OnlCgformInnerTableList"){
+      componentPath = onlineCommons.OnlCgformInnerTableList
+    }else if(item.component=="modules/online/cgreport/OnlCgreportHeadList"){
+      componentPath = onlineCommons.OnlCgreportHeadList
+    }else if(item.component=="modules/online/cgreport/auto/OnlCgreportAutoList"){
+      componentPath = onlineCommons.OnlCgreportAutoList
+    }else{
+      componentPath = resolve => require(['@/' + component+'.vue'], resolve)
+    }
 
-    const menu = {
+    let menu =  {
       path: item.path,
       name: item.name,
-      redirect: item.redirect,
+      redirect:item.redirect,
       component: componentPath,
-      // component: resolve => require(['@/' + component+'.vue'], resolve),
-      hidden: item.hidden,
+      //component: resolve => require(['@/' + component+'.vue'], resolve),
+      hidden:item.hidden,
       meta: {
-        title: item.meta.title,
+        title:item.meta.title ,
         icon: item.meta.icon,
-        url: item.meta.url,
-        permissionList: item.meta.permissionList,
-        keepAlive: item.meta.keepAlive,
-        /* update_begin author:wuxianquan date:20190908 for:赋值 */
-        internalOrExternal: item.meta.internalOrExternal,
-        /* update_end author:wuxianquan date:20190908 for:赋值 */
-        componentName: item.meta.componentName
+        url:item.meta.url ,
+        permissionList:item.meta.permissionList,
+        keepAlive:item.meta.keepAlive,
+        /*update_begin author:wuxianquan date:20190908 for:赋值 */
+        internalOrExternal:item.meta.internalOrExternal,
+        /*update_end author:wuxianquan date:20190908 for:赋值 */
+        componentName:item.meta.componentName
       }
     }
-    if (item.alwaysShow) {
-      menu.alwaysShow = true
-      menu.redirect = menu.path
+    if(item.alwaysShow){
+      menu.alwaysShow = true;
+      menu.redirect = menu.path;
     }
     if (item.children && item.children.length > 0) {
-      menu.children = [...generateChildRouters(item.children)]
+      menu.children = [...generateChildRouters( item.children)];
     }
-    // --update-begin----author:scott---date:20190320------for:根据后台菜单配置，判断是否路由菜单字段，动态选择是否生成路由（为了支持参数URL菜单）------
-    // 判断是否生成路由
-    if (item.route && item.route === '0') {
-      // console.log(' 不生成路由 item.route：  '+item.route);
-      // console.log(' 不生成路由 item.path：  '+item.path);
-    } else {
-      routers.push(menu)
+    //--update-begin----author:scott---date:20190320------for:根据后台菜单配置，判断是否路由菜单字段，动态选择是否生成路由（为了支持参数URL菜单）------
+    //判断是否生成路由
+    if(item.route && item.route === '0'){
+      //console.log(' 不生成路由 item.route：  '+item.route);
+      //console.log(' 不生成路由 item.path：  '+item.path);
+    }else{
+      routers.push(menu);
     }
-    // --update-end----author:scott---date:20190320------for:根据后台菜单配置，判断是否路由菜单字段，动态选择是否生成路由（为了支持参数URL菜单）------
+    //--update-end----author:scott---date:20190320------for:根据后台菜单配置，判断是否路由菜单字段，动态选择是否生成路由（为了支持参数URL菜单）------
   }
   return routers
 }
@@ -184,12 +206,12 @@ export function randomNumber() {
     return Math.floor(Math.random() * (max - min + 1) + min)
   }
   if (arguments.length === 1) {
-    const [length] = arguments
+    let [length] = arguments
   // 生成指定长度的随机数字，首位一定不是 0
-    const nums = [...Array(length).keys()].map((i) => (i > 0 ? random(0, 9) : random(1, 9)))
+    let nums = [...Array(length).keys()].map((i) => (i > 0 ? random(0, 9) : random(1, 9)))
     return parseInt(nums.join(''))
   } else if (arguments.length >= 2) {
-    const [min, max] = arguments
+    let [min, max] = arguments
     return random(min, max)
   } else {
     return Number.NaN
@@ -207,7 +229,7 @@ export function randomString(length, chats) {
   if (!chats) chats = '0123456789qwertyuioplkjhgfdsazxcvbnm'
   let str = ''
   for (let i = 0; i < length; i++) {
-    const num = randomNumber(0, chats.length - 1)
+    let num = randomNumber(0, chats.length - 1)
     str += chats[num]
   }
   return str
@@ -218,7 +240,7 @@ export function randomString(length, chats) {
  * @return string 生成的uuid
  */
 export function randomUUID() {
-  const chats = '0123456789abcdef'
+  let chats = '0123456789abcdef'
   return randomString(32, chats)
 }
 
@@ -227,10 +249,10 @@ export function randomUUID() {
  * @param string
  * @returns {*}
  */
-export function underLine2CamelCase(string) {
-  return string.replace(/_([a-z])/g, function(all, letter) {
-    return letter.toUpperCase()
-  })
+export function underLine2CamelCase(string){
+  return string.replace( /_([a-z])/g, function( all, letter ) {
+    return letter.toUpperCase();
+  });
 }
 
 /**
@@ -238,11 +260,11 @@ export function underLine2CamelCase(string) {
  * @param bpmStatus
  * @returns {*}
  */
-export function showDealBtn(bpmStatus) {
-  if (bpmStatus != '1' && bpmStatus != '3' && bpmStatus != '4') {
-    return true
+export function showDealBtn(bpmStatus){
+  if(bpmStatus!="1"&&bpmStatus!="3"&&bpmStatus!="4"){
+    return true;
   }
-  return false
+  return false;
 }
 
 /**
@@ -251,18 +273,19 @@ export function showDealBtn(bpmStatus) {
  * @param id style标签的id，可以用来清除旧样式
  */
 export function cssExpand(css, id) {
-  const style = document.createElement('style')
-  style.type = 'text/css'
+  let style = document.createElement('style')
+  style.type = "text/css"
   style.innerHTML = `@charset "UTF-8"; ${css}`
   // 清除旧样式
   if (id) {
-    const $style = document.getElementById(id)
+    let $style = document.getElementById(id)
     if ($style != null) $style.outerHTML = ''
     style.id = id
   }
   // 应用新样式
   document.head.appendChild(style)
 }
+
 
 /** 用于js增强事件，运行JS代码，可以传参 */
 // options 所需参数：
@@ -272,16 +295,17 @@ export function cssExpand(css, id) {
 //    jsCode         String          待执行的js代码
 //    errorMessage   String          执行出错后的提示（控制台）
 export function jsExpand(options = {}) {
+
   // 绑定到window上的keyName
-  const windowKeyName = 'J_CLICK_EVENT_OPTIONS'
-  if (typeof window[windowKeyName] !== 'object') {
+  let windowKeyName = 'J_CLICK_EVENT_OPTIONS'
+  if (typeof window[windowKeyName] != 'object') {
     window[windowKeyName] = {}
   }
 
   // 随机生成JS增强的执行id，防止冲突
-  const id = randomString(16, 'qwertyuioplkjhgfdsazxcvbnm'.toUpperCase())
+  let id = randomString(16, 'qwertyuioplkjhgfdsazxcvbnm'.toUpperCase())
   // 封装按钮点击事件
-  const code = `
+  let code = `
     (function (o_${id}) {
       try {
         (function (globalEvent, vm) {
@@ -317,6 +341,7 @@ export function jsExpand(options = {}) {
   document.body.appendChild(script)
 }
 
+
 /**
  * 重复值验证工具方法
  *
@@ -331,9 +356,9 @@ export function jsExpand(options = {}) {
  */
 export function validateDuplicateValue(tableName, fieldName, fieldVal, dataId, callback) {
   if (fieldVal) {
-    const params = { tableName, fieldName, fieldVal, dataId }
+    let params = { tableName, fieldName, fieldVal, dataId }
     api.duplicateCheck(params).then(res => {
-      res.success ? callback() : callback(res.message)
+      res['success'] ? callback() : callback(res['message'])
     }).catch(err => {
       callback(err.message || err)
     })
@@ -356,7 +381,7 @@ export function validateCheckRule(ruleCode, value, callback) {
   if (ruleCode && value) {
     value = encodeURIComponent(value)
     api.checkRuleByCode({ ruleCode, value }).then(res => {
-      res.success ? callback() : callback(res.message)
+      res['success'] ? callback() : callback(res['message'])
     }).catch(err => {
       callback(err.message || err)
     })
@@ -373,7 +398,7 @@ export function validateCheckRule(ruleCode, value, callback) {
  * @returns {boolean} 成功 push 返回 true，不处理返回 false
  */
 export function pushIfNotExist(array, value, key) {
-  for (const item of array) {
+  for (let item of array) {
     if (key && (item[key] === value[key])) {
       return false
     } else if (item === value) {
@@ -434,7 +459,7 @@ export function alwaysResolve(promise) {
 export function simpleDebounce(fn, delay = 100) {
   let timer = null
   return function () {
-    const args = arguments
+    let args = arguments
     if (timer) {
       clearTimeout(timer)
     }
@@ -452,7 +477,7 @@ export function simpleDebounce(fn, delay = 100) {
  * @returns {String} 替换后的字符串
  */
 export function replaceAll(text, checker, replacer) {
-  const lastText = text
+  let lastText = text
   text = text.replace(checker, replacer)
   if (lastText !== text) {
     return replaceAll(text, checker, replacer)
@@ -465,8 +490,8 @@ export function replaceAll(text, checker, replacer) {
  * 目前使用的地方：JEditableTable Span模式
  */
 export function getEventPath(event) {
-  const target = event.target
-  const path = (event.composedPath && event.composedPath()) || event.path
+  let target = event.target
+  let path = (event.composedPath && event.composedPath()) || event.path
 
   if (path != null) {
     return (path.indexOf(window) < 0) ? path.concat(window) : path
@@ -476,7 +501,7 @@ export function getEventPath(event) {
     return [window]
   }
 
-  const getParents = (node, memo) => {
+  let getParents = (node, memo) => {
     memo = memo || []
     const parentNode = node.parentNode
 
@@ -496,12 +521,12 @@ export function getEventPath(event) {
  * @returns {Vue | null|null|Vue}
  */
 export function getVmParentByName(vm, name) {
-  const parent = vm.$parent
+  let parent = vm.$parent
   if (parent && parent.$options) {
     if (parent.$options.name === name) {
       return parent
     } else {
-      const res = getVmParentByName(parent, name)
+      let res = getVmParentByName(parent, name)
       if (res) {
         return res
       }
@@ -527,9 +552,10 @@ export function neverNull(value, def) {
  * @param Nval 被替换的部分字符
  * @param Xval 新字符
  */
-export function replaceSqlKey(rep, Nval, Xval) {
+export function replaceSqlKey(rep, Nval,Xval) {
   return rep.replace(Nval, Xval)
 }
+
 
 /**
  * 根据具体字符截取字符串
@@ -538,10 +564,10 @@ export function replaceSqlKey(rep, Nval, Xval) {
  * @param Sval 开始字符
  * @param Eval 结束字符
  */
- export function squareSqlKey(value, Sval, Eval) {
-  const startIndex = value.indexOf(Sval) + 1
-  const endIndex = value.indexOf(Eval)
-  return value.substring(startIndex, endIndex)
+ export function squareSqlKey(value, Sval,Eval) {
+  let startIndex = value.indexOf(Sval) + 1
+  let endIndex = value.indexOf(Eval)
+  return value.substring(startIndex,endIndex)
 }
 
 /**
@@ -551,11 +577,13 @@ export function replaceSqlKey(rep, Nval, Xval) {
  * @param Sval 开始字符
  * @param Eval 结束字符
  */
- export function squareSqlKey1(value, Sval, Eval) {
-  const startIndex = value.indexOf(Sval)
-  const endIndex = value.indexOf(Eval)
-  return value.substring(startIndex, endIndex)
+ export function squareSqlKey1(value, Sval,Eval) {
+  let startIndex = value.indexOf(Sval)
+  let endIndex = value.indexOf(Eval)
+  return value.substring(startIndex,endIndex)
 }
+
+
 
 /**
  * 单位换算
@@ -566,13 +594,16 @@ export function replaceSqlKey(rep, Nval, Xval) {
  */
  export function changeUnit (value, Sunit, Eunit) {
   let num = 1
-  const dictItem = store.state.app.unitItem || []
-  dictItem.map((item, index) => {
-    const unitArr = item.text.split('-')
-    if (unitArr[0] == Sunit && unitArr[1] == Eunit) {
+  let dictItem  = store.state.app.unitItem || []
+  dictItem.map((item,index)=>{
+    let unitArr = item.text.split('-')
+    if(unitArr[0] == Sunit && unitArr[1] == Eunit){
       num = item.value
     }
   })
   value = (Number(value) || 0) * Number(num)
   return value.toFixed(2)
 }
+
+
+

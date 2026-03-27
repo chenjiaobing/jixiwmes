@@ -6,7 +6,7 @@
     placement="right"
     :closable="true"
     @close="close"
-    :open="visible"
+    :visible="visible"
     style="overflow: auto;padding-bottom: 53px;"
   >
     <a-form>
@@ -33,20 +33,20 @@
     <div class="drawer-bootom-button">
       <a-dropdown style="float: left" :trigger="['click']" placement="topCenter">
         <a-menu slot="overlay">
-          <a-menu-item key="1" @click="switchCheckStrictly(1)">{{ $t('父子关联') }}</a-menu-item>
-          <a-menu-item key="2" @click="switchCheckStrictly(2)">{{ $t('取消关联') }}</a-menu-item>
-          <a-menu-item key="3" @click="checkALL">{{ $t('全部勾选') }}</a-menu-item>
-          <a-menu-item key="4" @click="cancelCheckALL">{{ $t('取消全选') }}</a-menu-item>
-          <a-menu-item key="5" @click="expandAll">{{ $t('展开所有') }}</a-menu-item>
-          <a-menu-item key="6" @click="closeAll">{{ $t('合并所有') }}</a-menu-item>
+          <a-menu-item key="1" @click="switchCheckStrictly(1)">{{$t('父子关联')}}</a-menu-item>
+          <a-menu-item key="2" @click="switchCheckStrictly(2)">{{$t('取消关联')}}</a-menu-item>
+          <a-menu-item key="3" @click="checkALL">{{$t('全部勾选')}}</a-menu-item>
+          <a-menu-item key="4" @click="cancelCheckALL">{{$t('取消全选')}}</a-menu-item>
+          <a-menu-item key="5" @click="expandAll">{{$t('展开所有')}}</a-menu-item>
+          <a-menu-item key="6" @click="closeAll">{{$t('合并所有')}}</a-menu-item>
         </a-menu>
         <a-button>
-          {{ $t('树操作') }}
+          {{$t('树操作')}}
           <a-icon type="up" />
         </a-button>
       </a-dropdown>
       <a-popconfirm title="确定放弃编辑？" @confirm="close" okText="确定" cancelText="取消">
-        <a-button style="margin-right: .8rem">{{ $t('取消') }}</a-button>
+        <a-button style="margin-right: .8rem">{{$t('取消')}}</a-button>
       </a-popconfirm>
       <a-button
         @click="handleSubmit(false)"
@@ -54,8 +54,8 @@
         :loading="loading"
         ghost
         style="margin-right: 0.8rem"
-      >{{ $t('仅保存') }}</a-button>
-      <a-button @click="handleSubmit(true)" type="primary" :loading="loading">{{ $t('保存并关闭') }}</a-button>
+      >{{$t('仅保存')}}</a-button>
+      <a-button @click="handleSubmit(true)" type="primary" :loading="loading">{{$t('保存并关闭')}}</a-button>
     </div>
 
     <role-datarule-modal ref="datarule"></role-datarule-modal>
@@ -129,7 +129,7 @@ export default {
       this.checkedKeys = this.allTreeKeys
     },
     cancelCheckALL() {
-      // this.checkedKeys = this.defaultCheckedKeys
+      //this.checkedKeys = this.defaultCheckedKeys
       this.checkedKeys = []
     },
     switchCheckStrictly(v) {
@@ -143,8 +143,8 @@ export default {
       this.close()
     },
     handleSubmit(exit) {
-      const that = this
-      const params = {
+      let that = this
+      let params = {
         roleId: that.roleId,
         permissionIds: that.checkedKeys.join(','),
         lastpermissionIds: that.defaultCheckedKeys.join(',')
@@ -190,7 +190,7 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .drawer-bootom-button {
   position: absolute;
   bottom: 0;

@@ -286,7 +286,7 @@
 		  scrollLower() {
 		  	if (this.params.pageNo >= this.allNum) {
 		  		this.status = "noMore"
-		  		return
+
 		  	} else {
 		  		this.status = "loading"
 		  	}

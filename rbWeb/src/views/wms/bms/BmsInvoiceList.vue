@@ -22,10 +22,7 @@
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
+              <a-button type="primary" @click="searchReset" icon="reload"
                 style="margin-left: 8px">{{ $t('重置') }}</a-button>
               <!-- <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
@@ -46,9 +43,7 @@
         <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>-->
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -69,31 +64,17 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未付款">
         <a-tab-pane :tab="$t('未付款') + '(' + total1 + ')'" key="未付款">
-          <e-table
-            headingCode="BmsInvoiceList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @change="handleTableChange">
+          <e-table headingCode="BmsInvoiceList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @change="handleTableChange">
 
             <template slot="htmlSlot" slot-scope="text">
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-              <img
-                v-else
-                :src="getImgView(text)"
-                height="25px"
-                alt
+              <img v-else :src="getImgView(text)" height="25px" alt
                 style="max-width:80px;font-size: 12px;font-style: italic;" />
             </template>
             <template slot="fileSlot" slot-scope="text">
@@ -128,42 +109,22 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已付款') + '(' + total2 + ')'" key="已付款">
-          <e-table
-            headingCode="BmsInvoiceList"
-            ref="table"
-            size="middle"
-            bordered
-            rowKey="id"
-            class="j-table-force-nowrap"
-            :loading="loading"
-            :columns="columns"
-            :dataSource="dataSource"
-            :pagination="ipagination"
-            :expandedRowKeys="expandedRowKeys"
-            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }"
-            @change="handleTableChange">
+          <e-table headingCode="BmsInvoiceList" ref="table" size="middle" bordered rowKey="id"
+            class="j-table-force-nowrap" :loading="loading" :columns="columns" :dataSource="dataSource"
+            :pagination="ipagination" :expandedRowKeys="expandedRowKeys"
+            :rowSelection="{ selectedRowKeys, onChange: onSelectChange }" @change="handleTableChange">
 
             <template slot="htmlSlot" slot-scope="text">
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-              <img
-                v-else
-                :src="getImgView(text)"
-                height="25px"
-                alt=""
+              <img v-else :src="getImgView(text)" height="25px" alt=""
                 style="max-width:80px;font-size: 12px;font-style: italic;" />
             </template>
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                :ghost="true"
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
                 下载
               </a-button>
             </template>
@@ -218,92 +179,92 @@ export default {
         {
           title: this.$t('操作'),
           dataIndex: 'action',
-          align: 'center',
+          align: "center",
           fixed: 'left',
 
           scopedSlots: { customRender: 'action' }
         },
         {
           title: this.$t('计费对象类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'costObjType'
         },
         {
           title: this.$t('计费对象编号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'costObjNo'
         },
         {
           title: this.$t('计费对象名称'),
-          align: 'center',
+          align: "center",
           dataIndex: 'costObjName'
         },
         {
           title: this.$t('开票编号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'invoiceNo'
         },
         {
           title: this.$t('开票类型'),
-          align: 'center',
+          align: "center",
           dataIndex: 'invoiceType'
         },
         {
           title: this.$t('发票号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'invoiceDocNo'
         },
         {
           title: this.$t('开票金额'),
-          align: 'center',
+          align: "center",
           dataIndex: 'invoiceSum'
         },
         {
           title: this.$t('税额'),
-          align: 'center',
+          align: "center",
           dataIndex: 'invoiceSe'
         },
         {
           title: this.$t('税率'),
-          align: 'center',
+          align: "center",
           dataIndex: 'costSl'
         },
         {
           title: this.$t('账单编号'),
-          align: 'center',
+          align: "center",
           dataIndex: 'billNo'
         },
         {
           title: this.$t('状态'),
-          align: 'center',
+          align: "center",
           dataIndex: 'status'
         },
         {
           title: this.$t('备注'),
-          align: 'center',
+          align: "center",
           dataIndex: 'remark'
-        }
+        },
       ],
       url: {
-        list: '/bms/bmsInvoice/list',
-        delete: '/bms/bmsInvoice/delete',
-        deleteBatch: '/bms/bmsInvoice/deleteBatch',
-        exportXlsUrl: '/bms/bmsInvoice/exportXls',
-        importExcelUrl: 'bms/bmsInvoice/importExcel'
+        list: "/bms/bmsInvoice/list",
+        delete: "/bms/bmsInvoice/delete",
+        deleteBatch: "/bms/bmsInvoice/deleteBatch",
+        exportXlsUrl: "/bms/bmsInvoice/exportXls",
+        importExcelUrl: "bms/bmsInvoice/importExcel",
 
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     this.loadData()
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+    },
   },
   methods: {
     tabChange(active) {
@@ -312,40 +273,40 @@ export default {
     },
     loadData(arg) {
       if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
+      var params = this.getQueryParams();//查询条件
       params.status = this.imStatus
-      this.loading = true
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records || res.result;
           if (this.imStatus == '未付款') {
-            this.total1 = res.result.total
+            this.total1 = res.result.total;
           } else if (this.imStatus == '已付款') {
-            this.total2 = res.result.total
+            this.total2 = res.result.total;
           }
           if (res.result.total) {
-            this.ipagination.total = res.result.total
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
     initDictConfig() {
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = [];
       fieldList.push({ type: 'string', value: 'costObjType', text: '计费对象类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'costObjNo', text: '计费对象编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'costObjName', text: '计费对象名称', dictCode: '' })

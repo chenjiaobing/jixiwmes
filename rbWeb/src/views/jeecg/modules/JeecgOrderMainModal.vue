@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel">
@@ -149,122 +149,121 @@
 </template>
 
 <script>
-  import { httpAction, getAction } from '@/api/manage'
+  import { httpAction,getAction } from '@/api/manage'
   import JDate from '@/components/jeecg/JDate'
   import pick from 'lodash.pick'
-  import moment from 'moment'
+  import moment from "moment"
 
   export default {
-    name: 'JeecgOrderMainModal',
+    name: "JeecgOrderMainModal",
     components: {
       JDate
     },
     data () {
       return {
-        title: '操作',
+        title:"操作",
         visible: false,
-        orderMainModel: {
-jeecgOrderCustomerList: [{}],
-                           jeecgOrderTicketList: [{}]
-},
+        orderMainModel: {jeecgOrderCustomerList: [{}],
+                           jeecgOrderTicketList: [{}]},
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 5 }
+          sm: { span: 5 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
 
         confirmLoading: false,
         form: this.$form.createForm(this),
-        validatorRules: {
+        validatorRules:{
         },
         url: {
-          add: '/test/baseOrderMain/add',
-          edit: '/test/baseOrderMain/edit',
-          orderCustomerList: '/test/baseOrderMain/queryOrderCustomerListByMainId',
-          orderTicketList: '/test/baseOrderMain/queryOrderTicketListByMainId'
-        }
+          add: "/test/baseOrderMain/add",
+          edit: "/test/baseOrderMain/edit",
+          orderCustomerList: "/test/baseOrderMain/queryOrderCustomerListByMainId",
+          orderTicketList: "/test/baseOrderMain/queryOrderTicketListByMainId",
+        },
       }
     },
     created () {
     },
     methods: {
       add () {
-        this.edit({})
+        this.edit({});
       },
       edit (record) {
-        this.form.resetFields()
-        this.orderMainModel = Object.assign({}, record)
-        this.orderMainModel.jeecgOrderCustomerList = [{}]
-        this.orderMainModel.jeecgOrderTicketList = [{}]
-        // --------------------------------------------------------
-        // 初始化明细表数据
+        this.form.resetFields();
+        this.orderMainModel = Object.assign({}, record);
+        this.orderMainModel.jeecgOrderCustomerList = [{}];
+        this.orderMainModel.jeecgOrderTicketList = [{}];
+        //--------------------------------------------------------
+        //初始化明细表数据
         console.log(this.orderMainModel.id)
-        if (this.orderMainModel.id) {
-          const params = { id: this.orderMainModel.id }
-          // 初始化订单机票列表
-          getAction(this.url.orderCustomerList, params).then((res) => {
-            if (res.success) {
-              this.orderMainModel.jeecgOrderCustomerList = res.result
+        if(this.orderMainModel.id){
+          let params = {id:this.orderMainModel.id}
+          //初始化订单机票列表
+          getAction(this.url.orderCustomerList,params).then((res)=>{
+            if(res.success){
+              this.orderMainModel.jeecgOrderCustomerList = res.result;
               this.$forceUpdate()
             }
           })
-          // 初始化订单客户列表
-          getAction(this.url.orderTicketList, params).then((res) => {
-            if (res.success) {
-              this.orderMainModel.jeecgOrderTicketList = res.result
+          //初始化订单客户列表
+          getAction(this.url.orderTicketList,params).then((res)=>{
+            if(res.success){
+              this.orderMainModel.jeecgOrderTicketList = res.result;
               this.$forceUpdate()
             }
           })
         }
-        // --------------------------------------------------------
-        this.visible = true
+        //--------------------------------------------------------
+        this.visible = true;
         this.$nextTick(() => {
-          this.form.setFieldsValue(pick(this.orderMainModel, 'orderCode', 'ctype', 'orderMoney', 'content'))
-          this.form.setFieldsValue({ orderDate: this.orderMainModel.orderDate ? moment(this.orderMainModel.orderDate) : null }) // 时间格式化
-        })
+          this.form.setFieldsValue(pick(this.orderMainModel,'orderCode','ctype','orderMoney','content'))
+          this.form.setFieldsValue({orderDate:this.orderMainModel.orderDate?moment(this.orderMainModel.orderDate):null}) //时间格式化
+        });
       },
       close () {
-        this.$emit('close')
-        this.visible = false
+        this.$emit('close');
+        this.visible = false;
       },
       handleOk () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.form.validateFields((err, values) => {
           if (!err) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.orderMainModel.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.orderMainModel.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            const orderMainData = Object.assign(this.orderMainModel, values)
-            // 时间格式化
-            orderMainData.orderDate = orderMainData.orderDate ? orderMainData.orderDate.format('YYYY-MM-DD HH:mm:ss') : null
-            const formData = {
+            let orderMainData = Object.assign(this.orderMainModel, values);
+            //时间格式化
+            orderMainData.orderDate = orderMainData.orderDate?orderMainData.orderDate.format('YYYY-MM-DD HH:mm:ss'):null;
+            let formData = {
               ...orderMainData,
               jeecgOrderCustomerList: orderMainData.jeecgOrderCustomerList,
               jeecgOrderTicketList: orderMainData.jeecgOrderTicketList
             }
             console.log(formData)
-            httpAction(httpurl, formData, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,formData,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
-              that.close()
+              that.confirmLoading = false;
+              that.close();
             })
+
           }
         })
       },
@@ -272,30 +271,31 @@ jeecgOrderCustomerList: [{}],
         this.close()
       },
       addRowCustom () {
-        this.orderMainModel.jeecgOrderCustomerList.push({})
-        this.$forceUpdate()
+        this.orderMainModel.jeecgOrderCustomerList.push({});
+        this.$forceUpdate();
       },
       delRowCustom (index) {
         console.log(index)
-        const all = this.form.getFieldsValue()
-        all.jeecgOrderCustomerList.splice(index, 1)
+        let all = this.form.getFieldsValue()
+        all['jeecgOrderCustomerList'].splice(index,1);
         this.form.setFieldsValue(all)
-        this.orderMainModel.jeecgOrderCustomerList.splice(index, 1)
-        this.$forceUpdate()
+        this.orderMainModel.jeecgOrderCustomerList.splice(index,1);
+        this.$forceUpdate();
       },
       addRowTicket () {
-        this.orderMainModel.jeecgOrderTicketList.push({})
+        this.orderMainModel.jeecgOrderTicketList.push({});
         console.log(this.orderMainModel.jeecgOrderTicketList)
-        this.$forceUpdate()
+        this.$forceUpdate();
       },
       delRowTicket (index) {
         console.log(index)
-        const all = this.form.getFieldsValue()
-        all.jeecgOrderTicketList.splice(index, 1)
+        let all = this.form.getFieldsValue()
+        all['jeecgOrderTicketList'].splice(index,1);
         this.form.setFieldsValue(all)
-        this.orderMainModel.jeecgOrderTicketList.splice(index, 1)
-        this.$forceUpdate()
-      }
+        this.orderMainModel.jeecgOrderTicketList.splice(index,1);
+        this.$forceUpdate();
+      },
+
 
     }
   }

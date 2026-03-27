@@ -1,5 +1,5 @@
 <template>
-  <j-modal :title="$t('打印')" width="500px" :open="visible" :footer="null" @cancel="conceal">
+  <j-modal :title="$t('打印')" width="500px" :visible="visible" :footer="null" @cancel="conceal">
     <div class="But" v-if="typew">
       <span>份额：</span>
       <a-input v-model="bqNum" class="input" />
@@ -21,36 +21,36 @@
               <td></td>
             </tr>
             <tr class="fs13">
-              <td colspan="3">物料号:{{ item.query02 }}</td>
-              <td colspan="2">操作人:{{ item.query11 }}</td>
+              <td colspan="3">物料号:{{item.query02}}</td>
+              <td colspan="2">操作人:{{item.query11}}</td>
             </tr>
             <tr class="fs13">
-              <td colspan="5">{{ item.query03 }}</td>
+              <td colspan="5">{{item.query03}}</td>
             </tr>
             <tr class="fs13">
-              <td colspan="5">配置:{{ item.query12 }}</td>
+              <td colspan="5">配置:{{item.query12}}</td>
             </tr>
             <tr class="fs13">
-              <td colspan="3">规格:{{ item.query06 }}</td>
+              <td colspan="3">规格:{{item.query06}}</td>
               <td rowspan="4" style="text-align:center;padding:5px" colspan="2">
                 <vue-qr :text="item.query01" :margin="5" colorDark="#000" colorLight="#fff" :size="100"></vue-qr>
                 <!-- {{item.goodsId}} -->
               </td>
             </tr>
             <tr class="fs13">
-              <td colspan="3">供应商:{{ item.query05 }}</td>
+              <td colspan="3">供应商:{{item.query05}}</td>
             </tr>
             <tr class="fs13">
-              <td colspan="3">箱号:{{ item.query01 }}</td>
+              <td colspan="3">箱号:{{item.query01}}</td>
             </tr>
             <tr class="fs13">
-              <td colspan="3">数量:{{ item.query06 }}</td>
+              <td colspan="3">数量:{{item.query06}}</td>
             </tr>
             <tr class="fs13">
-              <td colspan="5">集配地址:{{ item.query09 }}</td>
+              <td colspan="5">集配地址:{{item.query09}}</td>
             </tr>
             <tr class="fs13">
-              <td colspan="5">线边储位:{{ item.query10 }}</td>
+              <td colspan="5">线边储位:{{item.query10}}</td>
             </tr>
           </table>
         </div>
@@ -70,9 +70,9 @@ export default {
   components: {
     vueQr
   },
-  props: {
-    typew: {
-      default: true
+  props:{
+    typew:{
+      default:true
     }
   },
   data() {
@@ -93,7 +93,7 @@ export default {
   computed: {
     setSize() {
       return (text, type) => {
-        const strLen = text.length
+        let strLen = text.length
         return '54px'
       }
     }
@@ -106,7 +106,7 @@ export default {
         return arr.filter(item => !res.has(item[uniId]) && res.set(item[uniId], 1))
       }
       arr1 = uniqueFunc(arr1, 'id')
-      const list = []
+      let list = []
       arr1.map((item, index) => {
         for (let i = 0; i < n; i++) {
           list.push(item)
@@ -133,24 +133,26 @@ export default {
       this.bqNum = 1
     },
     getdata(data) {
-      const url = '/base/print/getPrintData'
+      let url = '/base/print/getPrintData'
       getAction(url, {
         printType: 'PRINTPC',
         dataId: data.param.id,
-        type: data.param.type
+        type: data.param.type,
       }).then(res => {
         this.Mark(data, res.result)
       })
     },
     // 箱唛/入库
     Mark(data, arr) {
-      const arr1 = []
+      let arr1 = []
 
         arr.map((v, i) => {
+
             arr1.push({
               ...v,
               zhujima: v.ftpsbaseproperty
             })
+
         })
       this.data = arr1
     },
@@ -167,7 +169,7 @@ export default {
     },
     // 出库
     outLabel(data, arr) {
-      const arr4 = []
+      let arr4 = []
       data.list.map((item, index) => {
         arr.map((v, i) => {
           if (v.boxNo == item.stackNo || v.id == item.id) {
@@ -185,13 +187,13 @@ export default {
     },
     dateData(arr) {
       arr.sort(function(s, t) {
-        let a = 'A00001'
-        let b = 'A00001'
-        if (s.data02) {
-          a = s.data02.toLowerCase()
+        var a = 'A00001'
+        var b = 'A00001'
+        if (s['data02']) {
+          a = s['data02'].toLowerCase()
         }
-        if (t.data02) {
-          b = t.data02.toLowerCase()
+        if (t['data02']) {
+          b = t['data02'].toLowerCase()
         }
         if (a.length === 2) {
           a = a.slice(0, a.length - 1) + '0' + a.slice(-1)

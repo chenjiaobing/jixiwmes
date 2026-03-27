@@ -110,12 +110,12 @@ export default {
   name: 'OmsEcommerceAccountForm',
   components: {},
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   data() {
     return {
@@ -124,20 +124,20 @@ export default {
         eBay: [
           {
             title: 'appid',
-            key: 'appid'
+            key: 'appid',
           },
           {
             title: 'devid',
-            key: 'devid'
+            key: 'devid',
           },
           {
             title: 'certid',
-            key: 'certid'
+            key: 'certid',
           },
           {
             title: 'runame',
-            key: 'runame'
-          }
+            key: 'runame',
+          },
           // {
           //   title:'environmenturl',
           //   key:'omsQuery5',
@@ -158,16 +158,16 @@ export default {
         Walmart: [
           {
             title: 'clientSecret',
-            key: 'clientSecret'
+            key: 'clientSecret',
           },
           {
             title: 'clientId',
-            key: 'clientId'
+            key: 'clientId',
           },
           {
             title: 'SellerID',
-            key: 'SellerID'
-          }
+            key: 'SellerID',
+          },
           // {
           //   title:'accountname',
           //   key:'omsQuery3',
@@ -200,36 +200,36 @@ export default {
         amazon: [
           {
             title: 'clientId',
-            key: 'clientId'
+            key: 'clientId',
           },
           {
             title: 'clientSecret',
-            key: 'clientSecret'
+            key: 'clientSecret',
           },
           {
             title: 'runame',
-            key: 'runame'
-          }
+            key: 'runame',
+          },
         ],
         Newegg: [
           {
             title: 'SecretKey',
-            key: 'omsAppkey'
+            key: 'omsAppkey',
           },
           {
             title: 'Authorization',
-            key: 'omsAppsecret'
-          }
-        ]
+            key: 'omsAppsecret',
+          },
+        ],
       },
       model: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 10 }
+        sm: { span: 10 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 14 }
+        sm: { span: 14 },
       },
       confirmLoading: false,
       validatorRules: {
@@ -250,22 +250,22 @@ export default {
         omsQuery8: [{ required: true, message: '请输入' }],
         omsQuery9: [{ required: true, message: '请输入' }],
         omsQuery10: [{ required: true, message: '请输入' }],
-        certid: [{ required: true, message: '请输入certid' }]
+        certid: [{ required: true, message: '请输入certid' }],
       },
       url: {
         add: '/jeeoms/omsEcommerceAccount/add',
         edit: '/jeeoms/omsEcommerceAccount/edit',
-        queryById: '/jeeoms/omsEcommerceAccount/queryById'
-      }
+        queryById: '/jeeoms/omsEcommerceAccount/queryById',
+      },
     }
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {
@@ -340,7 +340,7 @@ export default {
 
     reset() {
       this.ParamList = []
-    }
-  }
+    },
+  },
 }
 </script>

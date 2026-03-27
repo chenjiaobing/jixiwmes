@@ -54,7 +54,7 @@
               <a-col :xs="24" :sm="12">
                 <a-form-model-item :label="$t('计划到货时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="planTime">
                   <j-date
-                    :placeholder="$t('请选择计划到货时间')"
+                  :placeholder="$t('请选择计划到货时间')"
                     v-model="model.planTime"
                     style="width: 100%"
                     :show-time="true"
@@ -114,7 +114,7 @@
 import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
 import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
 import { validateDuplicateValue } from '@/utils/util'
-import { type } from 'jquery'
+import { type } from 'jquery';
 
 export default {
   name: 'BusiPoHForm',
@@ -124,25 +124,25 @@ export default {
     return {
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 3 }
+        sm: { span: 3 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 20 }
+        sm: { span: 20 },
       },
       param1: {
-        supply_no1: this.$store.getters.authSql.supplyAuthSql
+        supply_no1: this.$store.getters.authSql.supplyAuthSql,
       },
       param2: {
-        supply_no1: " and supply_no = '-1' "
+        supply_no1: " and supply_no = '-1' ",
       },
       model: {},
       validatorRules: {
@@ -152,7 +152,7 @@ export default {
         planTime: [{ required: true, message: '请选择计划到货时间!' }],
         poOrg: [{ required: true, message: '请选择采购组织!' }],
         poGroup: [{ required: true, message: '请选择采购组!' }],
-        poCgy: [{ required: true, message: '请选择采购员!' }]
+        poCgy: [{ required: true, message: '请选择采购员!' }],
       },
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
@@ -174,7 +174,7 @@ export default {
             width: '200px',
             placeholder: this.$t('请输入'),
             // defaultValue:"base_goods",
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('物料名称'),
@@ -183,7 +183,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('订单数量'),
@@ -191,7 +191,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('单位'),
@@ -200,7 +200,7 @@ export default {
             disabled: true,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('批次'),
@@ -208,7 +208,7 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('是否退货'),
@@ -217,7 +217,7 @@ export default {
             dictCode: 'is_select',
             width: '200px',
             placeholder: this.$t('请选择'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('状态'),
@@ -226,7 +226,7 @@ export default {
             dictCode: 'po_item_status',
             width: '200px',
             placeholder: this.$t('请选择'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('备注'),
@@ -234,54 +234,54 @@ export default {
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
-            defaultValue: ''
+            defaultValue: '',
           },
 
           {
             title: this.$t('goods_no'),
             key: 'goods_no',
-            type: 'hidden'
+            type: 'hidden',
           },
 
           {
             title: this.$t('goods_name'),
             key: 'goods_name',
-            type: 'hidden'
-          }
-        ]
+            type: 'hidden',
+          },
+        ],
       },
       url: {
         add: '/busi/busiPoH/add',
         edit: '/busi/busiPoH/edit',
         busiPoI: {
-          list: '/busi/busiPoH/queryBusiPoIByMainId'
-        }
-      }
+          list: '/busi/busiPoH/queryBusiPoIByMainId',
+        },
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
+      required: false,
     },
     status: {
       type: Number,
       default: 0,
-      required: false
+      required: false,
     },
-    // wjy 2024-5-13  将采购订单新增中某些不是必填项的先隐藏起来
-    activeAdd: {
-      type: Boolean,
-      default: true,
+    //wjy 2024-5-13  将采购订单新增中某些不是必填项的先隐藏起来
+    activeAdd:{
+      type:Boolean,
+      default:true,
       required: false
     }
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {},
   methods: {
@@ -289,7 +289,7 @@ export default {
       this.busiPoITable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -298,13 +298,13 @@ export default {
       // 加载子表数据
       if (this.model.id) {
         this.param2 = {
-          supply_no1: " and supply_no = '" + this.model.supplyNo + "' "
+          supply_no1: " and supply_no = '" + this.model.supplyNo + "' ",
         }
-        const params = { id: this.model.poNo }
+        let params = { id: this.model.poNo }
         this.requestSubTableData(this.url.busiPoI.list, params, this.busiPoITable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -323,11 +323,11 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
 
       return {
         ...main, // 展开
-        busiPoIList: allValues.tablesValue[1].values
+        busiPoIList: allValues.tablesValue[1].values,
       }
     },
     validateError(msg) {
@@ -344,17 +344,17 @@ export default {
       }
       this.model = Object.assign(this.model, row)
     },
-    whNoChange(val) {
+    whNoChange(val){
       this.param2 = {
-        supply_no1: " and bgs.wh_no = '" + val + "' " + " and supply_no = '" + this.model.supplyNo + "' "
+        supply_no1: " and bgs.wh_no = '" + val + "' " + " and supply_no = '" + this.model.supplyNo + "' ",
       }
     },
     goodsNoChange(suplyCode) {
       this.param2 = {
-        supply_no1: " and bgs.wh_no = '" + this.model.whNo + "' " + " and supply_no = '" + suplyCode + "' "
+        supply_no1: " and bgs.wh_no = '" + this.model.whNo + "' " + " and supply_no = '" + suplyCode + "' ",
       }
-    }
-  }
+    },
+  },
 }
 </script>
 

@@ -98,23 +98,23 @@ export default {
   name: 'BusiVehiclContaForm',
   components: {},
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   data() {
     return {
       model: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
       validatorRules: {
@@ -122,26 +122,26 @@ export default {
           { required: true, message: '请输入异常编号!' },
           {
             validator: (rule, value, callback) =>
-              validateDuplicateValue('base_unnormal', 'unnormal_no', value, this.model.id, callback)
-          }
+              validateDuplicateValue('base_unnormal', 'unnormal_no', value, this.model.id, callback),
+          },
         ],
         unnormalName: [{ required: true, message: '请输入异常名称!' }],
-        taskType: [{ required: true, message: '请输入任务类型不能为空!' }]
+        taskType: [{ required: true, message: '请输入任务类型不能为空!' }],
       },
       url: {
         add: '/components/base-container-record/save',
         edit: '/components/base-container-record/updateById',
-        queryById: '/components/base-container-record/selectById'
-      }
+        queryById: '/components/base-container-record/selectById',
+      },
     }
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {
@@ -189,7 +189,7 @@ export default {
         this.goodsNoChange(row.storeType)
       }
       this.model = Object.assign(this.model, row)
-    }
-  }
+    },
+  },
 }
 </script>

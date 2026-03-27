@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class: { 'jee-hidden': disableSubmit } }"
@@ -12,10 +12,10 @@
   >
     <div class="print" ref="print" v-if="visible" id="printContent">
       <h2>销售出库单</h2>
-      <div class="headerContent">
+      <div class='headerContent'>
         <div>
         </div>
-        <div class="Content2">
+        <div class='Content2'>
           <div>表单号:FM-L040 A1</div>
         </div>
       </div>
@@ -101,7 +101,7 @@
 import moment from 'moment'
 // import BusiPandianCmpreForm from './BusiPandianCmpreForm'
 export default {
-  name: 'PrintXSCKD',
+  name: 'printXSCKD',
   data() {
     return {
       title: '',
@@ -111,7 +111,7 @@ export default {
       infoDatas: [],
       totalNum: 0,
       volumeNum: 0,
-      deliveryNum: 0
+      deliveryNum: 0,
     }
   },
   methods: {
@@ -143,11 +143,11 @@ export default {
     },
     handleCancel() {
       this.close()
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 #printContent {
   font-family: Microsoft YaHei;
   color: #000;

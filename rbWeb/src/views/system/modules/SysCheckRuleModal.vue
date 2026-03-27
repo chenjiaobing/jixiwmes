@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="1000"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -86,7 +86,7 @@ export default {
             index,
             allValues: { inputValues }
           } = this.rowEvent
-          const value = inputValues[index]
+          let value = inputValues[index]
           return value.digits || value.pattern
         },
         handleLineAdd() {
@@ -263,13 +263,13 @@ export default {
       this.$nextTick(() => {
         this.form.setFieldsValue(pick(this.model, 'ruleName', 'ruleCode', 'ruleDescription'))
         // 子表数据
-        const ruleJson = this.model.ruleJson
+        let ruleJson = this.model.ruleJson
         if (ruleJson) {
-          const ruleList = JSON.parse(ruleJson)
+          let ruleList = JSON.parse(ruleJson)
           // 筛选出全局规则和局部规则
-          const global = []
-            const design = []
-            let priority = '1'
+          let global = [],
+            design = [],
+            priority = '1'
           ruleList.forEach(rule => {
             if (rule.digits === '*') {
               global.push(Object.assign(rule, { priority }))
@@ -301,7 +301,7 @@ export default {
         alwaysResolve(this.$refs.globalTable.getValuesPromise)
       ])
         .then(results => {
-          const [mainResult, designResult, globalResult] = results
+          let [mainResult, designResult, globalResult] = results
 
           if (mainResult.type === failedSymbol) {
             return Promise.reject('主表校验未通过')
@@ -313,13 +313,13 @@ export default {
             return Promise.reject('全局规则子表校验未通过')
           } else {
             // 所有校验已通过，这一步是整合数据
-            const mainValues = mainResult.data
-              const globalValues = globalResult.data
-              const designValues = designResult.data
+            let mainValues = mainResult.data,
+              globalValues = globalResult.data,
+              designValues = designResult.data
 
             // 整合两个子表的数据
-            const firstGlobal = []
-              const afterGlobal = []
+            let firstGlobal = [],
+              afterGlobal = []
             globalValues.forEach(v => {
               v.digits = '*'
               if (v.priority === '1') {
@@ -328,16 +328,16 @@ export default {
                 afterGlobal.push(v)
               }
             })
-            const concatValues = firstGlobal.concat(designValues).concat(afterGlobal)
-            const subValues = concatValues.map(i => pick(i, 'digits', 'pattern', 'message'))
+            let concatValues = firstGlobal.concat(designValues).concat(afterGlobal)
+            let subValues = concatValues.map(i => pick(i, 'digits', 'pattern', 'message'))
 
             // 生成 formData，用于传入后台
-            const ruleJson = JSON.stringify(subValues)
-            const formData = Object.assign(this.model, mainValues, { ruleJson })
+            let ruleJson = JSON.stringify(subValues)
+            let formData = Object.assign(this.model, mainValues, { ruleJson })
 
             // 判断请求方式和请求地址，并发送请求
-            let method = 'post'
-              let httpUrl = this.url.add
+            let method = 'post',
+              httpUrl = this.url.add
             if (this.model.id) {
               method = 'put'
               httpUrl = this.url.edit
@@ -369,4 +369,4 @@ export default {
 }
 </script>
 
-<style lang="less"></style>
+<style lang="less" scoped></style>

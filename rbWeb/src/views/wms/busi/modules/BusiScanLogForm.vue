@@ -17,12 +17,12 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('标签编码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="markNo">
-              <a-input v-model="model.markNo" :placeholder="$t('请输入标签编码')" ></a-input>
+              <a-input v-model="model.markNo" :placeholder="$t('请输入标签编码')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('硬件设备ID')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="macId">
-              <a-input v-model="model.macId" :placeholder="$t('请输入硬件设备ID')" ></a-input>
+              <a-input v-model="model.macId" :placeholder="$t('请输入硬件设备ID')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -33,7 +33,7 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('关联单号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="linkNo">
-              <a-input v-model="model.linkNo" :placeholder="$t('请输入关联单号')" ></a-input>
+              <a-input v-model="model.linkNo" :placeholder="$t('请输入关联单号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -44,7 +44,7 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('关联行项目号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="linkLineItemNo">
-              <a-input v-model="model.linkLineItemNo" :placeholder="$t('请输入关联行项目号')" ></a-input>
+              <a-input v-model="model.linkLineItemNo" :placeholder="$t('请输入关联行项目号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -78,7 +78,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -87,71 +87,72 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         confirmLoading: false,
         validatorRules: {
         },
         url: {
-          add: '/busi/busiScanLog/add',
-          edit: '/busi/busiScanLog/edit',
-          queryById: '/busi/busiScanLog/queryById'
+          add: "/busi/busiScanLog/add",
+          edit: "/busi/busiScanLog/edit",
+          queryById: "/busi/busiScanLog/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
-      }
+      },
     }
   }
 </script>

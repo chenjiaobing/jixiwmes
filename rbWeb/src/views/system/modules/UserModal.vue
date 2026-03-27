@@ -6,7 +6,7 @@
     placement="right"
     :closable="true"
     @close="handleCancel"
-    :open="visible"
+    :visible="visible"
     style="height: 100%;overflow: auto;padding-bottom: 53px;"
   >
     <template slot="title">
@@ -60,7 +60,7 @@
             v-decorator.trim="[ 'workNo', validatorRules.workNo]"
           />
         </a-form-item>
-
+        
         <!-- <a-form-item :label="$t('所属货主')" :labelCol="labelCol" :wrapperCol="wrapperCol">
           <j-popup
             v-decorator="['one']"
@@ -115,10 +115,11 @@
             readonly
             @search="onSearch"
           >
-            <a-button slot="enterButton" icon="search">{{ $t('选择') }}</a-button>
+            <a-button slot="enterButton" icon="search">{{$t('选择')}}</a-button>
           </a-input-search>
         </a-form-item>
 
+        
         <!--租户分配-->
         <a-form-item :label="$t('租户分配')" :labelCol="labelCol" :wrapperCol="wrapperCol" v-show="!departDisabled">
 
@@ -137,8 +138,8 @@
         <!-- update--begin--autor:wangshuai-----date:20200108------for：新增身份和负责部门------ -->
         <a-form-item :label="$t('身份')" :labelCol="labelCol" :wrapperCol="wrapperCol">
           <a-radio-group v-model="identity" @change="identityChange">
-            <a-radio value="1">{{ $t('普通用户') }}</a-radio>
-            <a-radio value="2">{{ $t('上级') }}</a-radio>
+            <a-radio value="1">{{$t('普通用户')}}</a-radio>
+            <a-radio value="2">{{$t('上级')}}</a-radio>
           </a-radio-group>
         </a-form-item>
         <a-form-item
@@ -160,7 +161,7 @@
               v-for="item in resultDepartOptions"
               :key="item.key"
               :value="item.key"
-            >{{ item.title }}</a-select-option>
+            >{{item.title}}</a-select-option>
           </a-select>
         </a-form-item>
         <!-- update--end--autor:wangshuai-----date:20200108------for：新增身份和负责部门------ -->
@@ -183,8 +184,8 @@
             :placeholder="$t('请选择性别')"
             :getPopupContainer="(target) => target.parentNode"
           >
-            <a-select-option :value="1">{{ $t('男') }}</a-select-option>
-            <a-select-option :value="2">{{ $t('女') }}</a-select-option>
+            <a-select-option :value="1">{{$t('男')}}</a-select-option>
+            <a-select-option :value="2">{{$t('女')}}</a-select-option>
           </a-select>
         </a-form-item>
 
@@ -222,9 +223,9 @@
 
     <div class="drawer-bootom-button" v-show="!disableSubmit">
       <a-popconfirm :title="$t('确定放弃编辑？')" @confirm="handleCancel" :okText="$t('确定')" :cancelText="$t('取消')">
-        <a-button style="margin-right: .8rem">{{ $t('取消') }}</a-button>
+        <a-button style="margin-right: .8rem">{{$t('取消')}}</a-button>
       </a-popconfirm>
-      <a-button @click="handleSubmit" type="primary" :loading="confirmLoading">{{ $t('提交') }}</a-button>
+      <a-button @click="handleSubmit" type="primary" :loading="confirmLoading">{{$t('提交')}}</a-button>
     </div>
   </a-drawer>
 </template>
@@ -238,9 +239,9 @@ import departWindow from './DepartWindow'
 import JSelectPosition from '@/components/jeecgbiz/JSelectPosition'
 import { ACCESS_TOKEN } from '@/store/mutation-types'
 import { getAction } from '@/api/manage'
-import { addUser, editUser, queryUserRole, queryall, duplicateCheck } from '@/api/api'
+import { addUser, editUser, queryUserRole, queryall } from '@/api/api'
 import { disabledAuthFilter } from '@/utils/authFilter'
-
+import { duplicateCheck } from '@/api/api'
 import JImageUpload from '../../../components/jeecg/JImageUpload'
 
 export default {
@@ -252,18 +253,18 @@ export default {
   },
   data() {
     return {
-      departDisabled: false, // 是否是我的部门调用该页面
-      roleDisabled: false, // 是否是角色维护调用该页面
+      departDisabled: false, //是否是我的部门调用该页面
+      roleDisabled: false, //是否是角色维护调用该页面
       modalWidth: 800,
       drawerWidth: 700,
       modaltoggleFlag: true,
       confirmDirty: false,
-      selectedDepartKeys: [], // 保存用户选择部门id
+      selectedDepartKeys: [], //保存用户选择部门id
       checkedDepartKeys: [],
       checkedDepartNames: [], // 保存部门的名称 =>title
       checkedDepartNameString: '', // 保存部门的名称 =>title
       resultDepartOptions: [],
-      userId: '', // 保存用户id
+      userId: '', //保存用户id
       disableSubmit: false,
       userDepartModel: { userId: '', departIdList: [] }, // 保存SysUserDepart的用户部门中间表数据需要的对象
       dateFormat: 'YYYY-MM-DD',
@@ -321,7 +322,7 @@ export default {
         }
       },
       departIdShow: false,
-      departIds: [], // 负责部门id
+      departIds: [], //负责部门id
       title: '操作',
       visible: false,
       model: {},
@@ -341,10 +342,10 @@ export default {
       form: this.$form.createForm(this),
       picUrl: '',
       url: {
-        fileUpload: window._CONFIG.domianURL + '/sys/common/upload',
+        fileUpload: window._CONFIG['domianURL'] + '/sys/common/upload',
         userWithDepart: '/sys/user/userDepartList', // 引入为指定用户查看部门信息需要的url
         userId: '/sys/user/generateUserId', // 引入生成添加用户情况下的url
-        syncUserByUserName: '/act/process/extActProcess/doSyncUserByUserName', // 同步用户到工作流
+        syncUserByUserName: '/act/process/extActProcess/doSyncUserByUserName', //同步用户到工作流
         queryTenantList: '/sys/tenant/queryList'
       },
       identity: '1',
@@ -374,7 +375,7 @@ export default {
         }
       })
     },
-    // 窗口最大化切换
+    //窗口最大化切换
     toggleScreen() {
       if (this.modaltoggleFlag) {
         this.modalWidth = window.innerWidth
@@ -393,7 +394,7 @@ export default {
       })
     },
     loadUserRoles(userid) {
-      queryUserRole({ userid }).then(res => {
+      queryUserRole({ userid: userid }).then(res => {
         if (res.success) {
           this.selectedRole = res.result
         } else {
@@ -419,7 +420,7 @@ export default {
     },
     edit(record) {
       this.resetScreenSize() // 调用此方法,根据屏幕宽度自适应调整抽屉的宽度
-      const that = this
+      let that = this
       that.initialRoleList()
       that.checkedDepartNameString = ''
       that.form.resetFields()
@@ -448,7 +449,7 @@ export default {
           )
         )
       })
-      // 身份为上级显示负责部门，否则不显示
+      //身份为上级显示负责部门，否则不显示
       if (this.model.userIdentity == '2') {
         this.identity = '2'
         this.departIdShow = true
@@ -460,30 +461,30 @@ export default {
       that.checkedDepartKeys = []
       that.loadCheckedDeparts()
 
-      // update-begin-author:taoyan date:2020710 for:多租户配置
+      //update-begin-author:taoyan date:2020710 for:多租户配置
       if (!record.relTenantIds || record.relTenantIds.length == 0) {
         this.currentTenant = []
       } else {
         this.currentTenant = record.relTenantIds.split(',').map(Number)
       }
-      // update-end-author:taoyan date:2020710 for:多租户配置
+      //update-end-author:taoyan date:2020710 for:多租户配置
     },
     //
     loadCheckedDeparts() {
-      const that = this
+      let that = this
       if (!that.userId) {
         return
       }
       getAction(that.url.userWithDepart, { userId: that.userId }).then(res => {
         that.checkedDepartNames = []
         if (res.success) {
-          const depart = []
-          const departId = []
+          var depart = []
+          var departId = []
           for (let i = 0; i < res.result.length; i++) {
             that.checkedDepartNames.push(res.result[i].title)
             this.checkedDepartNameString = this.checkedDepartNames.join(',')
             that.checkedDepartKeys.push(res.result[i].key)
-            // 新增负责部门选择下拉框
+            //新增负责部门选择下拉框
             depart.push({
               key: res.result[i].key,
               title: res.result[i].title
@@ -491,7 +492,7 @@ export default {
             departId.push(res.result[i].key)
           }
           that.resultDepartOptions = depart
-          // 判断部门id是否存在，不存在择直接默认当前所在部门
+          //判断部门id是否存在，不存在择直接默认当前所在部门
           if (this.model.departIds) {
             this.departIds = this.model.departIds.split(',')
           } else {
@@ -531,20 +532,20 @@ export default {
           } else {
             values.birthday = values.birthday.format(this.dateFormat)
           }
-          const formData = Object.assign(this.model, values)
+          let formData = Object.assign(this.model, values)
           if (that.fileList != '') {
             formData.avatar = that.fileList
           } else {
             formData.avatar = null
           }
-          // update-begin-author:taoyan date:2020710 for:多租户配置
+          //update-begin-author:taoyan date:2020710 for:多租户配置
           formData.relTenantIds = this.currentTenant.length > 0 ? this.currentTenant.join(',') : ''
-          // update-end-author:taoyan date:2020710 for:多租户配置
+          //update-end-author:taoyan date:2020710 for:多租户配置
           formData.selectedroles = this.selectedRole.length > 0 ? this.selectedRole.join(',') : ''
           formData.selecteddeparts =
             this.userDepartModel.departIdList.length > 0 ? this.userDepartModel.departIdList.join(',') : ''
           formData.userIdentity = this.identity
-          // 如果是上级择传入departIds,否则为空
+          //如果是上级择传入departIds,否则为空
           if (this.identity === '2') {
             formData.departIds = this.departIds.join(',')
           } else {
@@ -603,11 +604,11 @@ export default {
       if (!value) {
         callback()
       } else {
-        // update-begin--Author:kangxiaolin  Date:20190826 for：[05] 手机号不支持199号码段--------------------
+        //update-begin--Author:kangxiaolin  Date:20190826 for：[05] 手机号不支持199号码段--------------------
         if (new RegExp(/^1[3|4|5|7|8|9][0-9]\d{8}$/).test(value)) {
-          // update-end--Author:kangxiaolin  Date:20190826 for：[05] 手机号不支持199号码段--------------------
+          //update-end--Author:kangxiaolin  Date:20190826 for：[05] 手机号不支持199号码段--------------------
 
-          const params = {
+          var params = {
             tableName: 'sys_user',
             fieldName: 'phone',
             fieldVal: value,
@@ -634,7 +635,7 @@ export default {
             /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
           ).test(value)
         ) {
-          const params = {
+          var params = {
             tableName: 'sys_user',
             fieldName: 'email',
             fieldVal: value,
@@ -654,7 +655,7 @@ export default {
       }
     },
     validateUsername(rule, value, callback) {
-      const params = {
+      var params = {
         tableName: 'sys_user',
         fieldName: 'username',
         fieldVal: value,
@@ -669,7 +670,7 @@ export default {
       })
     },
     validateWorkNo(rule, value, callback) {
-      const params = {
+      var params = {
         tableName: 'sys_user',
         fieldName: 'work_no',
         fieldVal: value,
@@ -696,12 +697,12 @@ export default {
       return e && e.fileList
     },
     beforeUpload: function(file) {
-      const fileType = file.type
+      var fileType = file.type
       if (fileType.indexOf('image') < 0) {
         this.$message.warning('请上传图片')
         return false
       }
-      // TODO 验证文件大小
+      //TODO 验证文件大小
     },
     handleChange(info) {
       this.picUrl = ''
@@ -710,7 +711,7 @@ export default {
         return
       }
       if (info.file.status === 'done') {
-        const response = info.file.response
+        var response = info.file.response
         this.uploadLoading = false
         console.log(response)
         if (response.success) {
@@ -735,12 +736,12 @@ export default {
       this.userDepartModel.userId = formData.userId
       this.departIds = []
       this.resultDepartOptions = []
-      const depart = []
+      var depart = []
       for (let i = 0; i < formData.departIdList.length; i++) {
         this.selectedDepartKeys.push(formData.departIdList[i].key)
         this.checkedDepartNames.push(formData.departIdList[i].title)
         this.checkedDepartNameString = this.checkedDepartNames.join(',')
-        // 新增部门选择，如果上面部门选择后不为空直接付给负责部门
+        //新增部门选择，如果上面部门选择后不为空直接付给负责部门
         depart.push({
           key: formData.departIdList[i].key,
           title: formData.departIdList[i].title
@@ -749,11 +750,11 @@ export default {
       }
       this.resultDepartOptions = depart
       this.userDepartModel.departIdList = this.selectedDepartKeys
-      this.checkedDepartKeys = this.selectedDepartKeys // 更新当前的选择keys
+      this.checkedDepartKeys = this.selectedDepartKeys //更新当前的选择keys
     },
     // 根据屏幕变化,设置抽屉尺寸
     resetScreenSize() {
-      const screenWidth = document.body.clientWidth
+      let screenWidth = document.body.clientWidth
       if (screenWidth < 500) {
         this.drawerWidth = screenWidth
       } else {

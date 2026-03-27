@@ -21,7 +21,7 @@
               :wrapperCol="wrapperCol"
               prop="omsCommercePlatform"
             >
-              <j-dict-select-tag :disabled="isEdit" v-model="model.omsCommercePlatform" :placeholder="$t('请选择')" dictCode="shopping_website"/>
+              <j-dict-select-tag :disabled="isEdit"  v-model="model.omsCommercePlatform" :placeholder="$t('请选择')" dictCode="shopping_website"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
@@ -51,7 +51,7 @@
               :wrapperCol="wrapperCol"
               prop="omsDocumentType"
             >
-              <j-dict-select-tag :disabled="isEdit" v-model="model.omsDocumentType" :placeholder="$t('请选择')" dictCode="after_type"/>
+              <j-dict-select-tag :disabled="isEdit"  v-model="model.omsDocumentType" :placeholder="$t('请选择')" dictCode="after_type"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
@@ -131,7 +131,7 @@
               :wrapperCol="wrapperCol"
               prop="omsReceiverPhone"
             >
-              <a-input v-model="model.omsReceiverPhone" :placeholder="$t('请输入')"></a-input>
+              <a-input  v-model="model.omsReceiverPhone" :placeholder="$t('请输入')"></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
@@ -379,7 +379,7 @@ export default {
   components: {},
   data() {
     return {
-      isEdit: false,
+      isEdit:false,
       dictOptions: [
         {
           text: '是',
@@ -402,18 +402,18 @@ export default {
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
       validatorRules: {
-        whNo: [{ required: true, message: '请选择仓库' }],
-        omsDocumentType: [{ required: true, message: '请选择单据类型' }],
-        omsCommercePlatform: [{ required: true, message: '请选择电商平台' }],
-        omsDocumentType: [{ required: true, message: '请选择单据类型' }],
-        omsCustomerName: [{ required: true, message: '请输入供应商名称' }],
-        omsReceiverName: [{ required: true, message: '请输入收件人名称' }],
-        omsReceiverPhone: [{ required: true, message: '请输入收件人电话' }],
-        omsReceiverAddr: [{ required: true, message: '请输入收件人详细地址' }],
-        omsReceiverCountry: [{ required: true, message: '请输入收件人国家' }],
-        omsReceiverProvince: [{ required: true, message: '请输入收件人省份' }],
-        omsReceiverCity: [{ required: true, message: '请输入收件人城市' }],
-        omsReceiverArea: [{ required: true, message: '请输入收件人地区' }]
+        whNo:[ { required: true, message: '请选择仓库'}, ],
+        omsDocumentType:[ { required: true, message: '请选择单据类型'}, ],
+        omsCommercePlatform:[ { required: true, message: '请选择电商平台'}, ],
+        omsDocumentType:[ { required: true, message: '请选择单据类型'}, ],
+        omsCustomerName:[ { required: true, message: '请输入供应商名称'}, ],
+        omsReceiverName:[ { required: true, message: '请输入收件人名称'}, ],
+        omsReceiverPhone:[ { required: true, message: '请输入收件人电话'}, ],
+        omsReceiverAddr:[ { required: true, message: '请输入收件人详细地址'}, ],
+        omsReceiverCountry:[ { required: true, message: '请输入收件人国家'}, ],
+        omsReceiverProvince:[ { required: true, message: '请输入收件人省份'}, ],
+        omsReceiverCity:[ { required: true, message: '请输入收件人城市'}, ],
+        omsReceiverArea:[ { required: true, message: '请输入收件人地区'}, ],
       },
       refKeys: ['omsSaleOrdersDetail'],
       tableKeys: ['omsSaleOrdersDetail'],
@@ -432,7 +432,7 @@ export default {
             orgFields: 'oms_goods_code,oms_goods_name,oms_goods_unit,mianjian_type',
             width: '200px',
             placeholder: '请输入${title}',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: '物料名称',
@@ -442,7 +442,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: '单位',
@@ -452,7 +452,7 @@ export default {
             placeholder: '请输入${title}',
             disabled: true,
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: '下单数量',
@@ -461,7 +461,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
-            validateRules: [{ required: true, message: '${title}不能为空' }]
+            validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           {
             title: '计划需求数量',
@@ -480,7 +480,7 @@ export default {
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: 'N'
-          }
+          },
           // {
           //     title: this.$t('检验类型'),
           //     key: 'mianjianType',
@@ -552,7 +552,7 @@ export default {
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
@@ -570,11 +570,11 @@ export default {
       this.omsSaleOrdersDetailTable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map(key => getRefPromise(this, key))
+      let values = this.tableKeys.map(key => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完add()方法之后会自动调用此方法 */
-    addAfter() {
+    addAfter(){
       this.isEdit = false
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -583,11 +583,11 @@ export default {
       // 加载子表数据
       this.isEdit = true
       if (this.model.id) {
-        const params = { id: this.model.id }
+        let params = { id: this.model.id }
         this.requestSubTableData(this.url.omsSaleOrdersDetail.list, params, this.omsSaleOrdersDetailTable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -606,10 +606,10 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
       return {
         ...main, // 展开
-        omsOrderType: '05',
+        omsOrderType:'05',
         omsSaleOrdersDetailList: allValues.tablesValue[0].values
       }
     },

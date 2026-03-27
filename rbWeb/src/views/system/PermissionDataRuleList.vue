@@ -1,5 +1,5 @@
 <template>
-  <a-drawer :title="$t('数据权限规则')" :width="drawerWidth" @close="onClose" :open="visible">
+  <a-drawer :title="$t('数据权限规则')" :width="drawerWidth" @close="onClose" :visible="visible">
     <!-- 抽屉内容的border -->
     <div
       :style="{
@@ -31,13 +31,13 @@
             </a-col>
             <a-col :md="7" :sm="8">
               <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-                <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+                <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
                 <a-button
                   type="primary"
                   @click="searchReset"
                   icon="reload"
                   style="margin-left: 8px"
-                >{{ $t('重置') }}</a-button>
+                >{{$t('重置')}}</a-button>
               </span>
             </a-col>
           </a-row>
@@ -48,7 +48,7 @@
                 @click="addPermissionRule"
                 type="primary"
                 icon="plus"
-              >{{ $t('添加') }}</a-button>
+              >{{$t('添加')}}</a-button>
             </a-col>
           </a-row>
         </a-form>
@@ -68,7 +68,7 @@
             </a>
             <a-divider type="vertical" />
             <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-              <a>{{ $t('删除') }}</a>
+              <a>{{$t('删除')}}</a>
             </a-popconfirm>
           </span>
         </a-table>
@@ -112,7 +112,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           scopedSlots: { customRender: 'action' },
-          fixed: 'right',
+          fixed:'right',
           align: 'center'
         }
       ],
@@ -124,7 +124,7 @@ export default {
         list: '/sys/permission/getPermRuleListByPermId',
         delete: '/sys/permission/deletePermissionRule'
       },
-      isAddPoint: false
+      isAddPoint:false
     }
   },
   created() {
@@ -132,13 +132,13 @@ export default {
   },
   methods: {
     loadData() {
-      // 20190908 scott for: 首次进入菜单列表的时候，不加载权限列表
+      //20190908 scott for: 首次进入菜单列表的时候，不加载权限列表
       if (!this.permId) {
         return
       }
-      const that = this
+      let that = this
       this.dataSource = []
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       getPermissionRuleList(params).then(res => {
         if (res.success) {
           that.dataSource = res.result
@@ -161,7 +161,7 @@ export default {
       this.$refs.modalForm.title = '新增'
     },
     searchQuery() {
-      const params = this.getQueryParams()
+      var params = this.getQueryParams()
       params.permissionId = this.permId
       queryPermissionRule(params).then(res => {
         if (res.success) {
@@ -179,7 +179,7 @@ export default {
     },
     // 根据屏幕变化,设置抽屉尺寸
     resetScreenSize() {
-      const screenWidth = document.body.clientWidth
+      let screenWidth = document.body.clientWidth
       if (screenWidth < 500) {
         this.drawerWidth = screenWidth
       } else {

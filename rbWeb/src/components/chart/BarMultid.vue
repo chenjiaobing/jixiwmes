@@ -25,8 +25,8 @@
       dataSource: {
         type: Array,
         default: () => [
-          { type: 'Jeecg', 'Jan.': 18.9, 'Feb.': 28.8, 'Mar.': 39.3, 'Apr.': 81.4, May: 47, 'Jun.': 20.3, 'Jul.': 24, 'Aug.': 35.6 },
-          { type: 'Jeebt', 'Jan.': 12.4, 'Feb.': 23.2, 'Mar.': 34.5, 'Apr.': 99.7, May: 52.6, 'Jun.': 35.5, 'Jul.': 37.4, 'Aug.': 42.4 }
+          { type: 'Jeecg', 'Jan.': 18.9, 'Feb.': 28.8, 'Mar.': 39.3, 'Apr.': 81.4, 'May': 47, 'Jun.': 20.3, 'Jul.': 24, 'Aug.': 35.6 },
+          { type: 'Jeebt', 'Jan.': 12.4, 'Feb.': 23.2, 'Mar.': 34.5, 'Apr.': 99.7, 'May': 52.6, 'Jun.': 35.5, 'Jul.': 37.4, 'Aug.': 42.4 }
         ]
       },
       fields: {
@@ -62,7 +62,7 @@
         })
 
         // bar 使用不了 - 和 / 所以替换下
-        const rows = dv.rows.map(row => {
+        let rows = dv.rows.map(row => {
           if (typeof row.x === 'string') {
             row.x = row.x.replace(/[-/]/g, '_')
           }
@@ -70,7 +70,7 @@
         })
         // 替换别名
         rows.forEach(row => {
-          for (const item of this.aliases) {
+          for (let item of this.aliases) {
             if (item.field === row.type) {
               row.type = item.alias
               break

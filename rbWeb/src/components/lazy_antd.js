@@ -53,7 +53,7 @@ import {
   TreeSelect,
   Carousel,
   Pagination,
-  FormModel
+  FormModel,
 } from 'ant-design-vue'
 import Viser from 'viser-vue'
 

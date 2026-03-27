@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     @cancel="handleCancel"
@@ -62,7 +62,7 @@
     </a-table>
   </j-modal>
 </template>
-
+  
 <script>
 import { httpAction, getAction } from '@/api/manage'
 export default {
@@ -77,7 +77,7 @@ export default {
       loading: false,
       queryParam: {
         pageSize: 10,
-        pageNo: 1
+        pageNo: 1,
       },
       ipagination: {
         current: 1,
@@ -88,7 +88,7 @@ export default {
         },
         showQuickJumper: true,
         showSizeChanger: true,
-        total: 0
+        total: 0,
       },
       columns: [
         {
@@ -99,22 +99,22 @@ export default {
           align: 'center',
           customRender: function (t, r, index) {
             return parseInt(index) + 1
-          }
+          },
         },
         {
           title: this.$t('平台类型'),
           align: 'center',
-          dataIndex: 'omsPlatformType'
+          dataIndex: 'omsPlatformType',
         },
         {
           title: this.$t('账号'),
           align: 'center',
-          dataIndex: 'omsEcommerceCode'
-        }
+          dataIndex: 'omsEcommerceCode',
+        },
       ],
-      /* table选中keys */
+      /* table选中keys*/
       selectedRowKeys: [],
-      /* table选中records */
+      /* table选中records*/
       selectionRows: [],
       url: {
         list: 'jeeoms/omsEcommerceAccount/list', // 查询电商账号
@@ -122,8 +122,8 @@ export default {
         ebay2: '/jeeoms/omsThirdOrders/ebayOrderPull', // ebay订单拉取
         walmart: '/jeeoms/omsThirdOrders/walmartOrdersPull', //  walmart单据拉取
         amazon: '/jeeoms/omsThirdOrders/amazonOrdersPull', // amazon单据拉取
-        newegg: '/jeeoms/omsThirdOrders/neweggOrdersPull' // newegg单据拉取
-      }
+        newegg: '/jeeoms/omsThirdOrders/neweggOrdersPull', // newegg单据拉取
+      },
     }
   },
   methods: {
@@ -164,11 +164,11 @@ export default {
       })
     },
     handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination = pagination
       this.loadData()
@@ -196,7 +196,7 @@ export default {
       getAction(`/jeeoms/${type}/getAuthUrl`, { account: this.selectionRows[0].omsEcommerceCode }).then((res) => {
         if (res.success) {
           console.log(res.result, typeof res.result)
-          if (typeof res.result === 'string') {
+          if (typeof res.result == 'string') {
             window.localStorage.setItem('setEbayAccountInformation', JSON.stringify(this.selectionRows[0]))
             window.open(res.result, '_self')
           }
@@ -221,10 +221,10 @@ export default {
         },
         showQuickJumper: true,
         showSizeChanger: true,
-        total: 0
+        total: 0,
       }
       this.visible = false
-    }
-  }
+    },
+  },
 }
 </script>

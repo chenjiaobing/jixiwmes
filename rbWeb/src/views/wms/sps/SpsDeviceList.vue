@@ -55,13 +55,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('sps设备管理表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -86,8 +80,7 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="SpsDeviceList"
+      <e-table headingCode="SpsDeviceList"
         ref="table"
         size="middle"
 
@@ -153,12 +146,12 @@
   import { mixinDevice } from '@/utils/mixin'
   import { JeecgListMixin } from '@/mixins/JeecgListMixin'
   import SpsDeviceModal from './modules/SpsDeviceModal'
-  import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
+  import {filterMultiDictText} from '@/components/dict/JDictSelectUtil'
   import { getAction, postAction, getOperateList } from '@/api/manage'
 
   export default {
     name: 'SpsDeviceList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       SpsDeviceModal
     },
@@ -170,124 +163,124 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '仓库代码',
-            align: 'center',
+            title:'仓库代码',
+            align:"center",
             dataIndex: 'attr1'
           },
           {
-            title: '设备类型',
-            align: 'center',
+            title:'设备类型',
+            align:"center",
             dataIndex: 'deviceType_dictText'
           },
           {
-            title: '设备编号',
-            align: 'center',
+            title:'设备编号',
+            align:"center",
             dataIndex: 'deviceNo'
           },
           {
-            title: '设备名称',
-            align: 'center',
+            title:'设备名称',
+            align:"center",
             dataIndex: 'deviceName'
           },
           {
-            title: '亮灯状态',
-            align: 'center',
+            title:'亮灯状态',
+            align:"center",
             dataIndex: 'status_dictText'
           },
           {
-            title: '标签id',
-            align: 'center',
+            title:'标签id',
+            align:"center",
             dataIndex: 'bqId'
           },
           {
-            title: '设备电量',
-            align: 'center',
+            title:'设备电量',
+            align:"center",
             dataIndex: 'deviceq'
           },
           {
-            title: '设备位置',
-            align: 'center',
+            title:'设备位置',
+            align:"center",
             dataIndex: 'devicePosition'
           },
           {
-            title: '设备说明',
-            align: 'center',
+            title:'设备说明',
+            align:"center",
             dataIndex: 'deviceDesc'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
+            align:"center",
+            fixed:"right",
 
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/sps/spsDevice/list',
-          delete: '/sps/spsDevice/delete',
-          deleteBatch: '/sps/spsDevice/deleteBatch',
-          exportXlsUrl: '/sps/spsDevice/exportXls',
-          importExcelUrl: 'sps/spsDevice/importExcel'
+          list: "/sps/spsDevice/list",
+          delete: "/sps/spsDevice/delete",
+          deleteBatch: "/sps/spsDevice/deleteBatch",
+          exportXlsUrl: "/sps/spsDevice/exportXls",
+          importExcelUrl: "sps/spsDevice/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      mspDianliang() {
-        getAction('/sps/busi/testOffLamp', {
-          ids: this.selectedRowKeys.join(',')
+      mspDianliang(){
+        getAction('/sps/busi/testOffLamp',{
+          ids:this.selectedRowKeys.join(',')
         }).then(res => {
           if (res.success) {
               this.statusTotal1 = res.result
               this.$message.success(res.message)
-            } else {
+            }else{
               this.$message.error(res.message)
             }
         })
       },
-      mspcq(type) {
-        getAction('/sps/busi/offLamp1', {
-          ids: this.selectedRowKeys.join(','),
-          type
+      mspcq(type){
+        getAction('/sps/busi/offLamp1',{
+          ids:this.selectedRowKeys.join(','),
+          type: type
         }).then(res => {
           if (res.success) {
               this.statusTotal1 = res.result
               this.$message.success(res.message)
-            } else {
+            }else{
               this.$message.error(res.message)
             }
         })
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'deviceType', text: '设备类型', dictCode: 'device_type' })
-        fieldList.push({ type: 'string', value: 'deviceNo', text: '设备编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'deviceName', text: '设备名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'status', text: '设备状态', dictCode: 'device_status' })
-        fieldList.push({ type: 'string', value: 'deviceq', text: '设备电量', dictCode: '' })
-        fieldList.push({ type: 'popup', value: 'devicePosition', text: '设备位置', popup: { code: 'base_bin_pop', field: 'wh_no', orgFields: 'wh_no', destFields: 'whNo' } })
-        fieldList.push({ type: 'string', value: 'deviceDesc', text: '设备说明', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'deviceType',text:'设备类型',dictCode:'device_type'})
+        fieldList.push({type:'string',value:'deviceNo',text:'设备编号',dictCode:''})
+        fieldList.push({type:'string',value:'deviceName',text:'设备名称',dictCode:''})
+        fieldList.push({type:'string',value:'status',text:'设备状态',dictCode:'device_status'})
+        fieldList.push({type:'string',value:'deviceq',text:'设备电量',dictCode:''})
+        fieldList.push({type:'popup',value:'devicePosition',text:'设备位置', popup:{code:'base_bin_pop',field:'wh_no',orgFields:'wh_no',destFields:'whNo'}})
+        fieldList.push({type:'string',value:'deviceDesc',text:'设备说明',dictCode:''})
         this.superFieldList = fieldList
       }
     }

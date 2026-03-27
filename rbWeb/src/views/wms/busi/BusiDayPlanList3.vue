@@ -106,12 +106,12 @@
                 <a-input placeholder="请输入仓储客户代码" v-model="queryParam.whCusCode"></a-input>
               </a-form-item>
             </a-col> -->
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('供应商代码')">
-              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.supCusCode"></a-input>
-            </a-form-item>
-          </a-col>
-          <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('供应商代码')">
+                <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.supCusCode"></a-input>
+              </a-form-item>
+            </a-col>
+            <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="供货供应商名称">
                 <a-input placeholder="请输入供货供应商名称" v-model="queryParam.supCusName"></a-input>
               </a-form-item>
@@ -121,37 +121,37 @@
                 <a-input placeholder="请输入分线工位代码" v-model="queryParam.branLocaCode"></a-input>
               </a-form-item>
             </a-col> -->
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('计划员')">
-              <a-input :placeholder="$t('请输入计划员')" v-model="queryParam.planMen"></a-input>
-            </a-form-item>
-          </a-col>
-          <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('计划员')">
+                <a-input :placeholder="$t('请输入计划员')" v-model="queryParam.planMen"></a-input>
+              </a-form-item>
+            </a-col>
+            <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('备注')">
                 <a-input placeholder="请输入备注" v-model="queryParam.remark"></a-input>
               </a-form-item>
             </a-col>-->
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('2B/2C')">
-              <j-dict-select-tag placeholder="请选择" v-model="queryParam.typeoforder" dictCode="2b_2c"/>
-            </a-form-item>
-          </a-col>
-          <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('2B/2C')">
+                 <j-dict-select-tag placeholder="请选择" v-model="queryParam.typeoforder" dictCode="2b_2c"/>
+              </a-form-item>
+            </a-col>
+            <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="是否无效">
                 <j-dict-select-tag placeholder="请选择是否无效" v-model="queryParam.isInvalid" dictCode="is_select"/>
               </a-form-item>
             </a-col>-->
-          <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="拒绝原因">
                 <a-input placeholder="请输入拒绝原因" v-model="queryParam.refuReas"></a-input>
               </a-form-item>
             </a-col>-->
-          <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="收货地址">
                 <a-input placeholder="请输入收货地址" v-model="queryParam.imAddr"></a-input>
               </a-form-item>
             </a-col>-->
-          <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="生产线工段">
                 <a-input placeholder="请输入生产线工段" v-model="queryParam.proLineSect"></a-input>
               </a-form-item>
@@ -170,43 +170,34 @@
         </a-row>
       </a-form>
       <j-super-query2
-        :fieldList="superFieldList"
-        ref="superQueryModal"
-        @handleSuperQuery="handleSuperQuery"
-      />
-      <a-button type="primary" @click="searchQuery" icon="search" tyle="margin-bottom:10px">{{ $t('查询') }}</a-button>
-      <a-button
-        type="primary"
-        @click="searchReset"
-        icon="reload"
-        style="margin-left: 8px;margin-bottom:10px"
-      >{{ $t('重置') }}</a-button>
+          :fieldList="superFieldList"
+          ref="superQueryModal"
+          @handleSuperQuery="handleSuperQuery"
+        />
+        <a-button type="primary" @click="searchQuery" icon="search" tyle="margin-bottom:10px">{{$t('查询')}}</a-button>
+        <a-button
+          type="primary"
+          @click="searchReset"
+          icon="reload"
+          style="margin-left: 8px;margin-bottom:10px"
+        >{{$t('重置')}}</a-button>
     </div>
     <!-- 查询区域-END -->
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button
-        @click="generateOm"
-        :loading="loading1"
-        type="primary"
-        v-has="'admin:rjhMerGene'"
-        icon="plus">{{ $t('合并生成出库单') }}</a-button>
-      <a-button
-        @click="generateOm2"
-        type="primary"
-        v-has="'admin:rjhMerGene2'"
-        icon="plus">{{ $t('合并出库') }}</a-button>
-      <a-button
-        @click="handleAdd"
-        v-has="'admin:rjhAdd'"
-        type="primary"
-        icon="plus">{{ $t('新增') }}</a-button>
-      <a-button
-        type="primary"
-        v-has="'admin:rjhExp'"
-        icon="download"
-        @click="handleExportXls('日计划')">{{ $t('导出') }}</a-button>
+      <a-button @click="generateOm" :loading="loading1" type="primary"
+      v-has="'admin:rjhMerGene'"
+      icon="plus">{{$t('合并生成出库单')}}</a-button>
+      <a-button @click="generateOm2"  type="primary"
+      v-has="'admin:rjhMerGene2'"
+      icon="plus">{{$t('合并出库')}}</a-button>
+      <a-button @click="handleAdd"
+      v-has="'admin:rjhAdd'"
+      type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary"
+      v-has="'admin:rjhExp'"
+      icon="download" @click="handleExportXls('日计划')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -215,7 +206,7 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import" v-has="'admin:rjhImp'">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import" v-has="'admin:rjhImp'">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
 
@@ -230,15 +221,14 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:rjhClear'">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:rjhClear'">{{$t('清空')}}</a>
       </div>
 
       <a-tabs @change="tabChange" defaultActiveKey="未生成">
         <a-tab-pane :tab="$t('未生成')+'('+statusTotal1.wsc+')'" key="未生成">
-          <e-table
-            headingCode="BusiDayPlanList3"
+          <e-table headingCode="BusiDayPlanList3"
             ref="table"
             size="middle"
             bordered
@@ -256,7 +246,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -266,7 +256,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -275,7 +265,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
@@ -287,15 +277,14 @@
                 <a>生成发料</a>
               </a-popconfirm> -->
               <a-divider type="vertical" v-has="'admin:rjhCp'"/>
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
               <a-divider type="vertical" v-has="'admin:rjhCp'"/>
-              <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+              <a @click="handleEdit(record)">{{$t('编辑')}}</a>
             </span>
           </e-table>
         </a-tab-pane>
         <a-tab-pane :tab="$t('未完成')+'('+statusTotal1.wwc+')'" key="未完成">
-          <e-table
-            headingCode="BusiDayPlanList3"
+          <e-table headingCode="BusiDayPlanList3"
             ref="table"
             size="middle"
             bordered
@@ -313,7 +302,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -323,7 +312,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -332,7 +321,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
@@ -342,14 +331,13 @@
                 <a>生成发料</a>
               </a-popconfirm> -->
               <a-divider type="vertical" v-has="'admin:rjhCp'"/>
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
             </span>
           </e-table>
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成')+'('+statusTotal1.ywc+')'" key="已完成">
-          <e-table
-            headingCode="BusiDayPlanList3"
+          <e-table headingCode="BusiDayPlanList3"
             ref="table"
             size="middle"
             bordered
@@ -367,7 +355,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -377,7 +365,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -386,7 +374,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
@@ -396,14 +384,13 @@
             <a>生成发料</a>
               </a-popconfirm>-->
               <!-- <a-divider type="vertical" /> -->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
             </span>
           </e-table>
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('部分取消')+'('+statusTotal1.bfqx+')'" key="部分取消">
-          <e-table
-            headingCode="BusiDayPlanList3"
+          <e-table headingCode="BusiDayPlanList3"
             ref="table"
             size="middle"
             bordered
@@ -421,7 +408,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -431,7 +418,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -440,7 +427,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
@@ -448,14 +435,13 @@
           <a-divider type="vertical" />
           <a @click="generateTask(record)">生成发料</a>
               <a-divider type="vertical" />-->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
             </span>
           </e-table>
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已取消')+'('+statusTotal1.yqx+')'" key="已取消">
-          <e-table
-            headingCode="BusiDayPlanList3"
+          <e-table headingCode="BusiDayPlanList3"
             ref="table"
             size="middle"
             bordered
@@ -473,7 +459,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -483,7 +469,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -492,7 +478,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
@@ -500,7 +486,7 @@
           <a-divider type="vertical" />
           <a @click="generateTask(record)">生成发料</a>
               <a-divider type="vertical" />-->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
             </span>
           </e-table>
         </a-tab-pane>
@@ -508,7 +494,7 @@
     </div>
 
     <a-modal
-      :open="visible1"
+      :visible="visible1"
       title="取消计划"
       ok-text="确认"
       cancel-text="取消"
@@ -517,19 +503,19 @@
     >
       <a-row>
         <a-col :span="12">
-          <a-form-model-item label="计划数量" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="planNum">
+          <a-form-model-item label="计划数量"  :labelCol="labelCol" :wrapperCol="wrapperCol"  prop="planNum">
             <a-input-number v-model="planNum" placeholder="请输入取消数量" disabled></a-input-number>
           </a-form-model-item>
         </a-col>
         <a-col :span="12">
-          <a-form-model-item label="取消数量" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="cancelNum">
+          <a-form-model-item label="取消数量"  :labelCol="labelCol" :wrapperCol="wrapperCol"  prop="cancelNum">
             <a-input-number v-model="cancelNum" placeholder="请输入取消数量"></a-input-number>
           </a-form-model-item>
         </a-col>
       </a-row>
     </a-modal>
     <a-modal
-      :open="visibleGenerate"
+      :visible="visibleGenerate"
       title="选择波次"
       @ok="handelGenerate"
       @cancel="cancelGenerate"
@@ -537,7 +523,7 @@
     >
       <a-row>
         <a-col :span="24">
-          <a-form-model-item label="波次" :labelCol="labelCol2" :wrapperCol="wrapperCol2" >
+          <a-form-model-item label="波次"  :labelCol="labelCol2" :wrapperCol="wrapperCol2" >
             <j-dict-select-tag style="width:100%" v-model="queryParam.bcid" placeholder="请选择波次" dictCode="conf_wave,bc_name,id" />
           </a-form-model-item>
         </a-col>
@@ -570,19 +556,19 @@ export default {
     return {
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 10 }
+        sm: { span: 10 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 14 }
+        sm: { span: 14 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 14 }
+        sm: { span: 14 },
       },
       description: '日计划管理页面',
       imgUrl: '',
@@ -593,7 +579,7 @@ export default {
       total3: '0',
       total4: '0',
       total5: '0',
-      loading1: false,
+      loading1:false,
       disableMixinCreated: true,
       imStatus: '未生成',
       // 表头
@@ -602,7 +588,7 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
+          fixed: "left",
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -664,7 +650,7 @@ export default {
           title: this.$t('创建时间'),
           align: 'center',
           dataIndex: 'abnorNum'
-        }
+        },
       ],
       url: {
         list: '/busi/busiDayPlan/list1',
@@ -679,8 +665,8 @@ export default {
       dictOptions: {},
       superFieldList: [],
       cancelNum: 0,
-      planNum: 0,
-      statusTotal1: {}
+      planNum:0,
+      statusTotal1:{}
     }
   },
   created() {
@@ -693,32 +679,32 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     searchQuery() {
-      const superQueryModalREF = this.$refs.superQueryModal
-      const params = superQueryModalREF.removeEmptyObject(superQueryModalREF.queryParamsModel)
+      let superQueryModalREF = this.$refs.superQueryModal
+      let params = superQueryModalREF.removeEmptyObject(superQueryModalREF.queryParamsModel)
       console.log(params)
-      const params2 = []
-      params.map((item, index) => {
-        if (item.field && item.val) {
+      let params2 = []
+      params.map((item,index)=>{
+        if(item.field && item.val){
           params2.push(item)
         }
       })
-      const matchType = superQueryModalREF.matchType
-      if (params2.length == 0) {
-        this.superQueryParams = ''
+      let matchType = superQueryModalREF.matchType
+      if(params2.length == 0){
+        this.superQueryParams=''
         this.superQueryFlag = false
-      } else {
+      }else{
         this.superQueryFlag = true
-        this.superQueryParams = JSON.stringify(params2)
+        this.superQueryParams=JSON.stringify(params2)
         this.superQueryMatchType = matchType
       }
       this.loadData(1)
     },
-    statusTotal() {
+    statusTotal(){
       getAction(this.url.getStatusTotal).then(res => {
         if (res.success) {
           this.statusTotal1 = res.result
@@ -743,20 +729,20 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未生成') {
             this.total1 = res.result.total
-          } else if (this.imStatus == '未完成') {
+          }else if (this.imStatus == '未完成') {
             this.total2 = res.result.total
           } else if (this.imStatus == '已完成') {
             this.total3 = res.result.total
@@ -768,7 +754,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -814,21 +800,21 @@ export default {
       this.planId = rowItem.id
       this.planNum = rowItem.num
     },
-    generateOm2() {
+    generateOm2(){
       this.visibleGenerate = true
     },
-    handelGenerate() {
-      if (!this.queryParam.bcid) this.$message.error('请选择波次')
-      const that = this
+    handelGenerate(){
+      if(!this.queryParam.bcid) this.$message.error("请选择波次")
+      let that = this
       that.loading1 = true
-      const arr = []
-      this.selectionRows.map((item, index) => {
+      let arr = []
+      this.selectionRows.map((item,index)=>{
         arr.push(item.omsOrderid)
       })
-      if (arr.length > 0) {
-        this.queryParam.selections = arr.join(',')
+      if(arr.length > 0){
+        this.queryParam['selections'] = arr.join(',')
       }
-      getAction('/busi/busiDayPlan/generateOm2', this.queryParam).then(res => {
+      getAction('/busi/busiDayPlan/generateOm2',this.queryParam ).then(res => {
             if (res.success) {
               that.loadData()
               that.cancelGenerate()
@@ -840,12 +826,12 @@ export default {
             }
           })
     },
-    cancelGenerate() {
+    cancelGenerate(){
       this.visibleGenerate = false
       this.queryParam.bcid = ''
     },
     generateOm() {
-      const that = this
+      let that = this
       this.$confirm({
         title: this.$t('提示'),
         content: '确认生成 ?',
@@ -869,7 +855,7 @@ export default {
     },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'otherId', text: 'ID', dictCode: '' })
       fieldList.push({ type: 'string', value: 'isShenhe', text: '是否审核', dictCode: 'is_select' })
       fieldList.push({ type: 'string', value: 'planId', text: '计划编号', dictCode: '' })

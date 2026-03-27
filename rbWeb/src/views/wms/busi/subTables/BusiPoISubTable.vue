@@ -15,22 +15,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -47,7 +47,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -60,17 +60,17 @@
           {
             title: this.$t('物料件号'),
             align: 'center',
-            dataIndex: 'goodsNo'
+            dataIndex: 'goodsNo',
           },
           {
             title: this.$t('物料名称'),
             align: 'center',
-            dataIndex: 'goodsName'
+            dataIndex: 'goodsName',
           },
           {
             title: this.$t('订单数量'),
             align: 'center',
-            dataIndex: 'poNum'
+            dataIndex: 'poNum',
           },
           // {
           //   title: this.$t('单位'),
@@ -80,7 +80,7 @@
           {
             title: this.$t('批次'),
             align: 'center',
-            dataIndex: 'batchNo'
+            dataIndex: 'batchNo',
           },
           // {
           //   title: this.$t('是否退货'),
@@ -95,12 +95,12 @@
           {
             title: this.$t('备注'),
             align: 'center',
-            dataIndex: 'remark'
-          }
+            dataIndex: 'remark',
+          },
         ],
         url: {
-          listByMainId: '/busi/busiPoH/queryBusiPoIByMainId'
-        }
+          listByMainId: '/busi/busiPoH/queryBusiPoIByMainId',
+        },
       }
     },
     watch: {
@@ -127,9 +127,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

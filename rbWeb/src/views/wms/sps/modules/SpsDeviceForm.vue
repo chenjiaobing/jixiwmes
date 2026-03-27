@@ -61,7 +61,7 @@
               />
             </a-form-model-item>
           </a-col>
-          <a-col :span="8" v-else>
+          <a-col  :span="8" v-else>
             <a-form-model-item
               label="当前位置"
               :labelCol="labelCol"
@@ -138,50 +138,50 @@ export default {
   name: 'SpsDeviceForm',
   components: {},
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
-    }
+      required: false,
+    },
   },
   data() {
     return {
       model: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       confirmLoading: false,
       validatorRules: {},
       url: {
         add: '/sps/spsDevice/add',
         edit: '/sps/spsDevice/edit',
-        queryById: '/sps/spsDevice/queryById'
+        queryById: '/sps/spsDevice/queryById',
       },
       deviceTypeFlag: true,
-      deviceTypeMspFlag: true
+      deviceTypeMspFlag: true,
     }
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   watch: {
     'model.deviceType': {
       immediate: true,
       handler(val) {
         this.deviceTypeChange(val)
-      }
-    }
+      },
+    },
   },
   created() {
-    // 备份model原始值
+    //备份model原始值
     this.modelDefault = JSON.parse(JSON.stringify(this.model))
   },
   methods: {
@@ -196,10 +196,10 @@ export default {
       if (val === 'agv' || val === 'tdm') {
         this.deviceTypeFlag = true
         this.deviceTypeMspFlag = true
-      } else if (val === 'msp') {
+      }else if (val === 'msp') {
         this.deviceTypeMspFlag = false
         this.deviceTypeFlag = false
-      } else {
+      }else {
         this.deviceTypeMspFlag = true
         this.deviceTypeFlag = false
       }
@@ -236,7 +236,7 @@ export default {
     },
     popupCallback(value, row) {
       this.model = Object.assign(this.model, row)
-    }
-  }
+    },
+  },
 }
 </script>

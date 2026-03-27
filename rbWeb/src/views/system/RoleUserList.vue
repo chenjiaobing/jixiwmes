@@ -32,13 +32,13 @@
                     @click="searchQuery"
                     icon="search"
                     style="margin-left: 21px"
-                  >{{ $t('查询') }}</a-button>
+                  >{{$t('查询')}}</a-button>
                   <a-button
                     type="primary"
                     @click="searchReset"
                     icon="reload"
                     style="margin-left: 8px"
-                  >{{ $t('重置') }}</a-button>
+                  >{{$t('重置')}}</a-button>
                 </a-col>
               </span>
             </a-row>
@@ -46,7 +46,7 @@
         </div>
         <!-- 操作按钮区域 -->
         <div class="table-operator" style="margin: 5px 0 10px 2px">
-          <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新建角色') }}</a-button>
+          <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新建角色')}}</a-button>
           <!--<a-button @click="handleEdit(model1)" type="primary" icon="plus">角色编辑</a-button>-->
           <a-upload
             name="file"
@@ -56,19 +56,19 @@
             :action="importExcelUrl"
             @change="handleImportExcel"
           >
-            <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+            <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
           </a-upload>
-          <a-button type="primary" icon="download" @click="handleExportXls('角色管理')">{{ $t('导出') }}</a-button>
+          <a-button type="primary" icon="download" @click="handleExportXls('角色管理')">{{$t('导出')}}</a-button>
         </div>
 
         <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
           <i class="anticon anticon-info-circle ant-alert-icon"></i>
-          {{ $t('已选择') }}
+          {{$t('已选择')}}
           <a>
             <b>{{ selectedRowKeys1.length }}</b>
           </a>
-          {{ $t('项') }}
-          <a style="margin-left: 24px" @click="onClearSelected1">{{ $t('清空') }}</a>
+          {{$t('项')}}
+          <a style="margin-left: 24px" @click="onClearSelected1">{{$t('清空')}}</a>
         </div>
 
         <div style="margin-top: 15px">
@@ -86,7 +86,7 @@
             @change="handleTableChange"
           >
             <span slot="action" slot-scope="text, record">
-              <a @click="handleOpen(record)">{{ $t('用户') }}</a>
+              <a @click="handleOpen(record)">{{$t('用户')}}</a>
               <a-divider type="vertical" />
 
               <!-- <a-dropdown>
@@ -108,13 +108,13 @@
                   </a-menu-item>
                 </a-menu>
               </a-dropdown> -->
-              <a @click="handlePerssion(record.id)">{{ $t('授权') }}</a>
-              <a-divider type="vertical" />
-              <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
-              <a-divider type="vertical" />
-              <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete1(record.id)">
-                <a>{{ $t('删除') }}</a>
-              </a-popconfirm>
+               <a @click="handlePerssion(record.id)">{{$t('授权')}}</a>
+               <a-divider type="vertical" />
+                <a @click="handleEdit(record)">{{$t('编辑')}}</a>
+                <a-divider type="vertical" />
+                <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete1(record.id)">
+                      <a>{{$t('删除')}}</a>
+                </a-popconfirm>
             </span>
           </a-table>
         </div>
@@ -144,13 +144,13 @@
                     @click="searchQuery2"
                     icon="search"
                     style="margin-left: 21px"
-                  >{{ $t('查询') }}</a-button>
+                  >{{$t('查询')}}</a-button>
                   <a-button
                     type="primary"
                     @click="searchReset2"
                     icon="reload"
                     style="margin-left: 8px"
-                  >{{ $t('重置') }}</a-button>
+                  >{{$t('重置')}}</a-button>
                 </a-col>
               </span>
             </a-row>
@@ -163,19 +163,19 @@
             type="primary"
             icon="plus"
             style="margin-top: 16px"
-          >{{ $t('新增用户') }}</a-button>
+          >{{$t('新增用户')}}</a-button>
           <!--<a-button @click="handleEdit2" type="primary" icon="edit" style="margin-top: 16px">用户编辑</a-button>-->
           <a-button
             @click="handleAddUserRole"
             type="primary"
             icon="plus"
             style="margin-top: 16px"
-          >{{ $t('已有用户') }}</a-button>
+          >{{$t('已有用户')}}</a-button>
 
           <a-dropdown v-if="selectedRowKeys2.length > 0">
             <a-menu slot="overlay">
               <a-menu-item key="1" @click="batchDel2">
-                <a-icon type="delete" />{{ $t('删除') }}
+                <a-icon type="delete" />{{$t('删除')}}
               </a-menu-item>
             </a-menu>
             <a-button style="margin-left: 8px">
@@ -188,16 +188,16 @@
         <div>
           <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
             <i class="anticon anticon-info-circle ant-alert-icon"></i>
-            {{ $t('已选择') }}
+            {{$t('已选择')}}
             <a style="font-weight: 600">
               {{
-                selectedRowKeys2.length }}
+              selectedRowKeys2.length }}
             </a>
-            {{ $t('项') }}
+            {{$t('项')}}
             <a
               style="margin-left: 24px"
               @click="onClearSelected2"
-            >{{ $t('清空') }}</a>
+            >{{$t('清空')}}</a>
           </div>
           <a-table
             style="height:500px"
@@ -213,7 +213,7 @@
             @change="handleTableChange2"
           >
             <span slot="action" slot-scope="text, record">
-              <a @click="handleEdit2(record)">{{ $t('编辑') }}</a>
+              <a @click="handleEdit2(record)">{{$t('编辑')}}</a>
               <a-divider type="vertical" />
               <!-- <a-dropdown>
                 <a class="ant-dropdown-link">
@@ -229,7 +229,7 @@
                 </a-menu>
               </a-dropdown> -->
               <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete2(record.id)">
-                <a>{{ $t('删除') }}</a>
+                      <a>{{$t('删除')}}</a>
               </a-popconfirm>
             </span>
           </a-table>
@@ -316,8 +316,8 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
-          width: '200px',
+          fixed: "left",
+          width:'200px',
           scopedSlots: { customRender: 'action' }
         },
         {
@@ -338,7 +338,7 @@ export default {
           customRender: text => {
             return moment(text).format('YYYY-MM-DD')
           }
-        }
+        },
       ],
       columns2: [
         {
@@ -365,7 +365,7 @@ export default {
           align: 'center',
           width: 80,
           dataIndex: 'status_dictText'
-        }
+        },
       ],
 
       // 高级查询参数
@@ -386,7 +386,7 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     },
     leftColMd() {
       return this.selectedRowKeys1.length === 0 ? 24 : 12
@@ -420,21 +420,21 @@ export default {
     onClearSelected() {},
 
     getQueryParams2() {
-      // 获取查询条件
-      const sqp = {}
+      //获取查询条件
+      let sqp = {}
       if (this.superQueryParams2) {
-        sqp.superQueryParams = encodeURI(this.superQueryParams2)
-        sqp.superQueryMatchType = this.superQueryMatchType2
+        sqp['superQueryParams'] = encodeURI(this.superQueryParams2)
+        sqp['superQueryMatchType'] = this.superQueryMatchType2
       }
-      const param = Object.assign(sqp, this.queryParam2, this.isorter2, this.filters2)
+      var param = Object.assign(sqp, this.queryParam2, this.isorter2, this.filters2)
       param.field = this.getQueryField2()
       param.pageNo = this.ipagination2.current
       param.pageSize = this.ipagination2.pageSize
       return filterObj(param)
     },
     getQueryField2() {
-      // TODO 字段权限控制
-      let str = 'id,'
+      //TODO 字段权限控制
+      var str = 'id,'
       this.columns2.forEach(function(value) {
         str += ',' + value.dataIndex
       })
@@ -466,12 +466,12 @@ export default {
         this.$message.error('请设置url.list2属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination2.current = 1
       }
       if (this.currentRoleId === '') return
-      const params = this.getQueryParams2() // 查询条件
+      let params = this.getQueryParams2() //查询条件
       params.roleId = this.currentRoleId
       this.loading2 = true
       getAction(this.url.list2, params).then(res => {
@@ -492,7 +492,7 @@ export default {
         this.$message.error(this.$t('请设置url.delete2属性!'))
         return
       }
-      const that = this
+      var that = this
       deleteAction(that.url.delete2, { roleId: this.currentRoleId, userId: id }).then(res => {
         if (res.success) {
           that.$message.success(res.message)
@@ -509,12 +509,13 @@ export default {
       }
       if (this.selectedRowKeys2.length <= 0) {
         this.$message.warning(this.$t('请选择一条记录！'))
+
       } else {
-        let ids = ''
-        for (let a = 0; a < this.selectedRowKeys2.length; a++) {
+        var ids = ''
+        for (var a = 0; a < this.selectedRowKeys2.length; a++) {
           ids += this.selectedRowKeys2[a] + ','
         }
-        const that = this
+        var that = this
         console.log(this.currentDeptId)
         this.$confirm({
           title: this.$t('确认删除'),
@@ -534,10 +535,10 @@ export default {
       }
     },
     selectOK(data) {
-      const params = {}
+      let params = {}
       params.roleId = this.currentRoleId
       params.userIdList = []
-      for (let a = 0; a < data.length; a++) {
+      for (var a = 0; a < data.length; a++) {
         params.userIdList.push(data[a])
       }
       console.log(params)
@@ -555,7 +556,7 @@ export default {
       if (this.currentRoleId == '') {
         this.$message.error('请选择一个角色!')
       } else {
-        this.$refs.selectUserModal.add()
+        this.$refs.selectUserModal.visible = true
       }
     },
     handleOpen(record) {
@@ -566,14 +567,14 @@ export default {
       this.onClearSelected2()
       this.loadData2()
     },
-    /* handleEdit: function(record) {
+    /*handleEdit: function(record) {
         if (this.currentRoleId == '') {
           this.$message.error('请选择一个角色!')
         } else {
           this.$refs.modalForm.edit(record)
           this.$refs.modalForm.title = '编辑'
         }
-      }, */
+      },*/
     searchQuery2() {
       this.loadData2(1)
     },
@@ -582,17 +583,17 @@ export default {
       this.loadData2(1)
     },
     handleTableChange2(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
         this.isorter2.column = sorter.field
-        this.isorter2.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter2.order = 'ascend' == sorter.order ? 'asc' : 'desc'
       }
       this.ipagination2 = pagination
       this.loadData2()
     },
     hideUserList() {
-      // this.rightcolval = 0
+      //this.rightcolval = 0
       this.selectedRowKeys1 = []
     },
     handlePerssion(roleId) {

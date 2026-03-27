@@ -123,8 +123,7 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未完成">
         <a-tab-pane :tab="$t('未完成') + '(' + statusTotal1.wwc + ')'" key="未完成">
-          <e-table
-            headingCode="BusiImList2"
+          <e-table headingCode="BusiImList2"
             ref="table"
             size="middle"
             bordered
@@ -166,13 +165,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span v-has="'admin:rukuDwLoad'">{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -232,8 +225,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成') + '(' + statusTotal1.ywc + ')'" key="已完成">
-          <e-table
-            headingCode="BusiImList2"
+          <e-table headingCode="BusiImList2"
             ref="table"
             size="middle"
             bordered
@@ -273,13 +265,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span v-has="'admin:rukuDwLoad'">{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -322,8 +308,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已取消') + '(' + statusTotal1.yqx + ')'" key="已取消">
-          <e-table
-            headingCode="BusiImList2"
+          <e-table headingCode="BusiImList2"
             ref="table"
             size="middle"
             bordered
@@ -365,13 +350,7 @@
 
             <template slot="fileSlot" slot-scope="text">
               <span v-if="!text" style="font-size: 12px; font-style: italic">{{ $t('无文件') }}</span>
-              <a-button
-                v-else
-                ghost
-                type="primary"
-                icon="download"
-                size="small"
-                @click="downloadFile(text)">
+              <a-button v-else ghost type="primary" icon="download" size="small" @click="downloadFile(text)">
                 <span>{{ $t('下载') }}</span>
               </a-button>
             </template>
@@ -416,11 +395,8 @@
           </a-select>
         </a-form-item>
         <a-form-item :label="$t('下一审批人')" v-show="isGateway">
-          <a-alert
-            type="info"
-            showIcon
-            message="分支网关处不支持自定义选择下一审批人，将自动下发给所有可审批人。"
-          >，将发送给下一节点所有人</a-alert
+          <a-alert type="info" showIcon message="分支网关处不支持自定义选择下一审批人，将自动下发给所有可审批人。"
+            >，将发送给下一节点所有人</a-alert
           >
         </a-form-item>
         <a-form-item :label="$t('优先级')" prop="priority">
@@ -477,7 +453,7 @@ export default {
     OperateGuidance,
     BusiImModal4,
     BusiImRepairModal,
-    BusiImYuekuModal
+    BusiImYuekuModal,
   },
   data() {
     return {
@@ -497,90 +473,90 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          fixed: "left",
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('履行单号'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
 
         {
           title: this.$t('计划单号'),
           align: 'center',
-          dataIndex: 'orderCodePlan'
+          dataIndex: 'orderCodePlan',
         },
         {
           title: this.$t('提派单'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('订单状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         {
           title: this.$t('物流服务单名称'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('方案类型'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('物流服务单类型'),
           align: 'center',
-          dataIndex: 'serviceTypeName'
+          dataIndex: 'serviceTypeName',
         },
         {
           title: this.$t('发货地'),
           align: 'center',
-          dataIndex: 'sendSite'
+          dataIndex: 'sendSite',
         },
         {
           title: this.$t('收货地'),
           align: 'center',
-          dataIndex: 'destSite'
+          dataIndex: 'destSite',
         },
         {
           title: this.$t('外部关联单号'),
           align: 'center',
-          dataIndex: 'logisticsCode'
+          dataIndex: 'logisticsCode',
         },
         {
           title: this.$t('更新时间'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('创建时间'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('运输方式'),
           align: 'center',
-          dataIndex: 'classType'
+          dataIndex: 'classType',
         },
         {
           title: this.$t('服务项目'),
           align: 'center',
-          dataIndex: 'itemName'
+          dataIndex: 'itemName',
         },
         {
           title: this.$t('收货地'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('理货维度'),
           align: 'center',
-          dataIndex: 'tallyType'
-        }
+          dataIndex: 'tallyType',
+        },
       ],
       // 字典选项
       dictOptions: {},
@@ -596,7 +572,7 @@ export default {
         getProcessDataList: '/activiti_process/listData',
         getFirstNode: '/actProcessIns/getFirstNodeTob',
         applyBusinessTob: '/actProcessIns/applyTob',
-        getBusinessByTableIdAndName: '/actBusiness/getBusinessByTableIdAndName'
+        getBusinessByTableIdAndName: '/actBusiness/getBusinessByTableIdAndName',
       },
       superFieldList: [],
       processData: {},
@@ -611,7 +587,7 @@ export default {
       imNo: '',
       lckey: 'nrwc',
       imStatus: '未完成',
-      statusTotal1: {}
+      statusTotal1: {},
     }
   },
   created() {
@@ -624,8 +600,8 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return window._CONFIG.domianURL + this.url.importExcelUrl
-    }
+      return window._CONFIG['domianURL'] + this.url.importExcelUrl
+    },
   },
   methods: {
     // 数据对比点击事件
@@ -686,16 +662,16 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未完成') {
             this.total4 = res.result.total
@@ -707,7 +683,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -722,7 +698,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'imNo', text: '收货计划单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'orderType', text: '订单类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
@@ -748,8 +724,8 @@ export default {
       this.$refs.print.show('ruku', record.imNo)
     },
     quxiaoyuyue(imNo) {
-      getAction('/busi/busiTaskIm/updateTaskStatus', {
-        imNo
+      getAction(`/busi/busiTaskIm/updateTaskStatus`, {
+        imNo: imNo,
       }).then((res) => {
         if (res.success) {
           this.imNo = ''
@@ -761,8 +737,8 @@ export default {
       })
     },
     querenshouhuo(imNo) {
-      getAction('/busi/busiIm/gysquerenshouhuo', {
-        imNo
+      getAction(`/busi/busiIm/gysquerenshouhuo`, {
+        imNo: imNo,
       }).then((res) => {
         if (res.success) {
           this.imNo = ''
@@ -774,8 +750,8 @@ export default {
       })
     },
     wanchengyuyue(imNo) {
-      getAction('/busi/busiTaskIm/fulfilIm', {
-        imNo
+      getAction(`/busi/busiTaskIm/fulfilIm`, {
+        imNo: imNo,
       }).then((res) => {
         if (res.success) {
           this.imNo = ''
@@ -835,21 +811,21 @@ export default {
       } else {
         this.Ids = []
         this.selectionRows.forEach((item) => {
-          const choseId = {
-            id: item.id
+          let choseId = {
+            id: item.id,
           }
           this.Ids.push(choseId)
         })
         // console.log(this.Ids, '我是id和数量')
       }
-      const that = this
+      var that = this
       that.$confirm({
         title: this.$t('确认操作'),
         content: '是否生成计划任务?',
         onOk: function () {
-          postAction('/base/webPapi/postdata', {
+          postAction(`/base/webPapi/postdata`, {
             list01: that.Ids,
-            sourceType: 'jihua'
+            sourceType: 'jihua',
           }).then((res) => {
             if (res.success) {
               that.$message.success(res.message)
@@ -857,7 +833,7 @@ export default {
               that.$message.error(res.message)
             }
           })
-        }
+        },
       })
     },
     // ------------------------------- 工作流使用 -------------------------------------------------------
@@ -867,7 +843,7 @@ export default {
       v.lckey = this.lckey
       this.getAction(this.url.getProcessDataList, { lckey: v.lckey, status: 1, roles: true }).then((res) => {
         if (res.success) {
-          const result = res.result || []
+          let result = res.result || []
           if (result.length > 0) {
             this.processData = result[0]
             if (!this.processData.id || this.processData.id == 'null') {
@@ -882,7 +858,7 @@ export default {
             this.getAction(this.url.getFirstNode, {
               procDefId: this.processData.id,
               tableId: v.id,
-              tableName: this.processData.businessTable
+              tableName: this.processData.businessTable,
             }).then((res) => {
               if (res.success) {
                 this.modalVisible = true
@@ -899,7 +875,7 @@ export default {
                   this.error = ''
                   this.assigneeList = res.result.users
                   // 默认勾选
-                  const ids = []
+                  let ids = []
                   res.result.users.forEach((e) => {
                     ids.push(e.username)
                   })
@@ -938,7 +914,7 @@ export default {
         return
       }
       this.submitLoading = true
-      const params = Object.assign({}, this.form)
+      let params = Object.assign({}, this.form)
       params.assignees = params.assignees.join(',')
       params.tableName = this.processData.businessTable
       params.tableId = this.selectedMainId
@@ -957,10 +933,10 @@ export default {
           }
         })
         .finally(() => (this.submitLoading = false))
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 @import '~@assets/less/common.less';
 </style>

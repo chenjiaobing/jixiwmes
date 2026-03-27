@@ -15,21 +15,21 @@
               <a-input :placeholder="$t('请输入所有者名称')" v-model="queryParam.ownerName"></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item :label="$t('盛具名称')">
-              <a-input :placeholder="$t('请输入盛具名称')" v-model="queryParam.containerType"></a-input>
-            </a-form-item>
-          </a-col>
-          <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
+             <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('盛具名称')">
+                <a-input :placeholder="$t('请输入盛具名称')" v-model="queryParam.containerType"></a-input>
+              </a-form-item>
+            </a-col>
+            <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('耗材区分')">
               <j-dict-select-tag :placeholder="$t('请选择耗材区分')" v-model="queryParam.containerGenre" dictCode="container_Genre"/>
             </a-form-item>
           </a-col> -->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
-              <!--              <a @click="handleToggleSearch" style="margin-left: 8px">
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
+<!--              <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
               </a>-->
@@ -42,16 +42,10 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('盛具主表')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('盛具主表')">{{$t('导出')}}</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query :fieldList="superFieldList" ref="superQueryModal" @handleSuperQuery="handleSuperQuery"></j-super-query>
@@ -60,12 +54,11 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
-      <e-table
-        headingCode="BaseContainerList"
+      <e-table headingCode="BaseContainerList"
         ref="table"
         size="middle"
         bordered
@@ -84,11 +77,11 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -96,17 +89,17 @@
             icon="download"
             size="small"
             @click="downloadFile(text)">
-            {{ $t('下载') }}
+            {{$t('下载')}}
           </a-button>
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+            <a>{{$t('删除')}}</a>
           </a-popconfirm>
-          <!--          <a-dropdown>
+<!--          <a-dropdown>
             <a class="ant-dropdown-link">{{$t('更多')}} <a-icon type="down" /></a>
             <a-menu slot="overlay">
               <a-menu-item>
@@ -136,12 +129,12 @@
   import BaseContainerModal from './modules/BaseContainerModal'
   import { getAction } from '@/api/manage'
   import BaseContainerTypeList from './BaseContainerTypeList'
-  import { initDictOptions, filterMultiDictText } from '@/components/dict/JDictSelectUtil'
+  import {initDictOptions,filterMultiDictText} from '@/components/dict/JDictSelectUtil'
   import '@/assets/less/TableExpand.less'
 
   export default {
-    name: 'BaseContainerList',
-    mixins: [JeecgListMixin],
+    name: "BaseContainerList",
+    mixins:[JeecgListMixin],
     components: {
       BaseContainerTypeList,
       BaseContainerModal
@@ -263,44 +256,44 @@
           dataIndex: 'action',
           align: 'center',
           fixed: 'right',
-          scopedSlots: { customRender: 'action' }
-        }
+          scopedSlots: { customRender: 'action' },
+        },
       ],
         url: {
-          list: '/base/baseContainer/list',
-          delete: '/base/baseContainer/delete',
-          deleteBatch: '/base/baseContainer/deleteBatch',
-          exportXlsUrl: '/base/baseContainer/exportXls',
-          importExcelUrl: 'base/baseContainer/importExcel'
+          list: "/base/baseContainer/list",
+          delete: "/base/baseContainer/delete",
+          deleteBatch: "/base/baseContainer/deleteBatch",
+          exportXlsUrl: "/base/baseContainer/exportXls",
+          importExcelUrl: "base/baseContainer/importExcel",
         },
-        dictOptions: {
+        dictOptions:{
         },
         /* 分页参数 */
-        ipagination: {
+        ipagination:{
           current: 1,
           pageSize: 5,
           pageSizeOptions: ['5', '10', '50'],
           showTotal: (total, range) => {
-            return range[0] + '-' + range[1] + ' 共' + total + '条'
+            return range[0] + "-" + range[1] + " 共" + total + "条"
           },
           showQuickJumper: true,
           showSizeChanger: true,
           total: 0
         },
-        selectedMainId: '',
-        superFieldList: []
+        selectedMainId:'',
+        superFieldList:[],
       }
     },
     created() {
-      this.getSuperFieldList()
+      this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
       }
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
         initDictOptions('base_supply,supply_no,supply_zh_name').then((res) => {
           if (res.success) {
             this.$set(this.dictOptions, 'ownerNo', res.result)
@@ -311,59 +304,59 @@
         return {
           on: {
             click: () => {
-              this.onSelectChange(record.containerType.split(','), [record])
+              this.onSelectChange(record.containerType.split(","), [record]);
             }
           }
         }
       },
       onClearSelected() {
-        this.selectedRowKeys = []
-        this.selectionRows = []
-        this.selectedMainId = ''
+        this.selectedRowKeys = [];
+        this.selectionRows = [];
+        this.selectedMainId=''
       },
       onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedMainId = selectedRowKeys[0]
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedMainId=selectedRowKeys[0]
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
       },
       loadData(arg) {
-        if (!this.url.list) {
-          this.$message.error('请设置url.list属性!')
+        if(!this.url.list){
+          this.$message.error("请设置url.list属性!")
           return
         }
-        // 加载数据 若传入参数1则加载第一页的内容
+        //加载数据 若传入参数1则加载第一页的内容
         if (arg === 1) {
-          this.ipagination.current = 1
+          this.ipagination.current = 1;
         }
         this.onClearSelected()
-        const params = this.getQueryParams()// 查询条件
-        this.loading = true
+        var params = this.getQueryParams();//查询条件
+        this.loading = true;
         getAction(this.url.list, params).then((res) => {
           if (res.success) {
-            this.dataSource = res.result.records
-            this.ipagination.total = res.result.total
+            this.dataSource = res.result.records;
+            this.ipagination.total = res.result.total;
           }
-          if (res.code === 510) {
+          if(res.code===510){
             this.$message.warning(res.message)
           }
-          this.loading = false
+          this.loading = false;
         })
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'sel_search', value: 'ownerNo', text: '所有者代码', dictTable: 'base_supply', dictText: 'supply_no', dictCode: 'supply_zh_name' })
-        fieldList.push({ type: 'string', value: 'ownerName', text: '所有者名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'containerType', text: '盛具类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })
-        fieldList.push({ type: 'BigDecimal', value: 'longs', text: '长', dictCode: '' })
-        fieldList.push({ type: 'BigDecimal', value: 'widths', text: '宽', dictCode: '' })
-        fieldList.push({ type: 'BigDecimal', value: 'heighs', text: '高', dictCode: '' })
-        fieldList.push({ type: 'BigDecimal', value: 'useLimit', text: '生命周期(月)', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'volume', text: '容积', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'capacity', text: '容量', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ownWeight', text: '自重', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ownVolume', text: '自身体积', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'storeType', text: '存储类型', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'sel_search',value:'ownerNo',text:'所有者代码',dictTable:'base_supply', dictText:'supply_no', dictCode:'supply_zh_name'})
+        fieldList.push({type:'string',value:'ownerName',text:'所有者名称',dictCode:''})
+        fieldList.push({type:'string',value:'containerType',text:'盛具类型',dictCode:''})
+        fieldList.push({type:'string',value:'remark',text:'备注',dictCode:''})
+        fieldList.push({type:'BigDecimal',value:'longs',text:'长',dictCode:''})
+        fieldList.push({type:'BigDecimal',value:'widths',text:'宽',dictCode:''})
+        fieldList.push({type:'BigDecimal',value:'heighs',text:'高',dictCode:''})
+        fieldList.push({type:'BigDecimal',value:'useLimit',text:'生命周期(月)',dictCode:''})
+        fieldList.push({type:'string',value:'volume',text:'容积',dictCode:''})
+        fieldList.push({type:'string',value:'capacity',text:'容量',dictCode:''})
+        fieldList.push({type:'string',value:'ownWeight',text:'自重',dictCode:''})
+        fieldList.push({type:'string',value:'ownVolume',text:'自身体积',dictCode:''})
+        fieldList.push({type:'string',value:'storeType',text:'存储类型',dictCode:''})
         this.superFieldList = fieldList
       }
     }

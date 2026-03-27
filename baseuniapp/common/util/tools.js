@@ -24,7 +24,7 @@ export function throttle(fn, wait = 1500){
       }, Math.max(wait - (Date.now() - lastTime), 0));
     }
   };
-};
+}
 
 /**
  * 函数防抖方法
@@ -51,7 +51,7 @@ export function debounce(fn, delay = 1000){
       fn.apply(context, args);
     }, delay);
   };
-};
+}
 
 
 /**
@@ -62,7 +62,7 @@ export function getRoute(){
 	let curRoute = routes[routes.length - 1].route //获取当前页面路由
 	console.log(curRoute,'路由')
 	return curRoute;
-};
+}
 
 /**
  * 组装input组件用的对象
@@ -84,7 +84,7 @@ export function getTitleObj(tagCont,title,value1,value2,value3){
 		value3: value3,
 	}
 	return item;
-};
+}
 
 /**
  * 刷新主页
@@ -100,7 +100,7 @@ export function refreshIndex(){
 	pageObj.$vm.$refs.ytaskNo = ''
 	pageObj.$vm.$refs.receive.getCountTask()
 	console.log(pageObj.$vm.$refs.receive,'上一页')
-};
+}
 
 /**
  * 日期时间格式化函数

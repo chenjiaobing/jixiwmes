@@ -1,7 +1,6 @@
 package com.base.modules.wms.busi.controller;
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.io.resource.ResourceUtil;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.ExcelWriter;
 import com.alibaba.excel.metadata.data.WriteCellData;
@@ -10,7 +9,6 @@ import com.alibaba.excel.write.metadata.WriteSheet;
 import com.alibaba.excel.write.metadata.fill.FillWrapper;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.aliyun.oss.common.utils.HttpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -23,7 +21,6 @@ import com.base.common.aspect.annotation.PermissionData;
 import com.base.common.constant.CommonConstant;
 import com.base.common.constant.CommonConstant2022;
 import com.base.common.system.query.QueryGenerator;
-import com.base.common.util.HttpUtils;
 import com.base.common.util.RedisUtil;
 import com.base.common.util.StringUtil;
 import com.base.modules.Hl.entity.VHlKwkc;
@@ -43,7 +40,6 @@ import com.base.modules.wms.busi.service.*;
 import com.base.modules.wms.busi.service.impl.BdtPushInterface;
 import com.base.modules.wms.busi.vo.*;
 import com.base.modules.wms.busi.webapi.entity.ApiPostPage;
-import com.base.modules.wms.busi.webapi.entity.BusiStockWv;
 import com.base.modules.wms.config.entity.ConfWh;
 import com.base.modules.wms.config.entity.ConfWhControl;
 import com.base.modules.wms.config.service.impl.ConfWhServiceImpl;
@@ -79,11 +75,8 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.ModelAndView;
 
-import javax.print.PrintService;
-import javax.print.PrintServiceLookup;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.awt.print.*;
 import java.io.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -98,8 +91,6 @@ import java.util.stream.Collectors;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
 
 import static com.base.common.constant.CommonConstant.*;
 import static com.base.common.constant.CommonConstant2022.BUSI_OM_TYPE;
@@ -662,7 +653,7 @@ public class BusiOmController {
     @PermissionData(pageComponent = "wms/busi/BusiOmList")
     public Result<?> getStatusTotal(@RequestParam(required = false, name = "omType") String omType,
                                     HttpServletRequest req) {
-        String auth = QueryGenerator.installAuthJdbc(BusiOm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***" + auth);
         List<String> list = null;
         if (StringUtils.isNotBlank(omType)) {
@@ -2152,7 +2143,7 @@ public class BusiOmController {
         map.put("taskType", taskType);
         List<BusiTaskIm> taskList = busiTaskImService.getTaskListexpressNo2(map);
 
-        return Result.ok(taskList);
+        return Result.ok(String.valueOf(taskList));
     }
 
 
@@ -2177,7 +2168,7 @@ public class BusiOmController {
         map.put("goodsNo", goodsNo);
         List<BusiTaskIm> taskList = busiTaskImService.getTaskListecfj(map);
 
-        return Result.ok(taskList);
+        return Result.ok(String.valueOf(taskList));
     }
 
     /**
@@ -2300,7 +2291,7 @@ public class BusiOmController {
                 result.add(liststackre);
             }
         }
-        return Result.ok(result);
+        return Result.ok(result.toString());
     }
 
     private void getAndAddStack(String StackNo) {
@@ -2337,7 +2328,7 @@ public class BusiOmController {
         BusiTaskIm busiTaskIm = busiTaskImService.getOne(qw);
         BigDecimal a = new BigDecimal(1);
         busiTaskIm.setScanNum(busiTaskIm.getScanNum().add(a));
-        return Result.ok(busiTaskImService.updateById(busiTaskIm));
+        return Result.ok(String.valueOf(busiTaskImService.updateById(busiTaskIm)));
     }
 
     /**
@@ -2365,7 +2356,7 @@ public class BusiOmController {
         map.put("warehouseCode", warehouseCode);
         map.put("productLink", productLink);
         IPage<BusiTaskIm> allChukuYwc = busiTaskImService.getAllChukuYwc(page, map);
-        return Result.ok(allChukuYwc);
+        return Result.ok(String.valueOf(allChukuYwc));
     }
 
 

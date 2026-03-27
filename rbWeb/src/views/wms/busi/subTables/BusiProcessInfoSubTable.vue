@@ -16,13 +16,13 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
         v-else
         ghost
@@ -31,7 +31,7 @@
         size="small"
         @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -48,7 +48,7 @@ export default {
   props: {
     record: {
       type: Object,
-      default: null
+      default: null,
     }
   },
   data() {
@@ -62,38 +62,38 @@ export default {
         {
           title: this.$t('订单号'),
           align: 'center',
-          dataIndex: 'query01'
+          dataIndex: 'query01',
         },
         {
           title: this.$t('工序'),
           align: 'center',
-          dataIndex: 'query02'
+          dataIndex: 'query02',
         },
         {
           title: this.$t('工厂'),
-          align: 'center',
+          align:"center",
           dataIndex: 'query03'
         },
         {
           title: this.$t('工作中心'),
-          align: 'center',
+          align:"center",
           dataIndex: 'query04'
         },
         {
           title: this.$t('工作中心描述'),
           align: 'center',
-          dataIndex: 'query05'
+          dataIndex: 'query05',
         },
         {
           title: this.$t('数量'),
           align: 'center',
-          dataIndex: 'query06'
+          dataIndex: 'query06',
         },
         {
           title: this.$t('二维码'),
           align: 'center',
-          dataIndex: 'query07'
-        }
+          dataIndex: 'query07',
+        },
         // {
         //   title: this.$t('工序'),
         //   align: 'center',
@@ -111,8 +111,8 @@ export default {
         // },
       ],
       url: {
-        listByMainId: '/busi/busiWork/queryBusiProcessInfoByMainId'
-      }
+        listByMainId: '/busi/busiWork/queryBusiProcessInfoByMainId',
+      },
     }
   },
   watch: {
@@ -139,9 +139,9 @@ export default {
       }).finally(() => {
         this.loading = false
       })
-    }
+    },
 
-  }
+  },
 }
 </script>
 

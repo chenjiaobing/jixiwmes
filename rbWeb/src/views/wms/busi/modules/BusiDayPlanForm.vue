@@ -16,7 +16,7 @@
           <a-col :span="span">
             <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whCusCode">
               <!-- <a-input v-model="model.whCusCode" :placeholder="$t('请输入仓库代码')"  ></a-input> -->
-              <j-search-select-tag v-model="model.whCusCode" dict="conf_wh,wh_name,wh_no" />
+              <j-search-select-tag v-model="model.whCusCode" dict="conf_wh,wh_name,wh_no"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -26,14 +26,15 @@
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('采购计划号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="planId">
-              <a-input v-model="model.planId" :placeholder="$t('请输入采购计划号')" ></a-input>
+              <a-input v-model="model.planId" :placeholder="$t('请输入采购计划号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('物流单号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="expressNo">
-              <a-input v-model="model.expressNo" :placeholder="$t('请输入物流单号')" ></a-input>
+              <a-input v-model="model.expressNo" :placeholder="$t('请输入物流单号')"  ></a-input>
             </a-form-model-item>
           </a-col>
+
 
           <a-col :span="span">
             <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="partCode">
@@ -56,12 +57,12 @@
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supCusCode">
-              <a-input v-model="model.supCusCode" :placeholder="$t('请输入供应商代码')" disabled></a-input>
+              <a-input v-model="model.supCusCode" :placeholder="$t('请输入供应商代码')"  disabled></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supCusName">
-              <a-input v-model="model.supCusName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
+              <a-input v-model="model.supCusName" :placeholder="$t('请输入供应商名称')"  disabled></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -69,11 +70,11 @@
               <a-input v-model="model.partName" :placeholder="$t('请输入物料名称')" disabled ></a-input>
             </a-form-model-item>
           </a-col>
-          <a-col :span="span">
+            <a-col :span="span">
             <a-form-model-item :label="$t('计量单位')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="meaUnit">
-              <a-input v-model="model.meaUnit" :placeholder="$t('请输入计量单位')" disabled></a-input>
+            <a-input v-model="model.meaUnit" :placeholder="$t('请输入计量单位')"  disabled></a-input>
             </a-form-model-item>
-          </a-col>
+            </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('来料类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="imGoodsType">
                <j-dict-select-tag type="list" v-model="model.imGoodsType" dictCode="im_Goods_Type" :placeholder="$t('请选择来料类型')" />
@@ -81,7 +82,7 @@
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('计划数量')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="num">
-              <a-input v-model="model.num" :placeholder="$t('请输入计划数量')" ></a-input>
+              <a-input v-model="model.num" :placeholder="$t('请输入计划数量')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -101,18 +102,13 @@
           </a-col> -->
           <a-col :span="span">
             <a-form-model-item :label="$t('货运代理')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="hyProxy">
-              <j-dict-select-tag
-                type="list"
-                v-model="model.hyProxy"
-                dictCode="hy_agent"
-                @change="change"
-                :triggerChange="true"
-                :placeholder="$t('请选择货运代理')" />
+              <j-dict-select-tag type="list" v-model="model.hyProxy" dictCode="hy_agent"
+              @change="change" :triggerChange="true" :placeholder="$t('请选择货运代理')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('货运代理名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="hyProxyName">
-              <a-input :placeholder="$t('请选择货运代理名称')" v-model="model.hyProxyName" style="width: 100%" disabled/>
+              <a-input :placeholder="$t('请选择货运代理名称')" v-model="model.hyProxyName"  style="width: 100%" disabled/>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="span">
@@ -122,7 +118,7 @@
           </a-col> -->
           <a-col :span="span">
             <a-form-model-item :label="$t('计划员')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="planMen">
-              <a-input v-model="model.planMen" :placeholder="$t('请输入计划员')" ></a-input>
+              <a-input v-model="model.planMen" :placeholder="$t('请输入计划员')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="span">
@@ -132,7 +128,7 @@
           </a-col> -->
           <a-col :span="span">
             <a-form-model-item :label="$t('到货地点')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="facAddr">
-              <a-input v-model="model.facAddr" :placeholder="$t('请输入到货地点')" ></a-input>
+              <a-input v-model="model.facAddr" :placeholder="$t('请输入到货地点')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="span">
@@ -152,14 +148,14 @@
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('备注')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="remark">
-              <a-input v-model="model.remark" :placeholder="$t('请输入备注')" ></a-input>
+              <a-input v-model="model.remark" :placeholder="$t('请输入备注')"  ></a-input>
             </a-form-model-item>
           </a-col>
-          <!-- <a-col :span="span"> -->
-          <!-- <a-form-model-item :label="$t('计划类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="planType"> -->
-          <!-- <a-input v-model="model.planType" :placeholder="$t('请输入计划类型')"  ></a-input> -->
-          <!-- <j-dict-select-tag v-model="model.planType" :placeholder="$t('请选择计划类型')" dictCode="plan_type"/> -->
-          <!-- </a-form-model-item> -->
+           <!-- <a-col :span="span"> -->
+            <!-- <a-form-model-item :label="$t('计划类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="planType"> -->
+               <!-- <a-input v-model="model.planType" :placeholder="$t('请输入计划类型')"  ></a-input> -->
+              <!-- <j-dict-select-tag v-model="model.planType" :placeholder="$t('请选择计划类型')" dictCode="plan_type"/> -->
+            <!-- </a-form-model-item> -->
           <!-- </a-col> -->
           <!-- <a-col :span="span">
             <a-form-model-item :label="$t('生产日期')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="proDate">
@@ -309,7 +305,7 @@
 
   import { httpAction, getAction } from '@/api/manage'
   import { validateDuplicateValue } from '@/utils/util'
-  import { UI_CACHE_DB_DICT_DATA } from '@/store/mutation-types'
+  import { UI_CACHE_DB_DICT_DATA } from "@/store/mutation-types"
   import Vue from 'vue'
   import { axios } from '@/utils/request'
 
@@ -318,7 +314,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -327,110 +323,112 @@
     },
     data () {
       return {
-        model: {
-          hyProxy: undefined,
-          hyProxyName: ''
+        model:{
+          hyProxy:undefined,
+          hyProxyName:''
          },
-         span: '12',
+         span:'12',
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 14 }
+          sm: { span: 14 },
         },
         confirmLoading: false,
         validatorRules: {
            whCusCode: [
-              { required: true, message: '请输入仓库代码!' }
+              { required: true, message: '请输入仓库代码!'},
            ],
            num: [
-              { required: true, message: '请输入计划数量!' }
+              { required: true, message: '请输入计划数量!'},
            ],
            partCode: [
-              { required: true, message: '请选择物料件号!' }
+              { required: true, message: '请选择物料件号!'},
            ],
            tqzbDate: [
-              { required: true, message: '请输入提前准备时间!' }
+              { required: true, message: '请输入提前准备时间!'},
            ],
            arriDate: [
-              { required: true, message: '请选择上线时间!' }
-           ]
+              { required: true, message: '请选择上线时间!'},
+           ],
         },
         url: {
-          add: '/busi/busiDayPlan/add',
-          edit: '/busi/busiDayPlan/edit',
-          queryById: '/busi/busiDayPlan/queryById'
+          add: "/busi/busiDayPlan/add",
+          edit: "/busi/busiDayPlan/edit",
+          queryById: "/busi/busiDayPlan/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
+       //备份model原始值
       this.modelDefault = JSON.parse(JSON.stringify(this.model))
+
     },
     methods: {
-      change(val) {
-        console.log(val, '我被改变了')
-        if (val == '') {
+      change(val){
+        console.log(val,'我被改变了')
+        if(val == ''){
           this.model.hyProxyName = ''
           return
         }
         // console.log('我变化了',this.model.hyProxy,val)
         this.model.hyProxy = val
-        const obj = Vue.ls.get(UI_CACHE_DB_DICT_DATA)
-        obj.hy_agent1.forEach(item => {
-          console.log(item.text)
+        const obj = Vue.ls.get(UI_CACHE_DB_DICT_DATA);
+        obj.hy_agent1.forEach(item =>{
+          console.log(item.text,)
           console.log(this.model.hyProxy)
-          if (item.text == this.model.hyProxy) {
+          if(item.text == this.model.hyProxy){
             this.model.hyProxyName = item.value
           }
         })
       },
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
             // console.log(this.model.arriDate,89899889898989)
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
       },
-      popupCallback(value, row) {
-        this.model = Object.assign(this.model, row)
-     }
+      popupCallback(value,row){
+        this.model = Object.assign(this.model, row);
+     },
     }
   }
 </script>

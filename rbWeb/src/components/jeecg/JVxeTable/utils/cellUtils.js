@@ -4,7 +4,7 @@ import JVxeCellMixins from '../mixins/JVxeCellMixins'
 export const JVXERenderType = {
   editer: 'editer',
   spaner: 'spaner',
-  default: 'default'
+  default: 'default',
 }
 
 /** 安装所有vxe组件 */
@@ -40,7 +40,7 @@ export function installEditRender(VXETable, type, comp, spanComp) {
     // 显示模板
     renderCell: createRender(spanComp, enhanced, JVXERenderType.spaner),
     // 增强注册
-    ...enhanced.installOptions
+    ...enhanced.installOptions,
   })
 }
 
@@ -52,7 +52,7 @@ export function installCellRender(VXETable, type, comp = AllCells[JVXETypes.norm
     // 默认显示模板
     renderDefault: createRender(comp, enhanced, JVXERenderType.default),
     // 增强注册
-    ...enhanced.installOptions
+    ...enhanced.installOptions,
   })
 }
 
@@ -63,9 +63,9 @@ function createRender(comp, enhanced, renderType) {
         value: params.row[params.column.property],
         row: params.row,
         column: params.column,
-        params,
-        renderOptions,
-        renderType
+        params: params,
+        renderOptions: renderOptions,
+        renderType: renderType,
       }
     })]
   }
@@ -76,7 +76,7 @@ const AllCellsMixins = new Map()
 
 /** 获取某个组件的增强 */
 export function getEnhanced(type) {
-  const cell = AllCells[type]
+  let cell = AllCells[type]
   if (cell && cell.enhanced) {
     return cell.enhanced
   }
@@ -94,11 +94,11 @@ export function getEnhancedMixins(type, name) {
   if (AllCellsMixins.has(type)) {
     return getByName(AllCellsMixins.get(type))
   }
-  const defEnhanced = JVxeCellMixins.enhanced
-  const enhanced = getEnhanced(type)
+  let defEnhanced = JVxeCellMixins.enhanced
+  let enhanced = getEnhanced(type)
   if (enhanced) {
     Object.keys(defEnhanced).forEach(key => {
-      const def = defEnhanced[key]
+      let def = defEnhanced[key]
       if (enhanced.hasOwnProperty(key)) {
         // 方法如果存在就不覆盖
         if (typeof def !== 'function' && typeof def !== 'string') {
@@ -114,6 +114,7 @@ export function getEnhancedMixins(type, name) {
   AllCellsMixins.set(type, defEnhanced)
   return getByName(defEnhanced)
 }
+
 
 /** 辅助方法：替换${...}变量 */
 export function replaceProps(col, value) {

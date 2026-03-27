@@ -1,7 +1,7 @@
 <template>
   <e-table
     rowKey="id"
-    headingCode="BaseGoodsStorSubTable"
+        headingCode="BaseGoodsStorSubTable"
     size="middle"
     bordered
     :loading="loading"
@@ -16,22 +16,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -48,7 +48,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -61,12 +61,12 @@
           {
             title: '物料名称',
             align: 'center',
-            dataIndex: 'goodsName'
+            dataIndex: 'goodsName',
           },
           {
             title: '物料件号',
             align: 'center',
-            dataIndex: 'goodsNo'
+            dataIndex: 'goodsNo',
           },
           {
             title: '存储类型',
@@ -81,37 +81,37 @@
           {
             title: '库存',
             align: 'center',
-            dataIndex: 'goodsStock'
+            dataIndex: 'goodsStock',
           },
           {
             title: '仓储附件',
             align: 'center',
-            dataIndex: 'goodsFileId'
+            dataIndex: 'goodsFileId',
           },
           {
             title: '库存上限',
             align: 'center',
-            dataIndex: 'maxStock'
+            dataIndex: 'maxStock',
           },
           {
             title: '库存下限',
             align: 'center',
-            dataIndex: 'minStock'
+            dataIndex: 'minStock',
           },
           {
             title: '控制数量',
             align: 'center',
-            dataIndex: 'controlNum'
+            dataIndex: 'controlNum',
           },
           {
             title: '补充数量',
             align: 'center',
-            dataIndex: 'repNum'
-          }
+            dataIndex: 'repNum',
+          },
         ],
         url: {
-          listByMainId: '/base/baseGoods/queryBaseGoodsStorByMainId'
-        }
+          listByMainId: '/base/baseGoods/queryBaseGoodsStorByMainId',
+        },
       }
     },
     watch: {
@@ -138,9 +138,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

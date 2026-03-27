@@ -102,7 +102,7 @@
 
   export default {
     name: 'BusiReportList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       BusiReportModal
     },
@@ -114,48 +114,48 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '唯一ID',
-            align: 'center',
+            title:'唯一ID',
+            align:"center",
             dataIndex: 'msgid'
           },
           {
-            title: '行项目',
-            align: 'center',
+            title:'行项目',
+            align:"center",
             dataIndex: 'item'
           },
           {
-            title: '接口编号',
-            align: 'center',
+            title:'接口编号',
+            align:"center",
             dataIndex: 'intfid'
           },
           {
-            title: '机种',
-            align: 'center',
+            title:'机种',
+            align:"center",
             dataIndex: 'matnr'
           },
           {
-            title: '产品组',
-            align: 'center',
+            title:'产品组',
+            align:"center",
             dataIndex: 'spart'
           },
           {
-            title: '订单数量',
-            align: 'center',
+            title:'订单数量',
+            align:"center",
             dataIndex: 'kwmeng'
           },
           {
-            title: '部门',
-            align: 'center',
+            title:'部门',
+            align:"center",
             dataIndex: 'zdept'
-          }
+          },
           // {
           //   title: '操作',
           //   dataIndex: 'action',
@@ -166,39 +166,39 @@
           // }
         ],
         url: {
-          list: '/document/busiReport/list',
-          delete: '/document/busiReport/delete',
-          deleteBatch: '/document/busiReport/deleteBatch',
-          exportXlsUrl: '/document/busiReport/exportXls',
-          importExcelUrl: 'document/busiReport/importExcel'
-
+          list: "/document/busiReport/list",
+          delete: "/document/busiReport/delete",
+          deleteBatch: "/document/busiReport/deleteBatch",
+          exportXlsUrl: "/document/busiReport/exportXls",
+          importExcelUrl: "document/busiReport/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'int', value: 'isDel', text: 'isDel' })
-        fieldList.push({ type: 'string', value: 'msgid', text: 'msgid' })
-        fieldList.push({ type: 'string', value: 'item', text: 'item' })
-        fieldList.push({ type: 'string', value: 'intfid', text: 'intfid' })
-        fieldList.push({ type: 'string', value: 'matnr', text: 'matnr' })
-        fieldList.push({ type: 'string', value: 'spart', text: 'spart' })
-        fieldList.push({ type: 'string', value: 'kwmeng', text: 'kwmeng' })
-        fieldList.push({ type: 'string', value: 'zdept', text: 'zdept' })
-        fieldList.push({ type: 'int', value: 'tenantId', text: 'tenantId' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'int',value:'isDel',text:'isDel'})
+        fieldList.push({type:'string',value:'msgid',text:'msgid'})
+        fieldList.push({type:'string',value:'item',text:'item'})
+        fieldList.push({type:'string',value:'intfid',text:'intfid'})
+        fieldList.push({type:'string',value:'matnr',text:'matnr'})
+        fieldList.push({type:'string',value:'spart',text:'spart'})
+        fieldList.push({type:'string',value:'kwmeng',text:'kwmeng'})
+        fieldList.push({type:'string',value:'zdept',text:'zdept'})
+        fieldList.push({type:'int',value:'tenantId',text:'tenantId'})
         this.superFieldList = fieldList
       }
     }

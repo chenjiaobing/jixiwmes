@@ -94,7 +94,7 @@
 
     <!-- 获取货主 -->
     <div class="hqhz">
-      <a-modal :form="formhqhz" :open="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz">
+      <a-modal :form="formhqhz" :visible="visiblehqhz" @ok="handleOkhqhz" @cancel="handleCancelhqhz">
         <p>货主</p>
         <h3>确认获取货主吗？</h3>
       </a-modal>
@@ -102,7 +102,7 @@
 
     <!-- 发送验证码 -->
     <div class="fsyzm">
-      <a-modal :form="formFSYZM" :open="visibleFSYZM" @ok="handleOkFSYZM" @cancel="handleCancelFSYZM">
+      <a-modal :form="formFSYZM" :visible="visibleFSYZM" @ok="handleOkFSYZM" @cancel="handleCancelFSYZM">
         <p>发送验证码</p>
         <a-form :form="formFSYZM" :label-col="labelCol" :wrapper-col="wrapperCol">
           <a-form-item label="用户ID">
@@ -120,7 +120,7 @@
 
     <!-- 确认验证码 -->
     <!-- <div class="qryzm">
-      <a-modal :open="visibleQRYZM" @ok="handleOkQRYZM" @cancel="handleCancelQRYZM">
+      <a-modal :visible="visibleQRYZM" @ok="handleOkQRYZM" @cancel="handleCancelQRYZM">
         <p>确认验证码</p>
         <a-form :form="formQRYZM" :label-col="labelCol" :wrapper-col="wrapperCol">
           <a-form-item label="用户ID">
@@ -227,13 +227,13 @@ export default {
   mixins: [JeecgListMixin],
   components: {
     BaseSupplyFileList,
-    BaseSupplyModal
+    BaseSupplyModal,
   },
   data() {
     return {
       formFSYZM: {
         projectCode: '001',
-        id: ''
+        id: '',
       },
       formhqhz: {},
       // formQRYZM:{},
@@ -244,11 +244,11 @@ export default {
       // },
       labelCol: {
         xs: { span: 28 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 28 },
-        sm: { span: 12 }
+        sm: { span: 12 },
       },
       visiblehqhz: false,
       visiblehqhz: false,
@@ -279,84 +279,84 @@ export default {
         {
           title: this.$t('供应商属性'),
           align: 'center',
-          dataIndex: 'supplyAttr_dictText'
+          dataIndex: 'supplyAttr_dictText',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'supplyNo'
+          dataIndex: 'supplyNo',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'supplyZhName'
+          dataIndex: 'supplyZhName',
         },
 
         {
           title: this.$t('合同号'),
           align: 'center',
-          dataIndex: 'contractNo'
+          dataIndex: 'contractNo',
         },
         {
           title: this.$t('营业执照号码'),
           align: 'center',
-          dataIndex: 'zhucehao'
+          dataIndex: 'zhucehao',
         },
         {
           title: this.$t('营业执照'),
           align: 'center',
           dataIndex: 'yyzz',
-          scopedSlots: { customRender: 'fileSlot' }
+          scopedSlots: { customRender: 'fileSlot' },
         },
         {
           title: this.$t('地址'),
           align: 'center',
-          dataIndex: 'addr'
+          dataIndex: 'addr',
         },
         {
           title: this.$t('联系人'),
           align: 'center',
-          dataIndex: 'contacts1'
+          dataIndex: 'contacts1',
         },
         {
           title: this.$t('手机'),
           align: 'center',
-          dataIndex: 'phoneNum1'
+          dataIndex: 'phoneNum1',
         },
         {
           title: this.$t('座机'),
           align: 'center',
-          dataIndex: 'landlineNum1'
+          dataIndex: 'landlineNum1',
         },
 
         {
           title: this.$t('邮箱'),
           align: 'center',
-          dataIndex: 'email'
+          dataIndex: 'email',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('供应商附件'),
           align: 'center',
           dataIndex: 'supplyFileId',
-          scopedSlots: { customRender: 'fileSlot' }
+          scopedSlots: { customRender: 'fileSlot' },
         },
         {
           title: this.$t('账单主体'),
           align: 'center',
-          dataIndex: 'comfiNo_dictText'
+          dataIndex: 'comfiNo_dictText',
         },
         {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
           fixed: 'right',
-          scopedSlots: { customRender: 'action' }
-        }
+          scopedSlots: { customRender: 'action' },
+        },
       ],
       url: {
         list: '/base/baseSupply/list',
@@ -366,11 +366,11 @@ export default {
         importExcelUrl: 'base/baseSupply/importExcel',
         // cfca3001: '/base/baseSupply/cfca3001',
         // cfca3002: '/base/baseSupply/cfca3002',
-        cfca3101: '/base/baseSupply/cfca3101'
+        cfca3101: '/base/baseSupply/cfca3101',
         // cfca3102: '/base/baseSupply/cfca3102',
       },
       dictOptions: {
-        comfiNo: []
+        comfiNo: [],
       },
       /* 分页参数 */
       ipagination: {
@@ -382,10 +382,10 @@ export default {
         },
         showQuickJumper: true,
         showSizeChanger: true,
-        total: 0
+        total: 0,
       },
       selectedMainId: '',
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -393,8 +393,8 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
     showModalHqhz() {
@@ -402,9 +402,9 @@ export default {
     },
     handleOkhqhz() {
       // 处理确定按钮点击事件
-      const that = this
-      const params = this.formhqhz
-      postAction('/cqwz/receive/getOwner', {
+      var that = this
+      let params = this.formhqhz
+      postAction(`/cqwz/receive/getOwner`, {
       }).then((res) => {
         if (res.success) {
            that.$message.success(res.message)
@@ -427,13 +427,13 @@ export default {
     },
     handleOkFSYZM() {
       // 处理确定按钮点击事件
-      const that = this
+      var that = this
       this.formFSYZM.str = this.formFSYZM.id[0]
       if (this.formFSYZM.userId == '' || this.formFSYZM.userId == null) {
         this.$message.error(this.$t('请先完成开户'))
         return
       }
-      const params = this.formFSYZM
+      let params = this.formFSYZM
       getAction(this.url.cfca3101, params)
         .then((res) => {
           if (res.success) {
@@ -487,8 +487,8 @@ export default {
         on: {
           click: () => {
             this.onSelectChange(record.id.split(','), [record])
-          }
-        }
+          },
+        },
       }
     },
     onClearSelected() {
@@ -510,12 +510,12 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
       this.onClearSelected()
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
@@ -529,7 +529,7 @@ export default {
       })
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'supplyAttr', text: '供应商属性', dictCode: '' })
       fieldList.push({ type: 'string', value: 'supplyNo', text: '供应商代码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'supplyZhName', text: '中文名称', dictCode: '' })
@@ -547,11 +547,11 @@ export default {
         type: 'string',
         value: 'comfiNo',
         text: '账单主体',
-        dictCode: 'bms_fi_company,comfi_name,comfi_No'
+        dictCode: 'bms_fi_company,comfi_name,comfi_No',
       })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped>

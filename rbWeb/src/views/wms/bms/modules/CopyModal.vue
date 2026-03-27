@@ -2,17 +2,15 @@
   <j-modal
     :maskClosable="false"
     :width="980"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     :footer="null"
     @cancel="close"
   >
 
     <a-breadcrumb>
-      <a-breadcrumb-item
-        v-for="(item, index) in breadcrumb2"
-        :key="index"
-      ><a class="breadcrumb" @click="breadcrumbClick(index)">{{ item }}</a></a-breadcrumb-item
+      <a-breadcrumb-item v-for="(item, index) in breadcrumb2" :key="index"
+        ><a class="breadcrumb" @click="breadcrumbClick(index)">{{ item }}</a></a-breadcrumb-item
       >
     </a-breadcrumb>
     <div v-if="breadcrumb2.length == 1">
@@ -164,18 +162,18 @@ export default {
           {
             title: this.$t('供应商属性'),
             align: 'center',
-            dataIndex: 'supplyAttr'
+            dataIndex: 'supplyAttr',
           },
           {
             title: this.$t('供应商代码'),
             align: 'center',
-            dataIndex: 'supplyNo'
+            dataIndex: 'supplyNo',
           },
           {
             title: this.$t('中文名称'),
             align: 'center',
-            dataIndex: 'supplyZhName'
-          }
+            dataIndex: 'supplyZhName',
+          },
         ],
         ipagination: {
           current: 1,
@@ -186,8 +184,8 @@ export default {
           },
           showQuickJumper: true,
           showSizeChanger: true,
-          total: 0
-        }
+          total: 0,
+        },
       },
       // 计费规则
       billing: {
@@ -198,23 +196,23 @@ export default {
           {
             title: this.$t('规则编号'),
             align: 'center',
-            dataIndex: 'costRuleNo'
+            dataIndex: 'costRuleNo',
           },
           {
             title: this.$t('规则名称'),
             align: 'center',
-            dataIndex: 'costRuleName'
+            dataIndex: 'costRuleName',
           },
           {
             title: this.$t('费用编号'),
             align: 'center',
-            dataIndex: 'costNo'
+            dataIndex: 'costNo',
           },
           {
             title: this.$t('费用名称'),
             align: 'center',
-            dataIndex: 'costName'
-          }
+            dataIndex: 'costName',
+          },
         ],
         ipagination: {
           current: 1,
@@ -225,8 +223,8 @@ export default {
           },
           showQuickJumper: true,
           showSizeChanger: true,
-          total: 0
-        }
+          total: 0,
+        },
       },
       // 目标客户
       target: {
@@ -237,18 +235,18 @@ export default {
           {
             title: this.$t('供应商属性'),
             align: 'center',
-            dataIndex: 'supplyAttr'
+            dataIndex: 'supplyAttr',
           },
           {
             title: this.$t('供应商代码'),
             align: 'center',
-            dataIndex: 'supplyNo'
+            dataIndex: 'supplyNo',
           },
           {
             title: this.$t('中文名称'),
             align: 'center',
-            dataIndex: 'supplyZhName'
-          }
+            dataIndex: 'supplyZhName',
+          },
         ],
         ipagination: {
           current: 1,
@@ -259,8 +257,8 @@ export default {
           },
           showQuickJumper: true,
           showSizeChanger: true,
-          total: 0
-        }
+          total: 0,
+        },
       },
       title: '',
       visible: false,
@@ -272,7 +270,7 @@ export default {
         billingList: '/bms/bmsCostRuleH/list',
         targetList: '/base/baseSupply/list',
         copy: '/bms/bmsCostRuleH/jfcopy'
-      }
+      },
     }
   },
   created() {
@@ -341,15 +339,15 @@ export default {
     },
     // 查询数据
     loadData(e) {
-      let params = {}
-      let url = ''
+      var params = {}
+      var url = ''
       if (e == 1) {
         // 查源客户
         url = this.url.sourceCusList
         params = this.queryParam1
         params.pageSize = this.sourceCus.ipagination.pageSize
         params.pageNo = this.sourceCus.ipagination.current
-        params.supplyAttr = this.type
+        params.supplyAttr  = this.type
       } else if (e == 2) {
         // 查计费规则
         params = this.queryParam2
@@ -362,7 +360,7 @@ export default {
         params = this.queryParam3
         params.pageSize = this.target.ipagination.pageSize
         params.pageNo = this.target.ipagination.current
-        params.supplyAttr = this.type
+        params.supplyAttr  = this.type
         url = this.url.targetList
       }
 
@@ -408,24 +406,24 @@ export default {
       }
     },
     // 调用复制接口
-    StartCopy() {
-      const sourceCusSplitId = this.sourceCus.selectedRowKeys.join(',')
-      const billingSplitId = this.billing.selectedRowKeys.join(',')
-      const targetSplitId = this.target.selectedRowKeys.join(',')
-      const Param = {
-        query01: sourceCusSplitId,
-        query02: billingSplitId,
-        query03: targetSplitId,
-        query04: this.type
+    StartCopy(){
+      let sourceCusSplitId = this.sourceCus.selectedRowKeys.join(',')
+      let billingSplitId = this.billing.selectedRowKeys.join(',')
+      let targetSplitId = this.target.selectedRowKeys.join(',')
+      let Param = {
+        query01:sourceCusSplitId,
+        query02:billingSplitId,
+        query03:targetSplitId,
+        query04:this.type,
       }
       this.loading = true
-      postAction(this.url.copy, Param).then(res => {
+      postAction(this.url.copy,Param).then(res=>{
         this.loading = false
-        if (res.success) {
+        if(res.success){
           this.$message.success(res.message)
           this.close()
           this.$emit('ok')
-        } else {
+        }else{
           this.$message.error(res.message)
         }
       })
@@ -456,10 +454,10 @@ export default {
     // 关闭弹窗
     close() {
       this.visible = false
-      this.queryParam1 = {}
-      this.queryParam2 = {}
-      this.queryParam3 = {}
-      this.loading = false
+      this.queryParam1 =  {}
+      this.queryParam2 =  {}
+      this.queryParam3 =  {}
+      this.loading =  false
       this.breadcrumb2 = [this.breadcrumb[0]]
       // 源客户
       this.sourceCus.selectedRowKeys = []
@@ -476,8 +474,8 @@ export default {
       this.target.selectionRows = []
       this.target.dataSource = []
       this.target.ipagination.current = 1
-    }
-  }
+    },
+  },
 }
 </script>
 

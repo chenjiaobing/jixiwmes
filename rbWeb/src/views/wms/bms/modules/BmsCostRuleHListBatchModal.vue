@@ -3,14 +3,14 @@
     :maskClosable="false"
     :title="title"
     :width="888"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
     @cancel="handleCancel">
     <BmsCostRuleHListBatchForm ref="realForm" :type="type" @ok="submitCallback" :disabled="disableSubmit"/>
   </j-modal>
-</template>
+</template> 
 
 <script>
   import BmsCostRuleHListBatchForm from './BmsCostRuleHListBatchForm'
@@ -21,36 +21,36 @@
     },
     data() {
       return {
-        title: '',
+        title:'',
         visible: false,
         disableSubmit: false,
-        type: ''
+        type:'',
       }
     },
-    methods: {
-      add (record, e) {
-        console.log(e)
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.add(e)
+    methods:{
+      add (record,e) {
+        console.log(e);
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.add(e);
         })
       },
       edit (record) {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.edit(record)
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.edit(record);
         })
       },
       close () {
-        this.$emit('close')
-        this.visible = false
+        this.$emit('close');
+        this.visible = false;
       },
       handleOk () {
-        this.$refs.realForm.handleOk()
+        this.$refs.realForm.handleOk();
       },
-      submitCallback() {
-        this.$emit('ok')
-        this.visible = false
+      submitCallback(){
+        this.$emit('ok');
+        this.visible = false;
       },
       handleCancel () {
         this.close()

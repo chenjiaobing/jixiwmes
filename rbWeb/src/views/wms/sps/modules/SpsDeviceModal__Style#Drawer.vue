@@ -6,11 +6,11 @@
     :closable="false"
     @close="close"
     destroyOnClose
-    :open="visible">
+    :visible="visible">
     <sps-device-form ref="realForm" @ok="submitCallback" :disabled="disableSubmit" normal></sps-device-form>
     <div class="drawer-footer">
       <a-button @click="handleCancel" style="margin-bottom: 0;">关闭</a-button>
-      <a-button v-if="!disableSubmit" @click="handleOk" type="primary" style="margin-bottom: 0;">提交</a-button>
+      <a-button v-if="!disableSubmit"  @click="handleOk" type="primary" style="margin-bottom: 0;">提交</a-button>
     </div>
   </a-drawer>
 </template>
@@ -26,35 +26,35 @@
     },
     data () {
       return {
-        title: '操作',
-        width: 1024,
+        title:"操作",
+        width:1024,
         visible: false,
         disableSubmit: false
       }
     },
     methods: {
       add () {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.add()
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.add();
         })
       },
       edit (record) {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.edit(record)
-        })
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.edit(record);
+        });
       },
       close () {
-        this.$emit('close')
-        this.visible = false
+        this.$emit('close');
+        this.visible = false;
       },
-      submitCallback() {
-        this.$emit('ok')
-        this.visible = false
+      submitCallback(){
+        this.$emit('ok');
+        this.visible = false;
       },
       handleOk () {
-        this.$refs.realForm.submitForm()
+        this.$refs.realForm.submitForm();
       },
       handleCancel () {
         this.close()
@@ -63,7 +63,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 /** Button按钮间距 */
   .ant-btn {
     margin-left: 30px;

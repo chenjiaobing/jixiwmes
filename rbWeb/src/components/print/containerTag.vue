@@ -3,7 +3,7 @@
     :maskClosable="false"
     title="打印"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :switchFullscreen="true"
     :footer="null"
     @cancel="handleCancel"
@@ -40,25 +40,25 @@ export default {
   data() {
     return {
       title: '',
-      docStatus: '', // 优先级
+      docStatus: '', //优先级
       visible: false,
       disableSubmit: false,
       listData: {},
       dataList: [],
       type: '',
-      ifShowBar: false
+      ifShowBar: false,
     }
   },
 
   props: {
     printType: {
       type: String,
-      default: ''
+      default: '',
     },
     dataId: {
       type: String,
-      default: ''
-    }
+      default: '',
+    },
   },
   created() {
     // this.getPrintStatus()
@@ -66,7 +66,7 @@ export default {
   methods: {
     show(datas) {
       this.visible = true
-      this.dataList = datas // 设置需要的数据
+      this.dataList = datas //设置需要的数据
     },
     handleCancel() {
       this.close()
@@ -74,11 +74,11 @@ export default {
     close() {
       this.$emit('close')
       this.visible = false
-    }
-  }
+    },
+  },
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .priority {
   position: absolute;
   top: -35px;

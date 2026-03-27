@@ -12,7 +12,7 @@
           :title="`确定要删除这 ${selectedRowIds.length} 项吗?`"
           @confirm="trigger('remove')"
         >
-          <a-button icon="minus" :disabled="disabled">{{ $t('删除') }}</a-button>
+          <a-button icon="minus" :disabled="disabled">{{$t('删除')}}</a-button>
         </a-popconfirm>
         <template v-if="showClearSelection">
           <a-button icon="delete" @click="trigger('clearSelection')">清空选择</a-button>
@@ -37,33 +37,33 @@
       size: String,
       disabled: Boolean,
       disabledRows: Object,
-      selectedRowIds: Array
+      selectedRowIds: Array,
     },
     data() {
       return {
         // 是否收起
-        collapsed: true
+        collapsed: true,
       }
     },
     computed: {
       boxClass() {
         return {
           'j-vxe-toolbar': true,
-          'j-vxe-toolbar-collapsed': this.collapsed
+          'j-vxe-toolbar-collapsed': this.collapsed,
         }
       },
 
       btns() {
-        const arr = this.toolbarConfig.btn || ['add', 'remove', 'clearSelection']
-        const exclude = [...this.excludeCode]
+        let arr = this.toolbarConfig.btn || ['add', 'remove', 'clearSelection']
+        let exclude = [...this.excludeCode]
         // TODO 需要将remove替换batch_delete
         // 系统默认的批量删除编码配置为 batch_delete 此处需要转化一下
-        if (exclude.indexOf('batch_delete') >= 0) {
+        if(exclude.indexOf('batch_delete')>=0){
           exclude.add('remove')
         }
         // 按钮权限 需要去掉不被授权的按钮
-        return arr.filter(item => {
-          return exclude.indexOf(item) < 0
+        return arr.filter(item=>{
+          return exclude.indexOf(item)<0
         })
       },
       slots() {
@@ -88,7 +88,7 @@
         if (this.btns.includes('clearSelection')) {
           // 有禁用行时才显示清空选择按钮
           // 因为禁用行会阻止选择行，导致无法取消全选
-          const length = Object.keys(this.disabledRows).length
+          let length = Object.keys(this.disabledRows).length
           return length > 0
         }
         return false
@@ -99,7 +99,7 @@
 
       btnSize() {
         return this.size === 'tiny' ? 'small' : null
-      }
+      },
     },
     methods: {
       /** 触发事件 */
@@ -109,8 +109,8 @@
       // 切换展开收起
       toggleCollapse() {
         this.collapsed = !this.collapsed
-      }
-    }
+      },
+    },
   }
 </script>
 

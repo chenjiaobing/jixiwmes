@@ -8,22 +8,22 @@
 import '@/assets/less/TableExpand.less'
 import { mixinDevice } from '@/utils/mixin'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-import { getAction, postAction, getOperateList } from '@/api/manage'
+import { getAction, postAction ,getOperateList } from '@/api/manage'
 
 export default {
   name: 'BusiOuting',
   mixins: [JeecgListMixin, mixinDevice],
   components: {
-
+   
   },
   data() {
     return {
-      description: '出库页面'
+      description: '出库页面',
     }
   },
-
+ 
   methods: {
-
+   
   }
 }
 </script>

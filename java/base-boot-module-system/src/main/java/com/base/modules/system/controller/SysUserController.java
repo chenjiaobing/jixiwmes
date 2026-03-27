@@ -189,7 +189,7 @@ public class SysUserController {
 	 */
 	//@RequiresRoles({"admin"})
 	@RequestMapping(value = "/delete", method = RequestMethod.DELETE)
-	public Result<?> delete(@RequestParam(name="id",required=true) String id) {
+	public Result<?> delete(@RequestParam(name="id") String id) {
 		baseCommonService.addLog("删除用户，id： " +id ,CommonConstant.LOG_TYPE_2, 3);
 		this.sysUserService.deleteUser(id);
 		return Result.ok("删除用户成功");
@@ -200,7 +200,7 @@ public class SysUserController {
 	 */
 	//@RequiresRoles({"admin"})
 	@RequestMapping(value = "/deleteBatch", method = RequestMethod.DELETE)
-	public Result<?> deleteBatch(@RequestParam(name="ids",required=true) String ids) {
+	public Result<?> deleteBatch(@RequestParam(name="ids") String ids) {
 		baseCommonService.addLog("批量删除用户， ids： " +ids ,CommonConstant.LOG_TYPE_2, 3);
 		this.sysUserService.deleteBatchUsers(ids);
 		return Result.ok("批量删除用户成功");
@@ -235,7 +235,7 @@ public class SysUserController {
     }
 
     @RequestMapping(value = "/queryById", method = RequestMethod.GET)
-    public Result<SysUser> queryById(@RequestParam(name = "id", required = true) String id) {
+    public Result<SysUser> queryById(@RequestParam(name = "id") String id) {
         Result<SysUser> result = new Result<SysUser>();
         SysUser sysUser = sysUserService.getById(id);
         if (sysUser == null) {
@@ -248,7 +248,7 @@ public class SysUserController {
     }
 
     @RequestMapping(value = "/queryUserRole", method = RequestMethod.GET)
-    public Result<List<String>> queryUserRole(@RequestParam(name = "userid", required = true) String userid) {
+    public Result<List<String>> queryUserRole(@RequestParam(name = "userid") String userid) {
         Result<List<String>> result = new Result<>();
         List<String> list = new ArrayList<String>();
         List<SysUserRole> userRole = sysUserRoleService.list(new QueryWrapper<SysUserRole>().lambda().eq(SysUserRole::getUserId, userid));
@@ -317,7 +317,7 @@ public class SysUserController {
      * @return
      */
     @RequestMapping(value = "/userDepartList", method = RequestMethod.GET)
-    public Result<List<DepartIdModel>> getUserDepartsList(@RequestParam(name = "userId", required = true) String userId) {
+    public Result<List<DepartIdModel>> getUserDepartsList(@RequestParam(name = "userId") String userId) {
         Result<List<DepartIdModel>> result = new Result<>();
         try {
             List<DepartIdModel> depIdModelList = this.sysUserDepartService.queryDepartIdsOfUser(userId);
@@ -361,7 +361,7 @@ public class SysUserController {
      * @return
      */
     @RequestMapping(value = "/queryUserByDepId", method = RequestMethod.GET)
-    public Result<List<SysUser>> queryUserByDepId(@RequestParam(name = "id", required = true) String id,@RequestParam(name="realname",required=false) String realname) {
+    public Result<List<SysUser>> queryUserByDepId(@RequestParam(name = "id") String id, @RequestParam(name="realname",required=false) String realname) {
         Result<List<SysUser>> result = new Result<>();
         //List<SysUser> userList = sysUserDepartService.queryUserByDepId(id);
         SysDepart sysDepart = sysDepartService.getById(id);
@@ -611,7 +611,7 @@ public class SysUserController {
     //@RequiresRoles({"admin"})
     @RequestMapping(value = "/deleteUserRole", method = RequestMethod.DELETE)
     public Result<SysUserRole> deleteUserRole(@RequestParam(name="roleId") String roleId,
-                                                    @RequestParam(name="userId",required=true) String userId
+                                                    @RequestParam(name="userId") String userId
     ) {
         Result<SysUserRole> result = new Result<SysUserRole>();
         try {
@@ -636,7 +636,7 @@ public class SysUserController {
     @RequestMapping(value = "/deleteUserRoleBatch", method = RequestMethod.DELETE)
     public Result<SysUserRole> deleteUserRoleBatch(
             @RequestParam(name="roleId") String roleId,
-            @RequestParam(name="userIds",required=true) String userIds) {
+            @RequestParam(name="userIds") String userIds) {
         Result<SysUserRole> result = new Result<SysUserRole>();
         try {
             QueryWrapper<SysUserRole> queryWrapper = new QueryWrapper<SysUserRole>();
@@ -707,7 +707,7 @@ public class SysUserController {
             SysUser userParams
     ) {
         IPage<SysUserSysDepartModel> pageList = sysUserService.queryUserByOrgCode(orgCode, userParams, new Page(pageNo, pageSize));
-        return Result.ok(pageList);
+        return Result.ok(String.valueOf(pageList));
     }
 
     /**
@@ -753,7 +753,7 @@ public class SysUserController {
 
         IPage<JSONObject> result = new Page<>(pageNo, pageSize, pageList.getTotal());
         result.setRecords(resultJson.toJavaList(JSONObject.class));
-        return Result.ok(result);
+        return Result.ok(String.valueOf(result));
     }
 
     /**
@@ -791,7 +791,7 @@ public class SysUserController {
     //@RequiresRoles({"admin"})
     @RequestMapping(value = "/deleteUserInDepart", method = RequestMethod.DELETE)
     public Result<SysUserDepart> deleteUserInDepart(@RequestParam(name="depId") String depId,
-                                                    @RequestParam(name="userId",required=true) String userId
+                                                    @RequestParam(name="userId") String userId
     ) {
         Result<SysUserDepart> result = new Result<SysUserDepart>();
         try {
@@ -824,7 +824,7 @@ public class SysUserController {
     @RequestMapping(value = "/deleteUserInDepartBatch", method = RequestMethod.DELETE)
     public Result<SysUserDepart> deleteUserInDepartBatch(
             @RequestParam(name="depId") String depId,
-            @RequestParam(name="userIds",required=true) String userIds) {
+            @RequestParam(name="userIds") String userIds) {
         Result<SysUserDepart> result = new Result<SysUserDepart>();
         try {
             QueryWrapper<SysUserDepart> queryWrapper = new QueryWrapper<SysUserDepart>();
@@ -1080,7 +1080,7 @@ public class SysUserController {
 
 			log.debug(" ------ 通过令牌获取部分用户信息，已获取的用户信息： " + map);
 
-			return Result.ok(map);
+			return Result.ok(String.valueOf(map));
 		} catch (Exception e) {
 			log.error(e.getMessage(), e);
 			return Result.error(500, "C048(29):查询失败:%s" , e.getMessage());
@@ -1118,7 +1118,7 @@ public class SysUserController {
             }
 			Page<SysUser> page = new Page<>(pageNo, pageSize);
 			IPage<SysUser> res = this.sysUserService.page(page, query);
-			return Result.ok(res);
+			return Result.ok(String.valueOf(res));
 		} catch (Exception e) {
 			log.error(e.getMessage(), e);
 			return Result.error(500, "C048(43):查询失败:%s" , e.getMessage());
@@ -1142,7 +1142,7 @@ public class SysUserController {
             Map<String, String> useDepNames = sysUserService.getDepNamesByUserIds(userIds);
             logicDeletedUserList.forEach(item -> item.setOrgCode(useDepNames.get(item.getId())));
         }
-        return Result.ok(logicDeletedUserList);
+        return Result.ok(String.valueOf(logicDeletedUserList));
     }
 
     /**
@@ -1280,7 +1280,7 @@ public class SysUserController {
                 map.put("children",childrenUser);
             }
         }
-        return Result.ok(map);
+        return Result.ok(String.valueOf(map));
     }
     /**
      * 移动端查询部门用户信息

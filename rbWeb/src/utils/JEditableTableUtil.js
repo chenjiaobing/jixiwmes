@@ -11,12 +11,12 @@ const FormTypes = {
   upload: 'upload',
   file: 'file',
   image: 'image',
-  popup: 'popup',
-  list_multi: 'list_multi',
-  sel_search: 'sel_search',
-  radio: 'radio',
-  checkbox_meta: 'checkbox_meta',
-  input_pop: 'input_pop',
+  popup:'popup',
+  list_multi:"list_multi",
+  sel_search:"sel_search",
+  radio:'radio',
+  checkbox_meta:"checkbox_meta",
+  input_pop:'input_pop',
 
   slot: 'slot',
   hidden: 'hidden'
@@ -33,7 +33,7 @@ export { FormTypes, VALIDATE_NO_PASSED }
 export function getRefPromise(vm, name) {
   return new Promise((resolve) => {
     (function next() {
-      const ref = vm.$refs[name]
+      let ref = vm.$refs[name]
       if (ref) {
         resolve(ref)
       } else {
@@ -53,11 +53,12 @@ export function getRefPromise(vm, name) {
  * @author sunjianlei
  */
 export function validateFormAndTables(form, cases) {
+
   if (!(form && typeof form.validateFields === 'function')) {
     throw `form 参数需要的是一个form对象，而传入的却是${typeof form}`
   }
 
-  const options = {}
+  let options = {}
   return new Promise((resolve, reject) => {
     // 验证主表表单
     form.validateFields((err, values) => {
@@ -73,6 +74,7 @@ export function validateFormAndTables(form, cases) {
   }).catch(error => {
     return Promise.reject(error)
   })
+
 }
 
 /**
@@ -82,15 +84,16 @@ export function validateFormAndTables(form, cases) {
  * @returns {Promise<any>}
  * @author sunjianlei
  */
-export function validateFormModelAndTables(form, values, cases) {
+export function validateFormModelAndTables(form,values, cases) {
+
   if (!(form && typeof form.validate === 'function')) {
     throw `form 参数需要的是一个form对象，而传入的却是${typeof form}`
   }
-  const options = {}
+  let options = {}
   return new Promise((resolve, reject) => {
     // 验证主表表单
-    form.validate((valid, obj) => {
-      valid ? resolve(values) : reject({ error: VALIDATE_NO_PASSED })
+    form.validate((valid,obj) => {
+      valid ?resolve(values):reject({ error: VALIDATE_NO_PASSED })
     })
   }).then(values => {
     Object.assign(options, { formValue: values })
@@ -102,6 +105,7 @@ export function validateFormModelAndTables(form, values, cases) {
   }).catch(error => {
     return Promise.reject(error)
   })
+
 }
 
 /**
@@ -115,22 +119,20 @@ export function validateTables(cases, deleteTempId) {
     throw `'validateTables'函数的'cases'参数需要的是一个数组，而传入的却是${typeof cases}`
   }
   return new Promise((resolve, reject) => {
-    const tables = []
-    let index = 0
-    if (!cases || cases.length === 0) {
+    let tables = []
+    let index = 0;
+    if(!cases || cases.length === 0){
       resolve()
     }
     (function next() {
-      const vm = cases[index]
+      let vm = cases[index]
       // 因为有一些弹窗把from表格也放入了a-tabs中所以需要加入条件过滤掉
-      if (!vm.getAll) {
+      if(!vm.getAll){
         if (++index === cases.length) {
           resolve(tables)
-        } else {
- (
+        } else (
           next()
         )
-}
         return
       }
       vm.getAll(true, deleteTempId).then(all => {
@@ -138,21 +140,19 @@ export function validateTables(cases, deleteTempId) {
         // 判断校验是否全部完成，完成返回成功，否则继续进行下一步校验
         if (++index === cases.length) {
           resolve(tables)
-        } else {
- (
+        } else (
           next()
         )
-}
       }, error => {
         // 出现未验证通过的表单，不再进行下一步校验，直接返回失败并跳转到该表格
         if (error === VALIDATE_NO_PASSED) {
           // 尝试获取tabKey，如果在ATab组件内即可获取
-          let paneKey
-          const tabPane = getVmParentByName(vm, 'ATabPane')
+          let paneKey;
+          let tabPane = getVmParentByName(vm, 'ATabPane')
           if (tabPane) {
             paneKey = tabPane.$vnode.key
           }
-          reject({ error: VALIDATE_NO_PASSED, index, paneKey })
+          reject({error: VALIDATE_NO_PASSED, index, paneKey})
         }
         reject(error)
       })

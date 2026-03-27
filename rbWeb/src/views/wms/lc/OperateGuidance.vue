@@ -1,18 +1,18 @@
 <template>
-  <div>
-    <a-card :bordered="false" class="stepTips" v-if="wfUrl">
+<div>
+   <a-card :bordered='false' class='stepTips' v-if="wfUrl">
       <div class="top-tips">
-        <span>{{ $t('操作指引') }}</span>
-        <a @click="stepTipsStatus = !stepTipsStatus" style="margin-left: 30px">
+        <span>{{$t('操作指引')}}</span>
+        <a @click='stepTipsStatus = !stepTipsStatus' style='margin-left: 30px'>
           {{ stepTipsStatus ? $t('收起') : $t('展开') }}
           <a-icon :type="stepTipsStatus ? 'up' : 'down'" />
         </a>
       </div>
-      <div class="stepTipLine" v-if="stepTipsStatus">
-        <img :src="wfUrl"/>
+      <div class='stepTipLine' v-if='stepTipsStatus'>
+          <img :src="wfUrl"/>
       </div>
     </a-card>
-  </div>
+</div> 
 </template>
 
 <script>
@@ -20,11 +20,11 @@
  import '@assets/less/TableExpand.less'
 
  export default {
-       name: 'OperateGuidance',
-       props: {
-            wfUrl: String
+       name:"OperateGuidance",
+       props:{
+            wfUrl:String
        },
-       data() {
+       data(){
            return {
         stepTipsStatus: false,
       //   stepTips: [
@@ -53,10 +53,11 @@
         80: 'green'
       }
            }
+
        }
  }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .stepTipLine{
   width: 1186px;
   height: 200px;

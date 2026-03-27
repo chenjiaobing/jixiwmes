@@ -27,13 +27,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('oms_template')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -122,108 +116,108 @@
 
   export default {
     name: 'OmsTemplateList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       OmsTemplateModal
     },
     data () {
       return {
-        dictOptions2: [],
+        dictOptions2:[],
         description: 'oms_template管理页面',
         // 表头
         columns: [
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '路径',
-            align: 'center',
+            title:"路径",
+            align:"center",
             dataIndex: 'omsPath'
           },
           {
-            title: '文件地址',
-            align: 'center',
+            title:"文件地址",
+            align:"center",
             dataIndex: 'omsUrl',
-            scopedSlots: { customRender: 'fileSlot' }
+            scopedSlots: {customRender: 'fileSlot'}
           },
           {
-            title: '是否启用',
-            align: 'center',
+            title:"是否启用",
+            align:"center",
             dataIndex: 'omsParameter'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
+            align:"center",
+            fixed:"right",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/jeeoms/omsTemplate/list',
-          delete: '/jeeoms/omsTemplate/delete',
-          deleteBatch: '/jeeoms/omsTemplate/deleteBatch',
-          exportXlsUrl: '/jeeoms/omsTemplate/exportXls',
-          importExcelUrl: 'jeeoms/omsTemplate/importExcel'
-
+          list: "/jeeoms/omsTemplate/list",
+          delete: "/jeeoms/omsTemplate/delete",
+          deleteBatch: "/jeeoms/omsTemplate/deleteBatch",
+          exportXlsUrl: "/jeeoms/omsTemplate/exportXls",
+          importExcelUrl: "jeeoms/omsTemplate/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-      this.getSuperFieldList()
+      this.getSuperFieldList();
       this.init()
       console.log(this.$store.getters.permissionList)
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      init() {
-        const newArr = [] // 用于存放转换后的数组
-        const newObj = {}// 用于存放转换后的对象
+      init(){
+        var newArr = []; // 用于存放转换后的数组
+        var newObj = {};// 用于存放转换后的对象
         function arrOfOneDimension(arr) {
           arr.forEach((item) => {
-            newArr.push({ name: item.name, path: item.path, title: item.meta.title })
+            newArr.push({name:item.name,path:item.path,title:item.meta.title});
             if (Array.isArray(item.children)) {
-              arrOfOneDimension(item.children) // // 如果还是数组继续递归调用
+              arrOfOneDimension(item.children); // // 如果还是数组继续递归调用
             }
-          })
-          return newArr
+          });
+          return newArr;
         }
-        const arr = arrOfOneDimension(this.$store.getters.permissionList)
-        const arr2 = []
-        arr.map(item => {
-          if (item.name.indexOf('-') != -1 && (item.path.indexOf('oms') != -1 || item.path.indexOf('wms') != -1)) {
-            const srtarr = item.path.split('/')
+        let arr = arrOfOneDimension(this.$store.getters.permissionList)
+        let arr2 = []
+        arr.map(item=>{
+          if(item.name.indexOf("-") != -1 && (item.path.indexOf('oms') != -1 || item.path.indexOf('wms') != -1 )){
+            let srtarr = item.path.split('/')
             arr2.push({
-              text: item.title,
-              value: srtarr[srtarr.length - 1]
+              text:item.title,
+              value:srtarr[srtarr.length-1]
             })
           }
         })
-        console.log(arr2, '-0----')
+        console.log(arr2,'-0----');
 
         this.dictOptions2 = arr2
       },
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'omsPath', text: 'omsPath', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'omsUrl', text: 'omsUrl', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'omsParameter', text: 'omsParameter', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'omsPath',text:'omsPath',dictCode:''})
+        fieldList.push({type:'string',value:'omsUrl',text:'omsUrl',dictCode:''})
+        fieldList.push({type:'string',value:'omsParameter',text:'omsParameter',dictCode:''})
         this.superFieldList = fieldList
       }
     }

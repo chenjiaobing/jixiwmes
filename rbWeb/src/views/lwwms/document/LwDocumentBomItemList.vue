@@ -33,13 +33,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('单据bom子表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -128,7 +122,7 @@
 
   export default {
     name: 'LwDocumentBomItemList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       LwDocumentBomItemModal
     },
@@ -140,95 +134,95 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '物料编码',
-            align: 'center',
+            title:'物料编码',
+            align:"center",
             dataIndex: 'matnr'
           },
           {
-            title: '物料描述',
-            align: 'center',
+            title:'物料描述',
+            align:"center",
             dataIndex: 'maktx'
           },
           {
-            title: '工厂',
-            align: 'center',
+            title:'工厂',
+            align:"center",
             dataIndex: 'werks'
           },
           {
-            title: '需求量',
-            align: 'center',
+            title:'需求量',
+            align:"center",
             dataIndex: 'bdmng'
           },
           {
-            title: '条目单位',
-            align: 'center',
+            title:'条目单位',
+            align:"center",
             dataIndex: 'erfme'
           },
           {
-            title: '状态',
-            align: 'center',
+            title:'状态',
+            align:"center",
             dataIndex: 'statusitem'
           },
           {
-            title: '类型',
-            align: 'center',
+            title:'类型',
+            align:"center",
             dataIndex: 'type'
           },
           {
-            title: '关联id',
-            align: 'center',
+            title:'关联id',
+            align:"center",
             dataIndex: 'otid'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-            width: 147,
+            align:"center",
+            fixed:"right",
+            width:147,
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/document/lwDocumentBomItem/list',
-          delete: '/document/lwDocumentBomItem/delete',
-          deleteBatch: '/document/lwDocumentBomItem/deleteBatch',
-          exportXlsUrl: '/document/lwDocumentBomItem/exportXls',
-          importExcelUrl: 'document/lwDocumentBomItem/importExcel'
+          list: "/document/lwDocumentBomItem/list",
+          delete: "/document/lwDocumentBomItem/delete",
+          deleteBatch: "/document/lwDocumentBomItem/deleteBatch",
+          exportXlsUrl: "/document/lwDocumentBomItem/exportXls",
+          importExcelUrl: "document/lwDocumentBomItem/importExcel",
 
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'matnr', text: '物料编码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'maktx', text: '物料描述', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'werks', text: '工厂', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'bdmng', text: '需求量', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'erfme', text: '条目单位', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'statusitem', text: '状态', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'type', text: '类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'otid', text: '关联id', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'matnr',text:'物料编码',dictCode:''})
+        fieldList.push({type:'string',value:'maktx',text:'物料描述',dictCode:''})
+        fieldList.push({type:'string',value:'werks',text:'工厂',dictCode:''})
+        fieldList.push({type:'string',value:'bdmng',text:'需求量',dictCode:''})
+        fieldList.push({type:'string',value:'erfme',text:'条目单位',dictCode:''})
+        fieldList.push({type:'string',value:'statusitem',text:'状态',dictCode:''})
+        fieldList.push({type:'string',value:'type',text:'类型',dictCode:''})
+        fieldList.push({type:'string',value:'otid',text:'关联id',dictCode:''})
         this.superFieldList = fieldList
       }
     }

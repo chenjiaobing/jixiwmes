@@ -263,7 +263,7 @@
 			pickerConfirm(){
 				if(!this.confirmFlag){
 					return;
-				};
+				}
 				// console.log(this.$parent);
 				this.confirm(this.result)
 				// this.$parent.confirm(this.result)

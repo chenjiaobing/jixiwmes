@@ -53,7 +53,7 @@ public class WmsAppFunctionController extends BaseController<WmsAppFunction, IWm
 		QueryWrapper<WmsAppFunction> queryWrapper = QueryGenerator.initQueryWrapper(mesAppFunction, req.getParameterMap());
 		Page<WmsAppFunction> page = new Page<WmsAppFunction>(pageNo, pageSize);
 		IPage<WmsAppFunction> pageList = wmsAppFunctionService.page(page, queryWrapper);
-		return Result.ok(pageList);
+		return Result.ok(String.valueOf(pageList));
 	}
 
 	/**
@@ -93,7 +93,7 @@ public class WmsAppFunctionController extends BaseController<WmsAppFunction, IWm
 	@AutoLog(value = "主数据—APP功能模块-通过id删除")
 	@ApiOperation(value="主数据—APP功能模块-通过id删除", notes="主数据—APP功能模块-通过id删除")
 	@DeleteMapping(value = "/delete")
-	public Result<?> delete(@RequestParam(name="id",required=true) String id) {
+	public Result<?> delete(@RequestParam(name="id") String id) {
 		wmsAppFunctionService.removeById(id);
 		return Result.ok("删除成功!");
 	}
@@ -107,7 +107,7 @@ public class WmsAppFunctionController extends BaseController<WmsAppFunction, IWm
 	@AutoLog(value = "主数据—APP功能模块-批量删除")
 	@ApiOperation(value="主数据—APP功能模块-批量删除", notes="主数据—APP功能模块-批量删除")
 	@DeleteMapping(value = "/deleteBatch")
-	public Result<?> deleteBatch(@RequestParam(name="ids",required=true) String ids) {
+	public Result<?> deleteBatch(@RequestParam(name="ids") String ids) {
 		this.wmsAppFunctionService.removeByIds(Arrays.asList(ids.split(",")));
 		return Result.ok("批量删除成功!");
 	}
@@ -121,12 +121,12 @@ public class WmsAppFunctionController extends BaseController<WmsAppFunction, IWm
 	@AutoLog(value = "主数据—APP功能模块-通过id查询")
 	@ApiOperation(value="主数据—APP功能模块-通过id查询", notes="主数据—APP功能模块-通过id查询")
 	@GetMapping(value = "/queryById")
-	public Result<?> queryById(@RequestParam(name="id",required=true) String id) {
+	public Result<?> queryById(@RequestParam(name="id") String id) {
 		WmsAppFunction mesAppFunction = wmsAppFunctionService.getById(id);
 		if(mesAppFunction==null) {
 			return Result.error("C005(01):未找到对应数据");
 		}
-		return Result.ok(mesAppFunction);
+		return Result.ok(String.valueOf(mesAppFunction));
 	}
 
     /**

@@ -2,7 +2,7 @@
   <a-modal
     title="corn表达式"
     :width="modalWidth"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="change"
     @cancel="close"
@@ -408,7 +408,7 @@
         </a-tab-pane>
       </a-tabs>
       <div class="bottom">
-        <span class="value">{{ this.cron.label }}</span>
+        <span class="value">{{this.cron.label }}</span>
       </div>
     </div>
   </a-modal>
@@ -554,11 +554,11 @@ export default {
       return 608
     },
     text() {
-      return Language.cn
+      return Language['cn']
     },
     secondsText() {
       let seconds = ''
-      const cronEvery = this.result.second.cronEvery
+      let cronEvery = this.result.second.cronEvery
       switch (cronEvery.toString()) {
         case '1':
           seconds = '*'
@@ -580,7 +580,7 @@ export default {
     },
     minutesText() {
       let minutes = ''
-      const cronEvery = this.result.minute.cronEvery
+      let cronEvery = this.result.minute.cronEvery
       switch (cronEvery.toString()) {
         case '1':
           minutes = '*'
@@ -602,7 +602,7 @@ export default {
     },
     hoursText() {
       let hours = ''
-      const cronEvery = this.result.hour.cronEvery
+      let cronEvery = this.result.hour.cronEvery
       switch (cronEvery.toString()) {
         case '1':
           hours = '*'
@@ -624,7 +624,7 @@ export default {
     },
     daysText() {
       let days = ''
-      const cronEvery = this.result.day.cronEvery
+      let cronEvery = this.result.day.cronEvery
       switch (cronEvery.toString()) {
         case '1':
           break
@@ -662,7 +662,7 @@ export default {
     },
     weeksText() {
       let weeks = ''
-      const cronEvery = this.result.day.cronEvery
+      let cronEvery = this.result.day.cronEvery
       switch (cronEvery.toString()) {
         case '1':
         case '3':
@@ -693,7 +693,7 @@ export default {
     },
     monthsText() {
       let months = ''
-      const cronEvery = this.result.month.cronEvery
+      let cronEvery = this.result.month.cronEvery
       switch (cronEvery.toString()) {
         case '1':
           months = '*'
@@ -715,7 +715,7 @@ export default {
     },
     yearsText() {
       let years = ''
-      const cronEvery = this.result.year.cronEvery
+      let cronEvery = this.result.year.cronEvery
       switch (cronEvery.toString()) {
         case '1':
           years = '*'
@@ -745,16 +745,16 @@ export default {
   },
   watch: {
     data() {
-      // this.rest(this.data);
+      //this.rest(this.data);
     }
   },
   methods: {
     show() {
-      // this.rest(pick(this.data.value,'second','minute','hour','day','week','month','year'));
-      // this.rest(this.data.value);
+      //this.rest(pick(this.data.value,'second','minute','hour','day','week','month','year'));
+      //this.rest(this.data.value);
       Object.assign(this.data.value, this.result)
       console.log('data初始化', this.data)
-      // this.result = this.data.value;
+      //this.result = this.data.value;
       this.visible = true
     },
     getValue() {
@@ -768,10 +768,10 @@ export default {
     },
     close() {
       this.visible = false
-      // this.$emit('close')
+      //this.$emit('close')
     },
     rest(data) {
-      for (const i in data) {
+      for (let i in data) {
         console.log(data[i])
         if (data[i] instanceof Object) {
           this.rest(data[i])
@@ -791,7 +791,7 @@ export default {
       }
     },
     callback(key) {
-      // console.log(key)
+      //console.log(key)
     }
   }
 }
@@ -846,7 +846,7 @@ export default {
   }
 }
 </style>
-<style lang="less">
+<style lang="less" scoped>
 .container-widthEn {
   width: 755px;
 }

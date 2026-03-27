@@ -14,12 +14,12 @@
               <a-input placeholder="请输入查询参数" v-model="queryParam.rfidQuery"></a-input>
             </a-form-item>
           </a-col>
-          <a-col :xl="6" :lg="7" :md="8" :sm="24">
-            <a-form-item label="EPC">
-              <a-input placeholder="请输入EPC" v-model="queryParam.rfidEpc"></a-input>
-            </a-form-item>
-          </a-col>
-          <template v-if="toggleSearchStatus">
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item label="EPC">
+                <a-input placeholder="请输入EPC" v-model="queryParam.rfidEpc"></a-input>
+              </a-form-item>
+            </a-col>
+            <template v-if="toggleSearchStatus">
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="排序">
                 <a-input placeholder="请输入排序" v-model="queryParam.rfidSort"></a-input>
@@ -55,13 +55,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('RFID发卡')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -81,11 +75,10 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="BusiRfidIniList"
+      <e-table headingCode="BusiRfidIniList"
         ref="table"
         size="middle"
-
+        
         bordered
         rowKey="id"
         :columns="columns"
@@ -151,7 +144,7 @@
 
   export default {
     name: 'BusiRfidIniList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       BusiRfidIniModal
     },
@@ -163,89 +156,89 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '类型',
-            align: 'center',
+            title:'类型',
+            align:"center",
             sorter: true,
             dataIndex: 'rfidType'
           },
           {
-            title: '查询参数',
-            align: 'center',
+            title:'查询参数',
+            align:"center",
             sorter: true,
             dataIndex: 'rfidQuery'
           },
           {
-            title: 'EPC',
-            align: 'center',
+            title:'EPC',
+            align:"center",
             sorter: true,
             dataIndex: 'rfidEpc'
           },
           {
-            title: '排序',
-            align: 'center',
+            title:'排序',
+            align:"center",
             sorter: true,
             dataIndex: 'rfidSort'
           },
           {
-            title: '状态',
-            align: 'center',
+            title:'状态',
+            align:"center",
             sorter: true,
             dataIndex: 'rfidStatus'
           },
           {
-            title: ' 备注',
-            align: 'center',
+            title:' 备注',
+            align:"center",
             sorter: true,
             dataIndex: 'remark'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-
+            align:"center",
+            fixed:"right",
+            
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/busi/busiRfidIni/list',
-          delete: '/busi/busiRfidIni/delete',
-          deleteBatch: '/busi/busiRfidIni/deleteBatch',
-          exportXlsUrl: '/busi/busiRfidIni/exportXls',
-          importExcelUrl: 'busi/busiRfidIni/importExcel'
-
+          list: "/busi/busiRfidIni/list",
+          delete: "/busi/busiRfidIni/delete",
+          deleteBatch: "/busi/busiRfidIni/deleteBatch",
+          exportXlsUrl: "/busi/busiRfidIni/exportXls",
+          importExcelUrl: "busi/busiRfidIni/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'rfidType', text: '类型', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'rfidQuery', text: '查询参数', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'rfidEpc', text: 'EPC', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'rfidSort', text: '排序', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'rfidStatus', text: '状态', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'remark', text: ' 备注', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'rfidType',text:'类型',dictCode:''})
+        fieldList.push({type:'string',value:'rfidQuery',text:'查询参数',dictCode:''})
+        fieldList.push({type:'string',value:'rfidEpc',text:'EPC',dictCode:''})
+        fieldList.push({type:'string',value:'rfidSort',text:'排序',dictCode:''})
+        fieldList.push({type:'string',value:'rfidStatus',text:'状态',dictCode:''})
+        fieldList.push({type:'string',value:'remark',text:' 备注',dictCode:''})
         this.superFieldList = fieldList
       }
     }

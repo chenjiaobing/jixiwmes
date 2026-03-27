@@ -16,13 +16,13 @@
           </a-col>
           <a-col :md="6" :sm="8">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
             </span>
           </a-col>
         </a-row>
@@ -64,12 +64,12 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
         <a style="font-weight: 600">
           {{
-            selectedRowKeys.length }}
-        </a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+          selectedRowKeys.length }}
+        </a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -87,7 +87,7 @@
         <span slot="action" slot-scope="text, record">
           <a @click="handlePreview(record)">预览</a>
           <a-divider type="vertical" />
-          <a @click="ossDelete(record.id)">{{ $t('删除') }}</a>
+          <a @click="ossDelete(record.id)">{{$t('删除')}}</a>
         </span>
       </a-table>
     </div>
@@ -143,15 +143,15 @@ export default {
   },
   computed: {
     uploadAction() {
-      return window._CONFIG.domianURL + this.url.upload
+      return window._CONFIG['domianURL'] + this.url.upload
     },
     minioUploadAction() {
-      return window._CONFIG.domianURL + this.url.minioUpload
+      return window._CONFIG['domianURL'] + this.url.minioUpload
     }
   },
   methods: {
     beforeUpload(file) {
-      const fileType = file.type
+      var fileType = file.type
       if (fileType === 'image') {
         if (fileType.indexOf('image') < 0) {
           this.$message.warning('请上传图片')
@@ -178,10 +178,10 @@ export default {
       }
     },
     ossDelete(id) {
-      const that = this
+      var that = this
       that.$confirm({
-        title: this.$t('确认删除'),
-        content: this.$t('是否删除选中文件?'),
+        title: this.$t(`确认删除`),
+        content: this.$t(`是否删除选中文件?`),
         onOk: function() {
           that.handleDelete(id)
         }
@@ -189,7 +189,7 @@ export default {
     },
     handlePreview(record) {
       if (record && record.url) {
-        const url = window._CONFIG.onlinePreviewDomainURL + '?url=' + encodeURIComponent(record.url)
+        let url = window._CONFIG['onlinePreviewDomainURL'] + '?url=' + encodeURIComponent(record.url)
         window.open(url, '_blank')
       }
     }

@@ -114,7 +114,7 @@ public class ApiGetControler {
     @AutoLog(value = "PDA任务查询接口")
     @ApiOperation(value="PDA任务查询接口", notes="PDA任务查询接口")
     @GetMapping(value = "/getList")
-    public Result<?> getlist(@RequestParam(name="listType", required = true) String listType,
+    public Result<?> getlist(@RequestParam(name="listType") String listType,
                              @RequestParam(name="query02", required = false) String query02,
                              @RequestParam(name="query03", required = false) String query03,
                              @RequestParam(name="query04", required = false) String query04,
@@ -220,7 +220,7 @@ public class ApiGetControler {
     @GetMapping(value = "/getImType")
     public Result<?> getImType(@RequestParam("taskNo") String taskNo,
                                @RequestParam("queryType") String queryType,
-                               HttpServletRequest req) throws Exception {
+                               HttpServletRequest req) {
         LoginUser loginUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         String userNo = loginUser.getWorkNo();
 
@@ -234,7 +234,7 @@ public class ApiGetControler {
                                 @RequestParam("binNo") String binNo,
                                 @RequestParam("goodsNo") String goodsNo,
                                 @RequestParam("suplyCode") String suplyCode,
-                                HttpServletRequest req) throws Exception {
+                                HttpServletRequest req) {
         LoginUser loginUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         BaseBin bin = binService.getByBinNoOrRfid(binNo);
         String barCode = "0";
@@ -252,7 +252,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA获取本次收货数量", notes="PDA获取本次收货数量")
     @GetMapping(value = "/getStackImg")
     public Result<?> getStackImg(@RequestParam("taskNo") String taskNo,
-                                 HttpServletRequest req) throws Exception {
+                                 HttpServletRequest req) {
         LoginUser loginUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         String userNo = loginUser.getWorkNo();
 
@@ -262,7 +262,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA获取本次收货数量", notes="PDA获取本次收货数量")
     @GetMapping(value = "/getFbNumByTaskNo")
     public Result<?> getFbNumByTaskNo(@RequestParam("taskNo") String taskNo,
-                                      HttpServletRequest req) throws Exception {
+                                      HttpServletRequest req) {
         LoginUser loginUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         String userNo = loginUser.getWorkNo();
 
@@ -274,7 +274,7 @@ public class ApiGetControler {
     public Result<?> getTaskImByStackNo(@RequestParam("stackNo") String stackNo,
                                         @RequestParam("linkNo") String linkNo,
                                         @RequestParam("taskType") String taskType,
-                                        HttpServletRequest req) throws Exception {
+                                        HttpServletRequest req) {
 
         return wmsPdaService.getTaskImByStackNo(linkNo,stackNo,taskType);
     }
@@ -282,7 +282,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA检查盛具是否存在是否被使用", notes="PDA检查盛具是否存在是否被使用")
     @GetMapping(value = "/checkByStackNo")
     public Result<?> checkByStackNo(@RequestParam("stackNo") String stackNo,
-                                    HttpServletRequest req) throws Exception {
+                                    HttpServletRequest req) {
 
         return Result.OK(wmsPdaService.checkByStackNo(stackNo));
     }
@@ -290,7 +290,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA根据托盘码查询库存是否存在", notes="PDA根据托盘码查询库存是否存在")
     @GetMapping(value = "/checkStockByStackNo")
     public Result<?> checkStockByStackNo(@RequestParam("stackNo") String stackNo,
-                                         HttpServletRequest req) throws Exception {
+                                         HttpServletRequest req) {
         BaseContainerType containerType = containerTypeService.getByStackNo(stackNo);
         Assert.notNull(containerType,"盛具不存在");
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
@@ -305,7 +305,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA检查盛具是否存在", notes="PDA检查盛具是否存在")
     @GetMapping(value = "/checkByBinNo")
     public Result<?> checkByBinNo(@RequestParam("binNo") String binNo,
-                                  HttpServletRequest req) throws Exception {
+                                  HttpServletRequest req) {
         BaseBin bin = binService.getByBinNoOrRfid(binNo);
         if (bin == null) {
             return Result.error("C233(02):仓位不存在");
@@ -318,7 +318,7 @@ public class ApiGetControler {
     @GetMapping(value = "/checkByStackNoOrSave")
     public Result<?> checkByStackNoOrSave(@RequestParam("stackNo") String stackNo,
                                           @RequestParam(name = "imNo",required = false) String imNo,
-                                          HttpServletRequest req) throws Exception {
+                                          HttpServletRequest req) {
         if (StringUtils.isNotBlank(imNo)) {
             BusiIm im = imService.getByImNo(imNo);
             if (wmsStockUtil.isExist(stackNo,im.getWhNo())){
@@ -337,7 +337,7 @@ public class ApiGetControler {
     public Result<?> checkByStackNoRepetition(@RequestParam("stackNo") String stackNo,
                                               @RequestParam(value = "imSite",required = false) String imSite,
                                               @RequestParam(value = "produceBatchNo", required = false) String produceBatchNo,
-                                              HttpServletRequest req) throws Exception {
+                                              HttpServletRequest req) {
         if (StringUtils.isNotBlank(imSite)) {
             BaseBin bin = binService.getByBinNoOrRfid(imSite);
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
@@ -371,7 +371,7 @@ public class ApiGetControler {
     public Result<?> checkByGoodsNearDay(@RequestParam("stackNo") String stackNo,
                                          @RequestParam(value = "imSite",required = false) String imSite,
                                          @RequestParam(value = "produceBatchNo", required = false) String produceBatchNo,
-                                         HttpServletRequest req) throws Exception {
+                                         HttpServletRequest req) {
         if (StringUtils.isNotBlank(imSite)) {
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.eq(BusiStockWv::getStackNo,stackNo);
@@ -401,7 +401,7 @@ public class ApiGetControler {
     @GetMapping(value = "/checkByStackNoAndTask")
     public Result<?> checkByStackNo(@RequestParam("stackNo") String stackNo,
                                     @RequestParam("taskNo") String taskNo,
-                                    HttpServletRequest req) throws Exception {
+                                    HttpServletRequest req) {
 
         BusiTaskIm taskIm = busiTaskImService.getByTaskNo(taskNo);
         BaseContainerType containerType = containerTypeService.getByStackNo(stackNo);
@@ -433,7 +433,7 @@ public class ApiGetControler {
     @GetMapping(value = "/checkByTarbinNo")
     public Result<?> checkByTarbinNo(@RequestParam("binNo") String binNo,
                                      @RequestParam("taskNo") String taskNo,
-                                     HttpServletRequest req) throws Exception {
+                                     HttpServletRequest req) {
 
         return wmsPdaService.checkByTarbinNo(binNo,taskNo);
     }
@@ -442,7 +442,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA根据任务单号查询单据信息", notes="PDA根据任务单号查询单据信息")
     @GetMapping(value = "/getBuSiImByTaskNo")
     public Result<?> getBuSiImByTaskNo(@RequestParam("taskNo") String taskNo,
-                                       HttpServletRequest req) throws Exception {
+                                       HttpServletRequest req) {
         QueryWrapper<BusiTaskIm> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("task_No",taskNo);
         BusiTaskIm one = busiTaskImService.getOne(queryWrapper);
@@ -457,7 +457,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA根据任务单号查询供应商仓位是否超出", notes="PDA根据任务单号查询供应商仓位是否超出")
     @GetMapping(value = "/getBinIsFull")
     public Result<?> getBinIsFull(@RequestParam("imNo") String imNo,
-                                  HttpServletRequest req) throws Exception {
+                                  HttpServletRequest req) {
         QueryWrapper<BusiIm> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("im_no",imNo);
         BusiIm im = imService.getOne(queryWrapper);
@@ -482,7 +482,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA根据任务单号查询供应商仓位是否超出", notes="PDA根据任务单号查询供应商仓位是否超出")
     @GetMapping(value = "/getBinIsFull1")
     public Result<?> getBinIsFull1(@RequestParam("taskNo") String taskNo,
-                                   HttpServletRequest req) throws Exception {
+                                   HttpServletRequest req) {
 
         BusiIm im = imService.getByImNo(taskNo);
         String suplyCode = im.getSuplyCode();
@@ -542,7 +542,7 @@ public class ApiGetControler {
     @GetMapping(value = "/getFanbaoResPlan")
     public Result<?> getFanbaoResPlan(@RequestParam("linkNo") String linkNo,
                                       @RequestParam("linkType") String linkType,
-                                      HttpServletRequest req) throws Exception {
+                                      HttpServletRequest req) {
         LoginUser loginUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         List<BusiResourcePlan> resourcePlans = resourcePlanService.getPlanByLinkNo(linkNo,loginUser.getWorkNo(),null,null);
         for (BusiResourcePlan busiResourcePlan : resourcePlans) {
@@ -574,7 +574,7 @@ public class ApiGetControler {
     @GetMapping(value = "/checkIsKyzt")
     public Result<?> checkIsKyzt(@RequestParam("taskNo") String taskNo,
                                  @RequestParam("stackNo") String stackNo,
-                                 HttpServletRequest req) throws Exception {
+                                 HttpServletRequest req) {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         BusiTaskIm taskIm = busiTaskImService.getByTaskNo(taskNo);
 
@@ -624,7 +624,7 @@ public class ApiGetControler {
     @ApiOperation(value="PDA根据任务id更新任务开始时间", notes="PDA根据任务id更新任务开始时间")
     @GetMapping(value = "/updateReqTime")
     public Result<?> updateReqTime(@RequestParam("taskNo") String taskNo,
-                                   HttpServletRequest req) throws Exception {
+                                   HttpServletRequest req) {
         LambdaUpdateWrapper<BusiTaskIm> upTask = new LambdaUpdateWrapper<>();
         upTask.eq(BusiTaskIm::getTaskNo,taskNo);
         upTask.set(BusiTaskIm::getReqTime,new Date());
@@ -638,7 +638,7 @@ public class ApiGetControler {
     @GetMapping(value = "/checkIsjywc")
     public Result<?> checkIsjywc(@RequestParam("taskNo") String taskNo,
                                  @RequestParam("stackNo") String stackNo,
-                                 HttpServletRequest req) throws Exception {
+                                 HttpServletRequest req) {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         BusiTaskIm taskIm = busiTaskImService.getByTaskNo(taskNo);
 
@@ -672,7 +672,7 @@ public class ApiGetControler {
     @GetMapping(value = "/checkStoreIsExist")
     public Result<?> checkStoreIsExist(@RequestParam("taskId") String taskId,
                                        @RequestParam("stackNo") String stackNo,
-                                       HttpServletRequest req) throws Exception {
+                                       HttpServletRequest req) {
         BusiTaskYiku yiku = taskYikuService.getById(taskId);
         String goodsNo = yiku.getGoodsNo();
         String sourceStorage = yiku.getSourceStorage();
@@ -713,7 +713,7 @@ public class ApiGetControler {
                                    @RequestParam("query03") String query03,
                                    @RequestParam("query02") String query02,
                                    @RequestParam("listType") String listType,
-                                   HttpServletRequest req) throws Exception {
+                                   HttpServletRequest req) {
         Page<ApiEntity> page = (Page<ApiEntity>) this.getlist(listType,query02, query03, query04, null, null, null, null, null, null, 1, 10, req).getResult();
         List<ApiEntity> records = page.getRecords();
 
@@ -897,7 +897,7 @@ public class ApiGetControler {
         }
         System.out.println("-----"+map);
 
-        return Result.ok(map);
+        return Result.ok(String.valueOf(map));
     }
 
 

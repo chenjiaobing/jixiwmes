@@ -2,8 +2,8 @@
   <a-card :bordered="false">
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('分类字典')">{{ $t('导出') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('分类字典')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -12,17 +12,17 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1" @click="batchDel">
             <a-icon type="delete" />
-            {{ $t('删除') }}
+            {{$t('删除')}}
           </a-menu-item>
         </a-menu>
         <a-button style="margin-left: 8px">
-          {{ $t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -32,10 +32,10 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i>
-        {{ $t('已选择') }}
+        {{$t('已选择')}}
         <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>
-        {{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        {{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -53,13 +53,13 @@
         v-bind="tableProps"
       >
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record)">
-            <a>{{ $t('删除') }}</a>
+            <a>{{$t('删除')}}</a>
           </a-popconfirm>
           <a-divider type="vertical" />
-          <a @click="handleAddSub(record)">{{ $t('添加下级') }}</a>
+          <a @click="handleAddSub(record)">{{$t('添加下级')}}</a>
         </span>
       </a-table>
     </div>
@@ -69,9 +69,10 @@
 </template>
 
 <script>
-import { getAction, deleteAction } from '@/api/manage'
+import { getAction } from '@/api/manage'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import SysCategoryModal from './modules/SysCategoryModal'
+import { deleteAction } from '@/api/manage'
 
 export default {
   name: 'SysCategoryList',
@@ -97,7 +98,7 @@ export default {
         {
           title: this.$t('操作'),
           dataIndex: 'action',
-          fixed: 'right',
+          fixed: "right",
           align: 'center',
           scopedSlots: { customRender: 'action' }
         }
@@ -119,10 +120,10 @@ export default {
   },
   computed: {
     importExcelUrl() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     },
     tableProps() {
-      const _this = this
+      let _this = this
       return {
         // 列表项是否可选择
         rowSelection: {
@@ -139,11 +140,11 @@ export default {
       }
       this.loading = true
       this.expandedRowKeys = []
-      const params = this.getQueryParams()
+      let params = this.getQueryParams()
       return new Promise(resolve => {
         getAction(this.url.list, params).then(res => {
           if (res.success) {
-            const result = res.result
+            let result = res.result
             if (Number(result.total) > 0) {
               this.ipagination.total = Number(result.total)
               this.dataSource = this.getDataByResult(res.result.records)
@@ -161,9 +162,9 @@ export default {
     },
     getDataByResult(result) {
       return result.map(item => {
-        // 判断是否标记了带有子节点
+        //判断是否标记了带有子节点
         if (item[this.hasChildrenField] == '1') {
-          const loadChild = { id: item.id + '_loadChild', name: 'loading...', isLoading: true }
+          let loadChild = { id: item.id + '_loadChild', name: 'loading...', isLoading: true }
           item.children = [loadChild]
         }
         return item
@@ -174,7 +175,7 @@ export default {
       if (expanded) {
         this.expandedRowKeys.push(record.id)
         if (record.children.length > 0 && record.children[0].isLoading === true) {
-          const params = this.getQueryParams() // 查询条件
+          let params = this.getQueryParams() //查询条件
           params[this.pidField] = record.id
           getAction(this.url.childList, params).then(res => {
             if (res.success) {
@@ -191,7 +192,7 @@ export default {
           })
         }
       } else {
-        const keyIndex = this.expandedRowKeys.indexOf(record.id)
+        let keyIndex = this.expandedRowKeys.indexOf(record.id)
         if (keyIndex >= 0) {
           this.expandedRowKeys.splice(keyIndex, 1)
         }
@@ -224,7 +225,7 @@ export default {
       } else {
         this.expandedRowKeys = []
         console.log('22222', arr)
-        for (const i of arr) {
+        for (let i of arr) {
           await this.expandTreeNode(i)
         }
       }
@@ -232,9 +233,9 @@ export default {
     expandTreeNode(nodeId) {
       return new Promise((resolve, reject) => {
         this.getFormDataById(nodeId, this.dataSource)
-        const row = this.parentFormData
+        let row = this.parentFormData
         this.expandedRowKeys.push(nodeId)
-        const params = this.getQueryParams() // 查询条件
+        let params = this.getQueryParams() //查询条件
         params[this.pidField] = nodeId
         getAction(this.url.childList, params).then(res => {
           console.log('11111', res)
@@ -274,11 +275,11 @@ export default {
       this.$refs.modalForm.disableSubmit = false
     },
     handleDelete: function(record) {
-      const that = this
+      let that = this
       deleteAction(that.url.delete, { id: record.id }).then(res => {
         if (res.success) {
           if (record.pid && record.pid != '0') {
-            const formData = { pid: record.pid }
+            let formData = { pid: record.pid }
             that.$message.success(res.message)
             that.subExpandedKeys = []
             that.getExpandKeysByPid(record.pid, this.dataSource, this.dataSource)
@@ -297,7 +298,7 @@ export default {
         for (let i = 0; i < arr.length; i++) {
           if (arr[i].id == pid) {
             this.subExpandedKeys.push(arr[i].id)
-            this.getExpandKeysByPid(arr[i].pid, all, all)
+            this.getExpandKeysByPid(arr[i]['pid'], all, all)
           } else {
             this.getExpandKeysByPid(pid, arr[i].children, all)
           }

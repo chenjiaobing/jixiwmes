@@ -224,7 +224,7 @@ public class BusiWorkController {
     @GetMapping(value = "/getStatusTotal")
     @PermissionData(pageComponent = "wms/busi/BusiWorkList")
     public Result<?> getStatusTotal() {
-        String auth = QueryGenerator.installAuthJdbc(BusiOm.class);
+        String auth = QueryGenerator.installAuthJdbc();
         System.out.println("auth***" + auth);
         Map<String, String> map = busiWorkService.getStatusTotal(auth);
         if (map == null) {

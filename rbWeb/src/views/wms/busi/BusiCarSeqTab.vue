@@ -122,7 +122,7 @@
               size="small"
               @click="downloadFile(text)"
               v-has="'admin:clpdDwLoad'"
-            >{{ $t('下载') }}</a-button
+              >{{ $t('下载') }}</a-button
             >
           </template>
 
@@ -185,7 +185,7 @@
               size="small"
               @click="downloadFile(text)"
               v-has="'admin:clpdDwLoad'"
-            >{{ $t('下载') }}</a-button
+              >{{ $t('下载') }}</a-button
             >
           </template>
 
@@ -248,7 +248,7 @@
               size="small"
               @click="downloadFile(text)"
               v-has="'admin:clpdDwLoad'"
-            >{{ $t('下载') }}</a-button
+              >{{ $t('下载') }}</a-button
             >
           </template>
 
@@ -311,7 +311,7 @@
               size="small"
               @click="downloadFile(text)"
               v-has="'admin:clpdDwLoad'"
-            >{{ $t('下载') }}</a-button
+              >{{ $t('下载') }}</a-button
             >
           </template>
 
@@ -370,7 +370,7 @@
               size="small"
               @click="downloadFile(text)"
               v-has="'admin:clpdDwLoad'"
-            >{{ $t('下载') }}</a-button
+              >{{ $t('下载') }}</a-button
             >
           </template>
           <span slot="action" slot-scope="text, record">
@@ -382,7 +382,7 @@
       </a-tab-pane>
     </a-tabs>
     <a-modal
-      :open="visible1"
+      :visible="visible1"
       :title="$t('月台信息')"
       :ok-text="$t('确认')"
       :cancel-text="$t('取消')"
@@ -404,7 +404,7 @@
       </a-form-model-item>
     </a-modal>
 
-    <a-modal :open="visible2" :title="$t('司机信息')" @ok="handleOk1" @cancel="handleCancel">
+    <a-modal :visible="visible2" :title="$t('司机信息')" @ok="handleOk1" @cancel="handleCancel">
       <a-form-model ref="ruleForm" :model="model" :rules="rules">
         <!-- prop="carNo" -->
         <a-form-model-item :label="$t('车牌号')" :labelCol="labelCol" :wrapperCol="wrapperCol" class="showLicense">
@@ -451,7 +451,7 @@ export default {
     BusiCarSeqModal,
     LicenseKeyboard,
     OperateGuidance,
-    BusiImModal
+    BusiImModal,
     // BusiCarSeqList
   },
   data() {
@@ -477,16 +477,16 @@ export default {
       seqStatus: '在途',
       isorter: {
         column: '',
-        order: ''
+        order: '',
       },
       loading1: false,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 8 }
+        sm: { span: 8 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 12 }
+        sm: { span: 12 },
       },
       // 表头
       columns: [
@@ -504,33 +504,33 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('车牌号'),
           align: 'center',
-          dataIndex: 'carNo'
+          dataIndex: 'carNo',
         },
         {
           title: this.$t('供应商编号'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         {
           title: this.$t('司机电话'),
           align: 'center',
-          dataIndex: 'driverTel'
+          dataIndex: 'driverTel',
         },
         {
           title: this.$t('预约单号'),
           align: 'center',
           dataIndex: 'linkNo',
-          scopedSlots: { customRender: 'linkNo' }
+          scopedSlots: { customRender: 'linkNo' },
         },
         // {
         //   title:this.$t('是否加急'),
@@ -553,12 +553,12 @@ export default {
         {
           title: this.$t('月台编码'),
           align: 'center',
-          dataIndex: 'platformCode'
+          dataIndex: 'platformCode',
         },
         {
           title: this.$t('月台名称'),
           align: 'center',
-          dataIndex: 'platform'
+          dataIndex: 'platform',
         },
         // {
         //   title:this.$t('登记人'),
@@ -568,7 +568,7 @@ export default {
         {
           title: this.$t('登记时间'),
           align: 'center',
-          dataIndex: 'checkTime'
+          dataIndex: 'checkTime',
           // customRender: function(text) {
           //   return !text ? '' : text.length > 10 ? text.substr(0, 10) : text
           // }
@@ -576,17 +576,17 @@ export default {
         {
           title: this.$t('登记入口'),
           align: 'center',
-          dataIndex: 'checkIn'
+          dataIndex: 'checkIn',
         },
         {
           title: this.$t('是否预约'),
           align: 'center',
-          dataIndex: 'isYuyue_dictText'
+          dataIndex: 'isYuyue_dictText',
         },
         {
           title: this.$t('预约到达时间'),
           align: 'center',
-          dataIndex: 'planTime'
+          dataIndex: 'planTime',
           // customRender: function(text) {
           //   return !text ? '' : text.length > 10 ? text.substr(0, 10) : text
           // }
@@ -594,7 +594,7 @@ export default {
         {
           title: this.$t('预约结束时间'),
           align: 'center',
-          dataIndex: 'planLeaveTime'
+          dataIndex: 'planLeaveTime',
           // customRender: function(text) {
           //   return !text ? '' : text.length > 10 ? text.substr(0, 10) : text
           // }
@@ -602,7 +602,7 @@ export default {
         {
           title: this.$t('实际开始时间'),
           align: 'center',
-          dataIndex: 'actTime'
+          dataIndex: 'actTime',
           // customRender: function(text) {
           //   return !text ? '' : text.length > 10 ? text.substr(0, 10) : text
           // }
@@ -610,7 +610,7 @@ export default {
         {
           title: this.$t('实际结束时间'),
           align: 'center',
-          dataIndex: 'actLeaveTime'
+          dataIndex: 'actLeaveTime',
           // customRender: function(text) {
           //   return !text ? '' : text.length > 10 ? text.substr(0, 10) : text
           // }
@@ -618,34 +618,34 @@ export default {
         {
           title: this.$t('排队状态'),
           align: 'center',
-          dataIndex: 'orderStatus'
+          dataIndex: 'orderStatus',
         },
         {
           title: this.$t('优先级'),
           align: 'center',
-          dataIndex: 'priority_dictText'
+          dataIndex: 'priority_dictText',
         },
         {
           title: this.$t('创建人'),
           align: 'center',
-          dataIndex: 'createBy'
+          dataIndex: 'createBy',
         },
         {
           title: this.$t('创建日期'),
           align: 'center',
-          dataIndex: 'createTime'
+          dataIndex: 'createTime',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
+          dataIndex: 'remark',
         },
         {
           title: this.$t('附件'),
           align: 'center',
           dataIndex: 'macFileId',
-          scopedSlots: { customRender: 'fileSlot' }
-        }
+          scopedSlots: { customRender: 'fileSlot' },
+        },
         // {
         //   title:'状态',
         //   align:"center",
@@ -660,7 +660,7 @@ export default {
         deleteBatch: '/busi/busiCarSeq/deleteBatch',
         exportXlsUrl: '/busi/busiCarSeq/exportXls',
         importExcelUrl: 'busi/busiCarSeq/importExcel',
-        edit: '/busi/busiCarSeq/edit'
+        edit: '/busi/busiCarSeq/edit',
       },
       dictOptions: {},
       superFieldList: [],
@@ -678,13 +678,13 @@ export default {
         carNo: [
           // { required: true, message: '请输入车牌号' },
           // { validator: checkLicense, trigger: ['blur','change'] }
-          { pattern: '', message: '名称需允许包含大写字母和数字' }
-        ]
+          { pattern: '', message: '名称需允许包含大写字母和数字' },
+        ],
       },
       dictItem: {},
       showLicense: true,
       // add 2024-11-22
-      timer: null // 保存定时器 ID
+      timer: null, // 保存定时器 ID
 
     }
   },
@@ -699,8 +699,8 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   // add 2024-11-22
   mounted() {
@@ -708,11 +708,11 @@ export default {
   },
   // 组件销毁前清除定时器 add 2024-11-22
   beforeDestroy() {
-    this.stopTimer()
+    this.stopTimer() 
   },
   methods: {
     tableRowClass(record) {
-      const num = new Number(record.priority)
+      let num = new Number(record.priority)
       if (num > 0) {
         return 'rowClass'
       }
@@ -727,7 +727,7 @@ export default {
           } else {
             this.showLicense = true
           }
-          const regex = squareSqlKey(res.result[0].text, '^', '$')
+          let regex = squareSqlKey(res.result[0].text, '^', '$')
           this.rules.carNo[0].pattern = new RegExp(`^${regex}$`)
           console.log(this.rules.carNo[0].pattern, 888888888)
         } else {
@@ -745,8 +745,8 @@ export default {
       })
     },
     linkIm(record) {
-      getAction('/busi/busiIm/queryById', {
-        id: record.linkNo
+      getAction(`/busi/busiIm/queryById`, {
+        id: record.linkNo,
       }).then((res) => {
         if (res.success) {
           this.$refs.modalForm1.edit(res.result)
@@ -783,15 +783,15 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.seqStatus == '在途') {
             this.total1 = res.result.total
@@ -807,7 +807,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -857,9 +857,9 @@ export default {
       getAction('/busi/busiCarSeq/changeStatusById', {
         id: id1,
         status: seqStatus,
-        carNo,
-        driver,
-        driverTel
+        carNo: carNo,
+        driver: driver,
+        driverTel: driverTel,
       }).then((res) => {
         if (res.success) {
           this.$message.success(res.message)
@@ -871,9 +871,9 @@ export default {
     },
     changeStatus(id, seqStatus, sortTypeNo) {
       getAction('/busi/busiCarSeq/changeStatusById', {
-        id,
+        id: id,
         status: seqStatus,
-        binNo: sortTypeNo
+        binNo: sortTypeNo,
       }).then((res) => {
         if (res.success) {
           this.loading1 = false
@@ -888,7 +888,7 @@ export default {
     },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'platformCode', text: '月台编码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'platform', text: '月台名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'carNo', text: '车牌号', dictCode: '' })
@@ -912,8 +912,8 @@ export default {
       fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })
       // fieldList.push({type:'string',value:'status',text:'状态',dictCode:''})
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped>

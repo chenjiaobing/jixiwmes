@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
@@ -23,40 +23,40 @@
     },
     data() {
       return {
-        title: '',
-        width: 800,
+        title:'',
+        width:800,
         visible: false,
         disableSubmit: false
       }
     },
-    methods: {
+    methods:{
       add () {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.add()
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.add();
         })
       },
       edit (record) {
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs.realForm.edit(record)
+        this.visible=true
+        this.$nextTick(()=>{
+          this.$refs.realForm.edit(record);
         })
       },
       close () {
-        this.$emit('close')
-        this.visible = false
+        this.$emit('close');
+        this.visible = false;
       },
       handleOk () {
-        this.$refs.realForm.handleOk2()
+        this.$refs.realForm.handleOk2();
         // 单位换算
-        const model = this.$refs.realForm.model
+        let model = this.$refs.realForm.model
         // model.omsLongs = 200
 
         // 单位换算
-        const lengthUnit = this.$store.state.app.lengthUnit
-        const weightUnit = this.$store.state.app.weightUnit
-        changeUnit(model.omsLongs, lengthUnit, 'CM').then((res) => {
-          console.log(res, 'ok')
+        let lengthUnit = this.$store.state.app.lengthUnit
+        let weightUnit = this.$store.state.app.weightUnit
+        changeUnit(model.omsLongs,lengthUnit,'CM').then((res) => {
+          console.log(res,'ok')
           model.omsLongs = res
         })
         // changeUnit(model.omsWidths,lengthUnit,'cm').then((res) => {
@@ -69,13 +69,14 @@
         //   model.omsSuttle = res
         // })
         // console.log(this.$refs.realForm.model,99999)
+        
       },
-      submitCallback() {
-        this.$emit('ok')
-        this.visible = false
+      submitCallback(){
+        this.$emit('ok');
+        this.visible = false;
       },
       handleCancel () {
-        this.close()
+        this.close()  
       }
     }
   }

@@ -4,40 +4,42 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * @Description: 变量名转换
- * @Class: VariableNameConversion
- * @Author: Yiang37
- * @Date: 2020/11/3 15:23
- * @Version: 1.0
+ * 变量名字符串工具类
+ * 提供 驼峰 ↔ 下划线 格式转换功能
+ *
+ * @author Yiang37
+ * @date 2020-11-03 15:23
+ * @version 1.0
  */
 public class VariableNameStringUtils {
 
+    /**
+     * 匹配大写字母的正则表达式
+     */
     private static final Pattern humpPattern = Pattern.compile("[A-Z]");
 
     /**
-     * @Description: 下划线格式 -> 驼峰  大小写均可
-     * <p>
-     * NAME_AND_ADDRESS -> nameAndAddress
-     * @Author: Yiang37
-     * @Date: 2020/11/03 15:26:02
-     * @Version: 1.0
-     * @method: lowerLineAndUppercaseToHump()
-     * @param: [Big_]
-     * @return: java.lang.String
+     * 下划线格式字符串 转换为 驼峰格式（首字母小写）
+     * 示例：NAME_AND_ADDRESS → nameAndAddress
+     * 示例：user_name → userName
+     *
+     * @param lowerLineAndUppercaseStr 下划线格式字符串
+     * @return 驼峰格式字符串
      */
     public static String lowerLineToHump(String lowerLineAndUppercaseStr) {
-        //拆分成数组
+        // 按下划线拆分成数组
         String[] eachStr = lowerLineAndUppercaseStr.split("_");
         StringBuilder resStr = new StringBuilder();
-        String firstStr = "";
-        String tempStr = "";
+        String firstStr;
+        String tempStr;
+
         for (int i = 0; i < eachStr.length; i++) {
-            //第一个数组全部小写
+            // 第一个单词全部小写
             if (i == 0) {
                 firstStr = eachStr[0].toLowerCase();
                 resStr.append(firstStr);
             } else {
-                //以后的数组首字母大写
+                // 后续单词首字母大写，其余小写
                 tempStr = capitalizeTheFirstLetter(eachStr[i]);
                 resStr.append(tempStr);
             }
@@ -47,16 +49,13 @@ public class VariableNameStringUtils {
     }
 
     /**
-     * @Description: 任意字符串 -> 首字母大写
-     * NAME -> Name
-     * name -> Name
-     * NaMe -> Name
-     * @Author: Yiang37
-     * @Date: 2020/11/03 16:50:16
-     * @Version: 1.0
-     * @method: capitalizeTheFirstLetter()
-     * @param: [str]
-     * @return: java.lang.String
+     * 将字符串首字母大写，其余字母小写
+     * 示例：NAME → Name
+     * 示例：name → Name
+     * 示例：NaMe → Name
+     *
+     * @param str 原始字符串
+     * @return 首字母大写后的字符串
      */
     public static String capitalizeTheFirstLetter(String str) {
         char firstChar = str.toUpperCase().charAt(0);
@@ -65,23 +64,26 @@ public class VariableNameStringUtils {
     }
 
     /**
-     * @Description: 驼峰 -> 下划线格式 默认小写,存在第二个形参且为true时大写.
-     * @Author: Yiang37
-     * @Date: 2020/11/03 17:10:25
-     * @Version: 1.0
-     * @method: humpToLowerLine()
-     * @param: [humpStr, UppercaseZeroAndLowercaseOne]
-     * @return: java.lang.String
+     * 驼峰格式字符串 转换为 下划线格式
+     * 默认输出小写，传入 true 则输出大写
+     * 示例：userName → user_name
+     * 示例：userName, true → USER_NAME
+     *
+     * @param humpStr                      驼峰格式字符串
+     * @param defaultUppercaseAndTrueLowercase 可选参数：true=全大写下划线，false/不传=全小写下划线
+     * @return 下划线格式字符串
      */
     public static String humpToLowerLine(String humpStr, boolean... defaultUppercaseAndTrueLowercase) {
         Matcher matcher = humpPattern.matcher(humpStr);
         StringBuffer sb = new StringBuffer();
+
+        // 大写字母前加下划线并转小写
         while (matcher.find()) {
             matcher.appendReplacement(sb, "_" + matcher.group(0).toLowerCase());
         }
         matcher.appendTail(sb);
 
-        //如果第二个形参为true 转为大写
+        // 如果传入 true，返回全大写
         if (defaultUppercaseAndTrueLowercase.length >= 1 && defaultUppercaseAndTrueLowercase[0]) {
             return sb.toString().toUpperCase();
         }

@@ -68,7 +68,7 @@
                   prop="costSNo"
                 >
                   <a-input v-model="model.costSNo" :placeholder="$t('请输入来源类型名称')" disabled></a-input> -->
-              <!-- <j-popup
+                  <!-- <j-popup
                 v-model="model.costSNo"
                 field="costSNo"
                 org-fields="cost_s_no,cost_s_name"
@@ -78,7 +78,7 @@
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
                 /> -->
-              <!-- </a-form-model-item>
+                <!-- </a-form-model-item>
               </a-col> -->
               <!-- <a-col :xs="24" :sm="12">
                 <a-form-model-item
@@ -173,7 +173,7 @@
 
               <a-col :xs="24" :sm="24">
                 <a-form-model-item :label="$t('折扣维度')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="zhekouType">
-                  <j-dict-select-tag v-model="model.zhekouType" type="list" dictCode="zhekouType" :placeholder="$t('请选择折扣维度')" />
+                  <j-dict-select-tag  v-model="model.zhekouType" type="list" dictCode="zhekouType" :placeholder="$t('请选择折扣维度')"  />
                 </a-form-model-item>
               </a-col>
               <a-col :xs="24" :sm="24">
@@ -215,16 +215,16 @@
                   :placeholder="$t('请选择')"
                 />
               </a-form-model-item>
-              <!-- <a-form-model-item
+                <!-- <a-form-model-item
                   :label="$t('计费对象名称')"
                   :labelCol="labelCol"
                   :wrapperCol="wrapperCol"
                   prop="costObjName"
                 > -->
-              <div style="width:95%;margin:0 auto">
-                <a-textarea v-model="model.costObjName" placeholder="Controlled autosize" :auto-size="{ minRows: 9, maxRows: 10 }"/>
-              </div>
-              <!-- </a-form-model-item> -->
+                <div style="width:95%;margin:0 auto">
+                  <a-textarea v-model="model.costObjName" placeholder="Controlled autosize" :auto-size="{ minRows: 9, maxRows: 10 }"/>
+                </div>
+                <!-- </a-form-model-item> -->
               <!-- <a-col :xs="24" :sm="12">
                 <j-dict-select-tag
                     @change="costObjTypeChange"
@@ -272,28 +272,28 @@ import { getAction, postAction, getOperateList } from '@/api/manage'
 export default {
   name: 'BmsCostRuleHListBatchForm',
   mixins: [JEditableTableModelMixin],
-  components: { MyCheckbox, JEditableTable },
+  components: {MyCheckbox,JEditableTable},
   data() {
     return {
       custValue: '',
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 6 }
+        sm: { span: 6 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 3 }
+        sm: { span: 3 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 20 }
+        sm: { span: 20 },
       },
       model: {
-        costObjType: undefined
+        costObjType: undefined,
       },
       orgFields: 'contract_no,cus_zh_name',
       tableCode: 'base_customer',
@@ -310,7 +310,8 @@ export default {
         costMax: [{ required: true, message: '请输入最高收费!' }],
         costPeriod: [{ required: true, message: '请输入计费周期!' }],
         costValidBegin: [{ required: true, message: '请输入有效开始时间!' }],
-        whName: [{ required: true, message: '请输入所属仓库' }]
+        whName: [{ required: true, message: '请输入所属仓库' }],
+
 
       },
       // 新增时子表默认添加几行空数据
@@ -367,7 +368,7 @@ export default {
             width: '100px',
             placeholder: this.$t('请输入开始数量'),
             defaultValue: '',
-            validateRules: [{ required: true, message: this.$t('开始数量不能为空') }]
+            validateRules: [{ required: true, message: this.$t('开始数量不能为空') }],
           },
           {
             title: this.$t('结束数量'),
@@ -376,7 +377,7 @@ export default {
             width: '100px',
             placeholder: this.$t('请输入结束数量'),
             defaultValue: '',
-            validateRules: [{ required: true, message: this.$t('结束数量不能为空') }]
+            validateRules: [{ required: true, message: this.$t('结束数量不能为空') }],
           },
           {
             title: this.$t('单位'),
@@ -385,7 +386,7 @@ export default {
             width: '100px',
             placeholder: this.$t('请输入单位'),
             defaultValue: '',
-            validateRules: [{ required: true, message: this.$t('单位不能为空') }]
+            validateRules: [{ required: true, message: this.$t('单位不能为空') }],
           },
           {
             title: this.$t('不含税价'),
@@ -394,7 +395,7 @@ export default {
             width: '100px',
             placeholder: this.$t('请输入不含税价'),
             defaultValue: '',
-            validateRules: [{ required: true, message: this.$t('不含税价不能为空') }]
+            validateRules: [{ required: true, message: this.$t('不含税价不能为空') }],
           },
           {
             title: this.$t('税率'),
@@ -403,7 +404,7 @@ export default {
             width: '80px',
             placeholder: this.$t('请输入税率'),
             defaultValue: '',
-            validateRules: [{ required: true, message: this.$t('税率不能为空') }]
+            validateRules: [{ required: true, message: this.$t('税率不能为空') }],
           },
           {
             title: this.$t('含税价'),
@@ -412,7 +413,7 @@ export default {
             width: '100px',
             placeholder: this.$t('请输入含税价'),
             defaultValue: '',
-            validateRules: [{ required: true, message: this.$t('含税价不能为空') }]
+            validateRules: [{ required: true, message: this.$t('含税价不能为空') }],
           },
           {
             title: this.$t('单价'),
@@ -421,7 +422,7 @@ export default {
             width: '100px',
             placeholder: this.$t('请输入单价'),
             defaultValue: '',
-            validateRules: [{ required: true, message: this.$t('单价不能为空') }]
+            validateRules: [{ required: true, message: this.$t('单价不能为空') }],
           },
           {
             title: this.$t('货币'),
@@ -431,7 +432,7 @@ export default {
             width: '100px',
             placeholder: this.$t('请选择货币'),
             defaultValue: '',
-            validateRules: [{ required: true, message: this.$t('货币不能为空') }]
+            validateRules: [{ required: true, message: this.$t('货币不能为空') }],
           },
           {
             title: this.$t('区间开始数量'),
@@ -439,7 +440,7 @@ export default {
             type: FormTypes.input,
             width: '150px',
             placeholder: this.$t('请输入区间开始数量'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('区间结束数量'),
@@ -447,7 +448,7 @@ export default {
             type: FormTypes.input,
             width: '150px',
             placeholder: this.$t('请输入区间结束数量'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('单位数量'),
@@ -455,7 +456,7 @@ export default {
             type: FormTypes.input,
             width: '100px',
             placeholder: this.$t('请输入单位数量'),
-            defaultValue: ''
+            defaultValue: '',
           },
           {
             title: this.$t('区间价格'),
@@ -463,15 +464,16 @@ export default {
             type: FormTypes.input,
             width: '100px',
             placeholder: this.$t('请输入区间价格'),
-            defaultValue: ''
-          }
+            defaultValue: '',
+          },
+
 
           // {
           //   title: this.$t('costTypeName'),
           //   key: 'costTypeName',
           //   type:"hidden"
           // },
-        ]
+        ],
       },
       url: {
         add: '/bms/bmsCostRuleH/add2',
@@ -479,33 +481,33 @@ export default {
         getCusList: '/base/baseCustomer/list',
         getSupList: '/base/baseSupply/list',
         bmsCostRuleI: {
-          list: '/bms/bmsCostRuleH/queryBmsCostRuleIByMainId'
-        }
-      }
+          list: '/bms/bmsCostRuleH/queryBmsCostRuleIByMainId',
+        },
+      },
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
-      required: false
+      required: false,
     },
     type: {
       type: String,
       default: false,
-      required: true
-    }
+      required: true,
+    },
   },
   watch: {
     type(n, v) {
       console.log(n)
-    }
+    },
   },
   computed: {
     formDisabled() {
       return this.disabled
-    }
+    },
   },
   created() {},
   methods: {
@@ -518,7 +520,7 @@ export default {
         if (typeof this.addBefore === 'function') this.addBefore()
         // 默认新增空数据
         let rowNum = this.addDefaultRowNum
-        this.model.id = ''
+        this.model.id = '';
         if (typeof rowNum !== 'number') {
           rowNum = 1
           console.warn('由于你没有在 data 中定义 addDefaultRowNum 或 addDefaultRowNum 不是数字，所以默认添加一条空数据，如果不想默认添加空数据，请将定义 addDefaultRowNum 为 0')
@@ -533,7 +535,7 @@ export default {
       this.bmsCostRuleITable.dataSource = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     /** 调用完edit()方法之后会自动调用此方法 */
@@ -542,11 +544,11 @@ export default {
         this.costObjTypeChange(this.model.costObjType)
       // 加载子表数据
       if (this.model.id) {
-        const params = { id: this.model.contNo }
+        let params = { id: this.model.contNo }
         this.requestSubTableData(this.url.bmsCostRuleI.list, params, this.bmsCostRuleITable)
       }
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -565,11 +567,11 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
       console.log(main)
       return {
         ...main, // 展开
-        bmsCostRuleIList: allValues.tablesValue[0].values
+        bmsCostRuleIList: allValues.tablesValue[0].values,
       }
     },
     validateError(msg) {
@@ -595,8 +597,8 @@ export default {
     popupCallback(value, row) {
       this.model = Object.assign(this.model, row)
       console.log(this.model, '我是model', row)
-    }
-  }
+    },
+  },
 }
 </script>
 

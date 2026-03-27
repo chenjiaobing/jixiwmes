@@ -15,22 +15,22 @@
 
     <template slot="imgSlot" slot-scope="text">
       <div style="font-size: 12px;font-style: italic;">
-        <span v-if="!text">{{ $t('无图片') }}</span>
+        <span v-if="!text">{{$t('无图片')}}</span>
         <img v-else :src="getImgView(text)" alt="" style="max-width:80px;height:25px;"/>
       </div>
     </template>
 
     <template slot="fileSlot" slot-scope="text">
-      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+      <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
       <a-button
-        v-else
-        ghost
-        type="primary"
-        icon="download"
-        size="small"
-        @click="downloadFile(text)"
+              v-else
+              ghost
+              type="primary"
+              icon="download"
+              size="small"
+              @click="downloadFile(text)"
       >
-        <span>{{ $t('下载') }}</span>
+        <span>{{$t('下载')}}</span>
       </a-button>
     </template>
 
@@ -47,7 +47,7 @@
     props: {
       record: {
         type: Object,
-        default: null
+        default: null,
       }
     },
     data() {
@@ -60,7 +60,7 @@
           {
             title: this.$t('序号'),
             align: 'center',
-            dataIndex: 'seq'
+            dataIndex: 'seq',
           },
           // {
           //   title: this.$t('母件号1'),
@@ -80,43 +80,43 @@
           {
             title: this.$t('物料件号'),
             align: 'center',
-            dataIndex: 'sonNo1'
+            dataIndex: 'sonNo1',
           },
           {
             title: this.$t('物料中文名'),
             align: 'center',
-            dataIndex: 'goodsZhName'
+            dataIndex: 'goodsZhName',
           },
           {
             title: this.$t('单位'),
             align: 'center',
-            dataIndex: 'unit'
+            dataIndex: 'unit',
           },
           {
-            title: this.$t('供应商代码'),
+            title: this.$t('供应商编码'),
             align: 'center',
             dataIndex: 'zjSupplyNo'
           },
           {
             title: this.$t('供应商名称'),
             align: 'center',
-            dataIndex: 'zjSupply'
+            dataIndex: 'zjSupply',
           },
           {
             title: this.$t('数量'),
             align: 'center',
-            dataIndex: 'bomNum'
+            dataIndex: 'bomNum',
           },
           {
             title: this.$t('替代料1'),
             align: 'center',
-            dataIndex: 'sonNo2'
+            dataIndex: 'sonNo2',
           },
           {
             title: this.$t('替代料2'),
             align: 'center',
-            dataIndex: 'sonNo3'
-          }
+            dataIndex: 'sonNo3',
+          },
           // {
           //   title: this.$t('物料英文名'),
           //   align: 'center',
@@ -124,8 +124,8 @@
           // },
         ],
         url: {
-          listByMainId: '/base/baseBom/queryBaseBomChildrenByMainId'
-        }
+          listByMainId: '/base/baseBom/queryBaseBomChildrenByMainId',
+        },
       }
     },
     watch: {
@@ -152,9 +152,9 @@
         }).finally(() => {
           this.loading = false
         })
-      }
+      },
 
-    }
+    },
   }
 </script>
 

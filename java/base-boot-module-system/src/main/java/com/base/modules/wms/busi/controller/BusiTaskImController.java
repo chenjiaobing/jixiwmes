@@ -1,17 +1,11 @@
 package com.base.modules.wms.busi.controller;
-import com.base.modules.lwwms.push.service.ILwPushItemService;
-import com.base.modules.system.service.ISysDictService;
-import com.base.modules.wms.busi.webapi.entity.BusiScanLogWv;
-import com.google.common.collect.Lists;
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.log.Log;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.base.common.api.vo.Result;
 import com.base.common.aspect.annotation.AutoLog;
@@ -27,7 +21,12 @@ import com.base.common.util.RedisUtil;
 import com.base.common.util.StringUtil;
 import com.base.modules.lwwms.pdaapi.LWWmsCheckUtil;
 import com.base.modules.lwwms.pdaapi.entity.ApiEntity;
-import com.base.modules.wms.base.entity.*;
+import com.base.modules.lwwms.push.service.ILwPushItemService;
+import com.base.modules.system.service.ISysDictService;
+import com.base.modules.wms.base.entity.BaseBin;
+import com.base.modules.wms.base.entity.BaseContainer;
+import com.base.modules.wms.base.entity.BaseGoods;
+import com.base.modules.wms.base.entity.BaseUser;
 import com.base.modules.wms.base.service.IBaseBinService;
 import com.base.modules.wms.base.service.IBaseContainerService;
 import com.base.modules.wms.base.service.IBaseUserConfService;
@@ -327,10 +326,8 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                 if (StringUtils.isNotBlank(byId.getSuplyCode())) {
                     qwStockWv.eq(BusiStockWv::getSuplyCode, byId.getSuplyCode());
                 } else {
-                    qwStockWv.and(q -> {
-                        q.eq(BusiStockWv::getSuplyCode, "")
-                                .or().isNull(BusiStockWv::getSuplyCode);
-                    });
+                    qwStockWv.and(q -> q.eq(BusiStockWv::getSuplyCode, "")
+                            .or().isNull(BusiStockWv::getSuplyCode));
                 }
             }
             // 检查Bin
@@ -338,10 +335,8 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                 if (StringUtils.isNotBlank(byId.getBinv())) {
                     qwStockWv.eq(BusiStockWv::getBinv, byId.getBinv());
                 }else{
-                    qwStockWv.and(q -> {
-                        q.eq(BusiStockWv::getBinv,"")
-                                .or().isNull(BusiStockWv::getBinv);
-                    });
+                    qwStockWv.and(q -> q.eq(BusiStockWv::getBinv,"")
+                            .or().isNull(BusiStockWv::getBinv));
                 }
             }
             // 检查储位
@@ -353,10 +348,8 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                 if (StringUtils.isNotBlank(byId.getImBatchNo())) {
                     qwStockWv.eq(BusiStockWv::getImBatchNo,byId.getImBatchNo());
                 }else{
-                    qwStockWv.and(q -> {
-                        q.eq(BusiStockWv::getImBatchNo,"")
-                                .or().isNull(BusiStockWv::getImBatchNo);
-                    });
+                    qwStockWv.and(q -> q.eq(BusiStockWv::getImBatchNo,"")
+                            .or().isNull(BusiStockWv::getImBatchNo));
                 }
             }
             // 检查特殊库存
@@ -366,11 +359,9 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                     useType = useType.toUpperCase();
                 }
                 if (StringUtils.isBlank(useType) || "Z".equalsIgnoreCase(useType)) {
-                    qwStockWv.and(q -> {
-                        q.eq(BusiStockWv::getUseType,"")
-                                .or().isNull(BusiStockWv::getUseType)
-                                .or().eq(BusiStockWv::getUseType,"Z");
-                    });
+                    qwStockWv.and(q -> q.eq(BusiStockWv::getUseType,"")
+                            .or().isNull(BusiStockWv::getUseType)
+                            .or().eq(BusiStockWv::getUseType,"Z"));
                 } else {
                     qwStockWv.eq(BusiStockWv::getUseType,useType);
                 }
@@ -652,11 +643,9 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
         LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
         qwTaskIm.eq(BusiTaskIm::getLinkNo, imNo);
         qwTaskIm.eq(BusiTaskIm::getTaskType, CommonConstant.TASK_TYPE_NARU);
-        qwTaskIm.and(q -> {
-            q.ne(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_YWC)
-                    .or()
-                    .isNull(BusiTaskIm::getTaskStatus);
-        });
+        qwTaskIm.and(q -> q.ne(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_YWC)
+                .or()
+                .isNull(BusiTaskIm::getTaskStatus));
         List<BusiTaskIm> taskIms = busiTaskImService.list(qwTaskIm);
         for (BusiTaskIm taskIm : taskIms) {
             taskIm.setTaskStatus(CommonConstant.TASK_STATUS_YWC);
@@ -793,11 +782,9 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
             LambdaQueryWrapper<BusiTaskIm> qwIm = new LambdaQueryWrapper<>();
             qwIm.eq(BusiTaskIm::getLinkNo, omNo);
             qwIm.eq(BusiTaskIm::getTaskType, CommonConstant.TASK_TYPE_FALIAO);
-            qwIm.and(q -> {
-                q.ne(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_YWC)
-                        .or()
-                        .isNull(BusiTaskIm::getTaskStatus);
-            });
+            qwIm.and(q -> q.ne(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_YWC)
+                    .or()
+                    .isNull(BusiTaskIm::getTaskStatus));
             List<BusiTaskIm> taskIms = busiTaskImService.list(qwIm);
             for (BusiTaskIm taskIm : taskIms) {
                 taskIm.setTaskStatus(CommonConstant.TASK_STATUS_YWC);
@@ -829,11 +816,9 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
             LambdaQueryWrapper<BusiTaskIm> qwIm = new LambdaQueryWrapper<>();
             qwIm.eq(BusiTaskIm::getLinkNo, imNo);
             qwIm.eq(BusiTaskIm::getTaskType, CommonConstant.TASK_TYPE_NARU);
-            qwIm.and(q -> {
-                q.ne(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_YWC)
-                        .or()
-                        .isNull(BusiTaskIm::getTaskStatus);
-            });
+            qwIm.and(q -> q.ne(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_YWC)
+                    .or()
+                    .isNull(BusiTaskIm::getTaskStatus));
             List<BusiTaskIm> taskIms = busiTaskImService.list(qwIm);
             for (BusiTaskIm taskIm : taskIms) {
                 taskIm.setTaskStatus(CommonConstant.TASK_STATUS_YWC);
@@ -1091,7 +1076,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "任务-入库-通过id删除")
     @ApiOperation(value = "任务-入库-通过id删除", notes = "任务-入库-通过id删除")
     @DeleteMapping(value = "/delete")
-    public Result<?> delete(@RequestParam(name = "id", required = true) String id) {
+    public Result<?> delete(@RequestParam(name = "id") String id) {
         busiTaskImService.removeById(id);
         return Result.OK("删除成功!");
     }
@@ -1105,7 +1090,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "任务-入库-批量删除")
     @ApiOperation(value = "任务-入库-批量删除", notes = "任务-入库-批量删除")
     @DeleteMapping(value = "/deleteBatch")
-    public Result<?> deleteBatch(@RequestParam(name = "ids", required = true) String ids) {
+    public Result<?> deleteBatch(@RequestParam(name = "ids") String ids) {
         this.busiTaskImService.removeByIds(Arrays.asList(ids.split(",")));
         return Result.OK("批量删除成功!");
     }
@@ -1119,7 +1104,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "任务-入库-通过id查询")
     @ApiOperation(value = "任务-入库-通过id查询", notes = "任务-入库-通过id查询")
     @GetMapping(value = "/queryById")
-    public Result<?> queryById(@RequestParam(name = "id", required = true) String id) {
+    public Result<?> queryById(@RequestParam(name = "id") String id) {
         BusiTaskIm busiTaskIm = busiTaskImService.getById(id);
         if (busiTaskIm == null) {
             return Result.error("C118(10):任务-入库-通过id查询,[id:%s]未找到对应数据",id);
@@ -1331,7 +1316,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "根据单号查询物料")
     @ApiOperation(value = "根据单号查询物料", notes = "根据单号查询物料")
     @GetMapping("/getImnoGoods")
-    public Result<?> getImnoGoods(@RequestParam(name = "imNo", required = true) String imNo) {
+    public Result<?> getImnoGoods(@RequestParam(name = "imNo") String imNo) {
         LambdaQueryWrapper<BusiIm> qw = new LambdaQueryWrapper<>();
         qw.eq(BusiIm::getImNo, imNo);
         BusiIm busiIm = imService.getOne(qw, false);
@@ -1344,7 +1329,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
         BusiImPage busiImPage = new BusiImPage();
         BeanUtils.copyProperties(busiIm, busiImPage);
         busiImPage.setBusiImInfoList(list);
-        return Result.ok(busiImPage);
+        return Result.ok(String.valueOf(busiImPage));
     }
 
     /**
@@ -1355,7 +1340,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "到货确认返回")
     @ApiOperation(value = "到货确认返回", notes = "到货确认返回")
     @GetMapping(value = "/arrivalConfirmation")
-    public Result<?> arrivalConfirmation(@RequestParam(name = "imNo", required = true) String imNo) {
+    public Result<?> arrivalConfirmation(@RequestParam(name = "imNo") String imNo) {
         LoginUser loginUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         LambdaQueryWrapper<BusiAttch> qw2 = new LambdaQueryWrapper<>();
         qw2.eq(BusiAttch::getLinkNo, imNo);
@@ -1450,8 +1435,8 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "单号查询理货任务")
     @ApiOperation(value = "单号查询理货任务", notes = "单号查询理货任务")
     @GetMapping(value = "/getImNoLihuo")
-    public Result<?> getImNoLiHuo(@RequestParam(name = "imNo", required = true) String imNo,
-                                  @RequestParam(name = "type", required = true) String type) {
+    public Result<?> getImNoLiHuo(@RequestParam(name = "imNo") String imNo,
+                                  @RequestParam(name = "type") String type) {
         List<BusiTaskIm> busiTaskImList = new ArrayList<>();
         if ("zclh".equals(type)) {
             LambdaQueryWrapper<BusiTaskImHis> qw = new LambdaQueryWrapper<>();
@@ -1480,7 +1465,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
             }
         }
 
-        return Result.ok(busiTaskImList);
+        return Result.ok(String.valueOf(busiTaskImList));
     }
 
 
@@ -1492,11 +1477,11 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "查询出库任务占用库存数量")
     @ApiOperation(value = "查询出库任务占用库存数量", notes = "查询出库任务占用库存数量")
     @GetMapping(value = "/getTaskOccupation")
-    public Result<?> getTaskOccupation(@RequestParam(name = "goodsNo", required = true) String goodsNo,
-                                       @RequestParam(name = "suplyCode", required = true) String suplyCode,
-                                       @RequestParam(name = "imBatchNo", required = true) String imBatchNo,
-                                       @RequestParam(name = "produceBatchNo", required = true) String produceBatchNo,
-                                       @RequestParam(name = "whNo", required = true) String whNo,
+    public Result<?> getTaskOccupation(@RequestParam(name = "goodsNo") String goodsNo,
+                                       @RequestParam(name = "suplyCode") String suplyCode,
+                                       @RequestParam(name = "imBatchNo") String imBatchNo,
+                                       @RequestParam(name = "produceBatchNo") String produceBatchNo,
+                                       @RequestParam(name = "whNo") String whNo,
                                        @RequestParam(name = "oms_orderid", required = false) String oms_orderid,
                                        @RequestParam(name = "pageNo", defaultValue = "1") Integer pageNo,
                                        @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize) {
@@ -1511,7 +1496,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
             map.put("oms_orderid", oms_orderid);
         }
         IPage<BusiTaskIm> allChukuYwc = busiTaskImService.getTaskOccupation(page, map);
-        return Result.ok(allChukuYwc);
+        return Result.ok(String.valueOf(allChukuYwc));
     }
 
     /**
@@ -1522,14 +1507,14 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "查询理货时合适包材")
     @ApiOperation(value = "查询理货时合适包材", notes = "查询理货时合适包材")
     @GetMapping(value = "/getTaskConsumable")
-    public Result<?> getTaskOccupationMaterial(@RequestParam(name = "longs", required = true) String longs,
-                                               @RequestParam(name = "widths", required = true) String widths,
-                                               @RequestParam(name = "heighs", required = true) String heighs) {
-        String volume = String.valueOf(Math.round(Float.valueOf(longs) * Float.valueOf(widths) * Float.valueOf(heighs)));
+    public Result<?> getTaskOccupationMaterial(@RequestParam(name = "longs") String longs,
+                                               @RequestParam(name = "widths") String widths,
+                                               @RequestParam(name = "heighs") String heighs) {
+        String volume = String.valueOf(Math.round(Float.parseFloat(longs) * Float.parseFloat(widths) * Float.parseFloat(heighs)));
         LambdaQueryWrapper<BaseContainer> qw = new LambdaQueryWrapper();
         qw.gt(BaseContainer::getVolume, volume);
         List<BaseContainer> list = iBaseContainerService.list(qw);
-        return Result.ok(list);
+        return Result.ok(String.valueOf(list));
     }
 
     /**
@@ -1540,8 +1525,8 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "到货确认返回")
     @ApiOperation(value = "到货确认返回", notes = "到货确认返回")
     @GetMapping(value = "/onShelves")
-    public Result<?> onShelves(@RequestParam(name = "tarStorage", required = true) String tarStorage,
-                               @RequestParam(name = "stackNos", required = true) String stackNos) {
+    public Result<?> onShelves(@RequestParam(name = "tarStorage") String tarStorage,
+                               @RequestParam(name = "stackNos") String stackNos) {
         if (StringUtil.isNotEmpty(stackNos) && stackNos.endsWith(",")) {
             stackNos = stackNos.substring(0, stackNos.length() - 1);
         }

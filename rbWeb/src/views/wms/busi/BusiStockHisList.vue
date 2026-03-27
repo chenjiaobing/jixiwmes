@@ -28,10 +28,7 @@
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button
-                type="primary"
-                @click="searchReset"
-                icon="reload"
+              <a-button type="primary" @click="searchReset" icon="reload"
                 style="margin-left: 8px">{{ $t('重置') }}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
@@ -47,24 +44,14 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button
-        type="primary"
-        icon="download"
-        v-has="'admin:lskcExp'"
+      <a-button type="primary" icon="download" v-has="'admin:lskcExp'"
         @click="handleExportXls('库存历史表')">{{ $t('导出') }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <!-- <a-button type="primary" icon="import">{{$t('导入')}}</a-button> -->
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -82,41 +69,21 @@
         <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:lskcClear'">{{ $t('清空') }}</a>
       </div>
 
-      <e-table
-        headingCode="BusiStockHisList"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        class="j-table-force-nowrap"
-        @change="handleTableChange"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
+      <e-table headingCode="BusiStockHisList" ref="table" size="middle" bordered rowKey="id" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading" class="j-table-force-nowrap"
+        @change="handleTableChange" :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
         @setChange="handleSetChange">
         <template slot="htmlSlot" slot-scope="text">
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt
+          <img v-else :src="getImgView(text)" height="25px" alt
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)"
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)"
             v-has="'admin:lskcDwLoad'">{{ $t('下载') }}</a-button>
         </template>
 
@@ -178,9 +145,9 @@ export default {
           dataIndex: '',
           key: 'rowIndex',
           width: 60,
-          align: 'center',
+          align: "center",
           customRender: function (t, r, index) {
-            return parseInt(index) + 1
+            return parseInt(index) + 1;
           }
         },
         {
@@ -246,24 +213,24 @@ export default {
         {
           title: this.$t('备份时间'),
           align: 'center',
-          dataIndex: 'bakTime'
+          dataIndex: 'bakTime',
           // customRender: function(text) {
           //   return !text ? '' : text.length > 10 ? text.substr(0, 10) : text
           // }
         },
         {
-          title: '备份日期',
-          align: 'center',
+          title:'备份日期',
+          align:"center",
           dataIndex: 'bakDate'
         },
         {
           title: this.$t('创建人'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createBy_dictText'
         },
         {
           title: this.$t('创建日期'),
-          align: 'center',
+          align: "center",
           dataIndex: 'createTime'
         },
         {
@@ -277,7 +244,7 @@ export default {
           align: 'center',
           fixed: 'right',
           scopedSlots: { customRender: 'action' }
-        }
+        },
       ],
       url: {
         list: '/busi/busiStockHis/list',
@@ -299,13 +266,13 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
     initDictConfig() { },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'int', value: 'isXuni', text: '是否虚拟件', dictCode: '' })
@@ -319,7 +286,7 @@ export default {
       fieldList.push({ type: 'string', value: 'produceBatchNo', text: '生产批次', dictCode: '' })
       fieldList.push({ type: 'string', value: 'stackNo', text: '载具码', dictCode: '' })
       fieldList.push({ type: 'date', value: 'bakTime', text: '备份时间' })
-      fieldList.push({ type: 'string', value: 'bakDate', text: '备份日期', dictCode: '' })
+      fieldList.push({type:'string',value:'bakDate',text:'备份日期',dictCode:''})
       fieldList.push({ type: 'string', value: 'bakUser', text: '备份人', dictCode: '' })
       this.superFieldList = fieldList
     }

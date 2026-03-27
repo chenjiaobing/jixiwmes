@@ -98,10 +98,10 @@
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
-              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
-                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' ) }}
+                {{ toggleSearchStatus ? this.$t('收起') : this.$t('展开' )}}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
               </a>
             </span>
@@ -114,7 +114,7 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button> -->
-      <a-button type="primary" icon="download" @click="handleExportXls('busi_lading_order')">{{ $t('导出') }}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('busi_lading_order')">{{$t('导出')}}</a-button>
       <!-- <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload> -->
@@ -131,15 +131,14 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}} <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
-      <e-table
-        headingCode="BusiLadingOrderList"
+      <e-table headingCode="BusiLadingOrderList"
         ref="table"
         size="middle"
-
+        
         bordered
         rowKey="id"
         :columns="columns"
@@ -154,11 +153,11 @@
           <div v-html="text"></div>
         </template>
         <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img v-else :src="getImgView(text)" height="25px" alt="" style="max-width:80px;font-size: 12px;font-style: italic;"/>
         </template>
         <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
           <a-button
             v-else
             :ghost="true"
@@ -171,18 +170,18 @@
         </template>
 
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <a-dropdown>
             <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
             <a-menu slot="overlay">
               <a-menu-item>
-                <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+                <a @click="handleDetail(record)">{{$t('详情')}}</a>
               </a-menu-item>
               <a-menu-item>
                 <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-popconfirm>
               </a-menu-item>
             </a-menu>
@@ -205,7 +204,7 @@
 
   export default {
     name: 'BusiLadingOrderList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       BusiLadingOrderModal
     },
@@ -217,39 +216,39 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: this.$t('操作'),
+            title:this.$t('操作'),
             dataIndex: 'action',
-            align: 'center',
-
+            align:"center",
+            
             scopedSlots: { customRender: 'action' }
           },
           {
-            title: this.$t('客户编码'),
-            align: 'center',
+            title:this.$t('客户编码'),
+            align:"center",
             dataIndex: 'customerCode'
           },
           {
-            title: this.$t('派送单号'),
-            align: 'center',
+            title:this.$t('派送单号'),
+            align:"center",
             dataIndex: 'dispatchCode'
           },
           // (1本土派送，2本土自提)
           {
-            title: this.$t('类型'),
-            align: 'center',
+            title:this.$t('类型'),
+            align:"center",
             dataIndex: 'dispatchType'
           },
           {
-            title: this.$t('收件人'),
-            align: 'center',
+            title:this.$t('收件人'),
+            align:"center",
             dataIndex: 'acceptMan'
           },
           // {
@@ -273,99 +272,99 @@
           //   dataIndex: 'acceptManProvince'
           // },
           {
-            title: this.$t('收件人电话'),
-            align: 'center',
+            title:this.$t('收件人电话'),
+            align:"center",
             dataIndex: 'acceptManPhone'
           },
           {
-            title: this.$t('供应商名称'),
-            align: 'center',
+            title:this.$t('供应商名称'),
+            align:"center",
             dataIndex: 'customerName'
           },
           {
-            title: this.$t('提派时间'),
-            align: 'center',
+            title:this.$t('提派时间'),
+            align:"center",
             dataIndex: 'dispatchDate'
           },
           {
-            title: this.$t('派送司机名称'),
-            align: 'center',
+            title:this.$t('派送司机名称'),
+            align:"center",
             dataIndex: 'driverName'
           },
           {
-            title: this.$t('派送司机电话'),
-            align: 'center',
+            title:this.$t('派送司机电话'),
+            align:"center",
             dataIndex: 'driverPhone'
           },
           {
-            title: this.$t('自提时间'),
-            align: 'center',
+            title:this.$t('自提时间'),
+            align:"center",
             dataIndex: 'ladingDate'
           },
           {
-            title: this.$t('自提证件号'),
-            align: 'center',
+            title:this.$t('自提证件号'),
+            align:"center",
             dataIndex: 'ladingIdcard'
           },
           {
-            title: this.$t('自提人姓名'),
-            align: 'center',
+            title:this.$t('自提人姓名'),
+            align:"center",
             dataIndex: 'ladingMan'
           },
           {
-            title: this.$t('自提人电话'),
-            align: 'center',
+            title:this.$t('自提人电话'),
+            align:"center",
             dataIndex: 'ladingManPhone'
           },
           {
-            title: this.$t('车牌号'),
-            align: 'center',
+            title:this.$t('车牌号'),
+            align:"center",
             dataIndex: 'truckCode'
-          }
+          },
         ],
         url: {
-          list: '/busi/busiLadingOrder/list',
-          delete: '/busi/busiLadingOrder/delete',
-          deleteBatch: '/busi/busiLadingOrder/deleteBatch',
-          exportXlsUrl: '/busi/busiLadingOrder/exportXls',
-          importExcelUrl: 'busi/busiLadingOrder/importExcel'
-
+          list: "/busi/busiLadingOrder/list",
+          delete: "/busi/busiLadingOrder/delete",
+          deleteBatch: "/busi/busiLadingOrder/deleteBatch",
+          exportXlsUrl: "/busi/busiLadingOrder/exportXls",
+          importExcelUrl: "busi/busiLadingOrder/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'customerCode', text: '客户编码', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'dispatchCode', text: '派送单号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'dispatchType', text: '末端派送类型(1本土派送，2本土自提)', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'acceptMan', text: '收件人', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'acceptManAddress', text: '收件人详细地址', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'acceptManCity', text: '收件人城市', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'acceptManCounty', text: '收件人区县', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'acceptManPhone', text: '收件人电话', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'acceptManProvince', text: '收件人省份', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'customerName', text: '供应商名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'dispatchDate', text: '提派时间', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'driverName', text: '派送司机名称', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'driverPhone', text: '派送司机电话', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ladingDate', text: '自提时间', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ladingIdcard', text: '自提证件号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ladingMan', text: '自提人姓名', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'ladingManPhone', text: '自提人电话', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'truckCode', text: '车牌号', dictCode: '' })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'customerCode',text:'客户编码',dictCode:''})
+        fieldList.push({type:'string',value:'dispatchCode',text:'派送单号',dictCode:''})
+        fieldList.push({type:'string',value:'dispatchType',text:'末端派送类型(1本土派送，2本土自提)',dictCode:''})
+        fieldList.push({type:'string',value:'acceptMan',text:'收件人',dictCode:''})
+        fieldList.push({type:'string',value:'acceptManAddress',text:'收件人详细地址',dictCode:''})
+        fieldList.push({type:'string',value:'acceptManCity',text:'收件人城市',dictCode:''})
+        fieldList.push({type:'string',value:'acceptManCounty',text:'收件人区县',dictCode:''})
+        fieldList.push({type:'string',value:'acceptManPhone',text:'收件人电话',dictCode:''})
+        fieldList.push({type:'string',value:'acceptManProvince',text:'收件人省份',dictCode:''})
+        fieldList.push({type:'string',value:'customerName',text:'供应商名称',dictCode:''})
+        fieldList.push({type:'string',value:'dispatchDate',text:'提派时间',dictCode:''})
+        fieldList.push({type:'string',value:'driverName',text:'派送司机名称',dictCode:''})
+        fieldList.push({type:'string',value:'driverPhone',text:'派送司机电话',dictCode:''})
+        fieldList.push({type:'string',value:'ladingDate',text:'自提时间',dictCode:''})
+        fieldList.push({type:'string',value:'ladingIdcard',text:'自提证件号',dictCode:''})
+        fieldList.push({type:'string',value:'ladingMan',text:'自提人姓名',dictCode:''})
+        fieldList.push({type:'string',value:'ladingManPhone',text:'自提人电话',dictCode:''})
+        fieldList.push({type:'string',value:'truckCode',text:'车牌号',dictCode:''})
         this.superFieldList = fieldList
       }
     }

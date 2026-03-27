@@ -3,37 +3,37 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
   >
-    <div class="print" ref="print" v-if="visible" id="printContent">
+     <div class="print" ref="print" v-if="visible" id="printContent">
       <h2>拣货单</h2>
+       <div class='headerContent'>
+         <div>
+         </div>
+         <div class='Content2'>
+           <div>表单号:FM-L039 A1</div>
+         </div>
+       </div>
       <div class="headerContent">
         <div>
-        </div>
-        <div class="Content2">
-          <div>表单号:FM-L039 A1</div>
-        </div>
-      </div>
-      <div class="headerContent">
-        <div>
-          <div>单号：{{ mainData.omNo }}</div>
+          <div>单号：{{mainData.omNo}}</div>
         </div>
         <div>
-          <div>仓库：{{ mainData.whNo }}</div>
+<div>仓库：{{mainData.whNo}}</div>
 
         </div>
         <div>
-          <vue-qr
-            :text="mainData.omNo"
-            style="height: 90px; width: 90px"
-            :margin="0"
-            ondragstart="return false;"
-          ></vue-qr>
+            <vue-qr
+              :text="mainData.omNo"
+              style="height: 90px; width: 90px"
+              :margin="0"
+              ondragstart="return false;"
+            ></vue-qr>
         </div>
       </div>
       <table class="table">
@@ -52,53 +52,53 @@
           <td>备注</td>
         </tr>
         <tr v-for="(item,v) in infoDatas" :key="v">
-          <td width="60px">{{ v+1 }}</td>
-          <td>{{ item.goodsNo }}</td>
-          <td>{{ item.goodsName }}</td>
-          <td>{{ item.attr5 }}</td>
-          <td>{{ item.uniqueNo }}</td>
-          <td>{{ item.specs }}</td>
-          <td>{{ item.batchNo }}</td>
-          <td>{{ item.unit }}</td>
-          <td>{{ item.planNum }}</td>
-          <td>{{ item.genNum }}</td>
-          <td>{{ item.completeNum }}</td>
-          <td>{{ item.remark }}</td>
+          <td width="60px">{{v+1}}</td>
+          <td>{{item.goodsNo}}</td>
+          <td>{{item.goodsName}}</td>
+          <td>{{item.attr5}}</td>
+          <td>{{item.uniqueNo}}</td>
+          <td>{{item.specs}}</td>
+          <td>{{item.batchNo}}</td>
+          <td>{{item.unit}}</td>
+          <td>{{item.planNum}}</td>
+          <td>{{item.genNum}}</td>
+          <td>{{item.completeNum}}</td>
+          <td>{{item.remark}}</td>
         </tr>
       </table>
-      <h2>总计：{{ totalNum }}</h2>
-      <!--      <div>-->
-      <!--      <div style="font-size:20px">使用场景:</div>-->
-      <!--      <div>针对有下架需求的单据生成拣货单，便于现场人员执行下架任务</div>-->
-      <!--      </div>-->
-    </div>
-    <template slot="footer">
-      <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
-    </template>
+      <h2>总计：{{totalNum}}</h2>
+<!--      <div>-->
+<!--      <div style="font-size:20px">使用场景:</div>-->
+<!--      <div>针对有下架需求的单据生成拣货单，便于现场人员执行下架任务</div>-->
+<!--      </div>-->
+     </div>
+     <template slot="footer">
+        <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
+     </template>
   </a-modal>
 </template>
 
 <script>
 // import BusiPandianCmpreForm from './BusiPandianCmpreForm'
 export default {
-  name: 'PrintXSCKD',
+  name: 'printXSCKD',
   data() {
     return {
       title: '',
       visible: false,
       disableSubmit: false,
       mainData: {},
-      infoDatas: [],
+      infoDatas:[],
       totalNum: 0
     }
   },
   methods: {
     show(printInfo) {
       this.visible = true
-      console.log(printInfo, '----')
-      this.mainData = printInfo
-      this.infoDatas = printInfo.infos
-      this.totalNum = 0
+      console.log(printInfo, '----');
+      this.mainData = printInfo;
+      this.infoDatas = printInfo.infos;
+      this.totalNum = 0;
       this.infoDatas.forEach((item) => {
         this.totalNum = this.totalNum + item.planNum
       })
@@ -120,7 +120,7 @@ export default {
   }
 }
 </script>
-<style lang="less">
+<style lang="less" scoped>
 #printContent{
   font-family: Microsoft YaHei;
   color: #000;

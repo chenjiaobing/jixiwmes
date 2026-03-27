@@ -33,13 +33,7 @@
     <div class="table-operator">
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('AGV小车位置站点路线表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -59,11 +53,10 @@
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="SpsAgvAddrList"
+      <e-table headingCode="SpsAgvAddrList"
         ref="table"
         size="middle"
-
+        
         bordered
         rowKey="id"
         :columns="columns"
@@ -126,11 +119,11 @@
   import { mixinDevice } from '@/utils/mixin'
   import { JeecgListMixin } from '@/mixins/JeecgListMixin'
   import SpsAgvAddrModal from './modules/SpsAgvAddrModal'
-  import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
+  import {filterMultiDictText} from '@/components/dict/JDictSelectUtil'
 
   export default {
     name: 'SpsAgvAddrList',
-    mixins: [JeecgListMixin, mixinDevice],
+    mixins:[JeecgListMixin, mixinDevice],
     components: {
       SpsAgvAddrModal
     },
@@ -142,77 +135,77 @@
           {
             title: '#',
             dataIndex: '',
-            key: 'rowIndex',
-            width: 60,
-            align: 'center',
-            customRender: function (t, r, index) {
-              return parseInt(index) + 1
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
             }
           },
           {
-            title: '站点编号',
-            align: 'center',
+            title:'站点编号',
+            align:"center",
             dataIndex: 'stationName'
           },
           {
-            title: '站点类型',
-            align: 'center',
+            title:'站点类型',
+            align:"center",
             dataIndex: 'stationType_dictText'
           },
           {
-            title: '状态',
-            align: 'center',
+            title:'状态',
+            align:"center",
             dataIndex: 'status_dictText'
           },
           {
-            title: '站点说明',
-            align: 'center',
+            title:'站点说明',
+            align:"center",
             dataIndex: 'stationDesc'
           },
           {
-            title: '站点区域',
-            align: 'center',
+            title:'站点区域',
+            align:"center",
             dataIndex: 'stationArea'
           },
           {
             title: '操作',
             dataIndex: 'action',
-            align: 'center',
-            fixed: 'right',
-
+            align:"center",
+            fixed:"right",
+            
             scopedSlots: { customRender: 'action' }
           }
         ],
         url: {
-          list: '/sps/spsAgvAddr/list',
-          delete: '/sps/spsAgvAddr/delete',
-          deleteBatch: '/sps/spsAgvAddr/deleteBatch',
-          exportXlsUrl: '/sps/spsAgvAddr/exportXls',
-          importExcelUrl: 'sps/spsAgvAddr/importExcel'
-
+          list: "/sps/spsAgvAddr/list",
+          delete: "/sps/spsAgvAddr/delete",
+          deleteBatch: "/sps/spsAgvAddr/deleteBatch",
+          exportXlsUrl: "/sps/spsAgvAddr/exportXls",
+          importExcelUrl: "sps/spsAgvAddr/importExcel",
+          
         },
-        dictOptions: {},
-        superFieldList: []
+        dictOptions:{},
+        superFieldList:[],
       }
     },
     created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
     },
     computed: {
-      importExcelUrl: function() {
-        return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-      }
+      importExcelUrl: function(){
+        return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+      },
     },
     methods: {
-      initDictConfig() {
+      initDictConfig(){
       },
-      getSuperFieldList() {
-        const fieldList = []
-        fieldList.push({ type: 'string', value: 'stationName', text: '站点编号', dictCode: '' })
-        fieldList.push({ type: 'string', value: 'stationType', text: '站点类型', dictCode: 'station_type' })
-        fieldList.push({ type: 'string', value: 'status', text: '状态', dictCode: 'device_status' })
-        fieldList.push({ type: 'string', value: 'stationDesc', text: '站点说明', dictCode: '' })
-        fieldList.push({ type: 'popup', value: 'stationArea', text: '站点区域', popup: { code: 'base_bin_pop', field: 'wh_no', orgFields: 'wh_no', destFields: 'whNo' } })
+      getSuperFieldList(){
+        let fieldList=[];
+        fieldList.push({type:'string',value:'stationName',text:'站点编号',dictCode:''})
+        fieldList.push({type:'string',value:'stationType',text:'站点类型',dictCode:'station_type'})
+        fieldList.push({type:'string',value:'status',text:'状态',dictCode:'device_status'})
+        fieldList.push({type:'string',value:'stationDesc',text:'站点说明',dictCode:''})
+        fieldList.push({type:'popup',value:'stationArea',text:'站点区域', popup:{code:'base_bin_pop',field:'wh_no',orgFields:'wh_no',destFields:'whNo'}})
         this.superFieldList = fieldList
       }
     }

@@ -21,11 +21,8 @@
               type="text"
               @change="inputCodeChange"
               placeholder="请输入验证码">
-              <a-icon
-                slot="prefix"
-                v-if=" inputCodeContent==verifiedCode "
-                type="smile"
-                :style="{ color: 'rgba(0,0,0,.25)' }"/>
+              <a-icon slot="prefix" v-if=" inputCodeContent==verifiedCode " type="smile"
+                      :style="{ color: 'rgba(0,0,0,.25)' }"/>
               <a-icon slot="prefix" v-else type="frown" :style="{ color: 'rgba(0,0,0,.25)' }"/>
             </a-input>
           </a-form-item>
@@ -44,95 +41,96 @@
 </template>
 
 <script>
-  import { getAction, postAction } from '@/api/manage'
+  import { getAction,postAction } from '@/api/manage'
   import { checkOnlyUser } from '@/api/api'
 
   export default {
-    name: 'Step1',
+    name: "Step1",
     data() {
       return {
         form: this.$form.createForm(this),
-        inputCodeContent: '',
+        inputCodeContent: "",
         inputCodeNull: true,
-        verifiedCode: '',
+        verifiedCode: "",
         validatorRules: {
-          username: { rules: [{ required: false }, { validator: this.validateInputUsername }] },
-          inputCode: { rules: [{ required: true, message: '请输入验证码!' }] }
+          username: {rules: [{required: false}, {validator: this.validateInputUsername}]},
+          inputCode: {rules: [{required: true, message: '请输入验证码!'}]},
         },
-        randCodeImage: '',
-        requestCodeSuccess: true,
-        currdatetime: ''
+        randCodeImage:'',
+        requestCodeSuccess:true,
+        currdatetime:''
 
       }
     },
-    created() {
-      this.handleChangeCheckCode()
+    created(){
+      this.handleChangeCheckCode();
     },
     methods: {
-      handleChangeCheckCode() {
-        this.currdatetime = new Date().getTime()
-        getAction(`/sys/randomImage/${this.currdatetime}`).then(res => {
-          if (res.success) {
+      handleChangeCheckCode(){
+        this.currdatetime = new Date().getTime();
+        getAction(`/sys/randomImage/${this.currdatetime}`).then(res=>{
+          if(res.success){
             this.randCodeImage = res.result
-            this.requestCodeSuccess = true
-          } else {
+            this.requestCodeSuccess=true
+          }else{
             this.$message.error(res.message)
-            this.requestCodeSuccess = false
+            this.requestCodeSuccess=false
           }
-        }).catch(() => {
-          this.requestCodeSuccess = false
+        }).catch(()=>{
+          this.requestCodeSuccess=false
         })
       },
       nextStep() {
-        const that = this
+        let that = this
         this.form.validateFields((err, values) => {
           if (!err) {
-            let isPhone = false
-            const params = {}
-            const reg = /^[1-9]\d*$|^0$/
-            const username = values.username
+            let isPhone = false;
+            var params = {}
+            var reg = /^[1-9]\d*$|^0$/;
+            var username = values.username;
             if (reg.test(username) == true) {
-              params.phone = username
+              params.phone = username;
               isPhone = true
             } else {
-              params.username = username
+              params.username = username;
             }
-            that.validateInputCode().then(() => {
-              getAction('/sys/user/querySysUser', params).then((res) => {
+            that.validateInputCode().then(()=>{
+              getAction("/sys/user/querySysUser", params).then((res) => {
                 if (res.success) {
-                  const userList = {
+                  var userList = {
                     username: res.result.username,
                     phone: res.result.phone,
-                    isPhone
-                  }
+                    isPhone: isPhone
+                  };
                   setTimeout(function () {
                     that.$emit('nextStep', userList)
                   })
                 }
-              })
+              });
             })
           }
         })
+
       },
       validateInputCode() {
-        return new Promise((resolve, reject) => {
-          postAction('/sys/checkCaptcha', {
-            captcha: this.inputCodeContent,
-            checkKey: this.currdatetime
-          }).then(res => {
-            if (res.success) {
-              resolve()
-            } else {
+        return new Promise((resolve,reject)=>{
+          postAction("/sys/checkCaptcha",{
+            captcha:this.inputCodeContent,
+            checkKey:this.currdatetime
+          }).then(res=>{
+            if(res.success){
+              resolve();
+            }else{
               this.$message.error(res.message)
-              reject()
+              reject();
             }
-          })
+          });
         })
       },
       inputCodeChange(e) {
-        this.inputCodeContent = e.target.value
+        this.inputCodeContent = e.target.value;
         console.log(this.inputCodeContent)
-        if (!e.target.value || e.target.value == 0) {
+        if (!e.target.value || 0 == e.target.value) {
           this.inputCodeNull = true
         } else {
           this.inputCodeContent = this.inputCodeContent.toLowerCase()
@@ -140,41 +138,41 @@
         }
       },
       generateCode(value) {
-        this.verifiedCode = value.toLowerCase()
-        console.log(this.verifiedCode)
+        this.verifiedCode = value.toLowerCase();
+        console.log(this.verifiedCode);
       },
       validateInputUsername(rule, value, callback) {
-        console.log(value)
-        const reg = /^[0-9]+.?[0-9]*/
+        console.log(value);
+        var reg = /^[0-9]+.?[0-9]*/;
         if (!value) {
-          callback('请输入用户名和手机号！')
+          callback("请输入用户名和手机号！");
         }
 
-        // 判断用户输入账号还是手机号码
+        //判断用户输入账号还是手机号码
         if (reg.test(value)) {
           var params = {
-            phone: value
-          }
+            phone: value,
+          };
           checkOnlyUser(params).then((res) => {
             if (res.success) {
-              callback('用户名不存在!')
+              callback("用户名不存在!")
             } else {
               callback()
             }
           })
         } else {
           var params = {
-            username: value
-          }
+            username: value,
+          };
           checkOnlyUser(params).then((res) => {
             if (res.success) {
-              callback('用户名不存在!')
+              callback("用户名不存在!")
             } else {
               callback()
             }
           })
         }
-      }
+      },
 
     }
   }

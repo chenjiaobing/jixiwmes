@@ -3,62 +3,45 @@
     :maskClosable="false"
     :title="$t('打印')"
     :width="1200"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
   >
-    <div class="print" ref="print" v-if="visible" id="printContent">
+     <div class="print" ref="print" v-if="visible" id="printContent">
       <h2>物料库存清单</h2>
-      
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>序号</th>
-            <th>{{ $t('卷烟编码') }}</th>
-            <th>{{ $t('卷烟名称') }}</th>
-            <th>{{ $t('库存数量(条)') }}</th>
-            <th>{{ $t('库存数量(件)') }}</th>
-            <th>{{ $t('库存数量(万支)') }}</th>
-            <th>{{ $t('库位编码') }}</th>
-            <th>{{ $t('库区') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item, v) in infoDatas" :key="v">
-            <td>{{ v + 1 }}</td>
-            <td>{{ item.productcode }}</td>
-            <td>{{ item.productname }}</td>
-            <td>{{ item.qty }}</td>
-            <td>{{ item.jstocknum }}</td>
-            <td>{{ item.wstocknum }}</td>
-            <td>{{ item.storageCode }}</td>
-            <td>{{ item.kuqu }}</td>
-          </tr>
-        </tbody>
+      <table class="table">
+        <tr class="tableHeader">
+          <td width="60px">序号</td>
+          <td>{{ $t('卷烟编码') }}</td>
+          <td>{{ $t('卷烟名称') }}</td>
+          <td>{{ $t('库存数量(条)') }}</td>
+          <td>{{ $t('库存数量(件)') }}</td>
+          <td>{{ $t('库存数量(万支)') }}</td>
+          <td>{{ $t('库位编码') }}</td>
+          <td>{{ $t('库区') }}</td>
+        </tr>
+        <tr v-for="(item,v) in infoDatas" :key="v">
+          <td width="60px">{{v+1}}</td>
+          <td>{{item.productcode}}</td>
+          <td>{{item.productname}}</td>
+          <td>{{item.qty}}</td>
+          <td>{{item.jstocknum}}</td>
+          <td>{{item.wstocknum}}</td>
+          <td>{{item.storageCode}}</td>
+          <td>{{item.kuqu}}</td>
+        </tr>
       </table>
-      
-      <div class="footer-content">
-        <table class="footer-table">
-          <tr>
-            <td class="fixed-content">盘点人：</td>
-            <td class="variable-content"></td>
-            <td class="fixed-content">日期：</td>
-            <td class="variable-content">{{ date }}</td>
-          </tr>
-        </table>
-        
-        <div class="total-section">
-          <h2>总条数：{{ totalTsizeNum }}</h2>
-          <h2>总万支：{{ totalWsizeNum }}</h2>
-        </div>
-      </div>
-    </div>
-    <template slot="footer">
-      <a-button type="primary" v-print="'#printContent'">打印</a-button>
-    </template>
+       <p><span>盘点人：                               </span></p>
+       <p><span>日期：{{ date }}</span></p>
+      <h2>总条数：{{totalTsizeNum}}</h2>
+      <h2>总万支：{{totalWsizeNum}}</h2>
+     </div>
+     <template slot="footer">
+        <a-button type="primary" v-print="'#printContent'">{{ $t('打印') }}</a-button>
+     </template>
   </a-modal>
 </template>
 
@@ -73,18 +56,18 @@ export default {
       visible: false,
       disableSubmit: false,
       mainData: {},
-      infoDatas: [],
+      infoDatas:[],
       totalWsizeNum: 0,
       totalTsizeNum: 0,
-      date: ''
+      date:'',
     }
   },
   methods: {
     show(printInfo) {
       this.visible = true
-      this.date = moment().format('YYYY-MM-DD HH:mm:ss')
-      console.log('打印页面 ： ' + printInfo, '----')
-      this.infoDatas = printInfo
+      this.date = moment().format("YYYY-MM-DD HH:mm:ss");
+      console.log("打印页面 ： "+printInfo,'----');
+      this.infoDatas = printInfo;
       const totalStock = this.infoDatas.reduce((total, stock) => {
         return new Decimal(total).add(stock.qty == null || stock.qty == '' ? 0 : stock.qty)
       }, 0)
@@ -112,104 +95,35 @@ export default {
   }
 }
 </script>
-<style lang="less">
-.print {
-  h2 {
-    text-align: center;
-    margin-bottom: 20px;
-  }
-  
-  @media print {
-    width: 100%;
-    margin: 5mm;
-    box-sizing: border-box;
-  }
+<style lang="less" scoped>
+.headerContent{
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
-
-.data-table {
+.table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 20px;
-  
-  thead {
-    border-top: 1px dashed #333333;
-  }
-  
-  th, td {
-    border: 1px solid #333333;
-    padding: 10px;
+  td {
+    border: 1px solid #000;
     text-align: center;
     font-size: 14px;
-  }
-  
-  th {
-    font-weight: bold;
-    background-color: #f5f5f5;
-  }
-  
-  tr {
-    page-break-inside: avoid;
+    font-weight: 400;
+    height: 40px;
   }
 }
-
-.footer-content {
-  margin-top: 20px;
-  
-  .footer-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-    
-    tr {
-      border-top: 1px dashed #333333;
-    }
-    
-    td {
-      border: 1px solid #333333;
-      padding: 10px;
-      text-align: left;
-      font-size: 14px;
-    }
-    
-    .fixed-content {
-      width: 25%;
-      font-weight: bold;
-    }
-    
-    .variable-content {
-      width: 25%;
-    }
-  }
-  
-  .total-section {
+.print{
+  h2{
     text-align: center;
-    margin: 20px 0;
   }
 }
-
-@media print {
-  body {
-    margin: 0;
-    padding: 0;
-  }
-  
-  .print {
-    width: 100%;
-    margin: 5mm;
-    box-sizing: border-box;
-  }
-  
-  .data-table {
-    font-size: 12px;
-  }
-  
-  th, td {
-    padding: 8px;
-  }
-  
-  @page {
-    margin: 5mm;
-    size: auto;
-  }
+.paperBottom{
+  display: flex;
+  justify-content: space-between;
+  width: 67%;
+}
+.width70{
+  width: 63%;
+  margin-left: 74px;
 }
 </style>

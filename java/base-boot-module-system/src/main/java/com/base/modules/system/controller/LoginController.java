@@ -198,7 +198,7 @@ public class LoginController {
      * @return
      */
     @RequestMapping(value = "/logout1")
-    public Result<Object> logout1(HttpServletRequest request, HttpServletResponse response) {
+    public Result<?> logout1(HttpServletRequest request, HttpServletResponse response) {
         //用户退出逻辑
         String token = request.getHeader(CommonConstant.X_ACCESS_TOKEN);
         if (oConvertUtils.isEmpty(token)) {
@@ -280,7 +280,7 @@ public class LoginController {
      * @return
      */
     @RequestMapping(value = "/logout")
-    public Result<Object> logoutPDA(HttpServletRequest request, HttpServletResponse response) {
+    public Result<?> logoutPDA(HttpServletRequest request, HttpServletResponse response) {
         //用户退出逻辑
         String token = request.getHeader(CommonConstant.X_ACCESS_TOKEN);
         if (oConvertUtils.isEmpty(token)) {

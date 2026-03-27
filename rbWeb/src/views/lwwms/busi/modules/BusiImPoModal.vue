@@ -2,7 +2,7 @@
   <j-modal
     :title="title"
     :width="1080"
-    :open="visible"
+    :visible="visible"
     :maskClosable="false"
     :disabled="true"
     :switchFullscreen="true"
@@ -28,16 +28,16 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('供应商名称')">
-                <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplyName"></a-input>
-              </a-form-item>
-            </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('供应商名称')">
+              <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplyName"></a-input>
+            </a-form-item>
+          </a-col>
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" icon="search" @click="searchQuery">{{ $t('查询') }}</a-button>
-              <a-button type="primary" icon="reload" @click="searchReset" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary" icon="search" @click="searchQuery">{{$t('查询')}}</a-button>
+              <a-button type="primary" icon="reload" @click="searchReset" style="margin-left: 8px">{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -47,109 +47,101 @@
         </a-row>
       </a-form>
     </div>
-    <a-button
-      type="primary"
-      icon="download"
-      @click="handleExportXls1('未清采购订单')">{{ $t('导出未清') }}</a-button>
-    <a-button type="primary" class="print-button" @click="generateRkOrder" :loading="loading1" >{{ $t('生成') }}</a-button>
+    <a-button type="primary"
+      icon="download" @click="handleExportXls1('未清采购订单')">{{$t('导出未清')}}</a-button>
+    <a-button type="primary" class="print-button" @click="generateRkOrder" :loading="loading1" >{{$t('生成')}}</a-button>
     <!-- <print-multi-modal ref="printForm" @ok="modalFormOk" /> -->
     <a-table
-      ref="table"
-      size="middle"
-      bordered
-      class="j-table-force-nowrap"
-      :columns="columns"
-      rowKey="id"
-      :data-source="dataSource"
-      :pagination="ipagination"
-      :expandedRowKeys="expandedRowKeys"
-      @expand="handleExpand"
-      :loading="loading"
-      :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-      @change="handleTableChange">
+        ref="table"
+        size="middle"
+        bordered
+        class="j-table-force-nowrap"
+        :columns="columns"
+        rowKey="id"
+        :data-source="dataSource"
+        :pagination="ipagination"
+        :expandedRowKeys="expandedRowKeys"
+        @expand="handleExpand"
+        :loading="loading"
+        :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+        @change="handleTableChange">
 
       <template slot="editSlot" slot-scope="text, record">
-        <div style="font-size: 12px;font-style: italic;">
-          <input
-            v-model="record.cwqNum"
-            alt=""
-            style="max-width:80px;height:25px;" />
-        </div>
+            <div style="font-size: 12px;font-style: italic;">
+              <input v-model="record.cwqNum"
+              alt="" style="max-width:80px;height:25px;" />
+            </div>
       </template>
       <template slot="editSlot1" slot-scope="text, record">
-        <div style="font-size: 12px;font-style: italic;">
-          <input
-            v-model="record.batchNoInput"
-            alt=""
-            style="max-width:80px;height:25px;" />
-        </div>
+            <div style="font-size: 12px;font-style: italic;">
+              <input v-model="record.batchNoInput"
+              alt="" style="max-width:80px;height:25px;" />
+            </div>
       </template>
       <template slot="editSlot2" slot-scope="text, record">
-        <div style="font-size: 12px;width:100px;font-style: italic;">
-          <j-dict-select-tag
-            type="list"
-            v-model="record.pstyp"
-            style="width:100px;height:30px;"
-            dictCode="MATNR_TYPE"
-            placeholder="请选择"/>
-        </div>
+            <div style="font-size: 12px;width:100px;font-style: italic;">
+              <j-dict-select-tag type="list" v-model="record.pstyp"
+               style="width:100px;height:30px;"
+               dictCode="MATNR_TYPE" placeholder="请选择"/>
+            </div>
       </template>
       <template slot="fileSlot" slot-scope="text">
-        <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-        <a-button
-          v-else
-          ghost
-          type="primary"
-          icon="download"
-          size="small"
-          @click="downloadFile(text)"
-        >
-          <span>{{ $t('下载') }}</span>
-        </a-button>
-      </template>
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
+          <a-button
+            v-else
+            ghost
+            type="primary"
+            icon="download"
+            size="small"
+            @click="downloadFile(text)"
+          >
+            <span>{{$t('下载')}}</span>
+          </a-button>
+        </template>
     </a-table>
   </j-modal>
 </template>
 
 <script>
 
+
 import { validateDuplicateValue } from '@/utils/util'
 import JDate from '@/components/jeecg/JDate'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
-import debounce from 'lodash/debounce'
-import { getAction, postAction } from '@/api/manage'
+import debounce from 'lodash/debounce';
+import { getAction,postAction} from "@/api/manage"
 
 export default {
-  name: 'ReconciledRecordModal',
+  name: "ReconciledRecordModal",
   components: {
     JDate
   },
   mixins: [JeecgListMixin],
-  props: {
-    mainId: {
-      required: false,
-      default: ''
+  props:{
+    mainId:{
+      required:false,
+      default:''
     }
   },
   data () {
     return {
       form: this.$form.createForm(this),
-      title: '采购订单',
-      width: 1080,
+      title:"采购订单",
+      width:1080,
       visible: false,
       model: {
       },
-      batchNoInput: '',
-      isAddPoint: false,
+      batchNoInput:'',
+      isAddPoint:false,
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 16 }
+        sm: { span: 16 },
       },
-      loading1: false,
+      loading1:false,
       confirmLoading: false,
        columns: [
          {
@@ -165,14 +157,14 @@ export default {
         {
           title: this.$t('未清数量'),
           align: 'center',
-          dataIndex: 'wqmenge'
+          dataIndex: 'wqmenge',
         },
         {
           // title: this.$t('确认未清数量'),
           title: this.$t('本次预约数量'),
           align: 'center',
           dataIndex: 'cwqNum',
-          scopedSlots: { customRender: 'editSlot' }
+          scopedSlots: {customRender: 'editSlot'},
         },
         {
           title: this.$t('供应商代码'),
@@ -193,13 +185,13 @@ export default {
           title: this.$t('输入生产批次'),
           align: 'center',
           dataIndex: 'batchNoInput',
-          scopedSlots: { customRender: 'editSlot1' }
+          scopedSlots: {customRender: 'editSlot1'},
         },
         {
           title: this.$t('选择来料类型'),
           align: 'center',
           dataIndex: 'pstyp',
-          scopedSlots: { customRender: 'editSlot2' }
+          scopedSlots: {customRender: 'editSlot2'},
         },
          {
           title: this.$t('项目号'),
@@ -275,7 +267,7 @@ export default {
           title: this.$t('是否退货'),
           align: 'center',
           dataIndex: 'isReturn'
-        }
+        },
         // {
         //   title: this.$t('抬头备注'),
         //   align: 'center',
@@ -294,24 +286,24 @@ export default {
         // },
       ],
       expandedRowKeys: [],
-      addOrderList: [
+      addOrderList:[
       ],
-      isorter: {
+      isorter:{
         column: 'createTime,id',
-        order: 'desc,desc'
+        order: 'desc,desc',
       },
       url: {
         list: '/document/lwDocument/listLwDocumentItemByMainId',
         imlist: '/busi/busiIm/list',
-        exportXlsUrl: '/busi/busiIm/exportXls2'
-      }
+        exportXlsUrl:'/busi/busiIm/exportXls2'
+      },
     }
   },
   created () {
   },
   methods: {
-    handleExportXls1(type) {
-      if (type == '未清采购订单') {
+    handleExportXls1(type){
+      if(type == '未清采购订单'){
         this.url.exportXlsUrl = '/busi/busiIm/exportXls2'
         this.handleExportXls(type)
       }
@@ -322,64 +314,66 @@ export default {
           this.expandedRowKeys.push(record.id)
         }
       },
-    list() {
-          const param = this.getQueryParams()
-          param.ordertype = 'CGFH'
-          getAction('/document/lwDocument/listLwDocumentItem', param).then(res => {
-            if (res.success) {
-              this.visible = true
-              console.log(res, '我是获取到的数据')
+    list(){
+          let param = this.getQueryParams()
+          param.ordertype='CGFH';
+          getAction(`/document/lwDocument/listLwDocumentItem`,param).then(res =>{
+            if(res.success){
+              this.visible = true;
+              console.log(res,'我是获取到的数据')
               this.dataSource = res.result.records
               this.dataSource.forEach(item => {
                  item.cwqNum = item.wqNum
                 //  item.imGoodsType = 'lcj'
-            })
+            });
+
             }
           })
         },
 
     loadData(arg) {
-      if (!this.url.list) {
-        this.$message.error('请设置url.list属性!')
+      if(!this.url.list){
+        this.$message.error("请设置url.list属性!")
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
-        this.ipagination.current = 1
+        this.ipagination.current = 1;
       }
-      const params = this.getQueryParams()// 查询条件
-      param.ordertype = 'CGFH'
-      this.loading = true
+      var params = this.getQueryParams();//查询条件
+      param.ordertype='CGFH';
+      this.loading = true;
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
-          this.dataSource = res.result.records || res.result
-          if (res.result.total) {
-            this.ipagination.total = res.result.total
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          this.dataSource = res.result.records||res.result;
+          if(res.result.total)
+          {
+            this.ipagination.total = res.result.total;
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource.forEach(item => {
                  item.cwqNum = item.wqNum
-            })
+            });
         }
-        if (res.code === 510) {
+        if(res.code===510){
           this.$message.warning(res.message)
         }
-        this.loading = false
+        this.loading = false;
       })
     },
         onSelectChange(selectedRowKeys, selectionRows) {
-        this.selectedRowKeys = selectedRowKeys
-        this.selectionRows = selectionRows
+        this.selectedRowKeys = selectedRowKeys;
+        this.selectionRows = selectionRows;
         // console.log(this.selectionRows,'我是采购单选择的数据')
         },
-        generateRkOrder: debounce(function() {
-          if (!this.selectionRows || this.selectionRows.length == 0) {
+        generateRkOrder:debounce(function(){
+          if(!this.selectionRows || this.selectionRows.length == 0){
             this.$message.warn('请至少选择一条数据')
             return
           }
 
-          const flag = false
+          let flag = false
           this.addOrderList = []
           this.selectionRows.forEach(item => {
               //   if(!item.batchNoInput){
@@ -390,65 +384,66 @@ export default {
               // this.$message.warn('请选择来料类型')
               // flag = true
               // }
-              const addList = {
-                  id: item.id,
-                  query01: item.cwqNum,
-                  query02: item.batchNoInput,
-                  query03: item.pstyp
+              let addList = {
+                  id:item.id,
+                  query01:item.cwqNum,
+                  query02:item.batchNoInput,
+                  query03:item.pstyp
               }
             this.addOrderList.push(addList)
-          })
-          if (flag) {
+          });
+          if(flag){
             return
           }
-          const that = this
+          var that = this;
           that.$confirm({
-          title: '确认操作',
-          content: '是否生成?',
-          onOk: function() {
+          title:"确认操作",
+          content:"是否生成?",
+          onOk: function(){
             that.loading1 = true
-             postAction('/base/lwebapi/postBusiIm', {
-            list01: that.addOrderList,
-            sourceType: 'CGRK'
-            }).then(res => {
-            if (res.success) {
+             postAction(`/base/lwebapi/postBusiIm`,{
+            list01:that.addOrderList,
+            sourceType:'CGRK'
+            }).then(res =>{
+            if(res.success){
+
               that.loading1 = false
               that.selectedRowKeys = []
               that.visible = false
               that.close()
               that.$message.success(res.message)
-            } else {
+            }else{
               that.loading1 = false
-              that.$message.error(res.message)
+              that.$message.error(res.message);
             }
           })
           }
-        })
-        }, 1000),
+        });
+        },1000),
       handleTableChange(pagination, filters, sorter) {
-      // 分页、排序、筛选变化时触发
-      // TODO 筛选
+      //分页、排序、筛选变化时触发
+      //TODO 筛选
       if (Object.keys(sorter).length > 0) {
-        this.isorter.column = sorter.field
-        this.isorter.order = sorter.order == 'ascend' ? 'asc' : 'desc'
+        this.isorter.column = sorter.field;
+        this.isorter.order = "ascend" == sorter.order ? "asc" : "desc"
       }
-      this.ipagination = pagination
-      this.loadData()
+      this.ipagination = pagination;
+      this.loadData();
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     close () {
-      this.$emit('close')
-      this.visible = false
+      this.$emit('close');
+      this.visible = false;
       this.selectedRowKeys = []
-      this.selectionRows = []
+      this.selectionRows = [];
     },
     handleCancel () {
       this.close()
     },
     handleOk () {
       this.close()
-    }
+    },
   }
 }
 </script>

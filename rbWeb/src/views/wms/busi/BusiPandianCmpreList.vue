@@ -21,33 +21,33 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <!--          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+<!--          <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('存储类型')">
               <a-input :placeholder="$t('请输入存储类型')" v-model="queryParam.stortypeno"></a-input>
             </a-form-item>
           </a-col>-->
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('物料件号')">
-                <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsno"></a-input>
-              </a-form-item>
-            </a-col>
-            <a-col :xl="9" :lg="14" :md="12" :sm="24">
-              <a-form-item :label="$t('创建时间')">
-                <j-date
-                  :placeholder="$t('请选择开始日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD"
-                  v-model="queryParam.createTime_begin"
-                ></j-date>
-                <span class="query-group-split-cust"></span>
-                <j-date
-                  :placeholder="$t('请选择结束日期')"
-                  class="query-group-cust"
-                  dateFormat="YYYY-MM-DD"
-                  v-model="queryParam.createTime_end"
-                ></j-date>
-              </a-form-item>
-            </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('物料件号')">
+              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsno"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="9" :lg="14" :md="12" :sm="24">
+            <a-form-item :label="$t('创建时间')">
+              <j-date
+                :placeholder="$t('请选择开始日期')"
+                class="query-group-cust"
+                dateFormat="YYYY-MM-DD"
+                v-model="queryParam.createTime_begin"
+              ></j-date>
+              <span class="query-group-split-cust"></span>
+              <j-date
+                :placeholder="$t('请选择结束日期')"
+                class="query-group-cust"
+                dateFormat="YYYY-MM-DD"
+                v-model="queryParam.createTime_end"
+              ></j-date>
+            </a-form-item>
+          </a-col>
 
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('载具码')">
@@ -116,15 +116,9 @@
       <a-button type="primary" icon="download" v-has="'admin:zhpdExp'" @click="handleExportXls('综合盘点')">{{
         $t('导入模板')
       }}</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
-        <a-button type="primary" icon="import">EXCEL导入生成盘点任务</a-button>
-      </a-upload>
+<a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
+  <a-button type="primary" icon="import">EXCEL导入生成盘点任务</a-button>
+  </a-upload>
 
       <j-super-query
         :fieldList="superFieldList"
@@ -144,8 +138,7 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未完成">
         <a-tab-pane :tab="$t('未完成') + '(' + statusTotal1.wwc + ')'" key="未完成">
-          <e-table
-            headingCode="BusiPandianCmpreList"
+          <e-table headingCode="BusiPandianCmpreList"
             ref="table"
             size="middle"
             bordered
@@ -184,7 +177,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:zhpdDwLoad'"
-              >{{ $t('下载') }}</a-button
+                >{{ $t('下载') }}</a-button
               >
             </template>
 
@@ -201,8 +194,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成') + '(' + statusTotal1.ywc + ')'" key="已完成">
-          <e-table
-            headingCode="BusiPandianCmpreList"
+          <e-table headingCode="BusiPandianCmpreList"
             ref="table"
             size="middle"
             bordered
@@ -241,7 +233,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:zhpdDwLoad'"
-              >{{ $t('下载') }}</a-button
+                >{{ $t('下载') }}</a-button
               >
             </template>
 
@@ -252,8 +244,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已取消') + '(' + statusTotal1.yqx + ')'" key="已取消">
-          <e-table
-            headingCode="BusiPandianCmpreList"
+          <e-table headingCode="BusiPandianCmpreList"
             ref="table"
             size="middle"
             bordered
@@ -292,7 +283,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:zhpdDwLoad'"
-              >{{ $t('下载') }}</a-button
+                >{{ $t('下载') }}</a-button
               >
             </template>
 
@@ -317,7 +308,7 @@ import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import BusiPandianCmpreModal from './modules/BusiPandianCmpreModal'
 import printPD from './modules/printPD'
 import BusiPandianKcModal from './modules/BusiPandianKcModal'
-import { getAction, postAction, getOperateList, downFile } from '@/api/manage'
+import { getAction, postAction, getOperateList,downFile } from '@/api/manage'
 import OperateGuidance from '@/views/wms/lc/OperateGuidance'
 
 export default {
@@ -327,7 +318,7 @@ export default {
     BusiPandianCmpreModal,
     BusiPandianKcModal,
     OperateGuidance,
-    printPD
+    printPD,
   },
   data() {
     return {
@@ -343,28 +334,28 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          fixed: "left",
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('任务单号'),
           align: 'center',
-          dataIndex: 'taskNo'
+          dataIndex: 'taskNo',
         },
         {
           title: this.$t('存储类型编码'),
           align: 'center',
-          dataIndex: 'stortypeno_dictText'
+          dataIndex: 'stortypeno_dictText',
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsno'
+          dataIndex: 'goodsno',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsname'
+          dataIndex: 'goodsname',
         },
         // {
         //   title: this.$t('仓位编码'),
@@ -374,17 +365,17 @@ export default {
         {
           title: this.$t('批次'),
           align: 'center',
-          dataIndex: 'batch'
+          dataIndex: 'batch',
         },
         {
           title: this.$t('库存数量'),
           align: 'center',
-          dataIndex: 'stocknum'
+          dataIndex: 'stocknum',
         },
         {
           title: this.$t('库存类型'),
           align: 'center',
-          dataIndex: 'useType'
+          dataIndex: 'useType',
         },
         // {
         //   title: this.$t('物料单位'),
@@ -394,22 +385,22 @@ export default {
         {
           title: this.$t('库位编码'),
           align: 'center',
-          dataIndex: 'storagecode'
+          dataIndex: 'storagecode',
         },
         {
           title: this.$t('载具码'),
           align: 'center',
-          dataIndex: 'stackno'
+          dataIndex: 'stackno',
         },
         {
           title: this.$t('盘点负责人'),
           align: 'center',
-          dataIndex: 'chkUser_dictText'
+          dataIndex: 'chkUser_dictText',
         },
         {
           title: this.$t('状态'),
           align: 'center',
-          dataIndex: 'status'
+          dataIndex: 'status',
         },
         // {
         //   title: this.$t('创建人'),
@@ -419,13 +410,13 @@ export default {
         {
           title: this.$t('创建日期'),
           align: 'center',
-          dataIndex: 'createTime'
+          dataIndex: 'createTime',
         },
         {
           title: this.$t('备注'),
           align: 'center',
-          dataIndex: 'remark'
-        }
+          dataIndex: 'remark',
+        },
       ],
       expandedRowKeys: [],
       url: {
@@ -436,12 +427,12 @@ export default {
         exportXlsUrl: '/base/webPapi/exportXls',
         importExcelUrl: 'base/webPapi/importExcel',
         exportPrintXls: 'busi/busiPandianCmpre/exportPrintXls',
-        getPrintInfoUrl: 'busi/busiPandianCmpre/getPrintInfo'
+        getPrintInfoUrl: 'busi/busiPandianCmpre/getPrintInfo',
       },
       dictOptions: {},
       superFieldList: [],
       imStatus: '未完成',
-      statusTotal1: {}
+      statusTotal1: {},
     }
   },
   created() {
@@ -456,31 +447,31 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
-    handlePrint: function (fileName, record) {
-      if (!fileName || typeof fileName !== 'string') {
-        fileName = '导出文件'
+    handlePrint: function (fileName,record) {
+      if(!fileName || typeof fileName != "string"){
+        fileName = "导出文件"
       }
-      downFile(this.url.exportPrintXls, { taskNo: record.taskNo }).then((data) => {
+      downFile(this.url.exportPrintXls,{taskNo:record.taskNo}).then((data)=>{
         if (!data) {
           this.$message.warning(this.$t('文件下载失败'))
           return
         }
         if (typeof window.navigator.msSaveBlob !== 'undefined') {
-          window.navigator.msSaveBlob(new Blob([data], { type: 'application/vnd.ms-excel' }), fileName + '.xls')
-        } else {
-          const url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
-          const link = document.createElement('a')
+          window.navigator.msSaveBlob(new Blob([data],{type: 'application/vnd.ms-excel'}), fileName+'.xls')
+        }else{
+          let url = window.URL.createObjectURL(new Blob([data],{type: 'application/vnd.ms-excel'}))
+          let link = document.createElement('a')
           link.style.display = 'none'
           link.href = url
-          link.setAttribute('download', fileName + '.xls')
+          link.setAttribute('download', fileName+'.xls')
           document.body.appendChild(link)
           link.click()
-          document.body.removeChild(link) // 下载完成移除元素
-          window.URL.revokeObjectURL(url) // 释放掉blob对象
+          document.body.removeChild(link); //下载完成移除元素
+          window.URL.revokeObjectURL(url); //释放掉blob对象
         }
       })
     },
@@ -504,11 +495,11 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then((res) => {
@@ -539,7 +530,7 @@ export default {
       }
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'stortypeno', text: '存储类型编码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'stortypename', text: '存储类型名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsno', text: ' 物料件号', dictCode: '' })
@@ -559,8 +550,8 @@ export default {
       this.$refs.modalForm1.list()
       this.$refs.modalForm1.title = '库存表'
       this.$refs.modalForm1.disableSubmit = false
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped>

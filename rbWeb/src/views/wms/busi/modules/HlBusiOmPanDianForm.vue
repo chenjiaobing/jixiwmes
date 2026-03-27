@@ -1,169 +1,166 @@
 <template>
-  <a-spin :spinning="confirmLoading">
-    <a-tabs v-model="activeKey" @change="handleChangeTabs">
-      <a-tab-pane :tab="$t('主数据')" :key="refKeys[0]" :forceRender="true">
-        <j-form-container :disabled="formDisabled">
+  <a-spin :spinning='confirmLoading'>
+    <a-tabs v-model='activeKey' @change='handleChangeTabs'>
+      <a-tab-pane :tab="$t('主数据')" :key='refKeys[0]' :forceRender='true'>
+        <j-form-container :disabled='formDisabled'>
           <!-- 主表单区域 -->
-          <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
+          <a-form-model ref='form' :model='model' :rules='validatorRules' slot='detail'>
             <a-row>
-              <a-col v-if="!omType" :span="span">
-                <a-form-model-item :label="$t('订单类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="omType">
-
+              <a-col v-if='!omType' :span='span'>
+                <a-form-model-item :label="$t('订单类型')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='omType'>
+                   
                   <j-dict-select-tag
-                    type="list"
-                    v-model="model.omType"
-                    dictCode="order_panDian_types"
+                    type='list'
+                    v-model='model.omType'
+                    dictCode='order_panDian_types'
                     :placeholder="$t('请输入')"
                   />
                 </a-form-model-item>
               </a-col>
-              <a-col v-if="omType" :span="span">
-                <a-form-model-item :label="$t('订单类型')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="omType">
+              <a-col v-if='omType' :span='span'>
+                <a-form-model-item :label="$t('订单类型')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='omType'>
                   <!-- <a-input v-model="model.omType" :placeholder="$t('请输入')" ></a-input> -->
-
+                   
                   <j-dict-select-tag
-                    type="list"
-                    v-model="model.omType"
-                    dictCode="order_type_fxck"
+                    type='list'
+                    v-model='model.omType'
+                    dictCode='order_type_fxck'
                     :placeholder="$t('请输入')"
                   />
                 </a-form-model-item>
               </a-col>
-              <a-col v-if="omType" :span="span">
+              <a-col v-if='omType' :span='span'>
                 <a-form-model-item
                   :label="$t('供应商代码')"
-                  :labelCol="labelCol"
-                  :wrapperCol="wrapperCol"
-                  prop="suplyCode"
+                  :labelCol='labelCol'
+                  :wrapperCol='wrapperCol'
+                  prop='suplyCode'
                 >
                   <j-popup
-                    v-model="model.suplyCode"
-                    field="suplyCode"
-                    org-fields="supply_no,supply_zh_name"
-                    dest-fields="suplyCode,suplyName"
-                    code="base_supply_by_code"
-                    :multi="false"
-                    @input="popupCallback"
-                    :param="param1"
+                    v-model='model.suplyCode'
+                    field='suplyCode'
+                    org-fields='supply_no,supply_zh_name'
+                    dest-fields='suplyCode,suplyName'
+                    code='base_supply_by_code'
+                    :multi='false'
+                    @input='popupCallback'
+                    :param='param1'
                     :placeholder="$t('请输入')"
                   />
                 </a-form-model-item>
               </a-col>
-              <a-col v-if="omType" :span="span">
+              <a-col v-if='omType' :span='span'>
                 <a-form-model-item
                   :label="$t('供应商名称')"
-                  :labelCol="labelCol"
-                  :wrapperCol="wrapperCol"
-                  prop="suplyName"
+                  :labelCol='labelCol'
+                  :wrapperCol='wrapperCol'
+                  prop='suplyName'
                 >
-                  <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
+                  <a-input v-model='model.suplyName' :placeholder="$t('请输入供应商名称')" disabled></a-input>
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
+              <a-col :span='span'>
                 <a-form-model-item
                   :label="$t('要求交货时间')"
-                  :labelCol="labelCol"
-                  :wrapperCol="wrapperCol"
-                  prop="endTime"
+                  :labelCol='labelCol'
+                  :wrapperCol='wrapperCol'
+                  prop='endTime'
                 >
-                  <j-date :placeholder="$t('请输入')" v-model="model.endTime" style="width: 100%" />
+                  <j-date :placeholder="$t('请输入')" v-model='model.endTime' style='width: 100%' />
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
+              <a-col :span='span'>
                 <a-form-model-item
                   :label="$t('发料时间')"
-                  :labelCol="labelCol"
-                  :wrapperCol="wrapperCol"
-                  prop="planTime"
+                  :labelCol='labelCol'
+                  :wrapperCol='wrapperCol'
+                  prop='planTime'
                 >
-                  <j-date :placeholder="$t('请输入')" v-model="model.planTime" style="width: 100%" />
+                  <j-date :placeholder="$t('请输入')" v-model='model.planTime' style='width: 100%' />
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
-                <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-
+              <a-col :span='span'>
+                <a-form-model-item :label="$t('仓库')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='whNo'>
+                   
                   <j-search-select-tag
-                    v-model="model.whNo"
-                    dict="conf_wh,wh_name,wh_no"
+                    v-model='model.whNo'
+                    dict='conf_wh,wh_name,wh_no'
                     :placeholder="$t('请输入')"
-                    :disabled="isDisabled"
+                    :disabled='isDisabled'
                   />
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
-                <a-form-model-item :label="$t('优先级')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="priority">
+              <a-col :span='span'>
+                <a-form-model-item :label="$t('优先级')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='priority'>
                   <j-dict-select-tag
-                    type="list"
-                    v-model="model.priority"
-                    dictCode="priority_level"
+                    type='list'
+                    v-model='model.priority'
+                    dictCode='priority_level'
                     :placeholder="$t('请输入')"
                   />
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
-                <a-form-model-item
-                  :label="$t('盘点目的库区')"
-                  :labelCol="labelCol"
-                  :wrapperCol="wrapperCol"
-                  prop="attr1">
+              <a-col :span='span'>
+                <a-form-model-item :label="$t('盘点目的库区')" :labelCol='labelCol' :wrapperCol='wrapperCol'
+                                   prop='attr1'>
                   <j-dict-select-tag
-                    type="list"
-                    v-model="model.attr1"
-                    dictCode="attr1_binType"
+                    type='list'
+                    v-model='model.attr1'
+                    dictCode='attr1_binType'
                     :placeholder="$t('请输入')"
                   />
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
-                <a-form-model-item :label="$t('计划编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="planNo">
-                  <a-input v-model="model.planNo" :placeholder="$t('请输入')"></a-input>
+              <a-col :span='span'>
+                <a-form-model-item :label="$t('计划编号')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='planNo'>
+                  <a-input v-model='model.planNo' :placeholder="$t('请输入')"></a-input>
                 </a-form-model-item>
               </a-col>
-              <!--              <a-col :span='span'>-->
-              <!--                <a-form-model-item :label="$t('盘点储位')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='attr3'>-->
-              <!--                  <a-input v-model='model.attr3' :placeholder="$t('请输入')"></a-input>-->
-              <!--                </a-form-model-item>-->
-              <!--              </a-col>-->
-              <a-col :span="span">
-                <a-form-model-item :label="$t('盘点储位')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr3">
+<!--              <a-col :span='span'>-->
+<!--                <a-form-model-item :label="$t('盘点储位')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='attr3'>-->
+<!--                  <a-input v-model='model.attr3' :placeholder="$t('请输入')"></a-input>-->
+<!--                </a-form-model-item>-->
+<!--              </a-col>-->
+              <a-col :span='span'>
+                <a-form-model-item :label="$t('盘点储位')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='attr3'>
                   <j-popup
-                    v-model="model.attr3"
-                    field="attr3"
-                    org-fields="storage_code"
-                    dest-fields="attr3"
-                    code="storage_code_stock"
-                    :multi="false"
+                    v-model='model.attr3'
+                    field='attr3'
+                    org-fields='storage_code'
+                    dest-fields='attr3'
+                    code='storage_code_stock'
+                    :multi='false'
                     :placeholder="$t('请输入')"
                   />
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
-                <a-form-model-item :label="$t('备注')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="remark">
-                  <a-textarea v-decorator="['remark']" rows="1" :placeholder="$t('请输入')" />
+              <a-col :span='span'>
+                <a-form-model-item :label="$t('备注')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='remark'>
+                  <a-textarea v-decorator="['remark']" rows='1' :placeholder="$t('请输入')" />
                 </a-form-model-item>
               </a-col>
-              <a-col :span="span">
-                <a-form-model-item hidden :label="$t('id')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="id">
-                  <a-textarea v-decorator="['id']" v-model="model.id" rows="1" :placeholder="$t('请输入')" />
+              <a-col :span='span'>
+                <a-form-model-item hidden :label="$t('id')" :labelCol='labelCol' :wrapperCol='wrapperCol' prop='id'>
+                  <a-textarea v-decorator="['id']" v-model='model.id' rows='1' :placeholder="$t('请输入')" />
                 </a-form-model-item>
               </a-col>
             </a-row>
           </a-form-model>
         </j-form-container>
       </a-tab-pane>
-      <a-tab-pane :tab="$t('盘点详细表')" :key="refKeys[1]" :forceRender="true">
+      <a-tab-pane :tab="$t('盘点详细表')" :key='refKeys[1]' :forceRender='true'>
         <j-editable-table
-          :ref="refKeys[1]"
-          :loading="busiOmInfoTable.loading"
-          :columns="omType ? busiOmInfoTable.columns : busiOmInfoTable.columns1"
-          :dataSource="busiOmInfoTable.dataSource"
-          :maxHeight="300"
-          :disabled="formDisabled"
-          :rowNumber="true"
-          :param="!omType ? param4 : param2"
-          :rowSelection="isEdit"
-          :actionButton="true"
-          @valueChange="valueChange"
+          :ref='refKeys[1]'
+          :loading='busiOmInfoTable.loading'
+          :columns='omType ? busiOmInfoTable.columns : busiOmInfoTable.columns1'
+          :dataSource='busiOmInfoTable.dataSource'
+          :maxHeight='300'
+          :disabled='formDisabled'
+          :rowNumber='true'
+          :param='!omType ? param4 : param2'
+          :rowSelection='isEdit'
+          :actionButton='true'
+          @valueChange='valueChange'
         />
       </a-tab-pane>
     </a-tabs>
@@ -482,7 +479,7 @@ export default {
             width: '200px',
             placeholder: this.$t('请输入'),
             defaultValue: ''
-          }
+          },
         ]
       },
       url: {
@@ -496,7 +493,7 @@ export default {
     }
   },
   props: {
-    // 表单禁用
+    //表单禁用
     disabled: {
       type: Boolean,
       default: false,
@@ -515,7 +512,7 @@ export default {
       return this.disabled
     },
     minioUploadAction() {
-      return window._CONFIG.domianURL + this.url.minioUpload
+      return window._CONFIG['domianURL'] + this.url.minioUpload
     }
   },
   created() {
@@ -533,7 +530,7 @@ export default {
       this.busiOmInfoTable.dataSource2 = []
     },
     getAllTable() {
-      const values = this.tableKeys.map((key) => getRefPromise(this, key))
+      let values = this.tableKeys.map((key) => getRefPromise(this, key))
       return Promise.all(values)
     },
     editBefore(e) {
@@ -557,7 +554,7 @@ export default {
         this.param3 = {
           supply_no1: ' and bel_unit_no = \'' + this.model.suplyCode + '\' '
         }
-        const params = { id: this.model.omNo }
+        let params = { id: this.model.omNo }
 
         this.requestSubTableData(this.url.busiOmInfo.list, params, this.busiOmInfoTable)
       }
@@ -575,11 +572,11 @@ export default {
     },
     validateStockNum(type, value, item, colume, callback, popup) {
       if (this.omType) {
-        const { values } = popup.getValuesSync({ validate: false, rowIds: [item.id] })
-        for (const val of values) {
-          const num = new Number(val.stockNum)
+        let { values } = popup.getValuesSync({ validate: false, rowIds: [item.id] })
+        for (let val of values) {
+          let num = new Number(val['stockNum'])
           if (num < value) {
-            callback(false, '${title}不能大于' + val.stockNum)
+            callback(false, '${title}不能大于' + val['stockNum'])
             return
           }
         }
@@ -588,10 +585,10 @@ export default {
     },
     validateUniqueNo(type, value, item, colume, callback, popup) {
       if (this.omType) {
-        const { values } = popup.getValuesSync({ validate: false })
+        let { values } = popup.getValuesSync({ validate: false })
         let count = 0
-        for (const val of values) {
-          if (val.uniqueNo === value) {
+        for (let val of values) {
+          if (val['uniqueNo'] === value) {
             if (++count >= 2) {
               callback(false, '${title}不能重复')
               return
@@ -601,7 +598,7 @@ export default {
       }
       callback(true)
     },
-    // 校验所有一对一子表表单
+    //校验所有一对一子表表单
     validateSubForm(allValues) {
       return new Promise((resolve, reject) => {
         Promise.all([])
@@ -620,7 +617,7 @@ export default {
     },
     /** 整理成formData */
     classifyIntoFormData(allValues) {
-      const main = Object.assign(this.model, allValues.formValue)
+      let main = Object.assign(this.model, allValues.formValue)
 
       return {
         ...main, // 展开
@@ -636,7 +633,7 @@ export default {
       this.$refs.form.clearValidate()
     },
     beforeUpload(file) {
-      const fileType = file.type
+      var fileType = file.type
       if (fileType === 'image') {
         if (fileType.indexOf('image') < 0) {
           this.$message.warning('请上传图片')
@@ -664,7 +661,7 @@ export default {
     },
 
     valueChange(pop) {
-      const row = pop.row
+      let row = pop.row
       if (row.goodsNo) {
         this.goodsNoChange1(row.goodsNo)
       }

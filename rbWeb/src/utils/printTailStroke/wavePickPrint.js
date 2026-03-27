@@ -1,9 +1,9 @@
 import store from '@/store'
 import { getAction } from '@/api/manage'
 import { lodopDesignPreview } from '@/utils/printTailStroke/lodopTemplate'
-import { sendSock, createWebSocket, closeSock } from '@/utils/webSocket'
-import { pddPrintData } from '@/utils/printTailStroke/printTool'
-import { message as Message } from 'ant-design-vue'
+import {sendSock, createWebSocket, closeSock} from '@/utils/webSocket'
+import {pddPrintData} from "@/utils/printTailStroke/printTool"
+import { message as Message} from 'ant-design-vue'
 import { filterPrintDate } from '@/utils'
 /**
  * 打印尾程面单
@@ -12,26 +12,26 @@ import { filterPrintDate } from '@/utils'
  * 获取pdd相关数据 - /busi/busiOm/printInfoPdd,入参orderCodeList，取订单号
  * 获取打印模板 /busi/busiOm/tocPrintTemplate，入参id，模板id
  */
-export async function tailStrokePrint(orderCode) {
+export async function tailStrokePrint(orderCode){
   return new Promise(async (resolve, reject) => {
-    if (!orderCode) return reject(false)
-    const printTemIdList = store.state.user.printTemIdList
-    await getAction('/busi/busiOm/printInfo', { bcNo: orderCode }).then(async res => {
-      const { code, result, message } = res
+    if(!orderCode) return reject(false)
+    let printTemIdList = store.state.user.printTemIdList
+    await getAction('/busi/busiOm/printInfo', {bcNo: orderCode}).then(async res => {
+      const {code, result, message} = res
       console.log(result)
       if (code == 200) {
-        const promiseArr = []
-        if (!result.length) {
-          Message.error('暂无该单号数据！')
+        let promiseArr = []
+        if(!result.length){
+          Message.error(`暂无该单号数据！`)
           reject(false)
         }
-        const pddOrderCode = result.map(item => item.orderCode).join(',')
+        let pddOrderCode = result.map(item => item.orderCode).join(',')
         // 获取pdd相关数据
-        const goodsData = await getAction('/busi/busiOm/printInfoPdd', { orderCodeList: pddOrderCode }).then(res => {
-          const { code, result, message } = res
+        let goodsData = await getAction('/busi/busiOm/printInfoPdd', {orderCodeList: pddOrderCode}).then(res => {
+          const {code, result, message} = res
           if (code == 200) {
             return result
-          } else {
+          }else{
             Message.error(message)
             reject(false)
           }
@@ -46,8 +46,8 @@ export async function tailStrokePrint(orderCode) {
           })
           if (item.platformName.indexOf('拼多多') != -1) {
             // 拼多多渠道参数
-            const params = {
-              data: {
+            let params = {
+              'data': {
                 fjxh: item.fjxh || '',
                 printRemark: item.remark || '',
                 originalOrderNo: item.orderCode || '',
@@ -55,17 +55,17 @@ export async function tailStrokePrint(orderCode) {
                 clientName: item.shopsName || '',
                 encryptedData: ''
               },
-              printData: {}
+              'printData': {}
             }
-            if (item.originPdfInfo) {
-              const { printData } = JSON.parse(item.originPdfInfo)
-              const { pdd_waybill_get_response } = JSON.parse(printData)
-              const { modules } = pdd_waybill_get_response
-              const { print_data } = modules[0]
-              params.printData = JSON.parse(print_data)
+            if(item.originPdfInfo){
+              let {printData} = JSON.parse(item.originPdfInfo)
+              let {pdd_waybill_get_response} = JSON.parse(printData)
+              let {modules} = pdd_waybill_get_response
+              let {print_data} = modules[0]
+              params['printData'] = JSON.parse(print_data)
             }
             // originPdfInfo:item.originPdfInfo ? JSON.parse(item.originPdfInfo) : {}
-            if (item.goodsList.length) {
+            if(item.goodsList.length){
               // orderBodys: "葡奥奶蓟草胶囊",
               // orderBodysAndQty: "葡奥奶蓟草胶囊 数量:2.00000",
               params.orderBodys = item.goodsList.map(good => good.goodsName).join(',')
@@ -77,15 +77,15 @@ export async function tailStrokePrint(orderCode) {
              * */
             createWebSocket(async (res) => {
               // console.log('接收数据', res)
-              if (res.code && res.type == '0') {
+              if(res.code && res.type == '0'){
                 // 获取打印机名称
-                await sendSock({ cmd: 'getPrinters', requestID: '0', version: '1.0' })
-              } else if (res.cmd === 'getPrinters') {
-                const printData = await pddPrintData(params)
+                await sendSock({"cmd": "getPrinters", "requestID": "0", "version": "1.0"})
+              }else if(res.cmd === 'getPrinters'){
+                let printData =await pddPrintData(params)
                 // console.log('pdd打印报文', printData)
                 await sendSock(printData)
                 // 打印次数
-                if ((result.length - 1) == index) {
+                if((result.length - 1) == index){
                   resolve(true)
                 }
               }
@@ -115,7 +115,7 @@ export async function tailStrokePrint(orderCode) {
                   reject(false)
                 }
                 //
-                getAction('/busi/busiOm/tocPrintTemplate', {
+                getAction('/busi/busiOm/tocPrintTemplate',{
                   id: printTemIdList[temKey]
                 }).then(temRes => {
                   console.log(temRes)
@@ -159,7 +159,7 @@ export async function tailStrokePrint(orderCode) {
             )
           }
         })
-        if (promiseArr.length) {
+        if(promiseArr.length){
           // datas[0].printTemplate.content
           Promise.all(promiseArr).then(res => {
             console.log(res)
@@ -168,7 +168,8 @@ export async function tailStrokePrint(orderCode) {
           }).catch(err => console.log(err))
         }
         // console.log('promiseArr', promiseArr)
-      } else {
+
+      }else {
         Message.error(message)
         reject(false)
       }

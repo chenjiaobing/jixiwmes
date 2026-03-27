@@ -5,7 +5,7 @@
         <a-row>
           <a-col :span="12">
             <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')" />
+              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -16,7 +16,7 @@
         </a-row>
 
         <a-row>
-          <div class="info-title">{{ $t('重量/计量单位') }}</div>
+          <div class="info-title">{{$t('重量/计量单位')}}</div>
           <a-col :span="12">
             <a-form-model-item :label="$t('重量单位')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="weightUnit">
               <!-- <j-search-select-tag v-model="model.weightUnit" dict="base_unit,unit_text,unit"  /> -->
@@ -29,7 +29,7 @@
                 :multi="false"
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -44,7 +44,7 @@
                 :multi="false"
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
-              />
+                />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -69,22 +69,22 @@
                 :multi="false"
                 @input="popupCallback"
                 :placeholder="$t('请选择')"
-              />
+                />
             </a-form-model-item>
           </a-col>
-        </a-row>
+          </a-row>
 
-        <a-row>
-          <div class="info-title">{{ $t('冻结逻辑') }}</div>
+          <a-row>
+            <div class="info-title">{{$t('冻结逻辑')}}</div>
           <a-col :span="12">
             <a-form-model-item :label="$t('冻结方式')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="frozenType">
               <j-dict-select-tag type="list" v-model="model.frozenType" dictCode="wh_frozen_type" :placeholder="$t('请选择冻结方式')" />
             </a-form-model-item>
           </a-col>
-        </a-row>
+          </a-row>
 
-        <a-row>
-          <div class="info-title">{{ $t('通知/消息') }}</div>
+          <a-row>
+            <div class="info-title">{{$t('通知/消息')}}</div>
           <a-col :span="12">
             <a-form-model-item :label="$t('容量检查')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="capMsgType">
               <j-dict-select-tag type="list" v-model="model.capMsgType" dictCode="wh_msg" :placeholder="$t('请选择容量检查')" />
@@ -100,10 +100,10 @@
               <j-dict-select-tag type="list" v-model="model.opMsgType" dictCode="wh_msg" :placeholder="$t('请选择作业数据')" />
             </a-form-model-item>
           </a-col>
-        </a-row>
+          </a-row>
 
-        <a-row>
-          <div class="info-title">{{ $t('多重处理') }}</div>
+          <a-row>
+            <div class="info-title">{{$t('多重处理')}}</div>
           <a-col :span="12">
             <a-form-model-item :label="$t('部分分拣')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="pickType">
               <j-dict-select-tag type="list" v-model="model.pickType" dictCode="wh_pick" :placeholder="$t('请选择部分分拣')" />
@@ -112,7 +112,7 @@
         </a-row>
 
         <a-row>
-          <div class="info-title">{{ $t('入库审批') }}</div>
+            <div class="info-title">{{$t('入库审批')}}</div>
           <a-col :span="12">
             <a-form-model-item :label="$t('理货审批')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="tallyType">
               <j-dict-select-tag type="list" v-model="model.tallyType" dictCode="is_select" :placeholder="$t('请选择理货审批')" @change="changeTally" />
@@ -169,7 +169,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -178,82 +178,85 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 10 }
+          sm: { span: 10 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 13 }
+          sm: { span: 13},
         },
         confirmLoading: false,
         validatorRules: {
            whNo: [
-              { required: true, message: '请输入仓库代码!' },
-             { validator: (rule, value, callback) => validateDuplicateValue('conf_wh_control', 'WH_NO', value, this.model.id, callback) }
+              { required: true, message: '请输入仓库代码!'},
+             { validator: (rule, value, callback) => validateDuplicateValue('conf_wh_control', 'WH_NO', value, this.model.id, callback)},
 
-           ]
+           ],
         },
         url: {
-          add: '/wmsConfig/confWhControl/add',
-          edit: '/wmsConfig/confWhControl/edit',
-          queryById: '/wmsConfig/confWhControl/queryById'
+          add: "/wmsConfig/confWhControl/add",
+          edit: "/wmsConfig/confWhControl/edit",
+          queryById: "/wmsConfig/confWhControl/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
-      }
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       changeTally(e) {
-        console.log(e, 78979)
+        console.log(e,78979);
+
+
       },
-      popupCallback() {
+      popupCallback(){
 
       },
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
-      }
+      },
     }
   }
 </script>

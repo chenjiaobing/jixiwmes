@@ -3,7 +3,7 @@
     ref="modal"
     :class="getClass(modalClass)"
     :style="getStyle(modalStyle)"
-    :open="visible"
+    :visible="visible"
     v-bind="_attrs"
     v-on="$listeners"
     @ok="handleOk"
@@ -29,7 +29,7 @@
     </template>
 
     <!-- 处理 slots -->
-    <template v-for="slotName of slotsKeys" #[slotName]>
+    <template v-for="slotName of slotsKeys" v-slot:[slotName]>
       <slot :name="slotName"></slot>
     </template>
 
@@ -61,39 +61,39 @@
       okClose: {
         type: Boolean,
         default: true
-      }
+      },
     },
     data() {
       return {
         // 内部使用的 slots ，不再处理
         usedSlots: ['title'],
         // 实际控制是否全屏的参数
-        innerFullscreen: this.fullscreen
+        innerFullscreen: this.fullscreen,
       }
     },
     computed: {
       // 一些未处理的参数或特殊处理的参数绑定到 a-modal 上
       _attrs() {
-        const attrs = { ...this.$attrs }
+        let attrs = { ...this.$attrs }
         // 如果全屏就将宽度设为 100%
         if (this.innerFullscreen) {
-          attrs.width = '100%'
+          attrs['width'] = '100%'
         }
         return attrs
       },
       modalClass() {
         return {
           'j-modal-box': true,
-          fullscreen: this.innerFullscreen,
+          'fullscreen': this.innerFullscreen,
           'no-title': this.isNoTitle,
-          'no-footer': this.isNoFooter
+          'no-footer': this.isNoFooter,
         }
       },
       modalStyle() {
-        const style = {}
+        let style = {}
         // 如果全屏就将top设为 0
         if (this.innerFullscreen) {
-          style.top = '0'
+          style['top'] = '0'
         }
         return style
       },
@@ -101,7 +101,7 @@
         return !this.title && !this.allSlotsKeys.includes('title')
       },
       isNoFooter() {
-        return this._attrs.footer === null
+        return this._attrs['footer'] === null
       },
       slotsKeys() {
         return Object.keys(this.$slots).filter(key => !this.usedSlots.includes(key))
@@ -115,7 +115,7 @@
       // 切换全屏的按钮图标
       fullscreenButtonIcon() {
         return this.innerFullscreen ? 'fullscreen-exit' : 'fullscreen'
-      }
+      },
     },
     watch: {
       visible() {
@@ -125,7 +125,7 @@
       },
       innerFullscreen(val) {
         this.$emit('update:fullscreen', val)
-      }
+      },
     },
     methods: {
       getClass(clazz) {
@@ -136,7 +136,7 @@
       },
 
       close() {
-        this.$emit('update:open', false)
+        this.$emit('update:visible', false)
       },
 
       handleOk() {
@@ -152,7 +152,7 @@
       toggleFullscreen() {
         this.innerFullscreen = !this.innerFullscreen
         triggerWindowResizeEvent()
-      }
+      },
 
     }
   }

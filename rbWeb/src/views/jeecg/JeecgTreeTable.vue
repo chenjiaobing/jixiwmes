@@ -1,13 +1,13 @@
 <template>
   <a-card :bordered="false">
     <j-tree-table :url="url" topValue="0" queryKey="id" :columns="columns" :tableProps="tableProps">
-      <template #action="props">
+      <template v-slot:action="props">
         <!-- 可使用的参数： -->
         <!-- props.text -->
         <!-- props.record -->
         <!-- props.index -->
         <a @click="()=>handleEdit(props.record)"/a>
-        </a></template>
+      </template>
     </j-tree-table>
   </a-card>
 </template>
@@ -45,7 +45,7 @@ export default {
   },
   computed: {
     tableProps() {
-      const _this = this
+      let _this = this
       return {
         // 列表项是否可选择
         // https://vue.ant.design/components/table-cn/#rowSelection

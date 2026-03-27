@@ -3,7 +3,7 @@
     :maskClosable="false"
     :title="title"
     :width="width"
-    :open="visible"
+    :visible="visible"
     switchFullscreen
     @ok="handleOk"
     :okButtonProps="{ class:{'jee-hidden': disableSubmit} }"
@@ -39,12 +39,12 @@ export default {
     edit(record) {
       this.visible = true
       //  console.log(5555)
-      if (!record.arriDate) {
-        console.log(record, 33333)
+      if(!record.arriDate){
+        console.log(record,33333)
         let today = new Date()
-        const dd = String(today.getDate()).padStart(2, '0')
-        const mm = String(today.getMonth() + 1).padStart(2, '0')
-        const yyyy = today.getFullYear()
+        let dd = String(today.getDate()).padStart(2, '0')
+        let mm = String(today.getMonth() + 1).padStart(2, '0')
+        let yyyy = today.getFullYear();
         today = `${yyyy}-${mm}-${dd} 00:00:00`
         record.arriDate = today
       }

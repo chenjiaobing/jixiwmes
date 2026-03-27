@@ -1,9 +1,9 @@
 <template>
-  <a-spin :spinning="confirmLoading">
-    <j-form-container >
-      <!-- 主表单区域 -->
-      <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
-        <a-row>
+   <a-spin :spinning="confirmLoading">
+     <j-form-container >
+       <!-- 主表单区域 -->
+       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
+         <a-row>
           <a-col :span="span">
             <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
               <a-input v-model="model.goodsNo" :placeholder="$t('请输入物料件号')" :disabled="formDisabled?formDisabled:flag"></a-input>
@@ -126,7 +126,7 @@
             <a-form-model-item :label="$t('附件ID')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="fileId" >
               <!-- <a-input v-model="model.fileId" :placeholder="$t('请输入附件ID')" :disabled="flag"></a-input> -->
               <!-- <j-upload v-model="model.checkId" ></j-upload> -->
-              <a-button type="primary" icon="plus" @click="handleDelete()" :disabled="false">{{ $t('查看') }}</a-button>
+              <a-button type="primary" icon="plus" @click="handleDelete()"  :disabled="false">{{$t('查看')}}</a-button>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
@@ -136,30 +136,30 @@
           </a-col>
         </a-row>
       </a-form-model>
-    </j-form-container>
-    <!-- 子表单区域 -->
-    <a-tabs v-model="activeKey" @change="handleChangeTabs">
-      <a-tab-pane :tab="$t('异常处理表')" :key="refKeys[0]" :forceRender="true">
-        <j-editable-table
-          :ref="refKeys[0]"
-          :loading="busiUnnaomalDealTable.loading"
-          :columns="busiUnnaomalDealTable.columns"
-          :dataSource="busiUnnaomalDealTable.dataSource"
-          :maxHeight="300"
-          :disabled="formDisabled"
-          :rowNumber="true"
-          :rowSelection="true"
-          :actionButton="true">
-        </j-editable-table>
-      </a-tab-pane>
-    </a-tabs>
-    <busi-attch-modal ref="modalForm1" />
-  </a-spin>
+     </j-form-container>
+      <!-- 子表单区域 -->
+      <a-tabs v-model="activeKey" @change="handleChangeTabs">
+        <a-tab-pane :tab="$t('异常处理表')" :key="refKeys[0]" :forceRender="true">
+          <j-editable-table
+            :ref="refKeys[0]"
+            :loading="busiUnnaomalDealTable.loading"
+            :columns="busiUnnaomalDealTable.columns"
+            :dataSource="busiUnnaomalDealTable.dataSource"
+            :maxHeight="300"
+            :disabled="formDisabled"
+            :rowNumber="true"
+            :rowSelection="true"
+            :actionButton="true">
+          </j-editable-table>
+        </a-tab-pane>
+      </a-tabs>
+      <busi-attch-modal ref="modalForm1" />
+    </a-spin>
 </template>
 
 <script>
 
-  import { FormTypes, getRefPromise, VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
+  import { FormTypes,getRefPromise,VALIDATE_NO_PASSED } from '@/utils/JEditableTableUtil'
   import { JEditableTableModelMixin } from '@/mixins/JEditableTableModelMixin'
   import { validateDuplicateValue } from '@/utils/util'
   import BusiAttchModal from '../modules/BusiAttchModal'
@@ -174,29 +174,29 @@
       return {
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 9 }
+          sm: { span: 9 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 14 }
+          sm: { span: 14 },
         },
         labelCol2: {
           xs: { span: 24 },
-          sm: { span: 3 }
+          sm: { span: 3 },
         },
         wrapperCol2: {
           xs: { span: 24 },
-          sm: { span: 20 }
+          sm: { span: 20 },
         },
-        span: '8',
-        model: {
+        span:'8',
+        model:{
         },
         validatorRules: {
         },
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
-        refKeys: ['busiUnnaomalDeal'],
-        tableKeys: ['busiUnnaomalDeal'],
+        refKeys: ['busiUnnaomalDeal', ],
+        tableKeys:['busiUnnaomalDeal', ],
         activeKey: 'busiUnnaomalDeal',
         // 异常处理表
         busiUnnaomalDealTable: {
@@ -232,19 +232,19 @@
               key: 'dealResult',
               // type: FormTypes.input,
               type: FormTypes.select,
-              dictCode: 'deal_result',
-              width: '200px',
+              dictCode:"deal_result",
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: '',
-              validateRules: [{ required: true, message: '${title}不能为空' }]
+              defaultValue:'',
+              validateRules: [{ required: true, message: '${title}不能为空' }],
             },
             {
               title: this.$t('处理备注'),
               key: 'dealRemark',
               type: FormTypes.input,
-              width: '200px',
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             {
               title: this.$t('是否转交上级'),
@@ -256,10 +256,10 @@
               // placeholder: '请输入${title}',
               // defaultValue:'',
               type: FormTypes.select,
-              dictCode: 'is_select',
-              width: '200px',
+              dictCode:"is_select",
+              width:"200px",
               placeholder: '请选择${title}',
-              defaultValue: ''
+              defaultValue:'',
             },
             // {
             //   title: this.$t('处理时长()分)',
@@ -281,25 +281,25 @@
               title: this.$t('附件ID'),
               key: 'fileId',
               type: FormTypes.file,
-              token: true,
-              responseName: 'message',
-              width: '200px',
+              token:true,
+              responseName:"message",
+              width:"200px",
               placeholder: '请输入${title}',
-              defaultValue: ''
-            }
+              defaultValue:'',
+            },
           ]
         },
         url: {
-          add: '/busi/busiUnnormal/add',
-          edit: '/busi/busiUnnormal/edit',
+          add: "/busi/busiUnnormal/add",
+          edit: "/busi/busiUnnormal/edit",
           busiUnnaomalDeal: {
             list: '/busi/busiUnnormal/queryBusiUnnaomalDealByMainId'
-          }
+          },
         }
       }
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -312,18 +312,18 @@
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
            return this.disabled
-      }
+      },
     },
     created () {
     },
     methods: {
-     addBefore() {
-            this.busiUnnaomalDealTable.dataSource = []
+     addBefore(){
+            this.busiUnnaomalDealTable.dataSource=[]
       },
       getAllTable() {
-        const values = this.tableKeys.map(key => getRefPromise(this, key))
+        let values = this.tableKeys.map(key => getRefPromise(this, key))
         return Promise.all(values)
       },
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -332,13 +332,13 @@
         })
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.unnarmalNo }
+          let params = { id: this.model.unnarmalNo }
           this.requestSubTableData(this.url.busiUnnaomalDeal.list, params, this.busiUnnaomalDealTable)
         }
       },
-      // 校验所有一对一子表表单
-    validateSubForm(allValues) {
-        return new Promise((resolve, reject) => {
+      //校验所有一对一子表表单
+    validateSubForm(allValues){
+        return new Promise((resolve,reject)=>{
           Promise.all([
           ]).then(() => {
             resolve(allValues)
@@ -354,28 +354,28 @@
     },
       /** 整理成formData */
       classifyIntoFormData(allValues) {
-        const main = Object.assign(this.model, allValues.formValue)
+        let main = Object.assign(this.model, allValues.formValue)
 
         return {
           ...main, // 展开
-          busiUnnaomalDealList: allValues.tablesValue[0].values
+          busiUnnaomalDealList: allValues.tablesValue[0].values,
         }
       },
-      validateError(msg) {
+      validateError(msg){
         this.$message.error(msg)
       },
      close() {
         this.visible = false
         this.$emit('close')
-        this.$refs.form.clearValidate()
+        this.$refs.form.clearValidate();
       },
-      popupCallback(value, row) {
-        this.model = Object.assign(this.model, row)
+      popupCallback(value,row){
+        this.model = Object.assign(this.model, row);
      },
      handleDelete() {
-      this.$refs.modalForm1.edit(this.model, '2')
-      this.$refs.modalForm1.title = '附件ID'
-      this.$refs.modalForm1.disableSubmit = false
+      this.$refs.modalForm1.edit(this.model,'2');
+      this.$refs.modalForm1.title="附件ID";
+      this.$refs.modalForm1.disableSubmit = false;
   }
 
     }

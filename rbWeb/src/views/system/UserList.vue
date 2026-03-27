@@ -5,48 +5,54 @@
       <a-form layout="inline" @keyup.enter.native="searchQuery">
         <a-row :gutter="24">
           <a-col :md="6" :sm="12">
-            <a-form-item :label="t('账号')">
+            <a-form-item :label="$t('账号')">
               <!--<a-input placeholder="请输入账号查询" v-model="queryParam.username"></a-input>-->
-              <j-input :placeholder="t('输入账号模糊查询')" v-model="queryParam.username"></j-input>
+              <j-input :placeholder="$t('输入账号模糊查询')" v-model="queryParam.username"></j-input>
             </a-form-item>
           </a-col>
           <a-col :md="6" :sm="8">
-            <a-form-item :label="t('性别')">
-              <a-select v-model="queryParam.sex" :placeholder="t('请选择性别')" dropdown-class-name="language-box2-langValue5">
-                <a-select-option value>{{ t('请选择') }}</a-select-option>
-                <a-select-option value="1">{{ t('男性') }}</a-select-option>
-                <a-select-option value="2">{{ t('女性') }}</a-select-option>
+            <a-form-item :label="$t('性别')">
+              <a-select v-model="queryParam.sex" :placeholder="$t('请选择性别')" dropdownClassName="language-box2-langValue5">
+                <a-select-option value>{{$t('请选择')}}</a-select-option>
+                <a-select-option value="1">{{$t('男性')}}</a-select-option>
+                <a-select-option value="2">{{$t('女性')}}</a-select-option>
               </a-select>
             </a-form-item>
           </a-col>
-          <a-col :md="6" :sm="8">
-            <a-form-item :label="t('真实名字')">
-              <a-input :placeholder="t('请输入真实名字')" v-model="queryParam.realname"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :md="6" :sm="8">
-            <a-form-item :label="t('手机号码')">
-              <a-input :placeholder="t('请输入手机号码查询')" v-model="queryParam.phone"></a-input>
-            </a-form-item>
-          </a-col>
-          <a-col :md="6" :sm="8">
-            <a-form-item :label="t('用户状态')">
-              <a-select v-model="queryParam.status" :placeholder="t('请选择')" dropdown-class-name="language-box2-langValue5">
-                <a-select-option value>{{ t('请选择') }}</a-select-option>
-                <a-select-option value="1">{{ t('正常') }}</a-select-option>
-                <a-select-option value="2">{{ t('冻结') }}</a-select-option>
-              </a-select>
-            </a-form-item>
-          </a-col>
+            <a-col :md="6" :sm="8">
+              <a-form-item :label="$t('真实名字')">
+                <a-input :placeholder="$t('请输入真实名字')" v-model="queryParam.realname"></a-input>
+              </a-form-item>
+            </a-col>
+<!--          <template v-if="toggleSearchStatus">-->
+            <a-col :md="6" :sm="8">
+              <a-form-item :label="$t('手机号码')">
+                <a-input :placeholder="$t('请输入手机号码查询')" v-model="queryParam.phone"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :md="6" :sm="8">
+              <a-form-item :label="$t('用户状态')">
+                <a-select v-model="queryParam.status" :placeholder="$t('请选择')" dropdownClassName="language-box2-langValue5">
+                  <a-select-option value>{{$t('请选择')}}</a-select-option>
+                  <a-select-option value="1">{{$t('正常')}}</a-select-option>
+                  <a-select-option value="2">{{$t('冻结')}}</a-select-option>
+                </a-select>
+              </a-form-item>
+            </a-col>
+<!--          </template>-->
           <a-col :md="6" :sm="8">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
+<!--              <a @click="handleToggleSearch" style="margin-left: 8px">-->
+<!--                {{ toggleSearchStatus ? $t('收起') : $t('展开') }}-->
+<!--                <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />-->
+<!--              </a>-->
             </span>
           </a-col>
         </a-row>
@@ -55,100 +61,135 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator" style="border-top: 5px">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ t('添加用户') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('用户信息')">{{ t('导出') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('添加用户')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('用户信息')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
-        :show-upload-list="false"
+        :showUploadList="false"
         :multiple="false"
         :headers="tokenHeader"
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
-      <a-button type="primary" icon="hdd" @click="recycleBinVisible = true">{{ t('回收站') }}</a-button>
+      <a-button type="primary" icon="hdd" @click="recycleBinVisible=true">{{$t('回收站')}}</a-button>
       <a-dropdown v-if="selectedRowKeys.length > 0">
-        <template #overlay>
-          <a-menu @click="handleMenuClick">
-            <a-menu-item key="1">
-              <a-icon type="delete" @click="batchDel" />{{ t('删除') }}
-            </a-menu-item>
-            <a-menu-item key="2">
-              <a-icon type="lock" @click="batchFrozen('2')" />{{ t('冻结') }}
-            </a-menu-item>
-            <a-menu-item key="3">
-              <a-icon type="unlock" @click="batchFrozen('1')" />{{ t('解冻') }}
-            </a-menu-item>
-          </a-menu>
-        </template>
+        <a-menu slot="overlay" @click="handleMenuClick">
+          <a-menu-item key="1">
+            <a-icon type="delete" @click="batchDel" />{{$t('删除')}}
+          </a-menu-item>
+          <a-menu-item key="2">
+            <a-icon type="lock" @click="batchFrozen('2')" />{{$t('冻结')}}
+          </a-menu-item>
+          <a-menu-item key="3">
+            <a-icon type="unlock" @click="batchFrozen('1')" />{{$t('解冻')}}
+          </a-menu-item>
+        </a-menu>
         <a-button style="margin-left: 8px">
-          {{ t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
-      <j-super-query :field-list="superQueryFieldList" @handle-super-query="handleSuperQuery" />
+      <j-super-query :fieldList="superQueryFieldList" @handleSuperQuery="handleSuperQuery" />
     </div>
 
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i>
-        {{ t('已选择') }}&nbsp;
+        {{$t('已选择')}}&nbsp;
         <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>
-        {{ t('项') }}&nbsp;&nbsp;
+        {{$t('项')}}&nbsp;&nbsp;
         <a
           style="margin-left: 24px"
           @click="onClearSelected"
-        >{{ t('清空') }}</a>
+        >{{$t('清空')}}</a>
       </div>
 
       <a-table
         ref="table"
         bordered
         size="middle"
-        row-key="id"
+        rowKey="id"
         :columns="columns"
-        :data-source="dataSource"
+        :dataSource="dataSource"
         :pagination="ipagination"
         :loading="loading"
-        :row-selection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
+        :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
         @change="handleTableChange"
       >
-        <template #avatarslot="{ text, record, index }">
+        <template slot="avatarslot" slot-scope="text, record, index">
           <div class="anty-img-wrap">
             <a-avatar shape="square" :src="getAvatarView(record.avatar)" icon="user" />
           </div>
         </template>
 
-        <template #action="{ text, record }">
-          <a @click="handleEdit(record)">{{ t('编辑') }}</a>
+        <span slot="action" slot-scope="text, record">
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
 
-          <a href="javascript:;" @click="handleDetail(record)">{{ t('详情') }}</a>
+          <!-- <a-dropdown>
+            <a class="ant-dropdown-link">
+              {{$t('更多')}}
+              <a-icon type="down" />
+            </a>
+            <a-menu slot="overlay">
+              <a-menu-item>
+                <a href="javascript:;" @click="handleDetail(record)">{{$t('详情')}}</a>
+              </a-menu-item>
+
+              <a-menu-item>
+                <a href="javascript:;" @click="handleChangePassword(record.username)">{{$t('密码')}}</a>
+              </a-menu-item>
+
+              <a-menu-item>
+                <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
+                  <a>{{$t('删除')}}</a>
+                </a-popconfirm>
+              </a-menu-item>
+
+              <a-menu-item v-if="record.status==1">
+                <a-popconfirm
+                  :title="$t('确定冻结吗?')"
+                  @confirm="() => handleFrozen(record.id,2,record.username)"
+                >
+                  <a>{{$t('冻结')}}</a>
+                </a-popconfirm>
+              </a-menu-item>
+
+              <a-menu-item v-if="record.status==2">
+                <a-popconfirm
+                  :title="$t('确定解冻吗?')"
+                  @confirm="() => handleFrozen(record.id,1,record.username)"
+                >
+                  <a>{{$t('解冻')}}</a>
+                </a-popconfirm>
+              </a-menu-item>
+            </a-menu>
+          </a-dropdown> -->
+          <a href="javascript:" @click="handleDetail(record)">{{$t('详情')}}</a>
           <a-divider type="vertical" />
-          <a href="javascript:;" @click="handleChangePassword(record.username)">{{ t('密码') }}</a>
-          <a-divider type="vertical" />
-          <a-popconfirm :title="t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ t('删除') }}</a>
-          </a-popconfirm>
-          <a-divider type="vertical" />
-          <a-popconfirm
-            v-if="record.status == 1"
-            :title="t('确定冻结吗?')"
-            @confirm="() => handleFrozen(record.id, 2, record.username)"
-          >
-            <a>{{ t('冻结') }}</a>
-          </a-popconfirm>
-          <a-popconfirm
-            v-if="record.status == 2"
-            :title="t('确定解冻吗?')"
-            @confirm="() => handleFrozen(record.id, 1, record.username)"
-          >
-            <a>{{ t('解冻') }}</a>
-          </a-popconfirm>
-        </template>
+          <a href="javascript:" @click="handleChangePassword(record.username)">{{$t('密码')}}</a>
+         <a-divider type="vertical" />
+        <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
+                  <a>{{$t('删除')}}</a>
+        </a-popconfirm>
+        <a-divider type="vertical" />
+        <a-popconfirm v-if="record.status==1"
+                  :title="$t('确定冻结吗?')"
+                  @confirm="() => handleFrozen(record.id,2,record.username)"
+                >
+                  <a>{{$t('冻结')}}</a>
+                </a-popconfirm>
+            <a-popconfirm v-if="record.status==2"
+                  :title="$t('确定解冻吗?')"
+                  @confirm="() => handleFrozen(record.id,1,record.username)"
+                >
+            <a>{{$t('解冻')}}</a>
+        </a-popconfirm>
+        </span>
       </a-table>
     </div>
     <!-- table区域-end -->
@@ -157,316 +198,213 @@
     <password-modal ref="passwordmodal"></password-modal>
 
     <!-- 用户回收站 -->
-    <user-recycle-bin-modal :open="recycleBinVisible" @update:open="recycleBinVisible = $event" @ok="modalFormOk" />
+    <user-recycle-bin-modal :visible.sync="recycleBinVisible" @ok="modalFormOk" />
   </a-card>
 </template>
 
-<script setup>
-import { ref, computed, onMounted } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { message } from 'ant-design-vue'
+<script>
 import UserModal from './modules/UserModal'
 import PasswordModal from './modules/PasswordModal'
 import { putAction, getFileAccessHttpUrl } from '@/api/manage'
 import { frozenBatch } from '@/api/api'
+import { JeecgListMixin } from '@/mixins/JeecgListMixin'
+import SysUserAgentModal from './modules/SysUserAgentModal'
 import JInput from '@/components/jeecg/JInput'
 import UserRecycleBinModal from './modules/UserRecycleBinModal'
 import JSuperQuery from '@/components/jeecg/JSuperQuery'
 
-// i18n
-const { t } = useI18n()
+export default {
+  name: 'UserList',
+  mixins: [JeecgListMixin],
+  components: {
+    SysUserAgentModal,
+    UserModal,
+    PasswordModal,
+    JInput,
+    UserRecycleBinModal,
+    JSuperQuery
+  },
+  data() {
+    return {
+      description: '这是用户管理页面',
+      queryParam: {},
+      recycleBinVisible: false,
+      columns: [
+        /*{
+            title: '#',
+            dataIndex: '',
+            key:'rowIndex',
+            width:60,
+            align:"center",
+            customRender:function (t,r,index) {
+              return parseInt(index)+1;
+            }
+          },*/
+          {
+          title: this.$t('操作'),
+          dataIndex: 'action',
+          scopedSlots: { customRender: 'action' },
+          align: 'center',
+          fixed:'left',
+          width: 170
+        },
+        {
+          title: this.$t('用户账号'),
+          align: 'center',
+          dataIndex: 'username',
+          width: 120,
+          sorter: true
+        },
+        {
+          title: this.$t('用户姓名'),
+          align: 'center',
+          width: 100,
+          dataIndex: 'realname'
+        },
+        {
+          title: this.$t('头像'),
+          align: 'center',
+          width: 120,
+          dataIndex: 'avatar',
+          scopedSlots: { customRender: 'avatarslot' }
+        },
 
-// 组件引用
-const modalForm = ref(null)
-const passwordmodal = ref(null)
-const table = ref(null)
-
-// 响应式数据
-const queryParam = ref({})
-const recycleBinVisible = ref(false)
-const selectedRowKeys = ref([])
-const selectionRows = ref([])
-const dataSource = ref([])
-const ipagination = ref({
-  current: 1,
-  pageSize: 10,
-  pageSizeOptions: ['10', '20', '30', '40'],
-  showQuickJumper: true,
-  showSizeChanger: true,
-  total: 0
-})
-const loading = ref(false)
-
-// 计算属性
-const importExcelUrl = computed(() => {
-  return `${window._CONFIG?.domianURL}/sys/user/importExcel`
-})
-
-// API地址
-const url = {
-  syncUser: '/act/process/extActProcess/doSyncUser',
-  list: '/sys/user/list',
-  delete: '/sys/user/delete',
-  deleteBatch: '/sys/user/deleteBatch',
-  exportXlsUrl: '/sys/user/exportXls',
-  importExcelUrl: 'sys/user/importExcel'
-}
-
-// 表格列定义
-const columns = [
-  {
-    title: t('操作'),
-    dataIndex: 'action',
-    slots: { customRender: 'action' },
-    align: 'center',
-    fixed: 'left',
-    width: 170
-  },
-  {
-    title: t('用户账号'),
-    align: 'center',
-    dataIndex: 'username',
-    width: 120,
-    sorter: true
-  },
-  {
-    title: t('用户姓名'),
-    align: 'center',
-    width: 100,
-    dataIndex: 'realname'
-  },
-  {
-    title: t('头像'),
-    align: 'center',
-    width: 120,
-    dataIndex: 'avatar',
-    slots: { customRender: 'avatarslot' }
-  },
-  {
-    title: t('性别'),
-    align: 'center',
-    width: 80,
-    dataIndex: 'sex_dictText',
-    sorter: true
-  },
-  {
-    title: t('生日'),
-    align: 'center',
-    width: 100,
-    dataIndex: 'birthday'
-  },
-  {
-    title: t('手机号码'),
-    align: 'center',
-    width: 100,
-    dataIndex: 'phone'
-  },
-  {
-    title: t('部门'),
-    align: 'center',
-    width: 180,
-    dataIndex: 'orgCodeTxt'
-  },
-  {
-    title: t('负责部门'),
-    align: 'center',
-    width: 180,
-    dataIndex: 'departIds_dictText'
-  },
-  {
-    title: t('状态'),
-    align: 'center',
-    width: 80,
-    dataIndex: 'status_dictText'
-  }
-]
-
-// 高级查询字段列表
-const superQueryFieldList = [
-  { type: 'input', value: 'username', text: '用户账号' },
-  { type: 'input', value: 'realname', text: '用户姓名' },
-  { type: 'select', value: 'sex', text: '性别', dictCode: 'sex' }
-]
-
-// 获取头像URL
-const getAvatarView = (avatar) => {
-  return getFileAccessHttpUrl(avatar)
-}
-
-// 批量冻结/解冻
-const batchFrozen = (status) => {
-  if (selectedRowKeys.value.length <= 0) {
-    message.warning('请选择一条记录！')
-    return false
-  } else {
-    let ids = ''
-    let isAdmin = false
-    selectionRows.value.forEach(function(row) {
-      if (row.username == 'admin') {
-        isAdmin = true
+        {
+          title: this.$t('性别'),
+          align: 'center',
+          width: 80,
+          dataIndex: 'sex_dictText',
+          sorter: true
+        },
+        {
+          title: this.$t('生日'),
+          align: 'center',
+          width: 100,
+          dataIndex: 'birthday'
+        },
+        {
+          title: this.$t('手机号码'),
+          align: 'center',
+          width: 100,
+          dataIndex: 'phone'
+        },
+        {
+          title: this.$t('部门'),
+          align: 'center',
+          width: 180,
+          dataIndex: 'orgCodeTxt'
+        },
+        {
+          title: this.$t('负责部门'),
+          align: 'center',
+          width: 180,
+          dataIndex: 'departIds_dictText'
+        },
+        {
+          title: this.$t('状态'),
+          align: 'center',
+          width: 80,
+          dataIndex: 'status_dictText'
+        },
+      ],
+      superQueryFieldList: [
+        { type: 'input', value: 'username', text: '用户账号' },
+        { type: 'input', value: 'realname', text: '用户姓名' },
+        { type: 'select', value: 'sex', text: '性别', dictCode: 'sex' }
+      ],
+      url: {
+        syncUser: '/act/process/extActProcess/doSyncUser',
+        list: '/sys/user/list',
+        delete: '/sys/user/delete',
+        deleteBatch: '/sys/user/deleteBatch',
+        exportXlsUrl: '/sys/user/exportXls',
+        importExcelUrl: 'sys/user/importExcel'
       }
-    })
-    if (isAdmin) {
-      message.warning('管理员账号不允许此操作,请重新选择！')
-      return
     }
-    selectedRowKeys.value.forEach(function(val) {
-      ids += val + ','
-    })
+  },
+  computed: {
+    importExcelUrl: function() {
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    }
+  },
+  methods: {
+    getAvatarView: function(avatar) {
+      return getFileAccessHttpUrl(avatar)
+    },
 
-    message.confirm('是否' + (status == 1 ? '解冻' : '冻结') + '选中账号?')
-      .then(() => {
-        frozenBatch({ ids, status }).then(res => {
-          if (res.success) {
-            message.success(res.message)
-            loadData()
-            onClearSelected()
-          } else {
-            message.warning(res.message)
+    batchFrozen: function(status) {
+      if (this.selectedRowKeys.length <= 0) {
+        this.$message.warning('请选择一条记录！')
+        return false
+      } else {
+        let ids = ''
+        let that = this
+        let isAdmin = false
+        that.selectionRows.forEach(function(row) {
+          if (row.username == 'admin') {
+            isAdmin = true
           }
         })
+        if (isAdmin) {
+          that.$message.warning('管理员账号不允许此操作,请重新选择！')
+          return
+        }
+        that.selectedRowKeys.forEach(function(val) {
+          ids += val + ','
+        })
+        that.$confirm({
+          title: '确认操作',
+          content: '是否' + (status == 1 ? '解冻' : '冻结') + '选中账号?',
+          onOk: function() {
+            frozenBatch({ ids: ids, status: status }).then(res => {
+              if (res.success) {
+                that.$message.success(res.message)
+                that.loadData()
+                that.onClearSelected()
+              } else {
+                that.$message.warning(res.message)
+              }
+            })
+          }
+        })
+      }
+    },
+    handleMenuClick(e) {
+      if (e.key == 1) {
+        this.batchDel()
+      } else if (e.key == 2) {
+        this.batchFrozen(2)
+      } else if (e.key == 3) {
+        this.batchFrozen(1)
+      }
+    },
+    handleFrozen: function(id, status, username) {
+      let that = this
+      //TODO 后台校验管理员角色
+      if ('admin' == username) {
+        that.$message.warning('管理员账号不允许此操作！')
+        return
+      }
+      frozenBatch({ ids: id, status: status }).then(res => {
+        if (res.success) {
+          that.$message.success(res.message)
+          that.loadData()
+        } else {
+          that.$message.warning(res.message)
+        }
       })
-      .catch(() => {
-        // 取消操作
-      })
-  }
-}
-
-// 菜单点击处理
-const handleMenuClick = (e) => {
-  if (e.key == 1) {
-    batchDel()
-  } else if (e.key == 2) {
-    batchFrozen(2)
-  } else if (e.key == 3) {
-    batchFrozen(1)
-  }
-}
-
-// 冻结/解冻单个用户
-const handleFrozen = (id, status, username) => {
-  // TODO 后台校验管理员角色
-  if (username == 'admin') {
-    message.warning('管理员账号不允许此操作！')
-    return
-  }
-  frozenBatch({ ids: id, status }).then(res => {
-    if (res.success) {
-      message.success(res.message)
-      loadData()
-    } else {
-      message.warning(res.message)
+    },
+    handleChangePassword(username) {
+      this.$refs.passwordmodal.show(username)
     }
-  })
+  }
 }
-
-// 修改密码
-const handleChangePassword = (username) => {
-  passwordmodal.value?.show(username)
-}
-
-// 以下是JeecgListMixin的核心功能实现
-const tokenHeader = ref({ 'X-Access-Token': localStorage.getItem('ACCESS_TOKEN') })
-
-// 加载数据
-const loadData = () => {
-  // 这里需要实现加载数据的逻辑，暂时留空
-  console.log('加载用户数据')
-}
-
-// 搜索查询
-const searchQuery = () => {
-  ipagination.value.current = 1
-  loadData()
-}
-
-// 重置查询
-const searchReset = () => {
-  queryParam.value = {}
-  searchQuery()
-}
-
-// 添加用户
-const handleAdd = () => {
-  modalForm.value?.add()
-}
-
-// 编辑用户
-const handleEdit = (record) => {
-  modalForm.value?.edit(record)
-}
-
-// 删除用户
-const handleDelete = (id) => {
-  // 这里需要实现删除用户的逻辑，暂时留空
-  console.log('删除用户', id)
-}
-
-// 批量删除
-const batchDel = () => {
-  // 这里需要实现批量删除的逻辑，暂时留空
-  console.log('批量删除用户')
-}
-
-// 导出Excel
-const handleExportXls = (title) => {
-  // 这里需要实现导出Excel的逻辑，暂时留空
-  console.log('导出Excel', title)
-}
-
-// 导入Excel
-const handleImportExcel = (info) => {
-  // 这里需要实现导入Excel的逻辑，暂时留空
-  console.log('导入Excel', info)
-}
-
-// 清空选择
-const onClearSelected = () => {
-  selectedRowKeys.value = []
-  selectionRows.value = []
-}
-
-// 选择变化
-const onSelectChange = (selectedRowKeys, selectionRows) => {
-  selectedRowKeys.value = selectedRowKeys
-  selectionRows.value = selectionRows
-}
-
-// 表格变化
-const handleTableChange = (pagination, filters, sorter) => {
-  ipagination.value = pagination
-  loadData()
-}
-
-// 模态框确定
-const modalFormOk = () => {
-  loadData()
-}
-
-// 高级查询
-const handleSuperQuery = (params) => {
-  // 这里需要实现高级查询的逻辑，暂时留空
-  console.log('高级查询', params)
-}
-
-// 详情
-const handleDetail = (record) => {
-  // 这里需要实现详情的逻辑，暂时留空
-  console.log('查看详情', record)
-}
-
-// 生命周期钩子
-onMounted(() => {
-  loadData()
-})
 </script>
-
 <style scoped>
 @import '~@assets/less/common.less';
 </style>
-
 <style>
-.language-box2-langValue5 {
+.language-box2-langValue5{
   min-width: auto;
   width: 320px !important;
 }

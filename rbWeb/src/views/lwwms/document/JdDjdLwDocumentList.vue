@@ -42,19 +42,13 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
       <!-- <a-button type="primary" @click="showModalDj" icon="puls">冻结单添加</a-button> -->
-      <a-button type="primary" icon="plus" @click="handleAdd" style="margin-left: 8px">{{ $t('新增') }}</a-button>
+      <a-button type='primary' icon='plus' @click='handleAdd' style="margin-left: 8px">{{ $t('新增') }}</a-button>
       <!-- <a-button type="primary" @click="freezeBtn" icon="reload" style="margin-left: 8px">冻结</a-button>
       <a-button type="primary" @click="stockThaw" icon="reload" style="margin-left: 8px">解冻</a-button> -->
       <a-button type="primary" @click="printDh()" icon="printer" style="margin-left: 8px">打印单号</a-button>
       <!-- <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button> -->
       <a-button type="primary" icon="download" @click="handleExportXls('单据表')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
-        @change="handleImportExcel">
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl" @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
@@ -100,13 +94,7 @@
         </template>
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px; font-style: italic">无文件</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
             下载
           </a-button>
         </template>
@@ -146,17 +134,17 @@
     <lwDocument-modal ref="modalForm" @ok="modalFormOk"></lwDocument-modal>
     <printJDDJ ref="printJDDJ" />
     <!-- <busi-stock-freeze-modal2 ref="modalForm2" @ok="modalFormOk"></busi-stock-freeze-modal2> -->
-    <busi-om-modal ref="modalForm1" @ok="modalFormOk" />
+    <busi-om-modal ref='modalForm1' @ok='modalFormOk' />
   </a-card>
 </template>
 
 <script>
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import LwDocumentModal from './modules/LwDocumentModal'
-import { getAction, postAction } from '@/api/manage'
+import { getAction } from '@/api/manage'
 import JdDjdLwDocumentItemList from './JdDjdLwDocumentItemList'
 import '@/assets/less/TableExpand.less'
-
+import { postAction } from '@/api/manage'
 import printJDDJ from './modules/printJDDJ'
 import BusiOmModal from './modules/BusiOmModal'
 
@@ -172,7 +160,7 @@ export default {
   data() {
     return {
       queryParam: {
-        type: 'JDD,DJD'
+        type: 'JDD,DJD',
       },
       description: '单据表管理页面',
       // 表头
@@ -180,37 +168,37 @@ export default {
         {
           title: '单号',
           align: 'center',
-          dataIndex: 'ordercode'
+          dataIndex: 'ordercode',
         },
         {
           title: '订单状态',
           align: 'center',
-          dataIndex: 'statusorder'
+          dataIndex: 'statusorder',
         },
         {
           title: '类型',
           align: 'center',
-          dataIndex: 'type'
+          dataIndex: 'type',
         },
         {
           title: '原因',
           align: 'center',
-          dataIndex: 'reason'
+          dataIndex: 'reason',
         },
         {
           title: '库存地点',
           align: 'center',
-          dataIndex: 'lgort'
+          dataIndex: 'lgort',
         },
         {
           title: '审批时间',
           align: 'center',
-          dataIndex: 'bedat'
+          dataIndex: 'bedat',
         },
         {
           title: '工厂',
           align: 'center',
-          dataIndex: 'werks'
+          dataIndex: 'werks',
         },
         // {
         //   title:'实际发货日期',
@@ -285,12 +273,12 @@ export default {
         {
           title: '质权人或冻结人',
           align: 'center',
-          dataIndex: 'aenam'
+          dataIndex: 'aenam',
         },
         {
           title: '删除标识',
           align: 'center',
-          dataIndex: 'loekz'
+          dataIndex: 'loekz',
         },
         // {
         //   title:'生产订单号',
@@ -319,8 +307,8 @@ export default {
           align: 'center',
           fixed: 'right',
           width: 147,
-          scopedSlots: { customRender: 'action' }
-        }
+          scopedSlots: { customRender: 'action' },
+        },
       ],
       url: {
         list: '/document/lwDocument/list',
@@ -328,8 +316,8 @@ export default {
         deleteBatch: '/document/lwDocument/deleteBatch',
         exportXlsUrl: '/document/lwDocument/exportXls',
         importExcelUrl: 'document/lwDocument/importExcel',
-        jddLwDocumentItem: '/busi/busiStockFreeze/jddLwDocumentItem',
-        doucumentApi: '/wms/api/doucumentApi'
+        jddLwDocumentItem:'/busi/busiStockFreeze/jddLwDocumentItem',
+        doucumentApi: '/wms/api/doucumentApi',
       },
       dictOptions: {},
       /* 分页参数 */
@@ -342,12 +330,12 @@ export default {
         },
         showQuickJumper: true,
         showSizeChanger: true,
-        total: 0
+        total: 0,
       },
       selectedMainId: '',
       superFieldList: [],
       visibleDj: false,
-      confirmLoading: false
+      confirmLoading: false,
     }
   },
   created() {
@@ -355,8 +343,8 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
     handleAdd: function() {
@@ -414,8 +402,8 @@ export default {
         on: {
           click: () => {
             this.onSelectChange(record.id.split(','), [record])
-          }
-        }
+          },
+        },
       }
     },
     onClearSelected() {
@@ -433,12 +421,12 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
       this.onClearSelected()
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
@@ -452,7 +440,7 @@ export default {
       })
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'ordercode', text: '单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'line', text: '行项目', dictCode: '' })
       fieldList.push({ type: 'string', value: 'werks', text: '工厂', dictCode: '' })
@@ -487,8 +475,8 @@ export default {
       fieldList.push({ type: 'string', value: 'statusorder', text: '订单状态', dictCode: '' })
       fieldList.push({ type: 'string', value: 'type', text: '类型', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped>

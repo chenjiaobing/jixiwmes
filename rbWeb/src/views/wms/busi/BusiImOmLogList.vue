@@ -17,14 +17,9 @@
 
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="供应商代码">
-              <j-popup
-                placeholder="请选择供应商代码"
-                v-model="queryParam.suplyCode"
-                code="base_supply_by_code"
-                org-fields="supply_no,supply_zh_name"
-                dest-fields="suplyCode,suplyName"
-                :field="getPopupField('suplyCode,suplyName')"
-                :multi="true" />
+              <j-popup placeholder="请选择供应商代码" v-model="queryParam.suplyCode" code="base_supply_by_code"
+                org-fields="supply_no,supply_zh_name" dest-fields="suplyCode,suplyName"
+                :field="getPopupField('suplyCode,suplyName')" :multi="true" />
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
@@ -60,14 +55,10 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="物料件号">
-                <j-popup
-                  placeholder="请选择物料件号"
-                  v-model="queryParam.goodsNo"
-                  code="base_goods_join_supply"
+                <j-popup placeholder="请选择物料件号" v-model="queryParam.goodsNo" code="base_goods_join_supply"
                   org-fields="goods_no,goods_name,basic_unit,mianjian_type"
                   dest-fields="goodsNo,goodsName,unit,mianjianType"
-                  :field="getPopupField('goodsNo,goodsName,unit,mianjianType')"
-                  :multi="true" />
+                  :field="getPopupField('goodsNo,goodsName,unit,mianjianType')" :multi="true" />
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -111,19 +102,12 @@
       <a-button @click="handleAdd" type="primary" icon="plus">新增</a-button>
       <a-button @click="handleAdd1" type="primary" icon="plus">集配区出库</a-button>
       <a-button type="primary" icon="download" @click="handleExportXls('busi_im_om_log')">导出</a-button>
-      <a-upload
-        name="file"
-        :showUploadList="false"
-        :multiple="false"
-        :headers="tokenHeader"
-        :action="importExcelUrl"
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
         @change="handleImportExcel">
         <a-button type="primary" icon="import">导入</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
-      <j-super-query
-        :fieldList="superFieldList"
-        ref="superQueryModal"
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
         @handleSuperQuery="handleSuperQuery"></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
@@ -137,23 +121,14 @@
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i> 已选择 <a style="font-weight: 600">{{
-          selectedRowKeys.length
-        }}</a>项
+    selectedRowKeys.length
+  }}</a>项
         <a style="margin-left: 24px" @click="onClearSelected">清空</a>
       </div>
 
-      <e-table
-        headingCode="BusiImOmLogList"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :loading="loading"
-        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
-        class="j-table-force-nowrap"
+      <e-table headingCode="BusiImOmLogList" ref="table" size="middle" bordered rowKey="id" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
         @change="handleTableChange">
 
         <template slot="htmlSlot" slot-scope="text">
@@ -162,23 +137,13 @@
 
         <template slot="imgSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">无图片</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt=""
+          <img v-else :src="getImgView(text)" height="25px" alt=""
             style="max-width:80px;font-size: 12px;font-style: italic;" />
         </template>
 
         <template slot="fileSlot" slot-scope="text">
           <span v-if="!text" style="font-size: 12px;font-style: italic;">无文件</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)">
+          <a-button v-else :ghost="true" type="primary" icon="download" size="small" @click="downloadFile(text)">
             下载
           </a-button>
         </template>
@@ -207,13 +172,7 @@
 
     <busi-im-om-log-modal ref="modalForm" @ok="modalFormOk"></busi-im-om-log-modal>
 
-    <a-modal
-      :open="showH"
-      title="出库"
-      ok-text="确认"
-      cancel-text="取消"
-      @ok="handelModal"
-      @cancel="cancelModal">
+    <a-modal :visible="showH" title="出库" ok-text="确认" cancel-text="取消" @ok="handelModal" @cancel="cancelModal">
       <a-form-model-item :label="$t('是否只出分装物料')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="isFz">
         <j-dict-select-tag type="radio" v-model="isFz" dictCode="is_select" :placeholder="$t('请选择')" />
       </a-form-model-item>
@@ -254,14 +213,14 @@ export default {
           dataIndex: '',
           key: 'rowIndex',
           width: 60,
-          align: 'center',
+          align: "center",
           customRender: function (t, r, index) {
-            return parseInt(index) + 1
+            return parseInt(index) + 1;
           }
         },
         {
           title: '出入库类型',
-          align: 'center',
+          align: "center",
           dataIndex: 'stype_dictText'
         },
         // {
@@ -271,17 +230,17 @@ export default {
         // },
         {
           title: '单据编号',
-          align: 'center',
+          align: "center",
           dataIndex: 'orderNo'
         },
         {
           title: '供应商代码',
-          align: 'center',
+          align: "center",
           dataIndex: 'suplyCode'
         },
         {
           title: '供应商名称',
-          align: 'center',
+          align: "center",
           dataIndex: 'suplyName'
         },
         // {
@@ -291,7 +250,7 @@ export default {
         // },
         {
           title: '记录时间',
-          align: 'center',
+          align: "center",
           dataIndex: 'dateTime'
         },
         // {
@@ -306,69 +265,69 @@ export default {
         // },
         {
           title: '需求部门',
-          align: 'center',
+          align: "center",
           dataIndex: 'needDept_dictText'
         },
         {
           title: '出库类型',
-          align: 'center',
+          align: "center",
           dataIndex: 'outmType_dictText'
         },
         {
           title: '仓库代码',
-          align: 'center',
+          align: "center",
           dataIndex: 'whno_dictText'
         },
         {
           title: '物料件号',
-          align: 'center',
+          align: "center",
           dataIndex: 'goodsNo'
         },
         {
           title: '物料名称',
-          align: 'center',
+          align: "center",
           dataIndex: 'goodsName'
         },
         {
           title: '计划数量',
-          align: 'center',
+          align: "center",
           dataIndex: 'planNum'
         },
         {
           title: '存储类型代码',
-          align: 'center',
+          align: "center",
           dataIndex: 'storTypeNo'
         },
         {
           title: '库位编码',
-          align: 'center',
+          align: "center",
           dataIndex: 'binNo'
         },
         {
           title: '盛具码',
-          align: 'center',
+          align: "center",
           dataIndex: 'stackNo'
         },
         {
           title: '备注',
-          align: 'center',
+          align: "center",
           dataIndex: 'remark'
         },
         {
           title: '操作',
           dataIndex: 'action',
-          align: 'center',
-          fixed: 'right',
+          align: "center",
+          fixed: "right",
 
           scopedSlots: { customRender: 'action' }
         }
       ],
       url: {
-        list: '/busi/busiImOmLog/list',
-        delete: '/busi/busiImOmLog/delete',
-        deleteBatch: '/busi/busiImOmLog/deleteBatch',
-        exportXlsUrl: '/busi/busiImOmLog/exportXls',
-        importExcelUrl: 'busi/busiImOmLog/importExcel'
+        list: "/busi/busiImOmLog/list",
+        delete: "/busi/busiImOmLog/delete",
+        deleteBatch: "/busi/busiImOmLog/deleteBatch",
+        exportXlsUrl: "/busi/busiImOmLog/exportXls",
+        importExcelUrl: "busi/busiImOmLog/importExcel",
 
       },
       dictOptions: {},
@@ -378,12 +337,12 @@ export default {
     }
   },
   created() {
-    this.getSuperFieldList()
+    this.getSuperFieldList();
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`;
+    },
   },
   methods: {
     initDictConfig() {
@@ -408,7 +367,7 @@ export default {
       this.showH = false
     },
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = [];
       fieldList.push({ type: 'string', value: 'stype', text: '出入库类型', dictCode: 'stype' })
       fieldList.push({ type: 'string', value: 'orderType', text: '单据类型', dictCode: 'order_type_all' })
       fieldList.push({ type: 'string', value: 'orderNo', text: '单据编号', dictCode: '' })

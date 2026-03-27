@@ -107,6 +107,6 @@ class socket {
 			}, 10000);
 		});
 	}
-};
+}
 const mySocket = new socket();
 export default mySocket;

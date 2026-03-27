@@ -16,7 +16,13 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Spring JDBC 实时数据库访问
+ * 动态数据源 JDBC 工具类
+ * 功能：基于 Spring JdbcTemplate 实现多数据源动态操作
+ * 支持：
+ * 1. 动态创建/获取/关闭 Druid 连接池
+ * 2. 增删改查（update / findOne / findList）
+ * 3. 支持 MiniDao 语法（Freemarker 模板 SQL）
+ * 4. 支持 Map / 实体类 自动转换
  *
  * @author chenguobin
  * @version 1.0
@@ -25,11 +31,14 @@ import java.util.Map;
 @Slf4j
 public class DynamicDBUtil {
 
+    // ========================== 核心：数据源创建/获取/关闭 ==========================
+
     /**
-     * 获取数据源【最底层方法，不要随便调用】
+     * 创建 DruidDataSource 数据源（底层方法）
+     * 【禁止外部直接调用】
      *
-     * @param dbSource
-     * @return
+     * @param dbSource 动态数据源配置模型
+     * @return DruidDataSource
      */
     private static DruidDataSource getJdbcDataSource(final DynamicDataSourceModel dbSource) {
         DruidDataSource dataSource = new DruidDataSource();
@@ -38,46 +47,52 @@ public class DynamicDBUtil {
         String url = dbSource.getDbUrl();
         String dbUser = dbSource.getDbUsername();
         String dbPassword = dbSource.getDbPassword();
+
         dataSource.setDriverClassName(driverClassName);
         dataSource.setUrl(url);
-        //dataSource.setValidationQuery("SELECT 1 FROM DUAL");
+        dataSource.setUsername(dbUser);
+        dataSource.setPassword(dbPassword);
+
+        // 连接池基础配置
         dataSource.setTestWhileIdle(true);
         dataSource.setTestOnBorrow(false);
         dataSource.setTestOnReturn(false);
         dataSource.setBreakAfterAcquireFailure(true);
         dataSource.setConnectionErrorRetryAttempts(0);
-        dataSource.setUsername(dbUser);
         dataSource.setMaxWait(30000);
-        dataSource.setPassword(dbPassword);
 
         log.info("******************************************");
         log.info("*                                        *");
-        log.info("*====【"+dbSource.getCode()+"】=====Druid连接池已启用 ====*");
+        log.info("*====【{}】=====Druid连接池已启用 ====*", dbSource.getCode());
         log.info("*                                        *");
         log.info("******************************************");
         return dataSource;
     }
 
     /**
-     * 通过 dbKey ,获取数据源
+     * 根据 dbKey 获取数据源（优先取缓存）
+     * 缓存不存在 → 创建新连接 → 存入缓存
      *
-     * @param dbKey
-     * @return
+     * @param dbKey 数据源编码
+     * @return DruidDataSource
      */
     public static DruidDataSource getDbSourceByDbKey(final String dbKey) {
-        //获取多数据源配置
+        // 1. 获取数据源配置
         DynamicDataSourceModel dbSource = DataSourceCachePool.getCacheDynamicDataSourceModel(dbKey);
-        //先判断缓存中是否存在数据库链接
+        // 2. 先从本地缓存获取连接池
         DruidDataSource cacheDbSource = DataSourceCachePool.getCacheBasicDataSource(dbKey);
+
         if (cacheDbSource != null && !cacheDbSource.isClosed()) {
             log.debug("--------getDbSourceBydbKey------------------从缓存中获取DB连接-------------------");
             return cacheDbSource;
         } else {
+            // 3. 无缓存 → 创建新数据源
             DruidDataSource dataSource = getJdbcDataSource(dbSource);
-            if(dataSource!=null && dataSource.isEnable()){
+            if (dataSource != null && dataSource.isEnable()) {
+                // 4. 存入本地缓存
                 DataSourceCachePool.putCacheBasicDataSource(dbKey, dataSource);
-            }else{
-                throw new BaseBootException("动态数据源连接失败，dbKey："+dbKey);
+            } else {
+                throw new BaseBootException("动态数据源连接失败，dbKey：" + dbKey);
             }
             log.info("--------getDbSourceBydbKey------------------创建DB数据库连接-------------------");
             return dataSource;
@@ -85,17 +100,18 @@ public class DynamicDBUtil {
     }
 
     /**
-     * 关闭数据库连接池
+     * 关闭指定 dbKey 的数据源连接池
      *
-     * @param dbKey
-     * @return
+     * @param dbKey 数据源编码
      */
     public static void closeDbKey(final String dbKey) {
         DruidDataSource dataSource = getDbSourceByDbKey(dbKey);
         try {
             if (dataSource != null && !dataSource.isClosed()) {
+                // 提交事务并关闭连接
                 dataSource.getConnection().commit();
                 dataSource.getConnection().close();
+                // 关闭连接池
                 dataSource.close();
             }
         } catch (SQLException e) {
@@ -103,17 +119,25 @@ public class DynamicDBUtil {
         }
     }
 
+    // ========================== 获取 JdbcTemplate ==========================
 
+    /**
+     * 获取 JdbcTemplate（自动获取数据源）
+     */
     private static JdbcTemplate getJdbcTemplate(String dbKey) {
         DruidDataSource dataSource = getDbSourceByDbKey(dbKey);
         return new JdbcTemplate(dataSource);
     }
 
+    // ========================== 增删改操作 ==========================
+
     /**
-     * Executes the SQL statement in this <code>PreparedStatement</code> object,
-     * which must be an SQL Data Manipulation Language (DML) statement, such as <code>INSERT</code>, <code>UPDATE</code> or
-     * <code>DELETE</code>; or an SQL statement that returns nothing,
-     * such as a DDL statement.
+     * 执行增删改 SQL（普通占位符方式 ?）
+     *
+     * @param dbKey 数据源
+     * @param sql   执行SQL
+     * @param param 参数
+     * @return 影响行数
      */
     public static int update(final String dbKey, String sql, Object... param) {
         int effectCount;
@@ -127,26 +151,26 @@ public class DynamicDBUtil {
     }
 
     /**
-     * 支持miniDao语法操作的Update
-     *
-     * @param dbKey 数据源标识
-     * @param sql   执行sql语句，sql支持minidao语法逻辑
-     * @param data  sql语法中需要判断的数据及sql拼接注入中需要的数据
-     * @return
+     * 执行增删改（支持 MiniDao 语法，Freemarker 模板 SQL）
+     * 参数使用 :xxx 格式
      */
     public static int updateByHash(final String dbKey, String sql, HashMap<String, Object> data) {
         int effectCount;
         JdbcTemplate jdbcTemplate = getJdbcTemplate(dbKey);
-        //根据模板获取sql
+        // 解析 MiniDao 语法
         sql = FreemarkerParseFactory.parseTemplateContent(sql, data);
-        NamedParameterJdbcTemplate namedParameterJdbcTemplate = new NamedParameterJdbcTemplate(jdbcTemplate.getDataSource());
-        effectCount = namedParameterJdbcTemplate.update(sql, data);
+        NamedParameterJdbcTemplate npJdbcTemplate = new NamedParameterJdbcTemplate(jdbcTemplate.getDataSource());
+        effectCount = npJdbcTemplate.update(sql, data);
         return effectCount;
     }
 
+    // ========================== 查询：单条 ==========================
+
+    /**
+     * 查询单条数据（返回 Map）
+     */
     public static Object findOne(final String dbKey, String sql, Object... param) {
-        List<Map<String, Object>> list;
-        list = findList(dbKey, sql, param);
+        List<Map<String, Object>> list = findList(dbKey, sql, param);
         if (oConvertUtils.listIsEmpty(list)) {
             log.error("Except one, but not find actually");
             return null;
@@ -158,18 +182,13 @@ public class DynamicDBUtil {
     }
 
     /**
-     * 支持miniDao语法操作的查询 返回HashMap
-     *
-     * @param dbKey 数据源标识
-     * @param sql   执行sql语句，sql支持minidao语法逻辑
-     * @param data  sql语法中需要判断的数据及sql拼接注入中需要的数据
-     * @return
+     * 查询单条数据（MiniDao 语法，返回 Map）
      */
     public static Object findOneByHash(final String dbKey, String sql, HashMap<String, Object> data) {
-        List<Map<String, Object>> list;
-        list = findListByHash(dbKey, sql, data);
+        List<Map<String, Object>> list = findListByHash(dbKey, sql, data);
         if (oConvertUtils.listIsEmpty(list)) {
             log.error("Except one, but not find actually");
+            return null;
         }
         if (list.size() > 1) {
             log.error("Except one, but more than one actually");
@@ -178,39 +197,29 @@ public class DynamicDBUtil {
     }
 
     /**
-     * 直接sql查询 根据clazz返回单个实例
-     *
-     * @param dbKey 数据源标识
-     * @param sql   执行sql语句
-     * @param clazz 返回实例的Class
-     * @param param
-     * @return
+     * 查询单条数据 → 自动转为实体类
      */
-    @SuppressWarnings("unchecked")
     public static <T> Object findOne(final String dbKey, String sql, Class<T> clazz, Object... param) {
         Map<String, Object> map = (Map<String, Object>) findOne(dbKey, sql, param);
         return ReflectHelper.setAll(clazz, map);
     }
 
     /**
-     * 支持miniDao语法操作的查询 返回单个实例
-     *
-     * @param dbKey 数据源标识
-     * @param sql   执行sql语句，sql支持minidao语法逻辑
-     * @param clazz 返回实例的Class
-     * @param data  sql语法中需要判断的数据及sql拼接注入中需要的数据
-     * @return
+     * 查询单条数据（MiniDao 语法）→ 自动转为实体类
      */
-    @SuppressWarnings("unchecked")
     public static <T> Object findOneByHash(final String dbKey, String sql, Class<T> clazz, HashMap<String, Object> data) {
         Map<String, Object> map = (Map<String, Object>) findOneByHash(dbKey, sql, data);
         return ReflectHelper.setAll(clazz, map);
     }
 
+    // ========================== 查询：列表 ==========================
+
+    /**
+     * 查询列表（返回 List<Map<String, Object>>）
+     */
     public static List<Map<String, Object>> findList(final String dbKey, String sql, Object... param) {
         List<Map<String, Object>> list;
         JdbcTemplate jdbcTemplate = getJdbcTemplate(dbKey);
-
         if (ArrayUtils.isEmpty(param)) {
             list = jdbcTemplate.queryForList(sql);
         } else {
@@ -220,28 +229,24 @@ public class DynamicDBUtil {
     }
 
     /**
-     * 支持miniDao语法操作的查询
-     *
-     * @param dbKey 数据源标识
-     * @param sql   执行sql语句，sql支持minidao语法逻辑
-     * @param data  sql语法中需要判断的数据及sql拼接注入中需要的数据
-     * @return
+     * 查询列表（MiniDao 语法）
      */
     public static List<Map<String, Object>> findListByHash(final String dbKey, String sql, HashMap<String, Object> data) {
         List<Map<String, Object>> list;
         JdbcTemplate jdbcTemplate = getJdbcTemplate(dbKey);
-        //根据模板获取sql
+        // 解析 MiniDao
         sql = FreemarkerParseFactory.parseTemplateContent(sql, data);
-        NamedParameterJdbcTemplate namedParameterJdbcTemplate = new NamedParameterJdbcTemplate(jdbcTemplate.getDataSource());
-        list = namedParameterJdbcTemplate.queryForList(sql, data);
+        NamedParameterJdbcTemplate npJdbcTemplate = new NamedParameterJdbcTemplate(jdbcTemplate.getDataSource());
+        list = npJdbcTemplate.queryForList(sql, data);
         return list;
     }
 
-    //此方法只能返回单列，不能返回实体类
+    /**
+     * 查询单列数据列表（如 List<Long> / List<String>）
+     */
     public static <T> List<T> findList(final String dbKey, String sql, Class<T> clazz, Object... param) {
         List<T> list;
         JdbcTemplate jdbcTemplate = getJdbcTemplate(dbKey);
-
         if (ArrayUtils.isEmpty(param)) {
             list = jdbcTemplate.queryForList(sql, clazz);
         } else {
@@ -251,32 +256,21 @@ public class DynamicDBUtil {
     }
 
     /**
-     * 支持miniDao语法操作的查询 返回单列数据list
-     *
-     * @param dbKey 数据源标识
-     * @param sql   执行sql语句，sql支持minidao语法逻辑
-     * @param clazz 类型Long、String等
-     * @param data  sql语法中需要判断的数据及sql拼接注入中需要的数据
-     * @return
+     * 查询单列数据列表（MiniDao 语法）
      */
     public static <T> List<T> findListByHash(final String dbKey, String sql, Class<T> clazz, HashMap<String, Object> data) {
         List<T> list;
         JdbcTemplate jdbcTemplate = getJdbcTemplate(dbKey);
-        //根据模板获取sql
         sql = FreemarkerParseFactory.parseTemplateContent(sql, data);
-        NamedParameterJdbcTemplate namedParameterJdbcTemplate = new NamedParameterJdbcTemplate(jdbcTemplate.getDataSource());
-        list = namedParameterJdbcTemplate.queryForList(sql, data, clazz);
+        NamedParameterJdbcTemplate npJdbcTemplate = new NamedParameterJdbcTemplate(jdbcTemplate.getDataSource());
+        list = npJdbcTemplate.queryForList(sql, data, clazz);
         return list;
     }
 
+    // ========================== 查询：实体类列表 ==========================
+
     /**
-     * 直接sql查询 返回实体类列表
-     *
-     * @param dbKey 数据源标识
-     * @param sql   执行sql语句，sql支持 minidao 语法逻辑
-     * @param clazz 返回实体类列表的class
-     * @param param sql拼接注入中需要的数据
-     * @return
+     * 查询列表 → 自动转为 实体类列表
      */
     public static <T> List<T> findListEntities(final String dbKey, String sql, Class<T> clazz, Object... param) {
         List<Map<String, Object>> queryList = findList(dbKey, sql, param);
@@ -284,13 +278,7 @@ public class DynamicDBUtil {
     }
 
     /**
-     * 支持miniDao语法操作的查询 返回实体类列表
-     *
-     * @param dbKey 数据源标识
-     * @param sql   执行sql语句，sql支持minidao语法逻辑
-     * @param clazz 返回实体类列表的class
-     * @param data  sql语法中需要判断的数据及sql拼接注入中需要的数据
-     * @return
+     * 查询列表（MiniDao 语法）→ 自动转为 实体类列表
      */
     public static <T> List<T> findListEntitiesByHash(final String dbKey, String sql, Class<T> clazz, HashMap<String, Object> data) {
         List<Map<String, Object>> queryList = findListByHash(dbKey, sql, data);

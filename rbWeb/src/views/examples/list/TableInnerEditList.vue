@@ -52,8 +52,8 @@
               class="table-page-search-submitButtons"
               :style="advanced && { float: 'right', overflow: 'hidden' } || {} "
             >
-              <a-button type="primary">{{ $t('查询') }}</a-button>
-              <a-button style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a-button type="primary">{{$t('查询')}}</a-button>
+              <a-button style="margin-left: 8px">{{$t('重置')}}</a-button>
               <a @click="toggleAdvanced" style="margin-left: 8px">
                 {{ advanced ? '收起' : '展开' }}
                 <a-icon :type="advanced ? 'up' : 'down'" />
@@ -69,7 +69,7 @@
       <a-dropdown v-if="selectedRowKeys.length > 0">
         <a-menu slot="overlay">
           <a-menu-item key="1">
-            <a-icon type="delete" />{{ $t('删除') }}
+            <a-icon type="delete" />{{$t('删除')}}
           </a-menu-item>
           <!-- lock | unlock -->
           <a-menu-item key="2">
@@ -119,7 +119,7 @@
           <span v-else>
             <a class="edit" @click="() => edit(record)">修改</a>
             <a-divider type="vertical" />
-            <a class="delete" @click="() => del(record)">{{ $t('删除') }}</a>
+            <a class="delete" @click="() => del(record)">{{$t('删除')}}</a>
           </span>
         </div>
       </template>
@@ -127,7 +127,7 @@
     <a-modal
       title="新建规则"
       destroyOnClose
-      :open="visibleCreateModal"
+      :visible="visibleCreateModal"
       @ok="handleCreateModalOk"
       @cancel="handleCreateModalCancel"
     >
@@ -263,7 +263,7 @@ export default {
     toggleAdvanced() {
       this.advanced = !this.advanced
     },
-    // 添加逻辑
+    //添加逻辑
     handleModalVisible(isVisible) {
       this.visibleCreateModal = isVisible
     },
@@ -291,7 +291,7 @@ export default {
 }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 .search {
   margin-bottom: 54px;
 }

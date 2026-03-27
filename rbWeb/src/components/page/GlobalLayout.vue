@@ -7,7 +7,7 @@
         placement="left"
         @close="() => this.collapsed = false"
         :closable="false"
-        :open="collapsed"
+        :visible="collapsed"
         width="200px"
       >
         <side-menu
@@ -37,7 +37,7 @@
         placement="left"
         @close="() => this.collapsed = false"
         :closable="false"
-        :open="collapsed"
+        :visible="collapsed"
         width="200px"
       >
         <side-menu
@@ -74,20 +74,21 @@
       </a-layout-footer>
     </a-layout>
 
+
   </a-layout> -->
 
-  <a-layout style="background:#F2F5F8;height:100%;width:100%;">
+  <a-layout  style="background:#F2F5F8;height:100%;width:100%;">
     <!-- 侧边栏 -->
     <!-- <a-layout-sider :theme="navTheme" :style="{ overflow: 'auto', zIndex: 10000, height: '100vh', position: 'fixed', left: 0, top: 0, bottom: 0, background: '#F2F5F8'}"> -->
-    <OmsMenu
-      mode="inline"
-      :menus="menus"
-      @menuSelect="myMenuSelect"
-      :theme="navTheme"
-      @toggle="toggle"
-      :collapsed="collapsed"
-      :collapsible="true"
-    ></OmsMenu>
+      <OmsMenu
+        mode="inline"
+        :menus="menus"
+        @menuSelect="myMenuSelect"
+        :theme="navTheme"
+        @toggle="toggle"
+        :collapsed="collapsed"
+        :collapsible="true"
+      ></OmsMenu>
     <!-- </a-layout-sider> -->
     <a-layout>
       <!-- 头部 -->
@@ -101,133 +102,138 @@
       <!-- <a-layout-footer style="padding: 0px">
         <global-footer/>
       </a-layout-footer> -->
-      <Ywatermark :info="Ywatermarkdata"></Ywatermark>
+    <Ywatermark :info="Ywatermarkdata"></Ywatermark>
     </a-layout>
   </a-layout>
 </template>
 
-<script setup>
+<script>
 // WMS组件
-import SideMenu from '@/components/menu/SideMenu.vue'
-import GlobalHeader from '@/components/page/GlobalHeader.vue'
-import GlobalFooter from '@/components/page/GlobalFooter.vue'
-import Ywatermark from '@/components/Ywatermark/Ywatermark.vue'
+import SideMenu from '@/components/menu/SideMenu'
+import GlobalHeader from '@/components/page/GlobalHeader'
+import GlobalFooter from '@/components/page/GlobalFooter'
+import Ywatermark from '@/components/Ywatermark/Ywatermark'
 
 // Oms组件
-import OmsMenu from '@/components/OmsMenu/OmsMenu.vue'
-import OmsHeader from '@/components/page/OmsHeader.vue'
+import OmsMenu from '@/components/OmsMenu/OmsMenu'
+import OmsHeader from '@/components/page/OmsHeader'
 
 // update-start---- author:os_chengtgen -- date:20190830 --  for:issues/463 -编译主题颜色已生效，但还一直转圈，显示主题 正在编译 ------
 // import SettingDrawer from '@/components/setting/SettingDrawer'
 // 注释这个因为在个人设置模块已经加载了SettingDrawer页面
 // update-end ---- author:os_chengtgen -- date:20190830 --  for:issues/463 -编译主题颜色已生效，但还一直转圈，显示主题 正在编译 ------
 
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { triggerWindowResizeEvent } from '@/utils/util'
-import { useUserStore } from '@/stores/user'
-import { usePermissionStore } from '@/stores/permission'
-import useAppStore from '@/stores/app'
+import { mapState, mapActions ,mapGetters} from 'vuex'
+import { mixin, mixinDevice } from '@/utils/mixin.js'
 
-// 获取store实例
-const userStore = useUserStore()
-const permissionStore = usePermissionStore()
-const appStore = useAppStore()
-
-// 定义变量
-const collapsed = ref(false)
-const activeMenu = ref({})
-const menus = ref([])
-const Ywatermarkdata = ref('')
-const timer = ref(null)
-
-// 定义emit事件
-const emit = defineEmits(['dynamicRouterShow'])
-
-// 计算属性
-const permissionMenuList = computed(() => userStore.permissionList)
-const sidebarOpened = computed(() => appStore.sidebar.opened)
-
-// 监听sidebarOpened变化
-watch(sidebarOpened, (val) => {
-  collapsed.value = !val
-})
-
-// 生命周期钩子
-onMounted(() => {
-  //--update-begin----author:scott---date:20190320------for:根据后台菜单配置，判断是否路由菜单字段，动态选择是否生成路由（为了支持参数URL菜单）------
-  //menus.value = this.mainRouters.find((item) => item.path === '/').children;
-  menus.value = permissionMenuList.value
-  console.log(appStore.systemPattern, '--------')
-  getdate()
-  // 根据后台配置菜单，重新排序加载路由信息
-  //console.log('----加载菜单逻辑----')
-  //console.log(this.mainRouters)
-  //console.log(this.permissionMenuList)
-  //console.log('----navTheme------'+this.navTheme)
-  //--update-end----author:scott---date:20190320------for:根据后台菜单配置，判断是否路由菜单字段，动态选择是否生成路由（为了支持参数URL菜单）------
-})
-
-onUnmounted(() => {
-  if (timer.value) {
-    clearInterval(timer.value)
-  }
-})
-
-// 方法定义
-const getdate = () => {
-  if (timer.value) {
-    clearInterval(timer.value)
-  }
-  timer.value = setInterval(() => {
-    const now = new Date();
-    const year = now.getFullYear(); //获取完整的年份(4位,1970-????)
-    const month = now.getMonth() + 1; //获取当前月份(0-11,0代表1月)
-    const day = now.getDate(); //获取当前日(1-31)
-    const hour = now.getHours(); //获取当前小时数(0-23)
-    const minute = now.getMinutes(); //获取当前分钟数(0-59)
-    const second = now.getSeconds(); //获取当前秒数(0-59)
-    const formattedSecond = second < 10 ? "0" + second : second;
-    const time = `${year}/${month}/${day}-${hour}:${minute}:${formattedSecond}`;
-    Ywatermarkdata.value = `${userStore.info.username}-${userStore.info.realname}-${time}`
-  }, 1000)
-}
-
-const toggle = () => {
-  collapsed.value = !collapsed.value
-  // 调用appStore的toggleSideBar方法
-  appStore.toggleSideBar()
-  triggerWindowResizeEvent()
-}
-
-const menuSelect = () => {
-  // 简化实现，移除isDesktop()调用
-  collapsed.value = false
-}
-
-//update-begin-author:taoyan date:20190430 for:动态路由title显示配置的菜单title而不是其对应路由的title
-const myMenuSelect = (value) => {
-  console.log(1221312323)
-  //此处触发动态路由被点击事件
-  findMenuBykey(menus.value, value.key)
-  emit('dynamicRouterShow', value.key, activeMenu.value.meta?.title)
-  // update-begin-author:sunjianlei date:20191223 for: 修复刷新后菜单Tab名字显示异常
-  if (activeMenu.value.path) {
-    const storeKey = 'route:title:' + activeMenu.value.path
-    localStorage.setItem(storeKey, activeMenu.value.meta?.title)
-  }
-  // update-end-author:sunjianlei date:20191223 for: 修复刷新后菜单Tab名字显示异常
-}
-
-const findMenuBykey = (menus, key) => {
-  for (const i of menus) {
-    if (i.path == key) {
-      activeMenu.value = { ...i }
-    } else if (i.children && i.children.length > 0) {
-      findMenuBykey(i.children, key)
+export default {
+  name: 'GlobalLayout',
+  components: {
+    SideMenu,
+    GlobalHeader,
+    GlobalFooter,
+    OmsMenu,
+    Ywatermark,
+    OmsHeader,
+    // update-start---- author:os_chengtgen -- date:20190830 --  for:issues/463 -编译主题颜色已生效，但还一直转圈，显示主题 正在编译 ------
+    // // SettingDrawer
+    // 注释这个因为在个人设置模块已经加载了SettingDrawer页面
+    // update-end ---- author:os_chengtgen -- date:20190830 --  for:issues/463 -编译主题颜色已生效，但还一直转圈，显示主题 正在编译 ------
+  },
+  mixins: [mixin, mixinDevice],
+  data() {
+    return {
+      collapsed: false,
+      activeMenu: {},
+      menus: [],
+    Ywatermarkdata:'',
     }
+  },
+  computed: {
+    ...mapState({
+      // 主路由
+      mainRouters: state => state.permission.addRouters,
+      // 后台菜单
+      permissionMenuList: state => state.user.permissionList
+      
+    })
+
+  },
+  watch: {
+    sidebarOpened(val) {
+      this.collapsed = !val
+    }
+  },
+  created() {
+    //--update-begin----author:scott---date:20190320------for:根据后台菜单配置，判断是否路由菜单字段，动态选择是否生成路由（为了支持参数URL菜单）------
+    //this.menus = this.mainRouters.find((item) => item.path === '/').children;
+    this.menus = this.permissionMenuList
+    console.log(this.$store.state.app.systemPattern, '--------')
+    this.getdate()
+    // 根据后台配置菜单，重新排序加载路由信息
+    //console.log('----加载菜单逻辑----')
+    //console.log(this.mainRouters)
+    //console.log(this.permissionMenuList)
+    //console.log('----navTheme------'+this.navTheme)
+    //--update-end----author:scott---date:20190320------for:根据后台菜单配置，判断是否路由菜单字段，动态选择是否生成路由（为了支持参数URL菜单）------
+  },
+  methods: {
+    ...mapActions(['setSidebar']),
+    ...mapGetters(['nickname', 'avatar', 'userInfo']),
+    getdate(){
+      if(this.timer){
+        clearInterval(this.timer)
+      }
+      this.timer = setTimeout(() => {
+        var now = new Date();
+        var year = now.getFullYear(); //获取完整的年份(4位,1970-????)
+        var month = now.getMonth() + 1; //获取当前月份(0-11,0代表1月)
+        var day = now.getDate(); //获取当前日(1-31)
+        var hour = now.getHours(); //获取当前小时数(0-23)
+        var minute = now.getMinutes(); //获取当前分钟数(0-59)
+        var second = now.getSeconds(); //获取当前秒数(0-59)
+        if(second < 10){
+          second = "0" + second
+        }
+        var time = year + '/' + month + '/' + day + '-' + hour + ':' + minute + ':' + second;
+        this.Ywatermarkdata = this.userInfo().username + "-" + this.userInfo().realname  + "-" + time
+        this.getdate()
+      }, 1000)
+    },
+    toggle() {
+      this.collapsed = !this.collapsed
+      this.setSidebar(!this.collapsed)
+      triggerWindowResizeEvent()
+    },
+    menuSelect() {
+      if (!this.isDesktop()) {
+        this.collapsed = false
+      }
+    },
+    //update-begin-author:taoyan date:20190430 for:动态路由title显示配置的菜单title而不是其对应路由的title
+    myMenuSelect(value) {
+      console.log(1221312323)
+      //此处触发动态路由被点击事件
+      this.findMenuBykey(this.menus, value.key)
+      this.$emit('dynamicRouterShow', value.key, this.activeMenu.meta.title)
+      // update-begin-author:sunjianlei date:20191223 for: 修复刷新后菜单Tab名字显示异常
+      let storeKey = 'route:title:' + this.activeMenu.path
+      this.$ls.set(storeKey, this.activeMenu.meta.title)
+      // update-end-author:sunjianlei date:20191223 for: 修复刷新后菜单Tab名字显示异常
+    },
+    findMenuBykey(menus, key) {
+      for (let i of menus) {
+        if (i.path == key) {
+          this.activeMenu = { ...i }
+        } else if (i.children && i.children.length > 0) {
+          this.findMenuBykey(i.children, key)
+        }
+      }
+    }
+    //update-end-author:taoyan date:20190430 for:动态路由title显示配置的菜单title而不是其对应路由的title
   }
 }
-//update-end-author:taoyan date:20190430 for:动态路由title显示配置的菜单title而不是其对应路由的title
 </script>
 
 <style lang="less">

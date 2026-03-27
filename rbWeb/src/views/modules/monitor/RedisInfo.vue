@@ -11,7 +11,7 @@
         </a-col>
       </a-row>
 
-      <h3>Redis {{ $t('详细信息') }}</h3>
+      <h3>Redis {{$t('详细信息')}}</h3>
       <a-table
         :loading="tableLoading"
         :columns="columns"
@@ -117,10 +117,10 @@
           getAction(this.url.keysSize),
           getAction(this.url.memoryInfo)
         ]).then((res) => {
-          const time = moment().format('hh:mm:ss')
+          let time = moment().format('hh:mm:ss')
 
-          const [{ dbSize: currentSize }, memoryInfo] = res
-          const currentMemory = memoryInfo.used_memory / 1000
+          let [{ dbSize: currentSize }, memoryInfo] = res
+          let currentMemory = memoryInfo.used_memory / 1000
 
           // push 数据
           this.key.dataSource.push({ x: time, y: currentSize })
@@ -132,16 +132,17 @@
           }
 
           // 计算 Key 最大最小值
-          const keyPole = this.getMaxAndMin(this.key.dataSource, 'y')
+          let keyPole = this.getMaxAndMin(this.key.dataSource, 'y')
           this.key.max = Math.floor(keyPole[0]) + 10
           this.key.min = Math.floor(keyPole[1]) - 10
           if (this.key.min < 0) this.key.min = 0
 
           // 计算 Memory 最大最小值
-          const memoryPole = this.getMaxAndMin(this.memory.dataSource, 'y')
+          let memoryPole = this.getMaxAndMin(this.memory.dataSource, 'y')
           this.memory.max = Math.floor(memoryPole[0]) + 100
           this.memory.min = Math.floor(memoryPole[1]) - 100
           if (this.memory.min < 0) this.memory.min = 0
+
         }).catch((e) => {
           console.error(e)
           this.closeTimer()
@@ -149,13 +150,14 @@
         }).finally(() => {
           this.loading = false
         })
+
       },
 
       // 获取一组数据中最大和最小的值
       getMaxAndMin(dataSource, field) {
-        let maxValue = null; let minValue = null
+        let maxValue = null, minValue = null
         dataSource.forEach(item => {
-          const value = Number.parseInt(item[field])
+          let value = Number.parseInt(item[field])
           // max
           if (maxValue == null) {
             maxValue = value

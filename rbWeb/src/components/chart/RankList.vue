@@ -13,7 +13,7 @@
 
 <script>
   export default {
-    name: 'RankList',
+    name: "RankList",
     // ['title', 'list']
     props: {
       title: {
@@ -32,7 +32,7 @@
   }
 </script>
 
-<style lang="less">
+<style lang="less" scoped>
 
   .rank {
     padding: 0 32px 32px 72px;

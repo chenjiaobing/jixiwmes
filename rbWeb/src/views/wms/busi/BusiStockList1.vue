@@ -98,8 +98,8 @@
             <span style="float: left; overflow: hidden" class="table-page-search-submitButtons">
               <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
               <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{
-                $t('重置')
-              }}</a-button>
+                  $t('重置')
+                }}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -248,7 +248,7 @@ export default {
     OperateGuidance,
     PrintBusiStockList,
     SXBusiStockSN,
-    Pagination
+    Pagination,
   },
   data() {
     return {
@@ -262,7 +262,7 @@ export default {
         },
         showQuickJumper: true,
         showSizeChanger: true,
-        total: 0
+        total: 0,
       },
       initPageSize: 10,
       disableMixinCreated: true,
@@ -272,7 +272,7 @@ export default {
       /* 排序参数 */
       isorter: {
         column: 'imBatchNo',
-        order: 'asc'
+        order: 'asc',
       },
       // 表头
       columns: [
@@ -291,27 +291,27 @@ export default {
           dataIndex: 'action',
           align: 'center',
           fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          scopedSlots: { customRender: 'action' },
         },
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'whNo',
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'suplyCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'suplyName',
         },
         {
           title: this.$t('物料编码'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'goodsNo',
         },
         // {
         //   title: this.$t('物料条码'),
@@ -321,27 +321,27 @@ export default {
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'goodsName',
         },
         {
           title: this.$t('库存数量'),
           align: 'center',
-          dataIndex: 'stockNum'
+          dataIndex: 'stockNum',
         },
         {
           title: this.$t('库位编码'),
           align: 'center',
-          dataIndex: 'storageCode'
+          dataIndex: 'storageCode',
         },
         {
           title: '当前占用区域',
           align: 'center',
-          dataIndex: 'storTypeName'
+          dataIndex: 'storTypeName',
         },
         {
           title: this.$t('库存类型'),
           align: 'center',
-          dataIndex: 'useType_dictText'
+          dataIndex: 'useType_dictText',
         },
         // {
         //   title: this.$t('binv'),
@@ -351,22 +351,22 @@ export default {
         {
           title: this.$t('生产日期'),
           align: 'center',
-          dataIndex: 'imBatchNo'
+          dataIndex: 'imBatchNo',
         },
         {
           title: this.$t('入库日期'),
           align: 'center',
-          dataIndex: 'imDate'
+          dataIndex: 'imDate',
         },
         {
           title: this.$t('生产批次'),
           align: 'center',
-          dataIndex: 'produceBatchNo'
+          dataIndex: 'produceBatchNo',
         },
         {
           title: this.$t('载具码'),
           align: 'center',
-          dataIndex: 'stackNo'
+          dataIndex: 'stackNo',
         },
         // {
         //   title: this.$t('可用数量'),
@@ -385,13 +385,13 @@ export default {
         // },
         {
           title: '可用类型',
-          align: 'center',
+          align: "center",
           dataIndex: 'storageType_dictText'
         },
         {
           title: this.$t('冻结状态'),
           align: 'center',
-          dataIndex: 'freezeStatus_dictText'
+          dataIndex: 'freezeStatus_dictText',
         },
         // {
         //     title: this.$t('存储类型'),
@@ -406,8 +406,8 @@ export default {
         {
           title: this.$t('库存唯一编号'),
           align: 'center',
-          dataIndex: 'uniqueNo'
-        }
+          dataIndex: 'uniqueNo',
+        },
 
       ],
       url: {
@@ -416,10 +416,10 @@ export default {
         deleteBatch: '/busi/busiStock/deleteBatch',
         exportXlsUrl: '/busi/busiStock/exportXls1',
         exportOmExcel: '/busi/busiStock/exportOmExcel',
-        importExcelUrl: 'busi/busiStock/importExcel'
+        importExcelUrl: 'busi/busiStock/importExcel',
       },
       dictOptions: {},
-      superFieldList: []
+      superFieldList: [],
     }
   },
   created() {
@@ -431,12 +431,12 @@ export default {
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
     exportOmExcel: function () {
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       downFile(this.url.exportOmExcel, params).then((data) => {
         if (!data) {
           this.$message.warning(this.$t('文件下载失败'))
@@ -445,15 +445,15 @@ export default {
         if (typeof window.navigator.msSaveBlob !== 'undefined') {
           window.navigator.msSaveBlob(new Blob([data], { type: 'application/vnd.ms-excel' }), fileName + '.xls')
         } else {
-          const url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
-          const link = document.createElement('a')
+          let url = window.URL.createObjectURL(new Blob([data], { type: 'application/vnd.ms-excel' }))
+          let link = document.createElement('a')
           link.style.display = 'none'
           link.href = url
           link.setAttribute('download', '补货' + '.xls')
           document.body.appendChild(link)
           link.click()
-          document.body.removeChild(link) // 下载完成移除元素
-          window.URL.revokeObjectURL(url) // 释放掉blob对象
+          document.body.removeChild(link) //下载完成移除元素
+          window.URL.revokeObjectURL(url) //释放掉blob对象
         }
       })
     },
@@ -461,18 +461,18 @@ export default {
     onShowSizeChange(current, pageSize) {
       this.ipagination.current = current
       this.ipagination.pageSize = pageSize
-      // 调整每页请求数值
+      //调整每页请求数值
       this.initPageSize = this.ipagination.pageSize
       this.loadData()
     },
     dataHandling() {
-      // 动态新增每页条数
+      //动态新增每页条数
       this.ipagination.pageSize = this.initPageSize + 1
       let stockNum = 0
       this.dataSource.map((item, index) => {
         stockNum = Number(stockNum) + Number(item.stockNum)
       })
-      const obj = { stockNum, id: '合计' }
+      let obj = { stockNum, id: '合计' }
       this.dataSource.push(obj)
     },
     loadData(arg) {
@@ -480,23 +480,23 @@ export default {
         this.$message.error(this.$t('请设置url.list属性!'))
         return
       }
-      // 设置请求的条数为初始值
+      //设置请求的条数为初始值
       this.ipagination.pageSize = this.initPageSize
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          // update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-begin---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           this.dataHandling()
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
+          //update-end---author:FUAO    Date:20230318  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -508,10 +508,10 @@ export default {
       this.$refs.SXBusiStockSN.show(e)
     },
     printBusiStock() {
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
-          const datas = res.result.records || res.result
+          let datas = res.result.records || res.result
           console.log('盘点库存清单：' + datas)
           this.$refs.printModal.show(datas)
         }
@@ -522,7 +522,7 @@ export default {
     },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'goodsNo', text: '物料编码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
       // fieldList.push({ type: 'int', value: 'isXuni', text: '是否虚拟件', dictCode: '' })
@@ -549,7 +549,7 @@ export default {
       //   item.goodsCode = item.goodsId
       //   item.proData = item.createTime
       // })
-      const stackNolist = []
+      let stackNolist = []
       this.selectionRows.forEach((item) => {
         stackNolist.push(item.stackNo)
       })
@@ -558,13 +558,13 @@ export default {
       // for (let i = 0; i < this.selectionRows.length; i++) {
       //     rows.push(this.selectionRows[i].stackNo)
       // }
-      const data = {
+      let data = {
         list: this.selectionRows,
         param: {
           id: stackNolist.join(','),
           type: e,
-          pageType: 'KCBQ'
-        }
+          pageType: 'KCBQ',
+        },
       }
       this.$refs.ShippingMark.onShow(data)
       // this.$refs.BaseBinListMark.onShow(data)
@@ -589,8 +589,8 @@ export default {
       this.$refs.modalForm.disableSubmit = true
       this.$refs.modalForm.disableSubmit1 = true
       this.$refs.modalForm.status = 2
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped>

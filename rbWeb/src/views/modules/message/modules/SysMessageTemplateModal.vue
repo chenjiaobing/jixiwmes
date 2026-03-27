@@ -2,7 +2,7 @@
   <a-modal
     :title="title"
     :width="800"
-    :open="visible"
+    :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleOk"
     @cancel="handleCancel"
@@ -178,8 +178,8 @@ export default {
             httpurl += this.url.edit
             method = 'put'
           }
-          const formData = Object.assign(this.model, values)
-          // 时间格式化
+          let formData = Object.assign(this.model, values)
+          //时间格式化
 
           if (this.useEditor) {
             formData.templateContent = this.templateEditorContent
@@ -202,7 +202,7 @@ export default {
       })
     },
     validateTemplateCode(rule, value, callback) {
-      const params = {
+      var params = {
         tableName: 'sys_sms_template',
         fieldName: 'template_code',
         fieldVal: value,
@@ -220,7 +220,7 @@ export default {
       this.close()
     },
     handleChangeTemplateType(value) {
-      // 如果是邮件类型那么则改变模板内容是富文本编辑器
+      //如果是邮件类型那么则改变模板内容是富文本编辑器
       this.useEditor = value == 2 || value == 4
     }
   }

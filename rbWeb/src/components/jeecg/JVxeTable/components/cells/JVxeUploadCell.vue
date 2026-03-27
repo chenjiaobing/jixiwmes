@@ -55,7 +55,7 @@
       v-bind="cellProps"
       @change="handleChangeUpload"
     >
-      <a-button icon="upload">{{ originColumn.btnText || '点击上传' }}</a-button>
+      <a-button icon="upload">{{originColumn.btnText || '点击上传'}}</a-button>
     </a-upload>
   </div>
 </template>
@@ -71,14 +71,14 @@
     props: {},
     data() {
       return {
-        innerFile: null
+        innerFile: null,
       }
     },
     computed: {
       /** upload headers */
       uploadHeaders() {
-        const { originColumn: col } = this
-        const headers = {}
+        let {originColumn: col} = this
+        let headers = {}
         if (col.token === true) {
           headers['X-Access-Token'] = this.$ls.get(ACCESS_TOKEN)
         }
@@ -87,7 +87,7 @@
 
       hasFile() {
         return this.innerFile != null
-      }
+      },
 
     },
     watch: {
@@ -99,15 +99,15 @@
           } else {
             this.innerFile = null
           }
-        }
-      }
+        },
+      },
     },
     methods: {
 
       handleChangeUpload(info) {
-        const { row, originColumn: col } = this
-        const { file } = info
-        const value = {
+        let {row, originColumn: col} = this
+        let {file} = info
+        let value = {
           name: file.name,
           type: file.type,
           size: file.size,
@@ -115,13 +115,13 @@
           percent: file.percent
         }
         if (col.responseName && file.response) {
-          value.responseName = file.response[col.responseName]
+          value['responseName'] = file.response[col.responseName]
         }
         if (file.status === 'done') {
-          value.path = file.response[col.responseName]
+          value['path'] = file.response[col.responseName]
           this.handleChangeCommon(value)
         } else if (file.status === 'error') {
-          value.message = file.response.message || '未知错误'
+          value['message'] = file.response.message || '未知错误'
         }
         this.innerFile = value
       },
@@ -131,23 +131,23 @@
       // },
 
       handleClickDownloadFile(id) {
-        const { path } = this.value || {}
+        let {path} = this.value || {}
         if (path) {
-          const url = getFileAccessHttpUrl(path)
+          let url = getFileAccessHttpUrl(path)
           window.open(url)
         }
       },
 
       handleClickDeleteFile() {
         this.handleChangeCommon(null)
-      }
+      },
 
     },
     // 【组件增强】注释详见：JVxeCellMixins.js
     enhanced: {
-      switches: { visible: true },
+      switches: {visible: true},
       getValue: value => fileGetValue(value),
-      setValue: value => fileSetValue(value)
+      setValue: value => fileSetValue(value),
     }
   }
 
@@ -160,12 +160,12 @@
 
   function fileSetValue(value) {
     if (value) {
-      const first = value.split(',')[0]
-      const name = first.substring(first.lastIndexOf('/') + 1)
+      let first = value.split(',')[0]
+      let name = first.substring(first.lastIndexOf('/') + 1)
       return {
-        name,
+        name: name,
         path: value,
-        status: 'done'
+        status: 'done',
       }
     }
     return value

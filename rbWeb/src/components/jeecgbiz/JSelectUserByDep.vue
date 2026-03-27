@@ -6,15 +6,9 @@
       readOnly
       unselectable="on"
       @search="onSearchDepUser">
-      <a-button slot="enterButton" :disabled="disabled">{{ $t('选择用户') }}</a-button>
+      <a-button slot="enterButton" :disabled="disabled">{{$t('选择用户')}}</a-button>
     </a-input-search>
-    <j-select-user-by-dep-modal
-      ref="selectModal"
-      :modal-width="modalWidth"
-      :multi="multi"
-      @ok="selectOK"
-      :user-ids="value"
-      @initComp="initComp"/>
+    <j-select-user-by-dep-modal ref="selectModal" :modal-width="modalWidth" :multi="multi" @ok="selectOK" :user-ids="value" @initComp="initComp"/>
   </div>
 </template>
 
@@ -23,7 +17,7 @@
 
   export default {
     name: 'JSelectUserByDep',
-    components: { JSelectUserByDepModal },
+    components: {JSelectUserByDepModal},
     props: {
       modalWidth: {
         type: Number,
@@ -43,12 +37,12 @@
         type: Boolean,
         default: true,
         required: false
-      }
+      },
     },
     data() {
       return {
-        userIds: '',
-        userNames: ''
+        userIds: "",
+        userNames: ""
       }
     },
     mounted() {
@@ -71,20 +65,20 @@
         this.$refs.selectModal.showModal()
       },
       selectOK(rows, idstr) {
-        console.log('当前选中用户', rows)
-        console.log('当前选中用户ID', idstr)
+        console.log("当前选中用户", rows)
+        console.log("当前选中用户ID", idstr)
         if (!rows) {
           this.userNames = ''
           this.userIds = ''
         } else {
           let temp = ''
-          for (const item of rows) {
+          for (let item of rows) {
             temp += ',' + item.realname
           }
           this.userNames = temp.substring(1)
           this.userIds = idstr
         }
-        this.$emit('change', this.userIds)
+        this.$emit("change", this.userIds)
       }
     }
   }

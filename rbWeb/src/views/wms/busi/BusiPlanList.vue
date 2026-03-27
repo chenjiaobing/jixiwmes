@@ -26,7 +26,7 @@
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
-            <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
+          <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商代码')">
               <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
             </a-form-item>
@@ -36,21 +36,21 @@
               <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.suplyName"></a-input>
             </a-form-item>
           </a-col> -->
-            <a-col :xl="6" :lg="7" :md="8" :sm="24">
-              <a-form-item :label="$t('需求日期')">
-                <a-input :placeholder="$t('请输入需求日期')" v-model="queryParam.needDate"></a-input>
-              </a-form-item>
-            </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('需求日期')">
+              <a-input :placeholder="$t('请输入需求日期')" v-model="queryParam.needDate"></a-input>
+            </a-form-item>
+          </a-col>
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -65,11 +65,9 @@
     <!-- 操作按钮区域 -->
     <div class="table-operator">
 
-      <a-button
-        type="primary"
-        v-has="'admin:jhglExp'"
-        icon="download"
-        @click="handleExportXls('计划管理')">{{ $t('导出') }}</a-button>
+      <a-button type="primary"
+      v-has="'admin:jhglExp'"
+      icon="download" @click="handleExportXls('计划管理')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
         :showUploadList="false"
@@ -78,10 +76,8 @@
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" v-has="'admin:jhglImp'" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" v-has="'admin:jhglImp'" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
-      <a-button type="primary" icon="robot" @click="generateAutoPlan">{{ $t('自动生成计划') }}</a-button>
-      <a-button type="primary" icon="check-circle" @click="autoAuditPlans">{{ $t('批量自动审核') }}</a-button>
       <!-- 高级查询区域 -->
       <j-super-query
         :fieldList="superFieldList"
@@ -99,15 +95,14 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:jhglClear'">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:jhglClear'">{{$t('清空')}}</a>
       </div>
 
       <a-tabs @change="tabChange" defaultActiveKey="未上线">
         <a-tab-pane :tab="$t('未上线')+'('+statusTotal1.wsx+')'" key="未上线">
-          <e-table
-            headingCode="BusiPlanList"
+          <e-table headingCode="BusiPlanList"
             ref="table"
             size="middle"
             bordered
@@ -124,7 +119,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -134,7 +129,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -143,31 +138,30 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:jhglDwLoad'"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
-              <a @click="handleEdit1(record,'qrsx')" v-has="'admin:jhglEdit'">{{ $t('确认上线') }}</a>
+              <a @click="handleEdit1(record,'qrsx')" v-has="'admin:jhglEdit'">{{$t('确认上线')}}</a>
 
               <a-divider type="vertical" v-has="'admin:jhglEdit'"/>
               <!-- <a @click="handleEdit(record)" v-has="'admin:jhglEdit'">{{$t('编辑')}}</a>
 
               <a-divider type="vertical" v-has="'admin:jhglEdit'"/> -->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
               <a-divider type="vertical" v-has="'admin:jhglCp'"/>
               <a-popconfirm :title="$t('确定取消计划吗?')" @confirm="() => cancelPlan(record)">
-                <a v-has="'admin:jhglCp'">{{ $t('取消计划') }}</a>
+                <a v-has="'admin:jhglCp'">{{$t('取消计划')}}</a>
               </a-popconfirm>
 
               <a-divider type="vertical" v-has="'admin:jhglPrint'"/>
-              <a v-has="'admin:jhglPrint'" @click="handlePrint(record)">{{ $t('打印导入') }}</a>
+              <a v-has="'admin:jhglPrint'" @click="handlePrint(record)">{{$t('打印导入')}}</a>
             </span>
           </e-table>
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已上线')+'('+statusTotal1.ysx+')'" key="已上线">
-          <e-table
-            headingCode="BusiPlanList"
+          <e-table headingCode="BusiPlanList"
             ref="table"
             size="middle"
             bordered
@@ -184,7 +178,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -194,7 +188,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -202,19 +196,20 @@
                 icon="download"
                 size="small"
                 @click="downloadFile(text)"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
-            <span slot="action" slot-scope="text, record">
-              <a @click="handleEdit1(record,'tzsxsj')">{{ $t('调整上线时间') }}</a>
 
-              <a-divider type="vertical" />
+        <span slot="action" slot-scope="text, record">
+          <a @click="handleEdit1(record,'tzsxsj')">{{$t('调整上线时间')}}</a>
 
-              <a-popconfirm :title="$t('确认下线吗?')" @confirm="() => handleEdit2(record)">
-                <a>{{ $t('确认下线') }}</a>
+          <a-divider type="vertical" />
+
+            <a-popconfirm :title="$t('确认下线吗?')" @confirm="() => handleEdit2(record)">
+             <a>{{$t('确认下线')}}</a>
               </a-popconfirm>
-              <a-divider type="vertical" />
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a-divider type="vertical" />
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
             <!-- <a-divider type="vertical" />
           <a @click="cancelPlan(record)">取消计划</a> -->
             <!-- <a-divider type="vertical" /> -->
@@ -223,8 +218,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成')+'('+statusTotal1.ywc+')'" key="已完成">
-          <e-table
-            headingCode="BusiPlanList"
+          <e-table headingCode="BusiPlanList"
             ref="table"
             size="middle"
             bordered
@@ -241,7 +235,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -251,7 +245,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -259,14 +253,14 @@
                 icon="download"
                 size="small"
                 @click="downloadFile(text)"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
-              <a @click="handleEdit1(record,'zcsx')">{{ $t('再次上线') }}</a>
+              <a @click="handleEdit1(record,'zcsx')">{{$t('再次上线')}}</a>
 
               <a-divider type="vertical" />
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
               <!-- <a-divider type="vertical" /> -->
               <!-- <a @click="cancelPlan(record)">取消计划</a> -->
               <!-- <a-divider type="vertical" /> -->
@@ -277,8 +271,7 @@
           </e-table>
         </a-tab-pane>
         <a-tab-pane :tab="$t('已取消')+'('+statusTotal1.yqx+')'" key="已取消">
-          <e-table
-            headingCode="BusiPlanList"
+          <e-table headingCode="BusiPlanList"
             ref="table"
             size="middle"
             bordered
@@ -295,7 +288,7 @@
               <div v-html="text"></div>
             </template>
             <template slot="imgSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
               <img
                 v-else
                 :src="getImgView(text)"
@@ -305,7 +298,7 @@
               />
             </template>
             <template slot="fileSlot" slot-scope="text">
-              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
               <a-button
                 v-else
                 :ghost="true"
@@ -313,14 +306,14 @@
                 icon="download"
                 size="small"
                 @click="downloadFile(text)"
-              >{{ $t('下载') }}</a-button>
+              >{{$t('下载')}}</a-button>
             </template>
 
             <span slot="action" slot-scope="text, record">
               <!-- <a @click="handleEdit(record)">{{$t('编辑')}}</a> -->
 
               <!-- <a-divider type="vertical" /> -->
-              <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+              <a @click="handleDetail(record)">{{$t('详情')}}</a>
               <!-- <a-divider type="vertical" /> -->
               <!-- <a @click="cancelPlan(record)">取消计划</a> -->
               <!-- <a-divider type="vertical" /> -->
@@ -336,7 +329,7 @@
     <busi-plan-modal ref="modalForm" @ok="modalFormOk"></busi-plan-modal>
     <busi-mes-join-epc-modal-list ref="modalList" @ok="modalFormOk"></busi-mes-join-epc-modal-list>
     <a-modal
-      :open="visible1"
+      :visible="visible1"
       :title="$t('取消计划')"
       :ok-text="$t('确认')"
       :cancel-text="$t('取消')"
@@ -384,9 +377,9 @@ export default {
         sm: { span: 16 }
       },
       /* 排序参数 */
-      isorter: {
+      isorter:{
         column: 'mesNo',
-        order: 'asc'
+        order: 'asc',
       },
       description: '计划管理管理页面',
       visible1: false,
@@ -476,8 +469,8 @@ export default {
           dataIndex: 'planTime'
         },
         {
-          title: this.$t('需求日期'),
-          align: 'center',
+          title:this.$t('需求日期'),
+          align:"center",
           dataIndex: 'needDate'
         },
         // {
@@ -510,23 +503,6 @@ export default {
           title: this.$t('状态'),
           align: 'center',
           dataIndex: 'status'
-        },
-        {
-          title: '生成方式',
-          align: 'center',
-          dataIndex: 'autoGenerated',
-          customRender: (text) => text ? '自动生成' : '人工创建'
-        },
-        {
-          title: '审核状态',
-          align: 'center',
-          dataIndex: 'auditStatus',
-          customRender: (text) => {
-            if (text === 'AUTO_AUDITED') return '自动审核'
-            if (text === 'MANUAL_AUDITED') return '人工审核'
-            if (text === 'PENDING') return '待审核'
-            return '未审核'
-          }
         },
         // {
         //   title:'关联计划编号',
@@ -564,13 +540,13 @@ export default {
           dataIndex: 'beforePlanDate'
         },
         {
-            title: this.$t('创建人'),
-            align: 'center',
+            title:this.$t('创建人'),
+            align:"center",
             dataIndex: 'createBy_dictText'
           },
           {
-            title: this.$t('创建日期'),
-            align: 'center',
+            title:this.$t('创建日期'),
+            align:"center",
             dataIndex: 'createTime'
           },
         // {
@@ -587,9 +563,9 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'right',
+          fixed:'right',
           scopedSlots: { customRender: 'action' }
-        }
+        },
       ],
       url: {
         list: '/busi/busiPlan/list',
@@ -604,7 +580,7 @@ export default {
       dictOptions: {},
       superFieldList: [],
       planId: '',
-      statusTotal1: {}
+      statusTotal1:{}
     }
   },
   created() {
@@ -617,11 +593,11 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
-    statusTotal() {
+    statusTotal(){
       getAction(this.url.getStatusTotal).then(res => {
         if (res.success) {
           this.statusTotal1 = res.result
@@ -632,18 +608,18 @@ export default {
       this.imStatus = active
       this.loadData()
     },
-    handleEdit1: function (record, type) {
+    handleEdit1: function (record,type) {
       let title1
-      if (type == 'qrsx') {
+      if(type == 'qrsx'){
         title1 = this.$t('确认上线')
-      } else if (type == 'zcsx') {
+      }else if(type == 'zcsx'){
         title1 = this.$t('再次上线')
-      } else if (type == 'tzsxsj') {
+      }else if(type == 'tzsxsj'){
         title1 = this.$t('调整上线时间')
       }
-      this.$refs.modalForm.edit(record)
-      this.$refs.modalForm.title = this.$t(title1)
-      this.$refs.modalForm.disableSubmit = false
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title = this.$t(title1);
+      this.$refs.modalForm.disableSubmit = false;
     },
     handleEdit2: function (item) {
       getAction(this.url.confirmPlan, {
@@ -657,10 +633,10 @@ export default {
         }
       })
     },
-    handlePrint: function (record, type) {
-      this.$refs.modalList.list(record)
-      this.$refs.modalList.title = this.$t('打印导入')
-      this.$refs.modalList.disableSubmit = false
+    handlePrint: function (record,type) {
+      this.$refs.modalList.list(record);
+      this.$refs.modalList.title = this.$t('打印导入');
+      this.$refs.modalList.disableSubmit = false;
     },
     loadData(arg) {
       this.statusTotal()
@@ -668,16 +644,16 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (this.imStatus == '未上线') {
             this.total1 = res.result.total
@@ -691,7 +667,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -738,69 +714,9 @@ export default {
       this.cancelNum = ''
       this.planId = ''
     },
-    // ==================== 新增自动化功能方法 ====================
-    /**
-     * 自动生成计划
-     */
-    generateAutoPlan() {
-      const { Modal, message } = require('ant-design-vue')
-      const { wmsAnalysisApi } = require('@/api/wmsAnalysis')
-      
-      Modal.confirm({
-        title: this.$t('确认自动生成计划'),
-        content: '系统将基于需求预测数据自动生成采购计划，是否继续？',
-        onOk: async () => {
-          try {
-            const res = await wmsAnalysisApi.demandForecast.execute()
-            if (res.success && res.result && res.result.length > 0) {
-              message.success(this.$t('已生成') + res.result.length + this.$t('条计划草稿，请审核'))
-              this.loadData()
-            } else {
-              message.info(this.$t('暂无预测数据，无法生成计划'))
-            }
-          } catch (error) {
-            console.error('生成计划错误:', error)
-            message.error(this.$t('生成计划失败，请稍后重试'))
-          }
-        }
-      })
-    },
-    /**
-     * 批量自动审核计划
-     */
-    autoAuditPlans() {
-      const { Modal, message } = require('ant-design-vue')
-      const { getAction } = require('@/api/manage')
-      
-      // 获取自动审核阈值配置 (从 BaseYukuConfList)
-      getAction('/base/baseYukuConf/list', { ruleType: 'AUTO_AUDIT' }).then(res => {
-        if (res.success && res.result && res.result.records && res.result.records.length > 0) {
-          const config = res.result.records[0]
-          const threshold = config.autoAuditAmountLimit || 10000
-          
-          Modal.confirm({
-            title: this.$t('确认批量自动审核'),
-            content: `将对金额≤${threshold}元的计划执行自动审核，是否继续？`,
-            onOk: async () => {
-              try {
-                // TODO: 调用后端 API 执行批量审核
-                // await postAction('/busi/busiPlan/autoAudit', { threshold })
-                message.success(this.$t('批量审核完成'))
-                this.loadData()
-              } catch (error) {
-                console.error('审核错误:', error)
-                message.error(this.$t('审核失败，请稍后重试'))
-              }
-            }
-          })
-        } else {
-          message.warning(this.$t('未找到自动审核规则配置，请先配置'))
-        }
-      })
-    },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'mesNo', text: 'MES计划编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })

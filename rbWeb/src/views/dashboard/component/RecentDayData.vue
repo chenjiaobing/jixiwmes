@@ -7,41 +7,41 @@
 <script>
 import { getAction } from '@api/manage'
 export default {
-  name: 'RecentDayData',
-  props: {
-    centerCode: {
-      type: String,
-      default: ''
+  name: "RecentDayData",
+  props:{
+    centerCode:{
+      type:String,
+      default:''
     }
   },
-  watch: {
-    centerCode: {
+  watch:{
+    centerCode:{
       // immediate:true,
-      handler(newVal) {
+      handler(newVal){
         this.getList()
       }
-    }
+    },
   },
   data() {
     return {
       myChart: null,
-      id: '1442700444582813698',
-      reportData: [],
-      xAxisData: [],
-      serierData: [],
-      color: ['#1F7EC2', '#16A3AD', '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc']
+      id:'1442700444582813698',
+      reportData:[],
+      xAxisData:[],
+      serierData:[],
+      color: ['#1F7EC2', '#16A3AD', '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc'],
     }
   },
   methods: {
-    getList() {
-      getAction('/onl_cgreport_head/onlCgreportHead/queryListByParam', { id: this.id, par: this.centerCode }).then(res => {
-        if (res.success) {
-          res.result.forEach(item => {
+    getList(){
+      getAction('/onl_cgreport_head/onlCgreportHead/queryListByParam',{id:this.id,par:this.centerCode}).then(res=>{
+        if (res.success){
+          res.result.forEach(item=>{
             this.xAxisData.push(item.days)
             this.serierData.push(item.num)
           })
           this.initEchart()
-        } else {
+        }else{
           this.$message.error(this.title + ':' + res.message)
         }
       })
@@ -51,8 +51,8 @@ export default {
       this.setOption()
     },
     setOption() {
-      const that = this
-      const option = {
+      let that = this
+      let option = {
         color: this.color,
         tooltip: {
           trigger: 'axis',
@@ -74,23 +74,23 @@ export default {
             show: false
           },
           axisLabel: {
-            color: '#666666'
+            color: '#666666',
           },
           axisLine: {
             lineStyle: {
               color: '#BABBBD',
               opacity: 0.5
             }
-          }
+          },
         },
         yAxis: {
           type: 'value',
-          name: '数量',
+          name:'数量',
           axisTick: {
             show: false
           },
           axisLine: {
-            show: true,
+            show:true,
             lineStyle: {
               color: '#BABBBD',
               opacity: 0.5
@@ -104,7 +104,7 @@ export default {
             }
           },
           splitLine: {
-            show: false,
+            show:false,
             lineStyle: {
               color: '#57617B'
             }
@@ -112,7 +112,7 @@ export default {
         },
         series: [
           {
-            name: '成品数量',
+            name:'成品数量',
             data: that.serierData,
             type: 'bar',
             barWidth: 14, // 柱子宽度
@@ -125,12 +125,12 @@ export default {
             itemStyle: {
               borderRadius: [5, 5, 0, 0],
               color: '#3DA8FF'
-            }
+            },
           }
         ]
       }
-      this.myChart.setOption(option)
-    }
+      this.myChart.setOption(option);
+    },
   }
 }
 </script>

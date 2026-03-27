@@ -51,7 +51,7 @@ public class SysGatewayRouteController extends BaseController<SysGatewayRoute, I
 			}
 			array.add(obj);
 		}
-		return Result.ok(array);
+		return Result.ok(String.valueOf(array));
 	}
 
 	@GetMapping(value = "/clearRedis")

@@ -1,7 +1,7 @@
 <template>
   <a-modal
     :width="modalWidth"
-    :open="visible"
+    :visible="visible"
     :footer="null"
     @cancel="handleCancel"
     :cancelText="$t('关闭')"
@@ -22,11 +22,11 @@
       >
         <span slot="dataVersionTitle1">
           <a-icon type="smile-o" />
-          版本:{{ dataVersion1Num }}
+          版本:{{dataVersion1Num}}
         </span>
         <span slot="dataVersionTitle2">
           <a-icon type="smile-o" />
-          版本:{{ dataVersion2Num }}
+          版本:{{dataVersion2Num}}
         </span>
         <template slot="avatarslot" slot-scope="text, record">
           <div class="anty-img-wrap">
@@ -53,10 +53,10 @@ export default {
       model: {},
       confirmLoading: false,
       headers: {},
-      // 版本号
+      //版本号
       dataVersion1Num: '',
       dataVersion2Num: '',
-      // 表头
+      //表头
       columns: [
         {
           title: '字段名',
@@ -84,7 +84,7 @@ export default {
           slots: { title: 'dataVersionTitle2' }
         }
       ],
-      // 数据集
+      //数据集
       dataSource: [],
       loading: false,
       url: {
@@ -96,15 +96,15 @@ export default {
   methods: {
     loadData(dataId1, dataId2) {
       this.dataSource = []
-      const that = this
-      getAction(that.url.queryCompareUrl, { dataId1, dataId2 }).then(res => {
+      let that = this
+      getAction(that.url.queryCompareUrl, { dataId1: dataId1, dataId2: dataId2 }).then(res => {
         if (res.success) {
           that.dataVersion1Num = res.result[0].dataVersion
           that.dataVersion2Num = res.result[1].dataVersion
-          const json1 = JSON.parse(res.result[0].dataContent)
-          const json2 = JSON.parse(res.result[1].dataContent)
-          for (const item1 in json1) {
-            for (const item2 in json2) {
+          let json1 = JSON.parse(res.result[0].dataContent)
+          let json2 = JSON.parse(res.result[1].dataContent)
+          for (var item1 in json1) {
+            for (var item2 in json2) {
               if (item1 == item2) {
                 this.dataSource.push({
                   code: item1,
@@ -134,7 +134,7 @@ export default {
       this.disableSubmit = false
     },
     setdataCss(record) {
-      const className = 'trcolor'
+      let className = 'trcolor'
       const dataVersion1 = record.dataVersion1
       const dataVersion2 = record.dataVersion2
       if (dataVersion1 != dataVersion2) {

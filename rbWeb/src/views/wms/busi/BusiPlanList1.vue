@@ -24,13 +24,13 @@
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'"/>
@@ -53,54 +53,53 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:jhglClear'">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:jhglClear'">{{$t('清空')}}</a>
       </div>
-      <e-table
-        headingCode="BusiPlanList"
-        ref="table"
-        size="middle"
-        bordered
-        rowKey="id"
-        class="j-table-force-nowrap"
-        :loading="loading"
-        :columns="columns"
-        :dataSource="dataSource"
-        :pagination="ipagination"
-        :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
-        @change="handleTableChange"
-      >
-        <template slot="htmlSlot" slot-scope="text">
-          <div v-html="text"></div>
-        </template>
-        <template slot="imgSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
-          <img
-            v-else
-            :src="getImgView(text)"
-            height="25px"
-            alt
-            style="max-width:80px;font-size: 12px;font-style: italic;"
-          />
-        </template>
-        <template slot="fileSlot" slot-scope="text">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-          <a-button
-            v-else
-            :ghost="true"
-            type="primary"
-            icon="download"
-            size="small"
-            @click="downloadFile(text)"
-            v-has="'admin:jhglDwLoad'"
-          >{{ $t('下载') }}</a-button>
-        </template>
+      <e-table headingCode="BusiPlanList"
+            ref="table"
+            size="middle"
+            bordered
+            rowKey="id"
+            class="j-table-force-nowrap"
+            :loading="loading"
+            :columns="columns"
+            :dataSource="dataSource"
+            :pagination="ipagination"
+            :rowSelection="{selectedRowKeys, onChange: onSelectChange}"
+            @change="handleTableChange"
+          >
+            <template slot="htmlSlot" slot-scope="text">
+              <div v-html="text"></div>
+            </template>
+            <template slot="imgSlot" slot-scope="text">
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
+              <img
+                v-else
+                :src="getImgView(text)"
+                height="25px"
+                alt
+                style="max-width:80px;font-size: 12px;font-style: italic;"
+              />
+            </template>
+            <template slot="fileSlot" slot-scope="text">
+              <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
+              <a-button
+                v-else
+                :ghost="true"
+                type="primary"
+                icon="download"
+                size="small"
+                @click="downloadFile(text)"
+                v-has="'admin:jhglDwLoad'"
+              >{{$t('下载')}}</a-button>
+            </template>
 
-        <span slot="action" slot-scope="text, record">
-          <!-- <a @click="handleEdit1(record,'qrsx')" v-has="'admin:jhglEdit'">{{$t('确认上线')}}</a> -->
-        </span>
-      </e-table>
+            <span slot="action" slot-scope="text, record">
+              <!-- <a @click="handleEdit1(record,'qrsx')" v-has="'admin:jhglEdit'">{{$t('确认上线')}}</a> -->
+            </span>
+          </e-table>
     </div>
   </a-card>
 </template>
@@ -134,9 +133,9 @@ export default {
         sm: { span: 16 }
       },
       /* 排序参数 */
-      isorter: {
+      isorter:{
         column: 'mesNo',
-        order: 'asc'
+        order: 'asc',
       },
       description: '计划管理管理页面',
       visible1: false,
@@ -201,8 +200,8 @@ export default {
           dataIndex: 'nsywwc'
         },
         {
-          title: this.$t('内饰二已分拣数量'),
-          align: 'center',
+          title:this.$t('内饰二已分拣数量'),
+          align:"center",
           dataIndex: 'nseywc'
         },
         {
@@ -216,32 +215,32 @@ export default {
           dataIndex: 'zzsxs'
         },
         {
-            title: this.$t('总装未上线数'),
-            align: 'center',
+            title:this.$t('总装未上线数'),
+            align:"center",
             dataIndex: 'zzwsxs'
           },
         {
-            title: this.$t('内饰一分拣中'),
-            align: 'center',
+            title:this.$t('内饰一分拣中'),
+            align:"center",
             dataIndex: 'nsyfjz'
           },
         {
-            title: this.$t('内饰二分拣中'),
-            align: 'center',
+            title:this.$t('内饰二分拣中'),
+            align:"center",
             dataIndex: 'nsefjz'
-          }
+          },
       ],
       url: {
         list: '/busi/busiPlan/listspsPlan',
         delete: '/busi/busiPlan/delete',
         deleteBatch: '/busi/busiPlan/deleteBatch',
         exportXlsUrl: '/busi/busiPlan/exportXls',
-        importExcelUrl: 'busi/busiPlan/importExcel'
+        importExcelUrl: 'busi/busiPlan/importExcel',
       },
       dictOptions: {},
       superFieldList: [],
       planId: '',
-      isAddPoint: false
+      isAddPoint:false
     }
   },
   created() {
@@ -254,7 +253,7 @@ export default {
   },
   computed: {
     importExcelUrl: function() {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
     }
   },
   methods: {
@@ -263,21 +262,21 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       this.loading = true
       getAction(this.url.list, params).then(res => {
         if (res.success) {
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = res.result.records || res.result
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -287,7 +286,7 @@ export default {
     },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'mesNo', text: 'MES计划编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })

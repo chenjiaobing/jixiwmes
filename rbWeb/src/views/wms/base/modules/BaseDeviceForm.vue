@@ -5,12 +5,12 @@
         <a-row>
           <a-col :span="12">
             <a-form-model-item :label="$t('设备编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="macNo">
-              <a-input v-model="model.macNo" :placeholder="$t('请输入设备编号')" ></a-input>
+              <a-input v-model="model.macNo" :placeholder="$t('请输入设备编号')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('设备名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="macName">
-              <a-input v-model="model.macName" :placeholder="$t('请输入设备名称')" ></a-input>
+              <a-input v-model="model.macName" :placeholder="$t('请输入设备名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -21,7 +21,7 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('设备描述')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="macDesc">
-              <a-input v-model="model.macDesc" :placeholder="$t('请输入设备描述')" ></a-input>
+              <a-input v-model="model.macDesc" :placeholder="$t('请输入设备描述')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -32,10 +32,10 @@
                 v-model="model.macUse"
                 dictCode="mac_use"
                 :placeholder="$t('请选择设备用途')">
-              </j-multi-select-tag>
+             </j-multi-select-tag>
             </a-form-model-item>
           </a-col>
-          <a-col :span="12">
+           <a-col :span="12">
             <a-form-model-item :label="$t('设备价值')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="devicePrice">
               <a-input-number style="width: 100%" v-model="model.devicePrice" :placeholder="$t('请输入设备价值')" />
             </a-form-model-item>
@@ -63,7 +63,7 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('录入时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="inTime">
-              <j-date :placeholder="$t('请选择录入时间')" v-model="model.inTime" style="width: 100%" />
+              <j-date :placeholder="$t('请选择录入时间')" v-model="model.inTime"  style="width: 100%" />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -74,7 +74,7 @@
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('购买时间')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="buyDate">
-              <j-date :placeholder="$t('请选择购买时间')" v-model="model.buyDate" style="width: 100%" />
+              <j-date :placeholder="$t('请选择购买时间')" v-model="model.buyDate"  style="width: 100%" />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -119,14 +119,14 @@
           </a-col>
 
           <a-col :span="12">
-            <a-form-model-item :label="$t('备注')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="remark">
-              <a-input v-model="model.remark" :placeholder="$t('请输入备注')" ></a-input>
-            </a-form-model-item>
+          <a-form-model-item :label="$t('备注')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="remark">
+          <a-input v-model="model.remark" :placeholder="$t('请输入备注')"  ></a-input>
+          </a-form-model-item>
           </a-col>
           <a-col :span="12">
             <a-form-model-item :label="$t('附件')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="macFileId">
               <!-- <a-input v-model="model.macFileId" :placeholder="$t('请输入附件')"  ></a-input> -->
-              <j-upload v-model="model.macFileId"></j-upload>
+             <j-upload v-model="model.macFileId"></j-upload>
             </a-form-model-item>
           </a-col>
 
@@ -146,7 +146,7 @@
     components: {
     },
     props: {
-      // 表单禁用
+      //表单禁用
       disabled: {
         type: Boolean,
         default: false,
@@ -155,92 +155,92 @@
     },
     data () {
       return {
-        model: {
+        model:{
          },
         labelCol: {
           xs: { span: 24 },
-          sm: { span: 6 }
+          sm: { span: 6 },
         },
         wrapperCol: {
           xs: { span: 24 },
-          sm: { span: 16 }
+          sm: { span: 16 },
         },
         confirmLoading: false,
         validatorRules: {
            macNo: [
-              { required: true, message: '请输入设备编号!' },
-             { validator: (rule, value, callback) => validateDuplicateValue('base_device', 'mac_No', value, this.model.id, callback) }
+              { required: true, message: '请输入设备编号!'},
+             { validator: (rule, value, callback) => validateDuplicateValue('base_device', 'mac_No', value, this.model.id, callback)},
 
            ],
            macName: [
-              { required: true, message: '请输入设备名称!' }
+              { required: true, message: '请输入设备名称!'},
            ],
            macType: [
-              { required: true, message: '请输入设备类型!' }
+              { required: true, message: '请输入设备类型!'},
            ],
            macDesc: [
-              { required: true, message: '请输入设备描述!' }
+              { required: true, message: '请输入设备描述!'},
            ],
            macUse: [
-              { required: true, message: '请输入设备用途!' }
+              { required: true, message: '请输入设备用途!'},
            ],
            devicePrice: [
-              { required: true, message: '请输入设备价值!' }
+              { required: true, message: '请输入设备价值!'},
            ],
            isActive: [
-              { required: true, message: '请选择是否有效!' }
+              { required: true, message: '请选择是否有效!'},
            ],
            macCharge: [
-              { required: true, message: '请输入责任人!' }
+              { required: true, message: '请输入责任人!'},
            ],
            inTime: [
-              { required: true, message: '请选择录入时间!' }
+              { required: true, message: '请选择录入时间!'},
            ],
            belongOrg: [
-              { required: true, message: '请输入归属单位!' }
+              { required: true, message: '请输入归属单位!'},
            ],
            useDesc: [
-              { required: true, message: '请输入使用说明!' }
+              { required: true, message: '请输入使用说明!'},
            ],
            buyDate: [
-              { required: true, message: '请选择购买时间!' }
+              { required: true, message: '请选择购买时间!'},
            ],
            cycle: [
-              { required: true, message: '请输入生命周期(月)!' }
+              { required: true, message: '请输入生命周期(月)!'},
            ],
            macFileId: [
-              { required: true, message: '请上传附件!' }
+              { required: true, message: '请上传附件!'},
            ],
            storeType: [
-            { required: true, message: '请选择存储类型!' }
+            { required: true, message: '请选择存储类型!'},
            ],
            storageArea: [
-            { required: true, message: '请输入存放区域!' }
-           ]
+            { required: true, message: '请输入存放区域!'},
+           ],
         },
 
-        param1: {
+        param1:{
           stor_type_no: " and goods_stor_type_no = ''  "
         },
 
         url: {
-          add: '/base/baseDevice/add',
-          edit: '/base/baseDevice/edit',
-          queryById: '/base/baseDevice/queryById'
+          add: "/base/baseDevice/add",
+          edit: "/base/baseDevice/edit",
+          queryById: "/base/baseDevice/queryById"
         }
       }
     },
     computed: {
-      formDisabled() {
+      formDisabled(){
         return this.disabled
       },
       minioUploadAction() {
-        return window._CONFIG.domianURL + this.url.minioUpload
-      }
+        return window._CONFIG['domianURL'] + this.url.minioUpload;
+      },
     },
     created () {
-       // 备份model原始值
-      this.modelDefault = JSON.parse(JSON.stringify(this.model))
+       //备份model原始值
+      this.modelDefault = JSON.parse(JSON.stringify(this.model));
     },
     methods: {
       /** 调用完edit()方法之后会自动调用此方法 */
@@ -252,56 +252,57 @@
         })
         // 加载子表数据
         if (this.model.id) {
-          const params = { id: this.model.containerType }
+          let params = { id: this.model.containerType }
           this.requestSubTableData(this.url.baseContainerType.list, params, this.baseContainerTypeTable)
         }
       },
       add () {
-        this.edit(this.modelDefault)
+        this.edit(this.modelDefault);
       },
       edit (record) {
-        this.model = Object.assign({}, record)
-        this.visible = true
+        this.model = Object.assign({}, record);
+        this.visible = true;
       },
       submitForm () {
-        const that = this
+        const that = this;
         // 触发表单验证
         this.$refs.form.validate(valid => {
           if (valid) {
-            that.confirmLoading = true
-            let httpurl = ''
-            let method = ''
-            if (!this.model.id) {
-              httpurl += this.url.add
-              method = 'post'
-            } else {
-              httpurl += this.url.edit
-               method = 'put'
+            that.confirmLoading = true;
+            let httpurl = '';
+            let method = '';
+            if(!this.model.id){
+              httpurl+=this.url.add;
+              method = 'post';
+            }else{
+              httpurl+=this.url.edit;
+               method = 'put';
             }
-            httpAction(httpurl, this.model, method).then((res) => {
-              if (res.success) {
-                that.$message.success(res.message)
-                that.$emit('ok')
-              } else {
-                that.$message.warning(res.message)
+            httpAction(httpurl,this.model,method).then((res)=>{
+              if(res.success){
+                that.$message.success(res.message);
+                that.$emit('ok');
+              }else{
+                that.$message.warning(res.message);
               }
             }).finally(() => {
-              that.confirmLoading = false
+              that.confirmLoading = false;
             })
           }
+
         })
       },
        beforeUpload(file) {
-        const fileType = file.type
+        var fileType = file.type;
         if (fileType === 'image') {
           if (fileType.indexOf('image') < 0) {
-            this.$message.warning('请上传图片')
-            return false
+            this.$message.warning('请上传图片');
+            return false;
           }
         } else if (fileType === 'file') {
           if (fileType.indexOf('image') >= 0) {
-            this.$message.warning('请上传文件')
-            return false
+            this.$message.warning('请上传文件');
+            return false;
           }
         }
         return true
@@ -310,28 +311,28 @@
         if (info.file.status === 'done') {
           if (info.file.response.success) {
             this.loadData()
-            this.$message.success(`${info.file.name} 上传成功!`)
+            this.$message.success(`${info.file.name} 上传成功!`);
           } else {
-            this.$message.error(`${info.file.response.message}`)
+            this.$message.error(`${info.file.response.message}`);
           }
         } else if (info.file.status === 'error') {
-          this.$message.error(`${info.file.response.message}`)
+          this.$message.error(`${info.file.response.message}`);
         }
       },
-      goodsNoChange(storeType) {
+      goodsNoChange(storeType){
         this.param1 = {
-          stor_type_no: " and goods_stor_type_no = '" + storeType + "' "
+          stor_type_no : " and goods_stor_type_no = '" + storeType + "' "
         }
       },
-      popupCallback(value, row) {
+      popupCallback(value,row){
         console.log('请选择责任人')
-         this.model = Object.assign(this.model, row)
+         this.model = Object.assign(this.model, row);
 
-        if (row.storeType) {
+        if(row.storeType){
           this.goodsNoChange(row.storeType)
         }
-        this.model = Object.assign(this.model, row)
-      }
+        this.model = Object.assign(this.model, row);
+      },
     }
   }
 </script>

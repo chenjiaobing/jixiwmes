@@ -34,13 +34,13 @@
           </template>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
-              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchQuery" icon="search">{{$t('查询')}}</a-button>
               <a-button
                 type="primary"
                 @click="searchReset"
                 icon="reload"
                 style="margin-left: 8px"
-              >{{ $t('重置') }}</a-button>
+              >{{$t('重置')}}</a-button>
               <a @click="handleToggleSearch" style="margin-left: 8px">
                 {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
                 <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
@@ -54,34 +54,32 @@
 
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
-      <a-button type="primary" icon="download" @click="handleExportXls('车辆管理')">{{ $t('导出') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
+      <a-button type="primary" icon="download" @click="handleExportXls('车辆管理')">{{$t('导出')}}</a-button>
       <a-upload
         name="file"
-        :show-upload-list="false"
+        :showUploadList="false"
         :multiple="false"
         :headers="tokenHeader"
         :action="importExcelUrl"
         @change="handleImportExcel"
       >
-        <a-button type="primary" icon="import">{{ $t('导入') }}</a-button>
+        <a-button type="primary" icon="import">{{$t('导入')}}</a-button>
       </a-upload>
       <!-- 高级查询区域 -->
       <j-super-query
-        :field-list="superFieldList"
-        ref="superQueryModalRef"
-        @handle-super-query="handleSuperQuery"
+        :fieldList="superFieldList"
+        ref="superQueryModal"
+        @handleSuperQuery="handleSuperQuery"
       ></j-super-query>
       <a-dropdown v-if="selectedRowKeys.length > 0">
-        <template #overlay>
-          <a-menu>
-            <a-menu-item key="1" @click="batchDel">
-              <a-icon type="delete" />{{ $t('删除') }}
-            </a-menu-item>
-          </a-menu>
-        </template>
+        <a-menu slot="overlay">
+          <a-menu-item key="1" @click="batchDel">
+            <a-icon type="delete" />{{$t('删除')}}
+          </a-menu-item>
+        </a-menu>
         <a-button style="margin-left: 8px">
-          {{ $t('批量操作') }}
+          {{$t('批量操作')}}
           <a-icon type="down" />
         </a-button>
       </a-dropdown>
@@ -90,30 +88,30 @@
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
-        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
-        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
-        <a style="margin-left: 24px" @click="onClearSelected">{{ $t('清空') }}</a>
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{$t('已选择')}}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{$t('项')}}
+        <a style="margin-left: 24px" @click="onClearSelected">{{$t('清空')}}</a>
       </div>
 
       <a-table
-        ref="tableRef"
+        ref="table"
         size="middle"
         :scroll="{x:true}"
         bordered
-        row-key="id"
+        rowKey="id"
         :columns="columns"
-        :data-source="dataSource"
+        :dataSource="dataSource"
         :pagination="ipagination"
         :loading="loading"
-        :row-selection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
+        :rowSelection="{selectedRowKeys: selectedRowKeys, onChange: onSelectChange}"
         class="j-table-force-nowrap"
         @change="handleTableChange"
       >
-        <template #html-slot="{ text }">
+        <template slot="htmlSlot" slot-scope="text">
           <div v-html="text"></div>
         </template>
-        <template #img-slot="{ text }">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+        <template slot="imgSlot" slot-scope="text">
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无图片')}}</span>
           <img
             v-else
             :src="getImgView(text)"
@@ -122,231 +120,212 @@
             style="max-width:80px;font-size: 12px;font-style: italic;"
           />
         </template>
-        <template #file-slot="{ text }">
-          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无文件') }}</span>
-          <a v-else @click="downloadFile(text) ">{{ $t('下载') }}</a>
+        <template slot="fileSlot" slot-scope="text">
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{$t('无文件')}}</span>
+          <a v-else  @click="downloadFile(text)" >{{$t('下载')}}</a>
         </template>
 
-        <template #action="{ text, record }">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+        <span slot="action" slot-scope="text, record">
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <!-- <a-dropdown>
             <a class="ant-dropdown-link">更多 <a-icon type="down" /></a>
-            <template #overlay>
-              <a-menu>
-                <a-menu-item>
-                  <a @click="handleDetail(record)">{{$t('详情')}}</a>
-                </a-menu-item>
-                <a-menu-item>
-                  <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                    <a>{{$t('删除')}}</a>
-                  </a-popconfirm>
-                </a-menu-item>
-              </a-menu>
-            </template>
+            <a-menu slot="overlay">
+              <a-menu-item>
+                <a @click="handleDetail(record)">{{$t('详情')}}</a>
+              </a-menu-item>
+              <a-menu-item>
+                <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
+                  <a>{{$t('删除')}}</a>
+                </a-popconfirm>
+              </a-menu-item>
+            </a-menu>
           </a-dropdown>-->
-          <a @click="handleDetail(record)">{{ $t('详情') }}</a>
+          <a @click="handleDetail(record)">{{$t('详情')}}</a>
           <a-divider type="vertical" />
           <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-            <a>{{ $t('删除') }}</a>
+            <a>{{$t('删除')}}</a>
           </a-popconfirm>
-        </template>
+        </span>
       </a-table>
     </div>
 
-    <oms-car-modal ref="modalFormRef" @ok="modalFormOk"></oms-car-modal>
+    <oms-car-modal ref="modalForm" @ok="modalFormOk"></oms-car-modal>
   </a-card>
 </template>
 
-<script setup>
+<script>
 import '@/assets/less/TableExpand.less'
-import { ref, computed, onMounted } from 'vue'
-import { useStore } from 'vuex'
+import { mixinDevice } from '@/utils/mixin'
 import { JeecgListMixin } from '@/mixins/JeecgListMixin'
 import OmsCarModal from './modules/OmsCarModal'
 import { filterMultiDictText } from '@/components/dict/JDictSelectUtil'
-import { squareSqlKey } from '@/utils/util'
+import { squareSqlKey} from '@/utils/util'
 
-// 使用store
-const store = useStore()
-
-// 计算supplyNo的默认值
-const getDefaultSupplyNo = () => {
-  return squareSqlKey(store.getters.authSql.supplyAuthSql, '(', ')').replace(/\'/g, '')
-}
-
-// 使用mixin
-const {
-  dataSource, ipagination, loading, selectedRowKeys, queryParam, toggleSearchStatus,
-  tokenHeader, tableRef, modalFormRef, superQueryModalRef,
-  searchQuery, searchReset: originalSearchReset, handleToggleSearch, handleAdd, handleEdit,
-  handleDelete, handleDetail, handleExportXls, handleImportExcel,
-  modalFormOk, handleSuperQuery, batchDel, onClearSelected,
-  onSelectChange, handleTableChange, getImgView, downloadFile,
-  loadData
-} = JeecgListMixin()
-
-// 组件引用
-const modalForm = modalFormRef
-const table = tableRef
-const superQueryModal = superQueryModalRef
-
-// 响应式数据
-const suply_no = ref(getDefaultSupplyNo())
-const superFieldList = ref([])
-
-// 初始化queryParam
-queryParam.value = {
-  supplyNo: suply_no.value
-}
-
-// 表头配置
-const columns = ref([
-  {
-    title: $t('操作'),
-    dataIndex: 'action',
-    align: 'center',
-    fixed: 'left',
-    width: 147,
-    slots: { customRender: 'action' }
+export default {
+  name: 'OmsCarList',
+  mixins: [JeecgListMixin, mixinDevice],
+  components: {
+    OmsCarModal
   },
-  {
-    title: $t('车牌号'),
-    align: 'center',
-    dataIndex: 'carNo'
-  },
-  {
-    title: $t('供应商代码'),
-    align: 'center',
-    dataIndex: 'supplyNo'
-  },
-  {
-    title: $t('供应商名称'),
-    align: 'center',
-    dataIndex: 'supplyName'
-  },
-  {
-    title: $t('司机姓名'),
-    align: 'center',
-    dataIndex: 'driver'
-  },
-  {
-    title: $t('司机电话'),
-    align: 'center',
-    dataIndex: 'driverTel'
-  },
-  {
-    title: $t('车型'),
-    align: 'center',
-    dataIndex: 'carType'
-  },
-  {
-    title: $t('体积(m³)'),
-    align: 'center',
-    dataIndex: 'volume'
-  },
-  {
-    title: $t('容积(m³)'),
-    align: 'center',
-    dataIndex: 'capacity'
-  },
-  {
-    title: $t('长(m)'),
-    align: 'center',
-    dataIndex: 'longs'
-  },
-  {
-    title: $t('宽(m)'),
-    align: 'center',
-    dataIndex: 'widths'
-  },
-  {
-    title: $t('高(m)'),
-    align: 'center',
-    dataIndex: 'heighs'
-  },
-  {
-    title: $t('备注'),
-    align: 'center',
-    dataIndex: 'remark',
-    customCell: () => {
-      return {
-        style: {
-          width: '100px',
-          overflow: 'hidden',
-          whiteSpace: 'nowrap',
-          textOverflow: 'ellipsis',
-          cursor: 'pointer'
-        }
-      }
-    },
-    customRender: (text, record) => {
-      return {
-        children: (
-          <a-tooltip placement="topLeft" title={text}>
-            {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
-          </a-tooltip>
-        )
-      }
+  data() {
+    return {
+      description: '车辆管理管理页面',
+      suply_no: squareSqlKey(this.$store.getters.authSql.supplyAuthSql,'(',')').replace(/\'/g, ''),
+      // 表头
+      columns: [
+        // {
+        //   title: '#',
+        //   dataIndex: '',
+        //   key:'rowIndex',
+        //   width:60,
+        //   align:"center",
+        //   customRender:function (t,r,index) {
+        //     return parseInt(index)+1;
+        //   }
+        // },
+        {
+          title: this.$t('操作'),
+          dataIndex: 'action',
+          align: 'center',
+          fixed: 'left',
+          width: 147,
+          scopedSlots: { customRender: 'action' }
+        },
+        {
+          title: this.$t('车牌号'),
+          align: 'center',
+          dataIndex: 'carNo'
+        },
+        {
+          title: this.$t('供应商代码'),
+          align: 'center',
+          // dataIndex: 'supplyNo_dictText',
+          dataIndex: 'supplyNo'
+        },
+        {
+          title: this.$t('供应商名称'),
+          align: 'center',
+          dataIndex: 'supplyName'
+        },
+        {
+          title: this.$t('司机姓名'),
+          align: 'center',
+          dataIndex: 'driver'
+        },
+        {
+          title: this.$t('司机电话'),
+          align: 'center',
+          dataIndex: 'driverTel'
+        },
+        {
+          title: this.$t('车型'),
+          align: 'center',
+          dataIndex: 'carType'
+        },
+        {
+          title: this.$t('体积(m³)'),
+          align: 'center',
+          dataIndex: 'volume'
+        },
+        {
+          title: this.$t('容积(m³)'),
+          align: 'center',
+          dataIndex: 'capacity'
+        },
+        {
+          title: this.$t('长(m)'),
+          align: 'center',
+          dataIndex: 'longs'
+        },
+        {
+          title: this.$t('宽(m)'),
+          align: 'center',
+          dataIndex: 'widths'
+        },
+        {
+          title: this.$t('高(m)'),
+          align: 'center',
+          dataIndex: 'heighs'
+        },
+        {
+          title: this.$t('备注'),
+          align: 'center',
+          dataIndex: 'remark',
+          customCell: () => {
+            return {
+              style: {
+                width: '100px',
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
+                cursor: 'pointer',
+              },
+            }
+          },
+          customRender: (text, record) => (
+            <a-tooltip placement="topLeft" title={text}>
+              {text ? (text.length > 10 ? text.substring(0, 10) + '...' : text) : ''}
+            </a-tooltip>
+          ),
+        },
+        {
+          title: this.$t('附件'),
+          align: 'center',
+          dataIndex: 'carFileId',
+          scopedSlots: { customRender: 'fileSlot' }
+        },
+      ],
+      url: {
+        list: '/base/baseCar/list',
+        delete: '/base/baseCar/delete',
+        deleteBatch: '/base/baseCar/deleteBatch',
+        exportXlsUrl: '/base/baseCar/exportXls',
+        importExcelUrl: 'base/baseCar/importExcel'
+      },
+      dictOptions: {},
+      superFieldList: [],
+      queryParam:{
+        supplyNo: squareSqlKey(this.$store.getters.authSql.supplyAuthSql,'(',')').replace(/\'/g, '')
+       }
     }
   },
-  {
-    title: $t('附件'),
-    align: 'center',
-    dataIndex: 'carFileId',
-    slots: { customRender: 'fileSlot' }
+  created() {
+    this.getSuperFieldList()
+    console.log(this.suply_no,'8888888888888');
+
+  },
+  computed: {
+    importExcelUrl: function() {
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    }
+  },
+  methods: {
+    searchReset() {
+      this.queryParam = {supplyNo:this.suply_no}
+      this.loadData(1);
+    },
+    initDictConfig() {},
+    getSuperFieldList() {
+      let fieldList = []
+      fieldList.push({ type: 'string', value: 'carNo', text: '车牌号', dictCode: '' })
+      fieldList.push({
+        type: 'sel_search',
+        value: 'supplyNo',
+        text: '供应商代码',
+        dictTable: 'base_supply',
+        dictText: 'supply_no',
+        dictCode: 'supply_no'
+      })
+      fieldList.push({ type: 'string', value: 'supplyName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'driver', text: '司机姓名', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'driverTel', text: '司机电话', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })
+      this.superFieldList = fieldList
+    }
   }
-])
-
-// URL配置
-const url = {
-  list: '/base/baseCar/list',
-  delete: '/base/baseCar/delete',
-  deleteBatch: '/base/baseCar/deleteBatch',
-  exportXlsUrl: '/base/baseCar/exportXls',
-  importExcelUrl: 'base/baseCar/importExcel'
 }
-
-// 导入Excel URL
-const importExcelUrl = computed(() => {
-  return `${window._CONFIG.domianURL}/${url.importExcelUrl}`
-})
-
-// 重写searchReset方法
-const searchReset = () => {
-  queryParam.value = { supplyNo: suply_no.value }
-  loadData(1)
-}
-
-// 初始化字典配置
-const initDictConfig = () => {
-}
-
-// 获取高级查询字段
-const getSuperFieldList = () => {
-  const fieldList = []
-  fieldList.push({ type: 'string', value: 'carNo', text: '车牌号', dictCode: '' })
-  fieldList.push({
-    type: 'sel_search',
-    value: 'supplyNo',
-    text: '供应商代码',
-    dictTable: 'base_supply',
-    dictText: 'supply_no',
-    dictCode: 'supply_no'
-  })
-  fieldList.push({ type: 'string', value: 'supplyName', text: '供应商名称', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'driver', text: '司机姓名', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'driverTel', text: '司机电话', dictCode: '' })
-  fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })
-  superFieldList.value = fieldList
-}
-
-// 生命周期
-onMounted(() => {
-  getSuperFieldList()
-  console.log(suply_no.value, '8888888888888')
-})
 </script>
 <style scoped>
 @import '~@assets/less/common.less';

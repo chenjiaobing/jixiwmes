@@ -2,30 +2,30 @@
   <a-card :bordered="false">
     <!-- 操作按钮区域 -->
     <div class="table-operator">
-      <a-button @click="handleAdd" type="primary" icon="plus">{{ $t('新增') }}</a-button>
+      <a-button @click="handleAdd" type="primary" icon="plus">{{$t('新增')}}</a-button>
       <a-button
         @click="batchDel"
         v-if="selectedRowKeys.length > 0"
         ghost
         type="primary"
         icon="delete"
-      >{{ $t('批量删除') }}</a-button>
+      >{{$t('批量删除')}}</a-button>
     </div>
 
     <!-- table区域-begin -->
     <div>
       <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
         <i class="anticon anticon-info-circle ant-alert-icon"></i>
-        {{ $t('已选择') }}&nbsp;
+        {{$t('已选择')}}&nbsp;
         <a style="font-weight: 600">
           {{
             selectedRowKeys.length }}
         </a>
-        {{ $t('项') }}&nbsp;&nbsp;
+        {{$t('项')}}&nbsp;&nbsp;
         <a
           style="margin-left: 24px"
           @click="onClearSelected"
-        >{{ $t('清空') }}</a>
+        >{{$t('清空')}}</a>
       </div>
 
       <a-table
@@ -40,28 +40,28 @@
         @expandedRowsChange="handleExpandedRowsChange"
       >
         <span slot="action" slot-scope="text, record">
-          <a @click="handleEdit(record)">{{ $t('编辑') }}</a>
+          <a @click="handleEdit(record)">{{$t('编辑')}}</a>
 
           <a-divider type="vertical" />
           <a-dropdown>
             <a class="ant-dropdown-link">
-              {{ $t('更多') }}
+              {{$t('更多')}}
               <a-icon type="down" />
             </a>
             <a-menu slot="overlay">
               <a-menu-item>
-                <a href="javascript:;" @click="handleDetail(record)">{{ $t('详情') }}</a>
+                <a href="javascript:" @click="handleDetail(record)">{{$t('详情')}}</a>
               </a-menu-item>
               <a-menu-item>
-                <a href="javascript:;" @click="handleAddSub(record)">{{ $t('添加下级') }}</a>
+                <a href="javascript:" @click="handleAddSub(record)">{{$t('添加下级')}}</a>
               </a-menu-item>
               <a-menu-item>
-                <a href="javascript:;" @click="handleDataRule(record)">{{ $t('数据规则') }}</a>
+                <a href="javascript:" @click="handleDataRule(record)">{{$t('数据规则')}}</a>
               </a-menu-item>
 
               <a-menu-item>
                 <a-popconfirm :title="$t('确定删除吗?')" @confirm="() => handleDelete(record.id)">
-                  <a>{{ $t('删除') }}</a>
+                  <a>{{$t('删除')}}</a>
                 </a-popconfirm>
               </a-menu-item>
             </a-menu>
@@ -192,11 +192,11 @@ export default {
             }
           }
         },
-        /* {
+        /*{
           title: '权限编码',
           dataIndex: 'perms',
           key: 'permissionCode',
-       }, */
+       },*/
 
         {
           title: 'icon',
@@ -219,7 +219,7 @@ export default {
           title: this.$t('排序'),
           dataIndex: 'sortNo',
           key: 'sortNo'
-        }
+        },
       ],
       loading: false,
       // 展开的行，受控属性
@@ -231,14 +231,14 @@ export default {
       }
     }
   },
-  mounted() {
-    this.loadData()
+  mounted(){
+    this.loadData();
   },
   methods: {
     loadData() {
       this.dataSource = []
       getPermissionList().then(res => {
-        console.log(res)
+        console.log(res);
         if (res.success) {
           console.log(res.result)
           this.dataSource = res.result

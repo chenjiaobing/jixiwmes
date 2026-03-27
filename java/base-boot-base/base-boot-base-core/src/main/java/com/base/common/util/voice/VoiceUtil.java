@@ -4,66 +4,77 @@ import com.base.common.util.UUIDGenerator;
 import com.jacob.activeX.ActiveXComponent;
 import com.jacob.com.Dispatch;
 import com.jacob.com.Variant;
+import lombok.extern.slf4j.Slf4j;
 
-public class voiceUtil {
+/**
+ * 语音播报工具类（Windows 文字转语音 TTS）
+ * 依赖：Jacob 组件，仅支持 Windows 系统
+ *
+ * @author base-boot
+ */
+@Slf4j
+public class VoiceUtil {
+
     /**
-     * 语音转文字并播放
+     * 文字转语音并播放，同时生成 MP3 音频文件
      *
-     * @param text
+     * @param text 要朗读的文本
      */
     public static void textToSpeech(String text) {
         ActiveXComponent ax = null;
-        try {
-            ax = new ActiveXComponent("Sapi.SpVoice");
+        Dispatch spVoice = null;
+        Dispatch spFileStream = null;
+        Dispatch spAudioFormat = null;
 
-            // 运行时输出语音内容
-            Dispatch spVoice = ax.getObject();
+        try {
+            // 1. 初始化语音播报对象
+            ax = new ActiveXComponent("Sapi.SpVoice");
+            spVoice = ax.getObject();
             // 音量 0-100
             ax.setProperty("Volume", new Variant(100));
-            // 语音朗读速度 -10 到 +10
+            // 朗读速度 -10 ~ +10
             ax.setProperty("Rate", new Variant(-2));
-            // 执行朗读
+            // 朗读文本
             Dispatch.call(spVoice, "Speak", new Variant(text));
 
-            // 下面是构建文件流把生成语音文件
-
+            // 2. 初始化音频输出流（生成语音文件）
             ax = new ActiveXComponent("Sapi.SpFileStream");
-            Dispatch spFileStream = ax.getObject();
+            spFileStream = ax.getObject();
 
             ax = new ActiveXComponent("Sapi.SpAudioFormat");
-            Dispatch spAudioFormat = ax.getObject();
+            spAudioFormat = ax.getObject();
 
-            // 设置音频流格式
+            // 设置音频格式
             Dispatch.put(spAudioFormat, "Type", new Variant(22));
-            // 设置文件输出流格式
             Dispatch.putRef(spFileStream, "Format", spAudioFormat);
-            // 调用输出 文件流打开方法，创建一个.wav文件
+
+            // 生成随机文件名
             String filename = UUIDGenerator.generate();
-            Dispatch.call(spFileStream, "Open", new Variant("./" +filename+
-                    ".mp3"), new Variant(3), new Variant(true));
+            String filePath = "./" + filename + ".mp3";
 
+            // 打开文件输出流
+            Dispatch.call(spFileStream, "Open", new Variant(filePath), new Variant(3), new Variant(true));
 
-            // 设置声音对象的音频输出流为输出文件对象
+            // 将语音输出到文件
             Dispatch.putRef(spVoice, "AudioOutputStream", spFileStream);
-            // 设置音量 0到100
             Dispatch.put(spVoice, "Volume", new Variant(100));
-            // 设置朗读速度
             Dispatch.put(spVoice, "Rate", new Variant(-2));
-            // 开始朗读
             Dispatch.call(spVoice, "Speak", new Variant(text));
 
-            // 关闭输出文件
-            Dispatch.call(spFileStream, "Close");
-            Dispatch.putRef(spVoice, "AudioOutputStream", null);
-
-            spAudioFormat.safeRelease();
-            spFileStream.safeRelease();
-            spVoice.safeRelease();
-            ax.safeRelease();
+            log.info("语音文件生成成功：{}", filePath);
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("语音播报/生成失败", e);
+        } finally {
+            // 安全释放资源
+            try {
+                if (spAudioFormat != null) spAudioFormat.safeRelease();
+                if (spFileStream != null) spFileStream.safeRelease();
+                if (spVoice != null) spVoice.safeRelease();
+                if (ax != null) ax.safeRelease();
+            } catch (Exception e) {
+                log.error("语音资源释放失败", e);
+            }
         }
     }
-
 }

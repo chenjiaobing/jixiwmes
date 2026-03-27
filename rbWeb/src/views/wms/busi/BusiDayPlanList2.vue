@@ -136,8 +136,7 @@
 
       <a-tabs @change="tabChange" defaultActiveKey="未生成">
         <a-tab-pane :tab="$t('未生成') + '(' + statusTotal1.wsc + ')'" key="未生成">
-          <e-table
-            headingCode="BusiDayPlanList2"
+          <e-table headingCode="BusiDayPlanList2"
             ref="table"
             size="middle"
             bordered
@@ -173,7 +172,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button
+                >{{ $t('下载') }}</a-button
               >
             </template>
 
@@ -195,8 +194,7 @@
           </e-table>
         </a-tab-pane>
         <a-tab-pane :tab="$t('未完成') + '(' + statusTotal1.wwc + ')'" key="未完成">
-          <e-table
-            headingCode="BusiDayPlanList2"
+          <e-table headingCode="BusiDayPlanList2"
             ref="table"
             size="middle"
             bordered
@@ -232,7 +230,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button
+                >{{ $t('下载') }}</a-button
               >
             </template>
 
@@ -249,8 +247,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已完成') + '(' + statusTotal1.ywc + ')'" key="已完成">
-          <e-table
-            headingCode="BusiDayPlanList2"
+          <e-table headingCode="BusiDayPlanList2"
             ref="table"
             size="middle"
             bordered
@@ -286,7 +283,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button
+                >{{ $t('下载') }}</a-button
               >
             </template>
 
@@ -303,8 +300,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('部分取消') + '(' + statusTotal1.bfqx + ')'" key="部分取消">
-          <e-table
-            headingCode="BusiDayPlanList2"
+          <e-table headingCode="BusiDayPlanList2"
             ref="table"
             size="middle"
             bordered
@@ -340,7 +336,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button
+                >{{ $t('下载') }}</a-button
               >
             </template>
 
@@ -355,8 +351,7 @@
         </a-tab-pane>
 
         <a-tab-pane :tab="$t('已取消') + '(' + statusTotal1.yqx + ')'" key="已取消">
-          <e-table
-            headingCode="BusiDayPlanList2"
+          <e-table headingCode="BusiDayPlanList2"
             ref="table"
             size="middle"
             bordered
@@ -392,7 +387,7 @@
                 size="small"
                 @click="downloadFile(text)"
                 v-has="'admin:rjhDwLoad'"
-              >{{ $t('下载') }}</a-button
+                >{{ $t('下载') }}</a-button
               >
             </template>
 
@@ -409,7 +404,7 @@
     </div>
 
     <a-modal
-      :open="visible1"
+      :visible="visible1"
       :key="$t('取消计划')"
       :keyok-text="$t('确认')"
       :keycancel-text="$t('取消')"
@@ -429,7 +424,7 @@
         </a-col>
       </a-row>
     </a-modal>
-    <a-modal :open="visibleGenerate" :title="$t('选择波次')" @cancel="cancelGenerate">
+    <a-modal :visible="visibleGenerate" :title="$t('选择波次')" @cancel="cancelGenerate">
       <a-row>
         <a-col :span="24">
           <a-form-model-item :label="$t('波次')" :labelCol="labelCol2" :wrapperCol="wrapperCol2">
@@ -479,25 +474,25 @@ export default {
   },
   data() {
     return {
-      PD01: true,
-      PD02: true,
-      selectedRowKeys: [],
+      PD01:true,
+      PD02:true,
+      selectedRowKeys:[],
       params2: {},
       labelCol: {
         xs: { span: 24 },
-        sm: { span: 12 }
+        sm: { span: 12 },
       },
       wrapperCol: {
         xs: { span: 24 },
-        sm: { span: 12 }
+        sm: { span: 12 },
       },
       labelCol2: {
         xs: { span: 24 },
-        sm: { span: 5 }
+        sm: { span: 5 },
       },
       wrapperCol2: {
         xs: { span: 24 },
-        sm: { span: 14 }
+        sm: { span: 14 },
       },
       description: '日计划管理页面',
       imgUrl: '',
@@ -517,28 +512,28 @@ export default {
           title: this.$t('操作'),
           dataIndex: 'action',
           align: 'center',
-          fixed: 'left',
-          scopedSlots: { customRender: 'action' }
+          fixed: "left",
+          scopedSlots: { customRender: 'action' },
         },
                 {
           title: this.$t('仓储单号'),
           dataIndex: 'warehouseCode',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('交易单号'),
           dataIndex: 'orderCode',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('配送单号'),
           dataIndex: 'transferCode',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('物流订单'),
           dataIndex: 'billCode',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('订单类型'),
@@ -552,42 +547,42 @@ export default {
             } else {
               return text
             }
-          }
+          },
         },
         {
           title: this.$t('清关状态'),
           dataIndex: 'customsStatus',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('发货仓'),
           dataIndex: 'sendSite',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('供应商代码'),
           dataIndex: 'supCusCode',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('供应商名称'),
           dataIndex: 'supCusName',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('清关状态'),
           dataIndex: 'customs_status',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('店铺名称'),
           dataIndex: 'shopsName',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('销售渠道'),
           dataIndex: 'platformName',
-          align: 'center'
+          align: 'center',
         },
         // {
         //   title: this.$t('包裹重量'),
@@ -597,7 +592,7 @@ export default {
         {
           title: this.$t('快递公司'),
           dataIndex: 'disp_service_code',
-          align: 'center'
+          align: 'center',
         },
         // {
         //   title: this.$t('预包件'),
@@ -610,12 +605,12 @@ export default {
           align: 'center',
           customRender: function (text, record) {
             return text && record.acceptManPhone ? text + '\r\n' + record.acceptManPhone : ''
-          }
+          },
         },
         {
           title: this.$t('邮政编码'),
           dataIndex: 'acceptZipCode',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('收货地址'),
@@ -643,17 +638,17 @@ export default {
             } else {
               return ''
             }
-          }
+          },
         },
         {
           title: this.$t('订单金额'),
           dataIndex: 'payFee',
-          align: 'center'
+          align: 'center',
         },
         {
           title: this.$t('交易创建时间'),
           dataIndex: 'registerDate',
-          align: 'center'
+          align: 'center',
         },
         // {
         //   title: this.$t('物流订单创建时间'),
@@ -673,8 +668,8 @@ export default {
         {
           title: this.$t('备注'),
           dataIndex: 'remark',
-          align: 'center'
-        }
+          align: 'center',
+        },
       ],
       url: {
         list: '/busi/busiDayPlan/list1',
@@ -683,14 +678,14 @@ export default {
         deleteBatch: '/busi/busiDayPlan/deleteBatch',
         exportXlsUrl: '/busi/busiDayPlan/exportXls',
         importExcelUrl: 'busi/busiDayPlan/importExcel',
-        cancelPlan: '/busi/busiDayPlan/cancelPlan'
+        cancelPlan: '/busi/busiDayPlan/cancelPlan',
       },
       expandedRowKeys: [],
       dictOptions: {},
       superFieldList: [],
       cancelNum: 0,
       planNum: 0,
-      statusTotal1: {}
+      statusTotal1: {},
     }
   },
   created() {
@@ -704,44 +699,44 @@ export default {
   watch: {
     params2: {
       handler(val, oldVal) {
-        let a = ''
-        for (const key in val) {
-          if (a == 1) continue
+        var a = ''
+        for (let key in val) {
+          if(a==1)continue;
             if (val[key] || val[key] === 0) {
                 a = 1
-            } else {
+            }else{
                 a = 0
             }
         }
-        this.PD01 = a != 1
-        console.log(this.PD01, val, '--', this.selectedRowKeys)
+        this.PD01 = a == 1 ? false :true
+        console.log(this.PD01,val,'--',this.selectedRowKeys)
       },
     deep: true
   },
   queryParam: {
     handler(val, oldVal) {
-      let c = ''
-        for (const key in val) {
-          if (c == 1) continue
+      var c = ''
+        for (let key in val) {
+          if(c==1)continue;
             if (val[key] || val[key] === 0) {
                 c = 1
-            } else {
+            }else{
                 c = 0
             }
         }
-        this.PD02 = c != 1
-        console.log(this.PD02, val, '--1')
+        this.PD02 = c == 1 ? false :true
+        console.log(this.PD02,val,'--1')
       },
     deep: true
   }
   },
   computed: {
     importExcelUrl: function () {
-      return `${window._CONFIG.domianURL}/${this.url.importExcelUrl}`
-    }
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    },
   },
   methods: {
-    searchReset1() {
+    searchReset1(){
       this.params2 = {}
       this.searchReset()
     },
@@ -804,19 +799,19 @@ export default {
         this.$message.error('请设置url.list属性!')
         return
       }
-      // 加载数据 若传入参数1则加载第一页的内容
+      //加载数据 若传入参数1则加载第一页的内容
       if (arg === 1) {
         this.ipagination.current = 1
       }
-      const params = this.getQueryParams() // 查询条件
+      var params = this.getQueryParams() //查询条件
       params.status = this.imStatus
       params.jsonObject = JSON.stringify(this.params2)
       this.loading = true
       getAction(this.url.list, params).then((res) => {
         if (res.success) {
           console.log(res)
-          const arr = res.result.records || res.result
-          const arr2 = []
+          let arr = res.result.records || res.result
+          let arr2 = []
           arr.map((item, index) => {
             if (item.jsonBdt) {
               arr2.push({ ...JSON.parse(item.jsonBdt), ...item })
@@ -824,7 +819,7 @@ export default {
               arr2.push(item)
             }
           })
-          // update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-begin---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
           this.dataSource = arr2
           // if (this.imStatus == '未生成') {
           //   this.total1 = res.result.total
@@ -840,7 +835,7 @@ export default {
           if (res.result.total) {
             this.ipagination.total = res.result.total
           }
-          // update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
+          //update-end---author:zhangyafei    Date:20201118  for：适配不分页的数据列表------------
         }
         if (res.code === 510) {
           this.$message.warning(res.message)
@@ -850,7 +845,7 @@ export default {
     },
     generateTask(item) {
       getAction('/busi/busiDayPlan/generateTask', {
-        id: item.id
+        id: item.id,
       }).then((res) => {
         if (res.success) {
           this.$message.success(res.message)
@@ -865,7 +860,7 @@ export default {
       }
       getAction(this.url.cancelPlan, {
         id: this.planId,
-        cancelNum: this.cancelNum
+        cancelNum: this.cancelNum,
       }).then((res) => {
         if (res.success) {
           this.cancelModal()
@@ -891,14 +886,14 @@ export default {
     },
     handelGenerate() {
       if (!this.queryParam.bcid) return this.$message.error('请选择波次')
-      const that = this
+      let that = this
       that.loading1 = true
-      const arr = []
+      let arr = []
       this.selectionRows.map((item, index) => {
         arr.push(item.omsOrderid)
       })
       if (arr.length > 0) {
-        this.queryParam.selections = arr.join(',')
+        this.queryParam['selections'] = arr.join(',')
       }
       getAction('/busi/busiDayPlan/generateOm2', this.queryParam).then((res) => {
         if (res.success) {
@@ -917,14 +912,14 @@ export default {
       this.queryParam.bcid = ''
     },
     generateOm() {
-      const that = this
+      let that = this
       this.$confirm({
         title: this.$t('提示'),
         content: '确认生成 ?',
         onOk() {
           that.loading1 = true
           getAction('/busi/busiDayPlan/generateOm', {
-            selections: that.selectedRowKeys.join(',')
+            selections: that.selectedRowKeys.join(','),
           }).then((res) => {
             if (res.success) {
               that.loadData()
@@ -936,12 +931,12 @@ export default {
             }
           })
         },
-        onCancel() {}
+        onCancel() {},
       })
     },
     initDictConfig() {},
     getSuperFieldList() {
-      const fieldList = []
+      let fieldList = []
       fieldList.push({ type: 'string', value: 'otherId', text: 'ID', dictCode: '' })
       fieldList.push({ type: 'string', value: 'isShenhe', text: '是否审核', dictCode: 'is_select' })
       fieldList.push({ type: 'string', value: 'planId', text: '计划编号', dictCode: '' })
@@ -986,8 +981,8 @@ export default {
       fieldList.push({ type: 'string', value: 'proLineSect', text: '生产线工段', dictCode: '' })
       fieldList.push({ type: 'string', value: 'abnorNum', text: '异常数量', dictCode: '' })
       this.superFieldList = fieldList
-    }
-  }
+    },
+  },
 }
 </script>
 <style scoped>
