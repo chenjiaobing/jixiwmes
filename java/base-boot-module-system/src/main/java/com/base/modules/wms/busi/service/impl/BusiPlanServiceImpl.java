@@ -120,34 +120,34 @@ public class BusiPlanServiceImpl extends ServiceImpl<BusiPlanMapper, BusiPlan> i
 
                     LambdaQueryWrapper<BusiWorkInfo> qwWorkInfo = new LambdaQueryWrapper<>();
                     qwWorkInfo.eq(BusiWorkInfo::getWorkNo,linkNo);
-                    qwWorkInfo.eq(BusiWorkInfo::getGoodsNo,bomChildren.getSonNo1());
+                    qwWorkInfo.eq(BusiWorkInfo::getMaterialCode,bomChildren.getSonNo1());
                     BusiWorkInfo workInfo = busiWorkInfoService.getOne(qwWorkInfo,false);
 
                     String lineItemNo = workInfo.getLineItemNo();
-                    String goodsNo = workInfo.getGoodsNo();
+                    String materialCode = workInfo.getMaterialCode();
 
-                    cancelTask(linkNo,linkType,lineItemNo,goodsNo,login.getWorkNo(),big1);
+                    cancelTask(linkNo,linkType,lineItemNo,materialCode,login.getWorkNo(),big1);
 
                 }
 
             }
         }else{
             // 没有bom直接通过计划查询任务物料
-            String goodsNo = cancelPlan.getVsnCode();
+            String materialCode = cancelPlan.getVsnCode();
             String linkNo = cancelPlan.getPlanNo();
             String linkType = cancelPlan.getPlanType();
-            cancelTask(linkNo,linkType,null,goodsNo,login.getWorkNo(),big);
+            cancelTask(linkNo,linkType,null,materialCode,login.getWorkNo(),big);
         }
 
     }
 
 
-    public void cancelTask(String linkNo,String linkType,String linkItemNo,String goodsNo,String workNo,BigDecimal big){
+    public void cancelTask(String linkNo,String linkType,String linkItemNo,String materialCode,String workNo,BigDecimal big){
         // 查询到所有未完成的任务
         LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
         qwTask.eq(BusiTaskIm::getLinkNo,linkNo);
         qwTask.eq(BusiTaskIm::getLinkType,linkType);
-        qwTask.eq(BusiTaskIm::getGoodsNo,goodsNo);
+        qwTask.eq(BusiTaskIm::getMaterialCode,materialCode);
         qwTask.eq(BusiTaskIm::getCompleteNum,0);
         if (StringUtils.isNotBlank(linkItemNo)){
             qwTask.eq(BusiTaskIm::getLinkLineItemNo,linkItemNo);
@@ -227,14 +227,14 @@ public class BusiPlanServiceImpl extends ServiceImpl<BusiPlanMapper, BusiPlan> i
         busiPlan.setFacName("");
         busiPlan.setImGoodsType(ly.getAttr1());
         busiPlan.setNoo(ly.getImBatchNo());
-        busiPlan.setPartCode(ly.getGoodsNo());
-        busiPlan.setPartName(ly.getGoodsName());
+        busiPlan.setPartCode(ly.getMaterialCode());
+        busiPlan.setPartName(ly.getMaterialName());
         busiPlan.setMeaUnit(ly.getUnit());
         busiPlan.setArriDate(new Date());
         busiPlan.setArriTime("");
         busiPlan.setNum(ly.getNgNum().intValue());
-        busiPlan.setSupCusCode(ly.getSuplyCode());
-        busiPlan.setSupCusName(ly.getSuplyName());
+        busiPlan.setSupCusCode(ly.getSupplierCode());
+        busiPlan.setSupCusName(ly.getSupplierName());
         busiPlan.setPlanXu(BASE_DEFAULT_LINE_ITEM_START_10);
         busiPlan.setNeedTime(new Date());
         busiPlan.setFaliaoDate(new Date());
@@ -245,10 +245,10 @@ public class BusiPlanServiceImpl extends ServiceImpl<BusiPlanMapper, BusiPlan> i
         busiPlan.setIsInvalid(BUSI_DEFAULT_STATUS_0);
         busiPlan.setRefuReas("");
         LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-        qwGoods.eq(BaseGoods::getGoodsNo,ly.getGoodsNo());
+        qwGoods.eq(BaseGoods::getMaterialCode,ly.getMaterialCode());
         busiPlan.setStatus(TASK_DAYPLAN_STATUS_WWC);
-        busiPlan.setWhNo(ly.getWhNo());
-        busiPlan.setWhCusCode(ly.getWhNo());
+        busiPlan.setWarehouseCode(ly.getWarehouseCode());
+        busiPlan.setWhCusCode(ly.getWarehouseCode());
         busiPlan.setIsGenerate(BUSI_DEFAULT_STATUS_1);
         busiPlan.setPriority(TASK_PRIPORTY_100);
 

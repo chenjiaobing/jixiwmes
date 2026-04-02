@@ -846,8 +846,8 @@ public class ReceiveUrlController {
                         Object o1 = parseArray.get(i);
                         JSONObject object = new JSONObject();
                         JSONObject parseObject = JSONObject.parseObject(JSON.toJSONString(o1));
-                        String goodsNo = parseObject.getString("goodsNo");
-                        object.put("ITEM_ID", goodsNo);
+                        String materialCode = parseObject.getString("materialCode");
+                        object.put("ITEM_ID", materialCode);
                         String planNum = parseObject.getString("planNum");
                         object.put("QTY", planNum);
                         String ysNum = parseObject.getString("planNum");

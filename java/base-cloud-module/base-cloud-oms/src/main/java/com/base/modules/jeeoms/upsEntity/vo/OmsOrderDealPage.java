@@ -218,7 +218,7 @@ public class OmsOrderDealPage {
 	private String omsSuplyCode;
 	@Excel(name = "仓库编号", width = 15)
 	@ApiModelProperty(value = "仓库编号")
-	private String whNo;
+	private String warehouseCode;
 	@Excel(name = "地区代码", width = 15)
 	@ApiModelProperty(value = "地区代码")
 	private String omsAreaCode;

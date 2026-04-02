@@ -94,7 +94,7 @@ public class BusiImBoxServiceImpl extends ServiceImpl<BusiImBoxMapper, BusiImBox
 			int dmNum = 1;// 堆码层数
 			BigDecimal boxNum = new BigDecimal(20);// 每箱数量
 			// 获取供应商物料数据中的箱数，堆码层数，每层箱数
-			BaseGoodsSupply goodsSupply = wmsGoodsUtil.getGoodsSup(im.getWhNo(), imInfo.getGoodsNo(), imInfo.getSuplyCode());
+			BaseGoodsSupply goodsSupply = wmsGoodsUtil.getGoodsSup(im.getWarehouseCode(), imInfo.getMaterialCode(), imInfo.getSupplierCode());
 			if (goodsSupply != null) {
 				// 堆码每层箱数
 				dmBoxNum = Integer.parseInt(StringUtil.isNotEmpty(goodsSupply.getDmBoxNum()) ? goodsSupply.getDmBoxNum() : "1");
@@ -126,7 +126,7 @@ public class BusiImBoxServiceImpl extends ServiceImpl<BusiImBoxMapper, BusiImBox
 				// 开始生成箱号  生成规则 0000~9999
 				String boxNo = getStrNum(dateTime,i,assboxcode);
 				if("1020".equals(boxtype)){
-					boxNo = imInfo.getGoodsNo()+"-"+boxNum+"-"+imInfo.getBatchNo()+boxtype+"-"+dateTime1+String.format("%03d", i);
+					boxNo = imInfo.getMaterialCode()+"-"+boxNum+"-"+imInfo.getBatchNo()+boxtype+"-"+dateTime1+String.format("%03d", i);
 				}
 				box.setBoxNo(boxNo);
 				box.setBoxNum(boxNum);
@@ -137,11 +137,11 @@ public class BusiImBoxServiceImpl extends ServiceImpl<BusiImBoxMapper, BusiImBox
 				} else {
 					box.setStackNum(lastNum);
 				}
-				box.setGoodsNo(imInfo.getGoodsNo());
-				box.setGoodsName(imInfo.getGoodsName());
+				box.setMaterialCode(imInfo.getMaterialCode());
+				box.setMaterialName(imInfo.getMaterialName());
 				box.setUnit(imInfo.getUnit());
-				box.setSuplyCode(imInfo.getSuplyCode());
-				box.setSuplyName(imInfo.getSuplyName());
+				box.setSupplierCode(imInfo.getSupplierCode());
+				box.setSupplierName(imInfo.getSupplierName());
 				box.setLinkNo(im.getImNo());
 				box.setLinkType(im.getOrderType());
 				box.setLineLinkItemNo(lineItemNo);
@@ -168,17 +168,17 @@ public class BusiImBoxServiceImpl extends ServiceImpl<BusiImBoxMapper, BusiImBox
 				// 开始生成箱号  生成规则 0000~9999
 				String boxNo  = getStrNum(dateTime,totalBox,assboxcode);
 				if("1020".equals(boxtype)){
-					boxNo = imInfo.getGoodsNo()+"-"+boxNum+"-"+imInfo.getBatchNo()+boxtype+"-"+dateTime1+String.format("%03d", totalBox);
+					boxNo = imInfo.getMaterialCode()+"-"+boxNum+"-"+imInfo.getBatchNo()+boxtype+"-"+dateTime1+String.format("%03d", totalBox);
 				}
 				box.setBoxNo(boxNo);
 				box.setBoxNum(ys);
 				// 开始生成托盘号  生成规则 0000~9999
 				box.setStackNo(getStrNum(CommonConstant.PREFIX_STACK_AA+dateTime,(totalBox/stackNum),assboxcode));
-				box.setGoodsNo(imInfo.getGoodsNo());
-				box.setGoodsName(imInfo.getGoodsName());
+				box.setMaterialCode(imInfo.getMaterialCode());
+				box.setMaterialName(imInfo.getMaterialName());
 				box.setUnit(imInfo.getUnit());
-				box.setSuplyCode(imInfo.getSuplyCode());
-				box.setSuplyName(imInfo.getSuplyName());
+				box.setSupplierCode(imInfo.getSupplierCode());
+				box.setSupplierName(imInfo.getSupplierName());
 				box.setStackNum(lastNum);
 				box.setLinkNo(im.getImNo());
 				box.setLinkType(im.getOrderType());
@@ -245,17 +245,17 @@ public class BusiImBoxServiceImpl extends ServiceImpl<BusiImBoxMapper, BusiImBox
 				busiImBox.setPdNum(list1.get(0).getStockNum());
 				busiImBox.setCharg(list1.get(0).getImBatchNo());
 				busiImBox.setProcharg(list1.get(0).getProduceBatchNo());
-				busiImBox.setSuplyCode(list1.get(0).getSuplyCode());
-				busiImBox.setSuplyName(list1.get(0).getSuplyName());
+				busiImBox.setSupplierCode(list1.get(0).getSupplierCode());
+				busiImBox.setSupplierName(list1.get(0).getSupplierName());
 				busiImBox.setAttr3(list1.get(0).getUseType());
 				busiImBox.setBinNo(list1.get(0).getStorageCode());
 				busiImBox.setBinv(list1.get(0).getBinv());
-    			String whNo = list1.get(0).getWhNo();
+    			String warehouseCode = list1.get(0).getWarehouseCode();
 				try {
 					LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-					confWhPickLambdaQueryWrapper.eq(ConfWhPick::getWhNo, whNo);
+					confWhPickLambdaQueryWrapper.eq(ConfWhPick::getWarehouseCode, warehouseCode);
  					ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
-					busiImBox.setWerks(one.getFactoryNo());
+					busiImBox.setFactory(one.getFactory());
 					busiImBox.setLgort(one.getAddrNo());
  				} catch (Exception e) {
 				}
@@ -279,15 +279,15 @@ public class BusiImBoxServiceImpl extends ServiceImpl<BusiImBoxMapper, BusiImBox
 		BusiStockWv stockWv = list.get(0);
 		BusiIm im = new BusiIm();
 		im.setIsGenerate(CommonConstant.BUSI_DEFAULT_STATUS_1);
-		im.setWhNo(stockWv.getWhNo());
+		im.setWarehouseCode(stockWv.getWarehouseCode());
 		List<BusiImInfo> imInfos = new ArrayList<>();
 		BusiImInfo imInfo = new BusiImInfo();
 		if (StringUtil.isNotEmpty(newGoodsNo)) {
-			imInfo.setGoodsNo(newGoodsNo);
-			imInfo.setGoodsName(stockWv.getGoodsName());
+			imInfo.setMaterialCode(newGoodsNo);
+			imInfo.setMaterialName(stockWv.getMaterialName());
 		} else {
-			imInfo.setGoodsNo(stockWv.getGoodsNo());
-			imInfo.setGoodsName(stockWv.getGoodsName());
+			imInfo.setMaterialCode(stockWv.getMaterialCode());
+			imInfo.setMaterialName(stockWv.getMaterialName());
 		}
 		imInfo.setUnit(stockWv.getUnit());
 		imInfo.setPlanNum(sum);
@@ -295,8 +295,8 @@ public class BusiImBoxServiceImpl extends ServiceImpl<BusiImBoxMapper, BusiImBox
 		imInfo.setBoxNum(new BigDecimal(boxNum));
 		imInfo.setBoxNumUnit(new BigDecimal(boxNum));
 		imInfo.setImGoodsType(stockWv.getUseType());
-		imInfo.setSuplyCode(stockWv.getSuplyCode());
-		imInfo.setSuplyName(stockWv.getSuplyName());
+		imInfo.setSupplierCode(stockWv.getSupplierCode());
+		imInfo.setSupplierName(stockWv.getSupplierName());
 		imInfo.setProductionTime(stockWv.getProduceBatchNo());
 		imInfo.setBinv(stockWv.getBinv());
 		imInfos.add(imInfo);

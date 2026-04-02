@@ -71,7 +71,7 @@ public class WmsRedisUtil {
                 return obj;
             }
             QueryWrapper<ConfWhControl> qw = new QueryWrapper<>();
-            qw.eq("wh_no",key1);
+            qw.eq("warehouse_code",key1);
             obj = whControlService.getOne(qw, false);
             if (obj == null) {
                 ConfWhControl whControl = new ConfWhControl();
@@ -123,7 +123,7 @@ public class WmsRedisUtil {
                 return obj;
             }
             QueryWrapper<ConfStrategyWh> qw = new QueryWrapper<>();
-            qw.eq("wh_no",key1);
+            qw.eq("warehouse_code",key1);
             qw.eq("task_op",key2);
             qw.eq("mat_stor_type_no",key3);
             qw.eq("stock_type",key4);
@@ -142,7 +142,7 @@ public class WmsRedisUtil {
                 return obj;
             }
             QueryWrapper<ConfStorType> qw = new QueryWrapper<>();
-            qw.eq("wh_no",key1);
+            qw.eq("warehouse_code",key1);
             qw.eq("stor_type_no",key2);
             obj = storTypeService.getOne(qw,false);
             redisUtil.set(sb.toString(), obj);
@@ -156,7 +156,7 @@ public class WmsRedisUtil {
             }
 
             QueryWrapper<BaseWorkTime> qw = new QueryWrapper<>();
-            qw.eq("goods_no",key1);
+            qw.eq("material_code",key1);
             qw.eq("flow_type",key3);
             obj = workTimeService.getOne(qw,false);
 
@@ -189,7 +189,7 @@ public class WmsRedisUtil {
                 return obj;
             }
             QueryWrapper<ConfStrategyGrOrderBy> qw = new QueryWrapper<>();
-            qw.eq("wh_no",key1);
+            qw.eq("warehouse_code",key1);
             qw.eq("stor_type_no",key2);
             obj = strategyGrOrderByService.getOne(qw, false);
             if (obj == null) {
@@ -210,7 +210,7 @@ public class WmsRedisUtil {
                 return obj;
             }
             QueryWrapper<ConfStrategyGiOrderBy> qw = new QueryWrapper<>();
-            qw.eq("wh_no",key1);
+            qw.eq("warehouse_code",key1);
             qw.eq("stor_type_no",key2);
             obj = strategyGiOrderByService.getOne(qw, false);
 
@@ -231,7 +231,7 @@ public class WmsRedisUtil {
                 return obj;
             }
             QueryWrapper<ConfWh> qw = new QueryWrapper<>();
-            qw.eq("wh_no",key1);
+            qw.eq("warehouse_code",key1);
             obj = whService.getOne(qw, false);
             redisUtil.set(sb.toString(), obj);
             log.info("存入缓存：{}",sb);
@@ -244,8 +244,8 @@ public class WmsRedisUtil {
     public BaseWorkTime queryWorkTime(String code,String type, String taskType){
         return (BaseWorkTime) queryConfTableType("base_work_time", code, type, taskType, null, null, null, null, null, null, null);
     }
-    public ConfWhControl queryConfWhControl(String whNo){
-        return (ConfWhControl) queryConfTableType("conf_wh_control", whNo, null, null, null, null, null, null, null, null, null);
+    public ConfWhControl queryConfWhControl(String warehouseCode){
+        return (ConfWhControl) queryConfTableType("conf_wh_control", warehouseCode, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -254,15 +254,15 @@ public class WmsRedisUtil {
      * @param key1 班次
      * @param key2 操作
      * @param key3 单号
-     * @param goodsNo
+     * @param materialCode
      * @param priority
      * @param gzr 工作日
-     * @param whNo
+     * @param warehouseCode
      * @param binNo
-     * @param suplyCode
+     * @param supplierCode
      * @return
      */
-    public List<Object> queryRedisList(String confType, String key1, String key2, String key3, String goodsGroup, String priority, Date gzr,String whNo,String binNo,String suplyCode){
+    public List<Object> queryRedisList(String confType, String key1, String key2, String key3, String goodsGroup, String priority, Date gzr,String warehouseCode,String binNo,String supplierCode){
 
         StringBuilder sb = new StringBuilder(CommonConstant.PREFIX_REDIS_CONF);
         if ("get_oper_user".equals(confType)){
@@ -300,8 +300,8 @@ public class WmsRedisUtil {
                 qwUserConf.in(BaseUserConf::getUserNo,userNos);
                 qwUserConf.eq(BaseUserConf::getConfItem,key2); // 操作
                 qwUserConf.eq(BaseUserConf::getPriority,priority); // 优先级
-                if (StringUtils.isNotBlank(whNo)){ // 仓库编号
-                    qwUserConf.like(BaseUserConf::getWhNo,whNo);
+                if (StringUtils.isNotBlank(warehouseCode)){ // 仓库编号
+                    qwUserConf.like(BaseUserConf::getWarehouseCode,warehouseCode);
                 }
                 if (StringUtils.isNotBlank(goodsGroup)){    // 物料组
                     qwUserConf.and(q -> {
@@ -309,9 +309,9 @@ public class WmsRedisUtil {
                     });
                 }
 
-                if (StringUtils.isNotBlank(suplyCode)){ // 关联供应商
+                if (StringUtils.isNotBlank(supplierCode)){ // 关联供应商
                     qwUserConf.and(q -> {
-                        q.like(BaseUserConf::getSupplyNo,suplyCode).or()
+                        q.like(BaseUserConf::getSupplyNo,supplierCode).or()
                                 .isNull(BaseUserConf::getSupplyNo);
                     });
                 }
@@ -368,15 +368,15 @@ public class WmsRedisUtil {
     }
 
 
-    public ConfStorType queryStorType(String storTypeNo, String whNo) {
+    public ConfStorType queryStorType(String storTypeNo, String warehouseCode) {
 
-        return  (ConfStorType) queryConfTableType("conf_store_type", whNo, storTypeNo, null, null, null, null, null, null, null, null);
+        return  (ConfStorType) queryConfTableType("conf_store_type", warehouseCode, storTypeNo, null, null, null, null, null, null, null, null);
 
     }
 
-    public BigDecimal getWorkTime(String goodsNo, String goodsType,String taskType) {
+    public BigDecimal getWorkTime(String materialCode, String goodsType,String taskType) {
 
-        BaseWorkTime workTime = (BaseWorkTime) queryConfTableType("base_work_time", goodsNo, goodsType, taskType, null, null, null, null, null, null, null);
+        BaseWorkTime workTime = (BaseWorkTime) queryConfTableType("base_work_time", materialCode, goodsType, taskType, null, null, null, null, null, null, null);
         if (workTime == null) {
             workTime = new BaseWorkTime();
             workTime.setStandardHour(BigDecimal.ONE);

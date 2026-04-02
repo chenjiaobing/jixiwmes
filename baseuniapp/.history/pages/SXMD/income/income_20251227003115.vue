@@ -107,7 +107,7 @@
 			const SN = ref('')
 			const GMASn = ref('')
 			const bcOBJ = ref({})
-			const whNo = ref('')
+			const warehouseCode = ref('')
 			const modalShow = ref(false)
 			const uSelectShow = ref(false)
 			const popupshow = ref(false)
@@ -165,12 +165,12 @@
 		})
 
 		onShow(() => {
-			whNo.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			warehouseCode.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			// loadData2(1)
-			if(whNo.value == 'PMC'){
+			if(warehouseCode.value == 'PMC'){
 				// isSaoMiaoA4.value = true
 				form.query6 = 'DL10'
-			}else if(whNo.value == 'PMP'){
+			}else if(warehouseCode.value == 'PMP'){
 				// this.$http.get('/sys/dict/getDictItems/A5JIAOYAN').then(res => {
 				// 	if(res.data.success) {
 				// 		this.isSaoMiaoA4 = res.data.result[0].value == 1?true:false
@@ -202,7 +202,7 @@
 				SN,
 				GMASn,
 				bcOBJ,
-				whNo,
+				warehouseCode,
 				modalShow,
 				uSelectShow,
 				popupshow,
@@ -293,7 +293,7 @@
 				let data = {
 					params:{
 						listType:'SXruku',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						pageNo: 1,
 						pageSize: 1000000
 					}
@@ -316,7 +316,7 @@
 						}
 					})
 					this.data.map(item=>{
-						item.query10 = this.whNo != 'PMP'?this.boxNum:this.PWDboxNum
+						item.query10 = this.warehouseCode != 'PMP'?this.boxNum:this.PWDboxNum
 					})
 				}else if(this.selectkey == "SX_KUWEI_SHUXING"){
 					this.form.query6 = e[0].value
@@ -347,7 +347,7 @@
 				let data = {
 					params:{
 						listType:'SXkunbaobaocai',
-						query02:this.whNo, // 仓库
+						query02:this.warehouseCode, // 仓库
 						query03:e?e:this.data[0].query01,// 物料编码
 					}
 				}
@@ -377,7 +377,7 @@
 								this.uSelectShow = true
 							}else{
 								this.data.map(item=>{
-									item.query10 = this.whNo != 'PMP'?this.boxNum:this.PWDboxNum
+									item.query10 = this.warehouseCode != 'PMP'?this.boxNum:this.PWDboxNum
 								})	
 								if(this.data.length > 0){
 									this.dataCountMethod(1)
@@ -407,7 +407,7 @@
 							if(e == 'SX_KUWEI_SHUXING'){
 								let arr = []
 								res.data.result.map(item=>{
-									if(item.text == this.whNo){
+									if(item.text == this.warehouseCode){
 										arr.push({value: item.value, label: item.value })
 									}
 								})
@@ -436,7 +436,7 @@
 			},
 			// 完成编辑序列号数量
 			itemTextEditSave(){
-				let bud = this.whNo != 'PMP'?this.boxNum:this.PWDboxNum
+				let bud = this.warehouseCode != 'PMP'?this.boxNum:this.PWDboxNum
 				if(Number(this.dataobj.query10)  > Number(bud)) return this.$refs.uToast.show({title: '数量不可以大于包材装箱数量',type: 'error'}) 
 				this.data.slice(this.dataobjindex,1,this.dataobj)
 				this.popupshow2 = false
@@ -482,7 +482,7 @@
 				let data = {
 					listType:"SNSaoMiaoBaoCun",// 操作类型
 					query01:"SNSaoMiaoBaoCun", // 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					query03:arr.join(","),// SN_-SKU_-数量_-单位_-GM-A板信息
 					query04:this.form.query2,// 传票
 					query05:this.bcOBJ.query03,// 包材
@@ -649,7 +649,7 @@
 						}
 						obj.query01 = this.SXWLBD
 					}
-					if(this.whNo == 'PMP'){
+					if(this.warehouseCode == 'PMP'){
 						this.PWDboxNum = obj.query03
 					}
 					let data = { 
@@ -699,13 +699,13 @@
 										this.form["query1"] = ""
 										return 
 									}
-									if(!y && this.whNo == 'PMP' && item.query06 == '出口GM'){
+									if(!y && this.warehouseCode == 'PMP' && item.query06 == '出口GM'){
 										this.popupshow = true
 										this.resetFocus('Focus11')
 										return
 									}
 									
-									// if(!y && this.whNo == 'PMP' && item.query06 == '日产'){
+									// if(!y && this.warehouseCode == 'PMP' && item.query06 == '日产'){
 									// 	this.ISDfengrichan = true
 									// 	this.resetFocus('Focus12')
 									// 	return
@@ -725,7 +725,7 @@
 										query03:item.query02, 
 										query04:item.query03, 
 										query20:this.form["query1"], 
-										query10:this.whNo != 'PMP'?this.boxNum:this.PWDboxNum,
+										query10:this.warehouseCode != 'PMP'?this.boxNum:this.PWDboxNum,
 										query11})
 									this.dataCountMethod()
 								}).catch((err)=>{
@@ -734,7 +734,7 @@
 									this.resetFocus('Focus1')
 								})
 							}else{
-								if(!y && this.whNo == 'PMP' && item.query06 == '出口GM'){
+								if(!y && this.warehouseCode == 'PMP' && item.query06 == '出口GM'){
 									this.popupshow = true
 									this.resetFocus('Focus11')
 									return
@@ -753,7 +753,7 @@
 									query03:item.query02,
 									query04:item.query03,
 									query20:this.form["query1"],
-									query10:this.whNo != 'PMP'?this.boxNum:this.PWDboxNum,
+									query10:this.warehouseCode != 'PMP'?this.boxNum:this.PWDboxNum,
 									query11:obj1?obj1.query01+','+obj1.query02+','+obj1.query03+','+obj1.query04+','+obj1.query05+','+obj1.query06+','+obj1.query07:'',
 								})
 								this.dataCountMethod()

@@ -47,7 +47,7 @@
 			return {
 				popupshow2:false,
 				dataobj:{},
-				whNo:"",
+				warehouseCode:"",
 				params: {
 					pageNo: 1,
 					pageSize: 10
@@ -103,7 +103,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods: {
 			empty(){

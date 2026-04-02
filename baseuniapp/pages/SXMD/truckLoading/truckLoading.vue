@@ -97,7 +97,7 @@
 	export default {
 		data() {
 			return {
-				whNo:"",
+				warehouseCode:"",
 				value: '京A11223',
 				inputIndex:-1,
 				CP_GH:'CP',
@@ -171,7 +171,7 @@
 		},
 		
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods: {
 			radioGroupChange(){
@@ -188,7 +188,7 @@
 					params:{
 						listType:'guihao_jipei',
 						query02:"jipei",
-						query03:this.whNo,
+						query03:this.warehouseCode,
 						query04:"SXDaiKunBaoQu",
 					}
 				}
@@ -245,7 +245,7 @@
 				let data = {
 					params:{
 						listType:'SXyigongxuyaozhuanggui',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1,
 					}
 				}
@@ -262,7 +262,7 @@
 				let data = {
 					params:{
 						listType:'SXyizhuangguishuju',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1,
 					}
 				}
@@ -428,7 +428,7 @@
 				let data = {
 					params:{
 						listType:'SX_zhuangche_jipei',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1,
 						query04:this.form.query3,
 					}
@@ -509,7 +509,7 @@
 				let data = {
 					  listType:"SXzhuangchebaocun",// 操作类型
 					  query06:e.query02,
-					  query07:this.whNo,
+					  query07:this.warehouseCode,
 					  query08:this.form.query2,
 					  query03:this.FileUrl.join(","),
 				}

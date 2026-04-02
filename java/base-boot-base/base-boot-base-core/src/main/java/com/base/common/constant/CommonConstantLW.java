@@ -37,7 +37,7 @@ public interface CommonConstantLW {
     String TASK_STATUS_WWC_EN = "wwc";
     String TASK_TYPE_JIPEI = "jipei";
     String TASK_TYPE_FALIAO = "faliao";
-    String BASE_WH_NO_A001 = "A001";
+    String BASE_warehouse_code_A001 = "A001";
     String TASK_TYPE_CHAIBAO = "chaibao";
     String TASK_TYPE_XTZH = "xtzh";
     String TASK_TYPE_CHAIBAO_ZH = "拆包";
@@ -90,6 +90,12 @@ public interface CommonConstantLW {
 
     String TASK_TYPE_ZMCHAIBAO = "zmchaibao";
     String DICT_PC_GEN_FALIAO_NEW_BOX_NO = "FALIAO_NEW_BOX_NO";
+    Object SX_ZHI_LIANG_PAN_DING =  "SXZhiLiangPanDing";
+    Object TASK_STATUS_WWC =  "WWC";
+    Object TASK_STATUS_YQX =  "YQX";
+    Object TASK_STATUS_YRC =  "YRC";
+    String REQ_TYPE_HQZY =  "HQZY";
+    Object SX_DAI_LIHUO_QU =  "SXDaiLiHuoQu";
 }
 
 

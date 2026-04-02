@@ -6,7 +6,7 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="仓库代码">
-              <a-input placeholder="请输入仓库代码" v-model="queryParam.whNo"></a-input>
+              <a-input placeholder="请输入仓库代码" v-model="queryParam.warehouseCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -167,7 +167,7 @@
           {
             title:'仓库代码',
             align:"center",
-            dataIndex: 'whNo'
+            dataIndex: 'warehouseCode'
           },
           {
             title:'员工编号',
@@ -293,7 +293,7 @@
       },
       getSuperFieldList() {
         let fieldList=[];
-        fieldList.push({type:'string',value:'whNo',text:'仓库代码',dictCode:''})
+        fieldList.push({type:'string',value:'warehouseCode',text:'仓库代码',dictCode:''})
         fieldList.push({type:'string',value:'userNo',text:'员工编号',dictCode:''})
         fieldList.push({type:'string',value:'userName',text:'操作人',dictCode:''})
         fieldList.push({type:'string',value:'userSkill',text:'员工技能',dictCode:''})

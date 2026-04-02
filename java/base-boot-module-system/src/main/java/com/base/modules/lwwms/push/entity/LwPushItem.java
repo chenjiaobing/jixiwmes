@@ -89,7 +89,7 @@ public class LwPushItem implements Serializable {
 	/**工厂*/
 	@Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private String werks;
+    private String factory;
 	/**存储地点*/
 	@Excel(name = "存储地点", width = 15)
     @ApiModelProperty(value = "存储地点")

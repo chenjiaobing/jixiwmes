@@ -80,10 +80,10 @@ public class BaseGoodsChangeUnit implements Serializable {
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**物料件号*/
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**原始单位*/
 	@Excel(name = "原始单位", width = 15)
     @ApiModelProperty(value = "原始单位")

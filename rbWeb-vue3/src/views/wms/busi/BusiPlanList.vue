@@ -28,12 +28,12 @@
           <template v-if="toggleSearchStatus">
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商代码')">
-              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
+              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.supplierCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商名称')">
-              <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.suplyName"></a-input>
+              <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplierName"></a-input>
             </a-form-item>
           </a-col> -->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -435,12 +435,12 @@ export default {
         // {
         //   title: this.$t('供应商代码'),
         //   align: 'center',
-        //   dataIndex: 'suplyCode'
+        //   dataIndex: 'supplierCode'
         // },
         // {
         //   title: this.$t('供应商名称'),
         //   align: 'center',
-        //   dataIndex: 'suplyName'
+        //   dataIndex: 'supplierName'
         // },
         // {
         //   title: this.$t('单位'),
@@ -526,7 +526,7 @@ export default {
         // {
         //   title:'仓库代码',
         //   align:"center",
-        //   dataIndex: 'whNo'
+        //   dataIndex: 'warehouseCode'
         // },
         // {
         //   title:'实际数量',
@@ -727,8 +727,8 @@ export default {
     getSuperFieldList() {
       let fieldList = []
       fieldList.push({ type: 'string', value: 'mesNo', text: 'MES计划编号', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierCode', text: '供应商代码', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierName', text: '供应商名称', dictCode: '' })
       // fieldList.push({type:'string',value:'planNo',text:'计划编号',dictCode:''})
       // fieldList.push({type:'string',value:'planId',text:'计划ID',dictCode:''})
       fieldList.push({ type: 'string', value: 'seq', text: '排班顺序', dictCode: '' })
@@ -745,7 +745,7 @@ export default {
       // fieldList.push({type:'string',value:'status',text:'状态',dictCode:''})
       // fieldList.push({type:'string',value:'linkPlanNo',text:'关联计划编号',dictCode:''})
       // fieldList.push({type:'string',value:'priority',text:'优先级',dictCode:''})
-      // fieldList.push({type:'popup',value:'whNo',text:'仓库代码', popup:{code:'conf_wh',field:'wh_no',orgFields:'wh_no',destFields:'whNo'}})
+      // fieldList.push({type:'popup',value:'warehouseCode',text:'仓库代码', popup:{code:'conf_wh',field:'warehouse_code',orgFields:'warehouse_code',destFields:'warehouseCode'}})
       fieldList.push({ type: 'string', value: 'fulfilProd', text: '成品名称', dictCode: '' })
       // fieldList.push({type:'BigDecimal',value:'actualNum',text:'实际数量',dictCode:''})
       // fieldList.push({type:'int',value:'isXuni',text:'是否虚拟件',dictCode:'is_select'})

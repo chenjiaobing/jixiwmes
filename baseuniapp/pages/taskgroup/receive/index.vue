@@ -444,8 +444,8 @@
 					item.array = itemArray;
 					item.source = info.query05;
 					item.tar = info.query08;
-					item.goodsNo = info.query09;
-					item.goodsName = info.query10;
+					item.materialCode = info.query09;
+					item.materialName = info.query10;
 					taskList.value.push(item);
 				}
 
@@ -500,8 +500,8 @@
 					item.array = itemArray;
 					item.source = info.query05;
 					item.tar = info.query08;
-					item.goodsNo = info.query09;
-					item.goodsName = info.query10;
+					item.materialCode = info.query09;
+					item.materialName = info.query10;
 					taskList.value.push(item);
 				}
 			};
@@ -713,8 +713,8 @@
 						tpwz: info.query08,
 						process: 0,
 						dayId: info.query09,
-						goodsNo: info.query12,
-						goodsName: info.query13,
+						materialCode: info.query12,
+						materialName: info.query13,
 						taskNum: info.query11,
 						stackNo: info.query15,
 						array: [],
@@ -761,8 +761,8 @@
 						level: info.query06,
 						omNo: info.query01,
 						process: 0,
-						goodsNo: info.query04,
-						goodsName: info.query05,
+						materialCode: info.query04,
+						materialName: info.query05,
 						taskNum: info.query02,
 						array: [],
 					};

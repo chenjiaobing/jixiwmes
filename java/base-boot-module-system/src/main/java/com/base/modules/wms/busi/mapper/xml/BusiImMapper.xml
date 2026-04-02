@@ -4,9 +4,9 @@
 
     <select id="getGyscssh" resultType="java.util.Map">
         SELECT
-        b.SUPLY_CODE as supply_name,
-        b.GOODS_NO as goods_no,
-        b.GOODS_NAME as goods_name,
+        b.supplier_code as supplier_name,
+        b.material_code as material_code,
+        b.material_name as material_name,
         b.BATCH_NO as batch,
         CONVERT(varchar(19),a.EXPECT_TIME,20) as pre_send_time,
         CONVERT(varchar(19),a.ACT_TIME,20) as actual_send_time
@@ -27,7 +27,7 @@
         busi_im a
         <where>
             <if test="list !=null  and list.size() > 0">
-                and a.SUPLY_CODE in
+                and a.supplier_code in
                 <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
                     #{id}
                 </foreach>
@@ -55,7 +55,7 @@
 	        base_user bu
 	    LEFT JOIN base_user_conf buc ON bu.USER_NO = buc.USER_NO
         WHERE
-	        buc.wh_no = #{whNo}
+	        buc.warehouse_code = #{warehouseCode}
         GROUP BY
 	        buc.USER_NO;
     </select>
@@ -72,8 +72,8 @@
         A.ATTR5,
         A.TENANT_ID,
         A.IM_NO,
-        A.GOODS_NO,
-        A.GOODS_NAME,
+        A.material_code,
+        A.material_name,
         A.UNIT,
         A.PLAN_NUM,
         A.ACT_NUM,
@@ -89,8 +89,8 @@
         A.status,
         A.is_return,
         A.IS_SONGJIAN,
-        A.SUPLY_CODE,
-        A.SUPLY_NAME,
+        A.supplier_code,
+        A.supplier_name,
         A.box_num_unit,
         A.im_goods_type,
         A.ys_num,

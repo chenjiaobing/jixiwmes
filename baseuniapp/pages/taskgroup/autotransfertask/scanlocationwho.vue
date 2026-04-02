@@ -2,16 +2,16 @@
 	<view class="task-wrapper">
 		<view class="task-top-info">
 				<view class="info-detail">
-					物料件号：<text>{{taskYiku.goodsNo}}</text>
+					物料件号：<text>{{taskYiku.materialCode}}</text>
 				</view>
 				<view class="info-detail">
-					物料名称：<text>{{taskYiku.goodsName}}</text>
+					物料名称：<text>{{taskYiku.materialName}}</text>
 				</view>
 				<view class="info-detail">
 					生产日期:<text>{{taskYiku.imBatchNo}}</text>
 				</view>
 				<view class="info-detail">
-					供应商名称：<text>{{taskYiku.suplyName}}</text>
+					供应商名称：<text>{{taskYiku.supplierName}}</text>
 				</view>
 				<view class="info-detail">
 					移库数量：<text>{{taskYiku.completeNum}}</text>
@@ -154,9 +154,9 @@
 						stackNo:this.taskYiku.stackNo,
 						tarStackNo: this.taskYiku.tarStackNo,
 						operUser: this.taskYiku.operUser,
-						whNo:this.taskYiku.whNo,
-						goodsNo: this.taskYiku.goodsNo,
-						suplyCode: this.taskYiku.suplyCode,
+						warehouseCode:this.taskYiku.warehouseCode,
+						materialCode: this.taskYiku.materialCode,
+						supplierCode: this.taskYiku.supplierCode,
 						storageType: this.taskYiku.attr1,
 					}
 				}

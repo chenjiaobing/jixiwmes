@@ -114,7 +114,7 @@ public class BusiWork implements Serializable {
     /**物料名称*/
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**加工数量*/
 	@Excel(name = "加工数量", width = 15)
     @ApiModelProperty(value = "加工数量")
@@ -155,7 +155,7 @@ public class BusiWork implements Serializable {
     /**仓库编号*/
     @Excel(name = "投料仓库编号", width = 15)
     @ApiModelProperty(value = "投料仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
     /**关联单号*/
     @Excel(name = "关联单号", width = 15)
     @ApiModelProperty(value = "关联单号")
@@ -171,11 +171,11 @@ public class BusiWork implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
     /**取消数量*/
      @Excel(name = "未配料数量", width = 15)
     @ApiModelProperty(value = "未配料数量")
@@ -216,7 +216,7 @@ public class BusiWork implements Serializable {
     @TableField(exist = false)
     @Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private java.lang.String werks;
+    private java.lang.String factory;
     @TableField(exist = false)
     @Excel(name = "库存地点", width = 15)
     @ApiModelProperty(value = "库存地点")

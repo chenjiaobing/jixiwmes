@@ -64,7 +64,7 @@ public class BusiPoHPage {
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
 	@ApiModelProperty(value = "供应商名称")
-    private String supplyName;
+    private String supplierName;
 	/**联系人*/
 	@Excel(name = "联系人", width = 15)
 	@ApiModelProperty(value = "联系人")
@@ -114,7 +114,7 @@ public class BusiPoHPage {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
 	@ApiModelProperty(value = "仓库编号")
-	private String whNo;
+	private String warehouseCode;
 
 	@ExcelCollection(name="采购订单详情")
 	@ApiModelProperty(value = "采购订单详情")

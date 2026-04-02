@@ -47,15 +47,15 @@ public interface SysRemoteApi {
     Result<?> queryListBusiImBox(JSONObject obj);
 
     @GetMapping("/base/lwebapi/getStockWvListPage")
-    Result<?> getStockWvListPage(@RequestParam(name = "goodsNo") String goodsNo,
+    Result<?> getStockWvListPage(@RequestParam(name = "materialCode") String materialCode,
                                  @RequestParam(name = "imBatchNo") String imBatchNo,
-                                 @RequestParam(name = "suplyCode") String suplyCode,
+                                 @RequestParam(name = "supplierCode") String supplierCode,
                                  @RequestParam(name = "storTypeNo") String storTypeNo,
                                  @RequestParam(name = "barCode") String barCode,
                                  @RequestParam(name = "zeroBoxNum") String zeroBoxNum,
                                  @RequestParam(name = "storageCode") String storageCode,
                                  @RequestParam(name = "useType") String useType,
-                                 @RequestParam(name = "whNo") String whNo);
+                                 @RequestParam(name = "warehouseCode") String warehouseCode);
 
     @RequestMapping("/base/lwebapi/getStockWvList")
     Result<?> getStockWvList(BusiStockWv busiStockWv);
@@ -68,7 +68,7 @@ public interface SysRemoteApi {
                         @RequestParam(name = "binNo") String binNo,
                         @RequestParam(name = "type") String type,
                         @RequestParam(name = "useType") String useType,
-                        @RequestParam(name = "whNo") String whNo
+                        @RequestParam(name = "warehouseCode") String warehouseCode
     );
 
 

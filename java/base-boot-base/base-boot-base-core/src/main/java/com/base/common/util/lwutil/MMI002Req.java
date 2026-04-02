@@ -44,7 +44,7 @@ public class MMI002Req {
         /**
          * 工厂代码
          */
-        private String werks;
+        private String factory;
 
         /**
          * 是否获取MRP视图

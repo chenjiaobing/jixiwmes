@@ -8,7 +8,7 @@
     </select>
 
     <select id="selectGoodsNo" resultType="java.lang.String">
-        SELECT TOP 1 goods_no FROM base_goods_supply WHERE SUPPLY_GOODS_NO=#{goodsNo}
+        SELECT TOP 1 material_code FROM base_goods_supply WHERE SUPPLY_material_code=#{materialCode}
     </select>
 
     <select id="selectBomb" resultType="com.base.modules.jeeoms.entity.BaseBomChildren">
@@ -16,7 +16,7 @@
     </select>
 
     <select id="selectBaseBom" resultType="java.lang.String">
-        SELECT SEQ FROM base_bom where MOTHER_NO1 =#{goodsNo} and whole_supply_no=#{wholeSupplyNo}
+        SELECT SEQ FROM base_bom where MOTHER_NO1 =#{materialCode} and whole_supply_no=#{wholeSupplyNo}
     </select>
     <insert id="insetTest" >
         INSERT into oms_test VALUES(null,'llishi')

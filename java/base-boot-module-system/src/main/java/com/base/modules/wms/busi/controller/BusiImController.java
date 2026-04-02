@@ -251,22 +251,22 @@ public class BusiImController {
             }
         }
         //数据隔离 一对多  多供应商-多仓库
-        if (StringUtil.isNotEmpty(login.getWhNos())) {
-            queryWrapper.in("wh_no", login.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(login.getWarehouseCodes())) {
+            queryWrapper.in("warehouse_code", login.getWarehouseCodes().split(","));
         }
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            queryWrapper.in("SUPLY_CODE", login.getSuplyCodes().split(","));
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            queryWrapper.in("supplier_code", login.getSupplierCodes().split(","));
         }
 
         Page<BusiIm> page = new Page<BusiIm>(pageNo, pageSize);
         IPage<BusiIm> pageList = busiImService.page(page, queryWrapper);
         if (CollectionUtil.isNotEmpty(pageList.getRecords())) {
             pageList.getRecords().stream().forEach(item -> {
-//                if (StringUtil.isNotEmpty(item.getWhNo())) {
+//                if (StringUtil.isNotEmpty(item.getWarehouseCode())) {
 //                    LambdaQueryWrapper<ConfWh> confWhLambdaQueryWrapper = new LambdaQueryWrapper<>();
-//                    ConfWh one = confWhService.getOne(confWhLambdaQueryWrapper.eq(ConfWh::getWhNo, item.getWhNo()));
+//                    ConfWh one = confWhService.getOne(confWhLambdaQueryWrapper.eq(ConfWh::getWarehouseCode, item.getWarehouseCode()));
 //                    if (Objects.nonNull(one)) {
-//                        item.setWhNo(one.getWhName());
+//                        item.setWarehouseCode(one.getWhName());
 //                    }
 //                }
                 if (wmsCheckUtil.getProdHL()) {
@@ -323,11 +323,11 @@ public class BusiImController {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
 
         //数据隔离 一对多  多供应商-多仓库
-        if (StringUtil.isNotEmpty(login.getWhNos())) {
-            queryWrapper.in("wh_no", login.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(login.getWarehouseCodes())) {
+            queryWrapper.in("warehouse_code", login.getWarehouseCodes().split(","));
         }
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            queryWrapper.in("SUPLY_CODE", login.getSuplyCodes().split(","));
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            queryWrapper.in("supplier_code", login.getSupplierCodes().split(","));
         }
         if (TASK_DAYPLAN_STATUS_WWC.equals(status)) {
             queryWrapper.ne("status", TASK_DAYPLAN_STATUS_YWC);
@@ -378,16 +378,16 @@ public class BusiImController {
                         for (int i = 0; i < busiImPage.getBusiImInfoList().size(); i++) {
                             BusiImInfo imInfo = busiImPage.getBusiImInfoList().get(i);
                             if (!imInfo.getImCrenel().equals("人工口")) {
-                                return Result.error("C093(02):入库主表-添加,[%s]:物料信息不支持自动口入库！",imInfo.getGoodsNo());
+                                return Result.error("C093(02):入库主表-添加,[%s]:物料信息不支持自动口入库！",imInfo.getMaterialCode());
                             }
                             if (!imInfo.getImBinType().equals("Z")) {
-                                return Result.error("C093(03):入库主表-添加,[%s]:物料信息只能入皱烟库！",imInfo.getGoodsNo());
+                                return Result.error("C093(03):入库主表-添加,[%s]:物料信息只能入皱烟库！",imInfo.getMaterialCode());
                             }
                         }
                     } else if ("CGRK".equals(busiImPage.getOrderType())) {
                         for (int i = 0; i < busiImPage.getBusiImInfoList().size(); i++) {
                             BusiImInfo imInfo = busiImPage.getBusiImInfoList().get(i);
-                            BaseGoods one = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, imInfo.getGoodsNo()).one();
+                            BaseGoods one = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, imInfo.getMaterialCode()).one();
                             String eachDBoxNum = "1500";
                             if (Objects.nonNull(one)) {
                                 //自然件条数
@@ -395,22 +395,22 @@ public class BusiImController {
                                 //跺型数量
                                 String trayProp = one.getTrayProp();
                                 if (StringUtil.isEmpty(mtrrateqty)) {
-                                    return Result.error( "C093(04):入库主表-添加,[%s]:物料自然件条数不能为空",imInfo.getGoodsNo());
+                                    return Result.error( "C093(04):入库主表-添加,[%s]:物料自然件条数不能为空",imInfo.getMaterialCode());
                                 }
                                 String integerPattern = "\\d+";
                                 Pattern pattern = Pattern.compile(integerPattern);
                                 Matcher matcher = pattern.matcher(mtrrateqty);
                                 if (!matcher.matches()) {
-                                    return Result.error( "C093(05):入库主表-添加,[%s]:物料自然件条数只能是整数",imInfo.getGoodsNo());
+                                    return Result.error( "C093(05):入库主表-添加,[%s]:物料自然件条数只能是整数",imInfo.getMaterialCode());
                                 }
                                 if (new BigDecimal(mtrrateqty).setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                                    return Result.error("C093(06):入库主表-添加,[%s]:物料自然件条数不能小于等于零",imInfo.getGoodsNo());
+                                    return Result.error("C093(06):入库主表-添加,[%s]:物料自然件条数不能小于等于零",imInfo.getMaterialCode());
                                 }
                                 if (StringUtil.isEmpty(trayProp)) {
-                                    return Result.error("C093(07):入库主表-添加,[%s]:物料跺型数量不能为空",imInfo.getGoodsNo());
+                                    return Result.error("C093(07):入库主表-添加,[%s]:物料跺型数量不能为空",imInfo.getMaterialCode());
                                 }
                                 if (new BigDecimal(trayProp).setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                                    return Result.error( "C093(08):入库主表-添加,[%s]:物料跺型数量不能小于等于零",imInfo.getGoodsNo());
+                                    return Result.error( "C093(08):入库主表-添加,[%s]:物料跺型数量不能小于等于零",imInfo.getMaterialCode());
                                 }
 
                                 try {
@@ -418,24 +418,24 @@ public class BusiImController {
                                     System.out.println(result);
                                     eachDBoxNum = String.valueOf(result);
                                 } catch (NumberFormatException e) {
-                                    return Result.error("C093(09):入库主表-添加,[%s]:物料跺型数量或自然间条数异常",imInfo.getGoodsNo());
+                                    return Result.error("C093(09):入库主表-添加,[%s]:物料跺型数量或自然间条数异常",imInfo.getMaterialCode());
                                 }
 
                             }
 
                             //每托条数
                             LambdaUpdateWrapper<BaseGoodsSupply> wrapper = new LambdaUpdateWrapper<>();
-                            wrapper.eq(BaseGoodsSupply::getGoodsNo, imInfo.getGoodsNo());
+                            wrapper.eq(BaseGoodsSupply::getMaterialCode, imInfo.getMaterialCode());
                             wrapper.set(BaseGoodsSupply::getEachDBoxNum, eachDBoxNum);
                             baseGoodsSupplyService.update(wrapper);
                         }
                     }
                 }
-                String whNo = busiIm.getWhNo();
-                if (StringUtils.isBlank(whNo)) {
+                String warehouseCode = busiIm.getWarehouseCode();
+                if (StringUtils.isBlank(warehouseCode)) {
                     return Result.error("C093(10):入库主表-添加,仓库编码不能为空！");
                 }
-                ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(whNo);
+                ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(warehouseCode);
                 if (whControl == null) {
                     return Result.error("C093(11):入库主表-添加,未找到仓库控制参数！请联系管理员在仓储实施中维护仓库控制参数");
                 }
@@ -610,10 +610,10 @@ public class BusiImController {
             for (BusiImInfo info : infoList) {
                 BusiImInfo imInfo = new BusiImInfo();
                 imInfo.setPlanNum(info.getPlanNum());
-                imInfo.setGoodsNo(info.getGoodsNo());
+                imInfo.setMaterialCode(info.getMaterialCode());
                 imInfo.setBatchNo(LocalDate.now().toString());
                 imInfo.setProductionTime(formattedDate);
-                imInfo.setGoodsName(info.getGoodsName());
+                imInfo.setMaterialName(info.getMaterialName());
                 imInfo.setImGoodsType("K");
                 imInfo.setImBinType(info.getImBinType());
                 imInfo.setImCrenel(info.getImCrenel());
@@ -625,13 +625,13 @@ public class BusiImController {
         String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_IM, imPage.getOrderType());
         imPage.setImNo("H" + code);
         imPage.setStatus("未完成");
-        imPage.setWhNo("A0000001");
+        imPage.setWarehouseCode("A0000001");
         //供应商
         imPage.setOrderType(busiIm.getOrderType());
         imPage.setCarNo(busiIm.getCarNo());
         imPage.setPlatformCode(busiIm.getPlatformCode());
-        imPage.setSuplyCode(busiIm.getSuplyCode());
-        imPage.setSuplyName(busiIm.getSuplyName());
+        imPage.setSupplierCode(busiIm.getSupplierCode());
+        imPage.setSupplierName(busiIm.getSupplierName());
         imPage.setExpectTime(date);
         busiImService.saveMain(imPage, imPage.getBusiImInfoList());
         BusiIm busiIm1 = busiImService.lambdaQuery().eq(BusiIm::getImNo, imPage.getImNo()).one();
@@ -651,7 +651,7 @@ public class BusiImController {
         Map<String, BusiImInfo> mergedMap = new HashMap<>();
 
         for (BusiImInfo busiImInfo : busiImInfoList) {
-            String key = busiImInfo.getGoodsNo();
+            String key = busiImInfo.getMaterialCode();
             mergedMap.merge(key, busiImInfo, (existingPlan, newPlan) -> {
                 existingPlan.setPlanNum(existingPlan.getPlanNum().add(newPlan.getPlanNum()));
                 return existingPlan;
@@ -678,8 +678,8 @@ public class BusiImController {
         List<String> supplyNos = new ArrayList<>();
         //数据隔离 一对多  多供应商-多仓库
 
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            String[] split = login.getSuplyCodes().split(",");
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            String[] split = login.getSupplierCodes().split(",");
             supplyNos = Arrays.asList(split);
         }
         Map<String, String> map = busiImService.getStatusTotal(supplyNos, shPlace, auth, orderType);
@@ -734,12 +734,12 @@ public class BusiImController {
                 for (int i = 0; i < busiImPage.getBusiImInfoList().size(); i++) {
                     //新数据
                     BusiImInfo busiImInfo = busiImPage.getBusiImInfoList().get(i);
-                    BaseGoods one = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, busiImInfo.getGoodsNo()).one();
+                    BaseGoods one = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, busiImInfo.getMaterialCode()).one();
                     if (StringUtil.isEmpty(one.getMtrrateqty())) {
-                        return Result.error("C093(20):入库主表-编辑,[goodsNo:%s]物料自然件条数不能为空",busiImInfo.getGoodsNo());
+                        return Result.error("C093(20):入库主表-编辑,[materialCode:%s]物料自然件条数不能为空",busiImInfo.getMaterialCode());
                     }
                     if (StringUtil.isEmpty(one.getJBar())) {
-                        return Result.error("C093(21):入库主表-编辑,[goodsNo:%s]物料件码不能为空",busiImInfo.getGoodsNo());
+                        return Result.error("C093(21):入库主表-编辑,[materialCode:%s]物料件码不能为空",busiImInfo.getMaterialCode());
                     }
                     //自然件条数
                     String mtrrateQty = one.getMtrrateqty();
@@ -747,29 +747,29 @@ public class BusiImController {
                     Pattern pattern = Pattern.compile(integerPattern);
                     Matcher matcher = pattern.matcher(mtrrateQty);
                     if (!matcher.matches()) {
-                        return Result.error("C093(22):入库主表-编辑,[goodsNo:%s]物料自然件条数只能是整数",busiImInfo.getGoodsNo());
+                        return Result.error("C093(22):入库主表-编辑,[materialCode:%s]物料自然件条数只能是整数",busiImInfo.getMaterialCode());
                     }
                     if (new BigDecimal(one.getMtrrateqty()).setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                        return Result.error("C093(23):入库主表-编辑,[goodsNo:%s]物料自然件条数不能小于等于零",busiImInfo.getGoodsNo());
+                        return Result.error("C093(23):入库主表-编辑,[materialCode:%s]物料自然件条数不能小于等于零",busiImInfo.getMaterialCode());
                     }
                     if (StringUtil.isEmpty(one.getAttr1())) {
-                        return Result.error("C093(24):入库主表-编辑,[goodsNo:%s]物料跺型代码不能为空",busiImInfo.getGoodsNo());
+                        return Result.error("C093(24):入库主表-编辑,[materialCode:%s]物料跺型代码不能为空",busiImInfo.getMaterialCode());
                     }
                     if (new BigDecimal(one.getAttr1()).setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                        return Result.error("C093(25):入库主表-编辑,[goodsNo:%s]物料跺型代码不能小于等于零",busiImInfo.getGoodsNo());
+                        return Result.error("C093(25):入库主表-编辑,[materialCode:%s]物料跺型代码不能小于等于零",busiImInfo.getMaterialCode());
                     }
                     if (StringUtil.isEmpty(one.getTrayProp())) {
-                        return Result.error("C093(26):入库主表-编辑,[goodsNo:%s]物料跺型数量不能为空",busiImInfo.getGoodsNo());
+                        return Result.error("C093(26):入库主表-编辑,[materialCode:%s]物料跺型数量不能为空",busiImInfo.getMaterialCode());
                     }
                     if (new BigDecimal(one.getTrayProp()).setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                        return Result.error("C093(27):入库主表-编辑,[goodsNo:%s]物料跺型数量不能小于等于零",busiImInfo.getGoodsNo());
+                        return Result.error("C093(27):入库主表-编辑,[materialCode:%s]物料跺型数量不能小于等于零",busiImInfo.getMaterialCode());
                     }
                     //跺型代码
                     String attr1 = one.getAttr1();
                     QueryWrapper<BaseGoods> queryWrapper = new QueryWrapper<>();
                     switch (attr1) {
                         case "1": //标准烟（1），垛型数量 30
-                            queryWrapper.select("GOODS_NO", "GOODS_NAME")
+                            queryWrapper.select("material_code", "material_name")
                                     .ge("KHLONGS", 400)
                                     .le("KHLONGS", 560)
                                     .ge("KHWIDTHS", 215)
@@ -779,17 +779,17 @@ public class BusiImController {
                                     .apply("2 * KHWIDTHS >= KHLONGS")
                                     .apply("2 * KHWIDTHS + KHLONGS <= 1000")
                                     .apply("3 * KHWIDTHS + KHLONGS <= 1250")
-                                    .lambda().eq(BaseGoods::getGoodsNo, busiImInfo.getGoodsNo())
+                                    .lambda().eq(BaseGoods::getMaterialCode, busiImInfo.getMaterialCode())
                                     .eq(BaseGoods::getAttr1, "1")
                                     .eq(BaseGoods::getTrayProp, "30");
                             BaseGoods baseGoods1 = baseGoodsService.getOne(queryWrapper);
                             if (baseGoods1 == null) {
-                                return Result.error("C093(28):入库主表-编辑,[goodsNo:%s]该卷烟（标准烟1）尺寸或剁型信息有误，请前往物料主数据维护在做操作！",busiImInfo.getGoodsNo());
+                                return Result.error("C093(28):入库主表-编辑,[materialCode:%s]该卷烟（标准烟1）尺寸或剁型信息有误，请前往物料主数据维护在做操作！",busiImInfo.getMaterialCode());
                             } else {
                                 break;
                             }
                         case "2": //细支烟（2），垛型数量 30
-                            queryWrapper.select("GOODS_NO", "GOODS_NAME")
+                            queryWrapper.select("material_code", "material_name")
                                     .ge("KHLONGS", 400)
                                     .le("KHLONGS", 580)
                                     .ge("KHWIDTHS", 215)
@@ -799,17 +799,17 @@ public class BusiImController {
                                     .apply("2 * KHWIDTHS >= KHLONGS")
                                     .apply("KHWIDTHS + KHLONGS <= 1000")
                                     .apply("4 * KHWIDTHS <= 1250")
-                                    .lambda().eq(BaseGoods::getGoodsNo, busiImInfo.getGoodsNo())
+                                    .lambda().eq(BaseGoods::getMaterialCode, busiImInfo.getMaterialCode())
                                     .eq(BaseGoods::getAttr1, "2")
                                     .eq(BaseGoods::getTrayProp, "30");
                             BaseGoods baseGoods2 = baseGoodsService.getOne(queryWrapper);
                             if (baseGoods2 == null) {
-                                return Result.error("C093(29):入库主表-编辑,[goodsNo:%s]该卷烟（细支烟2）尺寸或剁型信息有误，请前往物料主数据维护在做操作！",busiImInfo.getGoodsNo());
+                                return Result.error("C093(29):入库主表-编辑,[materialCode:%s]该卷烟（细支烟2）尺寸或剁型信息有误，请前往物料主数据维护在做操作！",busiImInfo.getMaterialCode());
                             } else {
                                 break;
                             }
                         case "3": //中支烟（3），垛型数量 20
-                            queryWrapper.select("GOODS_NO", "GOODS_NAME")
+                            queryWrapper.select("material_code", "material_name")
                                     .ge("KHLONGS", 400)
                                     .le("KHLONGS", 580)
                                     .ge("KHWIDTHS", 313)
@@ -819,12 +819,12 @@ public class BusiImController {
                                     .apply("2 * KHLONGS <= 1250")
                                     .apply("3 * KHWIDTHS <= 1250")
                                     .apply("KHLONGS + KHWIDTHS <= 1000")
-                                    .lambda().eq(BaseGoods::getGoodsNo, busiImInfo.getGoodsNo())
+                                    .lambda().eq(BaseGoods::getMaterialCode, busiImInfo.getMaterialCode())
                                     .eq(BaseGoods::getAttr1, "3")
                                     .eq(BaseGoods::getTrayProp, "20");
                             BaseGoods baseGoods3 = baseGoodsService.getOne(queryWrapper);
                             if (baseGoods3 == null) {
-                                return Result.error("C093(30):入库主表-编辑,[goodsNo:%s]该卷烟（中支烟3）尺寸或剁型信息有误，请前往物料主数据维护在做操作！",busiImInfo.getGoodsNo());
+                                return Result.error("C093(30):入库主表-编辑,[materialCode:%s]该卷烟（中支烟3）尺寸或剁型信息有误，请前往物料主数据维护在做操作！",busiImInfo.getMaterialCode());
                             } else {
                                 break;
                             }
@@ -833,18 +833,18 @@ public class BusiImController {
                                     lt(BaseGoods::getKhheighs, 240).or().gt(BaseGoods::getKhheighs, 600).or().
                                     lt(BaseGoods::getKhlongs, 400).or().gt(BaseGoods::getKhlongs, 580).or().
                                     lt(BaseGoods::getWidths, 215).or().gt(BaseGoods::getKhwidths, 350);
-                            queryWrapper.lambda().eq(BaseGoods::getGoodsNo, busiImInfo.getGoodsNo());
+                            queryWrapper.lambda().eq(BaseGoods::getMaterialCode, busiImInfo.getMaterialCode());
                             queryWrapper.lambda().eq(BaseGoods::getAttr1, "99");
                             queryWrapper.lambda().eq(BaseGoods::getTrayProp, "30");
                             List<BaseGoods> baseGoods5 = baseGoodsService.list(queryWrapper);
-                            baseGoods5 = baseGoods5.stream().filter(item -> item.getGoodsNo().equals(busiImInfo.getGoodsNo())).collect(Collectors.toList());
+                            baseGoods5 = baseGoods5.stream().filter(item -> item.getMaterialCode().equals(busiImInfo.getMaterialCode())).collect(Collectors.toList());
                             if (CollectionUtil.isEmpty(baseGoods5)) {
-                                return Result.error("C093(31):入库主表-编辑,[goodsNo:%s]该卷烟（其他99）尺寸或剁型信息有误，请前往物料主数据维护在做操作！",busiImInfo.getGoodsNo());
+                                return Result.error("C093(31):入库主表-编辑,[materialCode:%s]该卷烟（其他99）尺寸或剁型信息有误，请前往物料主数据维护在做操作！",busiImInfo.getMaterialCode());
                             } else {
                                 break;
                             }
                         default:
-                            return Result.error( "C093(32):入库主表-编辑,[goodsNo:%s,attr1:%s]未知的物料垛型代码",busiImInfo.getGoodsNo(),attr1);
+                            return Result.error( "C093(32):入库主表-编辑,[materialCode:%s,attr1:%s]未知的物料垛型代码",busiImInfo.getMaterialCode(),attr1);
                     }
                     if (busiImInfo.getImCrenel().equals("自动口")) {
                         int intValue1 = new BigDecimal(one.getAttr1()).setScale(0, RoundingMode.HALF_UP).intValue();
@@ -856,7 +856,7 @@ public class BusiImController {
                             case 3:
                                 break;
                             default:
-                                return Result.error("C093(33):入库主表-编辑,[goodsNo:%s]物料码垛类型不支持自动口",busiImInfo.getGoodsNo());
+                                return Result.error("C093(33):入库主表-编辑,[materialCode:%s]物料码垛类型不支持自动口",busiImInfo.getMaterialCode());
                         }
                     }
                     //箱数=条数除以自然件条数
@@ -872,17 +872,17 @@ public class BusiImController {
                         if (StringUtil.isNotEmpty(busiImInfo.getImCrenel())) {
                             inboundsorttaskIm.setDocktype(busiImInfo.getImCrenel());
                         } else {
-                            return Result.error("C093(34):入库主表-编辑,[goodsNo:%s]物料码垛口不能为空",busiImInfo.getGoodsNo());
+                            return Result.error("C093(34):入库主表-编辑,[materialCode:%s]物料码垛口不能为空",busiImInfo.getMaterialCode());
                         }
                         if (StringUtil.isNotEmpty(busiImInfo.getImBinType())) {
                             inboundsorttaskIm.setInboundarea(busiImInfo.getImBinType());
                         } else {
-                            return Result.error("C093(35):入库主表-编辑,[goodsNo:%s]物料存储区域不能为空",busiImInfo.getGoodsNo());
+                            return Result.error("C093(35):入库主表-编辑,[materialCode:%s]物料存储区域不能为空",busiImInfo.getMaterialCode());
                         }
                         if (StringUtil.isNotEmpty(busiImEntity.getImNo())) {
                             inboundsorttaskIm.setOrdernum(busiImEntity.getImNo());
                         } else {
-                            return Result.error("C093(36):入库主表-编辑,[goodsNo:%s]入库单号不能为空",busiImInfo.getGoodsNo());
+                            return Result.error("C093(36):入库主表-编辑,[materialCode:%s]入库单号不能为空",busiImInfo.getMaterialCode());
                         }
                         inboundsorttaskIm.setOnecode("0");
                         // 累加顺序号
@@ -891,52 +891,52 @@ public class BusiImController {
                         inboundsorttaskIm.setPlanno(countSumPlanNo);
                         inboundsorttaskIm.setField3(countSum);
 
-                        if (StringUtil.isNotEmpty(busiImInfo.getGoodsNo())) {
-                            inboundsorttaskIm.setItemid(busiImInfo.getGoodsNo());
+                        if (StringUtil.isNotEmpty(busiImInfo.getMaterialCode())) {
+                            inboundsorttaskIm.setItemid(busiImInfo.getMaterialCode());
                         } else {
-                            return Result.error("C093(37):入库主表-编辑,[goodsNo:%s]物料代码不能为空",busiImInfo.getGoodsNo());
+                            return Result.error("C093(37):入库主表-编辑,[materialCode:%s]物料代码不能为空",busiImInfo.getMaterialCode());
                         }
-                        if (StringUtil.isNotEmpty(busiImInfo.getGoodsName())) {
-                            inboundsorttaskIm.setItemname(busiImInfo.getGoodsName());
+                        if (StringUtil.isNotEmpty(busiImInfo.getMaterialName())) {
+                            inboundsorttaskIm.setItemname(busiImInfo.getMaterialName());
                         } else {
-                            return Result.error("C093(38):入库主表-编辑,[goodsNo:%s]物料名称不能为空",busiImInfo.getGoodsName());
+                            return Result.error("C093(38):入库主表-编辑,[materialCode:%s]物料名称不能为空",busiImInfo.getMaterialName());
                         }
                         if (StringUtil.isNotEmpty(one.getKhlongs().toString())) {
                             if (one.getKhlongs().setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                                return Result.error("C093(39):入库主表-编辑,[goodsNo:%s]物料每箱长度不能小于等于零",busiImInfo.getGoodsNo());
+                                return Result.error("C093(39):入库主表-编辑,[materialCode:%s]物料每箱长度不能小于等于零",busiImInfo.getMaterialCode());
                             } else {
                                 inboundsorttaskIm.setPlength(one.getKhlongs().toString());
                             }
                         } else {
-                            return Result.error("C093(40):入库主表-编辑,[goodsNo:%s]物料每箱长度不能为空",busiImInfo.getGoodsNo());
+                            return Result.error("C093(40):入库主表-编辑,[materialCode:%s]物料每箱长度不能为空",busiImInfo.getMaterialCode());
                         }
                         if (StringUtil.isNotEmpty(one.getKhwidths().toString())) {
                             if (one.getKhwidths().setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                                return Result.error("C093(41):入库主表-编辑,[goodsNo:%s]物料每箱宽度不能小于等于零",busiImInfo.getGoodsNo());
+                                return Result.error("C093(41):入库主表-编辑,[materialCode:%s]物料每箱宽度不能小于等于零",busiImInfo.getMaterialCode());
                             } else {
                                 inboundsorttaskIm.setPwidth(one.getKhwidths().toString());
                             }
                         } else {
-                            return Result.error("C093(42):入库主表-编辑,[goodsNo:%s]物料每箱宽度不能为空",busiImInfo.getGoodsNo());
+                            return Result.error("C093(42):入库主表-编辑,[materialCode:%s]物料每箱宽度不能为空",busiImInfo.getMaterialCode());
                         }
                         if (StringUtil.isNotEmpty(one.getKhheighs().toString())) {
                             if (one.getKhheighs().setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                                return Result.error("C093(43):入库主表-编辑,[goodsNo:%s]物料每箱高度不能小于等于零",busiImInfo.getGoodsNo());
+                                return Result.error("C093(43):入库主表-编辑,[materialCode:%s]物料每箱高度不能小于等于零",busiImInfo.getMaterialCode());
                             } else {
                                 inboundsorttaskIm.setPheigth(one.getKhheighs().toString());
                             }
                         } else {
-                            return Result.error("C093(44):入库主表-编辑,[goodsNo:%s]物料每箱高度不能为空",busiImInfo.getGoodsNo());
+                            return Result.error("C093(44):入库主表-编辑,[materialCode:%s]物料每箱高度不能为空",busiImInfo.getMaterialCode());
                         }
 
                         if (StringUtil.isNotEmpty(one.getGw())) {
                             if (new BigDecimal(one.getGw()).setScale(0, RoundingMode.HALF_UP).intValue() <= 0) {
-                                return Result.error("C093(45):入库主表-编辑,[goodsNo:%s]物料每箱重量不能小于等于零",busiImInfo.getGoodsNo());
+                                return Result.error("C093(45):入库主表-编辑,[materialCode:%s]物料每箱重量不能小于等于零",busiImInfo.getMaterialCode());
                             } else {
                                 inboundsorttaskIm.setPweight(one.getGw());
                             }
                         } else {
-                            return Result.error("C093(46):入库主表-编辑,[goodsNo:%s]物料每箱重量不能为空",busiImInfo.getGoodsNo());
+                            return Result.error("C093(46):入库主表-编辑,[materialCode:%s]物料每箱重量不能为空",busiImInfo.getMaterialCode());
                         }
                         //车牌号
                         inboundsorttaskIm.setField2(busiImPage.getCarNo());
@@ -959,18 +959,18 @@ public class BusiImController {
                         inboundsorttaskIm.setTrayType(one.getAttr1());
                         //
                         if (StringUtil.isEmpty(inboundsorttaskIm.getMtrrateqty()) || StringUtil.isEmpty(inboundsorttaskIm.getTrayProp())) {
-                            return Result.error("C093(97):入库主表-编辑,[goodsNo:%s]物料自然件条数跺型数量不能为空或者不能小于等于零",busiImInfo.getGoodsNo());
+                            return Result.error("C093(97):入库主表-编辑,[materialCode:%s]物料自然件条数跺型数量不能为空或者不能小于等于零",busiImInfo.getMaterialCode());
                         }
                         LambdaUpdateWrapper<BaseGoodsSupply> updateWrapper = new LambdaUpdateWrapper<>();
                         BigDecimal multiply = new BigDecimal(inboundsorttaskIm.getMtrrateqty()).multiply(new BigDecimal(inboundsorttaskIm.getTrayProp()));
                         int intValue = multiply.setScale(0, RoundingMode.HALF_UP).intValue();
-                        updateWrapper.eq(BaseGoodsSupply::getGoodsNo, busiImInfo.getGoodsNo()).set(BaseGoodsSupply::getEachDBoxNum, String.valueOf(intValue));
+                        updateWrapper.eq(BaseGoodsSupply::getMaterialCode, busiImInfo.getMaterialCode()).set(BaseGoodsSupply::getEachDBoxNum, String.valueOf(intValue));
                         baseGoodsSupplyService.update(updateWrapper);
                         inboundsorttaskImList.add(inboundsorttaskIm);
                     }
                     LambdaQueryWrapper<InboundsorttaskIm> inboundsorttaskImLambdaQueryWrapper = new LambdaQueryWrapper<>();
                     inboundsorttaskImLambdaQueryWrapper.eq(InboundsorttaskIm::getOrdernum, busiImEntity.getImNo());
-                    inboundsorttaskImLambdaQueryWrapper.eq(InboundsorttaskIm::getItemid, busiImInfo.getGoodsNo());
+                    inboundsorttaskImLambdaQueryWrapper.eq(InboundsorttaskIm::getItemid, busiImInfo.getMaterialCode());
                     inboundsorttaskImService.remove(inboundsorttaskImLambdaQueryWrapper);
                     inboundsorttaskImService.saveBatch(inboundsorttaskImList);
                 }
@@ -978,10 +978,10 @@ public class BusiImController {
                 for (int i = 0; i < busiImPage.getBusiImInfoList().size(); i++) {
                     BusiImInfo busiImInfo = busiImPage.getBusiImInfoList().get(i);
                     if (!busiImInfo.getImCrenel().equals("人工口")) {
-                        return Result.error("C093(47):入库主表-编辑,[goodsNo:%s]物料单据类型为退货入库，不支持自动口入库",busiImInfo.getGoodsNo());
+                        return Result.error("C093(47):入库主表-编辑,[materialCode:%s]物料单据类型为退货入库，不支持自动口入库",busiImInfo.getMaterialCode());
                     }
                     if (!busiImInfo.getImBinType().equals("Z")) {
-                        return Result.error("C093(48):入库主表-编辑,[goodsNo:%s]物料单据类型为退货入库，只能入皱烟库",busiImInfo.getGoodsNo());
+                        return Result.error("C093(48):入库主表-编辑,[materialCode:%s]物料单据类型为退货入库，只能入皱烟库",busiImInfo.getMaterialCode());
                     }
                 }
 
@@ -1245,8 +1245,8 @@ public class BusiImController {
                     List<BusiStockWv> stockWvs = stockWvService.getByStackNo(boxNo, STOCK_STATUS_LP);
                     if (stockWvs != null && !stockWvs.isEmpty()){
                         BusiStockWv stockWv = stockWvs.get(0);
-                        if (!busiImBox.getGoodsNo().equals(stockWv.getGoodsNo())){
-                            return Result.error("C093(98):入库箱标-存储操作,[boxNo1:%s]此箱码已存在:[boxNo2:%s] 物料编码不一致:[goodsNo:%s]", busiImBox.getBoxNo() , busiImBox.getBoxNo(),stockWv.getGoodsNo());
+                        if (!busiImBox.getMaterialCode().equals(stockWv.getMaterialCode())){
+                            return Result.error("C093(98):入库箱标-存储操作,[boxNo1:%s]此箱码已存在:[boxNo2:%s] 物料编码不一致:[materialCode:%s]", busiImBox.getBoxNo() , busiImBox.getBoxNo(),stockWv.getMaterialCode());
                         }
                         busiImBox.setCharg(stockWv.getImBatchNo());
                         busiImBox.setProcharg(stockWv.getProduceBatchNo());
@@ -1254,14 +1254,14 @@ public class BusiImController {
                         busiImBox.setBinv(stockWv.getBinv());
                         busiImBox.setUnit(stockWv.getUnit()); // userType
                         busiImBox.setBinNo(stockWv.getStorageCode());
-                        busiImBox.setSuplyCode(stockWv.getSuplyCode());
-                        busiImBox.setSuplyName(stockWv.getSuplyName());
+                        busiImBox.setSupplierCode(stockWv.getSupplierCode());
+                        busiImBox.setSupplierName(stockWv.getSupplierName());
                         busiImBox.setTempField1(stockWv.getUniqueNo());
                     }else {
                         BusiImBox ret = wmsBusiboxUtil.queryByBoxNoLinkNoType(busiImBox.getBoxNo(), "", "ruku");
                         if (ret != null) {
-                            if (!busiImBox.getGoodsNo().equals(ret.getGoodsNo())){
-                                return Result.error("C093(60):入库箱标-存储操作,[boxNo1:%s]此箱码已存在:[boxNo2:%s] 物料编码不一致:[goodsNo:%s]", busiImBox.getBoxNo() , busiImBox.getBoxNo(),ret.getGoodsNo());
+                            if (!busiImBox.getMaterialCode().equals(ret.getMaterialCode())){
+                                return Result.error("C093(60):入库箱标-存储操作,[boxNo1:%s]此箱码已存在:[boxNo2:%s] 物料编码不一致:[materialCode:%s]", busiImBox.getBoxNo() , busiImBox.getBoxNo(),ret.getMaterialCode());
                             }
                             busiImBox.setCharg(ret.getCharg());
                             busiImBox.setProcharg(ret.getProcharg());
@@ -1269,53 +1269,53 @@ public class BusiImController {
                             busiImBox.setBinv(ret.getBinv());
                             busiImBox.setUnit(ret.getUnit()); // userType
                             busiImBox.setBinNo(ret.getBinNo());
-                            busiImBox.setSuplyCode(ret.getSuplyCode());
+                            busiImBox.setSupplierCode(ret.getSupplierCode());
                         }
                     }
                 }
                 if (type.contains("touliao") || type.contains("jianyan")) {
 
                     LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                    confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactoryNo, busiImBox.getWerks());
+                    confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactory, busiImBox.getFactory());
                     confWhPickLambdaQueryWrapper.eq(ConfWhPick::getAddrNo, busiImBox.getLgort());
                     ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
-                    String whNo = "test";
+                    String warehouseCode = "test";
                     if (one != null) {
-                        whNo = one.getWhNo();
+                        warehouseCode = one.getWarehouseCode();
                     }
                     LambdaQueryWrapper<BusiStockWv> qwStore = new LambdaQueryWrapper<>();
-                    qwStore.eq(BusiStockWv::getGoodsNo, busiImBox.getGoodsNo());
-                    qwStore.eq(BusiStockWv::getWhNo, whNo);
+                    qwStore.eq(BusiStockWv::getMaterialCode, busiImBox.getMaterialCode());
+                    qwStore.eq(BusiStockWv::getWarehouseCode, warehouseCode);
                     qwStore.eq(BusiStockWv::getStackNo, busiImBox.getBoxNo());
                     qwStore.eq(BusiStockWv::getStorageType, "lp");
                     qwStore.gt(BusiStockWv::getStockNum, 0);
                     List<BusiStockWv> liststock = stockWvService.list(qwStore);
                     if (CollectionUtils.isEmpty(liststock)) {
                         if (!"batch".equals(batchSave)) {
-                            return Result.error("C093(61):入库箱标-存储操作,[boxNo1:%s] 箱码 [goodsNo:%s]:物料查询不到库存",busiImBox.getBoxNo(),busiImBox.getGoodsNo());
+                            return Result.error("C093(61):入库箱标-存储操作,[boxNo1:%s] 箱码 [materialCode:%s]:物料查询不到库存",busiImBox.getBoxNo(),busiImBox.getMaterialCode());
                         } else {
                             busiImBox.setLoekz("E");
-                            busiImBox.setDrzt("E" + busiImBox.getBoxNo() + ":箱码" + busiImBox.getGoodsNo() + ":物料查询不到库存");
+                            busiImBox.setDrzt("E" + busiImBox.getBoxNo() + ":箱码" + busiImBox.getMaterialCode() + ":物料查询不到库存");
                         }
                     }
 
                 }
                 repeatMap.put(busiImBox.getBoxNo(), "1");
-                BaseGoods goods = wmsGoodsUtil.getGoods(busiImBox.getGoodsNo());
+                BaseGoods goods = wmsGoodsUtil.getGoods(busiImBox.getMaterialCode());
                 if (goods == null) {
                     if (!"batch".equals(batchSave)) {
-                        return Result.error("C093(62):入库箱标-存储操作,[goodsNo:%s]此行物料在WMS中不存在",busiImBox.getGoodsNo());
+                        return Result.error("C093(62):入库箱标-存储操作,[materialCode:%s]此行物料在WMS中不存在",busiImBox.getMaterialCode());
                     } else {
                         busiImBox.setLoekz("E");
-                        busiImBox.setDrzt("E" + busiImBox.getGoodsNo() + ":此行物料在WMS中不存在");
+                        busiImBox.setDrzt("E" + busiImBox.getMaterialCode() + ":此行物料在WMS中不存在");
                     }
                 } else {
                     if (!busiImBox.getUnit().equals(goods.getBasicUnit())) {
                         if (!"batch".equals(batchSave)) {
-                            return Result.error("C093(63):入库箱标-存储操作,此行物料[goodsNo:%s]单位为[unit1:%s]物料主数据单位为[unit2:%s]" ,busiImBox.getGoodsNo(),busiImBox.getUnit(),goods.getBasicUnit());
+                            return Result.error("C093(63):入库箱标-存储操作,此行物料[materialCode:%s]单位为[unit1:%s]物料主数据单位为[unit2:%s]" ,busiImBox.getMaterialCode(),busiImBox.getUnit(),goods.getBasicUnit());
                         } else {
                             busiImBox.setLoekz("E");
-                            busiImBox.setDrzt("E" + ":此行物料(" + busiImBox.getGoodsNo() + ")单位为" + busiImBox.getUnit() + "物料主数据单位为：" + goods.getBasicUnit());
+                            busiImBox.setDrzt("E" + ":此行物料(" + busiImBox.getMaterialCode() + ")单位为" + busiImBox.getUnit() + "物料主数据单位为：" + goods.getBasicUnit());
                         }
                     }
                 }
@@ -1462,10 +1462,10 @@ public class BusiImController {
         BeanUtils.copyProperties(main, printInfo);
         List<BusiImInfo> infos = busiImInfoService.selectByMainId(imNo);
         for (BusiImInfo info : infos) {
-            BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, info.getGoodsNo()).one();
+            BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, info.getMaterialCode()).one();
             if (baseGoods != null) {
                 info.setSpecs(baseGoods.getGroes());
-                info.setGoodsName(baseGoods.getGoodsName());
+                info.setMaterialName(baseGoods.getMaterialName());
                 info.setImGoodsType(baseGoods.getGoodsType());
             }
             List<BusiImBox> boxs = busiImBoxService.lambdaQuery()
@@ -1532,7 +1532,7 @@ public class BusiImController {
     @GetMapping(value = "/queryBusiImBoxByMainId1")
     public Result<?> queryBusiImBoxByMainId1(@RequestParam(name = "id", required = true) String id) {
         QueryWrapper<BusiImBox> qwBox = new QueryWrapper<>();
-        qwBox.select("distinct stack_no,stack_num,link_no,link_type,line_link_item_no,suply_code,suply_name,goods_no,goods_name,unit");
+        qwBox.select("distinct stack_no,stack_num,link_no,link_type,line_link_item_no,suply_code,suply_name,material_code,material_name,unit");
         qwBox.eq("im_info_id", id);
         List<BusiImBox> busiImBoxList = busiImBoxService.list(qwBox);
         IPage<BusiImBox> page = new Page<>();
@@ -1707,9 +1707,9 @@ public class BusiImController {
                     List<BusiImInfo> busiImInfoList = work.getBusiImInfoList();
                     Long l = 1L;
                     for (BusiImInfo busiImInfo : busiImInfoList) {
-                        BaseGoods goodsNo = baseGoodsService.getByGoodsNo(busiImInfo.getGoodsNo());
-                        if (goodsNo == null) {
-                            return Result.error("C093(69):通过excel导入数据,物料信息不存在[goodsNo:%s]" , busiImInfo.getGoodsNo());
+                        BaseGoods materialCode = baseGoodsService.getByGoodsNo(busiImInfo.getMaterialCode());
+                        if (materialCode == null) {
+                            return Result.error("C093(69):通过excel导入数据,物料信息不存在[materialCode:%s]" , busiImInfo.getMaterialCode());
                         }
                         if (StringUtil.isEmpty(busiImInfo.getUnit())) {
                             return Result.error("C093(70):通过excel导入数据,[index:%s]此行单位为空",l++);
@@ -1760,9 +1760,9 @@ public class BusiImController {
                 List<ApiEntity> list01 = new ArrayList<>();
                 List<BusiImImport> list02 = new ArrayList<>();
                 for (BusiImImport busiImImport : list) {
-                    BaseGoods goodsNo = baseGoodsService.getByGoodsNo(busiImImport.getGoodsNo());
-                    if (goodsNo == null) {
-                        return Result.error("C093(73):物料信息不存在[goodsNo:%s]" , busiImImport.getGoodsNo());
+                    BaseGoods materialCode = baseGoodsService.getByGoodsNo(busiImImport.getMaterialCode());
+                    if (materialCode == null) {
+                        return Result.error("C093(73):物料信息不存在[materialCode:%s]" , busiImImport.getMaterialCode());
                     }
                     ApiEntity apiEntity = new ApiEntity();
                     if (StringUtils.isBlank(busiImImport.getId())) {
@@ -1952,7 +1952,7 @@ public class BusiImController {
             if (!CollectionUtils.isEmpty(lp)) {
                 imBox.setPdNum(lp.get(0).getUseableNum());
             }
-            BaseGoods goods = wmsGoodsUtil.getGoods(imBox.getGoodsNo());
+            BaseGoods goods = wmsGoodsUtil.getGoods(imBox.getMaterialCode());
             if (goods != null) {
                 imBox.setScft(goods.getGroes());
             }
@@ -1960,11 +1960,11 @@ public class BusiImController {
                 List<LwCusWlData> cusWls = new ArrayList<>();
                 //箱码历史表 Oracle : 无效的列类型: 1111
                 if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)) {
-                    if (StringUtil.isNotEmpty(busiImBox.getGoodsNo())) {
-                        cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, busiImBox.getGoodsNo()).list();
+                    if (StringUtil.isNotEmpty(busiImBox.getMaterialCode())) {
+                        cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, busiImBox.getMaterialCode()).list();
                     }
                 } else {
-                    cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, busiImBox.getGoodsNo()).list();
+                    cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, busiImBox.getMaterialCode()).list();
                 }
                 if (!CollectionUtils.isEmpty(cusWls)) {
                     busiImBox.setAttr5(cusWls.get(0).getKdmat());
@@ -2012,13 +2012,13 @@ public class BusiImController {
             if (!CollectionUtils.isEmpty(lp)) {
                 BigDecimal menge = lp.stream().map(item -> item.getStockNum()).reduce(BigDecimal.ZERO, BigDecimal::add);
                 busiImBox.setBoxNum(menge);
-                if (StringUtil.isNotEmpty(busiImBox.getSuplyCode())) {
+                if (StringUtil.isNotEmpty(busiImBox.getSupplierCode())) {
                     LambdaQueryWrapper<BaseSupply> queryWrapper = new LambdaQueryWrapper<>();
-                    queryWrapper.eq(BaseSupply::getSupplyNo, busiImBox.getSuplyCode());
+                    queryWrapper.eq(BaseSupply::getSupplyNo, busiImBox.getSupplierCode());
                     BaseSupply one = supplyService.getOne(queryWrapper, false);
                     if (one != null) {
-                        busiImBox.setSuplyName(one.getSupplyZhName());
-                        busiImBox.setSuplyCode(one.getSupplyNo());
+                        busiImBox.setSupplierName(one.getSupplyZhName());
+                        busiImBox.setSupplierCode(one.getSupplyNo());
                     }
                 }
                 if (StringUtil.isEmpty(busiImBox.getCharg())) {
@@ -2028,12 +2028,12 @@ public class BusiImController {
                     busiImBox.setProcharg(lp.get(0).getProduceBatchNo());
                 }
             }
-            BaseGoods goods = wmsGoodsUtil.getGoods(busiImBox.getGoodsNo());
+            BaseGoods goods = wmsGoodsUtil.getGoods(busiImBox.getMaterialCode());
             if (goods != null) {
                 busiImBox.setScft(goods.getGroes());
             }
             if (StringUtil.isEmpty(busiImBox.getAttr5())) {
-                List<LwCusWlData> cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, busiImBox.getGoodsNo()).list();
+                List<LwCusWlData> cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, busiImBox.getMaterialCode()).list();
                 if (!CollectionUtils.isEmpty(cusWls)) {
                     busiImBox.setAttr5(cusWls.get(0).getKdmat());
                 }
@@ -2138,10 +2138,10 @@ public class BusiImController {
                     busiImPage.setBusiImInfoList(infoList);
                     BaseSupply baseSupply = new BaseSupply();
                     //仓库
-                    if (StringUtil.isNotEmpty(one.getWhNo())) {
-                        ConfWh confWh = confWhService.lambdaQuery().eq(ConfWh::getWhNo, one.getWhNo()).one();
+                    if (StringUtil.isNotEmpty(one.getWarehouseCode())) {
+                        ConfWh confWh = confWhService.lambdaQuery().eq(ConfWh::getWarehouseCode, one.getWarehouseCode()).one();
                         if (Objects.nonNull(confWh)) {
-                            busiImPage.setWhNo(confWh.getWhName());
+                            busiImPage.setWarehouseCode(confWh.getWhName());
                             LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
                             //仓储方
                             BaseSupply supply = baseSupplyService.lambdaQuery().eq(BaseSupply::getPhoneNum1, confWh.getPhoneNumber()).list().get(0);
@@ -2152,7 +2152,7 @@ public class BusiImController {
                                 busiImPage.setQrr("");
                             }
                         } else {
-                            busiImPage.setWhNo("-");
+                            busiImPage.setWarehouseCode("-");
                         }
                     }
 
@@ -2271,7 +2271,7 @@ public class BusiImController {
         cell = new PdfPCell(new Phrase("数字仓单（货权）持有人：", font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
-        cell = new PdfPCell(new Phrase(busiIm.getSuplyName(), font));
+        cell = new PdfPCell(new Phrase(busiIm.getSupplierName(), font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
 
@@ -2290,7 +2290,7 @@ public class BusiImController {
             cell = new PdfPCell(new Phrase("物料名称：", font));
             cell.setHorizontalAlignment(Element.ALIGN_LEFT);
             table.addCell(cell);
-            cell = new PdfPCell(new Phrase(busiImInfo.getGoodsName(), font));
+            cell = new PdfPCell(new Phrase(busiImInfo.getMaterialName(), font));
             cell.setHorizontalAlignment(Element.ALIGN_LEFT);
             table.addCell(cell);
 
@@ -2358,7 +2358,7 @@ public class BusiImController {
         cell = new PdfPCell(new Phrase("仓库：", font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
-        cell = new PdfPCell(new Phrase(busiIm.getWhNo(), font));
+        cell = new PdfPCell(new Phrase(busiIm.getWarehouseCode(), font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
 

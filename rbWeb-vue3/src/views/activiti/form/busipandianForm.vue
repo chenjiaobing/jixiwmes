@@ -285,7 +285,7 @@
         :label="$t('物料件号')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['goodsNo']" name="goodsNo" />
+        <a-input :disabled="disabled" v-decorator="['materialCode']" name="materialCode" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -293,7 +293,7 @@
         :label="$t('物料名称')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['goodsName']" name="goodsName" />
+        <a-input :disabled="disabled" v-decorator="['materialName']" name="materialName" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -301,7 +301,7 @@
         :label="$t('仓库代码')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['whNo']" name="whNo" />
+        <a-input :disabled="disabled" v-decorator="['warehouseCode']" name="warehouseCode" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -309,7 +309,7 @@
         :label="$t('供应商代码')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['suplyCode']" name="suplyCode" />
+        <a-input :disabled="disabled" v-decorator="['supplierCode']" name="supplierCode" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -317,7 +317,7 @@
         :label="$t('供应商名称')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['suplyName']" name="suplyName" />
+        <a-input :disabled="disabled" v-decorator="['supplierName']" name="supplierName" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -418,8 +418,8 @@
               'sourceStorage','tarType','tarStorage','taskNum','taskUnit','completeNum','isChange','workClass',
               'reqUser','reqTime','operUser','operTime','standardHour','limitHour','priority','approUser',
               'approTime','dealStatus','isUnnormal','produceBatchNo','imBatchNo','fileId','remark',
-              'taskStatus','linkNo','linkType','linkLineItemNo','stackNo','isYueku','goodsNo',
-              'goodsName','whNo','suplyCode','suplyName','confirmNum'))
+              'taskStatus','linkNo','linkType','linkLineItemNo','stackNo','isYueku','materialCode',
+              'materialName','warehouseCode','supplierCode','supplierName','confirmNum'))
             });
             this.btndisabled = false;
           }else {

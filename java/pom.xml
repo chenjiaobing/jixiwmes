@@ -59,6 +59,7 @@
         <!--需要微服务，请打开-->
         <module>base-boot-starter</module>
         <module>base-cloud-module</module>
+		<module>base-common</module>
 	</modules>
 
 	<distributionManagement>

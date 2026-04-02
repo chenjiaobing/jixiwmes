@@ -32,7 +32,7 @@ public interface IBusiDayPlanService extends IService<BusiDayPlan> {
 
     void saveMain(BusiDayPlan busiDayPlan, List<BusiOmInfo> busiOmInfoList);
 
-    List<BusiDayPlan> getByBcNo(String bcNo, String goodsNo);
+    List<BusiDayPlan> getByBcNo(String bcNo, String materialCode);
 
     List<BusiDayPlan> getSfzList();
 }

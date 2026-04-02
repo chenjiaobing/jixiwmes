@@ -81,7 +81,7 @@
                     v-model="model.workGoodsNo"
                     field="workGoodsNo"
                     org-fields="mother_no1,whole_zh_name,unit,whole_supply_no,whole_supply,seq"
-                    dest-fields="workGoodsNo,goodsName,unit,suplyCode,suplyName,seq"
+                    dest-fields="workGoodsNo,materialName,unit,supplierCode,supplierName,seq"
                     code="base_bom"
                     :multi="false"
                     @input="popupCallback"
@@ -93,9 +93,9 @@
                   :label="$t('件号名称')"
                   :labelCol="labelCol"
                   :wrapperCol="wrapperCol"
-                  prop="goodsName"
+                  prop="materialName"
                 >
-                  <a-input v-model="model.goodsName" :placeholder="$t('请输入件号名称')" disabled></a-input>
+                  <a-input v-model="model.materialName" :placeholder="$t('请输入件号名称')" disabled></a-input>
                 </a-form-model-item>
               </a-col>
               <a-col :span="span">
@@ -105,12 +105,12 @@
               </a-col>
 <a-col :span="span">
   <a-form-model-item :label="$t('收货仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="attr2">
-  <j-search-select-tag v-model="model.attr2" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择收货仓库')" />
+  <j-search-select-tag v-model="model.attr2" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择收货仓库')" />
   </a-form-model-item>
   </a-col>
               <a-col :span="span">
-                <a-form-model-item :label="$t('投料仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-                  <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择投料仓库')" />
+                <a-form-model-item :label="$t('投料仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+                  <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择投料仓库')" />
                 </a-form-model-item>
               </a-col>
               <!-- <a-col :span="span">
@@ -243,7 +243,7 @@ export default {
         planNum: [{ required: true, message: '请输入加工数量!' }],
         endTime: [{ required: true, message: '请选择加工完成时间!' }],
         workType: [{ required: true, message: '请选择加工类型!' }],
-        whNo: [{ required: true, message: '请选择加工类型!' }],
+        warehouseCode: [{ required: true, message: '请选择加工类型!' }],
       },
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
@@ -265,11 +265,11 @@ export default {
           // },
           {
             title: this.$t('物料件号'),
-            key: 'goodsNo',
+            key: 'materialCode',
             type: FormTypes.popup,
             popupCode: 'base_goods_sup',
-            destFields: 'goodsNo,goodsName,unit,suplyCode,suplyName',
-            orgFields: 'goods_no,goods_name,basic_unit,supply_no,supply_name',
+            destFields: 'materialCode,materialName,unit,supplierCode,supplierName',
+            orgFields: 'material_code,material_name,basic_unit,supply_no,supplier_name',
             width: '200px',
             placeholder: '请输入${title}',
             defaultValue: '',
@@ -277,7 +277,7 @@ export default {
           },
           {
             title: this.$t('物料名称'),
-            key: 'goodsName',
+            key: 'materialName',
             type: FormTypes.input,
             width: '200px',
             placeholder: '请输入${title}',
@@ -322,10 +322,10 @@ export default {
           },
           {
             title: this.$t('供应商代码'),
-            key: 'suplyCode',
+            key: 'supplierCode',
             type: FormTypes.popup,
             popupCode: 'base_supply',
-            destFields: 'suplyCode,suplyName',
+            destFields: 'supplierCode,supplierName',
             orgFields: 'supply_no,supply_zh_name',
             width: '200px',
             placeholder: '请输入${title}',
@@ -335,7 +335,7 @@ export default {
           },
           {
             title: this.$t('供应商名称'),
-            key: 'suplyName',
+            key: 'supplierName',
             type: FormTypes.input,
             width: '200px',
             placeholder: '请输入${title}',
@@ -461,11 +461,11 @@ export default {
           let dataSource1 = []
           dataSource.forEach((item) => {
             let obj = {}
-            obj.goodsNo = item.sonNo1
-            obj.goodsName = item.goodsZhName
+            obj.materialCode = item.sonNo1
+            obj.materialName = item.goodsZhName
             obj.unit = item.unit
-            obj.suplyCode = item.zjSupplyNo
-            obj.suplyName = item.zjSupply
+            obj.supplierCode = item.zjSupplyNo
+            obj.supplierName = item.zjSupply
             obj.planNum = item.bomNum * this.model.planNum
             obj.attr1 = item.bomNum
             dataSource1.push(obj)

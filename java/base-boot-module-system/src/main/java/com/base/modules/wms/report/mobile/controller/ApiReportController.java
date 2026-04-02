@@ -211,8 +211,8 @@ public class ApiReportController {
         for (OtLyTask otLyTask : list) {
             reportVO reportVO = new reportVO();
             reportVO.setData01Show(otLyTask.getTaskNo());
-            reportVO.setData02Show(otLyTask.getGoodsNo());
-            reportVO.setData03Show(otLyTask.getGoodsName());
+            reportVO.setData02Show(otLyTask.getMaterialCode());
+            reportVO.setData03Show(otLyTask.getMaterialName());
             reportVO.setData04Show(otLyTask.getNgNum() != null ? otLyTask.getNgNum().toString() : "0"+"/"+otLyTask.getUnit());
             reportVO.setData01Expand(otLyTask.getImBatchNo());
             reportVO.setData02Expand(otLyTask.getCreateBy());
@@ -261,9 +261,9 @@ public class ApiReportController {
         }
         if (StringUtils.isNotEmpty(query02)){
             queryWrapper.and(q -> {
-                q.eq("goods_no", query02)
+                q.eq("material_code", query02)
                         .or()
-                        .eq("goods_name",query02).or()
+                        .eq("material_name",query02).or()
                         .eq("stack_no",query02);
             });
         }
@@ -279,14 +279,14 @@ public class ApiReportController {
 
         Map<String, List<BusiUnnormal>> unnMap = new HashMap<>();
         if (!wmsCheckUtil.getProdLw()) {
-            List<String> goodsNos = list.stream().map(BusiStockWv::getGoodsNo).collect(Collectors.toList());
-            if (goodsNos.size() > 0) {
+            List<String> materialCodes = list.stream().map(BusiStockWv::getMaterialCode).collect(Collectors.toList());
+            if (materialCodes.size() > 0) {
                 QueryWrapper<BusiUnnormal> queryWrapperun = new QueryWrapper<>();
-                queryWrapperun.in("goods_no", goodsNos);
+                queryWrapperun.in("material_code", materialCodes);
                 queryWrapperun.ne("unnarmal_type", "fugai");
                 queryWrapperun.ne("unnarmal_desc", "fugai");
                 List<BusiUnnormal> listnm = busiUnnormalService.list(queryWrapperun);
-                unnMap = listnm.stream().collect(Collectors.groupingBy(BusiUnnormal::getGoodsNo, Collectors.toList()));
+                unnMap = listnm.stream().collect(Collectors.groupingBy(BusiUnnormal::getMaterialCode, Collectors.toList()));
             }
         }
 
@@ -314,18 +314,18 @@ public class ApiReportController {
         }
         for (BusiStockWv busiStock : list) {
             reportVO reportVO = new reportVO();
-            reportVO.setData01Show(busiStock.getGoodsName());
+            reportVO.setData01Show(busiStock.getMaterialName());
             reportVO.setData02Show(busiStock.getImBatchNo());
-            reportVO.setData03Show(busiStock.getSuplyName());
+            reportVO.setData03Show(busiStock.getSupplierName());
             reportVO.setData04Show(busiStock.getStackNo());
             reportVO.setData05Show(busiStock.getStorageCode());
             reportVO.setData06Show(busiStock.getUnit());
-            reportVO.setData07Show(busiStock.getGoodsNo());
+            reportVO.setData07Show(busiStock.getMaterialCode());
             reportVO.setData08Show(busiStock.getStockNum().toString());
             reportVO.setData09Show(sysDictService.getTextByCode("stack_type",busiStock.getStorageType()));
             List<reportDetail> detail01 = new ArrayList<>();
             reportDetail reportDetail = new reportDetail();
-            List<BusiUnnormal> busiUnnormals = unnMap.get(busiStock.getGoodsNo());
+            List<BusiUnnormal> busiUnnormals = unnMap.get(busiStock.getMaterialCode());
             if (busiUnnormals != null && busiUnnormals.size() > 0) {
                 for (BusiUnnormal busiUnnormal : busiUnnormals) {
                     // TODO: 2022/4/10
@@ -367,20 +367,20 @@ public class ApiReportController {
             return listreturn;
         }
         reportVO reportVO = new reportVO();
-        reportVO.setData01Show(one.getGoodsNo());//物料编码
-        reportVO.setData02Show(one.getGoodsName());//物料名称
+        reportVO.setData01Show(one.getMaterialCode());//物料编码
+        reportVO.setData02Show(one.getMaterialName());//物料名称
         String stocksum="0";
-        stocksum = reportUtil.getstocksumbytype("",CommonConstant.STOCK_API_STATUS_ZY,one.getGoodsNo());
+        stocksum = reportUtil.getstocksumbytype("",CommonConstant.STOCK_API_STATUS_ZY,one.getMaterialCode());
         reportVO.setData03Show(stocksum);//正在使用
-        stocksum = reportUtil.getstocksumbytype("",CommonConstant.STOCK_API_STATUS_WL,one.getGoodsNo());
+        stocksum = reportUtil.getstocksumbytype("",CommonConstant.STOCK_API_STATUS_WL,one.getMaterialCode());
         reportVO.setData04Show(stocksum);//未来计划需求   越库数量
-        stocksum = reportUtil.getstocksumbytype("",CommonConstant.STOCK_API_STATUS_ZK,one.getGoodsNo());
+        stocksum = reportUtil.getstocksumbytype("",CommonConstant.STOCK_API_STATUS_ZK,one.getMaterialCode());
         reportVO.setData05Show(stocksum);//在库库存  良品库存
-        stocksum = reportUtil.getstocksumbytype("",CommonConstant.STOCK_API_STATUS_ZT,one.getGoodsNo());
+        stocksum = reportUtil.getstocksumbytype("",CommonConstant.STOCK_API_STATUS_ZT,one.getMaterialCode());
         reportVO.setData06Show(stocksum);//在途库存   在途库存
         //计算异常需求
         QueryWrapper<BusiUnnormal> queryWrapperun = new QueryWrapper<>();
-        queryWrapperun.eq("goods_no", query01);
+        queryWrapperun.eq("material_code", query01);
         List<BusiUnnormal> list = busiUnnormalService.list(queryWrapperun);
         HashMap<String, String> mapuntype = new HashMap<>();
         for (BusiUnnormal busiUnnormal : list) {
@@ -415,7 +415,7 @@ public class ApiReportController {
         reportVO.setDetail01(detail01);
         //获取操作
         QueryWrapper<BaseGoodsTransportStor> queryWrappergdt = new QueryWrapper<>();
-        queryWrappergdt.eq("goods_no", query01);
+        queryWrappergdt.eq("material_code", query01);
         List<BaseGoodsTransportStor> list1 = baseGoodsTransportStorService.list(queryWrappergdt);
         Map<String, List<BaseGoodsTransportStor>> listMap = list1.stream().collect(Collectors.groupingBy(BaseGoodsTransportStor::getStorTypeNo, Collectors.toList()));
         for (String storTypeNo : listMap.keySet()) {
@@ -423,7 +423,7 @@ public class ApiReportController {
             reportDetail reportDetail = new reportDetail();
 
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-            qwStockWv.eq(BusiStockWv::getGoodsNo,query01);
+            qwStockWv.eq(BusiStockWv::getMaterialCode,query01);
             qwStockWv.eq(BusiStockWv::getStorTypeNo,storTypeNo);
             List<BusiStockWv> stockWvs = stockWvService.list(qwStockWv);
             int listcount = 0;
@@ -586,7 +586,7 @@ public class ApiReportController {
                 reportVO.setData03Show(busiTaskImhis.getLinkNo());
                 String reqtime = DateUtils.date2Str(busiTaskImhis.getReqTime(), DateUtils.datetimeFormat.get());
                 reportVO.setData04Show(reqtime);
-                reportVO.setData05Show(busiTaskImhis.getGoodsNo()+"-"+busiTaskImhis.getGoodsName());
+                reportVO.setData05Show(busiTaskImhis.getMaterialCode()+"-"+busiTaskImhis.getMaterialName());
                 reportVO.setData06Show(busiTaskImhis.getTaskNum().toString());
                 String comtime = DateUtils.date2Str(busiTaskImhis.getCreateTime(), DateUtils.datetimeFormat.get());
                 reportVO.setData07Show(comtime);
@@ -607,7 +607,7 @@ public class ApiReportController {
                  reportVO.setData03Show(busiTaskIm.getLinkNo());
                  String reqtime = DateUtils.date2Str(busiTaskIm.getReqTime(), DateUtils.datetimeFormat.get());
                  reportVO.setData04Show(reqtime);
-                 reportVO.setData05Show(busiTaskIm.getGoodsNo()+"-"+busiTaskIm.getGoodsName());
+                 reportVO.setData05Show(busiTaskIm.getMaterialCode()+"-"+busiTaskIm.getMaterialName());
                  reportVO.setData06Show(busiTaskIm.getTaskNum().toString());
                  listreturn.add(reportVO);
             }

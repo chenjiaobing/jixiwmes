@@ -127,12 +127,12 @@ export default {
           {
             title: this.$t('物料件号'),
             align:"center",
-            dataIndex: 'goodsNo'
+            dataIndex: 'materialCode'
           },
           {
             title: this.$t('物料名称'),
             align:"center",
-            dataIndex: 'goodsName'
+            dataIndex: 'materialName'
           },
           {
             title: this.$t('载具码'),
@@ -142,12 +142,12 @@ export default {
           {
             title: this.$t('供应商代码'),
             align:"center",
-            dataIndex: 'suplyCode'
+            dataIndex: 'supplierCode'
           },
           {
             title: this.$t('供应商名称'),
             align:"center",
-            dataIndex: 'suplyName'
+            dataIndex: 'supplierName'
           },
           {
             title: this.$t('任务类型'),
@@ -330,7 +330,7 @@ export default {
         getUnnormal: '/busi/busiUnnormal/queryByLinkNoLineItemNo',
         exportXlsUrl:'/busi/busiIm/exportXls2'
       },
-      goodsNo:'',
+      materialCode:'',
       supplyNo:'',
       startTime:'',
       endTime:'',
@@ -392,7 +392,7 @@ export default {
         }
       },
     list(record) {
-      this.goodsNo = record.query01
+      this.materialCode = record.query01
       this.supplyNo = record.query03
       this.visible = true;
       this.loadData()
@@ -408,8 +408,8 @@ export default {
         this.ipagination.current = 1;
       }
       var params = this.getQueryParams();//查询条件
-      params.goodsNo = this.goodsNo
-      params.suplyCode = this.supplyNo
+      params.materialCode = this.materialCode
+      params.supplierCode = this.supplyNo
       if(this.taskType !== 'fenzhuang') {
         params.taskType = this.taskType
       }else{

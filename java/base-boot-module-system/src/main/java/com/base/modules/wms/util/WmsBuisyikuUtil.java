@@ -74,11 +74,11 @@ public class WmsBuisyikuUtil {
             yiku.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
             yiku.setStackNo(stockWv.getStackNo());
             yiku.setTarStackNo(box.getBoxNo());
-            yiku.setGoodsNo(stockWv.getGoodsNo());
-            yiku.setGoodsName(stockWv.getGoodsName());
-            yiku.setWhNo(bin.getWhNo());
-            yiku.setSuplyCode(stockWv.getSuplyCode());
-            yiku.setSuplyName(stockWv.getSuplyName());
+            yiku.setMaterialCode(stockWv.getMaterialCode());
+            yiku.setMaterialName(stockWv.getMaterialName());
+            yiku.setWarehouseCode(bin.getWarehouseCode());
+            yiku.setSupplierCode(stockWv.getSupplierCode());
+            yiku.setSupplierName(stockWv.getSupplierName());
             yiku.setUseType(stockWv.getUseType());
             this.busiTaskYikuMapper.insert(yiku);
             list.add(yiku);
@@ -102,7 +102,7 @@ public class WmsBuisyikuUtil {
         yiku.setTaskType(CommonConstant.TASK_TYPE_STYIKU);
         yiku.setLinkName("");
         yiku.setTaskStatus(CommonConstant.TASK_STATUS_WWC);
-        String whNo = stockWv.getWhNo();
+        String warehouseCode = stockWv.getWarehouseCode();
         yiku.setSourceStorage(stockWv.getStorageCode());
         yiku.setSourceType(stockWv.getStorTypeNo());
         yiku.setTarType(BASE_STORETYPE_JIPEI);
@@ -114,7 +114,7 @@ public class WmsBuisyikuUtil {
         yiku.setReqUser(login.getWorkNo());
         yiku.setReqTime(new Date());
         yiku.setStandardHour(new BigDecimal("0"));
-        BigDecimal workTime = imService.getWorkTime(stockWv.getStockNum(), stockWv.getGoodsNo(), whNo,yiku.getTaskType());
+        BigDecimal workTime = imService.getWorkTime(stockWv.getStockNum(), stockWv.getMaterialCode(), warehouseCode,yiku.getTaskType());
         yiku.setLimitHour(workTime);
         yiku.setAttr2("");
         yiku.setAttr5("");
@@ -128,12 +128,12 @@ public class WmsBuisyikuUtil {
         yiku.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
 //        yiku.setStackNo(stockWv.getStackNo());
 //        yiku.setTarStackNo(stockWv.getStackNo());
-        yiku.setGoodsNo(stockWv.getGoodsNo());
-        yiku.setGoodsName(stockWv.getGoodsName());
-        yiku.setWhNo(whNo);
-//        yiku.setSuplyCode(stockWv.getSuplyCode());
-//        yiku.setSuplyName(stockWv.getSuplyName());
-        yiku.setOperUser(imService.getOperUser(new Date(),bc,yiku.getTaskType(),yiku.getTaskNo(),stockWv.getGoodsNo(),CommonConstant.PRIORITY_0,workTime,yiku.getWhNo(),yiku.getTarStorage(),yiku.getSuplyCode()));
+        yiku.setMaterialCode(stockWv.getMaterialCode());
+        yiku.setMaterialName(stockWv.getMaterialName());
+        yiku.setWarehouseCode(warehouseCode);
+//        yiku.setSupplierCode(stockWv.getSupplierCode());
+//        yiku.setSupplierName(stockWv.getSupplierName());
+        yiku.setOperUser(imService.getOperUser(new Date(),bc,yiku.getTaskType(),yiku.getTaskNo(),stockWv.getMaterialCode(),CommonConstant.PRIORITY_0,workTime,yiku.getWarehouseCode(),yiku.getTarStorage(),yiku.getSupplierCode()));
 
         busiTaskYikuMapper.insert(yiku);
     }

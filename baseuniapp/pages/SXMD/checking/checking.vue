@@ -31,12 +31,12 @@
 				<template slot="content">
 							<ArrangeText type="text" title="盘点单号" v-model="item.taskNo"></ArrangeText>
 							<ArrangeText type="text" title="托盘号" v-model="item.imBatchNo"></ArrangeText>
-							<ArrangeText type="text" title="货品编码" v-model="item.goodsNo"></ArrangeText>
-							<ArrangeText type="text" title="货品名称" v-model="item.goodsName"></ArrangeText>
+							<ArrangeText type="text" title="货品编码" v-model="item.materialCode"></ArrangeText>
+							<ArrangeText type="text" title="货品名称" v-model="item.materialName"></ArrangeText>
 							<ArrangeText type="text" title="数量" v-model="item.taskNum" v-if="item.taskType == 'mingpan'"></ArrangeText>
-							<ArrangeText :item="{index:0,key:'completeNum'}" :inputIndex="inputIndex" :aa="index" v-if="item.taskType == 'anpan' && whNo == 'PMZ'" type="inputNumber" title="盘点数量" v-model="item.completeNum"></ArrangeText>
+							<ArrangeText :item="{index:0,key:'completeNum'}" :inputIndex="inputIndex" :aa="index" v-if="item.taskType == 'anpan' && warehouseCode == 'PMZ'" type="inputNumber" title="盘点数量" v-model="item.completeNum"></ArrangeText>
 							<ArrangeText  
-								v-if="item.taskType != 'anpan' && whNo == 'PMZ'"
+								v-if="item.taskType != 'anpan' && warehouseCode == 'PMZ'"
 								:inputIndex="inputIndex"
 								:item="{index:0,key:'SN'}"
 								:aa="index"
@@ -80,7 +80,7 @@
 					Focus1:true,
 					Focus2:false,
 				},
-				whNo:'',
+				warehouseCode:'',
 				dataTotality:0,
 				inputIndex:-1,
 				focus1: true,
@@ -107,11 +107,11 @@
 					type:'text'
 				},{
 					text:this.$t('货品编码'),
-					key:'goodsNo',
+					key:'materialCode',
 					type:'text'
 				},{
 					text:this.$t('货品名称'),
-					key:'goodsName',
+					key:'materialName',
 					type:'text'
 				},{
 					text:this.$t('数量'),
@@ -129,7 +129,7 @@
 
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods:{
 			// 输入框光标聚焦
@@ -147,7 +147,7 @@
 				let data = {
 					params:{
 						listType:'lihuochaxxuliehao',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:obj.query02,
 						query04:e.stackNo,
 						query07:obj.query01,
@@ -181,7 +181,7 @@
 				 this.data[i].completeNum = ind
 			},
 			qingkong(){
-				this.whNo = ''
+				this.warehouseCode = ''
 				this.dataTotality = 0
 				this.inputIndex = -1
 				this.title =  ''
@@ -228,7 +228,7 @@
 					params:{
 						qrcode:this.value1,
 						imBatchNo:this.value2,
-						taskNo:this.whNo,
+						taskNo:this.warehouseCode,
 						query01:'wwc',
 						...this.params
 					}
@@ -264,7 +264,7 @@
 			},
 			goComplete(e) {
 				console.log(e);
-				if(this.whNo != "PMZ"){
+				if(this.warehouseCode != "PMZ"){
 					e.completeNum = e.taskNum
 				}
 				if(e.completeNum) {

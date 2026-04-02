@@ -18,7 +18,7 @@
               <j-popup
                 v-model="model.sonNo1"
                 field="sonNo1"
-                org-fields="goods_no,goods_name,basic_unit,supply_no,supply_name"
+                org-fields="material_code,material_name,basic_unit,supply_no,supplier_name"
                 dest-fields="sonNo1,goodsZhName,unit,zjSupplyNo,zjSupply"
                 code="base_goods_sup"
                 :multi="false"

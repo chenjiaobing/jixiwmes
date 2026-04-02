@@ -6,7 +6,7 @@
 					收货单号：<text>{{taskItem.imNo}}</text>
 				</view>
 				<view class="info-detail1">
-					物料件号：<text>{{taskItem.goodsNo}}</text>
+					物料件号：<text>{{taskItem.materialCode}}</text>
 				</view>
 				<view class="info-detail1">
 					物料名称：<text>{{taskItem.name}}</text>
@@ -122,7 +122,7 @@
 			// 响应式数据
 			const taskItem = reactive({
 				imNo: '',
-				goodsNo: '',
+				materialCode: '',
 				name: '',
 				imBatchNo: '',
 				batchNo: '',
@@ -340,7 +340,7 @@
 
 			const gobackScan = () => {
 				uni.navigateTo({
-					url: '/pages/scan/scanGoodsComm?goodsNo=' + imInfo.value.goodsNo + '&goodsName=' + imInfo.value.goodsName + '&path=' + getRoute() + '&maxNum=' + shNum.value + '&obj=' + JSON.stringify(imInfo.value)
+					url: '/pages/scan/scanGoodsComm?materialCode=' + imInfo.value.materialCode + '&materialName=' + imInfo.value.materialName + '&path=' + getRoute() + '&maxNum=' + shNum.value + '&obj=' + JSON.stringify(imInfo.value)
 				});
 			};
 
@@ -402,7 +402,7 @@
 						let pages = getCurrentPages();
 						let prevPage = pages[pages.length - 2];
 						if (prevPage && prevPage.$vm) {
-							prevPage.$vm.goodsNo = '';
+							prevPage.$vm.materialCode = '';
 							prevPage.$vm.stackNo = '';
 							prevPage.$vm.confirmStatus = false;
 							prevPage.$vm.getFlowList();
@@ -648,8 +648,8 @@
 						stackNo: taskItem.stackNo,
 						supplierCode: data.supplierCode || data.query03 || '',
 						supplierName: data.supplierName || data.query04 || '',
-						goodsNo: data.query01 || taskItem.goodsNo,
-						goodsName: data.query02 || taskItem.name,
+						materialCode: data.query01 || taskItem.materialCode,
+						materialName: data.query02 || taskItem.name,
 						batchNo: taskItem.batchNo || '',
 						imBatchNo: taskItem.imBatchNo || '',
 						quantity: shishou.value || 0,
@@ -657,7 +657,7 @@
 						operator: operUser.value || loginUser.value?.realname || ''
 					};
 
-					if (!printParams.stackNo || !printParams.goodsNo || !printParams.goodsName) {
+					if (!printParams.stackNo || !printParams.materialCode || !printParams.materialName) {
 						console.warn('打印参数不完整，跳过打印:', printParams);
 						tip.warn('打印参数不完整，跳过打印');
 						return false;

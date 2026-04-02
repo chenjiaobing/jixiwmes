@@ -85,11 +85,11 @@ public class BusiCheckLog implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**检验结果*/
 	@Excel(name = "检验结果", width = 15)
     @ApiModelProperty(value = "检验结果")
@@ -165,11 +165,11 @@ public class BusiCheckLog implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
     /**检验编码*/
     @Excel(name = "检验编码", width = 15)
     @ApiModelProperty(value = "检验编码")

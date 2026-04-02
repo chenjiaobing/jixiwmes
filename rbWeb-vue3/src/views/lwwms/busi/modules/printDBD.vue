@@ -22,7 +22,7 @@
       <div class="headerContent">
         <div>
           <div>送货日期：{{ mainData.updateTime }}</div>
-          <div>发货仓库：{{ mainData.whNo }}</div>
+          <div>发货仓库：{{ mainData.warehouseCode }}</div>
           <div>调拨需求单号：{{ mainData.omNo }}</div>
           <div>车型: {{ mainData.motorcyCle }} 车牌号: {{ mainData.carNumber }}</div>
         </div>
@@ -61,8 +61,8 @@
         </tr>
         <tr v-for="(item, v) in infoDatas" :key="v">
           <td width="60px">{{ v }}</td>
-          <td>{{ item.goodsNo }}</td>
-          <td>{{ item.goodsName }}</td>
+          <td>{{ item.materialCode }}</td>
+          <td>{{ item.materialName }}</td>
 
           <td>{{ item.attr5 }}</td>
 

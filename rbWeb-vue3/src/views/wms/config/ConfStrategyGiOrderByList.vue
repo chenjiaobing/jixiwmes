@@ -6,8 +6,8 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库代码')">
-              <!-- <j-search-select-tag :placeholder="$t('请选择仓库代码')" v-model="queryParam.whNo" dict="conf_wh,wh_name,wh_no"/> -->
-              <a-input v-model="queryParam.whNo" :placeholder="$t('请输入仓库代码')"></a-input>
+              <!-- <j-search-select-tag :placeholder="$t('请选择仓库代码')" v-model="queryParam.warehouseCode" dict="conf_wh,wh_name,warehouse_code"/> -->
+              <a-input v-model="queryParam.warehouseCode" :placeholder="$t('请输入仓库代码')"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -184,12 +184,12 @@ export default {
         {
           title: this.$t('仓库代码'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'warehouseCode'
         },
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo_dictText'
+          dataIndex: 'warehouseCode_dictText'
         },
         {
           title: '存储类型',
@@ -279,11 +279,11 @@ export default {
       fieldList.push({ type: 'string', value: 'tenantId', text: '租户字段', dictCode: '' })
       fieldList.push({
         type: 'sel_search',
-        value: 'whNo',
+        value: 'warehouseCode',
         text: '仓库代码',
         dictTable: 'conf_wh',
         dictText: 'wh_name',
-        dictCode: 'wh_no'
+        dictCode: 'warehouse_code'
       })
       fieldList.push({
         type: 'sel_search',

@@ -54,7 +54,7 @@ public class BusiResourcePlanServiceImpl extends ServiceImpl<BusiResourcePlanMap
         log.info("开始生成盛具资源计划表");
         BigDecimal planNum = taskIm.getTaskNum();
         String tarType = taskIm.getTarType();
-         BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(),taskIm.getGoodsNo(),taskIm.getSuplyCode(),tarType);
+         BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(),taskIm.getMaterialCode(),taskIm.getSupplierCode(),tarType);
         if(transportStor == null){
             throw new JeecgBootException(String.format("S015(01):未找到物料运输盛具：%s", tarType));
         }
@@ -84,16 +84,16 @@ public class BusiResourcePlanServiceImpl extends ServiceImpl<BusiResourcePlanMap
         log.info("生成工时计划开始");
         // 入库行项目号
         BigDecimal planNum = taskIm.getTaskNum();
-        String goodsNo = taskIm.getGoodsNo();
-          BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+        String materialCode = taskIm.getMaterialCode();
+          BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
         if (goods == null) {
-            log.info("物料主数据不存在:{}",goodsNo);
+            log.info("物料主数据不存在:{}",materialCode);
             return;
         }
         String goodsType = goods.getGoodsType();
-        String whNo = goods.getWhNo();
+        String warehouseCode = goods.getWarehouseCode();
 
-        BaseWorkTime workTime = wmsRedisUtil.queryWorkTime(goodsNo, goodsType, taskIm.getTaskType());
+        BaseWorkTime workTime = wmsRedisUtil.queryWorkTime(materialCode, goodsType, taskIm.getTaskType());
         if (workTime == null) {
             log.info("未找到对应工时配置，物料类型：{},操作类型:{}",goodsType,taskIm.getTaskType());
             return;
@@ -103,7 +103,7 @@ public class BusiResourcePlanServiceImpl extends ServiceImpl<BusiResourcePlanMap
         BigDecimal hourNum = workTime.getStandardHour();
         // 根据计划数量计算工时数量
         BigDecimal divide = planNum.divide(hourNum,BigDecimal.ROUND_CEILING, RoundingMode.DOWN);
-        String defaultUnit = wmsBuisUtil.getDefaultUnit(whNo);
+        String defaultUnit = wmsBuisUtil.getDefaultUnit(warehouseCode);
         long time = WmsUtil.computeWorkHours(defaultUnit,divide);
         // 操作类型
         String flowType = workTime.getFlowType();
@@ -130,7 +130,7 @@ public class BusiResourcePlanServiceImpl extends ServiceImpl<BusiResourcePlanMap
         // 生成仓位资源计划表
         log.info("生成仓位资源计划开始");
         String tarType = taskIm.getTarType();
-        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(),taskIm.getGoodsNo(),taskIm.getSuplyCode(),tarType);
+        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(),taskIm.getMaterialCode(),taskIm.getSupplierCode(),tarType);
         if (transportStor == null){
             log.info("仓位资源计划生成错误！！");
             return;
@@ -211,7 +211,7 @@ public class BusiResourcePlanServiceImpl extends ServiceImpl<BusiResourcePlanMap
     }
 
     @Override
-    public List<BusiResourcePlan> getPlanByLinkNo(String linkNo, String userNO, String resType,String goodsNo) {
+    public List<BusiResourcePlan> getPlanByLinkNo(String linkNo, String userNO, String resType,String materialCode) {
         List<BusiResourcePlan> plans = new ArrayList<>();
         List<BusiResourcePlan> plans1 = new ArrayList<>();
         List<BusiTaskIm> fanbaos = resourcePlanMapper.getPlanByLinkNo1(linkNo, userNO, CommonConstant.TASK_TYPE_FANBAO, TASK_STATUS_WWC);
@@ -221,13 +221,13 @@ public class BusiResourcePlanServiceImpl extends ServiceImpl<BusiResourcePlanMap
             BigDecimal stackNum = fanbao.getCompleteNum() != null ? fanbao.getCompleteNum() : BigDecimal.ONE;
 
             BigDecimal planNum = fanbaoNum.divide(stackNum, BigDecimal.ROUND_UP, RoundingMode.UP);
-            resourcePlan.setAttr2(fanbao.getGoodsNo());
-            resourcePlan.setResourceType(fanbao.getGoodsName());
+            resourcePlan.setAttr2(fanbao.getMaterialCode());
+            resourcePlan.setResourceType(fanbao.getMaterialName());
             resourcePlan.setPlanNum(planNum);
             if (StringUtils.isBlank(resType)) {
                 plans.add(resourcePlan);
             }else{
-                if (resType.equals(fanbao.getGoodsName())) {
+                if (resType.equals(fanbao.getMaterialName())) {
                     plans.add(resourcePlan);
                 }
             }

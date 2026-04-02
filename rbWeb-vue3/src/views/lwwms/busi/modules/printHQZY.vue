@@ -21,7 +21,7 @@
         </div>
         <div>
           <div>单号：{{mainData.omNo}}</div>
-          <div>库存地点：{{mainData.whNo}}</div>
+          <div>库存地点：{{mainData.warehouseCode}}</div>
           <div>收货公司：{{mainData.attr1}}</div>
 
         </div>
@@ -51,8 +51,8 @@
         </tr>
         <tr v-for="(item,v) in infoDatas" :key="v">
           <td width="60px">{{v}}</td>
-          <td>{{item.goodsNo}}</td>
-          <td>{{item.goodsName}}</td>
+          <td>{{item.materialCode}}</td>
+          <td>{{item.materialName}}</td>
           <td>{{item.attr5}}</td>
           <td>{{item.specs}}</td>
           <td>{{item.batchNo}}</td>
@@ -108,7 +108,7 @@ export default {
       console.log(printInfo, '----');
       this.mainData = printInfo;
       this.infoDatas = printInfo.infos;
-      this.mainData.fahuogongsi = this.infoDatas[0].suplyName;
+      this.mainData.fahuogongsi = this.infoDatas[0].supplierName;
       console.log(this.mainData);
       this.totalNum = 0;
       this.infoDatas.forEach((item) => {

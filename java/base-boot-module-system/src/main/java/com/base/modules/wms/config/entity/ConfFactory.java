@@ -83,7 +83,7 @@ public class ConfFactory implements Serializable {
 	/**工厂编号*/
 	@Excel(name = "工厂编号", width = 15)
     @ApiModelProperty(value = "工厂编号")
-    private java.lang.String factoryNo;
+    private java.lang.String factory;
 	/**工厂名称*/
 	@Excel(name = "工厂名称", width = 15)
     @ApiModelProperty(value = "工厂名称")

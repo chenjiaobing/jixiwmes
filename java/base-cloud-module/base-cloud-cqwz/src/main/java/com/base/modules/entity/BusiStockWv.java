@@ -7,13 +7,13 @@ import lombok.Data;
 public class BusiStockWv {
 
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 
     @ApiModelProperty(value = "库位编码")
     private String storageCode;
 
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 
     @ApiModelProperty(value = "库区编码")
     private String areaId;

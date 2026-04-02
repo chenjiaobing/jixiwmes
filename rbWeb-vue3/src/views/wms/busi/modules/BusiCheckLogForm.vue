@@ -11,13 +11,13 @@
             </a-form-model-item>
           </a-col> -->
           <a-col :span="span" >
-            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
-              <!-- <a-input v-model="model.goodsNo" :placeholder="$t('请输入物料件号')" ></a-input> -->
+            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
+              <!-- <a-input v-model="model.materialCode" :placeholder="$t('请输入物料件号')" ></a-input> -->
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
-                org-fields="goods_no,goods_name"
-                dest-fields="goodsNo,goodsName"
+                v-model="model.materialCode"
+                field="materialCode"
+                org-fields="material_code,material_name"
+                dest-fields="materialCode,materialName"
                 code="base_goods"
                 :multi="false"
                 @input="popupCallback"
@@ -26,8 +26,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')" :disabled="flag"></a-input>
+            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" :placeholder="$t('请输入物料名称')" :disabled="flag"></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">

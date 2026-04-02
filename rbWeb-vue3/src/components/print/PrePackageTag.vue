@@ -16,7 +16,7 @@
         <div class="table-list">
           <div class="table-item" style="width: 200px">{{ $t('波次单号') }}：{{ v.omNo }}</div>
           <div class="table-item" style="width: 260px" v-for="(item, index) in v.list" :key="index">
-            {{ item.goodsNo }}/{{ item.goodsName }}：{{ item.num }}
+            {{ item.materialCode }}/{{ item.materialName }}：{{ item.num }}
           </div>
         </div>
         <div class="right-info">

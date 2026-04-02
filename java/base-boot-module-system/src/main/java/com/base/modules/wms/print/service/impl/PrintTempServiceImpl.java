@@ -210,8 +210,8 @@ public class PrintTempServiceImpl extends ServiceImpl<PrintTempMapper, PrintTemp
             System.out.println("修改前SQL："+dSQL);
             //Oracle ： TOP 1
             if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)){
-                dSQL = dSQL.replace("(SELECT TOP 1 C.KDMAT FROM LW_CUS_WL_DATA C WHERE C.MATNR = A.GOODS_NO)","(SELECT C.KDMAT FROM LW_CUS_WL_DATA C WHERE C.MATNR = A.GOODS_NO AND ROWNUM = 1)");
-                dSQL = dSQL.replace("(SELECT TOP 1 G.GROES FROM BASE_GOODS G WHERE G.GOODS_NO = A.GOODS_NO)","(SELECT G.GROES FROM BASE_GOODS G WHERE G.GOODS_NO = A.GOODS_NO AND ROWNUM = 1)");
+                dSQL = dSQL.replace("(SELECT TOP 1 C.KDMAT FROM LW_CUS_WL_DATA C WHERE C.MATNR = A.material_code)","(SELECT C.KDMAT FROM LW_CUS_WL_DATA C WHERE C.MATNR = A.material_code AND ROWNUM = 1)");
+                dSQL = dSQL.replace("(SELECT TOP 1 G.GROES FROM BASE_GOODS G WHERE G.material_code = A.material_code)","(SELECT G.GROES FROM BASE_GOODS G WHERE G.material_code = A.material_code AND ROWNUM = 1)");
             }
             System.out.println("修改后SQL："+dSQL);
             maps = wmsPdaMapper.queryListType03(dSQL);
@@ -284,8 +284,8 @@ public class PrintTempServiceImpl extends ServiceImpl<PrintTempMapper, PrintTemp
             System.out.println("修改前SQL："+dSQL);
             //Oracle ： TOP 1
             if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)){
-                dSQL = dSQL.replace("(SELECT TOP 1 C.KDMAT FROM LW_CUS_WL_DATA C WHERE C.MATNR = A.GOODS_NO)","(SELECT C.KDMAT FROM LW_CUS_WL_DATA C WHERE C.MATNR = A.GOODS_NO AND ROWNUM = 1)");
-                dSQL = dSQL.replace("(SELECT TOP 1 G.GROES FROM BASE_GOODS G WHERE G.GOODS_NO = A.GOODS_NO)","(SELECT G.GROES FROM BASE_GOODS G WHERE G.GOODS_NO = A.GOODS_NO AND ROWNUM = 1)");
+                dSQL = dSQL.replace("(SELECT TOP 1 C.KDMAT FROM LW_CUS_WL_DATA C WHERE C.MATNR = A.material_code)","(SELECT C.KDMAT FROM LW_CUS_WL_DATA C WHERE C.MATNR = A.material_code AND ROWNUM = 1)");
+                dSQL = dSQL.replace("(SELECT TOP 1 G.GROES FROM BASE_GOODS G WHERE G.material_code = A.material_code)","(SELECT G.GROES FROM BASE_GOODS G WHERE G.material_code = A.material_code AND ROWNUM = 1)");
             }
             System.out.println("修改后SQL："+dSQL);
             maps = wmsPdaMapper.queryListType03(dSQL);

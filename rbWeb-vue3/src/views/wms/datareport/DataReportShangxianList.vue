@@ -36,7 +36,7 @@
           <template v-if="toggleSearchStatus">
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商名称')">
-            <a-input v-model="queryParam.supplyName" :placeholder="$t('请输入供应商名称')"/>
+            <a-input v-model="queryParam.supplierName" :placeholder="$t('请输入供应商名称')"/>
             </a-form-item>
           </a-col> -->
           </template>

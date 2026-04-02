@@ -205,11 +205,11 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
         Page<BusiTaskIm> page = new Page<BusiTaskIm>(pageNo, pageSize);
 
         //数据隔离 一对多  多供应商-多仓库
-        if (StringUtil.isNotEmpty(login.getWhNos())){
-            queryWrapper.in("wh_no",login.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(login.getWarehouseCodes())){
+            queryWrapper.in("warehouse_code",login.getWarehouseCodes().split(","));
         }
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) &&!wmsCheckUtil.getProdLw() ){
-            queryWrapper.in("SUPLY_CODE", login.getSuplyCodes().split(","));
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) &&!wmsCheckUtil.getProdLw() ){
+            queryWrapper.in("supplier_code", login.getSupplierCodes().split(","));
         }
         if (StringUtils.isNotBlank(attr1)){
             if (attr1.contains(BUSI_DEFAULT_STATUS_1)){
@@ -305,7 +305,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
         if (big.compareTo(BigDecimal.ZERO) > 0) {
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.ne(BusiStockWv::getStackNo, byId.getStackNo());
-            qwStockWv.eq(BusiStockWv::getGoodsNo, byId.getGoodsNo());
+            qwStockWv.eq(BusiStockWv::getMaterialCode, byId.getMaterialCode());
 
             String xiajiacheck = dictService.getTextByCode("BusiXijiaConfig", "xiajiacheck");
             String kucunTypeCheck = "0";
@@ -323,11 +323,11 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
             } catch (Exception e) {
             }
             if ("1".equals(supCheck)) {
-                if (StringUtils.isNotBlank(byId.getSuplyCode())) {
-                    qwStockWv.eq(BusiStockWv::getSuplyCode, byId.getSuplyCode());
+                if (StringUtils.isNotBlank(byId.getSupplierCode())) {
+                    qwStockWv.eq(BusiStockWv::getSupplierCode, byId.getSupplierCode());
                 } else {
-                    qwStockWv.and(q -> q.eq(BusiStockWv::getSuplyCode, "")
-                            .or().isNull(BusiStockWv::getSuplyCode));
+                    qwStockWv.and(q -> q.eq(BusiStockWv::getSupplierCode, "")
+                            .or().isNull(BusiStockWv::getSupplierCode));
                 }
             }
             // 检查Bin
@@ -370,7 +370,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
             qwStockWv.gt(BusiStockWv::getStockNum, 0);
             qwStockWv.ne(BusiStockWv::getStorageCode, "");
             qwStockWv.isNotNull(BusiStockWv::getStorageCode);
-            qwStockWv.eq(BusiStockWv::getWhNo, byId.getWhNo());
+            qwStockWv.eq(BusiStockWv::getWarehouseCode, byId.getWarehouseCode());
             List<BusiStockWv> list = stockWvService.list(qwStockWv);
             for (BusiStockWv stock : list) {
                 BigDecimal big1 = BigDecimal.ZERO;
@@ -932,8 +932,8 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                     String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_CHECK_LOG, "10");
                     LambdaQueryWrapper<BusiTaskIm> qwTaskIm1 = new LambdaQueryWrapper<>();
                     qwTaskIm1.eq(BusiTaskIm::getLinkNo,taskIm.getLinkNo());
-                    qwTaskIm1.eq(BusiTaskIm::getGoodsNo,taskIm.getGoodsNo());
-                    qwTaskIm1.eq(BusiTaskIm::getSuplyCode,taskIm.getSuplyCode());
+                    qwTaskIm1.eq(BusiTaskIm::getMaterialCode,taskIm.getMaterialCode());
+                    qwTaskIm1.eq(BusiTaskIm::getSupplierCode,taskIm.getSupplierCode());
                     qwTaskIm1.eq(BusiTaskIm::getStackNo,taskIm.getStackNo());
                     qwTaskIm1.eq(BusiTaskIm::getTaskType,taskIm.getTaskType());
                     List<BusiTaskIm> list = busiTaskImService.list(qwTaskIm1);
@@ -941,8 +941,8 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                     int sum1 = list.stream().mapToInt(item -> Integer.parseInt(item.getAttr2())).sum();
                     checkLog1 = new BusiCheckLog();
                     checkLog1.setCheckNo(code);
-                    checkLog1.setGoodsNo(taskIm.getGoodsNo());
-                    checkLog1.setGoodsName(taskIm.getGoodsName());
+                    checkLog1.setMaterialCode(taskIm.getMaterialCode());
+                    checkLog1.setMaterialName(taskIm.getMaterialName());
                     checkLog1.setCheckNum(new BigDecimal(sum1));
                     checkLog1.setNgNum(checkLog.getNgNum());
                     checkLog1.setAllNum(new BigDecimal(sum));
@@ -956,8 +956,8 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                     checkLog1.setLinkNo(taskIm.getLinkNo());
                     checkLog1.setLinkType(taskIm.getLinkType());
                     checkLog1.setLinkLineItemNo(taskIm.getLineItemNo());
-                    checkLog1.setSuplyCode(taskIm.getSuplyCode());
-                    checkLog1.setSuplyName(taskIm.getSuplyName());
+                    checkLog1.setSupplierCode(taskIm.getSupplierCode());
+                    checkLog1.setSupplierName(taskIm.getSupplierName());
                     busiCheckLogService.saveMain(checkLog1, checkInfos);
                 }else{
                     busiCheckInfoService.saveBatch(checkInfos);
@@ -1008,23 +1008,23 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     public Result<?> treeTaskImMenu(@RequestParam(name = "taskType", required = false) String taskType) {
 
         List<BusiTaskImVo> treeTaskImMenu = busiTaskImService.treeTaskImMenu(taskType);
-        Map<String, List<BusiTaskImVo>> whNoMap = treeTaskImMenu.stream().collect(Collectors.groupingBy(BusiTaskImVo::getWhNo, Collectors.toList()));
+        Map<String, List<BusiTaskImVo>> warehouseCodeMap = treeTaskImMenu.stream().collect(Collectors.groupingBy(BusiTaskImVo::getWarehouseCode, Collectors.toList()));
 
         List<BusiTaskImTreeVo> treeVos = new ArrayList<>();
-        for (Map.Entry<String, List<BusiTaskImVo>> entry : whNoMap.entrySet()) {
-            String whNo = entry.getKey();
+        for (Map.Entry<String, List<BusiTaskImVo>> entry : warehouseCodeMap.entrySet()) {
+            String warehouseCode = entry.getKey();
             BusiTaskImVo taskImVo = entry.getValue().get(0);
             BusiTaskImTreeVo treeVo = new BusiTaskImTreeVo();
-            treeVo.setQuery01(whNo);
+            treeVo.setQuery01(warehouseCode);
             treeVo.setQuery02(taskImVo.getWhName());
-            treeVo.setQuery03("whNo");
+            treeVo.setQuery03("warehouseCode");
 
             Map<String, List<BusiTaskImVo>> workClassMap = entry.getValue().stream().collect(Collectors.groupingBy(BusiTaskImVo::getWorkClass, Collectors.toList()));
             List<BusiTaskImTreeVo> workClass = new ArrayList<>();
             for (Map.Entry<String, List<BusiTaskImVo>> work : workClassMap.entrySet()) {
                 String workKey = work.getKey();
                 BusiTaskImTreeVo workClassVo = new BusiTaskImTreeVo();
-                workClassVo.setParentId(whNo);
+                workClassVo.setParentId(warehouseCode);
                 workClassVo.setQuery01(workKey);
                 workClassVo.setQuery02(work.getValue().get(0).getShiftName());
                 workClassVo.setQuery03("workClass");
@@ -1208,7 +1208,7 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                             qw2.eq(BusiAttch::getLinkNo, bdtState.getImNO());
                             qw2.eq(BusiAttch::getLinkType, "理货");
                             qw2.eq(BusiAttch::getAttr5, "未上传");
-                            String a = baseGood.getGoodsNo() + baseGood.getProductionTime() + baseGood.getBatchNo();
+                            String a = baseGood.getMaterialCode() + baseGood.getProductionTime() + baseGood.getBatchNo();
                             qw2.eq(BusiAttch::getLinkLineItemNo, a);
                             List<BusiAttch> list = busiAttchService.list(qw2);
                             //视频图片
@@ -1273,10 +1273,10 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
                         if (busiIm != null) {
                             //查询仓库
                             LambdaQueryWrapper<ConfWh> ConfWhqw = new LambdaQueryWrapper<>();
-                            ConfWhqw.eq(ConfWh::getWhNo, busiIm.getWhNo());
+                            ConfWhqw.eq(ConfWh::getWarehouseCode, busiIm.getWarehouseCode());
                             ConfWh confWh = confWhService.getOne(ConfWhqw);
                             bdtState.setOrderType(busiIm.getTypeoforder());
-                            bdtState.setOpSiteCode(busiIm.getWhNo());
+                            bdtState.setOpSiteCode(busiIm.getWarehouseCode());
                             bdtState.setOpSiteName(confWh.getWhName());
                             //订单号
                             bdtState.setOrderCode(busiIm.getOmsOrderid());
@@ -1477,21 +1477,21 @@ public class BusiTaskImController extends BaseController<BusiTaskIm, IBusiTaskIm
     @AutoLog(value = "查询出库任务占用库存数量")
     @ApiOperation(value = "查询出库任务占用库存数量", notes = "查询出库任务占用库存数量")
     @GetMapping(value = "/getTaskOccupation")
-    public Result<?> getTaskOccupation(@RequestParam(name = "goodsNo") String goodsNo,
-                                       @RequestParam(name = "suplyCode") String suplyCode,
+    public Result<?> getTaskOccupation(@RequestParam(name = "materialCode") String materialCode,
+                                       @RequestParam(name = "supplierCode") String supplierCode,
                                        @RequestParam(name = "imBatchNo") String imBatchNo,
                                        @RequestParam(name = "produceBatchNo") String produceBatchNo,
-                                       @RequestParam(name = "whNo") String whNo,
+                                       @RequestParam(name = "warehouseCode") String warehouseCode,
                                        @RequestParam(name = "oms_orderid", required = false) String oms_orderid,
                                        @RequestParam(name = "pageNo", defaultValue = "1") Integer pageNo,
                                        @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize) {
         Page<BusiTaskIm> page = new Page<BusiTaskIm>(pageNo, pageSize);
         HashMap<String, String> map = new HashMap<>();
-        map.put("goodsNo", goodsNo);
-        map.put("suplyCode", suplyCode);
+        map.put("materialCode", materialCode);
+        map.put("supplierCode", supplierCode);
         map.put("imBatchNo", imBatchNo);
         map.put("produceBatchNo", produceBatchNo);
-        map.put("whNo", whNo);
+        map.put("warehouseCode", warehouseCode);
         if (StringUtils.isNotEmpty(oms_orderid)) {
             map.put("oms_orderid", oms_orderid);
         }

@@ -228,23 +228,23 @@ public class BusiTaskYiku implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**仓库编码*/
 	@Excel(name = "仓库编码", width = 15)
     @ApiModelProperty(value = "仓库编码")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
 
     /**移库原因*/
     @Excel(name = "移库原因", width = 15)

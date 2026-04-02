@@ -1,0 +1,794 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.base.mapper.BaseBinMapper">
+
+    <!-- 查询空仓位 库存表查不到就是空仓位 -->
+    <select id="selectBlankBinListmysql" resultType="com.base.modules.wms.base.entity.BaseBin">
+        SELECT
+        bb.*
+        FROM
+        base_bin bb
+        LEFT JOIN ( SELECT bs.STORAGE_CODE STORAGE_CODE, SUM ( bs.STOCK_NUM ) STOCK_NUM FROM getmergestock bs WHERE bs.STOCK_NUM > 0 GROUP BY bs.STORAGE_CODE ) bs ON bs.STORAGE_CODE = bb.BIN_NO
+        LEFT JOIN (
+        SELECT
+        bru.status,
+        bru.RESOURSE_NO,
+        COUNT ( 1 ) occupy
+        FROM
+        busi_resourse_use bru
+        WHERE
+        bru.status = 'occupy'
+        GROUP BY
+        bru.status,
+        bru.RESOURSE_NO
+        ) bru ON bru.RESOURSE_NO = bb.BIN_NO
+        LEFT JOIN (
+        SELECT
+        bb.bin_no bin_no,
+        COUNT ( 1 ) occupy
+        FROM
+        base_bin bb
+        LEFT JOIN getmergestock bs ON bb.BIN_NO = bs.STORAGE_CODE
+        AND bs.STOCK_NUM &gt; 0
+        LEFT JOIN busi_resourse_use bru ON bb.bin_no = bru.RESOURSE_NO
+        AND bru.status = 'occupy'
+        WHERE
+        bb.warehouseCode = #{whNo}
+        AND bb.GOODS_STOR_TYPE_NO = #{storType}
+        AND bb.is_del = 0
+        AND ( bs.STORAGE_CODE IS NOT NULL OR bru.status IS NOT NULL )
+        GROUP BY
+        bb.bin_no
+        ) b ON bb.BIN_NO = b.bin_no
+        WHERE
+        bb.warehouseCode = #{whNo}
+        AND bb.GOODS_STOR_TYPE_NO = #{storType}
+        AND bb.is_del = 0
+        AND CAST ( bb.MAX_TRAY as  DECIMAL (10, 0) ) - IfNULL( b.occupy, 0 ) - IfNULL( bru.occupy, 0 ) &gt; 0
+    </select>
+    <select id="selectBlankBinList" resultType="com.base.modules.wms.base.entity.BaseBin">
+        select TOP 1 * from
+        (
+        SELECT
+        a.BIN_NO
+        ,a.GOODS_STOR_TYPE_NO
+        ,a.warehouseCode
+        ,concat(
+        CASE 1
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 2
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 3
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 4
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 5
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 6
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 7
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 8
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 9
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ,CASE 10
+        WHEN b.GR_ORDER_BY1 THEN val1
+        WHEN b.GR_ORDER_BY2 THEN val2
+        WHEN b.GR_ORDER_BY3 THEN val3
+        WHEN b.GR_ORDER_BY4 THEN val4
+        WHEN b.GR_ORDER_BY5 THEN val5
+        WHEN b.GR_ORDER_BY6 THEN val6
+        WHEN b.GR_ORDER_BY7 THEN val7
+        WHEN b.GR_ORDER_BY8 THEN val8
+        WHEN b.GR_ORDER_BY9 THEN val9
+        WHEN b.GR_ORDER_BY10 THEN val10
+        ELSE '' END
+        ) attr1
+        FROM
+        (SELECT
+        a.warehouseCode
+        ,a.GOODS_STOR_TYPE_NO
+        ,a.BIN_NO
+        ,SUBSTRING(a.BIN_NO, 1, 1) val1
+        ,SUBSTRING(a.BIN_NO, 2, 1) val2
+        ,SUBSTRING(a.BIN_NO, 3, 1) val3
+        ,SUBSTRING(a.BIN_NO, 4, 1) val4
+        ,SUBSTRING(a.BIN_NO, 5, 1) val5
+        ,SUBSTRING(a.BIN_NO, 6, 1) val6
+        ,SUBSTRING(a.BIN_NO, 7, 1) val7
+        ,SUBSTRING(a.BIN_NO, 8, 1) val8
+        ,SUBSTRING(a.BIN_NO, 9, 1) val9
+        ,SUBSTRING(a.BIN_NO, 10, 1) val10
+        ,SUBSTRING(a.BIN_NO, 11, 1) val11
+        FROM
+        base_bin a
+        LEFT JOIN (
+        SELECT
+        bs.STORAGE_CODE STORAGE_CODE,
+        COUNT ( 1 ) stack_num
+        FROM
+        ( SELECT STORAGE_CODE, STACK_NO FROM busi_stock bs where bs.STORAGE_CODE != '' GROUP BY STORAGE_CODE, STACK_NO HAVING SUM ( STOCK_NUM ) > 0 ) bs
+        GROUP BY
+        bs.STORAGE_CODE
+        ) bs ON bs.STORAGE_CODE = A.BIN_NO
+        LEFT JOIN (
+        select aa.TAR_STORAGE,COUNT(1) a1 from (
+        select a.TAR_STORAGE,a.STACK_NO FROM BUSI_TASK_IM a WHERE a.TASK_STATUS != 'ywc' and a.TAR_STORAGE != '' GROUP BY a.TAR_STORAGE,a.STACK_NO
+        ) aa GROUP BY aa.TAR_STORAGE
+        ) ab on A.BIN_NO = ab.TAR_STORAGE
+        WHERE
+        CAST ( ISNULL(A.MAX_TRAY, 1) AS DECIMAL ( 10, 0 ) ) - ISNULL(bs.stack_num, 0) - ISNULL(ab.a1, 0) > 0) a
+        LEFT JOIN conf_strategy_gr_order_by b on a.GOODS_STOR_TYPE_NO = b.STOR_TYPE_NO and a.warehouseCode = b.warehouseCode
+        ) va
+        WHERE
+        va.warehouseCode = #{ whNo }
+        AND va.GOODS_STOR_TYPE_NO = #{ storType }
+        <if test="excBinNos !=null and excBinNos.size() > 0">
+            and va.BIN_NO not in
+            <foreach collection="excBinNos" index="index" item="binNo" open="(" separator="," close=")">
+                #{binNo}
+            </foreach>
+        </if>
+        ORDER BY attr1,bin_no
+    </select>
+    <select id="selectBlankBinListOracle" resultType="com.base.modules.wms.base.entity.BaseBin">
+        SELECT
+        *
+        FROM
+        (
+        SELECT
+        va.BIN_NO,
+        va.GOODS_STOR_TYPE_NO,
+        va.warehouseCode,
+        va.ATTR1
+        FROM
+        (
+        SELECT
+        a.BIN_NO,
+        a.GOODS_STOR_TYPE_NO,
+        a.warehouseCode,
+        (
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 1 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 1 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 1 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 1 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 1 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 1 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 1 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 1 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 1 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 1 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 2 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 2 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 2 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 2 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 2 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 2 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 2 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 2 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 2 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 2 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 3 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 3 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 3 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 3 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 3 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 3 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 3 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 3 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 3 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 3 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 4 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 4 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 4 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 4 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 4 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 4 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 4 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 4 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 4 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 4 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 5 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 5 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 5 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 5 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 5 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 5 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 5 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 5 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 5 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 5 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 6 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 6 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 6 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 6 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 6 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 6 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 6 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 6 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 6 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 6 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 7 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 7 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 7 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 7 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 7 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 7 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 7 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 7 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 7 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 7 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 8 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 8 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 8 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 8 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 8 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 8 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 8 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 8 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 8 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 8 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 9 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 9 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 9 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 9 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 9 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 9 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 9 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 9 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 9 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 9 THEN
+        val10 ELSE ''
+        END ||
+        CASE
+
+        WHEN b.GR_ORDER_BY1 = 10 THEN
+        val1
+        WHEN b.GR_ORDER_BY2 = 10 THEN
+        val2
+        WHEN b.GR_ORDER_BY3 = 10 THEN
+        val3
+        WHEN b.GR_ORDER_BY4 = 10 THEN
+        val4
+        WHEN b.GR_ORDER_BY5 = 10 THEN
+        val5
+        WHEN b.GR_ORDER_BY6 = 10 THEN
+        val6
+        WHEN b.GR_ORDER_BY7 = 10 THEN
+        val7
+        WHEN b.GR_ORDER_BY8 = 10 THEN
+        val8
+        WHEN b.GR_ORDER_BY9 = 10 THEN
+        val9
+        WHEN b.GR_ORDER_BY10 = 10 THEN
+        val10 ELSE ''
+        END
+        ) ATTR1
+        FROM
+        (
+        SELECT
+        a.warehouseCode,
+        a.GOODS_STOR_TYPE_NO,
+        a.BIN_NO,
+        substr( a.BIN_NO, 1, 1 ) val1,
+        substr( a.BIN_NO, 2, 1 ) val2,
+        substr( a.BIN_NO, 3, 1 ) val3,
+        substr( a.BIN_NO, 4, 1 ) val4,
+        substr( a.BIN_NO, 5, 1 ) val5,
+        substr( a.BIN_NO, 6, 1 ) val6,
+        substr( a.BIN_NO, 7, 1 ) val7,
+        substr( a.BIN_NO, 8, 1 ) val8,
+        substr( a.BIN_NO, 9, 1 ) val9,
+        substr( a.BIN_NO, 10, 1 ) val10,
+        substr( a.BIN_NO, 11, 1 ) val11
+        FROM
+        base_bin a
+        LEFT JOIN (
+        SELECT
+        bs.STORAGE_CODE STORAGE_CODE,
+        COUNT( 1 ) stack_num
+        FROM
+        (
+        SELECT
+        STORAGE_CODE,
+        STACK_NO
+        FROM
+        busi_stock bs
+        WHERE
+        length(bs.STORAGE_CODE) > 0
+        AND bs.tenant_id = 0
+        GROUP BY
+        STORAGE_CODE,
+        STACK_NO
+        HAVING
+        SUM( STOCK_NUM ) > 0
+        ) bs
+        GROUP BY
+        bs.STORAGE_CODE
+        ) bs ON bs.STORAGE_CODE = a.BIN_NO
+        LEFT JOIN (
+        SELECT
+        aa.TAR_STORAGE,
+        COUNT( 1 ) a1
+        FROM
+        (
+        SELECT
+        a.TAR_STORAGE,
+        a.STACK_NO
+        FROM
+        BUSI_TASK_IM a
+        WHERE
+        a.TASK_STATUS in ('zxz','dzx','wwc')
+        AND length(a.TAR_STORAGE) > 0
+        GROUP BY
+        a.TAR_STORAGE,
+        a.STACK_NO
+        ) aa
+        GROUP BY
+        aa.TAR_STORAGE
+        ) ab ON a.BIN_NO = ab.TAR_STORAGE
+        WHERE
+        CAST( nvl( A.MAX_TRAY, 1 ) AS DECIMAL ( 10, 0 ) ) - nvl( bs.stack_num, 0 ) - nvl( ab.a1, 0 ) > 0
+<!--        <if test="roadWay != null and roadWay != ''">-->
+<!--            AND a.AXIS_X0 = #{roadWay}-->
+<!--        </if>-->
+        <if test="roadWay !=null and roadWay.size() > 0">
+            and a.AXIS_X0 in
+            <foreach collection="roadWay" index="index" item="axisX0" open="(" separator="," close=")">
+                #{axisX0}
+            </foreach>
+        </if>
+        <if test="binType !=null and binType != ''">
+            AND a.BIN_TYPE = #{binType}
+        </if>
+        AND NVL(a.STOP_USING, '0') = '0'
+        AND a.tenant_id = 0
+        ) a
+        LEFT JOIN conf_strategy_gr_order_by b ON a.GOODS_STOR_TYPE_NO = b.STOR_TYPE_NO
+        AND a.warehouseCode = b.warehouseCode
+        AND b.tenant_id = 0
+        ) va
+        WHERE
+        va.warehouseCode = #{ whNo }
+        AND va.GOODS_STOR_TYPE_NO = #{ storType }
+        <if test="excBinNos !=null and excBinNos.size() > 0">
+            and va.BIN_NO not in
+            <foreach collection="excBinNos" index="index" item="binNo" open="(" separator="," close=")">
+                #{binNo}
+            </foreach>
+        </if>
+        ORDER BY
+        va.ATTR1 DESC
+        )
+        WHERE
+        ROWNUM &lt;= 1;
+    </select>
+
+    <select id="getOverflowBinNumBySupplyNo" resultType="java.lang.String">
+        SELECT
+        ISNULL(bsbi.bin_num, 0) - ISNULL(bs.occupy, 0) AS can_use_storage
+        FROM
+        base_sup_bin bsb
+        LEFT JOIN (
+        SELECT count(1) bin_num,bsbi.supply_no FROM base_sup_bin_item bsbi
+        GROUP BY bsbi.supply_no
+        ) bsbi ON bsb.supply_no = bsbi.SUPPLY_NO
+        LEFT JOIN (
+        select count(1) as occupy,a.SUPLY_CODE as SUPLY_CODE from (
+        SELECT bs.STORAGE_CODE STORAGE_CODE, SUM ( bs.STOCK_NUM ) STOCK_NUM,bs.SUPLY_CODE FROM getmergestock bs WHERE
+        bs.STOCK_NUM > 0
+        GROUP BY bs.STORAGE_CODE,bs.SUPLY_CODE
+        ) a GROUP BY a.SUPLY_CODE
+        ) bs ON bs.SUPLY_CODE = bsb.supply_no
+        where bs.SUPLY_CODE = #{supplierCode}
+        ORDER BY can_use_storage ASC
+
+    </select>
+
+    <select id="selectBlankBinListXYZOrderBy" resultType="com.base.modules.wms.base.entity.BaseBin">
+        SELECT * FROM
+        (
+        SELECT
+        *
+        FROM
+        (
+        SELECT
+        a.warehouseCode
+        ,a.GOODS_STOR_TYPE_NO
+        ,a.BIN_NO
+        ,LPAD(a.AXIS_Z0,3,'0') AXIS_Z0
+        ,LPAD(a.AXIS_Z,3,'0') AXIS_Z
+        ,LPAD(a.AXIS_Y,3,'0') AXIS_Y
+        ,LPAD(a.AXIS_X,3,'0') AXIS_X
+        ,AXIS_X0
+        ,NVL( a.BIN_GROUP, 'Z' ) BIN_GROUP
+        ,NVL(bs1.GOODS_NO, '0000000000') AXIS_A
+        FROM
+        base_bin a
+        LEFT JOIN (
+        SELECT
+        bs.STORAGE_CODE STORAGE_CODE,
+        COUNT( 1 ) stack_num
+        FROM
+        (
+        SELECT
+        STORAGE_CODE,
+        STACK_NO
+        FROM
+        busi_stock bs
+        WHERE
+        length(bs.STORAGE_CODE) > 0
+        AND bs.tenant_id = 0
+        GROUP BY
+        STORAGE_CODE,
+        STACK_NO
+        HAVING
+        SUM( STOCK_NUM ) > 0
+        ) bs
+        GROUP BY
+        bs.STORAGE_CODE
+        ) bs ON bs.STORAGE_CODE = a.BIN_NO
+        LEFT JOIN (
+        SELECT
+        STORAGE_CODE,
+        GOODS_NO
+        FROM
+        busi_stock bs
+        WHERE
+        length(bs.STORAGE_CODE) > 0
+        AND bs.tenant_id = 0
+        GROUP BY
+        STORAGE_CODE,
+        GOODS_NO
+        HAVING
+        SUM( STOCK_NUM ) > 0
+        ) bs1 ON SUBSTR(bs1.STORAGE_CODE, 1, LENGTH(bs1.STORAGE_CODE)-1) = SUBSTR(A.BIN_NO, 1, LENGTH(A.BIN_NO)-1) and a.GOODS_STOR_TYPE_NO = '300'
+        LEFT JOIN (
+        SELECT
+        aa.TAR_STORAGE,
+        COUNT( 1 ) a1
+        FROM
+        (
+        SELECT
+        a.TAR_STORAGE,
+        a.STACK_NO
+        FROM
+        BUSI_TASK_IM a
+        WHERE
+        a.TASK_STATUS in ('zxz','dzx','wwc')
+        AND length(a.TAR_STORAGE) > 0
+        GROUP BY
+        a.TAR_STORAGE,
+        a.STACK_NO
+        ) aa
+        GROUP BY
+        aa.TAR_STORAGE
+        ) ab ON a.BIN_NO = ab.TAR_STORAGE
+        WHERE
+        CAST( nvl( A.MAX_TRAY, 1 ) AS DECIMAL ( 10, 0 ) ) - nvl( bs.stack_num, 0 ) - nvl( ab.a1, 0 ) > 0
+        AND NVL(A.STOP_USING, '0') = '0'
+        AND NVL(A.ATTR2, '0') = '0'
+        <if test="row != null and row != ''">
+            AND A.AXIS_X = #{row}
+        </if>
+        ) A
+        WHERE
+        a.WH_NO = #{whNo}
+        AND a.GOODS_STOR_TYPE_NO = #{storeType}
+        AND NOT EXISTS(SELECT 1 FROM BUSI_TASK_IM AA WHERE SUBSTR(AA.TAR_STORAGE, 1, LENGTH(AA.TAR_STORAGE)-1) = SUBSTR(A.BIN_NO, 1, LENGTH(A.BIN_NO)-1) AND AA.TASK_TYPE = 'shangjia' AND AA.TASK_STATUS in ('zxz','dzx','wwc') AND a.GOODS_STOR_TYPE_NO = '300')
+        AND (A.AXIS_A = '0000000000' OR A.AXIS_A = #{materialCode})
+        <if test="roadWay != null and roadWay != ''">
+            AND a.AXIS_X0 = #{roadWay}
+        </if>
+<!--        <if test="binArea != null and binArea != ''">-->
+<!--            AND NVL(a.BIN_GROUP, 'Z') >= #{binArea}-->
+<!--        </if>-->
+        <if test="binArea !=null and binArea.size() > 0">
+            AND NVL(a.BIN_GROUP, 'Z') in
+            <foreach collection="binArea" index="index" item="binGroup" open="(" separator="," close=")">
+                #{binGroup}
+            </foreach>
+        </if>
+        <if test="excBinNos !=null and excBinNos.size() > 0">
+            and a.BIN_NO not in
+            <foreach collection="excBinNos" index="index" item="binNo" open="(" separator="," close=")">
+                #{binNo}
+            </foreach>
+        </if>
+        <if test="orderBy != null and orderBy != ''">
+            ${orderBy}
+        </if>
+        ) A
+        WHERE
+        NOT EXISTS(SELECT 1 FROM GETMERGESTOCK BB WHERE (concat(SUBSTR(BB.STORAGE_CODE, 1, LENGTH(BB.STORAGE_CODE)-1),'1')) = (concat(SUBSTR(A.BIN_NO, 1, LENGTH(A.BIN_NO)-1),'1')) AND BB.STOCK_NUM > 0 AND SUBSTR(BB.STORAGE_CODE,LENGTH(BB.STORAGE_CODE),1) = '1' AND BB.STOR_TYPE_NO = '300')
+        AND ROWNUM &lt;= 1
+    </select>
+
+    <select id="getRecommendRow" resultType="java.util.Map">
+        SELECT
+        AXIS_X0 AS axisX0
+        ,ATTR2 AS attr2
+        ,ROW_TOTAL AS rowTotal
+        FROM (
+        SELECT
+        SUM(A.ROW_TOTAL) AS ROW_TOTAL
+        ,A.AXIS_X0
+        ,B.ATTR2
+        FROM
+        (
+        SELECT
+        COUNT(DISTINCT A.STORAGE_CODE) ROW_TOTAL
+        ,B.AXIS_X0
+        FROM
+        BASE_BIN B
+        LEFT JOIN GETMERGESTOCK A ON A.STORAGE_CODE = B.BIN_NO AND A.GOODS_NO = #{materialCode} AND A.STOCK_NUM > 0
+        WHERE
+        B.GOODS_STOR_TYPE_NO = '300'
+        GROUP BY B.AXIS_X0
+        UNION ALL
+        SELECT
+        COUNT(DISTINCT A.TAR_STORAGE) ROW_TOTAL
+        ,B.AXIS_X0
+        FROM
+        BASE_BIN B
+        LEFT JOIN BUSI_TASK_IM A ON A.TAR_STORAGE = B.BIN_NO AND A.TASK_STATUS in ('zxz','dzx','wwc')  AND A.GOODS_NO = #{materialCode}
+        WHERE B.GOODS_STOR_TYPE_NO = '300'
+        GROUP BY B.AXIS_X0
+        ) A
+        LEFT JOIN EQUIPMENT B ON A.AXIS_X0 = B.ATTR1
+        WHERE B.EQUIPMENTSTATUS = '0' AND B.STATECODE = 'EQ_OK'
+        GROUP BY A.AXIS_X0
+        ,B.ATTR2
+        ) A
+        ORDER BY A.ROW_TOTAL ASC
+    </select>
+
+    <select id="getRecommendRows" resultType="java.util.Map">
+        SELECT
+        AXIS_X0 AS axisX0
+        ,AXIS_X AS axisX
+        ,ATTR2 AS attr2
+        ,ROW_TOTAL AS rowTotal
+        FROM (
+        SELECT
+        SUM(A.ROW_TOTAL) AS ROW_TOTAL
+        ,A.AXIS_X0
+        ,A.AXIS_X
+        ,B.ATTR2
+        FROM
+        (
+        SELECT
+        COUNT(DISTINCT A.STORAGE_CODE) ROW_TOTAL
+        ,B.AXIS_X0
+        ,B.AXIS_X
+        FROM
+        BASE_BIN B
+        LEFT JOIN GETMERGESTOCK A ON A.STORAGE_CODE = B.BIN_NO AND A.GOODS_NO = #{materialCode} AND A.STOCK_NUM > 0
+        WHERE
+        B.GOODS_STOR_TYPE_NO = '300'
+        GROUP BY B.AXIS_X0,B.AXIS_X
+        UNION ALL
+        SELECT
+        COUNT(DISTINCT A.TAR_STORAGE) ROW_TOTAL
+        ,B.AXIS_X0,B.AXIS_X
+        FROM
+        BASE_BIN B
+        LEFT JOIN BUSI_TASK_IM A ON A.TAR_STORAGE = B.BIN_NO AND A.TASK_STATUS in ('zxz','dzx','wwc')  AND A.GOODS_NO = #{materialCode}
+        WHERE B.GOODS_STOR_TYPE_NO = '300'
+        GROUP BY B.AXIS_X0,B.AXIS_X
+        ) A
+        LEFT JOIN EQUIPMENT B ON A.AXIS_X0 = B.ATTR1
+        WHERE B.EQUIPMENTSTATUS = '0' AND B.STATECODE = 'EQ_OK'
+        GROUP BY A.AXIS_X0,A.AXIS_X
+        ,B.ATTR2
+        ) A
+        WHERE AXIS_X0 = #{roadWay}
+        ORDER BY A.ROW_TOTAL ASC
+    </select>
+</mapper>

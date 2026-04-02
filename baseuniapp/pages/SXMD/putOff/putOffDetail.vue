@@ -2,7 +2,7 @@
 	<view class="content" :style="$store.state.skin">
 		<titleBar :title="title"></titleBar>
 		<u-form :model="form" ref="uForm" class="Uform">
-			<u-form-item label="叉板" label-width='200' prop="query2" v-if="whNo != 'PMZ'">
+			<u-form-item label="叉板" label-width='200' prop="query2" v-if="warehouseCode != 'PMZ'">
 				<u-input v-model="form.query2" :placeholder="$t('请扫描叉板')" :focus="FocusObj.Focus2"  @confirm="ScanConfirm(1)"/>
 			</u-form-item>
 			<u-form-item label="序列号" label-width='200' prop="query2" v-else>
@@ -13,12 +13,12 @@
 			</view>
 		</u-form>
 		<view class="hint" v-if="data.length != 0">{{$t('下架叉板：')+ data[0].query020}}</view>
-		<detailCard :hasBtn="whNo == 'PMZ' && isSN && item.query35?false:true" :btnTitle="$t('获取序列号')" @click="getSn(item)" v-for="(item,index) in dataDY"
+		<detailCard :hasBtn="warehouseCode == 'PMZ' && isSN && item.query35?false:true" :btnTitle="$t('获取序列号')" @click="getSn(item)" v-for="(item,index) in dataDY"
 			:key="index">
 			<template class="" slot="content">
 				<ArrangeText v-for="(v,i) in Domlist" :key="v.key" :type="v.type" :title="v.text" v-model="item[v.key]"
 					fontSize='14' color='#000' @confirm="ArrangeTextConfirm(v,index)" />
-				<ArrangeText v-if="whNo == 'PMZ' && isSN"  type="text" :title="$t('已扫')" :value="item.query35" fontSize='14' :color="item.query35 == item.query05?'var(--primary-color)':'red'"/>
+				<ArrangeText v-if="warehouseCode == 'PMZ' && isSN"  type="text" :title="$t('已扫')" :value="item.query35" fontSize='14' :color="item.query35 == item.query05?'var(--primary-color)':'red'"/>
 			</template>
 		</detailCard>
 		<scroll-view scroll-y="true" class="pageList2" lower-threshold="30" @scrolltolower="scrollLower"
@@ -45,7 +45,7 @@
 				modalShow:false,
 				modalID:"",
 				modalContent:"",
-				whNo:"",
+				warehouseCode:"",
 				isSN: true,
 				form: {},
 				title: "",
@@ -101,12 +101,12 @@
 			this.value1 = item.query12
 			this.value2 = item.query03
 			this.form.query1 = item.query10
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			this.loadData(1)
 		},
 		onShow() {
-			if(this.whNo == 'PMZ'){
-				this.getWhNo()
+			if(this.warehouseCode == 'PMZ'){
+				this.getWarehouseCode()
 				this.resetFocus('Focus3')
 			}else{
 				this.resetFocus('Focus2')
@@ -120,7 +120,7 @@
 						listType: 'sx_xiajia_get_sn',
 						query02: this.CW,
 						query03: e.query03,
-						query04: this.whNo,
+						query04: this.warehouseCode,
 					}
 				}
 				uni.showLoading({title: '请稍后',mask: true});
@@ -237,10 +237,10 @@
 				})
 				this.jiusan()
 			},
-			getWhNo(){
+			getWarehouseCode(){
 				let data = {
 					params:{
-						whNo: this.whNo
+						warehouseCode: this.warehouseCode
 					}
 				}
 				this.$http.get('/wmsConfig/confWh/list',data).then(res => {
@@ -283,8 +283,8 @@
 						listType: 'sx_xiajiaxiangqing',
 						query02: this.value,
 						query03: this.value1,
-						query05: this.whNo,
-						query07: this.whNo == 'PMZ'?this.value2:'',
+						query05: this.warehouseCode,
+						query07: this.warehouseCode == 'PMZ'?this.value2:'',
 						...this.params
 					}
 				}
@@ -294,7 +294,7 @@
 							item.query020 = utils.BoardNumberAnalysis(item.query02)
 							item.query35 = 0
 						})
-						if( this.whNo == 'PMZ'){
+						if( this.warehouseCode == 'PMZ'){
 							const mergedData = res.data.result.records.reduce((acc, obj) => {
 							  const key = `${obj.query02}-${obj.query03}-${obj.query10}-${obj.query11}`;
 							  if (!acc[key]) {
@@ -325,7 +325,7 @@
 				let data = {
 					params: {
 						listType: 'SX_XIAJIA_XLH',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03: ar1.join(","),
 					}
 				}
@@ -338,7 +338,7 @@
 			save(e) {
 				if (!this.form.query1) return uni.showToast({title: "请先扫描下架仓位！",icon: 'none'})
 				if (this.form.query1 != this.data[0].query10) return uni.showToast({title: "下架仓位不匹配请确认！",icon: 'none'})
-				if (this.whNo == 'PMZ') {
+				if (this.warehouseCode == 'PMZ') {
 					if(this.isSN){
 						if (this.data2.length == 0) return uni.showToast({title: "请先扫描序列号！",icon: 'none'})
 						let sjif = -1
@@ -363,7 +363,7 @@
 				let data = {
 					listType: "SXxiajiabaocun", // 操作类型
 					query03: arr.join(','), // 箱码
-					query05: this.whNo, // 仓库
+					query05: this.warehouseCode, // 仓库
 					query06: this.data[0].query11, // 柜号
 					query07: this.form.query4, // 柜号
 				}

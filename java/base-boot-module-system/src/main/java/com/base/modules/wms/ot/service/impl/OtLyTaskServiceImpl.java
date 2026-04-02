@@ -55,10 +55,10 @@ public class OtLyTaskServiceImpl extends ServiceImpl<OtLyTaskMapper, OtLyTask> i
         lyTask.setReqUserName(login.getRealname());
         lyTask.setOperUser(login.getWorkNo());
         lyTask.setOperUserName(login.getRealname());
-        lyTask.setSuplyCode(taskIm.getSuplyCode());
-        lyTask.setSuplyName(taskIm.getSuplyName());
-        lyTask.setGoodsNo(taskIm.getGoodsNo());
-        lyTask.setGoodsName(taskIm.getGoodsName());
+        lyTask.setSupplierCode(taskIm.getSupplierCode());
+        lyTask.setSupplierName(taskIm.getSupplierName());
+        lyTask.setMaterialCode(taskIm.getMaterialCode());
+        lyTask.setMaterialName(taskIm.getMaterialName());
         lyTask.setUnit(taskIm.getTaskUnit());
         lyTask.setNgNum(busiUnnormal.getUnnormalNum());
         lyTask.setReturnSum(busiUnnormal.getUnnormalNum());
@@ -68,7 +68,7 @@ public class OtLyTaskServiceImpl extends ServiceImpl<OtLyTaskMapper, OtLyTask> i
         lyTask.setStatus(TASK_DAYPLAN_STATUS_WWC);
         lyTask.setScrapStatus(busiUnnormal.getScrapStatus());
         lyTask.setLyType(TASK_TYPE_LL);
-        lyTask.setWhNo(taskIm.getWhNo());
+        lyTask.setWarehouseCode(taskIm.getWarehouseCode());
         lyTask.setCompleteNum(0);
         lyTask.setAttr5(taskIm.getStackNo());
         lyTask.setAttr1(taskIm.getImGoodsType());

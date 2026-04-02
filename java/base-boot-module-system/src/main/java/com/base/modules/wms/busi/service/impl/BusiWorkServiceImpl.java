@@ -139,7 +139,7 @@ public class BusiWorkServiceImpl extends ServiceImpl<BusiWorkMapper, BusiWork> i
                 busiWorkInfo.setCreateTime(null);
                 busiWorkInfo.setUpdateTime(null);
                 busiWorkInfo.setUpdateBy(null);
-                BaseGoods goods = wmsGoodsUtil.getGoods(busiWorkInfo.getGoodsNo());
+                BaseGoods goods = wmsGoodsUtil.getGoods(busiWorkInfo.getMaterialCode());
 
                 if (!"Y".equals(isnousesgtld)) {
                     String lcBinNo = "B";
@@ -220,8 +220,8 @@ public class BusiWorkServiceImpl extends ServiceImpl<BusiWorkMapper, BusiWork> i
         String usebaogong = sysDictService.queryDictTextByKey("worker_order_rule", "usebaogong");//Y 是启用，不配置不启用
         boolean isfaliaobin = false;
         BusiWork byId = this.getById(id);
-        String faliaowhno = byId.getWhNo();
-        if (StringUtil.isEmpty(byId.getWhNo())) {
+        String faliaowhno = byId.getWarehouseCode();
+        if (StringUtil.isEmpty(byId.getWarehouseCode())) {
             return;
         }
         if ("Y".equals(usebaogong)) {
@@ -280,7 +280,7 @@ public class BusiWorkServiceImpl extends ServiceImpl<BusiWorkMapper, BusiWork> i
             busiOmPage.setRemark(byId.getRemark());
             busiOmPage.setOmType(ReqTypeConstant.REQ_TYPE_SGTLD);
             busiOmPage.setPriority("0");
-            busiOmPage.setWhNo(faliaowhno);
+            busiOmPage.setWarehouseCode(faliaowhno);
             busiOmPage.setLinkNo(byId.getPlanNo());
             busiOmPage.setLinkType("");
             busiOmPage.setIsGenerate(BUSI_DEFAULT_STATUS_0);
@@ -289,8 +289,8 @@ public class BusiWorkServiceImpl extends ServiceImpl<BusiWorkMapper, BusiWork> i
             for (BusiWorkInfo apiEntity : busiWorkInfoList) {
                 BusiOmInfo busiOmInfo = new BusiOmInfo();
                 busiOmInfo.setOmNo(code);
-                busiOmInfo.setGoodsNo(apiEntity.getGoodsNo());
-                busiOmInfo.setGoodsName(apiEntity.getGoodsName());
+                busiOmInfo.setMaterialCode(apiEntity.getMaterialCode());
+                busiOmInfo.setMaterialName(apiEntity.getMaterialName());
                 if (apiEntity.getPlanNum() == null) {
                     continue;
                 }
@@ -306,8 +306,8 @@ public class BusiWorkServiceImpl extends ServiceImpl<BusiWorkMapper, BusiWork> i
                 busiOmInfo.setSpecs("");
                 busiOmInfo.setBoxNum(new BigDecimal("0"));
                 busiOmInfo.setBoxNo("");
-                busiOmInfo.setSuplyCode(apiEntity.getSuplyCode());
-                busiOmInfo.setSuplyName(apiEntity.getSuplyName());
+                busiOmInfo.setSupplierCode(apiEntity.getSupplierCode());
+                busiOmInfo.setSupplierName(apiEntity.getSupplierName());
                 busiOmInfo.setBcNo("");
                 busiOmInfoList.add(busiOmInfo);
             }

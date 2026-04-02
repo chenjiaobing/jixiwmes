@@ -18,12 +18,12 @@ public class BStockGoods {
     /**
      * 物料件号
      */
-    private String goodsNo;
+    private String materialCode;
 
     /**
      * 物料名称
      */
-    private String goodsName;
+    private String materialName;
 
     /**
      * 库存
@@ -33,6 +33,6 @@ public class BStockGoods {
     /**
      * 货主
      */
-    private String supplyName;
+    private String supplierName;
 
 }

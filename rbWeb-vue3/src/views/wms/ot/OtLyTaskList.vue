@@ -364,22 +364,22 @@ export default {
         // {
         //   title: this.$t('供应商代码'),
         //   align:"center",
-        //   dataIndex: 'suplyCode'
+        //   dataIndex: 'supplierCode'
         // },
         // {
         //   title: this.$t('供应商名称'),
         //   align:"center",
-        //   dataIndex: 'suplyName'
+        //   dataIndex: 'supplierName'
         // },
         {
           title: this.$t('物料件号'),
           align: "center",
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('物料名称'),
           align: "center",
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('单位'),
@@ -548,10 +548,10 @@ export default {
       fieldList.push({ type: 'string', value: 'reqUserName', text: '请求人名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'operUser', text: '操作人', dictCode: '' })
       fieldList.push({ type: 'string', value: 'operUserName', text: '操作人名称', dictCode: '' })
-      fieldList.push({ type: 'popup', value: 'suplyCode', text: '供应商代码', popup: { code: 'base_supply', field: 'supply_no', orgFields: 'supply_no', destFields: 'suplyCode' } })
-      fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })
-      fieldList.push({ type: 'popup', value: 'goodsNo', text: '物料件号', popup: { code: 'base_goods', field: 'goods_no', orgFields: 'goods_no', destFields: 'goodsNo' } })
-      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'popup', value: 'supplierCode', text: '供应商代码', popup: { code: 'base_supply', field: 'supply_no', orgFields: 'supply_no', destFields: 'supplierCode' } })
+      fieldList.push({ type: 'string', value: 'supplierName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'popup', value: 'materialCode', text: '物料件号', popup: { code: 'base_goods', field: 'material_code', orgFields: 'material_code', destFields: 'materialCode' } })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'unit', text: '单位', dictCode: '' })
       fieldList.push({ type: 'string', value: 'imBatchNo', text: '生产日期', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'supStock', text: '供应商总库存', dictCode: '' })

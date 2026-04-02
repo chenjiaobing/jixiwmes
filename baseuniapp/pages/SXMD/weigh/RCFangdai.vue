@@ -34,7 +34,7 @@
 		data() {
 			return {
 				inputIndex:-1,
-				whNo:"",
+				warehouseCode:"",
 				form:{},
 				params: {
 					pageNo: 1,
@@ -73,7 +73,7 @@
 			};
 		},
 		onShow(){
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods: {
 			jisuan(){
@@ -115,7 +115,7 @@
 				let arr = []
 				let data = {
 					listType:"sxRCFangdai",// 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					query03:this.xb,// 叉板
 				}
 				this.$http.post('/base/lwpdaPapi/postdata',data).then(res1 => {

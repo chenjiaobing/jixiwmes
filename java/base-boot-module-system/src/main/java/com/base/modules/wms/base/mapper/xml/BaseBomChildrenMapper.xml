@@ -28,7 +28,7 @@
 		*
 		FROM
 		base_bom_children bbc
-		JOIN base_goods_transport_stor bgts ON bbc.SON_NO1 = bgts.GOODS_NO
+		JOIN base_goods_transport_stor bgts ON bbc.SON_NO1 = bgts.material_code
 		AND bgts.SUPPLY_NO = bbc.ZJ_SUPPLY_NO
 		WHERE
 		bbc.seq = #{seq}
@@ -44,7 +44,7 @@
 		B.STATUS = '未上线'
 		AND b.need_date = #{needDate}
 		AND a.vspvb = #{binNo}
-		AND a.SON_NO1 = #{goodsNo}
+		AND a.SON_NO1 = #{materialCode}
 	</select>
 	<select id="listGroup" resultType="com.base.modules.wms.base.entity.BaseBomChildren">
 		SELECT

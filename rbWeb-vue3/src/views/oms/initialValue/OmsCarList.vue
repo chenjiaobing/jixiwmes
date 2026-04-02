@@ -17,7 +17,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商名称')">
-              <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplyName"></a-input>
+              <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplierName"></a-input>
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
@@ -207,7 +207,7 @@ export default {
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'supplyName'
+          dataIndex: 'supplierName'
         },
         {
           title: this.$t('司机姓名'),
@@ -318,7 +318,7 @@ export default {
         dictText: 'supply_no',
         dictCode: 'supply_no'
       })
-      fieldList.push({ type: 'string', value: 'supplyName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierName', text: '供应商名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'driver', text: '司机姓名', dictCode: '' })
       fieldList.push({ type: 'string', value: 'driverTel', text: '司机电话', dictCode: '' })
       fieldList.push({ type: 'string', value: 'remark', text: '备注', dictCode: '' })

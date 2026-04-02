@@ -23,9 +23,9 @@ public interface BusiTaskImMapper extends BaseMapper<BusiTaskIm> {
 
     void deleteByImNo(@Param("imNo") String imNo);
 
-    int getCountJyTaskNum(@Param("linkNo")String linkNo,@Param("goodsNo") String goodsNo);
+    int getCountJyTaskNum(@Param("linkNo")String linkNo,@Param("materialCode") String materialCode);
 
-    List<BusiTaskIm> getCountJyTasks(@Param("linkNo") String linkNo,@Param("goodsNo") String goodsNo);
+    List<BusiTaskIm> getCountJyTasks(@Param("linkNo") String linkNo,@Param("materialCode") String materialCode);
 
     List<BusiTaskImVo> treeTaskImMenu(@Param("taskType") String taskType);
 
@@ -42,7 +42,7 @@ public interface BusiTaskImMapper extends BaseMapper<BusiTaskIm> {
     List<BusiTaskIm> getTaskListexpressNo2(@Param("map") HashMap<String,String> map);
 
     List<BusiTaskIm> getTaskListecfj(@Param("map") HashMap<String,String> map);
-    List<BusiTaskIm> getTaskImO(@Param("goods_no") String goods_no,@Param("wh_no") String wh_no,@Param("task_type") String task_type,@Param("task_status") String task_status);
+    List<BusiTaskIm> getTaskImO(@Param("material_code") String material_code,@Param("warehouse_code") String warehouse_code,@Param("task_type") String task_type,@Param("task_status") String task_status);
 
     List<BusiDayPlan> getTaskListecfjxq(@Param("map") HashMap<String,String> map);
 

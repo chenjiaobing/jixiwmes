@@ -35,7 +35,7 @@
 		data() {
 			return {
 				inputIndex:-1,
-				whNo:"",
+				warehouseCode:"",
 				params: {
 					pageNo: 1,
 					pageSize: 10
@@ -75,7 +75,7 @@
 			};
 		},
 		onShow(){
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods: {
 			empty(){
@@ -91,7 +91,7 @@
 				let obj = utils.decode(e.query30)
 				let data = {
 					listType:"sxxuliehaofenxiang",// 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					query03:e.query03,// 物料
 					query04:e.query01,// 源序列号
 					query05:obj1.query02,// 新序列号1
@@ -113,7 +113,7 @@
 			let data = {
 				params:{
 					listType:'lihuochaxxuliehao',
-					query02:this.whNo,
+					query02:this.warehouseCode,
 					query03:obj.query02,
 					query05:'SXGaoJiaQu',
 					query07:obj.query01,

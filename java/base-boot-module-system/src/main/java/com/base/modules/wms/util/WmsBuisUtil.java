@@ -80,7 +80,7 @@ public class WmsBuisUtil {
         BusiTaskImHis busiTaskImHis = busiTaskImHisMapper.selectById(taskid);
         if (busiTaskImHis != null) {
             LambdaQueryWrapper<BaseGoods> queryWrapper = new LambdaQueryWrapper<>();
-            queryWrapper.eq(BaseGoods::getGoodsNo, busiTaskImHis.getGoodsNo());
+            queryWrapper.eq(BaseGoods::getMaterialCode, busiTaskImHis.getMaterialCode());
             List<BaseGoods> list = baseGoodsService.list(queryWrapper);
             boolean isrecheck = true;
             for (BaseGoods baseGoods : list) {
@@ -121,10 +121,10 @@ public class WmsBuisUtil {
             otRecheckTask.setTaskEndTime(new Date());
             otRecheckTask.setSourceType(busiTaskImHis.getTarType());
             otRecheckTask.setSourceStorage(busiTaskImHis.getTarStorage());
-            otRecheckTask.setSuplyCode(busiTaskImHis.getSuplyCode());
-            otRecheckTask.setSuplyName(busiTaskImHis.getSuplyName());
-            otRecheckTask.setGoodsNo(busiTaskImHis.getGoodsNo());
-            otRecheckTask.setGoodsName(busiTaskImHis.getGoodsName());
+            otRecheckTask.setSupplierCode(busiTaskImHis.getSupplierCode());
+            otRecheckTask.setSupplierName(busiTaskImHis.getSupplierName());
+            otRecheckTask.setMaterialCode(busiTaskImHis.getMaterialCode());
+            otRecheckTask.setMaterialName(busiTaskImHis.getMaterialName());
             otRecheckTask.setContainerCode(busiTaskImHis.getStackNo());
             otRecheckTask.setUnit(busiTaskImHis.getTaskUnit());
             otRecheckTask.setImBatchNo(busiTaskImHis.getImBatchNo());
@@ -132,14 +132,14 @@ public class WmsBuisUtil {
             otRecheckTask.setRecheckUser(BUSI_DEFAULT_CREATE_BY);
             try {
                 String bc = WmsUtil.getBc(new Date());
-                String operuser = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_RECHECH, taskNo,busiTaskImHis.getGoodsNo(),CommonConstant.PRIORITY_0,null,otRecheckTask.getWhNo(),otRecheckTask.getSourceStorage(),otRecheckTask.getSuplyCode());
+                String operuser = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_RECHECH, taskNo,busiTaskImHis.getMaterialCode(),CommonConstant.PRIORITY_0,null,otRecheckTask.getWarehouseCode(),otRecheckTask.getSourceStorage(),otRecheckTask.getSupplierCode());
                 otRecheckTask.setRecheckUser(operuser);
             } catch (Exception e) {
 
             }
             //形成稽核明细
             String checkcont = "";
-            checkcont = "件号：" + otRecheckTask.getGoodsNo() + "-" + otRecheckTask.getGoodsName();
+            checkcont = "件号：" + otRecheckTask.getMaterialCode() + "-" + otRecheckTask.getMaterialName();
             checkcont += ";数量：" + busiTaskImHis.getTaskNum().toString();
             otRecheckTask.setRecheckName(checkcont); //核查明细
             //设置默认值
@@ -196,24 +196,24 @@ public class WmsBuisUtil {
 
                 otRecheckTask.setSourceType(busiTaskIm.getSourceType());
                 otRecheckTask.setSourceStorage(busiTaskIm.getSourceStorage());
-                otRecheckTask.setSuplyCode(busiTaskIm.getSuplyCode());
-                otRecheckTask.setSuplyName(busiTaskIm.getSuplyName());
-                otRecheckTask.setGoodsNo(busiTaskIm.getGoodsNo());
-                otRecheckTask.setGoodsName(busiTaskIm.getGoodsName());
-                otRecheckTask.setWhNo(busiTaskIm.getWhNo());
+                otRecheckTask.setSupplierCode(busiTaskIm.getSupplierCode());
+                otRecheckTask.setSupplierName(busiTaskIm.getSupplierName());
+                otRecheckTask.setMaterialCode(busiTaskIm.getMaterialCode());
+                otRecheckTask.setMaterialName(busiTaskIm.getMaterialName());
+                otRecheckTask.setWarehouseCode(busiTaskIm.getWarehouseCode());
                 ishastask = true;
             }
             otRecheckTask.setRecheckUser(BUSI_DEFAULT_CREATE_BY);
             try {
                 String bc = WmsUtil.getBc(new Date());
-                String operuser = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_RECHECH, taskNo,otRecheckTask.getGoodsNo(),CommonConstant.PRIORITY_0,null,otRecheckTask.getWhNo(),otRecheckTask.getSourceStorage(),otRecheckTask.getSuplyCode());
+                String operuser = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_RECHECH, taskNo,otRecheckTask.getMaterialCode(),CommonConstant.PRIORITY_0,null,otRecheckTask.getWarehouseCode(),otRecheckTask.getSourceStorage(),otRecheckTask.getSupplierCode());
                 otRecheckTask.setRecheckUser(operuser);
             } catch (Exception e) {
             }
             //形成稽核明细
             String checkcont = "";
             if (ishastask){
-                checkcont = "件号：" + otRecheckTask.getGoodsNo() + "-" + otRecheckTask.getGoodsName();
+                checkcont = "件号：" + otRecheckTask.getMaterialCode() + "-" + otRecheckTask.getMaterialName();
                 checkcont = ";数量：" + otRecheckTask.getTaskNum().toString();
             }else{
                 checkcont = busiUnnormal.getUnnarmalDesc();
@@ -264,9 +264,9 @@ public class WmsBuisUtil {
         return binNos;
     }
      //通过BOM更新物料车型信息
-    public  void  changeBaseGoodsCarType(String goodsNo,String carType){
+    public  void  changeBaseGoodsCarType(String materialCode,String carType){
         LambdaQueryWrapper<BaseGoods> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(BaseGoods::getGoodsNo, goodsNo);
+        queryWrapper.eq(BaseGoods::getMaterialCode, materialCode);
         List<BaseGoods> list = baseGoodsService.list(queryWrapper);
         for (BaseGoods baseGoods : list) {
             String oldCarType = baseGoods.getGoodsGroupOut();//车型
@@ -310,9 +310,9 @@ public class WmsBuisUtil {
         }
     }
 
-    public String getDefaultUnit(String whNo){
+    public String getDefaultUnit(String warehouseCode){
 
-        ConfWhControl whControl = (ConfWhControl) wmsRedisUtil.queryConfTableType("conf_wh_control",whNo,null, null, null, null, null, null, null, null, null);
+        ConfWhControl whControl = (ConfWhControl) wmsRedisUtil.queryConfTableType("conf_wh_control",warehouseCode,null, null, null, null, null, null, null, null, null);
         String defaultUnit = whControl.getTimeUnit();
         if (StringUtils.isBlank(defaultUnit)){
             defaultUnit = DATE_UNIT_MM;

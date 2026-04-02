@@ -35,7 +35,7 @@
         :label="$t('物料件号')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['goodsNo']" name="goodsNo" />
+        <a-input :disabled="disabled" v-decorator="['materialCode']" name="materialCode" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -43,7 +43,7 @@
         :label="$t('物料名称')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['goodsName']" name="goodsName" />
+        <a-input :disabled="disabled" v-decorator="['materialName']" name="materialName" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -236,7 +236,7 @@
             console.log("表单回显数据",this.data)
             this.$nextTick(() => {
               this.form.setFieldsValue(pick(this.data,'taskNo','taskType','linkNo',
-              'goodsNo','goodsName','unit','imBatchNo','ngNum','returnSum',
+              'materialCode','materialName','unit','imBatchNo','ngNum','returnSum',
               'relDepNo','relDepName','ngNo','ngDesc','operNo','operDesc',
               'ngOperDesc','status','completeNum'))
             });

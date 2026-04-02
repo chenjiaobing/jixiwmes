@@ -28,7 +28,7 @@ public interface IBaseSupplyService extends IService<BaseSupply> {
     void delBatchMain(Collection<? extends Serializable> idList);
 
 
-	BaseSupply getBySuplyCode(String suplyCode);
+	BaseSupply getBySuplyCode(String supplierCode);
 
 	Result<?> saveOrUpdateList(JSONArray jsonArray);
 }

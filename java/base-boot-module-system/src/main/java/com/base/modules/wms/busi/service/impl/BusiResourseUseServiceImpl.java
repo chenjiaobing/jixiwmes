@@ -62,16 +62,16 @@ public class BusiResourseUseServiceImpl extends ServiceImpl<BusiResourseUseMappe
 
     /**
      * 生成工时资源使用表
-     * @param whNo
+     * @param warehouseCode
      * @param taskNo
      * @param resourseNo
      */
 
     @Override
-    public void generateResourse(String whNo, String taskNo, String resourseNo){
+    public void generateResourse(String warehouseCode, String taskNo, String resourseNo){
         BusiTaskIm taskIm = taskImService.getByTaskNo(taskNo);
         // 生成当前任务的工时资源使用表
-        long workTime = WmsUtil.computeWorkHours(wmsBuisUtil.getDefaultUnit(whNo), taskIm.getLimitHour());
+        long workTime = WmsUtil.computeWorkHours(wmsBuisUtil.getDefaultUnit(warehouseCode), taskIm.getLimitHour());
         // 使用表
         // 操作类型
         BusiResourseUse resourceUse = new BusiResourseUse();

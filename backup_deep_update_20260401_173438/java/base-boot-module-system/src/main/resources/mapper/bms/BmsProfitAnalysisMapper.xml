@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.bms.mapper.BmsProfitAnalysisMapper">
+
+    <!-- 查询客户毛利汇总 -->
+    <select id="selectCustomerSummary" resultType="java.util.HashMap">
+        SELECT 
+            customer_code,
+            SUM(sales_revenue) AS total_revenue,
+            SUM(cogs_amount) AS total_cogs,
+            SUM(gross_profit) AS total_profit,
+            CASE WHEN SUM(sales_revenue) > 0 
+                THEN SUM(gross_profit) / SUM(sales_revenue) * 100 ELSE 0 END AS avg_profit_rate,
+            COUNT(*) AS order_count
+        FROM bms_profit_analysis
+        WHERE customer_code = #{customerCode}
+        AND profit_month = #{profitMonth}
+        GROUP BY customer_code
+    </select>
+
+    <!-- 查询产品毛利汇总 -->
+    <select id="selectProductSummary" resultType="java.util.HashMap">
+        SELECT 
+            goods_no,
+            SUM(sales_revenue) AS total_revenue,
+            SUM(cogs_amount) AS total_cogs,
+            SUM(gross_profit) AS total_profit,
+            CASE WHEN SUM(sales_revenue) > 0 
+                THEN SUM(gross_profit) / SUM(sales_revenue) * 100 ELSE 0 END AS avg_profit_rate,
+            COUNT(*) AS order_count
+        FROM bms_profit_analysis
+        WHERE goods_no = #{goodsNo}
+        AND profit_month = #{profitMonth}
+        GROUP BY goods_no
+    </select>
+
+    <!-- 查询期间毛利率趋势 -->
+    <select id="selectProfitTrend" resultType="java.util.HashMap">
+        SELECT 
+            profit_month,
+            SUM(sales_revenue) AS total_revenue,
+            SUM(cogs_amount) AS total_cogs,
+            SUM(gross_profit) AS total_profit,
+            CASE WHEN SUM(sales_revenue) > 0 
+                THEN SUM(gross_profit) / SUM(sales_revenue) * 100 ELSE 0 END AS profit_rate
+        FROM bms_profit_analysis
+        WHERE sale_date BETWEEN #{startDate} AND #{endDate}
+        GROUP BY profit_month
+        ORDER BY profit_month
+    </select>
+
+    <!-- 查询 Top N 盈利产品 -->
+    <select id="selectTopProfitProducts" resultType="java.util.HashMap">
+        SELECT TOP #{limit}
+            goods_no,
+            SUM(gross_profit) AS total_profit,
+            SUM(sales_revenue) AS total_revenue,
+            CASE WHEN SUM(sales_revenue) > 0 
+                THEN SUM(gross_profit) / SUM(sales_revenue) * 100 ELSE 0 END AS profit_rate
+        FROM bms_profit_analysis
+        WHERE profit_month = #{profitMonth}
+        GROUP BY goods_no
+        ORDER BY total_profit DESC
+    </select>
+
+    <!-- 查询 Top N 盈利客户 -->
+    <select id="selectTopProfitCustomers" resultType="java.util.HashMap">
+        SELECT TOP #{limit}
+            customer_code,
+            SUM(gross_profit) AS total_profit,
+            SUM(sales_revenue) AS total_revenue,
+            CASE WHEN SUM(sales_revenue) > 0 
+                THEN SUM(gross_profit) / SUM(sales_revenue) * 100 ELSE 0 END AS profit_rate
+        FROM bms_profit_analysis
+        WHERE profit_month = #{profitMonth}
+        GROUP BY customer_code
+        ORDER BY total_profit DESC
+    </select>
+
+</mapper>

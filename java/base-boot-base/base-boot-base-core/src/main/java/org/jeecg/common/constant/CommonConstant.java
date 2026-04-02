@@ -324,4 +324,5 @@ public interface CommonConstant {
     /** 系统通告消息状态：2=已撤销 */
     String ANNOUNCEMENT_SEND_STATUS_2 = "2";
 
+ String TABLE_NAME_BUSI_IM_BOX =  "sys_busi_im_box";
 }

@@ -29,8 +29,8 @@
               <j-popup
                 v-model="model.stationArea"
                 field="stationArea"
-                org-fields="wh_no,bin_no,bin_bar_code,rfid,gps_id"
-                dest-fields="whNo,stationArea,binBarCode,rfid,gpsId"
+                org-fields="warehouse_code,bin_no,bin_bar_code,rfid,gps_id"
+                dest-fields="warehouseCode,stationArea,binBarCode,rfid,gpsId"
                 code="base_bin_pop"
                 :multi="true"
                 @input="popupCallback"

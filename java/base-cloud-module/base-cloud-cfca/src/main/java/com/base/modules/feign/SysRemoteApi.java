@@ -26,6 +26,6 @@ public interface SysRemoteApi {
     @PostMapping("/busi/busiIm/queryListBusiImBox")
     Result<?> queryListBusiImBox(JSONObject obj);
     @GetMapping("/base/lwebapi/getStockWvListPage")
-    Result<?> getStockWvListPage(@RequestParam(name="goodsNo") String goodsNo,@RequestParam(name="produceBatchNo") String produceBatchNo,@RequestParam(name="suplyCode") String suplyCode,@RequestParam(name="storTypeNo") String storTypeNo,@RequestParam(name="barCode") String barCode,@RequestParam(name="zeroBoxNum") String zeroBoxNum,@RequestParam(name="storageCode") String storageCode);
+    Result<?> getStockWvListPage(@RequestParam(name="materialCode") String materialCode,@RequestParam(name="produceBatchNo") String produceBatchNo,@RequestParam(name="supplierCode") String supplierCode,@RequestParam(name="storTypeNo") String storTypeNo,@RequestParam(name="barCode") String barCode,@RequestParam(name="zeroBoxNum") String zeroBoxNum,@RequestParam(name="storageCode") String storageCode);
 
 }

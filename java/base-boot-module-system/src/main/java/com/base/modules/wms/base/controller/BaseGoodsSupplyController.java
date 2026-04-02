@@ -73,11 +73,11 @@ public class BaseGoodsSupplyController extends BaseController<BaseGoodsSupply, I
 
 		LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
 		//数据隔离 一对多  多供应商-多仓库
-		if (StringUtil.isNotEmpty(login.getWhNos())){
-			queryWrapper.in("wh_no",login.getWhNos().split(","));
+		if (StringUtil.isNotEmpty(login.getWarehouseCodes())){
+			queryWrapper.in("warehouse_code",login.getWarehouseCodes().split(","));
 		}
-		if (StringUtil.isNotEmpty(login.getSuplyCodes()) &&!wmsCheckUtil.getProdLw() ){
-			queryWrapper.in("supply_no", login.getSuplyCodes().split(","));
+		if (StringUtil.isNotEmpty(login.getSupplierCodes()) &&!wmsCheckUtil.getProdLw() ){
+			queryWrapper.in("supply_no", login.getSupplierCodes().split(","));
 		}
 
 		Page<BaseGoodsSupply> page = new Page<>(pageNo, pageSize);
@@ -95,15 +95,15 @@ public class BaseGoodsSupplyController extends BaseController<BaseGoodsSupply, I
 	@ApiOperation(value="base_goods_supply-添加", notes="base_goods_supply-添加")
 	@PostMapping(value = "/add")
 	public Result<?> add(@RequestBody BaseGoodsSupply baseGoodsSupply) {
-		String goodsNo = baseGoodsSupply.getGoodsNo();
+		String materialCode = baseGoodsSupply.getMaterialCode();
 		String supplyNo = baseGoodsSupply.getSupplyNo();
-		String whNo = baseGoodsSupply.getWhNo();
+		String warehouseCode = baseGoodsSupply.getWarehouseCode();
 
-		BaseGoodsSupply goodsSupply = baseGoodsSupplyService.getUniqueGoodsSupply(whNo,supplyNo,goodsNo);
+		BaseGoodsSupply goodsSupply = baseGoodsSupplyService.getUniqueGoodsSupply(warehouseCode,supplyNo,materialCode);
 		if (goodsSupply == null) {
 			baseGoodsSupplyService.save(baseGoodsSupply);
 		}else{
-			return Result.error("C065(01):[whNo:%s,supplyNo:%s,goodsNo:%s]仓库物料供应商已存在！",whNo,supplyNo,goodsNo);
+			return Result.error("C065(01):[warehouseCode:%s,supplyNo:%s,materialCode:%s]仓库物料供应商已存在！",warehouseCode,supplyNo,materialCode);
 		}
 		return Result.OK("添加成功！");
 	}
@@ -123,7 +123,7 @@ public class BaseGoodsSupplyController extends BaseController<BaseGoodsSupply, I
 		BigDecimal dmBoxNum = new BigDecimal(StringUtils.isNotBlank(baseGoodsSupply.getDmBoxNum())?baseGoodsSupply.getDmBoxNum():"1");
 		BigDecimal eachDBoxNum = new BigDecimal(StringUtils.isNotBlank(baseGoodsSupply.getEachDBoxNum())?baseGoodsSupply.getEachDBoxNum():"1");
 		BigDecimal multiply = dmNum.multiply(dmBoxNum).multiply(eachDBoxNum);
-		BaseGoodsTransportStor goodsTrans = wmsGoodsUtil.getGoodsTrans(baseGoodsSupply.getWhNo(), baseGoodsSupply.getGoodsNo(), baseGoodsSupply.getSupplyNo(), "200");
+		BaseGoodsTransportStor goodsTrans = wmsGoodsUtil.getGoodsTrans(baseGoodsSupply.getWarehouseCode(), baseGoodsSupply.getMaterialCode(), baseGoodsSupply.getSupplyNo(), "200");
 		goodsTrans.setTransportNum1(multiply.toString());
 		goodsTransportStorService.updateById(goodsTrans);
 		return Result.OK("操作成功!");

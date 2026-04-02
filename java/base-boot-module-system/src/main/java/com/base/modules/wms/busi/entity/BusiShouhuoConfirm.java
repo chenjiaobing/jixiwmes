@@ -110,11 +110,11 @@ public class BusiShouhuoConfirm implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**供应商*/
 	@Excel(name = "供应商", width = 15)
     @ApiModelProperty(value = "供应商")
@@ -122,7 +122,7 @@ public class BusiShouhuoConfirm implements Serializable {
 	/**供应商*/
 	@Excel(name = "供应商", width = 15)
     @ApiModelProperty(value = "供应商")
-    private java.lang.String supplyName;
+    private java.lang.String supplierName;
 	/**源储位*/
 	@Excel(name = "源储位", width = 15)
     @ApiModelProperty(value = "源储位")

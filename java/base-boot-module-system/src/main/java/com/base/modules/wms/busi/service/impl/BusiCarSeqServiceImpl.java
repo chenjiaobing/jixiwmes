@@ -50,8 +50,8 @@ public class BusiCarSeqServiceImpl extends ServiceImpl<BusiCarSeqMapper, BusiCar
 
 //        carSeq.setActLeaveTime();  // 实际开始时间	act_time
         carSeq.setStatus(TASK_STATUS_WWC); // 状态
-        carSeq.setSuplyCode(busiIm.getSuplyCode());
-        carSeq.setSuplyName(busiIm.getSuplyName());
+        carSeq.setSupplierCode(busiIm.getSupplierCode());
+        carSeq.setSupplierName(busiIm.getSupplierName());
         carSeq.setLinkNo(busiIm.getImNo());
         carSeq.setLinkType(busiIm.getOrderType());
         carSeq.setImNos(busiIm.getImNos());

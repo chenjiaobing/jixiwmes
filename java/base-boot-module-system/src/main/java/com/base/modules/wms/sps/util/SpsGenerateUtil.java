@@ -112,17 +112,17 @@ public class SpsGenerateUtil {
             log.info("未找到bom自件！");
             return;
         }
-        List<String> goodsNoList = childrens.stream().map(BaseBomChildren::getSonNo1).collect(Collectors.toList());
+        List<String> materialCodeList = childrens.stream().map(BaseBomChildren::getSonNo1).collect(Collectors.toList());
 
         LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-        qwGoods.isNotNull(BaseGoods::getGoodsNo);
+        qwGoods.isNotNull(BaseGoods::getMaterialCode);
         qwGoods.isNotNull(BaseGoods::getGoodsType);
-        qwGoods.in(BaseGoods::getGoodsNo,goodsNoList);
+        qwGoods.in(BaseGoods::getMaterialCode,materialCodeList);
         long start1 = System.currentTimeMillis();
         List<BaseGoods> goodsList = goodsService.list(qwGoods);
         long end1 = System.currentTimeMillis();
         log.info("查询物料主数据耗时:"+ (end1-start1));
-        Map<String, List<BaseGoods>> goodsNoMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getGoodsNo, Collectors.toList()));
+        Map<String, List<BaseGoods>> materialCodeMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getMaterialCode, Collectors.toList()));
 
         Map<String, List<BaseBomChildren>> listMap = childrens.stream().collect(Collectors.groupingBy(BaseBomChildren::getSonNo1, Collectors.toList()));
         String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_OM, "10");
@@ -141,9 +141,9 @@ public class SpsGenerateUtil {
         om.setOmType(PLAN_TYPE_SPSSX);
         om.setPriority("0");
         if (plan != null) {
-            om.setWhNo(plan.getWhNo());
+            om.setWarehouseCode(plan.getWarehouseCode());
         }else{
-            om.setWhNo("100");
+            om.setWarehouseCode("100");
         }
         om.setLinkNo(epc.getVin());
         om.setLinkType("1");
@@ -174,7 +174,7 @@ public class SpsGenerateUtil {
 
             BaseBomChildren children = list.get(0);
 
-            List<BaseGoods> baseGoods = goodsNoMap.get(children.getSonNo1());
+            List<BaseGoods> baseGoods = materialCodeMap.get(children.getSonNo1());
             String goodsProperty = null;
             String line = null;
             BaseGoods goods = null;
@@ -202,7 +202,7 @@ public class SpsGenerateUtil {
                     omInfo.setAttr4("2");
                 }
             }else{
-                BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(om.getWhNo(), children.getSonNo1(), null, BASE_STORETYPE_SPSFJQ);
+                BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(om.getWarehouseCode(), children.getSonNo1(), null, BASE_STORETYPE_SPSFJQ);
                 String fixedBin = trans.getFixedBin();
                 if (StringUtils.isBlank(fixedBin)){
                     log.info("SPS未找到物料运输仓位固定仓位");
@@ -228,8 +228,8 @@ public class SpsGenerateUtil {
                 goods.setAttr5(belongLine);
                 goodsService.updateById(goods);
             }
-            omInfo.setGoodsNo(children.getSonNo1());
-            omInfo.setGoodsName(children.getGoodsZhName());
+            omInfo.setMaterialCode(children.getSonNo1());
+            omInfo.setMaterialName(children.getGoodsZhName());
             omInfo.setPlanNum(new BigDecimal(children.getBomNum()));
             omInfo.setUnit(DEFAULT_GOODS_UNIT);
             omInfo.setCompleteNum(new BigDecimal("0"));
@@ -241,8 +241,8 @@ public class SpsGenerateUtil {
             omInfo.setIsReverse(0);
             omInfo.setBoxNum(new BigDecimal("0"));
             omInfo.setBoxNo("");
-            omInfo.setSuplyCode(children.getZjSupplyNo());
-            omInfo.setSuplyName(children.getZjSupply());
+            omInfo.setSupplierCode(children.getZjSupplyNo());
+            omInfo.setSupplierName(children.getZjSupply());
             omInfo.setBcNo("");
             omInfo.setBatchNo("");
             omInfo.setUniqueNo("");
@@ -289,10 +289,10 @@ public class SpsGenerateUtil {
         BusiPlan plan = planService.getByMesNo(mesNo);
 
         LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-        qwGoods.isNotNull(BaseGoods::getGoodsNo);
+        qwGoods.isNotNull(BaseGoods::getMaterialCode);
         qwGoods.isNotNull(BaseGoods::getGoodsType);
         List<BaseGoods> goodsList = goodsService.list(qwGoods);
-        Map<String, List<BaseGoods>> goodsNoMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getGoodsNo, Collectors.toList()));
+        Map<String, List<BaseGoods>> materialCodeMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getMaterialCode, Collectors.toList()));
 
         List<BaseBomChildren> childrens = wmsGoodsUtil.getBOMChildren(mesNo);
 
@@ -312,7 +312,7 @@ public class SpsGenerateUtil {
         om.setStatus(TASK_DAYPLAN_STATUS_WWC);
         om.setOmType(PLAN_TYPE_SPSSX);
         om.setPriority("0");
-        om.setWhNo(plan.getWhNo());
+        om.setWarehouseCode(plan.getWarehouseCode());
         om.setLinkNo(epc.getVin());
         om.setLinkType("1");
         om.setFileId("");
@@ -341,7 +341,7 @@ public class SpsGenerateUtil {
 
             BaseBomChildren children = list.get(0);
 
-            List<BaseGoods> baseGoods = goodsNoMap.get(children.getSonNo1());
+            List<BaseGoods> baseGoods = materialCodeMap.get(children.getSonNo1());
             String goodsProperty = null;
             String line = null;
             BaseGoods goods = null;
@@ -367,7 +367,7 @@ public class SpsGenerateUtil {
                     omInfo.setOmNo(code2);
                 }
             }else{
-                BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(om.getWhNo(), children.getSonNo1(), null, BASE_STORETYPE_SPSFJQ);
+                BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(om.getWarehouseCode(), children.getSonNo1(), null, BASE_STORETYPE_SPSFJQ);
                 String fixedBin = trans.getFixedBin();
                 if (StringUtils.isBlank(fixedBin)){
                     continue;
@@ -384,8 +384,8 @@ public class SpsGenerateUtil {
                 goods.setAttr5(belongLine);
                 goodsService.updateById(goods);
             }
-            omInfo.setGoodsNo(children.getSonNo1());
-            omInfo.setGoodsName(children.getGoodsZhName());
+            omInfo.setMaterialCode(children.getSonNo1());
+            omInfo.setMaterialName(children.getGoodsZhName());
             omInfo.setPlanNum(new BigDecimal(children.getBomNum()));
             omInfo.setUnit(DEFAULT_GOODS_UNIT);
             omInfo.setCompleteNum(new BigDecimal("0"));
@@ -397,8 +397,8 @@ public class SpsGenerateUtil {
             omInfo.setIsReverse(0);
             omInfo.setBoxNum(new BigDecimal("0"));
             omInfo.setBoxNo("");
-            omInfo.setSuplyCode(children.getZjSupplyNo());
-            omInfo.setSuplyName(children.getZjSupply());
+            omInfo.setSupplierCode(children.getZjSupplyNo());
+            omInfo.setSupplierName(children.getZjSupply());
             omInfo.setBcNo("");
             omInfo.setBatchNo("");
             omInfo.setUniqueNo("");

@@ -46,7 +46,7 @@
 				inputIndex:-1,
 				popupshow2:false,
 				dataobj:{},
-				whNo:"",
+				warehouseCode:"",
 				params: {
 					pageNo: 1,
 					pageSize: 10
@@ -89,7 +89,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods: {
 			empty(){
@@ -124,11 +124,11 @@
 					if(!this.value3) return this.$refs.uToast.show({title: '请输入备注',type: 'error'})
 				}
 				let whno = "";
-				if(this.whNo == "PMZ"){
+				if(this.warehouseCode == "PMZ"){
 				  whno = "A001";
-				}else if(this.whNo == "PMP"){
+				}else if(this.warehouseCode == "PMP"){
 				  whno = "A003";
-				}else if(this.whNo == "PMC"){
+				}else if(this.warehouseCode == "PMC"){
 				  whno = "A002";
 				}
 				let data = {
@@ -166,7 +166,7 @@
 				let arr = []
 				let data = {
 					listType:"SXbaocairuku",// 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					query03:this.dataobj.query06,// 计划单号
 					query04:this.dataobj.query02,// 包材编码
 					query05:this.dataobj.query05,// 实际数量
@@ -191,11 +191,11 @@
 				  if(!this.value2) return this.$refs.uToast.show({title: '请扫描请扫描收货单号',type: 'error'})
 				  let whno = "";
 				  // 先写死在这边  后面再想办法做成活的
-				  if(this.whNo == "PMZ"){
+				  if(this.warehouseCode == "PMZ"){
 					  whno = "A001";
-				  }else if(this.whNo == "PMP"){
+				  }else if(this.warehouseCode == "PMP"){
 					  whno = "A003";
-				  }else if(this.whNo == "PMC"){
+				  }else if(this.warehouseCode == "PMC"){
 					  whno = "A002";
 				  }
 				  let data = {

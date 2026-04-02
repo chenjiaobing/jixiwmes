@@ -59,8 +59,8 @@ public class OcrApi {
             ocrlog = new BusiIm();
         }
         String msg = checkBusiIm(ocrlog, isauto, num);
-//        if (StringUtils.isNotEmpty(ocrlog.getSuplyName()) && "世强先进（深圳）科技股份有限公司".equals(ocrlog.getSuplyName())) {
-//            ocrlog.setSuplyName("世强先进（成都）科技股份有限公司");
+//        if (StringUtils.isNotEmpty(ocrlog.getSupplierName()) && "世强先进（深圳）科技股份有限公司".equals(ocrlog.getSupplierName())) {
+//            ocrlog.setSupplierName("世强先进（成都）科技股份有限公司");
 //        }
         return Result.OK(msg, ocrlog);
     }
@@ -71,7 +71,7 @@ public class OcrApi {
         }
         if ("1".equals(isauto) && StringUtil.isNotEmpty(num) && !"0".equals(num)) {
             // 自动打印且数量不为0
-            if (StringUtil.isEmpty(ocrlog.getWhNo())) {
+            if (StringUtil.isEmpty(ocrlog.getWarehouseCode())) {
                 return "识别失败：仓库号为空！";
             }
             if (StringUtil.isEmpty(ocrlog.getOrderType())) {

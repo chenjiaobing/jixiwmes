@@ -20,7 +20,7 @@ public interface BaseBomChildrenMapper extends BaseMapper<BaseBomChildren> {
 
     List<BaseBomChildren> getChildrenBySeqBinNo(@Param("seq") String seq,@Param("binNo") String binNo);
 
-    int checkNeedGoods(@Param("needDate") String needDate,@Param("goodsNo") String goodsNo,@Param("binNo") String binNo);
+    int checkNeedGoods(@Param("needDate") String needDate,@Param("materialCode") String materialCode,@Param("binNo") String binNo);
 
     List<BaseBomChildren> listGroup(@Param("mesNo") String mesNo,@Param("binNo")  String binNo);
 }

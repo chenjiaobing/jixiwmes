@@ -172,36 +172,36 @@ public class webApiPostControler {
             }
 
             if ("jiagong".equals(sourceType)) {
-                String whNo = "";
+                String warehouseCode = "";
                 for (ApiEntity apiEntity : list01) {
                     String supplyNo = "";
-                    String supplyName = "";
+                    String supplierName = "";
                     BusiWork byId = busiWorkService.getById(apiEntity.getId());
-                    whNo = byId.getWhNo();
-                    BaseGoodsSupply one = wmsGoodsUtil.getGoodsSup(whNo, byId.getWorkGoodsNo(), byId.getSuplyCode());
+                    warehouseCode = byId.getWarehouseCode();
+                    BaseGoodsSupply one = wmsGoodsUtil.getGoodsSup(warehouseCode, byId.getWorkGoodsNo(), byId.getSupplierCode());
                     Assert.notNull(one, "供应商物料不存在！");
                     supplyNo = one.getSupplyNo();
-                    supplyName = one.getSupplyName();
+                    supplierName = one.getSupplierName();
                     BusiImPage busiImPage = new BusiImPage();
                     List<BusiImInfo> busiImInfoList = new ArrayList<>();
                     String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_IM, "naru");
                     busiImPage.setImNo(code);
                     busiImPage.setOrderType("naru");
-                    busiImPage.setSuplyCode(supplyNo);
-                    busiImPage.setSuplyName(supplyName);
+                    busiImPage.setSupplierCode(supplyNo);
+                    busiImPage.setSupplierName(supplierName);
                     busiImPage.setIsYuyue(0);
                     busiImPage.setExpectTime(new Date());
                     busiImPage.setActTime(new Date());
                     busiImPage.setIsEmptyContainer(0);
                     busiImPage.setPriority("0");
                     busiImPage.setNeedTime(new Date());
-                    busiImPage.setWhNo(whNo);
+                    busiImPage.setWarehouseCode(warehouseCode);
                     busiImPage.setStatus(CAR_SEQ_STATUS_ZT);
                     busiImPage.setShPlace(CommonConstant.BUSI_IM_SHPLACE_GYS);
                     String query01 = apiEntity.getQuery01();//采购订单行项目号
                     BusiImInfo busiImInfo = new BusiImInfo();
-                    busiImInfo.setGoodsNo(byId.getWorkGoodsNo());
-                    busiImInfo.setGoodsName(byId.getGoodsName());
+                    busiImInfo.setMaterialCode(byId.getWorkGoodsNo());
+                    busiImInfo.setMaterialName(byId.getMaterialName());
                     busiImInfo.setUnit(byId.getUnit());
                     busiImInfo.setPlanNum(new BigDecimal(query01));
                     busiImInfo.setActNum(new BigDecimal("0"));
@@ -222,8 +222,8 @@ public class webApiPostControler {
                     busiImInfo.setImGoodsType(STOCK_USE_TYPE_LCJ);
                     busiImInfo.setStatus(byId.getStatus());
                     busiImInfo.setIsReturn(byId.getIsReverse());
-                    busiImInfo.setSuplyCode(supplyNo);
-                    busiImInfo.setSuplyName(supplyName);
+                    busiImInfo.setSupplierCode(supplyNo);
+                    busiImInfo.setSupplierName(supplierName);
                     busiImInfoList.add(busiImInfo);
                     busiImPage.setBusiImInfoList(busiImInfoList);
                     BusiIm busiIm = new BusiIm();
@@ -249,20 +249,20 @@ public class webApiPostControler {
                     queryWrapper.eq(BusiWork::getWorkNo, byId.getWorkNo());
                     BusiWork one = busiWorkService.getOne(queryWrapper, false);
                     Map<String, String> map = new HashMap<>();
-                    map.put("suplyName", byId.getSuplyName());
-                    map.put("whNo", one.getWhNo());
+                    map.put("supplierName", byId.getSupplierName());
+                    map.put("warehouseCode", one.getWarehouseCode());
                     map.put("planTime", DateUtils.date2Str(one.getPlanTime(), DateUtils.datetimeFormat.get()));
                     map.put("planId", one.getPlanId());
                     map.put("planNo", one.getPlanNo());
                     map.put("workNo", one.getWorkNo());
                     map.put("priority", one.getPriority());
-                    hashMap.put(byId.getSuplyCode(), map);
+                    hashMap.put(byId.getSupplierCode(), map);
                 }
                 for (Map.Entry<String, Map<String, String>> stringStringEntry : hashMap.entrySet()) {
                     String supplyNo = stringStringEntry.getKey();
                     Map<String, String> map = stringStringEntry.getValue();
-                    String supplyName = map.get("suplyName");
-                    String whNo = map.get("whNo");
+                    String supplierName = map.get("supplierName");
+                    String warehouseCode = map.get("warehouseCode");
                     String planTime = map.get("planTime");
                     String planId = map.get("planId");
                     String planNo = map.get("planNo");
@@ -280,11 +280,11 @@ public class webApiPostControler {
                     busiOmPage.setRemark("");
                     busiOmPage.setOmType("8");
                     busiOmPage.setPriority(StringUtils.isBlank(priority) ? "0" : priority);
-                    busiOmPage.setWhNo(whNo);
+                    busiOmPage.setWarehouseCode(warehouseCode);
                     busiOmPage.setLinkNo(workNo);
                     busiOmPage.setLinkType("");
-                    busiOmPage.setSuplyCode(supplyNo);
-                    busiOmPage.setSuplyName(supplyName);
+                    busiOmPage.setSupplierCode(supplyNo);
+                    busiOmPage.setSupplierName(supplierName);
                     busiOmPage.setIsGenerate(BUSI_DEFAULT_STATUS_0);
                     busiOmPage.setStatus(TASK_DAYPLAN_STATUS_WWC);
 
@@ -294,11 +294,11 @@ public class webApiPostControler {
                         BusiWorkInfo byId = busiWorkInfoService.getById(workInfoId);
                         String workNo1 = byId.getWorkNo();
 
-                        if (supplyNo.equals(byId.getSuplyCode())) {
+                        if (supplyNo.equals(byId.getSupplierCode())) {
                             BusiOmInfo busiOmInfo = new BusiOmInfo();
                             busiOmInfo.setOmNo(code);
-                            busiOmInfo.setGoodsNo(byId.getGoodsNo());
-                            busiOmInfo.setGoodsName(byId.getGoodsName());
+                            busiOmInfo.setMaterialCode(byId.getMaterialCode());
+                            busiOmInfo.setMaterialName(byId.getMaterialName());
                             busiOmInfo.setPlanNum(new BigDecimal(query01));
                             busiOmInfo.setUnit(byId.getUnit());
                             busiOmInfo.setCompleteNum(new BigDecimal("0"));
@@ -309,8 +309,8 @@ public class webApiPostControler {
                             busiOmInfo.setSpecs("");
                             busiOmInfo.setBoxNum(new BigDecimal("0"));
                             busiOmInfo.setBoxNo("");
-                            busiOmInfo.setSuplyCode(byId.getSuplyCode());
-                            busiOmInfo.setSuplyName(byId.getSuplyName());
+                            busiOmInfo.setSupplierCode(byId.getSupplierCode());
+                            busiOmInfo.setSupplierName(byId.getSupplierName());
                             busiOmInfo.setBcNo("");
 
                             busiOmInfoList.add(busiOmInfo);
@@ -407,14 +407,14 @@ public class webApiPostControler {
                                         }
                                         for (BusiOmInfo busiOmInfo : infoList) {
                                             int num = busiOmInfo.getPlanNum().intValue() - busiOmInfo.getGenNum().intValue();
-                                            stringIntegerMap.put(busiOmInfo.getGoodsNo(), num);
+                                            stringIntegerMap.put(busiOmInfo.getMaterialCode(), num);
                                             //如果计划数减去生成数大于零则需从立库移库补货，生成移库补货单（DBCKYK）
                                             if (num > 0) {
                                                 BusiOmInfo info = new BusiOmInfo();
-                                                info.setGoodsNo(busiOmInfo.getGoodsNo());
-                                                info.setGoodsName(busiOmInfo.getGoodsName());
-                                                info.setSuplyCode(busiOmInfo.getSuplyCode());
-                                                info.setSuplyName(busiOmInfo.getSuplyName());
+                                                info.setMaterialCode(busiOmInfo.getMaterialCode());
+                                                info.setMaterialName(busiOmInfo.getMaterialName());
+                                                info.setSupplierCode(busiOmInfo.getSupplierCode());
+                                                info.setSupplierName(busiOmInfo.getSupplierName());
 
                                                 //TODO 自动匹配托数
                                                 info.setPlanNum(new BigDecimal(num));
@@ -429,7 +429,7 @@ public class webApiPostControler {
                                             busiOm.setOmNo(code);
                                             busiOm.setOmType(TASK_OM_DBCK2B);
                                             busiOm.setOutmType("调拨出库立库移库补货");
-                                            busiOm.setWhNo(TASK_WH_NO);
+                                            busiOm.setWarehouseCode(TASK_warehouse_code);
                                             //关联调拨出库单
                                             busiOm.setLinkNo(omNo);
                                             busiOm.setEndTime(new Date());
@@ -455,7 +455,7 @@ public class webApiPostControler {
                                         taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskType, "faliao");
                                         taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskStatus, "wwc");
                                         taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
-                                        taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiOmInfo.getGoodsNo());
+                                        taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiOmInfo.getMaterialCode());
                                         taskImLambdaQueryWrapper.eq(BusiTaskIm::getLinkLineItemNo, busiOmInfo.getLineItemNo());
                                         List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
                                         if (CollectionUtil.isNotEmpty(busiImList)) {
@@ -463,10 +463,10 @@ public class webApiPostControler {
                                                 //执行下架
                                                 com.base.modules.lwwms.pdaapi.entity.ApiEntity apiEntity1 = new com.base.modules.lwwms.pdaapi.entity.ApiEntity();
                                                 apiEntity1.setQuery01(busiTaskIm.getLinkNo());
-                                                apiEntity1.setQuery02(busiTaskIm.getSuplyCode());
-                                                apiEntity1.setQuery03(busiTaskIm.getSuplyName());
-                                                apiEntity1.setQuery04(busiTaskIm.getGoodsNo());
-                                                apiEntity1.setQuery05(busiTaskIm.getGoodsName());
+                                                apiEntity1.setQuery02(busiTaskIm.getSupplierCode());
+                                                apiEntity1.setQuery03(busiTaskIm.getSupplierName());
+                                                apiEntity1.setQuery04(busiTaskIm.getMaterialCode());
+                                                apiEntity1.setQuery05(busiTaskIm.getMaterialName());
                                                 apiEntity1.setQuery06(busiTaskIm.getSourceStorage());
                                                 apiEntity1.setQuery07(String.valueOf(busiTaskIm.getTaskNum()));
                                                 apiEntity1.setQuery08(busiTaskIm.getTaskUnit());
@@ -475,7 +475,7 @@ public class webApiPostControler {
                                                 apiEntity1.setListType(TASK_TYPE_XIAJIA);
                                                 apiEntity1.setQuery11(busiTaskIm.getStackNo());
                                                 Result<?> xiajiaResult = entityConverterUtil.xiajia2(apiEntity1);
-                                                log.info(omNo + ":" + busiOmInfo.getGoodsNo() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
+                                                log.info(omNo + ":" + busiOmInfo.getMaterialCode() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
                                             }
                                         }
                                     }
@@ -483,7 +483,7 @@ public class webApiPostControler {
                                     //库存差数
                                     for (BusiOmInfo info : omInfos) {
                                         int num = info.getPlanNum().intValue() - info.getGenNum().intValue();
-                                        stringIntegerMap.put(info.getGoodsNo(), num);
+                                        stringIntegerMap.put(info.getMaterialCode(), num);
                                     }
                                     //判断该订单是否已生成移库补货单
                                     List<BusiOm> list = busiOmService.lambdaQuery().eq(BusiOm::getLinkNo, omNo).list();
@@ -494,13 +494,13 @@ public class webApiPostControler {
                                             //需要移库补货的物料
                                             List<BusiOmInfo> omInfoList = new ArrayList<>();
                                             for (BusiOmInfo omInfo : omInfos) {
-                                                Integer planNum = stringIntegerMap.get(omInfo.getGoodsNo());
+                                                Integer planNum = stringIntegerMap.get(omInfo.getMaterialCode());
                                                 if (planNum > 0) {
                                                     BusiOmInfo info = new BusiOmInfo();
-                                                    info.setGoodsNo(omInfo.getGoodsNo());
-                                                    info.setGoodsName(omInfo.getGoodsName());
-                                                    info.setSuplyCode(omInfo.getSuplyCode());
-                                                    info.setSuplyName(omInfo.getSuplyName());
+                                                    info.setMaterialCode(omInfo.getMaterialCode());
+                                                    info.setMaterialName(omInfo.getMaterialName());
+                                                    info.setSupplierCode(omInfo.getSupplierCode());
+                                                    info.setSupplierName(omInfo.getSupplierName());
                                                     info.setPlanNum(new BigDecimal(planNum));
 
                                                     omInfoList.add(info);
@@ -513,7 +513,7 @@ public class webApiPostControler {
                                                 omb.setOmNo(code);
                                                 omb.setOmType(TASK_OM_DBCK2B);
                                                 omb.setOutmType("分拣出库立库移库补货");
-                                                omb.setWhNo(TASK_WH_NO);
+                                                omb.setWarehouseCode(TASK_warehouse_code);
                                                 //关联调拨出库单
                                                 omb.setLinkNo(omNo);
                                                 omb.setEndTime(new Date());
@@ -588,17 +588,17 @@ public class webApiPostControler {
                     queryWrapper.eq(BusiOm::getOmNo, omNo);
                     BusiOm one = busiOmService.getOne(queryWrapper, false);
                     Map<String, String> map = new HashMap<>();
-                    map.put("suplyName", omInfo.getSuplyName());
-                    map.put("suplyCode", omInfo.getSuplyCode());
-                    map.put("whNo", one.getWhNo());
+                    map.put("supplierName", omInfo.getSupplierName());
+                    map.put("supplierCode", omInfo.getSupplierCode());
+                    map.put("warehouseCode", one.getWarehouseCode());
                     map.put("omType", one.getOmType());
-                    hashMap.put(omInfo.getSuplyCode(), map);
+                    hashMap.put(omInfo.getSupplierCode(), map);
                 }
                 for (Map.Entry<String, Map<String, String>> stringStringEntry : hashMap.entrySet()) {
                     String supplyNo = stringStringEntry.getKey();
                     Map<String, String> map = stringStringEntry.getValue();
-                    String whNo = map.get("whNo");
-                    String supplyName = map.get("suplyName");
+                    String warehouseCode = map.get("warehouseCode");
+                    String supplierName = map.get("supplierName");
                     String omType = map.get("omType");
                     BusiImPage busiImPage = new BusiImPage();
                     List<BusiImInfo> busiImInfoList = new ArrayList<>();
@@ -608,8 +608,8 @@ public class webApiPostControler {
                     busiImPage.setAttr2(text);
                     busiImPage.setOrderType(sourceType);
                     busiImPage.setShPlace("供应商");
-                    busiImPage.setSuplyCode(supplyNo);
-                    busiImPage.setSuplyName(supplyName);
+                    busiImPage.setSupplierCode(supplyNo);
+                    busiImPage.setSupplierName(supplierName);
                     busiImPage.setCusNo("");
                     busiImPage.setPlatformCode("");
                     busiImPage.setIsYuyue(0);
@@ -625,7 +625,7 @@ public class webApiPostControler {
                     busiImPage.setStatus(CAR_SEQ_STATUS_ZT);
                     busiImPage.setLinkNo("");
                     busiImPage.setLinkType("");
-                    busiImPage.setWhNo(whNo);
+                    busiImPage.setWarehouseCode(warehouseCode);
                     for (ApiEntity apiEntity : list01) {
                         String omInfoid = apiEntity.getId();//采购订单行项目号
                         String query01 = apiEntity.getQuery01();//计划数量
@@ -636,10 +636,10 @@ public class webApiPostControler {
                         queryWrapper.eq(BusiOm::getOmNo, omNo);
                         BusiOm one = busiOmService.getOne(queryWrapper, false);
 
-                        if (supplyNo.equals(omInfo.getSuplyCode())) {
+                        if (supplyNo.equals(omInfo.getSupplierCode())) {
                             BusiImInfo busiImInfo = new BusiImInfo();
-                            busiImInfo.setGoodsNo(omInfo.getGoodsNo());
-                            busiImInfo.setGoodsName(omInfo.getGoodsName());
+                            busiImInfo.setMaterialCode(omInfo.getMaterialCode());
+                            busiImInfo.setMaterialName(omInfo.getMaterialName());
                             busiImInfo.setUnit(omInfo.getUnit());
                             busiImInfo.setPlanNum(new BigDecimal(query01));
                             busiImInfo.setActNum(new BigDecimal("0"));
@@ -665,8 +665,8 @@ public class webApiPostControler {
                             if (omInfo.getIsReverse() == 1) {
                                 busiImInfo.setIsReturn(omInfo.getIsReverse());
                             }
-                            busiImInfo.setSuplyCode(supplyNo);
-                            busiImInfo.setSuplyName(supplyName);
+                            busiImInfo.setSupplierCode(supplyNo);
+                            busiImInfo.setSupplierName(supplierName);
                             busiImInfoList.add(busiImInfo);
                         }
                     }
@@ -693,9 +693,9 @@ public class webApiPostControler {
                           @RequestParam(name="binNo",required=true) String binNo,
                           @RequestParam(name="type",required=true) String type,
                                       @RequestParam(name="useType",required=true) String useType,
-                                      @RequestParam(name="whNo",required=true) String whNo,
+                                      @RequestParam(name="warehouseCode",required=true) String warehouseCode,
                                 HttpServletRequest req) throws Exception {
-        busiTaskYikuService.addZTyiku3(stackNo, binNo, type, useType,whNo);
+        busiTaskYikuService.addZTyiku3(stackNo, binNo, type, useType,warehouseCode);
         return Result.OK("提交成功");
     }
 
@@ -707,10 +707,10 @@ public class webApiPostControler {
         BusiTaskYikuHis busiTaskYikuHis = new BusiTaskYikuHis();
         busiTaskYikuHis.setSourceStorage(busiStock.getStorageCode());
         busiTaskYikuHis.setTarStorage(busiStock.getStorageCode());
-        busiTaskYikuHis.setGoodsNo(busiStock.getGoodsNo());
-        busiTaskYikuHis.setGoodsName(busiStock.getGoodsName());
+        busiTaskYikuHis.setMaterialCode(busiStock.getMaterialCode());
+        busiTaskYikuHis.setMaterialName(busiStock.getMaterialName());
         busiTaskYikuHis.setStackNo(busiStock.getStackNo());
-        busiTaskYikuHis.setSuplyName(busiStock.getSuplyName()); //转入库位
+        busiTaskYikuHis.setSupplierName(busiStock.getSupplierName()); //转入库位
         busiTaskYikuHis.setUseType(busiStock.getUseType()); //转出库位
         busiTaskYikuHis.setTaskNum(busiStock.getStockNum());
         busiTaskYikuHis.setCompleteNum(busiStock.getStockNum());
@@ -720,8 +720,8 @@ public class webApiPostControler {
         String no = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_BUSI_TASK_YIKU, "yiku");
         busiTaskYikuHis.setTaskNo(no);
         busiTaskYikuHis.setTaskType("ztyiku");
-        busiTaskYikuHis.setAttr1(busiStock.getWhNo());
-        busiTaskYikuHis.setWhNo(busiStock.getWhNo());
+        busiTaskYikuHis.setAttr1(busiStock.getWarehouseCode());
+        busiTaskYikuHis.setWarehouseCode(busiStock.getWarehouseCode());
         iBusiTaskYikuHisService.save(busiTaskYikuHis);
         return Result.OK("提交成功");
     }
@@ -734,18 +734,18 @@ public class webApiPostControler {
         System.out.println("********" + apiPDPostPage.getQuery01());
         //生成盘点任务
         List<BusiStock> list01 = apiPDPostPage.getList01();
-        String goodsNo = apiPDPostPage.getQuery01();
-        String suplyCode = apiPDPostPage.getQuery03();
+        String materialCode = apiPDPostPage.getQuery01();
+        String supplierCode = apiPDPostPage.getQuery03();
         String imNo = apiPDPostPage.getQuery02();
-        String whNo = apiPDPostPage.getQuery04();
+        String warehouseCode = apiPDPostPage.getQuery04();
         String storageCode = apiPDPostPage.getQuery05();
         String storTypeNo = apiPDPostPage.getQuery06();
         if (CollectionUtils.isEmpty(list01)) {
             BusiStock busiStock = new BusiStock();
-            busiStock.setGoodsNo(goodsNo);
+            busiStock.setMaterialCode(materialCode);
             busiStock.setImNo(imNo);
-            busiStock.setSuplyCode(suplyCode);
-            busiStock.setWhNo(whNo);
+            busiStock.setSupplierCode(supplierCode);
+            busiStock.setWarehouseCode(warehouseCode);
             busiStock.setStorageCode(storageCode);
             busiStock.setStorTypeNo(storTypeNo);
             Page<BusiStock> page = new Page<BusiStock>(1, 999999);
@@ -808,7 +808,7 @@ public class webApiPostControler {
 
         String taskNo = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_TASK_PANDIAN, pandianType);
 
-        Map<String, List<BusiStock>> listMap = list01.stream().collect(Collectors.groupingBy(item -> item.getGoodsNo() + item.getSuplyCode() + item.getStorageCode() + item.getStackNo(), Collectors.toList()));
+        Map<String, List<BusiStock>> listMap = list01.stream().collect(Collectors.groupingBy(item -> item.getMaterialCode() + item.getSupplierCode() + item.getStorageCode() + item.getStackNo(), Collectors.toList()));
         for (Map.Entry<String, List<BusiStock>> entry : listMap.entrySet()) {
             List<BusiStock> list = entry.getValue();
             BigDecimal sum = list.stream().map(BusiStock::getStockNum).reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -818,8 +818,8 @@ public class webApiPostControler {
             BusiPandianCmpre pandian = new BusiPandianCmpre();
             pandian.setStortypeno(stockWv.getStorTypeNo());
 //                pandian.setStortypename(stockWv.getStorTypeNo());
-            pandian.setGoodsno(stockWv.getGoodsNo());
-            pandian.setGoodsname(stockWv.getGoodsName());
+            pandian.setGoodsno(stockWv.getMaterialCode());
+            pandian.setGoodsname(stockWv.getMaterialName());
             pandian.setGoodsbinno(stockWv.getStorageCode());
             pandian.setBatch(stockWv.getImBatchNo());
             pandian.setStocknum(stockWv.getStockNum().setScale(3, RoundingMode.HALF_EVEN).toString());
@@ -830,11 +830,11 @@ public class webApiPostControler {
             pandian.setPandianType(pdType);
             pandian.setChkUser(apiPDPostPage.getPdUser());
             pandian.setBatchYc(stockWv.getProduceBatchNo());
-            pandian.setSuplyCode(stockWv.getSuplyCode());
-            pandian.setSuplyName(stockWv.getSuplyName());
+            pandian.setSupplierCode(stockWv.getSupplierCode());
+            pandian.setSupplierName(stockWv.getSupplierName());
 //            pandian.setRemark(stockWv.getr());
             pandian.setTaskNo(taskNo);
-            pandian.setWhNo(stockWv.getWhNo());
+            pandian.setWarehouseCode(stockWv.getWarehouseCode());
             pandian.setUseType(stockWv.getUseType());
 
             // 生成盘点任务
@@ -870,8 +870,8 @@ public class webApiPostControler {
         if (StringUtils.isNotBlank(busiTaskPandian.getTarStorage())) {//仓位编码
             qw.eq("storage_code", busiTaskPandian.getTarStorage());
         }
-        if (StringUtils.isNotBlank(busiTaskPandian.getGoodsNo())) {
-            qw.eq("goods_no", busiTaskPandian.getGoodsNo());
+        if (StringUtils.isNotBlank(busiTaskPandian.getMaterialCode())) {
+            qw.eq("material_code", busiTaskPandian.getMaterialCode());
         }
         if (StringUtils.isNotBlank(busiTaskPandian.getProduceBatchNo())) {
             qw.eq("produce_batch_no", busiTaskPandian.getProduceBatchNo());
@@ -978,10 +978,10 @@ public class webApiPostControler {
             String zeroBoxNum = stockWv.getZeroBoxNum();
             BusiPandianCmpre pandian = new BusiPandianCmpre();
             pandian.setStortypeno(stockWv.getStorTypeNo());
-            pandian.setGoodsno(stockWv.getGoodsNo());
-            pandian.setSuplyCode(stockWv.getSuplyCode());
-            pandian.setSuplyName(stockWv.getSuplyName());
-            pandian.setGoodsname(stockWv.getGoodsName());
+            pandian.setGoodsno(stockWv.getMaterialCode());
+            pandian.setSupplierCode(stockWv.getSupplierCode());
+            pandian.setSupplierName(stockWv.getSupplierName());
+            pandian.setGoodsname(stockWv.getMaterialName());
             pandian.setGoodsbinno(stockWv.getStorageCode());
             pandian.setBatch(stockWv.getImBatchNo());
             pandian.setBatchYc(stockWv.getProduceBatchNo());
@@ -996,7 +996,7 @@ public class webApiPostControler {
             pandian.setChkBoxNum(chkBoxNum);
             pandian.setZeroBoxNum(zeroBoxNum);
             pandian.setTaskNo(taskNo);
-            pandian.setWhNo(stockWv.getWhNo());
+            pandian.setWarehouseCode(stockWv.getWarehouseCode());
             pandian.setUseType(stockWv.getUseType());
             pandianCmpreService.save(pandian);
             // 生成盘点任务
@@ -1016,8 +1016,8 @@ public class webApiPostControler {
             if (StringUtils.isNotBlank(busiTaskPandian.getTarStorage())) {//仓位编码
                 qw.eq("storage_code", busiTaskPandian.getTarStorage());
             }
-            if (StringUtils.isNotBlank(busiTaskPandian.getGoodsNo())) {
-                qw.eq("goods_no", busiTaskPandian.getGoodsNo());
+            if (StringUtils.isNotBlank(busiTaskPandian.getMaterialCode())) {
+                qw.eq("material_code", busiTaskPandian.getMaterialCode());
             }
             if (StringUtils.isNotBlank(busiTaskPandian.getProduceBatchNo())) {
                 qw.eq("produce_batch_no", busiTaskPandian.getProduceBatchNo());
@@ -1077,8 +1077,8 @@ public class webApiPostControler {
         BusiPandianCmpre pandian = new BusiPandianCmpre();
         pandian.setTaskNo(taskNo);
         pandian.setStortypeno(busiStock.getStorTypeNo());
-        pandian.setGoodsno(busiStock.getGoodsNo());
-        pandian.setGoodsname(busiStock.getGoodsName());
+        pandian.setGoodsno(busiStock.getMaterialCode());
+        pandian.setGoodsname(busiStock.getMaterialName());
         pandian.setGoodsbinno(busiStock.getStorageCode());
         pandian.setBatch(busiStock.getImBatchNo());
         pandian.setStocknum(busiStock.getStockNum().toString());
@@ -1088,7 +1088,7 @@ public class webApiPostControler {
         pandian.setStatus(TASK_DAYPLAN_STATUS_WWC);
         pandian.setPandianType(pandianType);
         pandian.setChkUser(taskPandian.getOperUser());
-        pandian.setWhNo(taskPandian.getWhNo());
+        pandian.setWarehouseCode(taskPandian.getWarehouseCode());
         pandian.setRemark(taskPandian.getRemark());
         pandianCmpreService.save(pandian);
         // 生成盘点任务
@@ -1119,7 +1119,7 @@ public class webApiPostControler {
                 List<Pandiandaoru> list2 = ExcelImportUtil.importExcel(file.getInputStream(), Pandiandaoru.class, params);
                 String pdType = "";
                 for (Pandiandaoru page2 : list2) {
-                    if (StringUtils.isEmpty(page2.getWhNo())) {
+                    if (StringUtils.isEmpty(page2.getWarehouseCode())) {
                         return Result.error("C144(10):仓库不允许为空!");
                     }
                     if (StringUtils.isEmpty(page2.getPdType())) {
@@ -1128,13 +1128,13 @@ public class webApiPostControler {
                     pdType = page2.getPdType();
                 }
                 Map<String, List<Pandiandaoru>> daoruMap = list2.stream().collect(Collectors.groupingBy(item -> {
-                    String goodsNo = item.getGoodsNo();
-                    String whNo = item.getWhNo();
+                    String materialCode = item.getMaterialCode();
+                    String warehouseCode = item.getWarehouseCode();
                     String imbatchNo = item.getImBatchNo();
                     String storageCode = item.getStorageCode();
-                    String key = whNo;
-                    if (!StringUtil.isEmpty(goodsNo)) {
-                        key = key + goodsNo;
+                    String key = warehouseCode;
+                    if (!StringUtil.isEmpty(materialCode)) {
+                        key = key + materialCode;
                     }
                     if (!StringUtil.isEmpty(imbatchNo)) {
                         key = key + imbatchNo;
@@ -1149,13 +1149,13 @@ public class webApiPostControler {
                 long end = System.currentTimeMillis();
                 log.info("盘点导入查询所有库存耗时:"+(end-start));
                 Map<String, List<BusiStock>> stockMap = busiStockList.stream().collect(Collectors.groupingBy(item -> {
-                    String goodsNo = item.getGoodsNo();
-                    String whNo = item.getWhNo();
+                    String materialCode = item.getMaterialCode();
+                    String warehouseCode = item.getWarehouseCode();
                     String imbatchNo = item.getImBatchNo();
                     String storageCode = item.getStorageCode();
-                    String key = whNo;
-                    if (!StringUtil.isEmpty(goodsNo)) {
-                        key = key + goodsNo;
+                    String key = warehouseCode;
+                    if (!StringUtil.isEmpty(materialCode)) {
+                        key = key + materialCode;
                     }
                     if (!StringUtil.isEmpty(imbatchNo)) {
                         key = key + imbatchNo;
@@ -1202,18 +1202,18 @@ public class webApiPostControler {
         System.out.println("LW盘点任务导入生成方法" + apiPDPostPage.getQuery01());
         //生成盘点任务
         List<BusiStock> list01 = apiPDPostPage.getList01();
-        String goodsNo = apiPDPostPage.getQuery01();
-        String suplyCode = apiPDPostPage.getQuery03();
+        String materialCode = apiPDPostPage.getQuery01();
+        String supplierCode = apiPDPostPage.getQuery03();
         String imNo = apiPDPostPage.getQuery02();
-        String whNo = apiPDPostPage.getQuery04();
+        String warehouseCode = apiPDPostPage.getQuery04();
         String storageCode = apiPDPostPage.getQuery05();
         String storTypeNo = apiPDPostPage.getQuery06();
         if (CollectionUtils.isEmpty(list01)) {
             BusiStock busiStock = new BusiStock();
-            busiStock.setGoodsNo(goodsNo);
+            busiStock.setMaterialCode(materialCode);
             busiStock.setImNo(imNo);
-            busiStock.setSuplyCode(suplyCode);
-            busiStock.setWhNo(whNo);
+            busiStock.setSupplierCode(supplierCode);
+            busiStock.setWarehouseCode(warehouseCode);
             busiStock.setStorageCode(storageCode);
             busiStock.setStorTypeNo(storTypeNo);
             list01 = stockService.getStockKwkceq(busiStock);
@@ -1271,7 +1271,7 @@ public class webApiPostControler {
         List<BusiPandianCmpre> savePandian = new ArrayList<>();
         String taskNo = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_TASK_PANDIAN, pandianType);
 
-        Map<String, List<BusiStock>> listMap = list01.stream().collect(Collectors.groupingBy(item -> item.getGoodsNo() + item.getSuplyCode() + item.getStorageCode() + item.getStackNo(), Collectors.toList()));
+        Map<String, List<BusiStock>> listMap = list01.stream().collect(Collectors.groupingBy(item -> item.getMaterialCode() + item.getSupplierCode() + item.getStorageCode() + item.getStackNo(), Collectors.toList()));
         for (Map.Entry<String, List<BusiStock>> entry : listMap.entrySet()) {
             List<BusiStock> list = entry.getValue();
             BigDecimal sum = list.stream().map(BusiStock::getStockNum).reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -1281,8 +1281,8 @@ public class webApiPostControler {
             BusiPandianCmpre pandian = new BusiPandianCmpre();
             pandian.setStortypeno(stockWv.getStorTypeNo());
 //                pandian.setStortypename(stockWv.getStorTypeNo());
-            pandian.setGoodsno(stockWv.getGoodsNo());
-            pandian.setGoodsname(stockWv.getGoodsName());
+            pandian.setGoodsno(stockWv.getMaterialCode());
+            pandian.setGoodsname(stockWv.getMaterialName());
             pandian.setGoodsbinno(stockWv.getStorageCode());
             pandian.setBatch(stockWv.getImBatchNo());
             pandian.setStocknum(stockWv.getStockNum().setScale(3, RoundingMode.HALF_EVEN).toString());
@@ -1293,11 +1293,11 @@ public class webApiPostControler {
             pandian.setPandianType(pdType);
             pandian.setChkUser(apiPDPostPage.getPdUser());
             pandian.setBatchYc(stockWv.getProduceBatchNo());
-            pandian.setSuplyCode(stockWv.getSuplyCode());
-            pandian.setSuplyName(stockWv.getSuplyName());
+            pandian.setSupplierCode(stockWv.getSupplierCode());
+            pandian.setSupplierName(stockWv.getSupplierName());
 //            pandian.setRemark(stockWv.getr());
             pandian.setTaskNo(taskNo);
-            pandian.setWhNo(stockWv.getWhNo());
+            pandian.setWarehouseCode(stockWv.getWarehouseCode());
             pandian.setUseType(stockWv.getUseType());
 
             // 生成盘点任务

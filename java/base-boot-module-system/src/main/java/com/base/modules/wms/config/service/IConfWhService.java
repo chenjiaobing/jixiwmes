@@ -11,5 +11,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IConfWhService extends IService<ConfWh> {
 
-    ConfWh getByWhNo(String whNo);
+    ConfWh getByWhNo(String warehouseCode);
 }

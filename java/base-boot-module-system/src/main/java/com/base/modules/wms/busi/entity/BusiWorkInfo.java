@@ -82,11 +82,11 @@ public class BusiWorkInfo implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**计划数量*/
 	@Excel(name = "计划数量", width = 15)
     @ApiModelProperty(value = "计划数量")
@@ -115,11 +115,11 @@ public class BusiWorkInfo implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
     /**取消数量*/
     // @Excel(name = "取消数量", width = 15)
     @ApiModelProperty(value = "取消数量")
@@ -128,7 +128,7 @@ public class BusiWorkInfo implements Serializable {
     /**工厂*/
     @Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private String werks;
+    private String factory;
 
 
     /**库存地点*/

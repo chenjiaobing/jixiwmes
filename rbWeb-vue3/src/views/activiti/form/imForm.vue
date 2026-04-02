@@ -26,7 +26,7 @@
         :label="$t('供应商代码')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['suplyCode']" name="suplyCode" />
+        <a-input :disabled="disabled" v-decorator="['supplierCode']" name="supplierCode" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -34,7 +34,7 @@
         :label="$t('供应商名称')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['suplyName']" name="suplyName" />
+        <a-input :disabled="disabled" v-decorator="['supplierName']" name="supplierName" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -130,7 +130,7 @@
         :label="$t('仓库代码')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['whNo']" name="whNo" />
+        <a-input :disabled="disabled" v-decorator="['warehouseCode']" name="warehouseCode" />
       </a-form-item>
         </a-col>
         </a-row>
@@ -223,18 +223,18 @@
             // },
             {
               title: this.$t('物料件号'),
-              key: 'goodsNo',
+              key: 'materialCode',
               type: FormTypes.popup,
               popupCode:"base_goods_join_supply",
-              destFields:"goodsNo,goodsName,unit,mianjianType",
-              orgFields:"goods_no,goods_name,basic_unit,mianjian_type",
+              destFields:"materialCode,materialName,unit,mianjianType",
+              orgFields:"material_code,material_name,basic_unit,mianjian_type",
               width:"200px",
               placeholder: '请输入${title}',
               defaultValue:'',
             },
             // {
             //   title: this.$t('供应商代码'),
-            //   key: 'suplyCode',
+            //   key: 'supplierCode',
             //   type: FormTypes.sel_search,
             //   dictCode:"base_supply,supply_zh_name,supply_no",
             //   width:"200px",
@@ -243,7 +243,7 @@
             // },
             {
               title: this.$t('物料名称'),
-              key: 'goodsName',
+              key: 'materialName',
               type: FormTypes.input,
               width:"200px",
               placeholder: '请输入${title}',
@@ -390,9 +390,9 @@
             this.data = formData;
             console.log("表单回显数据",this.data)
             this.$nextTick(() => {
-              this.form.setFieldsValue(pick(this.data,'imNo','orderType','suplyCode','suplyName','cusNo',
+              this.form.setFieldsValue(pick(this.data,'imNo','orderType','supplierCode','supplierName','cusNo',
               'platformCode','isYuyue','expectTime','actTime','driver','driverTel','carNo','remark',
-              'isEmptyContainer','priority','whNo','needTime','fileId'
+              'isEmptyContainer','priority','warehouseCode','needTime','fileId'
               ))
             });
             this.btndisabled = false;

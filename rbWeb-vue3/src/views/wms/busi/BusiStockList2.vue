@@ -12,24 +12,24 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsNo"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料名称')">
-              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.materialName"></a-input>
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商代码')">
-              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
+              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.supplierCode"></a-input>
             </a-form-item>
           </a-col>
 
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('供应商名称')">
-                <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.suplyName"></a-input>
+                <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplierName"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -203,7 +203,7 @@ export default {
         {
           title: this.$t('SKU'),
           align: "center",
-          dataIndex: 'goodsNo',
+          dataIndex: 'materialCode',
           scopedSlots: { customRender: 'OccupiedSKU' }
         },
         {
@@ -214,17 +214,17 @@ export default {
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'supplierCode'
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'supplierName'
         },
         {
           title: this.$t('总库存'),
@@ -255,7 +255,7 @@ export default {
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'warehouseCode'
         },
       ],
       url: {
@@ -292,8 +292,8 @@ export default {
     initDictConfig() { },
     getSuperFieldList() {
       let fieldList = []
-      fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialCode', text: '物料件号', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'int', value: 'isXuni', text: '是否虚拟件', dictCode: '' })
       fieldList.push({ type: 'string', value: 'storageType', text: '库存类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'storageCode', text: '库位编码', dictCode: '' })

@@ -25,8 +25,8 @@ public class WmsReportUtil {
     private IBusiStockHisService busiStockHisService;
     public ShujuReportVo getData(ShujuReportVo in) {
         // TODO: 2023/8/28 增加计算逻辑
-        String whNo = in.getQuery01();
-        String goodsNo = in.getQuery04();
+        String warehouseCode = in.getQuery01();
+        String materialCode = in.getQuery04();
         String suplyNo = in.getQuery03();
         String imBatchNo = in.getQuery20();
         String useType = in.getQuery07();
@@ -35,14 +35,14 @@ public class WmsReportUtil {
         Calendar calend = Calendar.getInstance();
         calend.setTime(DateUtils.str2Date(endTime,DateUtils.date_sdf.get()));
         LambdaQueryWrapper<BusiStockHis> qwStock = new LambdaQueryWrapper<>();
-        qwStock.eq(BusiStockHis::getWhNo, whNo);
-        qwStock.eq(BusiStockHis::getGoodsNo, goodsNo);
+        qwStock.eq(BusiStockHis::getWarehouseCode, warehouseCode);
+        qwStock.eq(BusiStockHis::getMaterialCode, materialCode);
         if(StringUtil.isEmpty(suplyNo)){
             qwStock.and(item -> {
-                item.eq(BusiStockHis::getSuplyCode, "").or().isNull(BusiStockHis::getSuplyCode);
+                item.eq(BusiStockHis::getSupplierCode, "").or().isNull(BusiStockHis::getSupplierCode);
             });
          }else{
-            qwStock.eq(BusiStockHis::getSuplyCode, suplyNo);
+            qwStock.eq(BusiStockHis::getSupplierCode, suplyNo);
         }
         if(StringUtil.isEmpty(useType)){
             qwStock.and(item -> {

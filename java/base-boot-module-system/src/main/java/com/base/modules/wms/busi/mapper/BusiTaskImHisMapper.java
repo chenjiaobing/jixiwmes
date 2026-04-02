@@ -58,7 +58,7 @@ public interface BusiTaskImHisMapper extends BaseMapper<BusiTaskImHis> {
 
     List<ShujuReportVo> shujuzongbiaolist(Page<ShujuReportVo> page, @Param("param") Map<String, Object> params,@Param("auth") String auth);
 
-    List<BusiTaskImHis> getTaskImHisByDPP(@Param("whNo") String whNo,@Param("storTypeNo") String storTypeNo);
+    List<BusiTaskImHis> getTaskImHisByDPP(@Param("warehouseCode") String warehouseCode,@Param("storTypeNo") String storTypeNo);
 
     List<ShujuReportVo> ShujuNaruListDesc(Page<ShujuReportVo> page, @Param("param") Map<String, Object> params);
 

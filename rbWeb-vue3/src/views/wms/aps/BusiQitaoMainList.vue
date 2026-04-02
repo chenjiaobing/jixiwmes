@@ -30,12 +30,12 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-             <a-input v-model="queryParam.goodsNo" :placeholder="$t('请输入物料件号')"/>
+             <a-input v-model="queryParam.materialCode" :placeholder="$t('请输入物料件号')"/>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料名称')">
-             <a-input v-model="queryParam.goodsName" :placeholder="$t('请输入物料名称')"/>
+             <a-input v-model="queryParam.materialName" :placeholder="$t('请输入物料名称')"/>
             </a-form-item>
           </a-col>
           </template>
@@ -245,12 +245,12 @@ import { getAction } from '../../../api/manage'
           {
             title: this.$t('物料件号'),
             align: 'center',
-            dataIndex: 'goodsNo',
+            dataIndex: 'materialCode',
           },
           {
             title: this.$t('物料名称'),
             align: 'center',
-            dataIndex: 'goodsName',
+            dataIndex: 'materialName',
           },
           {
             title: this.$t('状态'),
@@ -327,7 +327,7 @@ import { getAction } from '../../../api/manage'
           this.queryParam['selections'] = this.selectedRowKeys.join(",")
           console.log(this.queryParam['selections'],324)
         } else {
-          if(!this.queryParam.goodsName && !this.queryParam.goodsNo
+          if(!this.queryParam.materialName && !this.queryParam.materialCode
           && !this.queryParam.seq && !this.queryParam.qtmNo
           && !this.queryParam.createTime_end && !this.queryParam.createTime_begin && !this.queryParam.createBy ) return this.$message.warning(this.$t('请选择计算条件'))
           let queryArr = []
@@ -373,8 +373,8 @@ import { getAction } from '../../../api/manage'
         fieldList.push({type:'string',value:'endTime',text:'完成计算时间',dictCode:''})
         fieldList.push({type:'string',value:'countDur',text:'耗时（秒）',dictCode:''})
         fieldList.push({type:'string',value:'seq',text:'序号',dictCode:''})
-        fieldList.push({type:'string',value:'goodsNo',text:'物料件号',dictCode:''})
-        fieldList.push({type:'string',value:'goodsName',text:'物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'materialCode',text:'物料件号',dictCode:''})
+        fieldList.push({type:'string',value:'materialName',text:'物料名称',dictCode:''})
         fieldList.push({type:'string',value:'status',text:'状态',dictCode:'qt_status'})
         fieldList.push({type:'string',value:'plannum',text:'数量',dictCode:''})
         fieldList.push({type:'string',value:'qtnum',text:'齐套数量',dictCode:''})

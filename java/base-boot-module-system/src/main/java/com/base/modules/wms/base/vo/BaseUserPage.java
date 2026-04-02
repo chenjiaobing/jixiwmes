@@ -141,7 +141,7 @@ public class BaseUserPage {
 
 	/**关联仓库*/
 	@TableField(exist = false)
-	private java.lang.String whNo;
+	private java.lang.String warehouseCode;
 
 
 

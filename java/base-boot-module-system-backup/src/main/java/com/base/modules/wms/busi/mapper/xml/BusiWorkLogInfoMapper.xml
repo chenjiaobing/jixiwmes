@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiWorkLogInfoMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE bgs from  busi_work_log_info bgs
+		inner join busi_work bg on bgs.work_no = bg.work_no
+		where bg.id = #{mainId}
+	</delete>
+
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.wms.busi.entity.BusiWorkLogInfo">
+		SELECT *
+		FROM  busi_work_log_info
+		WHERE
+			 work_no = #{mainId} 	</select>
+</mapper>

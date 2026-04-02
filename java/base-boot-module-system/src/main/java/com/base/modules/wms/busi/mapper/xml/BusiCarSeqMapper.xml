@@ -41,18 +41,18 @@
         FROM
             (
         SELECT
-            t.wh_no,
+            t.warehouse_code,
             t1.WH_NAME,
             COUNT( 1 ) total_num,
             count( t2.ID ) AS used_num
         FROM
             base_bin t
-            LEFT JOIN conf_wh t1 ON t.WH_NO = t1.WH_NO
+            LEFT JOIN conf_wh t1 ON t.warehouse_code = t1.warehouse_code
             LEFT JOIN busi_stock t2 ON t.bin_No = t2.STORAGE_CODE
         WHERE
             t.IS_DEL = '0'
         GROUP BY
-            t.wh_no,
+            t.warehouse_code,
             t1.WH_NAME
             ) tt
     </select>
@@ -76,13 +76,13 @@
             base_sup_bin t
             LEFT JOIN (
         SELECT
-            tt.SUPLY_CODE,
+            tt.supplier_code,
             count( 1 ) AS use_num
         FROM
-            ( SELECT SUPLY_CODE, STORAGE_CODE FROM busi_stock GROUP BY SUPLY_CODE, STORAGE_CODE ) tt
+            ( SELECT supplier_code, STORAGE_CODE FROM busi_stock GROUP BY supplier_code, STORAGE_CODE ) tt
         GROUP BY
-            tt.SUPLY_CODE
-            ) t2 ON t.supply_no = t2.SUPLY_CODE
+            tt.supplier_code
+            ) t2 ON t.supply_no = t2.supplier_code
     </select>
 
     <select id="getImBaoCheck"  parameterType="java.lang.String" resultType="java.util.Map">

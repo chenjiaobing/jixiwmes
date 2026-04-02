@@ -35,7 +35,7 @@
 	export default {
 		data() {
 			return {
-				whNo:"",
+				warehouseCode:"",
 				inputIndex:-1,
 				params: {
 					pageNo: 1,
@@ -77,10 +77,10 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			this.loadData(1)
 			this.loadData2(1)
-			if(this.whNo == 'PMZ'){
+			if(this.warehouseCode == 'PMZ'){
 				this.Domlist = [
 					{
 						text:'叉板铭板',
@@ -108,7 +108,7 @@
 				let data = {
 					params:{
 						listType:'sx_huoqu_cangwei',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 					}
 				}
 				this.$http.get('/base/lwpdaGapi/getList',data).then(res => {
@@ -124,7 +124,7 @@
 				let data = {
 					params:{
 						listType:'SXshangjia',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						pageNo: 1,
 						pageSize: 1000000
 					}
@@ -142,7 +142,7 @@
 				let data = {
 					params:{
 						listType:'SXshangjia',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.value,
 						...this.params
 					}
@@ -150,7 +150,7 @@
 				this.$http.get('/base/lwpdaGapi/getList',data).then(res => {
 					if(res.data.success){
 						res.data.result.records.map((item)=>{
-							if(this.whNo != 'PMZ'){
+							if(this.warehouseCode != 'PMZ'){
 								item.query020 = utils.BoardNumberAnalysis(item.query02)
 							}else{
 								item.query020 = item.query02
@@ -221,7 +221,7 @@
 							let data = {
 								params:{
 									listType:'SXlpkucun2',
-									query02:this.whNo,
+									query02:this.warehouseCode,
 									query03:that.data[index].query20,
 								}
 							}
@@ -229,7 +229,7 @@
 								if(!res1.data.success){
 									that.postData()
 								}else{
-									if(that.whNo == 'PMZ'){
+									if(that.warehouseCode == 'PMZ'){
 										that.$refs.uniModel.open({
 											title:'提示',
 											content:"当前仓位已存放货物，请确认是否合板?",
@@ -260,8 +260,8 @@
 			  	  listType:"SXsahngjia",// 操作类型
 			  	  query02:this.data[this.itme_index].query01, // 传票
 			  	  query03:this.data[this.itme_index].query02, // 箱码
-			  	  query04:this.whNo, // 仓库
-			  	  query05:JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).factoryNo, // 工厂
+			  	  query04:this.warehouseCode, // 仓库
+			  	  query05:JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).factory, // 工厂
 			  	  query06:JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).addrNo, // 库存地点
 			  	  query07:this.data[this.itme_index].query03, // 入库日期
 			  	  query12:this.data[this.itme_index].query20, // 目标仓位

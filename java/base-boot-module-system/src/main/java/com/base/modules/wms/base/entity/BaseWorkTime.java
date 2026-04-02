@@ -82,14 +82,14 @@ public class BaseWorkTime implements Serializable {
     //	 @ApiModelProperty(value = "租户字段")
     private java.lang.String tenantId;
 	/**物料件号*/
-	@Excel(name = "物料件号", width = 15, dictTable = "base_goods", dicText = "goods_no", dicCode = "goods_no")
-	@Dict(dictTable = "base_goods", dicText = "goods_no", dicCode = "goods_no")
+	@Excel(name = "物料件号", width = 15, dictTable = "base_goods", dicText = "material_code", dicCode = "material_code")
+	@Dict(dictTable = "base_goods", dicText = "material_code", dicCode = "material_code")
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**物料分类*/
 	@Excel(name = "物料分类", width = 15)
     @ApiModelProperty(value = "物料分类")

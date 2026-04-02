@@ -18,9 +18,9 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 public class ConfWhPickServiceImpl extends ServiceImpl<ConfWhPickMapper, ConfWhPick> implements IConfWhPickService {
 
     @Override
-    public ConfWhPick getByFactoryNoAndAddrNo(String werks, String lgort) {
+    public ConfWhPick getByFactoryNoAndAddrNo(String factory, String lgort) {
         LambdaQueryWrapper<ConfWhPick> qwPick = new LambdaQueryWrapper<>();
-        qwPick.eq(ConfWhPick::getFactoryNo,werks);
+        qwPick.eq(ConfWhPick::getFactory,factory);
         qwPick.eq(ConfWhPick::getAddrNo,lgort);
         return getOne(qwPick,false);
     }

@@ -208,7 +208,7 @@ public class ApiPrintController {
             if (i == 0) {
                 String formatstr = "入库单号：%s    客户：%s    仓库：%s  ";
 //                String orderTypeText = sysDictService.queryDictTextByKey("order_type", busiIm.getOrderType());
-                content = String.format(formatstr, busiIm.getImNo(),  busiIm.getSuplyCode()+"-"+busiIm.getSuplyName(),busiIm.getWhNo()!=null?busiIm.getWhNo():"",formatstr);
+                content = String.format(formatstr, busiIm.getImNo(),  busiIm.getSupplierCode()+"-"+busiIm.getSupplierName(),busiIm.getWarehouseCode()!=null?busiIm.getWarehouseCode():"",formatstr);
                 HeaderVO.setHeaderContent(content);
             }
             if (i == 1) {
@@ -314,16 +314,16 @@ public class ApiPrintController {
                     TableContent.setTableContent(Integer.toString(i));
                 }
                 if(j==1){
-                    TableContent.setTableContent(busiImInfo.getGoodsNo());
+                    TableContent.setTableContent(busiImInfo.getMaterialCode());
                 }
                 if(j==2){
                     LambdaQueryWrapper<BaseGoods> qw2 = new LambdaQueryWrapper<>();
-                    qw2.eq(BaseGoods::getGoodsNo,busiImInfo.getGoodsNo());
+                    qw2.eq(BaseGoods::getMaterialCode,busiImInfo.getMaterialCode());
                     BaseGoods baseGoods = baseGoodsService.getOne(qw2);
                     TableContent.setTableContent(baseGoods.getBarCode());
                 }
                 if(j==3){
-                    TableContent.setTableContent(busiImInfo.getGoodsName());
+                    TableContent.setTableContent(busiImInfo.getMaterialName());
                 }
                 if(j==4){
                     TableContent.setTableContent(busiImInfo.getPlanNum().toString());
@@ -336,7 +336,7 @@ public class ApiPrintController {
 //                }
                 if(j==6){
                     try{
-                        BigDecimal tpsum = wmsPrintUtil.countTpsum(busiIm.getWhNo(),"200",busiImInfo.getGoodsNo(),busiIm.getSuplyCode(),busiImInfo.getPlanNum());
+                        BigDecimal tpsum = wmsPrintUtil.countTpsum(busiIm.getWarehouseCode(),"200",busiImInfo.getMaterialCode(),busiIm.getSupplierCode(),busiImInfo.getPlanNum());
                         TableContent.setTableContent(tpsum.toString());
                         tpcount = tpcount.add(tpsum);
                     }catch (Exception e){
@@ -351,7 +351,7 @@ public class ApiPrintController {
                     TableContent.setTableContent(text);
                 }
                 if(j==9){
-                    TableContent.setTableContent(busiImInfo.getGoodsNo());
+                    TableContent.setTableContent(busiImInfo.getMaterialCode());
                 }
                 TableContent.setDataIndex("query0" + j);
                 TableContentList.add(TableContent);
@@ -368,12 +368,12 @@ public class ApiPrintController {
 
         int supBinFullNum = 0;
         if (!wmsCheckUtil.getProdLw()) {
-            supBinFullNum = stockService.getBinIsFull(busiIm.getWhNo(),busiIm.getSuplyCode());
+            supBinFullNum = stockService.getBinIsFull(busiIm.getWarehouseCode(),busiIm.getSupplierCode());
         }else{
-            supBinFullNum = stockService.getBinIsFull1(busiIm.getWhNo(),busiIm.getSuplyCode());
+            supBinFullNum = stockService.getBinIsFull1(busiIm.getWarehouseCode(),busiIm.getSupplierCode());
         }
         LambdaQueryWrapper<BaseSupBinItem> qwGys = new LambdaQueryWrapper<>();
-        qwGys.eq(BaseSupBinItem::getSupplyNo,busiIm.getSuplyCode());
+        qwGys.eq(BaseSupBinItem::getSupplyNo,busiIm.getSupplierCode());
         int binSum = supBinItemService.count(qwGys);
         BigDecimal bqycw = new BigDecimal(binSum);
         BigDecimal byzhycw = new BigDecimal(supBinFullNum);
@@ -434,7 +434,7 @@ public class ApiPrintController {
                 String formatstr = "计划编号：%s     出库类型：%s       仓库编号：%s  ";
                 String orderTypeText = sysDictService.queryDictTextByKey("order_type_all", busiOm.getOmType());
                 String planId = busiOm.getPlanId() != null ? busiOm.getPlanId() : "";
-                content = String.format(formatstr, planId, orderTypeText, busiOm.getWhNo());
+                content = String.format(formatstr, planId, orderTypeText, busiOm.getWarehouseCode());
                 HeaderVO.setHeaderContent(content);
             }
             if (i == 1) {
@@ -542,16 +542,16 @@ public class ApiPrintController {
                     TableContent.setTableContent(Integer.toString(i));
                 }
                 if(j==1){
-                    TableContent.setTableContent(busiOmInfo.getGoodsNo());
+                    TableContent.setTableContent(busiOmInfo.getMaterialCode());
                 }
                 if(j==2){
-                    TableContent.setTableContent(busiOmInfo.getGoodsName());
+                    TableContent.setTableContent(busiOmInfo.getMaterialName());
                 }
                 if(j==3){
-                    TableContent.setTableContent(busiOmInfo.getSuplyCode());
+                    TableContent.setTableContent(busiOmInfo.getSupplierCode());
                 }
                 if(j==4){
-                    TableContent.setTableContent(busiOmInfo.getSuplyName());
+                    TableContent.setTableContent(busiOmInfo.getSupplierName());
                 }
                 if(j==5){
                     TableContent.setTableContent(busiOmInfo.getPlanNum().toString());
@@ -564,7 +564,7 @@ public class ApiPrintController {
                 }
                 if(j==8){
                     try{
-                        BigDecimal tpsum = wmsPrintUtil.countTpsum(busiOm.getWhNo(),"200",busiOmInfo.getGoodsNo(),busiOmInfo.getSuplyCode(),busiOmInfo.getPlanNum());
+                        BigDecimal tpsum = wmsPrintUtil.countTpsum(busiOm.getWarehouseCode(),"200",busiOmInfo.getMaterialCode(),busiOmInfo.getSupplierCode(),busiOmInfo.getPlanNum());
                         TableContent.setTableContent(tpsum.toString());
                         tpcount = tpcount.add(tpsum);
                     }catch (Exception e){
@@ -576,7 +576,7 @@ public class ApiPrintController {
                     TableContent.setTableContent(busiOmInfo.getRemark());
                 }
                 if(j==10){
-                    TableContent.setTableContent(busiOmInfo.getGoodsNo());
+                    TableContent.setTableContent(busiOmInfo.getMaterialCode());
                 }
 
                 TableContent.setDataIndex("query0" + j);
@@ -635,7 +635,7 @@ public class ApiPrintController {
                     String formatstr = "计划编号：%s     出库类型：%s       仓库编号：%s       oms订单号：%s                篮子号：%s";
                     String orderTypeText = sysDictService.queryDictTextByKey("order_type_all", busiOm.getOmType());
                     String planId = busiOm.getPlanId() != null ? busiOm.getPlanId() : "";
-                    content = String.format(formatstr, planId, orderTypeText, busiOm.getWhNo(), busiDayPlan.getOmsOrderid(),busiDayPlan.getBasketNo());
+                    content = String.format(formatstr, planId, orderTypeText, busiOm.getWarehouseCode(), busiDayPlan.getOmsOrderid(),busiDayPlan.getBasketNo());
                     HeaderVO.setHeaderContent(content);
                 }
                 if (i == 1) {
@@ -733,7 +733,7 @@ public class ApiPrintController {
             for (BusiDayPlan dayPlan : busiDayPlanList) {
                 //查询物料条码
                 LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                qw.eq(BaseGoods::getGoodsNo,dayPlan.getPartCode());
+                qw.eq(BaseGoods::getMaterialCode,dayPlan.getPartCode());
                 BaseGoods baseGoods = baseGoodsService.getOne(qw);
                 TableRow TableRow = new TableRow();
                 TableRow.setRowNum(Integer.toString(i));
@@ -769,7 +769,7 @@ public class ApiPrintController {
                     }*/
                    /* if(j==8){
                         try{
-                            BigDecimal tpsum = wmsPrintUtil.countTpsum(busiOm.getWhNo(),"200",busiOmInfo.getGoodsNo(),busiOmInfo.getSuplyCode(),busiOmInfo.getPlanNum());
+                            BigDecimal tpsum = wmsPrintUtil.countTpsum(busiOm.getWarehouseCode(),"200",busiOmInfo.getMaterialCode(),busiOmInfo.getSupplierCode(),busiOmInfo.getPlanNum());
                             TableContent.setTableContent(tpsum.toString());
                             tpcount = tpcount.add(tpsum);
                         }catch (Exception e){
@@ -831,7 +831,7 @@ public class ApiPrintController {
             HeaderVO.setHeaderStyle("font-size: 14pt");
             if (i == 0) {
                 String formatstr = "件号：%s       名称：%s  ";
-                content = String.format(formatstr, work.getWorkGoodsNo(),work.getGoodsName());
+                content = String.format(formatstr, work.getWorkGoodsNo(),work.getMaterialName());
                 HeaderVO.setHeaderContent(content);
             }
             if (i == 1) {
@@ -843,7 +843,7 @@ public class ApiPrintController {
 //                String formatstr = "实际到达时间  %s    收货口： %s     超出储位： %s     备注：%s ";
 //                String s = busiIm.getRemark() != null ? busiIm.getRemark() : "";
 //                String s1 = busiIm.getPlatformCode() != null ? busiIm.getPlatformCode() : "";
-//                String num = binService.getOverflowBinNumBySupplyNo(busiIm.getSuplyCode());
+//                String num = binService.getOverflowBinNumBySupplyNo(busiIm.getSupplierCode());
 //                String s2 = num != null ? num : "0";
 //                if (Integer.parseInt(s2) > 0) {
 //                    s2 = "0";
@@ -932,10 +932,10 @@ public class ApiPrintController {
                     TableContent.setTableContent(Integer.toString(i));
                 }
                 if(j==1){
-                    TableContent.setTableContent(busiImInfo.getGoodsNo());
+                    TableContent.setTableContent(busiImInfo.getMaterialCode());
                 }
                 if(j==2){
-                    TableContent.setTableContent(busiImInfo.getGoodsName());
+                    TableContent.setTableContent(busiImInfo.getMaterialName());
                 }
                 if(j==3){
                     TableContent.setTableContent(busiImInfo.getUnit());
@@ -944,13 +944,13 @@ public class ApiPrintController {
                     TableContent.setTableContent(busiImInfo.getPlanNum()+ "");
                 }
                 if(j==5){
-                    TableContent.setTableContent(busiImInfo.getSuplyCode());
+                    TableContent.setTableContent(busiImInfo.getSupplierCode());
                 }
                 if(j==6){//收货数量
-                    TableContent.setTableContent(busiImInfo.getSuplyName());
+                    TableContent.setTableContent(busiImInfo.getSupplierName());
                 }
                 if(j==7){//收货数量
-                    TableContent.setTableContent(busiImInfo.getGoodsNo());
+                    TableContent.setTableContent(busiImInfo.getMaterialCode());
                 }
 
                 TableContent.setDataIndex("query0" + j);
@@ -989,7 +989,7 @@ public class ApiPrintController {
             HeaderVO.setHeaderStyle("font-size: 14pt");
             if (i == 0) {
                 String formatstr = "件号：%s       名称：%s  ";
-                content = String.format(formatstr, work.getWorkGoodsNo(),work.getGoodsName());
+                content = String.format(formatstr, work.getWorkGoodsNo(),work.getMaterialName());
                 HeaderVO.setHeaderContent(content);
             }
             if (i == 1) {
@@ -1146,7 +1146,7 @@ public class ApiPrintController {
             if (i == 0) {
                 String formatstr = "任务类型：%s     供应商：%s    名称：%s ";
                 String orderTypeText = sysDictService.queryDictTextByKey("order_type", busiIm.getOrderType());
-                content = String.format(formatstr,  orderTypeText, busiIm.getSuplyCode(), busiIm.getSuplyName());
+                content = String.format(formatstr,  orderTypeText, busiIm.getSupplierCode(), busiIm.getSupplierName());
                 HeaderVO.setHeaderContent(content);
             }
             if (i == 1) {
@@ -1159,7 +1159,7 @@ public class ApiPrintController {
                 String formatstr = "实际到达时间  %s    收货口： %s     超出储位： %s     备注：%s ";
                 String s = busiIm.getRemark() != null ? busiIm.getRemark() : "";
                 String s1 = busiIm.getPlatformCode() != null ? busiIm.getPlatformCode() : "";
-                String num = binService.getOverflowBinNumBySupplyNo(busiIm.getSuplyCode());
+                String num = binService.getOverflowBinNumBySupplyNo(busiIm.getSupplierCode());
                 String s2 = num != null ? num : "0";
                 if (Integer.parseInt(s2) > 0) {
                     s2 = "0";
@@ -1171,7 +1171,7 @@ public class ApiPrintController {
             }
             if (i == 3) {
                 String formatstr = "仓库： %s";
-                content = String.format(formatstr, busiIm.getWhNo()!=null?busiIm.getWhNo():"");
+                content = String.format(formatstr, busiIm.getWarehouseCode()!=null?busiIm.getWarehouseCode():"");
                 HeaderVO.setHeaderContent(content);
             }
             HeaderVO.setHeaderStyle("");
@@ -1256,10 +1256,10 @@ public class ApiPrintController {
                     TableContent.setTableContent(Integer.toString(i));
                 }
                 if(j==1){
-                    TableContent.setTableContent(busiImInfo.getGoodsNo());
+                    TableContent.setTableContent(busiImInfo.getMaterialCode());
                 }
                 if(j==2){
-                    TableContent.setTableContent(busiImInfo.getGoodsName());
+                    TableContent.setTableContent(busiImInfo.getMaterialName());
                 }
                 if(j==3){
                     TableContent.setTableContent(busiImInfo.getPlanNum().toString());
@@ -1284,7 +1284,7 @@ public class ApiPrintController {
                     TableContent.setTableContent(busiImInfo.getRemark());
                 }
                 if(j==9){
-                    TableContent.setTableContent(busiImInfo.getGoodsNo());
+                    TableContent.setTableContent(busiImInfo.getMaterialCode());
                 }
 
                 TableContent.setDataIndex("query0" + j);

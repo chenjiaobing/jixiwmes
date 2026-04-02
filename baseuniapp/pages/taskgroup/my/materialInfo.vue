@@ -15,10 +15,10 @@
 		</view>
 			<view class="materialInfo-box" v-for="(item,index) in materialList" :key="index" @tap="backFirst(item)">
 				<view class="material-detail">
-					物料件号：<text>{{item.goodsNo}}</text>
+					物料件号：<text>{{item.materialCode}}</text>
 				</view>
 				<view class="material-detail">
-					物料名称：<text>{{item.goodsName}}</text>
+					物料名称：<text>{{item.materialName}}</text>
 				</view>
 				<view v-if="isShow" class="material-detail">
 					托盘码：<text>{{item.stackNo}}</text>
@@ -225,8 +225,8 @@
 				
 				this.$http.get(url,{
 					params:{
-						goodsNo:this.goodsNum,
-						goodsName:this.goodsNa,
+						materialCode:this.goodsNum,
+						materialName:this.goodsNa,
 						storageType:this.storageType,
 						storageCode:this.storageCode,
 						pageSize:this.pageSize,
@@ -247,8 +247,8 @@
 			// checkByNum: debounce(function() {
 			// 	this.$http.get('/busi/busiStock/getViewPage',{
 			// 		params: {
-			// 			goodsNo:this.goodsNum,
-			// 			goodsName:this.goodsNa,
+			// 			materialCode:this.goodsNum,
+			// 			materialName:this.goodsNa,
 			// 			storageType:this.storageType,
 			// 			storageCode:this.storageCode,
 			// 			pageSize:this.pageSize,
@@ -271,12 +271,12 @@
 					let pages = getCurrentPages();
 					let prevPage = pages[pages.length - 2]; //上一个页面
 					console.log(prevPage.$vm.buildColTask,'执行了')
-					prevPage.$vm.buildColTask.goodsNo = item.goodsNo
-					prevPage.$vm.buildColTask.goodsNo = item.goodsNo
-					prevPage.$vm.buildColTask.goodsName = item.goodsName
+					prevPage.$vm.buildColTask.materialCode = item.materialCode
+					prevPage.$vm.buildColTask.materialCode = item.materialCode
+					prevPage.$vm.buildColTask.materialName = item.materialName
 					prevPage.$vm.buildColTask.imBatchNo = item.imBatchNo
-					prevPage.$vm.buildColTask.suplyCode = item.suplyCode
-					prevPage.$vm.buildColTask.suplyName = item.suplyName
+					prevPage.$vm.buildColTask.supplierCode = item.supplierCode
+					prevPage.$vm.buildColTask.supplierName = item.supplierName
 					prevPage.$vm.buildColTask.stockNum = item.stockNum
 					prevPage.$vm.buildColTask.useableNum = item.useableNum
 					prevPage.$vm.buildColTask.unit = item.unit

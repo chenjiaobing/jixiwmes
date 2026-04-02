@@ -420,7 +420,7 @@ public class BmsCostRuleHController {
 			 bmsCostRuleH.setCostValidEnd( DateUtils.getEndDate());
 			 bmsCostRuleH.setCostRuleNo(bmsCostRuleH.getCostNo());
 			 bmsCostRuleH.setCostRuleName(bmsCostRuleH.getCostName());
-			 bmsCostRuleH.setWhNo(bmsCostRuleH.getWhNo());
+			 bmsCostRuleH.setWarehouseCode(bmsCostRuleH.getWarehouseCode());
 			 bmsCostRuleHService.saveMain(bmsCostRuleH, bmsCostRuleHPage.getBmsCostRuleIList());
 		 }
 		 return Result.OK("添加成功！");
@@ -510,7 +510,7 @@ public class BmsCostRuleHController {
 			 bmsCostRuleH2.setCostValidEnd( DateUtils.getEndDate());
 			 bmsCostRuleH2.setCostRuleNo(bmsCostRuleH2.getCostNo());
 			 bmsCostRuleH2.setCostRuleName(bmsCostRuleH2.getCostName());
-			 bmsCostRuleH2.setWhNo(bmsCostRuleH2.getWhNo());
+			 bmsCostRuleH2.setWarehouseCode(bmsCostRuleH2.getWarehouseCode());
 			 bmsCostRuleHService.saveMain(bmsCostRuleH2, bmsCostRuleHPage.getBmsCostRuleIList());
 		 }
 		 return Result.OK("编辑成功!");

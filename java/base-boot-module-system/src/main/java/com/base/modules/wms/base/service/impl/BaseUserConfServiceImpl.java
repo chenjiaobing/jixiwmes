@@ -71,7 +71,7 @@ public class BaseUserConfServiceImpl extends ServiceImpl<BaseUserConfMapper, Bas
 
 		LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
 		List<String> supplyNos = new ArrayList<>();
-		String supplyNo = login.getSuplyCodes();
+		String supplyNo = login.getSupplierCodes();
 		if (!StringUtils.isBlank(supplyNo)){
 		supplyNos = Arrays.asList(supplyNo.split(","));
 		}
@@ -79,13 +79,13 @@ public class BaseUserConfServiceImpl extends ServiceImpl<BaseUserConfMapper, Bas
 	}
 
 	@Override
-	public List<String> getWhNoAuth() {
+	public List<String> getWarehouseCodeAuth() {
 		LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
- 		List<String> whNoList = new ArrayList<>();
-		String whNos = login.getWhNos();
-		if (!StringUtils.isBlank(whNos)) {
-			whNoList = Arrays.asList(whNos.split(","));
+ 		List<String> warehouseCodeList = new ArrayList<>();
+		String warehouseCodes = login.getWarehouseCodes();
+		if (!StringUtils.isBlank(warehouseCodes)) {
+			warehouseCodeList = Arrays.asList(warehouseCodes.split(","));
 		}
-		return whNoList;
+		return warehouseCodeList;
 	}
 }

@@ -83,7 +83,7 @@
 				modalShow:false,
 				modalID:"",
 				modalContent:"",
-				whNo:"",
+				warehouseCode:"",
 				uSelectIndex:0,
 				uSelectShow:false,
 				uSelectList:[],
@@ -141,7 +141,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			if(uni.getStorageSync("SX_DAYIN_JI")){
 				this.form.query16 = uni.getStorageSync("SX_DAYIN_JI")
 			}
@@ -279,7 +279,7 @@
 				let data = {
 					params: {
 						listType: 'SX_XIAJIA_XLH2',
-						query02: this.whNo,
+						query02: this.warehouseCode,
 						query04: str,
 					}
 				}
@@ -324,7 +324,7 @@
 							if(e == 'SX_KUWEI_SHUXING'){
 								let arr = []
 								res.data.result.map(item=>{
-									if(item.text == this.whNo){
+									if(item.text == this.warehouseCode){
 										arr.push({value: item.value, label: item.value })
 									}
 								})
@@ -391,7 +391,7 @@
 								return uni.showToast({title: "上次捆包叉板为" + this.Dqianchaban ,icon: 'none'})
 							}
 						}
-						this.getMTLS(this.form.query2,this.whNo,this.form.query4)
+						this.getMTLS(this.form.query2,this.warehouseCode,this.form.query4)
 					}
 					this.resetFocus('Focus' + (e + 1))
 				}
@@ -432,7 +432,7 @@
 					let	data = {
 						params:{
 							listType:"SXdaikunbaorenw",
-							query02:this.whNo,
+							query02:this.warehouseCode,
 							query03:this.form.query2,
 						}
 					}
@@ -461,7 +461,7 @@
 					let	data = {
 						params:{
 							listType:"SX_chaxun_kunbao",
-							query02:this.whNo,
+							query02:this.warehouseCode,
 							query03:this.form.query1,
 							query06:this.form.query2,
 							query05:value,
@@ -548,7 +548,7 @@
 						params:{
 							listType:"guihao_jipei_kunbao",
 							query02:"jipei",
-							query03:this.whNo,
+							query03:this.warehouseCode,
 						}
 					}
 				}else if(e == 2){
@@ -557,7 +557,7 @@
 						params:{
 							listType:"kunbao_jiaohuodan",
 							query02:this.form.query1,
-							query03:this.whNo,
+							query03:this.warehouseCode,
 						}
 					}
 				}else if(e == 3){
@@ -659,7 +659,7 @@
 							query06:that.form.query2, // 交货单
 							query07:that.form.query5.value, // 包材
 							query10:that.form.query16.value, // 打印机
-							query08:that.whNo, // 仓库
+							query08:that.warehouseCode, // 仓库
 							query09:newList.join(','), // 物料
 							query11:that.form.query3, // 物料
 						}

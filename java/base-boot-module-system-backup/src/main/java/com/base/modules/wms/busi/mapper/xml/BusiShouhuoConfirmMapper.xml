@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiShouhuoConfirmMapper">
+
+    <select id="getJjdTotalNum" resultType="java.util.Map">
+        SELECT
+        SUM(CASE WHEN a.STATUS = '已确认' THEN 1 ELSE 0 END) yqrNum,
+        SUM(CASE WHEN a.STATUS != '已确认' THEN 1 ELSE 0 END) wqrNum
+        FROM
+        busi_shouhuo_confirm a
+        WHERE
+        a.IS_DEL = 0
+        and oper_user = #{workNo}
+    </select>
+</mapper>

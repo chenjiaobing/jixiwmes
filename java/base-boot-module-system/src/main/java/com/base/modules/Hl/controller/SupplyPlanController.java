@@ -211,7 +211,7 @@ public class SupplyPlanController {
 
         BusiOmPage busiOm = new BusiOmPage();
         //仓库
-        busiOm.setWhNo(TASK_WH_NO);
+        busiOm.setWarehouseCode(TASK_warehouse_code);
         //优先级
         busiOm.setPriority(TASK_TY_0);
         try {
@@ -239,9 +239,9 @@ public class SupplyPlanController {
                     SupplyPlan plan = supplyPlans1.get(i);
                     BusiOmInfo busiOmInfo = new BusiOmInfo();
                     //物料编码
-                    busiOmInfo.setGoodsNo(plan.getProductcode());
+                    busiOmInfo.setMaterialCode(plan.getProductcode());
                     //collect
-                    busiOmInfo.setGoodsName(plan.getProductname());
+                    busiOmInfo.setMaterialName(plan.getProductname());
                     //计划数量
                     busiOmInfo.setPlanNum(new BigDecimal(plan.getQuantity()));
                     busiOmInfoList1.add(busiOmInfo);
@@ -256,9 +256,9 @@ public class SupplyPlanController {
                     VSortingLineOne plan = sortingLineOneList.get(i);
                     BusiOmInfo busiOmInfo = new BusiOmInfo();
                     //物料编码
-                    busiOmInfo.setGoodsNo(plan.getProductcode());
+                    busiOmInfo.setMaterialCode(plan.getProductcode());
                     //collect
-                    busiOmInfo.setGoodsName(plan.getProductname());
+                    busiOmInfo.setMaterialName(plan.getProductname());
                     //计划数量
                     busiOmInfo.setPlanNum(new BigDecimal(plan.getNeedqtytiao()));
                     busiOmInfoList1.add(busiOmInfo);
@@ -273,9 +273,9 @@ public class SupplyPlanController {
                     VSortingLineTwo plan = sortingLineTwoList.get(i);
                     BusiOmInfo busiOmInfo = new BusiOmInfo();
                     //物料编码
-                    busiOmInfo.setGoodsNo(plan.getProductcode());
+                    busiOmInfo.setMaterialCode(plan.getProductcode());
                     //collect
-                    busiOmInfo.setGoodsName(plan.getProductname());
+                    busiOmInfo.setMaterialName(plan.getProductname());
                     //计划数量
                     busiOmInfo.setPlanNum(new BigDecimal(plan.getNeedqtytiao()));
                     busiOmInfoList1.add(busiOmInfo);
@@ -305,7 +305,7 @@ public class SupplyPlanController {
 //                                taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskType, "faliao");
 //                                taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskStatus, "wwc");
 //                                taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
-//                                taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiOmInfo.getGoodsNo());
+//                                taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiOmInfo.getMaterialCode());
 //                                taskImLambdaQueryWrapper.eq(BusiTaskIm::getLinkLineItemNo, busiOmInfo.getLineItemNo());
 //                                List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
 //                                if (CollectionUtil.isNotEmpty(busiImList)) {
@@ -313,10 +313,10 @@ public class SupplyPlanController {
 //                                        //执行下架
 //                                        ApiEntity apiEntity = new ApiEntity();
 //                                        apiEntity.setQuery01(busiTaskIm.getLinkNo());
-//                                        apiEntity.setQuery02(busiTaskIm.getSuplyCode());
-//                                        apiEntity.setQuery03(busiTaskIm.getSuplyName());
-//                                        apiEntity.setQuery04(busiTaskIm.getGoodsNo());
-//                                        apiEntity.setQuery05(busiTaskIm.getGoodsName());
+//                                        apiEntity.setQuery02(busiTaskIm.getSupplierCode());
+//                                        apiEntity.setQuery03(busiTaskIm.getSupplierName());
+//                                        apiEntity.setQuery04(busiTaskIm.getMaterialCode());
+//                                        apiEntity.setQuery05(busiTaskIm.getMaterialName());
 //                                        apiEntity.setQuery06(busiTaskIm.getSourceStorage());
 //                                        apiEntity.setQuery07(String.valueOf(busiTaskIm.getTaskNum()));
 //                                        apiEntity.setQuery08(busiTaskIm.getTaskUnit());
@@ -325,7 +325,7 @@ public class SupplyPlanController {
 //                                        apiEntity.setListType(TASK_TYPE_XIAJIA);
 //                                        apiEntity.setQuery11(busiTaskIm.getStackNo());
 //                                        Result<?> xiajiaResult = entityConverterUtil.xiajia2(apiEntity);
-//                                        log.info("类型："+manualautosupply+":"+omPage1.getOmNo() + ":" + busiOmInfo.getGoodsNo() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
+//                                        log.info("类型："+manualautosupply+":"+omPage1.getOmNo() + ":" + busiOmInfo.getMaterialCode() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
 //                                    }
 //                                }
 //                            }
@@ -338,7 +338,7 @@ public class SupplyPlanController {
 //                        for (int i = 0; i < omInfos.size(); i++) {
 //                            BusiOmInfo info = omInfos.get(i);
 //                            int num = info.getPlanNum().intValue() - info.getGenNum().intValue();
-//                            stringIntegerMap.put(info.getGoodsNo(), num);
+//                            stringIntegerMap.put(info.getMaterialCode(), num);
 //                        }
 //                        //判断是否要生成调拨单并
 //                        if (!stringIntegerMap.isEmpty()) {
@@ -346,13 +346,13 @@ public class SupplyPlanController {
 //                            //需要移库补货的物料
 //                            List<BusiOmInfo> omInfoList = new ArrayList<>();
 //                            for (BusiOmInfo omInfo : omInfos) {
-//                                Integer planNum = stringIntegerMap.get(omInfo.getGoodsNo());
+//                                Integer planNum = stringIntegerMap.get(omInfo.getMaterialCode());
 //                                if (planNum > 0) {
 //                                    BusiOmInfo info = new BusiOmInfo();
-//                                    info.setGoodsNo(omInfo.getGoodsNo());
-//                                    info.setGoodsName(omInfo.getGoodsName());
-//                                    info.setSuplyCode(omInfo.getSuplyCode());
-//                                    info.setSuplyName(omInfo.getSuplyName());
+//                                    info.setMaterialCode(omInfo.getMaterialCode());
+//                                    info.setMaterialName(omInfo.getMaterialName());
+//                                    info.setSupplierCode(omInfo.getSupplierCode());
+//                                    info.setSupplierName(omInfo.getSupplierName());
 //                                    info.setPlanNum(new BigDecimal(planNum));
 //
 //                                    omInfoList.add(info);
@@ -364,7 +364,7 @@ public class SupplyPlanController {
 //                                String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_OM, TASK_OM_DBCK2B);
 //                                om.setOmNo(code);
 //                                om.setOmType(TASK_OM_DBCK2B);
-//                                om.setWhNo(TASK_WH_NO);
+//                                om.setWarehouseCode(TASK_warehouse_code);
 //                                //关联调拨出库单
 //                                om.setLinkNo(omPage1.getOmNo());
 //                                om.setEndTime(new Date());
@@ -407,14 +407,14 @@ public class SupplyPlanController {
                 SupplyPlan plan = supplyPlans.get(i);
                 BusiOmInfo busiOmInfo = new BusiOmInfo();
                 //物料编码
-                busiOmInfo.setGoodsNo(plan.getProductcode());
+                busiOmInfo.setMaterialCode(plan.getProductcode());
                 //物料名称
-                busiOmInfo.setGoodsName(plan.getProductname());
+                busiOmInfo.setMaterialName(plan.getProductname());
                 //计划数量
                 busiOmInfo.setPlanNum(new BigDecimal(plan.getQuantity()));
                 busiOmInfoList.add(busiOmInfo);
 
-                listtemp1 = busiStockService.getMergeStock1(busiOm.getWhNo(), busiOmInfo.getGoodsNo(), null, "K", "400,300", null, "O00000000001487", null);
+                listtemp1 = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), busiOmInfo.getMaterialCode(), null, "K", "400,300", null, "O00000000001487", null);
                 System.out.println("小品规 L：" + JSON.toJSONString(listtemp1));
                 if (CollectionUtil.isNotEmpty(listtemp1)) {
                     //倍速链库存
@@ -484,7 +484,7 @@ public class SupplyPlanController {
                                     taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskType, "faliao");
                                     taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskStatus, "wwc");
                                     taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
-                                    taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiOmInfo.getGoodsNo());
+                                    taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiOmInfo.getMaterialCode());
                                     taskImLambdaQueryWrapper.eq(BusiTaskIm::getLinkLineItemNo, busiOmInfo.getLineItemNo());
                                     List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
                                     if (CollectionUtil.isNotEmpty(busiImList)) {
@@ -492,10 +492,10 @@ public class SupplyPlanController {
                                             //执行下架
                                             ApiEntity apiEntity = new ApiEntity();
                                             apiEntity.setQuery01(busiTaskIm.getLinkNo());
-                                            apiEntity.setQuery02(busiTaskIm.getSuplyCode());
-                                            apiEntity.setQuery03(busiTaskIm.getSuplyName());
-                                            apiEntity.setQuery04(busiTaskIm.getGoodsNo());
-                                            apiEntity.setQuery05(busiTaskIm.getGoodsName());
+                                            apiEntity.setQuery02(busiTaskIm.getSupplierCode());
+                                            apiEntity.setQuery03(busiTaskIm.getSupplierName());
+                                            apiEntity.setQuery04(busiTaskIm.getMaterialCode());
+                                            apiEntity.setQuery05(busiTaskIm.getMaterialName());
                                             apiEntity.setQuery06(busiTaskIm.getSourceStorage());
                                             apiEntity.setQuery07(String.valueOf(busiTaskIm.getTaskNum()));
                                             apiEntity.setQuery08(busiTaskIm.getTaskUnit());
@@ -504,7 +504,7 @@ public class SupplyPlanController {
                                             apiEntity.setListType(TASK_TYPE_XIAJIA);
                                             apiEntity.setQuery11(busiTaskIm.getStackNo());
                                             Result<?> xiajiaResult = entityConverterUtil.xiajia2(apiEntity);
-                                            log.info(omPage.getOmNo() + ":" + busiOmInfo.getGoodsNo() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
+                                            log.info(omPage.getOmNo() + ":" + busiOmInfo.getMaterialCode() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
                                         }
                                     }
                                 }
@@ -543,7 +543,7 @@ public class SupplyPlanController {
                                         taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskType, "faliao");
                                         taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskStatus, "wwc");
                                         taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
-                                        taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiOmInfo.getGoodsNo());
+                                        taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiOmInfo.getMaterialCode());
                                         taskImLambdaQueryWrapper.eq(BusiTaskIm::getLinkLineItemNo, busiOmInfo.getLineItemNo());
                                         List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
                                         if (CollectionUtil.isNotEmpty(busiImList)) {
@@ -551,10 +551,10 @@ public class SupplyPlanController {
                                                 //执行下架
                                                 ApiEntity apiEntity = new ApiEntity();
                                                 apiEntity.setQuery01(busiTaskIm.getLinkNo());
-                                                apiEntity.setQuery02(busiTaskIm.getSuplyCode());
-                                                apiEntity.setQuery03(busiTaskIm.getSuplyName());
-                                                apiEntity.setQuery04(busiTaskIm.getGoodsNo());
-                                                apiEntity.setQuery05(busiTaskIm.getGoodsName());
+                                                apiEntity.setQuery02(busiTaskIm.getSupplierCode());
+                                                apiEntity.setQuery03(busiTaskIm.getSupplierName());
+                                                apiEntity.setQuery04(busiTaskIm.getMaterialCode());
+                                                apiEntity.setQuery05(busiTaskIm.getMaterialName());
                                                 apiEntity.setQuery06(busiTaskIm.getSourceStorage());
                                                 apiEntity.setQuery07(String.valueOf(busiTaskIm.getTaskNum()));
                                                 apiEntity.setQuery08(busiTaskIm.getTaskUnit());
@@ -563,7 +563,7 @@ public class SupplyPlanController {
                                                 apiEntity.setListType(TASK_TYPE_XIAJIA);
                                                 apiEntity.setQuery11(busiTaskIm.getStackNo());
                                                 Result<?> xiajiaResult = entityConverterUtil.xiajia2(apiEntity);
-                                                log.info(omPage.getOmNo() + ":" + busiOmInfo.getGoodsNo() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
+                                                log.info(omPage.getOmNo() + ":" + busiOmInfo.getMaterialCode() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
                                             }
                                         }
                                     }

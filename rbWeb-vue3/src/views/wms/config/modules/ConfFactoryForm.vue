@@ -9,9 +9,9 @@
               :label="$t('工厂编号')"
               :labelCol="labelCol"
               :wrapperCol="wrapperCol"
-              prop="factoryNo"
+              prop="factory"
             >
-              <a-input v-model="model.factoryNo " :placeholder="$t('请输入工厂编号')"></a-input>
+              <a-input v-model="model.factory " :placeholder="$t('请输入工厂编号')"></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
@@ -91,11 +91,11 @@ export default {
       },
       confirmLoading: false,
       validatorRules: {
-        factoryNo: [
+        factory: [
           { required: true, message: '请输入工厂编号!' },
           {
             validator: (rule, value, callback) =>
-              validateDuplicateValue('conf_factory', 'factory_no', value, this.model.id, callback)
+              validateDuplicateValue('conf_factory', 'factory', value, this.model.id, callback)
           }
         ]
       },

@@ -43,7 +43,7 @@
 	export default {
 		data() {
 			return {
-				whNo:"",
+				warehouseCode:"",
 				form:{},
 				params: {
 					pageNo: 1,
@@ -85,7 +85,7 @@
 			this.postData()
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods: {
 			postData(){
@@ -93,7 +93,7 @@
 				let data = {
 					params:{
 						listType:'SXyizhuangguishuju',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1,
 						query04:this.form.query3,
 						query05:this.form.query2,

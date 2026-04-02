@@ -475,7 +475,7 @@
 						},
 						{
 							title: '物料名称',
-							leab: this.taskIm.goodsName
+							leab: this.taskIm.materialName
 						},
 						{
 							title: '当前存放地址',

@@ -1,0 +1,330 @@
+package com.base.modules.lwwms.pdaapi.services;
+
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.base.common.constant.CommonConstantLW;
+import com.base.modules.lwwms.pdaapi.entity.ApiEntity;
+import com.base.modules.wms.base.entity.BaseBin;
+import com.base.modules.wms.base.service.IBaseBinService;
+import com.base.modules.wms.busi.entity.*;
+import com.base.modules.wms.busi.service.*;
+import com.base.modules.wms.util.ConfStorType;
+import com.base.modules.wms.util.WmsRedisUtil;
+import com.base.modules.wms.util.WmsStockUtil;
+import lombok.extern.slf4j.Slf4j;
+import org.jeecg.common.exception.JeecgBootException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
+ * 取消装车服务类
+ * 
+ * 功能描述：处理取消装车业务逻辑
+ * - 查询已装车任务
+ * - 找回序列号（支持历史表）
+ * - 移动序列号到退回区
+ * - 回退已装车任务
+ * - 扣减库存并生成新库存
+ * 
+ * @author base-boot
+ * @date 2026-03-29
+ */
+@Slf4j
+@Service
+public class ZhuangcheCancelService {
+
+    @Autowired
+    private IBaseBinService baseBinService;
+
+    @Autowired
+    private IBusiTaskImService busiTaskImService;
+
+    @Autowired
+    private IBusiTaskImHisService busiTaskImHisService;
+
+    @Autowired
+    private IBusiScanLogWvService busiScanLogWvService;
+
+    @Autowired
+    private IBusiScanLogWvHisService busiScanLogWvHisService;
+
+    @Autowired
+    private IBusiStockWvService busiStockWvService;
+
+    @Autowired
+    private IBusiStockService busiStockService;
+
+    @Autowired
+    private WmsRedisUtil wmsRedisUtil;
+
+    // 常量定义
+    private static final String TASK_STATUS_WWC_EN = "wwc";
+    private static final String STOCK_STATUS_ZY = "ZY";
+    private static final String STOR_TYPE_800 = "800";
+    private static final String STOR_TYPE_900 = "900";
+    private static final String WAREHOUSE_PMZ = "PMZ";
+
+    /**
+     * 取消装车方法
+     * 
+     * @param apiEntity API 请求参数
+     * @return 处理结果
+     */
+    public String quxiaozhuangche(ApiEntity apiEntity) {
+        String query02 = apiEntity.getQuery02(); // 仓库
+        String query03 = apiEntity.getQuery03(); // 柜号
+        String query04 = apiEntity.getQuery04(); // 叉板号
+        
+        log.info("开始取消装车：warehouse={}, containerNo={}, palletNo={}", 
+            query02, query03, query04);
+
+        try {
+            // 1. 查询已装车任务
+            List<BusiTaskIm> tasks = queryYiZhuangcheTasks(query02, query04);
+
+            // 2. 找回序列号（支持历史表）
+            List<BusiScanLogWv> scanLogs = recoverSerialNumbers(query02, tasks);
+
+            // 3. 移动序列号到退回区
+            moveSerialNumbersToTuihui(scanLogs, query02);
+
+            // 4. 获取目标库位（800 类型）
+            BaseBin targetBin = getTargetBin800(query02);
+            ConfStorType storType = getStorType(targetBin);
+
+            // 5. 回退已装车任务并生成新任务
+            rollbackTasks(tasks, targetBin, query02);
+
+            // 6. 扣减库存并生成新库存
+            deductAndGenerateStock(tasks, targetBin, storType);
+
+            log.info("取消装车完成：warehouse={}, palletNo={}", query02, query04);
+            return "";
+        } catch (JeecgBootException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("取消装车失败", e);
+            throw new JeecgBootException("T001(170):取消装车失败：" + e.getMessage());
+        }
+    }
+
+    // ==================== 核心业务方法 ====================
+
+    /**
+     * 查询已装车任务
+     */
+    private List<BusiTaskIm> queryYiZhuangcheTasks(String warehouseNo, String palletNo) {
+        LambdaQueryWrapper<BusiTaskIm> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(BusiTaskIm::getImBatchNo, palletNo);
+        wrapper.eq(BusiTaskIm::getWarehouseCode, warehouseNo);
+        wrapper.eq(BusiTaskIm::getTaskStatus, TASK_STATUS_WWC_EN);
+        wrapper.eq(BusiTaskIm::getSourceType, STOR_TYPE_900);
+        wrapper.eq(BusiTaskIm::getAttr2, CommonConstantLW.SX_YI_ZHUANG_CHE_QU);
+
+        List<BusiTaskIm> tasks = busiTaskImService.list(wrapper);
+
+        if (CollUtil.isEmpty(tasks)) {
+            throw new JeecgBootException("T001(166):任务查询失败");
+        }
+
+        return tasks;
+    }
+
+    /**
+     * 找回序列号（支持历史表）
+     */
+    private List<BusiScanLogWv> recoverSerialNumbers(String warehouseNo, List<BusiTaskIm> tasks) {
+        // 1. 收集所有箱号
+        String stackNos = tasks.stream()
+            .map(BusiTaskIm::getStackNo)
+            .collect(Collectors.joining(","));
+
+        // 2. 查询当前序列号
+        LambdaQueryWrapper<BusiScanLogWv> currentWrapper = new LambdaQueryWrapper<>();
+        currentWrapper.eq(BusiScanLogWv::getAttr3, warehouseNo);
+        currentWrapper.in(BusiScanLogWv::getLinkNo, Arrays.asList(stackNos.split(",")));
+        currentWrapper.eq(BusiScanLogWv::getMarkType, CommonConstantLW.SX_YI_ZHUANG_CHE_QU);
+
+        List<BusiScanLogWv> currentList = busiScanLogWvService.list(currentWrapper);
+
+        // 3. 如果当前没有，查询历史表
+        List<BusiScanLogWv> recoveredList = new ArrayList<>();
+        
+        if (CollUtil.isEmpty(currentList)) {
+            LambdaQueryWrapper<BusiScanLogWvHis> hisWrapper = new LambdaQueryWrapper<>();
+            hisWrapper.eq(BusiScanLogWvHis::getAttr3, warehouseNo);
+            hisWrapper.in(BusiScanLogWvHis::getLinkNo, Arrays.asList(stackNos.split(",")));
+            
+            List<BusiScanLogWvHis> hisList = busiScanLogWvHisService.list(hisWrapper);
+            
+            if (CollUtil.isNotEmpty(hisList)) {
+                // 从历史表恢复到当前表
+                for (BusiScanLogWvHis hisRecord : hisList) {
+                    BusiScanLogWv currentRecord = new BusiScanLogWv();
+                    oConvertUtils.copyProperties(hisRecord, currentRecord);
+                    recoveredList.add(currentRecord);
+                }
+                log.info("从历史表恢复序列号：count={}", recoveredList.size());
+            }
+        } else {
+            recoveredList.addAll(currentList);
+        }
+
+        if (CollUtil.isEmpty(recoveredList)) {
+            throw new JeecgBootException("T001(167):序列号找回失败");
+        }
+
+        return recoveredList;
+    }
+
+    /**
+     * 移动序列号到退回区
+     */
+    private void moveSerialNumbersToTuihui(List<BusiScanLogWv> scanLogs, String warehouseNo) {
+        // 确定退回类型
+        String targetType = WAREHOUSE_PMZ.equals(warehouseNo) 
+            ? CommonConstantLW.SX_QU_XIAO_ZHUANG_CHE 
+            : CommonConstantLW.SX_XIA_JIA_TUI_HUI;
+
+        // TODO: 调用序列号移动服务
+        log.debug("移动序列号到退回区：count={}, targetType={}", scanLogs.size(), targetType);
+    }
+
+    /**
+     * 获取目标库位（800 类型）
+     */
+    private BaseBin getTargetBin800(String warehouseNo) {
+        LambdaQueryWrapper<BaseBin> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(BaseBin::getWarehouseCode, warehouseNo);
+        wrapper.eq(BaseBin::getGoodsStorTypeNo, STOR_TYPE_800);
+        
+        BaseBin bin = baseBinService.getOne(wrapper, false);
+        if (bin == null) {
+            throw new JeecgBootException("T001(168):800 类型仓位不存在");
+        }
+        
+        return bin;
+    }
+
+    /**
+     * 获取储型信息
+     */
+    private ConfStorType getStorType(BaseBin bin) {
+        return wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
+    }
+
+    /**
+     * 回退已装车任务并生成新任务
+     */
+    private void rollbackTasks(List<BusiTaskIm> tasks, BaseBin targetBin, String warehouseNo) {
+        // 确定新任务的 attr2 值
+        String newAttr2 = WAREHOUSE_PMZ.equals(warehouseNo) 
+            ? CommonConstantLW.SX_QU_XIAO_ZHUANG_CHE 
+            : CommonConstantLW.SX_XIA_JIA_TUI_HUI;
+
+        for (BusiTaskIm task : tasks) {
+            // 1. 调用拣配服务回退
+            callJipeiForRollback(task, targetBin);
+
+            // 2. 生成新任务
+            generateNewTask(task, targetBin, newAttr2);
+        }
+    }
+
+    /**
+     * 调用拣配服务回退
+     */
+    private void callJipeiForRollback(BusiTaskIm task, BaseBin targetBin) {
+        ApiEntity jipeiParam = new ApiEntity();
+        jipeiParam.setQuery03(targetBin.getBinNo()); // 目标仓位
+        jipeiParam.setQuery27(task.getStackNo()); // 箱号
+        jipeiParam.setQuery28(null); // 车牌号清空
+        jipeiParam.setQuery26(CommonConstantLW.SX_YI_ZHUANG_CHE_QU); // 类型
+        jipeiParam.setQuery30(CommonConstantLW.TASK_JIANYAN_QR); // 质检确认
+
+        // TODO: 调用 JipeiCoreService 或 MatsushitaJipeiService
+        log.debug("调用拣配服务回退：boxNo={}, targetBin={}", task.getStackNo(), targetBin.getBinNo());
+    }
+
+    /**
+     * 生成新任务
+     */
+    private void generateNewTask(BusiTaskIm sourceTask, BaseBin targetBin, String newAttr2) {
+        BusiTaskIm newTask = new BusiTaskIm();
+        
+        // 复制属性
+        oConvertUtils.copyProperties(sourceTask, newTask);
+        
+        // 设置新属性
+        newTask.setSourceStackNo(sourceTask.getStackNo());
+        newTask.setCompleteNum(BigDecimal.ZERO);
+        newTask.setAttr2(newAttr2);
+        newTask.setTarType(targetBin.getGoodsStorTypeNo());
+        newTask.setTarStorage(targetBin.getBinNo());
+        newTask.setSourceType(targetBin.getGoodsStorTypeNo());
+        newTask.setSourceStorage(targetBin.getBinNo());
+        newTask.setId("");
+        newTask.setCreateTime(null);
+        newTask.setCreateBy("");
+        
+        busiTaskImService.save(newTask);
+        log.debug("生成新任务：taskNo={}, attr2={}", newTask.getId(), newAttr2);
+    }
+
+    /**
+     * 扣减库存并生成新库存
+     */
+    private void deductAndGenerateStock(List<BusiTaskIm> tasks, BaseBin targetBin, ConfStorType storType) {
+        int i = 0;
+        
+        for (BusiTaskIm task : tasks) {
+            // 1. 查询源库存（900 类型占用库存）
+            LambdaQueryWrapper<BusiStockWv> stockWrapper = new LambdaQueryWrapper<>();
+            stockWrapper.eq(BusiStockWv::getStackNo, task.getStackNo());
+            stockWrapper.eq(BusiStockWv::getMaterialCode, task.getMaterialCode());
+            stockWrapper.eq(BusiStockWv::getStorTypeNo, STOR_TYPE_900);
+            stockWrapper.gt(BusiStockWv::getStockNum, 0);
+            stockWrapper.eq(BusiStockWv::getStorageType, STOCK_STATUS_ZY);
+
+            List<BusiStockWv> stockList = busiStockWvService.list(stockWrapper);
+            
+            log.info("取消装车：库存条数：{}-第{}次循环", stockList.size(), i++);
+
+            // 2. 扣减并生成新库存
+            if (CollUtil.isNotEmpty(stockList)) {
+                for (BusiStockWv stock : stockList) {
+                    // 扣减占用库存
+                    busiStockService.saveFkc(stock, stock.getStockNum(), task.getLinkNo());
+                    
+                    // 生成新库存（800 类型）
+                    generateNewStock(stock, targetBin, storType);
+                }
+            }
+        }
+    }
+
+    /**
+     * 生成新库存
+     */
+    private void generateNewStock(BusiStockWv sourceStock, BaseBin targetBin, ConfStorType storType) {
+        BusiStock newStock = new BusiStock();
+        
+        // 复制属性
+        oConvertUtils.copyProperties(sourceStock, newStock);
+        
+        // 设置新属性
+        newStock.setStorageCode(targetBin.getBinNo());
+        newStock.setStorTypeNo(targetBin.getGoodsStorTypeNo());
+        newStock.setStorTypeName(storType.getStorTypeName());
+        newStock.setUniqueNo(WmsStockUtil.getUniqueNo(newStock));
+        
+        busiStockService.save(newStock);
+        log.debug("生成新库存：goodsNo={}, binNo={}, qty={}", 
+            sourceStock.getMaterialCode(), targetBin.getBinNo(), sourceStock.getStockNum());
+    }
+}

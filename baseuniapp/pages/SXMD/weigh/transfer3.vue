@@ -67,7 +67,7 @@
 				radioGroupObj:{},
 				radioGroupValue:'实物转移',
 				radioGrouplist:[{query01:'实物转移',query02:'SWZY'},{query01:'库位属性转移',query02:'KWSXZY'},],
-				whNo:"",
+				warehouseCode:"",
 				form:{
 					query1:"",
 					query2:"",
@@ -94,7 +94,7 @@
 			}
 		},
 		onShow(){
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			if(uni.getStorageSync("SX_DAYIN_JI")){
 				this.value2 = uni.getStorageSync("SX_DAYIN_JI")
 			}
@@ -150,7 +150,7 @@
 				let data = {
 					params: {
 						listType: 'CHAXUN_CANGWEI_XLH',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03: str,
 					}
 				}
@@ -168,7 +168,7 @@
 				let data = {
 					params: {
 						listType: 'CHAXUN_HUOWU_CHABAN',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03: str,
 					}
 				}
@@ -210,7 +210,7 @@
 				})
 				let data = {
 					listType:"SXkucunzhuanyi",// 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					query04:this.form.query1,// 源仓位
 					query03:arr.join(','), // 序列号
 					query05:arr3.join(','),// 源叉板
@@ -253,7 +253,7 @@
 					let data = {
 						params:{
 							listType:'hangxiangmukucun',
-							query02:this.whNo,// 仓库
+							query02:this.warehouseCode,// 仓库
 							query03:this.form.query1,// 仓位
 						}
 					}
@@ -310,7 +310,7 @@
 				let data = {
 					params:{
 						listType:'xuliehaozhuancang',
-						query02:this.whNo,// 物料编码
+						query02:this.warehouseCode,// 物料编码
 						query03:obj.query01,// 物料编码
 						query04:obj.query02,// 物料编码
 						query05:arr.join(','),
@@ -397,7 +397,7 @@
 				if(!this.value2.value) return uni.showToast({title: "请选择打印机" ,icon: 'none'})
 				let data = {
 					listType:"SXPBDYchabanbiaoq", // 操作类型
-					query02:this.whNo,
+					query02:this.warehouseCode,
 					query03:"",
 					query05:this.value2.value,
 					query06:"lihuo",

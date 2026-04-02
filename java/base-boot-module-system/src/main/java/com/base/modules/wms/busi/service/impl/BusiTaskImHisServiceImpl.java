@@ -336,48 +336,48 @@ public class BusiTaskImHisServiceImpl extends ServiceImpl<BusiTaskImHisMapper, B
         if (records == null || records.size() == 0){
             return null;
         }
-//        List<String> goodsNos = records.stream().map(ShujuReportVo::getQuery04).collect(Collectors.toList());
+//        List<String> materialCodes = records.stream().map(ShujuReportVo::getQuery04).collect(Collectors.toList());
 //        List<String> omTypes = records.stream().map(ShujuReportVo::getQuery15).collect(Collectors.toList());
-//        List<String> suplyCodes = records.stream().map(ShujuReportVo::getQuery03).collect(Collectors.toList());
+//        List<String> supplierCodes = records.stream().map(ShujuReportVo::getQuery03).collect(Collectors.toList());
 //        List<String> jhsj = records.stream().map(ShujuReportVo::getQuery22).collect(Collectors.toList());
 //
 //        LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-//        qwGoods.in(BaseGoods::getGoodsNo,goodsNos);
+//        qwGoods.in(BaseGoods::getMaterialCode,materialCodes);
 //        List<BaseGoods> goodsList = goodsService.list(qwGoods);
-//        Map<String, List<BaseGoods>> goodsMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getGoodsNo, Collectors.toList()));
+//        Map<String, List<BaseGoods>> goodsMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getMaterialCode, Collectors.toList()));
 //
 //        QueryWrapper<BusiTaskIm> qwTask = new QueryWrapper<>();
-//        qwTask.select("sum(complete_num) complete_num,sum(task_num) task_num,goods_no,link_type,suply_code,CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20) appro_user,task_type,task_status");
-//        qwTask.in("goods_no",goodsNos);
+//        qwTask.select("sum(complete_num) complete_num,sum(task_num) task_num,material_code,link_type,suply_code,CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20) appro_user,task_type,task_status");
+//        qwTask.in("material_code",materialCodes);
 //        qwTask.in("link_type",omTypes);
-//        qwTask.in("suply_code",suplyCodes);
+//        qwTask.in("suply_code",supplierCodes);
 //        qwTask.in("CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20)",jhsj);
-//        qwTask.groupBy("goods_no,link_type,suply_code,CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20),task_type,task_status");
+//        qwTask.groupBy("material_code,link_type,suply_code,CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20),task_type,task_status");
 //        List<BusiTaskIm> taskIms = taskImService.list(qwTask);
 //        Map<String, List<BusiTaskIm>> taskMap = new HashMap<>();
 //        if (!CollectionUtils.isEmpty(taskIms)) {
 //            taskMap = taskIms.stream().collect(Collectors.groupingBy(item -> {
-//                return item.getGoodsNo() + item.getLinkType() +
-//                        item.getSuplyCode() + item.getApproUser() +
+//                return item.getMaterialCode() + item.getLinkType() +
+//                        item.getSupplierCode() + item.getApproUser() +
 //                        item.getTaskType() + item.getTaskStatus();
 //            }));
 //        }
 //        QueryWrapper<BusiTaskIm> qwTask1 = new QueryWrapper<>();
-//        qwTask1.select("sum(complete_num) complete_num,sum(task_num) task_num,goods_no,link_type,suply_code,CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20) appro_user,task_status");
-//        qwTask1.in("goods_no",goodsNos);
+//        qwTask1.select("sum(complete_num) complete_num,sum(task_num) task_num,material_code,link_type,suply_code,CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20) appro_user,task_status");
+//        qwTask1.in("material_code",materialCodes);
 //        qwTask1.in("link_type",omTypes);
 //        qwTask1.eq("is_yueku","1");
 //        qwTask1.in("task_type",TASK_TYPE_PEISONG,TASK_TYPE_SHANGJIA);
 //        qwTask1.in("tar_type","600","700","900","1000");
-//        qwTask1.in("suply_code",suplyCodes);
+//        qwTask1.in("suply_code",supplierCodes);
 //        qwTask1.in("CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20)",jhsj);
-//        qwTask1.groupBy("goods_no,link_type,suply_code,CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20),task_status");
+//        qwTask1.groupBy("material_code,link_type,suply_code,CONVERT(VARCHAR(20),isnull(appro_time,work_class_date),20),task_status");
 //        List<BusiTaskIm> taskIms1 = taskImService.list(qwTask1);
 //        Map<String, List<BusiTaskIm>> taskMap1 = new HashMap<>();
 //        if (!CollectionUtils.isEmpty(taskIms1)) {
 //            taskMap1 = taskIms1.stream().collect(Collectors.groupingBy(item -> {
-//                return item.getGoodsNo() + item.getLinkType() +
-//                        item.getSuplyCode() + item.getApproUser() + item.getTaskStatus();
+//                return item.getMaterialCode() + item.getLinkType() +
+//                        item.getSupplierCode() + item.getApproUser() + item.getTaskStatus();
 //            }));
 //        }
 //
@@ -527,8 +527,8 @@ public class BusiTaskImHisServiceImpl extends ServiceImpl<BusiTaskImHisMapper, B
     }
 
     @Override
-    public List<BusiTaskImHis> getTaskImHisByDPP(String whNo,String storTypeNo) {
-        return taskImHisMapper.getTaskImHisByDPP(whNo,storTypeNo);
+    public List<BusiTaskImHis> getTaskImHisByDPP(String warehouseCode,String storTypeNo) {
+        return taskImHisMapper.getTaskImHisByDPP(warehouseCode,storTypeNo);
     }
 
     @Override
@@ -735,7 +735,7 @@ public class BusiTaskImHisServiceImpl extends ServiceImpl<BusiTaskImHisMapper, B
     public Map<String,String> getPrintMap(BusiTaskImHis taskImHis,String isPrint) {
         Map<String,String> map = new HashMap<>();
         if (taskImHis != null) {
-            BaseGoodsTransportStor trans = goodsUtil.getGoodsTrans(taskImHis.getWhNo(), taskImHis.getGoodsNo(), taskImHis.getSuplyCode(), taskImHis.getTarType());
+            BaseGoodsTransportStor trans = goodsUtil.getGoodsTrans(taskImHis.getWarehouseCode(), taskImHis.getMaterialCode(), taskImHis.getSupplierCode(), taskImHis.getTarType());
             if (trans != null) {
                 if (StringUtils.isBlank(isPrint)) {
                     isPrint = StringUtils.isNotBlank(trans.getBarCode()) ? trans.getBarCode() : "0";
@@ -746,7 +746,7 @@ public class BusiTaskImHisServiceImpl extends ServiceImpl<BusiTaskImHisMapper, B
                 if (BUSI_DEFAULT_STATUS_1.equals(isPrint) && CommonConstant.BASE_YBZ.equals(trans.getTransportName1())){
                     BigDecimal boxNum = new BigDecimal(taskImHis.getBoxNum() != null ? taskImHis.getBoxNum() : 0);
                     if (boxNum.compareTo(BigDecimal.ZERO) == 0){
-                        BaseGoodsSupply goodsSup = goodsUtil.getGoodsSup(taskImHis.getWhNo(), taskImHis.getGoodsNo(), taskImHis.getSuplyCode());
+                        BaseGoodsSupply goodsSup = goodsUtil.getGoodsSup(taskImHis.getWarehouseCode(), taskImHis.getMaterialCode(), taskImHis.getSupplierCode());
                         if (goodsSup != null){
                             boxNum = new BigDecimal(StringUtils.isNotBlank(goodsSup.getEachDBoxNum()) ? goodsSup.getEachDBoxNum() : "0");
                         }
@@ -768,7 +768,7 @@ public class BusiTaskImHisServiceImpl extends ServiceImpl<BusiTaskImHisMapper, B
                             busiImBox.setStackNum(boxNum);
                             busiImBox.setBoxNum(boxNum);
                         }
-                        busiImBox.setWhNo(taskImHis.getWhNo());
+                        busiImBox.setWarehouseCode(taskImHis.getWarehouseCode());
                         busiImBox.setStackNo(code);
                         busiImBox.setBoxNo(code);
                         busiImBox.setLinkNo(taskImHis.getLinkNo());
@@ -777,10 +777,10 @@ public class BusiTaskImHisServiceImpl extends ServiceImpl<BusiTaskImHisMapper, B
                         busiImBox.setLineLinkItemNo(taskImHis.getLineItemNo());
                         busiImBox.setInfoId(taskImHis.getId());
                         busiImBox.setType(taskImHis.getTaskType());
-                        busiImBox.setSuplyCode(taskImHis.getSuplyCode());
-                        busiImBox.setSuplyName(taskImHis.getSuplyName());
-                        busiImBox.setGoodsNo(taskImHis.getGoodsNo());
-                        busiImBox.setGoodsName(taskImHis.getGoodsName());
+                        busiImBox.setSupplierCode(taskImHis.getSupplierCode());
+                        busiImBox.setSupplierName(taskImHis.getSupplierName());
+                        busiImBox.setMaterialCode(taskImHis.getMaterialCode());
+                        busiImBox.setMaterialName(taskImHis.getMaterialName());
                         busiImBox.setUnit(taskImHis.getTaskUnit());
                         busiImBox.setProcharg(taskImHis.getProduceBatchNo());
                         busiImBox.setCharg(taskImHis.getImBatchNo());
@@ -804,15 +804,15 @@ public class BusiTaskImHisServiceImpl extends ServiceImpl<BusiTaskImHisMapper, B
                     map.put("dataType",CommonConstant.PREFIX_PRINT+taskImHis.getTaskType());
                     map.put("dataId",dataiId);
                     map.put("isPrint",isPrint);
-                    map.put("goodsNo",taskImHis.getGoodsNo());
-                    map.put("goodsName",taskImHis.getGoodsName());
+                    map.put("materialCode",taskImHis.getMaterialCode());
+                    map.put("materialName",taskImHis.getMaterialName());
                     map.put("containerType",trans.getTransportName1());
                 }else{
                     map.put("dataType",CommonConstant.PREFIX_PRINT+taskImHis.getTaskType());
                     map.put("dataId",taskImHis.getId());
                     map.put("isPrint",isPrint);
-                    map.put("goodsNo",taskImHis.getGoodsNo());
-                    map.put("goodsName",taskImHis.getGoodsName());
+                    map.put("materialCode",taskImHis.getMaterialCode());
+                    map.put("materialName",taskImHis.getMaterialName());
                     map.put("containerType",trans.getTransportName1());
                 }
             }

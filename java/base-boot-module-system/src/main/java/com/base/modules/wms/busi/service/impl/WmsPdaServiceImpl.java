@@ -245,8 +245,8 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
         boolean flag = true;
 
-        String goodsNo = taskIm.getGoodsNo();
-        BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+        String materialCode = taskIm.getMaterialCode();
+        BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
         String property = goods.getGoodsProperty();
 
 
@@ -292,7 +292,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             taskNo = taskIm.getTaskNo();
 
             // 通过物料件号，目标存储类型去找盛具可装数量
-            BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(), taskIm.getGoodsNo(), taskIm.getSuplyCode(), taskIm.getTarType());
+            BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(), taskIm.getMaterialCode(), taskIm.getSupplierCode(), taskIm.getTarType());
             BigDecimal transportNum1 = new BigDecimal(transportStor.getTransportNum1());
 
             String linkLineItemNo = taskIm.getLinkLineItemNo();
@@ -386,7 +386,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
         } else if (CommonConstant.GET_STACK_IMG_PATH.equals(queryType)) {
             // 通过物料件号，目标存储类型去找盛具可装数量
 
-            BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(), taskIm.getGoodsNo(), taskIm.getSuplyCode(), taskIm.getTarType());
+            BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(), taskIm.getMaterialCode(), taskIm.getSupplierCode(), taskIm.getTarType());
             return transportStor.getGoodsFileId();
         }
 
@@ -447,7 +447,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
         taskNo = taskIm.getTaskNo();
 
         // 通过物料件号，目标存储类型去找盛具可装数量
-        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(), taskIm.getGoodsNo(), taskIm.getSuplyCode(), BASE_STORETYPE_JIPEI);
+        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(), taskIm.getMaterialCode(), taskIm.getSupplierCode(), BASE_STORETYPE_JIPEI);
         BigDecimal transportNum1 = new BigDecimal(transportStor.getTransportNum1());
 
         if (StringUtils.isNotBlank(stackNo)) {
@@ -482,7 +482,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
         // 通过物料件号，目标存储类型去找盛具可装数量
 
-        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(), taskIm.getGoodsNo(), taskIm.getSuplyCode(), taskIm.getTarType());
+        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(), taskIm.getMaterialCode(), taskIm.getSupplierCode(), taskIm.getTarType());
         return transportStor.getGoodsFileId();
     }
 
@@ -503,7 +503,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
         int jyNum = taskImService.getJianyanByStackNo(taskIm.getStackNo());
         if (jyNum > 0) {
             if (!bin.getGoodsStorTypeNo().equals(taskIm.getTarType())) {
-                ConfStorType storType = (ConfStorType) wmsRedisUtil.queryConfTableType(TABLE_NAME_CONF_STORE_TYPE, taskIm.getWhNo(), bin.getGoodsStorTypeNo(), null, null, null, null, null, null, null, null);
+                ConfStorType storType = (ConfStorType) wmsRedisUtil.queryConfTableType(TABLE_NAME_CONF_STORE_TYPE, taskIm.getWarehouseCode(), bin.getGoodsStorTypeNo(), null, null, null, null, null, null, null, null);
                 Assert.notNull(storType, String.format("%s存储类型不存在", taskIm.getTarType()));
                 int logicStorTypeIs = storType.getLogicStorTypeIs() != null ? storType.getLogicStorTypeIs() : 0;
                 if (logicStorTypeIs == 0) { // 当前不是标识点相当于终点  检查是否有未完成的检验任务
@@ -511,7 +511,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
             }
         }
-        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(), taskIm.getGoodsNo(), taskIm.getSuplyCode(), taskIm.getTarType());
+        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(), taskIm.getMaterialCode(), taskIm.getSupplierCode(), taskIm.getTarType());
         String fixedBin = transportStor.getFixedBin();
         if (StringUtils.isBlank(fixedBin)) {
             fixedBin = "-9999";
@@ -557,29 +557,29 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
             if (flag) {
                 String s = BUSI_COMT_TYPE_CODE;
-                String suplyCode = BUSI_COMT_TYPE_SUP_CODE;
-                String suplyName = BUSI_COMT_TYPE_SUP_NAME;
+                String supplierCode = BUSI_COMT_TYPE_SUP_CODE;
+                String supplierName = BUSI_COMT_TYPE_SUP_NAME;
                 if (StringUtil.isNotEmpty(imNo)) {
                     BusiIm im = imService.getByImNo(imNo);
                     // 插入一条托盘信息
-                    s = im.getSuplyCode() + "临时周转标签";
-                    suplyCode = im.getSuplyCode();
+                    s = im.getSupplierCode() + "临时周转标签";
+                    supplierCode = im.getSupplierCode();
                 } else {
                     if (StringUtils.isNotBlank(stackName) && stackName.contains(",")) {
                         String[] split = stackName.split(",");
                         s = split[0];
-                        suplyCode = split[1];
+                        supplierCode = split[1];
                     }
                 }
 
                 LambdaQueryWrapper<BaseContainer> qwCon = new LambdaQueryWrapper<>();
                 qwCon.eq(BaseContainer::getContainerType, s);
                 BaseContainer container = containerService.getOne(qwCon, false);
-//               BaseContainer container = containerService.getByConType(s,suplyCode);
+//               BaseContainer container = containerService.getByConType(s,supplierCode);
                 if (container == null) {
                     container = new BaseContainer();
-                    container.setOwnerNo(suplyCode);
-                    container.setOwnerName(suplyName);
+                    container.setOwnerNo(supplierCode);
+                    container.setOwnerName(supplierName);
                     container.setContainerType(s);
                     container.setRemark(s);
                     container.setContainerLb("3");
@@ -725,12 +725,12 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 throw new JeecgBootException(String.format("S018(11):本次收货数量不能大于:%s",taskIm.getTaskNum().subtract(completeNum)));
             }
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-            qwStockWv.eq(BusiStockWv::getGoodsNo, taskIm.getGoodsNo());
-            qwStockWv.eq(BusiStockWv::getSuplyCode, taskIm.getSuplyCode());
+            qwStockWv.eq(BusiStockWv::getMaterialCode, taskIm.getMaterialCode());
+            qwStockWv.eq(BusiStockWv::getSupplierCode, taskIm.getSupplierCode());
             qwStockWv.gt(BusiStockWv::getImBatchNo, prodDate);
             int count = stockWvService.count(qwStockWv);
             //查询仓库控制参数是否开启批次倒挂
-            ConfWhControl confWhControl = (ConfWhControl) wmsRedisUtil.queryConfTableType("conf_wh_control", taskIm.getWhNo(), null, null, null, null, null, null, null, null, null);
+            ConfWhControl confWhControl = (ConfWhControl) wmsRedisUtil.queryConfTableType("conf_wh_control", taskIm.getWarehouseCode(), null, null, null, null, null, null, null, null, null);
             if (confWhControl != null) {
                 if (StringUtils.isNotEmpty(confWhControl.getPcFuchsia()) && "1".equals(confWhControl.getPcFuchsia())) {
                     if (count > 0) { // 批次倒挂
@@ -770,7 +770,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
             }
 
-            if (wmsStockUtil.isExist(stackNo, taskIm.getWhNo())) {
+            if (wmsStockUtil.isExist(stackNo, taskIm.getWarehouseCode())) {
                 throw new JeecgBootException("S018(14):请勿重复使用托盘");
             }
 
@@ -781,11 +781,11 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 log.info("检查库存错误==》未找到库存:"+taskIm.getAttr4()+":"+taskIm.getLinkNo());
                 throw new JeecgBootException("S018(15):未找到库存！");
             }
-            String goodsNo = taskIm.getGoodsNo();
+            String materialCode = taskIm.getMaterialCode();
 
             taskIm.setImBatchNo(prodDate);
 
-            BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+            BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
             Integer isActDay = goods.getIsActDay() != null ? goods.getIsActDay() : 0;
             Integer nearDay = goods.getNearDay() != null ? goods.getNearDay() : 0;
             if (isActDay == 1) {
@@ -892,7 +892,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             qwCheckLog.select("SUM(NG_NUM) NG_NUM");
             qwCheckLog.eq("LINK_NO", taskIm.getLinkNo());
             qwCheckLog.eq("LINK_TYPE", taskIm.getLinkType());
-            qwCheckLog.eq("GOODS_NO", taskIm.getGoodsNo());
+            qwCheckLog.eq("material_code", taskIm.getMaterialCode());
             BusiCheckLog checkLog = checkLogService.getOne(qwCheckLog, false);
             if (checkLog != null && checkLog.getNgNum().compareTo(BigDecimal.ZERO) > 0) {
                 if ("choujian".equals(mianjianType)) {
@@ -904,7 +904,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             }
             // 获取当前任务目标存储类型的 库存类型
             String tarType = taskIm.getTarType();
-            ConfStorType confStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", im.getWhNo(), tarType, null, null, null, null, null, null, null, null);
+            ConfStorType confStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", im.getWarehouseCode(), tarType, null, null, null, null, null, null, null, null);
             String tarStockType = confStockTye.getStockType();
             boolean jyorderType = true;
             try{
@@ -931,7 +931,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
                     } else {
                         // 查询一下当前收货编号物料件号下是否有未完成的检验任务，没有的话所有库存都为可用
-                        int jyTaskNum = taskImService.getCountJyTaskNum(taskIm.getLinkNo(), taskIm.getGoodsNo());
+                        int jyTaskNum = taskImService.getCountJyTaskNum(taskIm.getLinkNo(), taskIm.getMaterialCode());
                         if (jyTaskNum <= 0) {
                             if ("1".equals(taskIm3.getIsYueku())) {
                                 tarStockType = CommonConstant.STOCK_STATUS_ZY;
@@ -1109,7 +1109,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             boolean flag = false;
             if ("1".equals(isFG)) {
                 // 查询对应物料运输信息中的固定储位
-                ConfStorType storType = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm1.getWhNo(), storTypeNo, null, null, null, null, null, null, null, null);
+                ConfStorType storType = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm1.getWarehouseCode(), storTypeNo, null, null, null, null, null, null, null, null);
                 String chkGrBin = storType.getChkGrBin();
                 if ("1".equals(chkGrBin)) {
                     throw new JeecgBootException("S018(22):不允许覆盖，请联系当班管理人员");
@@ -1145,7 +1145,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
 
                 // 当前
-                ConfStorType currentConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", im.getWhNo(), taskIm.getTarType(), null, null, null, null, null, null, null, null);
+                ConfStorType currentConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", im.getWarehouseCode(), taskIm.getTarType(), null, null, null, null, null, null, null, null);
                 if (currentConfStockTye == null) {
                     throw new JeecgBootException("S018(24):未找到当前任务的存储类型");
                 }
@@ -1183,7 +1183,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                     wmsGenerateTaskUtil.completeOmInfo(taskIm);
                 }
 
-                String goodsNo = taskIm.getGoodsNo();
+                String materialCode = taskIm.getMaterialCode();
                 String stockNo = "";
                 try {
                     if (taskIm.getTaskNum().compareTo(BigDecimal.ZERO) > 0) {
@@ -1221,18 +1221,18 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                     // 根据当前任务的物料供应商编码查找越库任务
 
                     List<BusiTaskIm> taskYuekus = taskImService.getYuekuListByTaskNo(taskIm.getTaskNo());
-                    ConfStorType currentConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", im.getWhNo(), taskIm.getTarType(), null, null, null, null, null, null, null, null);
+                    ConfStorType currentConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", im.getWarehouseCode(), taskIm.getTarType(), null, null, null, null, null, null, null, null);
                     // 获取下一个存储类型判断是否要继续生成在线任务
                     int logicStorTypeIs = currentConfStockTye.getLogicStorTypeIs();
                     String stockType = currentConfStockTye.getStockType();
                     if (logicStorTypeIs == 1 && (CollectionUtils.isEmpty(taskYuekus)
                             || STOCK_STATUS_JY.equals(currentConfStockTye.getStockType()))) {
-                        BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+                        BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
                         String goodsType = goods.getGoodsType();
                         // 获取当前任务存储类型
-                        String storeType = imService.getWhStrategy(taskIm.getWhNo(), taskType, goodsType, stockType, taskIm.getPriority(), im.getOrderType());
+                        String storeType = imService.getWhStrategy(taskIm.getWarehouseCode(), taskType, goodsType, stockType, taskIm.getPriority(), im.getOrderType());
 
-                        ConfStorType confStockTye1 = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), storeType, null, null, null, null, null, null, null, null);
+                        ConfStorType confStockTye1 = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), storeType, null, null, null, null, null, null, null, null);
                         if (confStockTye1 == null) {
                             throw new JeecgBootException("S018(25):未找到目标存储类型");
                         }
@@ -1260,7 +1260,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                         // 生成仓位计划
                         resourcePlanService.generateBinPlan(newTaskIm);
                     } else {
-                        ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(taskIm.getTarType(), taskIm.getWhNo());
+                        ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(taskIm.getTarType(), taskIm.getWarehouseCode());
                         // 如果当前存储类型是终点   并且任务是越库任务就找到生成越库任务的出库信息重新生成发料任务
                         if ("1".equals(taskIm.getIsYueku()) && STOCK_STATUS_LP.equals(confStockTye1.getStockType())) {
                             String yuekuId = taskIm.getYuekuId();
@@ -1279,7 +1279,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                                 wmsGenerateTaskUtil.generateFaliaobyOmInfo(omInfo, null, stockNo);
                             }
                         } else if (!"1".equals(taskIm.getIsYueku())) {
-                            String redisKey = CommonConstant.REDIS_WMS_YUEKU+taskIm.getWhNo()+taskIm.getGoodsNo()+taskIm.getSuplyCode()+taskIm.getImGoodsType();
+                            String redisKey = CommonConstant.REDIS_WMS_YUEKU+taskIm.getWarehouseCode()+taskIm.getMaterialCode()+taskIm.getSupplierCode()+taskIm.getImGoodsType();
                             RLock lock = redissonClient.getLock(redisKey);
                             try {
                                 boolean b = lock.tryLock(60, 120, TimeUnit.SECONDS);
@@ -1351,7 +1351,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 // 生成仓位资源使用表
                 resourseUseService.generateResourceBin(newTaskIm);
                 // 生成工时资源使用表
-                resourseUseService.generateResourse(newTaskIm.getWhNo(), newTaskIm.getTaskNo(), newTaskIm.getOperUser());
+                resourseUseService.generateResourse(newTaskIm.getWarehouseCode(), newTaskIm.getTaskNo(), newTaskIm.getOperUser());
             }
             return taskImHisService.getPrintMap(hisId1);
         } else if (CommonConstant.TASK_TYPE_SHANGJIA.equals(listType)) { // 上架任务完成
@@ -1408,10 +1408,10 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             String hisId1 = "";
             for (BusiTaskIm taskIm : taskIms) {
                 boolean flag = false;
-                taskIm.setWhNo(bin.getWhNo());
+                taskIm.setWarehouseCode(bin.getWarehouseCode());
                 if ("1".equals(isFG)) {
                     // 查询对应物料运输信息中的固定储位
-                    ConfStorType storType = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), storTypeNo, null, null, null, null, null, null, null, null);
+                    ConfStorType storType = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), storTypeNo, null, null, null, null, null, null, null, null);
                     String chkGrBin = storType.getChkGrBin();
                     if ("1".equals(chkGrBin)) {
                         throw new JeecgBootException("S018(29):不允许覆盖");
@@ -1445,12 +1445,12 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
                 String currentType = taskIm.getTarType();
                 // 当前
-                ConfStorType currentConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), currentType, null, null, null, null, null, null, null, null);
+                ConfStorType currentConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), currentType, null, null, null, null, null, null, null, null);
                 if (currentConfStockTye == null) {
                     throw new JeecgBootException(String.format("S018(30):%s未找到存储类型",currentType));
                 }
 
-                String goodsNo = taskIm.getGoodsNo();
+                String materialCode = taskIm.getMaterialCode();
 
                 BigDecimal tarUseableNum = taskIm.getCompleteNum();
 
@@ -1484,12 +1484,12 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                         if (im != null) {
                             orderType = im.getOrderType();
                         }
-                        BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+                        BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
                         String goodsType = goods.getGoodsType();
                         // 获取当前任务存储类型
-                        String storeType = imService.getWhStrategy(taskIm.getWhNo(), taskType, goodsType, stockType, taskIm.getPriority(), orderType);
+                        String storeType = imService.getWhStrategy(taskIm.getWarehouseCode(), taskType, goodsType, stockType, taskIm.getPriority(), orderType);
 
-                        ConfStorType confStockTye1 = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), storeType, null, null, null, null, null, null, null, null);
+                        ConfStorType confStockTye1 = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), storeType, null, null, null, null, null, null, null, null);
                         if (confStockTye1 == null) {
                             throw new JeecgBootException("S018(31):未找到目标存储类型");
                         }
@@ -1523,10 +1523,10 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                             // 生成仓位资源使用表
                             resourseUseService.generateResourceBin(newTaskIm);
                             // 生成工时资源使用表
-                            resourseUseService.generateResourse(newTaskIm.getWhNo(), newTaskIm.getTaskNo(), newTaskIm.getOperUser());
+                            resourseUseService.generateResourse(newTaskIm.getWarehouseCode(), newTaskIm.getTaskNo(), newTaskIm.getOperUser());
                         }
                     } else {
-                        ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(taskIm.getTarType(), taskIm.getWhNo());
+                        ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(taskIm.getTarType(), taskIm.getWarehouseCode());
                         // 如果当前存储类型是终点   并且任务是越库任务就找到生成越库任务的出库信息重新生成发料任务
                         if ("1".equals(taskIm.getIsYueku()) && STOCK_STATUS_LP.equals(confStockTye1.getStockType())) {
                             String yuekuId = taskIm.getYuekuId();
@@ -1548,7 +1548,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
                         } else if (!"1".equals(taskIm.getIsYueku())) {
                             // 不是越库任务就查询一下当前是否有未完成的越库任务有的话就生成对应的发料任务
-                            String redisKey = CommonConstant.REDIS_WMS_YUEKU+taskIm.getWhNo()+taskIm.getGoodsNo()+taskIm.getSuplyCode()+taskIm.getImGoodsType();
+                            String redisKey = CommonConstant.REDIS_WMS_YUEKU+taskIm.getWarehouseCode()+taskIm.getMaterialCode()+taskIm.getSupplierCode()+taskIm.getImGoodsType();
                             RLock lock = redissonClient.getLock(redisKey);
                             try{
                                 boolean b = lock.tryLock(60, 120, TimeUnit.SECONDS);
@@ -1654,7 +1654,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
             QueryWrapper<BusiCheckLog> qw3 = new QueryWrapper<>();
             qw3.select("sum(ng_num) ng_num");
-            qw3.eq("goods_no", taskIm.getGoodsNo());
+            qw3.eq("material_code", taskIm.getMaterialCode());
             qw3.eq("link_no", taskIm.getLinkNo());
             qw3.eq("link_type", taskIm.getLinkType());
             qw3.eq("link_line_item_no", taskIm.getLineItemNo());
@@ -1669,7 +1669,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             qw4.eq(BusiTaskIm::getLinkNo, taskIm.getLinkNo());
             qw4.eq(BusiTaskIm::getLinkType, taskIm.getLinkType());
             qw4.eq(BusiTaskIm::getStackNo, taskIm.getStackNo());
-            qw4.eq(BusiTaskIm::getGoodsNo, taskIm.getGoodsNo());
+            qw4.eq(BusiTaskIm::getMaterialCode, taskIm.getMaterialCode());
             qw4.eq(BusiTaskIm::getTaskType, taskIm.getTaskType());
             if (StringUtils.isNotEmpty(userNO)) {
                 qw4.eq(BusiTaskIm::getOperUser, userNO);
@@ -1708,8 +1708,8 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 checkLog.setConfirmUser(userNO);
                 checkLog.setProduceBatchNo(taskIm.getProduceBatchNo());
                 checkLog.setImBatchNo(taskIm.getImBatchNo());
-                checkLog.setSuplyCode(taskIm.getSuplyCode());
-                checkLog.setSuplyName(taskIm.getSuplyName());
+                checkLog.setSupplierCode(taskIm.getSupplierCode());
+                checkLog.setSupplierName(taskIm.getSupplierName());
                 checkLog.setPriority(taskIm.getPriority());
                 checkLog.setAllNum(planNum);
                 checkLog.setImNum(planNum.subtract(ngNumAll));
@@ -1722,7 +1722,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             LambdaQueryWrapper<BusiIm> qw5 = new LambdaQueryWrapper<>();
             qw5.eq(BusiIm::getImNo, imNo);
             BusiIm im = imService.getOne(qw5, false);
-            String whNo = im.getWhNo();
+            String warehouseCode = im.getWarehouseCode();
 
             for (BusiTaskIm taskIm1 : taskIms) {
                 BigDecimal taskNum = taskIm1.getTaskNum();
@@ -1791,7 +1791,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
                     LambdaQueryWrapper<BusiTaskIm> qwSj1 = new LambdaQueryWrapper<>();
                     qwSj1.eq(BusiTaskIm::getStackNo, taskIm1.getStackNo());
-                    qwSj1.eq(BusiTaskIm::getGoodsNo, taskIm1.getGoodsNo());
+                    qwSj1.eq(BusiTaskIm::getMaterialCode, taskIm1.getMaterialCode());
                     qwSj1.le(BusiTaskIm::getCompleteNum, 0);
                     qwSj1.ne(BusiTaskIm::getTaskStatus, TASK_STATUS_YWC);
                     List<BusiTaskIm> sjs1 = taskImService.list(qwSj1);
@@ -1807,7 +1807,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                     LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
                     qwTask.eq(BusiTaskIm::getLinkNo,taskIm1.getLinkNo());
                     qwTask.eq(BusiTaskIm::getStackNo,taskIm1.getStackNo());
-                    qwTask.eq(BusiTaskIm::getGoodsNo,taskIm1.getGoodsNo());
+                    qwTask.eq(BusiTaskIm::getMaterialCode,taskIm1.getMaterialCode());
                     qwTask.eq(BusiTaskIm::getTaskStatus,TASK_STATUS_WWC);
                     List<BusiTaskIm> list1 = taskImService.list(qwTask);
                     for (BusiTaskIm busiTaskIm : list1) {
@@ -1819,10 +1819,10 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
             }
             // 查询一下当前收货编号物料件号下是否有未完成的检验任务，没有的话改变库存为良品
-            int jyTaskNum = taskImService.getCountJyTaskNum(taskIm.getLinkNo(), taskIm.getGoodsNo());
+            int jyTaskNum = taskImService.getCountJyTaskNum(taskIm.getLinkNo(), taskIm.getMaterialCode());
             if (jyTaskNum == 0) {
                 // 查寻库存视图 找到当前生产日期物料件号下的所有jy库存
-                wmsStockUtil.updateJyStock2LP(taskIm.getLinkNo(), taskIm.getGoodsNo());
+                wmsStockUtil.updateJyStock2LP(taskIm.getLinkNo(), taskIm.getMaterialCode());
             }
             return taskImHisService.getPrintMap(hisId1);
         } else if (CommonConstant.TASK_TYPE_JIANYAN_FULFIL.equals(listType)) { // 检验全部完成
@@ -1884,7 +1884,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
                 QueryWrapper<BusiCheckLog> qw3 = new QueryWrapper<>();
                 qw3.select("sum(ng_num) ng_num");
-                qw3.eq("goods_no", taskIm.getGoodsNo());
+                qw3.eq("material_code", taskIm.getMaterialCode());
                 qw3.eq("link_no", taskIm.getLinkNo());
                 qw3.eq("link_type", taskIm.getLinkType());
                 qw3.eq("link_line_item_no", taskIm.getLineItemNo());
@@ -1893,8 +1893,8 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 if (checkLog1 == null) {
                     BusiCheckLog checkLog = new BusiCheckLog();
                     checkLog.setCheckNo(generateCodeUtil.generateCode("busi_check_log", CommonConstant.TASK_TYPE_JIANYAN));
-                    checkLog.setGoodsNo(taskIm.getGoodsNo());
-                    checkLog.setGoodsName(taskIm.getGoodsName());
+                    checkLog.setMaterialCode(taskIm.getMaterialCode());
+                    checkLog.setMaterialName(taskIm.getMaterialName());
                     checkLog.setCheckNum(new BigDecimal(taskIm.getAttr2()));
                     checkLog.setNgNum(new BigDecimal("0"));
                     checkLog.setAllNum(taskIm.getTaskNum());
@@ -1909,8 +1909,8 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                     checkLog.setLinkNo(taskIm.getLinkNo());
                     checkLog.setLinkType(taskIm.getLinkType());
                     checkLog.setLinkLineItemNo(taskIm.getLineItemNo());
-                    checkLog.setSuplyCode(taskIm.getSuplyCode());
-                    checkLog.setSuplyName(taskIm.getSuplyName());
+                    checkLog.setSupplierCode(taskIm.getSupplierCode());
+                    checkLog.setSupplierName(taskIm.getSupplierName());
                     busiCheckLogService.save(checkLog);
                 }
 
@@ -1938,7 +1938,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 LambdaQueryWrapper<BusiIm> qw5 = new LambdaQueryWrapper<>();
                 qw5.eq(BusiIm::getImNo, imInfo.getImNo());
                 BusiIm im = imService.getOne(qw5, false);
-                String whNo = im.getWhNo();
+                String warehouseCode = im.getWarehouseCode();
                 // 从资源使用表中释放当前占用仓位
                 resourseUseService.releaseResourceBin(taskIm);
 
@@ -1985,7 +1985,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
                     LambdaQueryWrapper<BusiTaskIm> qwSj1 = new LambdaQueryWrapper<>();
                     qwSj1.eq(BusiTaskIm::getStackNo, taskIm.getStackNo());
-                    qwSj1.eq(BusiTaskIm::getGoodsNo, taskIm.getGoodsNo());
+                    qwSj1.eq(BusiTaskIm::getMaterialCode, taskIm.getMaterialCode());
                     qwSj1.le(BusiTaskIm::getCompleteNum, 0);
                     qwSj1.ne(BusiTaskIm::getTaskStatus, TASK_STATUS_YWC);
                     List<BusiTaskIm> sjs1 = taskImService.list(qwSj1);
@@ -1999,9 +1999,9 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
 
                 // 查询一下当前收货编号物料件号下是否有未完成的检验任务，没有的话改变库存为良品
-                int jyTaskNum = taskImService.getCountJyTaskNum(taskIm.getLinkNo(), taskIm.getGoodsNo());
+                int jyTaskNum = taskImService.getCountJyTaskNum(taskIm.getLinkNo(), taskIm.getMaterialCode());
                 if (jyTaskNum == 0) {
-                    wmsStockUtil.updateJyStock2LP(taskIm.getLinkNo(), taskIm.getGoodsNo());
+                    wmsStockUtil.updateJyStock2LP(taskIm.getLinkNo(), taskIm.getMaterialCode());
                 }
             }
         } else if (CommonConstant.TASK_TYPE_FALIAO_ONE.equals(listType)) { // 发料任务完成
@@ -2058,13 +2058,13 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 throw new JeecgBootException("S018(41):异常任务未审批处理，请等待管理员处理异常");
             }
 
-            BaseGoods goodsNo = wmsGoodsUtil.getGoods(taskIm.getGoodsNo());
-            String hcType = StringUtils.isBlank(goodsNo.getHcType()) ? "" : goodsNo.getHcType();
+            BaseGoods materialCode = wmsGoodsUtil.getGoods(taskIm.getMaterialCode());
+            String hcType = StringUtils.isBlank(materialCode.getHcType()) ? "" : materialCode.getHcType();
             List<String> list = Arrays.asList(hcType.split(","));
             if (CollectionUtils.isNotEmpty(list)) {
                 LambdaQueryWrapper<BusiStockWv> qwStockWv1 = new LambdaQueryWrapper<>();
                 qwStockWv1.eq(BusiStockWv::getStackNo, stackNo);
-                qwStockWv1.in(BusiStockWv::getGoodsNo, list);
+                qwStockWv1.in(BusiStockWv::getMaterialCode, list);
                 qwStockWv1.gt(BusiStockWv::getStockNum, 0);
                 int count2 = stockWvService.count(qwStockWv1);
                 if (count2 > 0) {
@@ -2079,7 +2079,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             if ("no".equals(taskTypeCheck)) {
                 LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
                 qwStockWv.eq(BusiStockWv::getStackNo, stackNo);
-                qwStockWv.eq(BusiStockWv::getGoodsNo, taskIm.getGoodsNo());
+                qwStockWv.eq(BusiStockWv::getMaterialCode, taskIm.getMaterialCode());
                 qwStockWv.ne(BusiStockWv::getProduceBatchNo, taskIm.getProduceBatchNo());
                 qwStockWv.gt(BusiStockWv::getStockNum, 0);
                 int count1 = stockWvService.count(qwStockWv);
@@ -2116,7 +2116,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 otLyTaskService.update(upLy);
             }
             // 生成工时资源使用表
-            resourseUseService.generateResourse(taskIm.getWhNo(), taskIm.getTaskNo(), taskIm.getOperUser());
+            resourseUseService.generateResourse(taskIm.getWarehouseCode(), taskIm.getTaskNo(), taskIm.getOperUser());
             // 当前
             BusiTaskIm taskIm1 = new BusiTaskIm();
             BeanUtils.copyProperties(taskIm, taskIm1);
@@ -2184,17 +2184,17 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 throw new JeecgBootException("S018(45):仓位不存在");
             }
             String hisId1 = "";
-            Map<String, List<BusiTaskIm>> goodsNoMap = taskIms.stream().collect(Collectors.groupingBy(BusiTaskIm::getGoodsNo, Collectors.toList()));
+            Map<String, List<BusiTaskIm>> materialCodeMap = taskIms.stream().collect(Collectors.groupingBy(BusiTaskIm::getMaterialCode, Collectors.toList()));
 
             boolean flag = false;
             String storTypeNo = "";
             int logicStorTypeIs = 0;
             // 开始检查
-            for (Map.Entry<String, List<BusiTaskIm>> entry : goodsNoMap.entrySet()) {
+            for (Map.Entry<String, List<BusiTaskIm>> entry : materialCodeMap.entrySet()) {
                 BusiTaskIm taskIm = entry.getValue().get(0);
                 // 查询对应物料运输信息中的固定储位
                 storTypeNo = bin.getGoodsStorTypeNo();
-                ConfStorType currentConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), storTypeNo, null, null, null, null, null, null, null, null);
+                ConfStorType currentConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), storTypeNo, null, null, null, null, null, null, null, null);
                 if (currentConfStockTye == null) {
                     throw new JeecgBootException(String.format("S018(46):未找到当前任务的存储类型:%s",storTypeNo));
                 }
@@ -2209,7 +2209,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 taskIm.setTarStorage(bin.getBinNo());
                 logicStorTypeIs = currentConfStockTye.getLogicStorTypeIs();
 
-                BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getGoodsNo());
+                BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getMaterialCode());
                 String sourceStock = currentConfStockTye.getStockType();
                 Date endTime = taskIm.getApproTime();
                 int diffHour = DateUtil.diffHour(now(), endTime);
@@ -2223,16 +2223,16 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
                 if (logicStorTypeIs == 1) {
                     // 获取存储类型方法
-                    String tarStorType = imService.getWhStrategy(taskIm.getWhNo(), taskIm.getTaskType(), goods.getGoodsType(), sourceStock, priority, taskIm.getLinkType());
-                    ConfStorType tarConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), tarStorType, null, null, null, null, null, null, null, null);
+                    String tarStorType = imService.getWhStrategy(taskIm.getWarehouseCode(), taskIm.getTaskType(), goods.getGoodsType(), sourceStock, priority, taskIm.getLinkType());
+                    ConfStorType tarConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), tarStorType, null, null, null, null, null, null, null, null);
                     if (tarConfStockTye == null) {
-                        throw new JeecgBootException(String.format("S018(48):%s:%s:%s:%s:%s:%s:未找到标识点存储类型",taskIm.getWhNo(),taskIm.getTaskType(),goods.getGoodsType(),sourceStock,priority,taskIm.getLinkType()));
+                        throw new JeecgBootException(String.format("S018(48):%s:%s:%s:%s:%s:%s:未找到标识点存储类型",taskIm.getWarehouseCode(),taskIm.getTaskType(),goods.getGoodsType(),sourceStock,priority,taskIm.getLinkType()));
                     }
                 }
             }
             String storageType = "";
             // 检查结束，更新任务
-            for (Map.Entry<String, List<BusiTaskIm>> entry : goodsNoMap.entrySet()) {
+            for (Map.Entry<String, List<BusiTaskIm>> entry : materialCodeMap.entrySet()) {
                 BusiTaskIm taskIm1 = null;
                 BigDecimal taskNum = BigDecimal.ZERO;
                 List<BusiTaskIm> value = entry.getValue();
@@ -2301,7 +2301,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                     }
                     // 获取下一个存储类型判断是否要继续生成在线任务
                     if (logicStorTypeIs == 1) {
-                        BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(taskIm1.getWhNo(), taskIm1.getGoodsNo(), taskIm1.getSuplyCode(), taskIm1.getTarType());
+                        BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(taskIm1.getWarehouseCode(), taskIm1.getMaterialCode(), taskIm1.getSupplierCode(), taskIm1.getTarType());
                         if (trans != null && (BUSI_DEFAULT_STATUS_1.equals(trans.getBarCode()) && CommonConstant.BASE_YBZ.equals(trans.getTransportName1()))) {
                             // 通过库存移库
                             List<BusiTaskYiku> yikus = taskYikuService.generateTaskYikuByUniqueNo1(boxs, listType, stackNo, taskIm1.getTarStorage());
@@ -2312,7 +2312,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                             }
                             // 循环生成下一任务
                             for (BusiImBox box : boxs) {
-                                List<BusiStockWv> list = stockWvService.getByStackNo(box.getWhNo(), box.getStackNo(),"");
+                                List<BusiStockWv> list = stockWvService.getByStackNo(box.getWarehouseCode(), box.getStackNo(),"");
                                 if (list == null || list.isEmpty()){
                                     box.setAttr1("库存不存在！");
                                     busiImBoxService.updateById(box);
@@ -2573,8 +2573,8 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             List<BusiStockWv> list = stockWvService.getByStackNo(stackNo, null);
             if (list != null && !list.isEmpty()){
                 BusiStockWv stockWv = list.get(0);
-                if (!stockWv.getGoodsNo().equals(taskIm.getGoodsNo())){
-                    throw new JeecgBootException(String.format("S018(66):不同件号不能装载同一盛具,装载件号:",stockWv.getGoodsNo()));
+                if (!stockWv.getMaterialCode().equals(taskIm.getMaterialCode())){
+                    throw new JeecgBootException(String.format("S018(66):不同件号不能装载同一盛具,装载件号:",stockWv.getMaterialCode()));
                 }
                 if (!stockWv.getImBatchNo().equals(taskIm.getImBatchNo())){
                     throw new JeecgBootException(String.format("S018(67):不同件号不能装载同一盛具,装载批次:",stockWv.getImBatchNo()));
@@ -2583,7 +2583,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                     throw new JeecgBootException(String.format("S018(68):不同批次不能装载同一盛具,装载批次:",stockWv.getProduceBatchNo()));
                 }
             }
-            BaseGoodsTransportStor transportStor1 = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(), taskIm.getGoodsNo(), taskIm.getSuplyCode(), taskIm.getTarType());
+            BaseGoodsTransportStor transportStor1 = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(), taskIm.getMaterialCode(), taskIm.getSupplierCode(), taskIm.getTarType());
             String transportName1 = transportStor1.getTransportName1();
             if ("no".equals(taskTypeCheck)) {
                 if (!transportName1.equals(containerType.getContainerType())) {
@@ -2608,7 +2608,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             if ("yes".equals(fanbaoCheckTime)) {
                 BigDecimal standardHour = taskIm.getStandardHour() != null ? taskIm.getStandardHour() : BigDecimal.ONE;
                 BigDecimal divide = new BigDecimal(fbNum).divide(standardHour,BigDecimal.ROUND_UP, RoundingMode.UP);
-                String defaultUnit = wmsBuisUtil.getDefaultUnit(taskIm.getWhNo());
+                String defaultUnit = wmsBuisUtil.getDefaultUnit(taskIm.getWarehouseCode());
                 if (StringUtils.isBlank(defaultUnit)) {
                     defaultUnit = DATE_UNIT_MM;
                 }
@@ -2744,7 +2744,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
             }
             List<BusiStockWv> list = stockWvService.getByStackNo(containerNo, STOCK_STATUS_LP);
-            Map<String, List<BusiStockWv>> listMap = list.stream().collect(Collectors.groupingBy(BusiStockWv::getGoodsNo, Collectors.toList()));
+            Map<String, List<BusiStockWv>> listMap = list.stream().collect(Collectors.groupingBy(BusiStockWv::getMaterialCode, Collectors.toList()));
 
             for (BusiTaskIm taskIm : taskIms) {
                 // 查询一下当前托盘收货编号是否有检验任务有的话就更新仓位信息
@@ -2764,15 +2764,15 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             }
             boolean flag1 = false;
             for (BusiTaskIm taskIm : taskIms) {
-                List<BusiStockWv> stockWvs = listMap.get(taskIm.getGoodsNo());
+                List<BusiStockWv> stockWvs = listMap.get(taskIm.getMaterialCode());
                 if (stockWvs != null && !stockWvs.isEmpty()) {
-                    BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getGoodsNo());
+                    BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getMaterialCode());
                     if (!BASE_GOODS_PROPERTY_TYPE_ZTFH.equals(goods.getGoodsProperty())) {
                         for (BusiStockWv stockWv : stockWvs) {
                             Integer count = taskYikuService.lambdaQuery().eq(BusiTaskYiku::getTaskType, TASK_TYPE_STYIKU)
                                     .eq(BusiTaskYiku::getTaskStatus, TASK_STATUS_WWC)
                                     .eq(BusiTaskYiku::getStackNo, stockWv.getStackNo())
-                                    .eq(BusiTaskYiku::getGoodsNo, stockWv.getGoodsNo())
+                                    .eq(BusiTaskYiku::getMaterialCode, stockWv.getMaterialCode())
                                     .eq(BusiTaskYiku::getImBatchNo, stockWv.getImBatchNo())
                                     .eq(BusiTaskYiku::getProduceBatchNo, stockWv.getProduceBatchNo()).count();
                             if (count == 0) {
@@ -2790,9 +2790,9 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             for (BusiTaskIm taskIm : taskIms) {
                 // 这里不改变任务状态
                 BigDecimal completeNum = taskIm.getTaskNum();
-                String whNo = taskIm.getWhNo();
+                String warehouseCode = taskIm.getWarehouseCode();
                 // 生成工时资源使用表
-                resourseUseService.generateResourse(whNo, taskIm.getTaskNo(), taskIm.getOperUser());
+                resourseUseService.generateResourse(warehouseCode, taskIm.getTaskNo(), taskIm.getOperUser());
                 String stockNo = null;
                 if ("no".equals(taskTypeCheck)) {
                     stockNo = stockService.stockYD1(taskIm, taskIm.getLinkNo(), null);
@@ -2844,7 +2844,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 taskTypeCheck = CommonConstant.TASK_TYPE_CHECK;
             }
 
-            ConfStorType currentConfStockTye = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), taskImJp.getWhNo());
+            ConfStorType currentConfStockTye = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), taskImJp.getWarehouseCode());
             if (currentConfStockTye == null) {
                 throw new JeecgBootException("S018(81):未找到当前任务的存储类型");
             }
@@ -2864,7 +2864,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
 
                 logicStorTypeIs = currentConfStockTye.getLogicStorTypeIs();
 
-                BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getGoodsNo());
+                BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getMaterialCode());
                 String sourceStock = currentConfStockTye.getStockType();
                 Date endTime = taskIm.getApproTime();
                 int diffHour = DateUtil.diffHour(now(), endTime);
@@ -2878,10 +2878,10 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 }
                 if (logicStorTypeIs == 1) {
                     // 获取存储类型方法
-                    String tarStorType = imService.getWhStrategy(taskIm.getWhNo(), taskIm.getTaskType(), goods.getGoodsType(), sourceStock, priority, taskIm.getLinkType());
-                    ConfStorType tarConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), tarStorType, null, null, null, null, null, null, null, null);
+                    String tarStorType = imService.getWhStrategy(taskIm.getWarehouseCode(), taskIm.getTaskType(), goods.getGoodsType(), sourceStock, priority, taskIm.getLinkType());
+                    ConfStorType tarConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), tarStorType, null, null, null, null, null, null, null, null);
                     if (tarConfStockTye == null) {
-                        throw new JeecgBootException(String.format("S018(83):%s:%s:%s:%s:%s:%s:未找到标识点存储类型",taskIm.getWhNo(),taskIm.getTaskType(),goods.getGoodsType(),sourceStock,priority,taskIm.getLinkType()));
+                        throw new JeecgBootException(String.format("S018(83):%s:%s:%s:%s:%s:%s:未找到标识点存储类型",taskIm.getWarehouseCode(),taskIm.getTaskType(),goods.getGoodsType(),sourceStock,priority,taskIm.getLinkType()));
                     }
                 }
             }
@@ -2987,7 +2987,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 // 这里不改变任务状态
                 taskIm.setCompleteNum(taskIm.getTaskNum());
                 taskImService.updateById(taskIm);
-                String whNo = taskIm.getWhNo();
+                String warehouseCode = taskIm.getWarehouseCode();
                 // 这里把当前盛具上的所有库存都做一个移动的动作
                 String stockNo = stockService.stockYD(taskIm.getStackNo(), taskIm.getLinkNo(), null);
                 if (StringUtils.isNotBlank(stockNo)) {
@@ -2995,7 +2995,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                     taskImService.updateById(taskIm);
                 }
                 // 生成工时资源使用表
-                resourseUseService.generateResourse(whNo, taskIm.getTaskNo(), taskIm.getOperUser());
+                resourseUseService.generateResourse(warehouseCode, taskIm.getTaskNo(), taskIm.getOperUser());
             }
         } else if (CommonConstant.TASK_TYPE_SHANGXIAN_STACK_FULFIL.equals(listType)) { // 上线任务完成
             //  集配任务完成 添加目标点库存
@@ -3012,9 +3012,9 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
             qwTaskIm.eq(BusiTaskIm::getTaskNo, taskNo);
             BusiTaskIm taskIm4 = taskImService.getOne(qwTaskIm);
-            String whNo = taskIm4.getWhNo();
+            String warehouseCode = taskIm4.getWarehouseCode();
             // 当前
-            ConfStorType currentConfStockTye = wmsRedisUtil.queryStorType(taskIm4.getTarType(), whNo);
+            ConfStorType currentConfStockTye = wmsRedisUtil.queryStorType(taskIm4.getTarType(), warehouseCode);
             if (currentConfStockTye == null) {
                 throw new JeecgBootException("S018(88):未找到当前任务的存储类型");
             }
@@ -3026,7 +3026,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
             String storTypeNo = "";
             binNo = bin.getBinNo();
             storTypeNo = bin.getGoodsStorTypeNo();
-            ConfStorType storType = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", whNo, storTypeNo, null, null, null, null, null, null, null, null);
+            ConfStorType storType = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", warehouseCode, storTypeNo, null, null, null, null, null, null, null, null);
             if (storType == null) {
                 throw new JeecgBootException(String.format("S018(89):存储类型不存在:%s",storTypeNo));
             }
@@ -3083,7 +3083,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                         LambdaQueryWrapper<BusiStockWv> qwStock = new LambdaQueryWrapper<>();
                         qwStock.eq(BusiStockWv::getStorageType, CommonConstant.STOCK_STATUS_QL);
                         qwStock.eq(BusiStockWv::getStackNo, taskIm.getLinkId());
-                        qwStock.eq(BusiStockWv::getGoodsNo, taskIm.getGoodsNo());
+                        qwStock.eq(BusiStockWv::getMaterialCode, taskIm.getMaterialCode());
                         qwStock.eq(BusiStockWv::getStorageCode, taskIm.getTarStorage());
                         qwStock.gt(BusiStockWv::getStockNum, 0);
                         List<BusiStockWv> list = stockWvService.list(qwStock);
@@ -3249,7 +3249,7 @@ public class WmsPdaServiceImpl implements IWmsPdaService {
                 // 释放仓位资源使用表
                 resourseUseService.releaseResourceBin(taskIm);
                 // 生成工时资源使用表
-                resourseUseService.generateResourse(taskIm.getWhNo(), taskIm.getTaskNo(), taskIm.getOperUser());
+                resourseUseService.generateResourse(taskIm.getWarehouseCode(), taskIm.getTaskNo(), taskIm.getOperUser());
                 // 插入正负库存，正库存的仓位地址先用操作人编码，后续配送到指定位置时在进行更新操作
                 stockService.saveFkc(taskIm.getAttr4(), taskIm.getCompleteNum(), taskIm.getLinkNo());
             }

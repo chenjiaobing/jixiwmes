@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.jeeoms.mapper.OmsBusiImMapper">
+    <select id="listOrderNum" parameterType="java.lang.String" resultType="com.base.modules.jeeoms.entity.OmsBusiIm">
+        select * from oms_busi_im a
+        where CONVERT(VARCHAR,a.create_time,120)
+        like concat(concat('%',#{datetoday}),'%')
+    </select>
+
+    <select id="selectGoodsNo" resultType="java.lang.String">
+        SELECT TOP 1 goods_no FROM base_goods_supply WHERE SUPPLY_material_code=#{goodsNo}
+    </select>
+
+    <select id="selectBomb" resultType="com.base.modules.jeeoms.entity.BaseBomChildren">
+        SELECT a.* FROM base_bom_children a WHERE exists (select 1 from base_bom b where b.seq = a.seq and b.seq=#{seq})
+    </select>
+
+    <select id="selectBaseBom" resultType="java.lang.String">
+        SELECT SEQ FROM base_bom where MOTHER_NO1 =#{goodsNo} and whole_supply_no=#{wholeSupplyNo}
+    </select>
+    <insert id="insetTest" >
+        INSERT into oms_test VALUES(null,'llishi')
+    </insert>
+</mapper>

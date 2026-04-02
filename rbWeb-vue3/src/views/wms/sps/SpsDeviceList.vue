@@ -290,7 +290,7 @@
         fieldList.push({type:'string',value:'deviceName',text:'设备名称',dictCode:''})
         fieldList.push({type:'string',value:'status',text:'设备状态',dictCode:'device_status'})
         fieldList.push({type:'string',value:'deviceq',text:'设备电量',dictCode:''})
-        fieldList.push({type:'popup',value:'devicePosition',text:'设备位置', popup:{code:'base_bin_pop',field:'wh_no',orgFields:'wh_no',destFields:'whNo'}})
+        fieldList.push({type:'popup',value:'devicePosition',text:'设备位置', popup:{code:'base_bin_pop',field:'warehouse_code',orgFields:'warehouse_code',destFields:'warehouseCode'}})
         fieldList.push({type:'string',value:'deviceDesc',text:'设备说明',dictCode:''})
         this.superFieldList = fieldList
       }

@@ -60,12 +60,12 @@
           {
             title: '物料名称',
             align: 'center',
-            dataIndex: 'goodsName',
+            dataIndex: 'materialName',
           },
           {
             title: '物料件号',
             align: 'center',
-            dataIndex: 'goodsNo',
+            dataIndex: 'materialCode',
           },
           {
             title: '存储类型',
@@ -129,7 +129,7 @@
         this.loading = true
         this.dataSource = []
         getAction(this.url.listByMainId, {
-          id: record.goodsNo
+          id: record.materialCode
         }).then((res) => {
           if (res.success) {
             this.dataSource = res.result.records

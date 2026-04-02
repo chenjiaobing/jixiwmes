@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.sps.mapper.SpsDeviceMapper">
+
+
+<select id="getCountByAgvCode" resultType="java.util.Map">
+    SELECT
+    SUM(CASE WHEN b.id is not null and b.STATUS = '1' and b.prod_no = #{agvCode} THEN 1 ELSE 0 END) counta
+    ,a.BIN_GROUP binGroup
+    FROM
+    BASE_BIN a
+    LEFT JOIN SPS_DEVICE b ON b.DEVICE_POSITION = a.BIN_NO and b.DEVICE_TYPE = 'msp'
+    WHERE
+    a.GOODS_STOR_TYPE_NO = '1300'
+    AND B.ATTR5 = #{beLine}
+    GROUP BY a.BIN_GROUP
+</select>
+
+<select id="getCountByAgvCodeAndBinGroup" resultType="java.lang.Integer">
+    select COUNT(1) from SPS_DEVICE a,BASE_BIN b
+    where
+    a.DEVICE_POSITION = b.bin_No and a.status = '1'
+    and a.device_type = 'msp'
+    and a.prod_no = #{agvCode}
+    and b.bin_group = #{binGroup}
+</select>
+</mapper>

@@ -20,10 +20,10 @@ public class SysUserDepVo {
     private String goodsGroup;
     private String confItem;
     private String userNo;
-    private String whNo;
+    private String warehouseCode;
     private String tenantId;
     private String priority;
-    private String suplyCode;
+    private String supplierCode;
     private String binGroup;
     private List<BaseScheduleInfo> scheduleInfo;
 }

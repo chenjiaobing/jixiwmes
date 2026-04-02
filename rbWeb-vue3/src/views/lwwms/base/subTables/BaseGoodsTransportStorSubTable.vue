@@ -76,12 +76,12 @@
           // {
           //   title: this.$t('物料名称'),
           //   align: 'center',
-          //   dataIndex: 'goodsName',
+          //   dataIndex: 'materialName',
           // },
           // {
           //   title: this.$t('物料件号'),
           //   align: 'center',
-          //   dataIndex: 'goodsNo',
+          //   dataIndex: 'materialCode',
           // },
           {
             title: this.$t('供应商代码'),
@@ -91,7 +91,7 @@
           {
             title: this.$t('供应商名称'),
             align: 'center',
-            dataIndex: 'supplyName',
+            dataIndex: 'supplierName',
           },
           {
             title: this.$t('供应商物料编码'),
@@ -216,7 +216,7 @@
         this.loading = true
         this.dataSource = []
         getAction(this.url.listByMainId, {
-          id: record.goodsNo
+          id: record.materialCode
         }).then((res) => {
           if (res.success) {
             this.dataSource = res.result.records

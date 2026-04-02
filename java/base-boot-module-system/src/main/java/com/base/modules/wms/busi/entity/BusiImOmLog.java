@@ -100,11 +100,11 @@ public class BusiImOmLog implements Serializable {
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
 	/**客户号*/
 	@Excel(name = "客户号", width = 15)
     @ApiModelProperty(value = "客户号")
@@ -135,18 +135,18 @@ public class BusiImOmLog implements Serializable {
     @ApiModelProperty(value = "出库类型")
     private java.lang.String outmType;
 	/**仓库编号*/
-	@Excel(name = "仓库编号", width = 15, dicCode = "conf_wh,wh_name,wh_no")
-	@Dict(dicCode = "conf_wh,wh_name,wh_no")
+	@Excel(name = "仓库编号", width = 15, dicCode = "conf_wh,wh_name,warehouse_code")
+	@Dict(dicCode = "conf_wh,wh_name,warehouse_code")
     @ApiModelProperty(value = "仓库编号")
     private java.lang.String whno;
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**计划数量*/
 	@Excel(name = "计划数量", width = 15)
     @ApiModelProperty(value = "计划数量")

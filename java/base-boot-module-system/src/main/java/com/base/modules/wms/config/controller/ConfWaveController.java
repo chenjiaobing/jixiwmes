@@ -84,11 +84,11 @@ public class ConfWaveController extends BaseController<ConfWave, IConfWaveServic
 		confWave.setIsDel("0");
 		confWave.setBcNo(code);
 
-		String whNos = confWave.getWhNo();
-		if (StringUtils.isNotBlank(whNos)){
-			String[] split = whNos.split(",");
+		String warehouseCodes = confWave.getWarehouseCode();
+		if (StringUtils.isNotBlank(warehouseCodes)){
+			String[] split = warehouseCodes.split(",");
 			LambdaQueryWrapper<ConfWh> qwWh = new LambdaQueryWrapper<>();
-			qwWh.in(ConfWh::getWhNo,Arrays.asList(split));
+			qwWh.in(ConfWh::getWarehouseCode,Arrays.asList(split));
 			List<ConfWh> confWhs = whService.list(qwWh);
 			for (ConfWh confWh : confWhs) {
 				if(confWh!=null){
@@ -117,12 +117,12 @@ public class ConfWaveController extends BaseController<ConfWave, IConfWaveServic
 	@PutMapping(value = "/edit")
 	public Result<?> edit(@RequestBody ConfWave confWave) {
 
-		String whNos = confWave.getWhNo();
-		if (StringUtils.isNotBlank(whNos)){
-			String[] split = whNos.split(",");
+		String warehouseCodes = confWave.getWarehouseCode();
+		if (StringUtils.isNotBlank(warehouseCodes)){
+			String[] split = warehouseCodes.split(",");
 
 			LambdaQueryWrapper<ConfWh> qwWh = new LambdaQueryWrapper<>();
-			qwWh.in(ConfWh::getWhNo,Arrays.asList(split));
+			qwWh.in(ConfWh::getWarehouseCode,Arrays.asList(split));
 			List<ConfWh> confWhs = whService.list(qwWh);
 			for (ConfWh confWh : confWhs) {
 				if(confWh!=null){

@@ -1,12 +1,10 @@
 package com.base.modules.wms.busi.service;
 
-import com.base.modules.wms.busi.entity.BusiStockFreeze;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.base.modules.wms.busi.entity.BusiStockFreeze;
 import com.base.modules.wms.busi.entity.BusiTaskIm;
 import com.base.modules.wms.busi.pdaapi.entity.ApiEntity;
-import org.apache.ibatis.annotations.Param;
 
-import java.math.BigDecimal;
 import java.util.Map;
 
 /**
@@ -27,4 +25,6 @@ public interface IBusiStockFreezeService extends IService<BusiStockFreeze> {
     Map<String, String> getStatusTotal();
 
     BusiStockFreeze querySumNum(ApiEntity busiStock);
+
+    boolean checkFreezeByStackNo(String stackNo);
 }

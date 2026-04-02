@@ -51,10 +51,10 @@
 						托盘号：<text>{{item.stackNo}}</text>
 					</view>
 					<view class="info-detail">
-						物料件号:<text>{{item.goodsNo}}</text>
+						物料件号:<text>{{item.materialCode}}</text>
 					</view>
 					<view class="info-detail">
-						物料名称：<text>{{item.goodsName}}</text>
+						物料名称：<text>{{item.materialName}}</text>
 					</view>
 					<view class="info-detail">
 						批次：<text>{{item.produceBatchNo}}</text>

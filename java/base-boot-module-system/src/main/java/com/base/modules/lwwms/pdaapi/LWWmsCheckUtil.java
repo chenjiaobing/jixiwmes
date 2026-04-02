@@ -298,14 +298,14 @@ public class LWWmsCheckUtil {
                     qwStockWv.isNotNull(BusiStockWv::getStackNo);
                     List<BusiStockWv> list = busiStockWvService.list(qwStockWv);
                     Map<String, List<BusiStockWv>> collect = list.stream().collect(groupingBy(item -> {
-                        String sb = item.getGoodsNo() + item.getSuplyCode() + item.getImBatchNo() + item.getProduceBatchNo() +
-                                item.getBinv() + item.getUseType() + item.getStorageCode() + item.getWhNo();
+                        String sb = item.getMaterialCode() + item.getSupplierCode() + item.getImBatchNo() + item.getProduceBatchNo() +
+                                item.getBinv() + item.getUseType() + item.getStorageCode() + item.getWarehouseCode();
                         return sb;
                     }));
                     if (collect.size() > 1) {
                         message = "T001(07):不同仓库，储位，物料，生产日期，生产批次，BIN值不能同时使用此功能，请重新扫描！";
                     } else if (!CollectionUtils.isEmpty(list)) {
-                        whNO = list.get(0).getWhNo();
+                        whNO = list.get(0).getWarehouseCode();
                     }
                 }
                 if (StringUtils.isBlank(message)) {
@@ -330,16 +330,16 @@ public class LWWmsCheckUtil {
                     message = String.format("T001(10):%s:仓位不存在！", query05);
                 } else {
                     String goodsStorTypeNo = bin.getGoodsStorTypeNo();
-                    ConfStorType storType = wmsRedisUtil.queryStorType(goodsStorTypeNo, bin.getWhNo());
+                    ConfStorType storType = wmsRedisUtil.queryStorType(goodsStorTypeNo, bin.getWarehouseCode());
                     if (storType == null) {
-                        message = String.format("T001(11):%s:仓库：%s：存储类型不存在！", bin.getWhNo(),storType);
+                        message = String.format("T001(11):%s:仓库：%s：存储类型不存在！", bin.getWarehouseCode(),storType);
                     }
-                    if (StringUtil.isNotEmpty(whNO) && !whNO.equals(bin.getWhNo())) {
-                        message = String.format("T001(12):%s:仓库：%s：扫描仓库必须一样！", whNO,bin.getWhNo());
+                    if (StringUtil.isNotEmpty(whNO) && !whNO.equals(bin.getWarehouseCode())) {
+                        message = String.format("T001(12):%s:仓库：%s：扫描仓库必须一样！", whNO,bin.getWarehouseCode());
                     }
                     if (wmsCheckUtil.getProdLw()) {
                         if (StringUtils.isBlank(message)) {
-                            message = checkwhNoauth(whNO, login, apiEntity.getListType());
+                            message = checkwarehouseCodeauth(whNO, login, apiEntity.getListType());
                         }
                     }
                 }
@@ -380,15 +380,15 @@ public class LWWmsCheckUtil {
             List<BusiStockWv> listtemp = busiStockWvService.list(qwStockWv);
             for (BusiStockWv stockWv : listtemp) {
                 if (STOCK_STATUS_ZY.equals(stockWv.getStorageType())) {
-                    if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_YIKU) && gongdancangku.contains(stockWv.getWhNo())) {
+                    if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_YIKU) && gongdancangku.contains(stockWv.getWarehouseCode())) {
                         message = String.format("T001(14):如果对工单操作，请选择工单直投和工单直退功能,请重新扫描 %s;", gongdancangku);
                         break;
                     }
-                    if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_YIKUGONGDANZHITUI) && !(gongdancangku.contains(stockWv.getWhNo()))) {
+                    if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_YIKUGONGDANZHITUI) && !(gongdancangku.contains(stockWv.getWarehouseCode()))) {
                         message = String.format("T001(15):如果对工单直退，箱码所在仓库只能是 %s,请重新扫描", gongdancangku);
                         break;
                     }
-                    if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_YIKUGONGDANZHITOU) && (gongdancangku.contains(stockWv.getWhNo()))) {
+                    if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_YIKUGONGDANZHITOU) && (gongdancangku.contains(stockWv.getWarehouseCode()))) {
                         message = String.format("T001(16):如果对工单直投，箱码所在仓库不能是 %s,请重新扫描", gongdancangku);
                         break;
                     }
@@ -411,14 +411,14 @@ public class LWWmsCheckUtil {
                     message = String.format("T001(20):%s：仓位不存在！", query05);
                 } else {
                     String goodsStorTypeNo = bin.getGoodsStorTypeNo();
-                    ConfStorType storType = wmsRedisUtil.queryStorType(goodsStorTypeNo, bin.getWhNo());
+                    ConfStorType storType = wmsRedisUtil.queryStorType(goodsStorTypeNo, bin.getWarehouseCode());
                     if (storType == null) {
-                        message = String.format("T001(21):%s：仓库 %s:存储类型不存在！", bin.getWhNo(),storType);
+                        message = String.format("T001(21):%s：仓库 %s:存储类型不存在！", bin.getWarehouseCode(),storType);
                     }
-                    whNO = bin.getWhNo();
+                    whNO = bin.getWarehouseCode();
                     if (wmsCheckUtil.getProdLw()) {
                         if (StringUtils.isBlank(message)) {
-                            message = checkwhNoauth(bin.getWhNo(), login, apiEntity.getListType());
+                            message = checkwarehouseCodeauth(bin.getWarehouseCode(), login, apiEntity.getListType());
                         }
                     }
                 }
@@ -426,7 +426,7 @@ public class LWWmsCheckUtil {
             for (BusiStockWv busiStockWv : listtemp) {
                 if (wmsCheckUtil.getProdLw()) {
                     if (StringUtils.isBlank(message)) {
-                        message = checkwhNoauth(busiStockWv.getWhNo(), login, apiEntity.getListType());
+                        message = checkwarehouseCodeauth(busiStockWv.getWarehouseCode(), login, apiEntity.getListType());
                         if (!StringUtils.isBlank(message)) {
                             break;
                         }
@@ -435,7 +435,7 @@ public class LWWmsCheckUtil {
                         try {
                             LambdaQueryWrapper<BusiWorkInfo> qwWorkInfo = new LambdaQueryWrapper<>();
                             qwWorkInfo.eq(BusiWorkInfo::getWorkNo, query05);
-                            qwWorkInfo.eq(BusiWorkInfo::getGoodsNo, busiStockWv.getGoodsNo());
+                            qwWorkInfo.eq(BusiWorkInfo::getMaterialCode, busiStockWv.getMaterialCode());
                             BusiWorkInfo workInfo = workInfoService.getOne(qwWorkInfo);
                             if (workInfo == null) {
                                 message = "T001(22):扫描箱码物料与工单不符！";
@@ -468,14 +468,14 @@ public class LWWmsCheckUtil {
 
         if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_XTZH)) {
 
-            String goodsNo = apiEntity.getQuery06(); // 特殊库存或新物料号
-            if (StringUtils.isNotBlank(goodsNo)) {
-                goodsNo = goodsNo.trim();
-                apiEntity.setQuery06(goodsNo);
+            String materialCode = apiEntity.getQuery06(); // 特殊库存或新物料号
+            if (StringUtils.isNotBlank(materialCode)) {
+                materialCode = materialCode.trim();
+                apiEntity.setQuery06(materialCode);
             }
-            BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+            BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
             if (goods == null) {
-                message = String.format("T001(26):%s：物料编号不存在！", goodsNo);
+                message = String.format("T001(26):%s：物料编号不存在！", materialCode);
             }
             if (StringUtils.isBlank(query27)) {
                 message = "T001(27):箱码不能为空";
@@ -575,17 +575,17 @@ public class LWWmsCheckUtil {
                 if (bin == null) {
                     message = String.format("T001(41):%s：仓位不存在！", query03);
                 } else {
-                    if ("9999".equals(bin.getWhNo())) {
-                        message = String.format("T001(42):%s：仓库不能为9999！", bin.getWhNo());
+                    if ("9999".equals(bin.getWarehouseCode())) {
+                        message = String.format("T001(42):%s：仓库不能为9999！", bin.getWarehouseCode());
                     } else {
                         String goodsStorTypeNo = bin.getGoodsStorTypeNo();
-                        ConfStorType storType = wmsRedisUtil.queryStorType(goodsStorTypeNo, bin.getWhNo());
+                        ConfStorType storType = wmsRedisUtil.queryStorType(goodsStorTypeNo, bin.getWarehouseCode());
                         if (storType == null) {
-                            message = String.format("T001(43):%s：仓库 %s：存储类型不存在！", bin.getWhNo(),storType);
+                            message = String.format("T001(43):%s：仓库 %s：存储类型不存在！", bin.getWarehouseCode(),storType);
                         }
                         if (wmsCheckUtil.getProdLw()) {
                             if (StringUtils.isBlank(message)) {
-                                message = checkwhNoauth(bin.getWhNo(), login, apiEntity.getListType());
+                                message = checkwarehouseCodeauth(bin.getWarehouseCode(), login, apiEntity.getListType());
                             }
                         }
                     }
@@ -593,7 +593,7 @@ public class LWWmsCheckUtil {
             }
         }
         if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_XIAJIA)) {
-            String whNo = "";
+            String warehouseCode = "";
             if (StringUtils.isBlank(query11)) {
                 message = "T001(44):请扫描箱号！";
             } else {
@@ -624,22 +624,22 @@ public class LWWmsCheckUtil {
                 if (stacks != null && stacks.size() > 0) {
                     BusiStockWv stockWv = stacks.get(0);
                     String storageCode = stockWv.getStorageCode();
-                    whNo = stockWv.getWhNo();
+                    warehouseCode = stockWv.getWarehouseCode();
                     if (StringUtils.isNotBlank(storageCode)) {
                         // 检查供应商
                         if ("1".equals(supCheck)) {
                             if (StringUtils.isNotBlank(query02)) {
-                                if (!query02.equals(stockWv.getSuplyCode())) {
-                                    message = String.format("T001(45):%s：库存供应商 %s :供应商错误！", query02,stockWv.getSuplyCode());
+                                if (!query02.equals(stockWv.getSupplierCode())) {
+                                    message = String.format("T001(45):%s：库存供应商 %s :供应商错误！", query02,stockWv.getSupplierCode());
                                 }
                             } else {
-                                if (StringUtils.isNotBlank(stockWv.getSuplyCode())) {
-                                    message = String.format("T001(46):%s：库存供应商 %s :供应商错误！", query02,stockWv.getSuplyCode());
+                                if (StringUtils.isNotBlank(stockWv.getSupplierCode())) {
+                                    message = String.format("T001(46):%s：库存供应商 %s :供应商错误！", query02,stockWv.getSupplierCode());
                                 }
                             }
                         }
-                        if (!query04.equals(stockWv.getGoodsNo())) {
-                            message = String.format("T001(47):%s：库存 %s:物料错误！", query04,stockWv.getGoodsNo());
+                        if (!query04.equals(stockWv.getMaterialCode())) {
+                            message = String.format("T001(47):%s：库存 %s:物料错误！", query04,stockWv.getMaterialCode());
                         }
                         // 检查Bin
                         if ("1".equals(binCheck)) {
@@ -692,7 +692,7 @@ public class LWWmsCheckUtil {
                         }
                         if (wmsCheckUtil.getProdLw()) {
                             if (StringUtils.isBlank(message)) {
-                                message = checkwhNoauth(whNo, login, apiEntity.getListType());
+                                message = checkwarehouseCodeauth(warehouseCode, login, apiEntity.getListType());
                             }
                         }
 
@@ -710,9 +710,9 @@ public class LWWmsCheckUtil {
             if (StringUtils.isEmpty(message)) {
                 LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
                 qwTask.in(BusiTaskIm::getLinkNo, query01.split(","));
-                qwTask.eq(BusiTaskIm::getGoodsNo, query04);
+                qwTask.eq(BusiTaskIm::getMaterialCode, query04);
                 if (StringUtils.isNotBlank(query02)) {
-                    qwTask.eq(BusiTaskIm::getSuplyCode, query02);
+                    qwTask.eq(BusiTaskIm::getSupplierCode, query02);
                 }
                 if (StringUtils.isNotBlank(query09)) {
                     qwTask.eq(BusiTaskIm::getBinv, query09);
@@ -727,8 +727,8 @@ public class LWWmsCheckUtil {
                     message = "T001(58):未找到任务！";
                 } else {
                     for (BusiTaskIm busiTaskIm : list) {
-                        if (!busiTaskIm.getWhNo().equals(whNo)) {
-                            message = String.format("T001(59):箱码仓库:%s;任务仓库:%s,不一致！", whNo,busiTaskIm.getWhNo());
+                        if (!busiTaskIm.getWarehouseCode().equals(warehouseCode)) {
+                            message = String.format("T001(59):箱码仓库:%s;任务仓库:%s,不一致！", warehouseCode,busiTaskIm.getWarehouseCode());
                         }
                     }
                 }
@@ -818,7 +818,7 @@ public class LWWmsCheckUtil {
             }
         }
         if (apiEntity.getListType().equals(CommonConstantLW.TASK_TYPE_SHANGJIA)) {
-            String whNo = "";
+            String warehouseCode = "";
             if (StringUtils.isBlank(query03)) {
                 message = "T001(75):请扫描目标仓位！";
             } else {
@@ -826,15 +826,15 @@ public class LWWmsCheckUtil {
                 if (bin == null) {
                     message = String.format("T001(76):%s:仓位不存在！", query03);
                 } else {
-                    whNo = bin.getWhNo();
+                    warehouseCode = bin.getWarehouseCode();
                     String goodsStorTypeNo = bin.getGoodsStorTypeNo();
-                    ConfStorType storType = wmsRedisUtil.queryStorType(goodsStorTypeNo, bin.getWhNo());
+                    ConfStorType storType = wmsRedisUtil.queryStorType(goodsStorTypeNo, bin.getWarehouseCode());
                     if (storType == null) {
-                        message = String.format("T001(77):%s:仓库%s:存储类型不存在！", bin.getWhNo(),storType);
+                        message = String.format("T001(77):%s:仓库%s:存储类型不存在！", bin.getWarehouseCode(),storType);
                     }
                     if (wmsCheckUtil.getProdLw()) {
                         if (StringUtils.isBlank(message)) {
-                            message = checkwhNoauth(bin.getWhNo(), login, apiEntity.getListType());
+                            message = checkwarehouseCodeauth(bin.getWarehouseCode(), login, apiEntity.getListType());
                         }
                     }
                 }
@@ -850,8 +850,8 @@ public class LWWmsCheckUtil {
                         qwTaskIm.eq(BusiTaskIm::getTaskStatus, TASK_STATUS_WWC);
                         BusiTaskIm taskIm = busiTaskImService.getOne(qwTaskIm, false);
                         if (taskIm != null) {
-                            if (!whNo.equals(taskIm.getWhNo())) {
-                                message = String.format("T001(79):%s:此仓位不是%s:仓库下的！", query03, taskIm.getWhNo());
+                            if (!warehouseCode.equals(taskIm.getWarehouseCode())) {
+                                message = String.format("T001(79):%s:此仓位不是%s:仓库下的！", query03, taskIm.getWarehouseCode());
                                 break;
                             }
                         }
@@ -882,10 +882,10 @@ public class LWWmsCheckUtil {
             } else {
                 message = "T001(83):数量不能为空！";
             }
-            String whNo = "test";
+            String warehouseCode = "test";
             BaseBin bin = baseBinService.getByBinNoOrRfid(query11);
             if (bin != null) {
-                whNo = bin.getWhNo();
+                warehouseCode = bin.getWarehouseCode();
             } else {
                 message = "T001(84):储位不存在！";
             }
@@ -915,23 +915,23 @@ public class LWWmsCheckUtil {
             if (StringUtils.isBlank(query05)) {
                 message = "T001(89):储位不能为空！";
             }
-//            String werks = "test";
+//            String factory = "test";
 //            String lgort = "test";
-//            String whNo = "test";
+//            String warehouseCode = "test";
 //            BaseBin bin = baseBinService.getByBinNoOrRfid(query09);
 //            if (bin != null) {
-//                whNo = bin.getWhNo();
+//                warehouseCode = bin.getWarehouseCode();
 //            }else{
 //                message = "储位不存在！";
 //            }
-//            ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, whNo).one();
+//            ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, warehouseCode).one();
 //            if (one != null) {
-//                werks = one.getFactoryNo();
+//                factory = one.getFactory();
 //                lgort = one.getAddrNo();
 //            }else{
 //                message = "仓库不存在！";
 //            }
-//            if(!werks.equals(query12)){
+//            if(!factory.equals(query12)){
 //                message = "根据储位得到的工厂与系统指定的工厂不符！";
 //            }
 //            if(!lgort.equals(query20)){
@@ -961,23 +961,23 @@ public class LWWmsCheckUtil {
             if (StringUtils.isBlank(query09)) {
                 message = "T001(94):储位不能为空！";
             }
-            String werks = "test";
+            String factory = "test";
             String lgort = "test";
-            String whNo = "test";
+            String warehouseCode = "test";
             BaseBin bin = baseBinService.getByBinNoOrRfid(query09);
             if (bin != null) {
-                whNo = bin.getWhNo();
+                warehouseCode = bin.getWarehouseCode();
             } else {
                 message = "T001(95):储位不存在！";
             }
-            ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, whNo).one();
+            ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, warehouseCode).one();
             if (one != null) {
-                werks = one.getFactoryNo();
+                factory = one.getFactory();
                 lgort = one.getAddrNo();
             } else {
                 message = "T001(96):仓库不存在！";
             }
-            if (!werks.equals(query12)) {
+            if (!factory.equals(query12)) {
                 message = "T001(97):根据储位得到的工厂与系统指定的工厂不符！";
             }
 //            if (!lgort.equals(query20)) {
@@ -1250,24 +1250,24 @@ public class LWWmsCheckUtil {
             return null;
         }
         // 整托移库
-        String werks411k = dictService.queryDictTextByKey("wmsykbwart", "werks411k");
+        String factory411k = dictService.queryDictTextByKey("wmsykbwart", "factory411k");
         String lgort411k = dictService.queryDictTextByKey("wmsykbwart", "lgort411k");
-        String werks = "test";
+        String factory = "test";
         String lgort = "test";
-        String whNo = "test";
+        String warehouseCode = "test";
         BaseBin bin = baseBinService.getByBinNoOrRfid(query05);
         if (bin != null) {
-            whNo = bin.getWhNo();
+            warehouseCode = bin.getWarehouseCode();
         }
-        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, whNo).one();
+        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, warehouseCode).one();
         if (one != null) {
-            werks = one.getFactoryNo();
+            factory = one.getFactory();
             lgort = one.getAddrNo();
         }
         String usetype = stockWv.getUseType();
 
-        if (StringUtil.isNotEmpty(werks411k)
-                && werks411k.contains(werks)
+        if (StringUtil.isNotEmpty(factory411k)
+                && factory411k.contains(factory)
                 && StringUtil.isNotEmpty(lgort411k)
                 && lgort411k.contains(lgort)
                 && StringUtil.isNotEmpty(stockWv.getUseType()) &&
@@ -1284,19 +1284,19 @@ public class LWWmsCheckUtil {
         tuiliaobox.setLinkNo(linkno);
         tuiliaobox.setAssboxno(stockWv.getStackNo());
         tuiliaobox.setBoxNum(new BigDecimal(query06));
-        tuiliaobox.setGoodsNo(stockWv.getGoodsNo());
-        tuiliaobox.setGoodsName(stockWv.getGoodsName());
+        tuiliaobox.setMaterialCode(stockWv.getMaterialCode());
+        tuiliaobox.setMaterialName(stockWv.getMaterialName());
         tuiliaobox.setProcharg(stockWv.getImBatchNo());
         tuiliaobox.setCharg(stockWv.getProduceBatchNo());
         tuiliaobox.setUnit(stockWv.getUnit());
         tuiliaobox.setType(CommonConstantLW.TASK_TYPE_GDZT);
-        tuiliaobox.setWerks(werks);
+        tuiliaobox.setFactory(factory);
         tuiliaobox.setLgort(lgort);
         tuiliaobox.setRsnum(null);
         tuiliaobox.setRspos(null);
         tuiliaobox.setDrbs(generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_IM_BOX, CommonConstantLW.TASK_TYPE_GDZT));
-        tuiliaobox.setSuplyCode(stockWv.getSuplyCode());
-        tuiliaobox.setSuplyName(stockWv.getSuplyName());
+        tuiliaobox.setSupplierCode(stockWv.getSupplierCode());
+        tuiliaobox.setSupplierName(stockWv.getSupplierName());
         tuiliaobox.setPdNum(new BigDecimal(query06));
         tuiliaobox.setBinNo(query05);
         tuiliaobox.setBoxNo(newBoxNo);
@@ -1403,8 +1403,8 @@ public class LWWmsCheckUtil {
         String code = generateCodeUtil.generateCode(CommonConstantLW.TABLE_NAME_BUSI_CHECK_LOG, "10");
         BusiCheckLog busiCheckLog = new BusiCheckLog();
         busiCheckLog.setCheckNo(code);
-        busiCheckLog.setGoodsNo(apiEntity.getQuery04());
-        busiCheckLog.setGoodsName(apiEntity.getQuery05());
+        busiCheckLog.setMaterialCode(apiEntity.getQuery04());
+        busiCheckLog.setMaterialName(apiEntity.getQuery05());
         busiCheckLog.setCheckResult(apiEntity.getQuery09());
         busiCheckLog.setCheckNum(new BigDecimal(apiEntity.getQuery07()));
         busiCheckLog.setNgNum(new BigDecimal(apiEntity.getQuery08()));
@@ -1419,8 +1419,8 @@ public class LWWmsCheckUtil {
         busiCheckLog.setPriority("");
         busiCheckLog.setLinkNo(apiEntity.getQuery01());
         busiCheckLog.setLinkLineItemNo(apiEntity.getQuery26());
-        busiCheckLog.setSuplyCode(apiEntity.getQuery02());
-        busiCheckLog.setSuplyName(apiEntity.getQuery03());
+        busiCheckLog.setSupplierCode(apiEntity.getQuery02());
+        busiCheckLog.setSupplierName(apiEntity.getQuery03());
         busiCheckLog.setCheckCode("");
         busiCheckLog.setCheckItem(apiEntity.getQuery09());
         String linkNo = busiCheckLog.getLinkNo();
@@ -1432,7 +1432,7 @@ public class LWWmsCheckUtil {
         busiCheckLog.setLinkType(im.getOrderType());
         busiCheckLog.setCheckType(imInfo.getMianjianType());
 
-        ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(im.getWhNo());
+        ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(im.getWarehouseCode());
         if (CommonConstantLW.BUSI_STATUS_1.equals(whControl.getIsDsf())) {
             // 第三方库
             if (CommonConstantLW.TASK_JIANYAN_SHOUHUO.equals(query30)) {
@@ -1473,11 +1473,11 @@ public class LWWmsCheckUtil {
                     List<ReqSrmZhiJianBO> list2 = new ArrayList<>();
                     ReqSrmZhiJianBO bo = new ReqSrmZhiJianBO();
                     ReqSrmZhiJianListBO reqSrmZhiJianListBO = new ReqSrmZhiJianListBO();
-                    bo.setSupplierCode(busiCheckLog.getSuplyCode());//供应商编码
-                    bo.setSupplierName(busiCheckLog.getSuplyName());//供应商名称
-                    ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, im.getWhNo()).one();
+                    bo.setSupplierCode(busiCheckLog.getSupplierCode());//供应商编码
+                    bo.setSupplierName(busiCheckLog.getSupplierName());//供应商名称
+                    ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, im.getWarehouseCode()).one();
                     if (one != null) {
-                        bo.setFactory(one.getFactoryNo());//公司名称
+                        bo.setFactory(one.getFactory());//公司名称
                         bo.setStorageLocation(one.getAddrNo());//库存地点
 
                     }
@@ -1493,8 +1493,8 @@ public class LWWmsCheckUtil {
                         reqSrmZhiJianListBO.setSourceItemNumber(imInfo.getLineItemNo());
                         reqSrmZhiJianListBO.setOrderNumber(imInfo.getAttr3());
                         reqSrmZhiJianListBO.setOrderItemNumber(imInfo.getAttr4());
-                        reqSrmZhiJianListBO.setMaterialNumber(imInfo.getGoodsNo());
-                        reqSrmZhiJianListBO.setMaterialName(imInfo.getGoodsName());
+                        reqSrmZhiJianListBO.setMaterialNumber(imInfo.getMaterialCode());
+                        reqSrmZhiJianListBO.setMaterialName(imInfo.getMaterialName());
                         reqSrmZhiJianListBO.setTestResult(query30);
                         reqSrmZhiJianListBO.setCheckQuantity(apiEntity.getQuery07());
                         reqSrmZhiJianListBO.setNumberDefectiveProducts(apiEntity.getQuery08());
@@ -1627,9 +1627,9 @@ public class LWWmsCheckUtil {
         if (CommonConstantLW.TASK_JIANYAN_QR.equals(query30)) {
             LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
             qwTask.in(BusiTaskIm::getLinkNo, query01.split(","));
-            qwTask.eq(BusiTaskIm::getGoodsNo, query04);
+            qwTask.eq(BusiTaskIm::getMaterialCode, query04);
             if (StringUtils.isNotEmpty(query02)) {
-                qwTask.eq(BusiTaskIm::getSuplyCode, query02);
+                qwTask.eq(BusiTaskIm::getSupplierCode, query02);
             }
             if (StringUtils.isNotBlank(query09)) {
                 qwTask.eq(BusiTaskIm::getBinv, query09);
@@ -1650,9 +1650,9 @@ public class LWWmsCheckUtil {
             List<BusiTaskIm> taskIms = busiTaskImService.list(qwTask);
             long end = System.currentTimeMillis();
             log.info("下架IO耗时:" + (end - start) + " 单号:" + query01);
-            String whNo = "";
+            String warehouseCode = "";
             if (!CollectionUtils.isEmpty(taskIms)) {
-                whNo = taskIms.get(0).getWhNo();
+                warehouseCode = taskIms.get(0).getWarehouseCode();
             } else {
                 throw new JeecgBootException("T001(107):根据箱码查询不到下架任务");
             }
@@ -1660,23 +1660,23 @@ public class LWWmsCheckUtil {
             long start1 = System.currentTimeMillis();
             BusiTaskIm taskIm1 = taskIms.get(0);
             String userType = null;
-            String goodsNo = null;
+            String materialCode = null;
             if (StringUtils.isNotBlank(query15)) {
                 userType = taskIm1.getImGoodsType();
             }
             if (StringUtils.isNotBlank(query15)) {
-                goodsNo = query04;
+                materialCode = query04;
             }
-            List<BusiStockWv> stacks = busiStockWvService.getByStackNo(whNo, query11, null, userType,goodsNo);
+            List<BusiStockWv> stacks = busiStockWvService.getByStackNo(warehouseCode, query11, null, userType,materialCode);
             long end1 = System.currentTimeMillis();
             log.info("下架IO耗时1:" + (end1 - start1) + " 单号:" + query01);
             if (CollectionUtils.isEmpty(stacks)) {
-                throw new JeecgBootException(String.format("T001(108):%s：仓库%s：根据箱码查询不到库存任务", whNo,query11));
+                throw new JeecgBootException(String.format("T001(108):%s：仓库%s：根据箱码查询不到库存任务", warehouseCode,query11));
             }
             BigDecimal sum = taskIms.stream().map(item -> item.getTaskNum().subtract(item.getCompleteNum())).reduce(BigDecimal.ZERO, BigDecimal::add);
             BigDecimal sum1 = stacks.stream().map(BusiStockWv::getStockNum).reduce(BigDecimal.ZERO, BigDecimal::add);
             if (StringUtils.isNotBlank(query15)) {
-                List<BusiStockWv> stacks1 = busiStockWvService.getByStackNo(whNo, query11, null);
+                List<BusiStockWv> stacks1 = busiStockWvService.getByStackNo(warehouseCode, query11, null);
                 sum1 = stacks1.stream().map(BusiStockWv::getStockNum).reduce(BigDecimal.ZERO, BigDecimal::add);
             }
             BusiImBox box = null;
@@ -1780,18 +1780,18 @@ public class LWWmsCheckUtil {
             if (sum.compareTo(sum1) < 0) {
                 box.setBoxNum(xj);
                 // 保存新箱码
-                box.setGoodsNo(stock.getGoodsNo());
-                box.setGoodsName(stock.getGoodsName());
+                box.setMaterialCode(stock.getMaterialCode());
+                box.setMaterialName(stock.getMaterialName());
                 box.setUnit(stock.getUnit());
-                box.setSuplyCode(stock.getSuplyCode());
-                box.setSuplyName(stock.getSuplyName());
+                box.setSupplierCode(stock.getSupplierCode());
+                box.setSupplierName(stock.getSupplierName());
                 box.setProcharg(stock.getProduceBatchNo());
                 box.setCharg(stock.getImBatchNo());
                 box.setBinv(stock.getBinv());
                 box.setAttr3(stock.getUseType());
                 box.setAssboxno(stock.getStackNo());
                 if ("1020".equals(boxtype)) {
-                    boxNo = box.getGoodsNo() + "-" + xj + "-" + box.getCharg() + boxtype + "-" + generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_IM_BOX, "1020");
+                    boxNo = box.getMaterialCode() + "-" + xj + "-" + box.getCharg() + boxtype + "-" + generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_IM_BOX, "1020");
                     box.setBoxNo(boxNo);
                 }
                 busiImBoxService.save(box);
@@ -1828,7 +1828,7 @@ public class LWWmsCheckUtil {
             // 将对应占用库存转为良品
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.ne(BusiStockWv::getStackNo, stockWv.getStackNo());
-            qwStockWv.eq(BusiStockWv::getGoodsNo, stockWv.getGoodsNo());
+            qwStockWv.eq(BusiStockWv::getMaterialCode, stockWv.getMaterialCode());
 
             String xiajiacheck = dictService.getTextByCode("BusiXijiaConfig", "xiajiacheck");
             String kucunTypeCheck = "0";
@@ -1846,12 +1846,12 @@ public class LWWmsCheckUtil {
             } catch (Exception e) {
             }
             if ("1".equals(supCheck)) {
-                if (StringUtils.isNotBlank(stockWv.getSuplyCode())) {
-                    qwStockWv.eq(BusiStockWv::getSuplyCode, stockWv.getSuplyCode());
+                if (StringUtils.isNotBlank(stockWv.getSupplierCode())) {
+                    qwStockWv.eq(BusiStockWv::getSupplierCode, stockWv.getSupplierCode());
                 } else {
                     qwStockWv.and(q -> {
-                        q.eq(BusiStockWv::getSuplyCode, "")
-                                .or().isNull(BusiStockWv::getSuplyCode);
+                        q.eq(BusiStockWv::getSupplierCode, "")
+                                .or().isNull(BusiStockWv::getSupplierCode);
                     });
                 }
             }
@@ -1900,7 +1900,7 @@ public class LWWmsCheckUtil {
             qwStockWv.gt(BusiStockWv::getStockNum, 0);
             qwStockWv.ne(BusiStockWv::getStorageCode, "");
             qwStockWv.isNotNull(BusiStockWv::getStorageCode);
-            qwStockWv.eq(BusiStockWv::getWhNo, stockWv.getWhNo());
+            qwStockWv.eq(BusiStockWv::getWarehouseCode, stockWv.getWarehouseCode());
             long start10 = System.currentTimeMillis();
             List<BusiStockWv> list = busiStockWvService.list(qwStockWv);
             long end10 = System.currentTimeMillis();
@@ -1984,7 +1984,7 @@ public class LWWmsCheckUtil {
             // 将对应占用库存转为良品
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.ne(BusiStockWv::getStackNo, stockWv.getStackNo());
-            qwStockWv.eq(BusiStockWv::getGoodsNo, stockWv.getGoodsNo());
+            qwStockWv.eq(BusiStockWv::getMaterialCode, stockWv.getMaterialCode());
 
             String xiajiacheck = dictService.getTextByCode("BusiXijiaConfig", "xiajiacheck");
             String kucunTypeCheck = "0";
@@ -2002,12 +2002,12 @@ public class LWWmsCheckUtil {
             } catch (Exception e) {
             }
             if ("1".equals(supCheck)) {
-                if (StringUtils.isNotBlank(stockWv.getSuplyCode())) {
-                    qwStockWv.eq(BusiStockWv::getSuplyCode, stockWv.getSuplyCode());
+                if (StringUtils.isNotBlank(stockWv.getSupplierCode())) {
+                    qwStockWv.eq(BusiStockWv::getSupplierCode, stockWv.getSupplierCode());
                 } else {
                     qwStockWv.and(q -> {
-                        q.eq(BusiStockWv::getSuplyCode, "")
-                                .or().isNull(BusiStockWv::getSuplyCode);
+                        q.eq(BusiStockWv::getSupplierCode, "")
+                                .or().isNull(BusiStockWv::getSupplierCode);
                     });
                 }
             }
@@ -2056,7 +2056,7 @@ public class LWWmsCheckUtil {
             qwStockWv.gt(BusiStockWv::getStockNum, 0);
             qwStockWv.ne(BusiStockWv::getStorageCode, "");
             qwStockWv.isNotNull(BusiStockWv::getStorageCode);
-            qwStockWv.eq(BusiStockWv::getWhNo, stockWv.getWhNo());
+            qwStockWv.eq(BusiStockWv::getWarehouseCode, stockWv.getWarehouseCode());
             long start10 = System.currentTimeMillis();
             List<BusiStockWv> list = busiStockWvService.list(qwStockWv);
             long end10 = System.currentTimeMillis();
@@ -2120,7 +2120,7 @@ public class LWWmsCheckUtil {
                 xjkc.setStackNo(boxNo);
             }
 
-            BaseBin baseBin = baseBinService.getByBinNoOrRfid(binNo, stockWv.getWhNo());
+            BaseBin baseBin = baseBinService.getByBinNoOrRfid(binNo, stockWv.getWarehouseCode());
             if (baseBin != null) {
                 xjkc.setStorageCode(baseBin.getBinNo());
             }
@@ -2425,10 +2425,10 @@ public class LWWmsCheckUtil {
         return message;
     }
 
-    public String checkwhNoauth(String whNo, LoginUser login, String opType) {
+    public String checkwarehouseCodeauth(String warehouseCode, LoginUser login, String opType) {
         String message = "";
         if (StringUtil.isEmpty(opType)) {
-            if (StringUtil.isEmpty(login.getWhNos()) || !login.getWhNos().contains(whNo)) {
+            if (StringUtil.isEmpty(login.getWarehouseCodes()) || !login.getWarehouseCodes().contains(warehouseCode)) {
                 message = "T001(112):该用户暂无操作权限,请检查人员主数据是否进行了仓库绑定 n";
                 return message;
             }
@@ -2445,8 +2445,8 @@ public class LWWmsCheckUtil {
             Boolean authCHeck = false;
             for (BaseUserConf baseUserConf : baseUserConfList) {
                 if (!StringUtil.isEmpty(baseUserConf.getConfItem()) && baseUserConf.getConfItem().contains(opType)) {
-                    if (StringUtil.isEmpty(baseUserConf.getWhNo()) || !baseUserConf.getWhNo().contains(whNo)) {
-                        message = String.format("T001(114):%s：该用户:对仓库：%s暂无:%s操作权限,请检查人员主数据是否进行了仓库绑定 1", login.getUsername(),whNo,opType);
+                    if (StringUtil.isEmpty(baseUserConf.getWarehouseCode()) || !baseUserConf.getWarehouseCode().contains(warehouseCode)) {
+                        message = String.format("T001(114):%s：该用户:对仓库：%s暂无:%s操作权限,请检查人员主数据是否进行了仓库绑定 1", login.getUsername(),warehouseCode,opType);
                         authCHeck = true;
                         return message;
                     } else {
@@ -2457,8 +2457,8 @@ public class LWWmsCheckUtil {
             if (!authCHeck) {
                 for (BaseUserConf baseUserConf : baseUserConfList) {
                     if (StringUtil.isEmpty(baseUserConf.getConfItem())) {
-                        if (StringUtil.isEmpty(baseUserConf.getWhNo()) || !baseUserConf.getWhNo().contains(whNo)) {
-                            message = String.format("T001(115):%s：该用户:对仓库：%s暂无操作权限,请检查人员主数据是否进行了仓库绑定 2", login.getUsername(),whNo);
+                        if (StringUtil.isEmpty(baseUserConf.getWarehouseCode()) || !baseUserConf.getWarehouseCode().contains(warehouseCode)) {
+                            message = String.format("T001(115):%s：该用户:对仓库：%s暂无操作权限,请检查人员主数据是否进行了仓库绑定 2", login.getUsername(),warehouseCode);
                             authCHeck = true;
                             return message;
                         } else {
@@ -2468,7 +2468,7 @@ public class LWWmsCheckUtil {
                 }
             }
             if (!authCHeck) {
-                message = String.format("T001(116):%s：该用户:对仓库：%s暂无:%s操作权限,请检查人员主数据是否进行了仓库绑定 3", login.getUsername(),whNo,opType);
+                message = String.format("T001(116):%s：该用户:对仓库：%s暂无:%s操作权限,请检查人员主数据是否进行了仓库绑定 3", login.getUsername(),warehouseCode,opType);
                 return message;
             }
         }
@@ -2507,7 +2507,7 @@ public class LWWmsCheckUtil {
 
         String unit = apiEntity.getQuery10(); //单位
         String type = apiEntity.getQuery11(); //类型：tuiku
-        String werks = apiEntity.getQuery12(); //工厂
+        String factory = apiEntity.getQuery12(); //工厂
         String id = apiEntity.getQuery15(); //id
         String suplycode = apiEntity.getQuery16(); //供应商编码
         String suplyname = apiEntity.getQuery17(); //供应商名称
@@ -2520,18 +2520,18 @@ public class LWWmsCheckUtil {
         tuikubox.setLinkNo(procode + "-" + System.currentTimeMillis());
         tuikubox.setAssboxno(boxno);
         tuikubox.setBoxNum(new BigDecimal(num));
-        tuikubox.setGoodsNo(goodsno);
-        tuikubox.setGoodsName(goodsname);
+        tuikubox.setMaterialCode(goodsno);
+        tuikubox.setMaterialName(goodsname);
         tuikubox.setProcharg(procharg);
         tuikubox.setCharg(charg);
         tuikubox.setUnit(unit);
         tuikubox.setType(type);
-        tuikubox.setWerks(werks);
+        tuikubox.setFactory(factory);
         tuikubox.setLgort(lgort);
 
         tuikubox.setDrbs(id);
-        tuikubox.setSuplyCode(suplycode);
-        tuikubox.setSuplyName(suplyname);
+        tuikubox.setSupplierCode(suplycode);
+        tuikubox.setSupplierName(suplyname);
         tuikubox.setPdNum(new BigDecimal(num));
         tuikubox.setBoxNo(boxno);
         List<BusiImBox> list = new ArrayList<>();
@@ -2568,7 +2568,7 @@ public class LWWmsCheckUtil {
         String procharg = apiEntity.getQuery18(); //批次号
         String charg = apiEntity.getQuery19(); //生产批次号
         String imdate = apiEntity.getQuery19(); //生产批次号
-        String werks = apiEntity.getQuery12(); //工厂
+        String factory = apiEntity.getQuery12(); //工厂
         String lgort = apiEntity.getQuery20(); //储位
         String attr3 = ""; //库存标识
 
@@ -2581,16 +2581,16 @@ public class LWWmsCheckUtil {
             BusiStockWv busiStockWv = liststcok.get(0);
             binno = busiStockWv.getStorageCode();
             unit = busiStockWv.getUnit(); //单位
-            suplycode = busiStockWv.getSuplyCode(); //供应商编码
-            suplyname = busiStockWv.getSuplyName(); //供应商名称
+            suplycode = busiStockWv.getSupplierCode(); //供应商编码
+            suplyname = busiStockWv.getSupplierName(); //供应商名称
             procharg = busiStockWv.getProduceBatchNo(); //批次号
             charg = busiStockWv.getImBatchNo(); //生产批次号
             imdate = busiStockWv.getImDate(); //生产批次号
             attr3 = busiStockWv.getUseType(); //库存标识
-            String whno = busiStockWv.getWhNo();
-            ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, whno).one();
+            String whno = busiStockWv.getWarehouseCode();
+            ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, whno).one();
             if (one != null) {
-                werks = one.getFactoryNo(); //工厂
+                factory = one.getFactory(); //工厂
                 lgort = one.getAddrNo(); //储位
             }
         }
@@ -2603,21 +2603,21 @@ public class LWWmsCheckUtil {
         tuiliaobox.setLinkNo(linkno);
         tuiliaobox.setAssboxno(boxno);
         tuiliaobox.setBoxNum(new BigDecimal(num));
-        tuiliaobox.setGoodsNo(goodsno);
-        tuiliaobox.setGoodsName(goodsname);
+        tuiliaobox.setMaterialCode(goodsno);
+        tuiliaobox.setMaterialName(goodsname);
         tuiliaobox.setProcharg(procharg);
         tuiliaobox.setCharg(charg);
         tuiliaobox.setRkrq(imdate);
         tuiliaobox.setUnit(unit);
         tuiliaobox.setType(type);
-        tuiliaobox.setWerks(werks);
+        tuiliaobox.setFactory(factory);
         tuiliaobox.setLgort(lgort);
         tuiliaobox.setRsnum(rsnum);
         tuiliaobox.setRspos(rspos);
         tuiliaobox.setDrbs(id);
 //        tuiliaobox.setDrbs("tuiliao" + StringUtil.currentTimeMillis());
-        tuiliaobox.setSuplyCode(suplycode);
-        tuiliaobox.setSuplyName(suplyname);
+        tuiliaobox.setSupplierCode(suplycode);
+        tuiliaobox.setSupplierName(suplyname);
         tuiliaobox.setPdNum(new BigDecimal(num));
         tuiliaobox.setBinNo(binno);
         tuiliaobox.setBoxNo(boxno);
@@ -2650,14 +2650,14 @@ public class LWWmsCheckUtil {
         String type = "touliao"; //类型：touliao
         String rspos = ""; //预留
         String rsnum = ""; //预留行
-        String goodsno = busiStockWv.getGoodsNo(); //物料号
-        String goodsname = busiStockWv.getGoodsName(); //物料描述
+        String goodsno = busiStockWv.getMaterialCode(); //物料号
+        String goodsname = busiStockWv.getMaterialName(); //物料描述
 
         String strMsg = null;
         try {
             LambdaQueryWrapper<BusiWorkInfo> qwWorkInfo = new LambdaQueryWrapper<>();
             qwWorkInfo.eq(BusiWorkInfo::getWorkNo, procode);
-            qwWorkInfo.eq(BusiWorkInfo::getGoodsNo, goodsno);
+            qwWorkInfo.eq(BusiWorkInfo::getMaterialCode, goodsno);
             BusiWorkInfo workInfo = workInfoService.getOne(qwWorkInfo);
             if (workInfo != null) {
                 BusiWork busiWorks = busiWorkService.lambdaQuery().eq(BusiWork::getWorkNo, procode).one();
@@ -2679,16 +2679,16 @@ public class LWWmsCheckUtil {
         if (StringUtils.isNotBlank(strMsg)) {
             throw new JeecgBootException("T001(118):扫描箱码物料与工单不符！");
         }
-        String suplycode = busiStockWv.getSuplyCode(); //供应商编码
-        String suplyname = busiStockWv.getSuplyName(); //供应商名称
+        String suplycode = busiStockWv.getSupplierCode(); //供应商编码
+        String suplyname = busiStockWv.getSupplierName(); //供应商名称
         String procharg = busiStockWv.getProduceBatchNo(); //批次号
         String charg = busiStockWv.getImBatchNo(); //生产批次号
-        String werks = ""; //工厂
+        String factory = ""; //工厂
         String lgort = ""; //储位
-        String whno = busiStockWv.getWhNo(); //储位
-        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, whno).one();
+        String whno = busiStockWv.getWarehouseCode(); //储位
+        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, whno).one();
         if (one != null) {
-            werks = one.getFactoryNo(); //工厂
+            factory = one.getFactory(); //工厂
             lgort = one.getAddrNo(); //储位
         }
         BusiImBox touliaobox = new BusiImBox();
@@ -2696,19 +2696,19 @@ public class LWWmsCheckUtil {
         touliaobox.setProcode(procode);
         touliaobox.setLinkNo(linkno);
         touliaobox.setBoxNum(new BigDecimal(num));
-        touliaobox.setGoodsNo(goodsno);
-        touliaobox.setGoodsName(goodsname);
+        touliaobox.setMaterialCode(goodsno);
+        touliaobox.setMaterialName(goodsname);
         touliaobox.setProcharg(procharg);
         touliaobox.setCharg(charg);
         touliaobox.setUnit(unit);
         touliaobox.setType(type);
-        touliaobox.setWerks(werks);
+        touliaobox.setFactory(factory);
         touliaobox.setLgort(lgort);
         touliaobox.setRsnum(rsnum);
         touliaobox.setRspos(rspos);
         touliaobox.setDrbs(System.currentTimeMillis() + boxno);
-        touliaobox.setSuplyCode(suplycode);
-        touliaobox.setSuplyName(suplyname);
+        touliaobox.setSupplierCode(suplycode);
+        touliaobox.setSupplierName(suplyname);
         touliaobox.setPdNum(new BigDecimal(num));
         touliaobox.setBoxNo(boxno);
         List<BusiImBox> list = new ArrayList<>();
@@ -2960,7 +2960,7 @@ public class LWWmsCheckUtil {
             if (StringUtil.isNotEmpty(query11)) {
                 LambdaQueryWrapper<BusiImInfo> queryWrapper = new LambdaQueryWrapper<>();
                 queryWrapper.eq(BusiImInfo::getImNo, query11);
-                queryWrapper.eq(BusiImInfo::getGoodsNo, mentry.getKey());
+                queryWrapper.eq(BusiImInfo::getMaterialCode, mentry.getKey());
                 List<BusiImInfo> one = busiImInfoService.list(queryWrapper);
                 if (one != null) {
                     for (BusiImInfo busiImInfo : one) {
@@ -3013,7 +3013,7 @@ public class LWWmsCheckUtil {
             LambdaQueryWrapper<BusiImBox> busiImBoxLambdaQueryWrapper = new LambdaQueryWrapper<>();
             busiImBoxLambdaQueryWrapper.eq(BusiImBox::getCharg,query08);
             busiImBoxLambdaQueryWrapper.eq(BusiImBox::getAttr1,CommonConstantLW.SX_SHANG_JIA_QU);
-            busiImBoxLambdaQueryWrapper.in(BusiImBox::getGoodsNo,Arrays.asList(strs.split(",")));
+            busiImBoxLambdaQueryWrapper.in(BusiImBox::getMaterialCode,Arrays.asList(strs.split(",")));
             List<BusiImBox> list = busiImBoxService.list(busiImBoxLambdaQueryWrapper);
             if(CollectionUtil.isNotEmpty(list)){
                 try {
@@ -3064,7 +3064,7 @@ public class LWWmsCheckUtil {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM");
         String dateStr = today.format(formatter);
         if (StringUtil.isEmpty(query09)) {
-            query09 = sxshengchengchaban(query11, dateStr, goods.getGoodsNo(), query02);
+            query09 = sxshengchengchaban(query11, dateStr, goods.getMaterialCode(), query02);
         }
         if (StringUtil.isNotEmpty(query13)) {
             LambdaQueryWrapper<BusiImBox> busiimboxquerywrapper = new LambdaQueryWrapper<>();
@@ -3110,7 +3110,7 @@ public class LWWmsCheckUtil {
             ApiEntity printApiEntity1 = new ApiEntity();
             // 查询机种关联物料
             LambdaQueryWrapper<LwCusWlData> lwcuswldatawrapper = new LambdaQueryWrapper<>();
-            lwcuswldatawrapper.eq(LwCusWlData::getMatnr, goods.getGoodsNo());
+            lwcuswldatawrapper.eq(LwCusWlData::getMatnr, goods.getMaterialCode());
             lwcuswldatawrapper.eq(LwCusWlData::getQuery10, "KHGLJZ");
             List<LwCusWlData> list = lwCusWlDataService.list(lwcuswldatawrapper);
             String kh = " ";
@@ -3130,7 +3130,7 @@ public class LWWmsCheckUtil {
             String printdateStr = printtoday.format(printformatter);
             printApiEntity1.setListType(mb + query021);
             printApiEntity1.setQuery01(kh); // 客户
-            printApiEntity1.setQuery02(goods.getGoodsNo()); // 物料名
+            printApiEntity1.setQuery02(goods.getMaterialCode()); // 物料名
             printApiEntity1.setQuery03(String.valueOf(totality)); // 数量
             printApiEntity1.setQuery04(printdateStr); //年月日
             printApiEntity1.setQuery05(String.valueOf(integer)); // 叉板号
@@ -3140,7 +3140,7 @@ public class LWWmsCheckUtil {
             wmsPrintUtil.SXprintHttpOrTcp(printApiEntity1);
             // 打印结束
         }
-        tuiliaobox.setWhNo(query02); // 仓库
+        tuiliaobox.setWarehouseCode(query02); // 仓库
         // 获取当前时间
         LocalDate today2 = LocalDate.now();
         DateTimeFormatter formatter2 = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -3150,8 +3150,8 @@ public class LWWmsCheckUtil {
         tuiliaobox.setAttr2(CommonConstantLW.TASK_STATUS_WWC_EN); // 任务状态
         tuiliaobox.setAttr3(query07); // 库位属性
         tuiliaobox.setBoxNum(totality); // 数量
-        tuiliaobox.setGoodsNo(split1[1]); // SKU
-        tuiliaobox.setGoodsName(goods.getGoodsName()); // 物料名称
+        tuiliaobox.setMaterialCode(split1[1]); // SKU
+        tuiliaobox.setMaterialName(goods.getMaterialName()); // 物料名称
         tuiliaobox.setUnit(goods.getBasicUnit()); // 单位
         tuiliaobox.setType(CommonConstantLW.TASK_TYPE_NARU); // 任务类型
         tuiliaobox.setLinkNo(query04); // 传票号
@@ -3167,7 +3167,7 @@ public class LWWmsCheckUtil {
             } else {
                 baocaikouchuapientity1.setQuery03(query09); // 叉板
             }
-            baocaikouchuapientity1.setQuery04(goods.getGoodsNo()); // 物料件号
+            baocaikouchuapientity1.setQuery04(goods.getMaterialCode()); // 物料件号
             baocaikouchuapientity1.setQuery07(String.valueOf(totality)); //
             baocaikouchuapientity1.setQuery08(query05); // 包材
             SXBaocaikouchu(baocaikouchuapientity1);
@@ -3192,8 +3192,8 @@ public class LWWmsCheckUtil {
         String query06 = apiEntity.getQuery06(); // 传票
         LambdaQueryWrapper<BusiImBox> busiimboxquerywrapper = new LambdaQueryWrapper<>();
         busiimboxquerywrapper.eq(BusiImBox::getAttr1, CommonConstantLW.SN_SAO_MIAO_BAO_CUN);
-        busiimboxquerywrapper.eq(BusiImBox::getWhNo, query02);
-        busiimboxquerywrapper.eq(BusiImBox::getGoodsNo, query03);
+        busiimboxquerywrapper.eq(BusiImBox::getWarehouseCode, query02);
+        busiimboxquerywrapper.eq(BusiImBox::getMaterialCode, query03);
         busiimboxquerywrapper.eq(BusiImBox::getCharg, query04);
         busiimboxquerywrapper.eq(BusiImBox::getLinkNo, query05);
         busiimboxquerywrapper.eq(BusiImBox::getAttr2, "wwc");
@@ -3257,7 +3257,7 @@ public class LWWmsCheckUtil {
         String query13 = apiEntity.getQuery13(); // 是否合板
 
         LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-        basebinwrapper.eq(BaseBin::getWhNo, query04);
+        basebinwrapper.eq(BaseBin::getWarehouseCode, query04);
         basebinwrapper.eq(BaseBin::getBinNo, query12);
         basebinwrapper.eq(BaseBin::getGoodsStorTypeNo, "300");
         BaseBin BinOne = baseBinService.getOne(basebinwrapper, false);
@@ -3267,7 +3267,7 @@ public class LWWmsCheckUtil {
 
         LambdaQueryWrapper<BusiImBox> busiimboxquery = new LambdaQueryWrapper<>();
         busiimboxquery.eq(BusiImBox::getCharg, query03);
-        busiimboxquery.eq(BusiImBox::getWhNo, query04);
+        busiimboxquery.eq(BusiImBox::getWarehouseCode, query04);
         busiimboxquery.eq(BusiImBox::getAttr1, CommonConstantLW.SX_SHANG_JIA_QU);
         busiimboxquery.eq(BusiImBox::getAttr2, CommonConstantLW.TASK_STATUS_WWC_EN);
         List<BusiImBox> list3 = busiImBoxService.list(busiimboxquery);
@@ -3278,7 +3278,7 @@ public class LWWmsCheckUtil {
             BusiImBox busiImBox1 = list3.get(0);
             LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper2 = new LambdaQueryWrapper<>();
             BusiScanquerywrapper2.eq(BusiScanLogWv::getAttr3, query04);
-            BusiScanquerywrapper2.eq(BusiScanLogWv::getAttr4, busiImBox1.getGoodsNo());
+            BusiScanquerywrapper2.eq(BusiScanLogWv::getAttr4, busiImBox1.getMaterialCode());
             BusiScanquerywrapper2.eq(BusiScanLogWv::getLinkNo, busiImBox1.getBoxNo());
             BusiScanquerywrapper2.eq(BusiScanLogWv::getMarkType, CommonConstantLW.SX_SHANG_JIA_QU);
             BusiScanLogWv one1 = busiScanLogWvService.getOne(BusiScanquerywrapper2, false);
@@ -3310,21 +3310,21 @@ public class LWWmsCheckUtil {
             busiImBox.setDrbs(busiImBox2.getId()); // 导入标识
             busiImBox.setBoxNo(busiImBox2.getBoxNo()); // 箱码
             busiImBox.setStackNo(busiImBox2.getCharg()); // 箱码
-            busiImBox.setWhNo(query04); // 仓库
-            busiImBox.setWerks(query05); // 工厂
+            busiImBox.setWarehouseCode(query04); // 仓库
+            busiImBox.setFactory(query05); // 工厂
             busiImBox.setLgort(query06); // 库存地点
             busiImBox.setCharg(busiImBox2.getCharg()); // 批次号
             busiImBox.setRkrq(query07); // 入库日期
             busiImBox.setProcharg(query07); // 生产批次号
             busiImBox.setPdNum(busiImBox2.getBoxNum()); // 盘点数量
             busiImBox.setBoxNum(busiImBox2.getBoxNum()); // 箱数量
-            busiImBox.setGoodsNo(busiImBox2.getGoodsNo()); // 物料件号
-            busiImBox.setGoodsName(busiImBox2.getGoodsName()); // 物料名称
+            busiImBox.setMaterialCode(busiImBox2.getMaterialCode()); // 物料件号
+            busiImBox.setMaterialName(busiImBox2.getMaterialName()); // 物料名称
             busiImBox.setUnit(busiImBox2.getUnit()); // 物料单位
             busiImBox.setAttr3(busiImBox2.getAttr3()); // 库位属性
             busiImBox.setType("ruku");
             List<BaseSupply> list1 = baseSupplyService.list();
-            busiImBox.setSuplyName(list1.get(0).getSupplyNo()); // 供应商名称
+            busiImBox.setSupplierName(list1.get(0).getSupplyNo()); // 供应商名称
             list.add(busiImBox);
             wmsBusiboxUtil.importBox(list, busiImBox2.getBoxNo(), "");
 
@@ -3332,8 +3332,8 @@ public class LWWmsCheckUtil {
             LambdaQueryWrapper<BusiImBox> busiimboxquerywrapper = new LambdaQueryWrapper<>();
             busiimboxquerywrapper.eq(BusiImBox::getAttr1, CommonConstantLW.SX_SHANG_JIA_QU);
             busiimboxquerywrapper.eq(BusiImBox::getAttr2, CommonConstantLW.TASK_STATUS_WWC_EN);
-            busiimboxquerywrapper.eq(BusiImBox::getWhNo, query04);
-            busiimboxquerywrapper.eq(BusiImBox::getGoodsNo, busiImBox2.getGoodsNo());
+            busiimboxquerywrapper.eq(BusiImBox::getWarehouseCode, query04);
+            busiimboxquerywrapper.eq(BusiImBox::getMaterialCode, busiImBox2.getMaterialCode());
             busiimboxquerywrapper.eq(BusiImBox::getBoxNo, busiImBox2.getBoxNo());
             busiimboxquerywrapper.eq(BusiImBox::getLinkNo, busiImBox2.getLinkNo());
             BusiImBox one = busiImBoxService.getOne(busiimboxquerywrapper);
@@ -3343,7 +3343,7 @@ public class LWWmsCheckUtil {
                 // 序列号移动
                 LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
                 BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query04);
-                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiImBox2.getGoodsNo());
+                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiImBox2.getMaterialCode());
                 BusiScanquerywrapper.eq(BusiScanLogWv::getLinkNo, busiImBox2.getBoxNo());
                 BusiScanquerywrapper.eq(BusiScanLogWv::getMarkType, CommonConstantLW.SX_SHANG_JIA_QU);
                 List<BusiScanLogWv> BusiScanList = busiScanLogWvService.list(BusiScanquerywrapper);
@@ -3353,7 +3353,7 @@ public class LWWmsCheckUtil {
             }
             ApiEntity apiEntity1 = new ApiEntity();
             apiEntity1.setQuery03(query12); // 目标仓位
-            apiEntity1.setQuery07(busiImBox2.getWhNo()); // 仓库
+            apiEntity1.setQuery07(busiImBox2.getWarehouseCode()); // 仓库
             apiEntity1.setQuery27(busiImBox2.getBoxNo()); // 箱号
             apiEntity1.setQuery30(CommonConstantLW.TASK_JIANYAN_QR);
             try {
@@ -3375,7 +3375,7 @@ public class LWWmsCheckUtil {
                 qwStockWv.gt(BusiStockWv::getStockNum, 0);
                 List<BusiStockWv> list = busiStockWvService.list(qwStockWv);
                 if (CollectionUtil.isNotEmpty(list)){
-                    Map<String, List<BusiStockWv>> collect = list.stream().collect(groupingBy(item -> item.getGoodsNo()));
+                    Map<String, List<BusiStockWv>> collect = list.stream().collect(groupingBy(item -> item.getMaterialCode()));
                     for (Map.Entry<String, List<BusiStockWv>> mentry : collect.entrySet()) {
                         List<BusiStockWv> value = mentry.getValue();
                         String stackNo = value.get(0).getStackNo();
@@ -3415,7 +3415,7 @@ public class LWWmsCheckUtil {
     private String sxchaxunkeyongchangwei(String query02) {
         // 库存
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-        qwStockWv.eq(BusiStockWv::getWhNo, query02);
+        qwStockWv.eq(BusiStockWv::getWarehouseCode, query02);
         qwStockWv.gt(BusiStockWv::getStockNum, 0);
         List<BusiStockWv> list = busiStockWvService.list(qwStockWv);
         List<String> arr = new ArrayList<>();
@@ -3430,7 +3430,7 @@ public class LWWmsCheckUtil {
         }
 
         LambdaQueryWrapper<BusiImBox> BusiImBoxWv = new LambdaQueryWrapper<>();
-        BusiImBoxWv.eq(BusiImBox::getWhNo, query02);
+        BusiImBoxWv.eq(BusiImBox::getWarehouseCode, query02);
         BusiImBoxWv.eq(BusiImBox::getAttr1, CommonConstantLW.SX_SHANG_JIA_QU);
         BusiImBoxWv.eq(BusiImBox::getAttr2, CommonConstantLW.TASK_STATUS_WWC_EN);
         List<BusiImBox> list2 = busiImBoxService.list(BusiImBoxWv);
@@ -3444,7 +3444,7 @@ public class LWWmsCheckUtil {
         }
 
         LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-        basebinwrapper.eq(BaseBin::getWhNo, query02);
+        basebinwrapper.eq(BaseBin::getWarehouseCode, query02);
         if (CollectionUtil.isNotEmpty(arr)) {
             basebinwrapper.notIn(BaseBin::getBinNo, arr);
         }
@@ -3460,17 +3460,17 @@ public class LWWmsCheckUtil {
      * @param isFull  是否满板
      * @param imDate  入库日期
      * @param goodsid 物料号
-     * @param whNo    仓库
+     * @param warehouseCode    仓库
      * @return
      */
-    public String sxshengchengchaban(String isFull, String imDate, String goodsid, String whNo) {
+    public String sxshengchengchaban(String isFull, String imDate, String goodsid, String warehouseCode) {
         String str = "";
         if (isFull.equals("Y")) {
             str = "00";
         } else {
             str = "99";
         }
-        if ("PMZ".equals(whNo)) {
+        if ("PMZ".equals(warehouseCode)) {
             String xh = generateCodeUtil.generateGoodsNoSeq(str + goodsid, null, 4);
             str = str + xh + goodsid;
             return str;
@@ -3480,13 +3480,13 @@ public class LWWmsCheckUtil {
             String dateStr = today.format(formatter);
             str = str + dateStr;
             QueryWrapper<BusiImBox> querywrapper = new QueryWrapper<>();
-            querywrapper.lambda().eq(BusiImBox::getWhNo, whNo);
+            querywrapper.lambda().eq(BusiImBox::getWarehouseCode, warehouseCode);
 
             LocalDate today2 = LocalDate.now();
             DateTimeFormatter formatter2 = DateTimeFormatter.ofPattern("yyyy-MM");
             String dateStr2 = today2.format(formatter2);
             querywrapper.lambda().like(BusiImBox::getRkrq, dateStr2);
-            querywrapper.lambda().eq(BusiImBox::getGoodsNo, goodsid);
+            querywrapper.lambda().eq(BusiImBox::getMaterialCode, goodsid);
             String str2 = "";
             if (isFull.equals("Y")) {
                 str2 = "00";
@@ -3517,8 +3517,8 @@ public class LWWmsCheckUtil {
      * @return
      */
     public String sxLihuoshengchengbanhao(ApiEntity apiEntity) {
-        String whNo = apiEntity.getQuery01(); // 仓库
-        String xh = generateCodeUtil.generateCode(whNo, "LIUSHUI");
+        String warehouseCode = apiEntity.getQuery01(); // 仓库
+        String xh = generateCodeUtil.generateCode(warehouseCode, "LIUSHUI");
         String[] split = xh.split("-");
         String s = split[1];
         String result = s.substring(6, 12);
@@ -3526,7 +3526,7 @@ public class LWWmsCheckUtil {
         LocalDate today = LocalDate.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         String dateStr = today.format(formatter);
-        HBQr = "88" + dateStr + result + whNo;
+        HBQr = "88" + dateStr + result + warehouseCode;
         return HBQr;
     }
 
@@ -3547,7 +3547,7 @@ public class LWWmsCheckUtil {
         // 查询源叉板
         LambdaQueryWrapper<BusiImBox> JBusiImBoxQuery = new LambdaQueryWrapper<>();
         JBusiImBoxQuery.eq(BusiImBox::getAttr1, CommonConstantLW.SX_SHANG_JIA_QU);
-        JBusiImBoxQuery.eq(BusiImBox::getWhNo, query06);
+        JBusiImBoxQuery.eq(BusiImBox::getWarehouseCode, query06);
         JBusiImBoxQuery.eq(BusiImBox::getCharg, query02);
         List<BusiImBox> JBusiImBoxlist = busiImBoxService.list(JBusiImBoxQuery);
         if (CollectionUtil.isEmpty(JBusiImBoxlist)) {
@@ -3560,7 +3560,7 @@ public class LWWmsCheckUtil {
             LambdaQueryWrapper<BusiImBox> XBusiImBoxQuery = new LambdaQueryWrapper<>();
             XBusiImBoxQuery.eq(BusiImBox::getAttr1, CommonConstantLW.SX_SHANG_JIA_QU);
             XBusiImBoxQuery.eq(BusiImBox::getAttr2, CommonConstantLW.TASK_STATUS_YWC_EN);
-            XBusiImBoxQuery.eq(BusiImBox::getWhNo, query06);
+            XBusiImBoxQuery.eq(BusiImBox::getWarehouseCode, query06);
             XBusiImBoxQuery.eq(BusiImBox::getCharg, query03);
             list = busiImBoxService.list(XBusiImBoxQuery);
             LambdaQueryWrapper<BusiStockWv> wrapper = new LambdaQueryWrapper<>();
@@ -3621,7 +3621,7 @@ public class LWWmsCheckUtil {
                 while (iterator.hasNext()) {
                     String s = iterator.next();
                     String[] split1 = s.split("-_");
-                    if (split1[0].equals(busiImBox.getGoodsNo())) {
+                    if (split1[0].equals(busiImBox.getMaterialCode())) {
                         if (str.equals("")) {
                             str = split1[1];
                         } else {
@@ -3634,7 +3634,7 @@ public class LWWmsCheckUtil {
                 Logquery.lambda().in(BusiScanLogWv::getMarkNo, Arrays.asList(str.split(","))); // SN
             }
             Logquery.lambda().eq(BusiScanLogWv::getLinkNo, busiImBox.getBoxNo()); // 板号
-            Logquery.lambda().eq(BusiScanLogWv::getAttr4, busiImBox.getGoodsNo());
+            Logquery.lambda().eq(BusiScanLogWv::getAttr4, busiImBox.getMaterialCode());
             Logquery.lambda().eq(BusiScanLogWv::getAttr3, query06); // 仓库
             Logquery.lambda().eq(BusiScanLogWv::getMarkType, CommonConstantLW.SX_SHANG_JIA_QU); // 序列号所处位置类型
             List<BusiScanLogWv> BusiScanLogList = busiScanLogWvService.list(Logquery);
@@ -3659,7 +3659,7 @@ public class LWWmsCheckUtil {
                 busiImBox1.setCharg(HBQr);
                 // 产业修改唯一插板标签
                 if (query06.equals("PMZ")) {
-                    String y = sxshengchengchaban("Y", null, busiImBox1.getGoodsNo(), query06);
+                    String y = sxshengchengchaban("Y", null, busiImBox1.getMaterialCode(), query06);
                     sxxuliehaoyidong(BusiScanLogList, CommonConstantLW.SX_SHANG_JIA_QU, y);
                     busiImBox1.setBoxNo(y);
                     busiImBox1.setStackNo(y);
@@ -3680,9 +3680,9 @@ public class LWWmsCheckUtil {
             // 查询目标叉板是否存在
             QueryWrapper<BusiImBox> qwImBox = new QueryWrapper<>();
             qwImBox.eq("attr1", CommonConstantLW.SX_SHANG_JIA_QU);
-            qwImBox.eq("wh_no", query06);
+            qwImBox.eq("warehouse_code", query06);
             qwImBox.eq("charg", HBQr);
-            qwImBox.select("box_no", "sum(box_num) as box_num", "max(goods_no) as goods_no");
+            qwImBox.select("box_no", "sum(box_num) as box_num", "max(material_code) as material_code");
             qwImBox.groupBy("box_no");
             List<BusiImBox> list2 = busiImBoxService.list(qwImBox);
             // 打印合板标签
@@ -3705,7 +3705,7 @@ public class LWWmsCheckUtil {
                 ApiEntity printApiEntity1 = new ApiEntity();
                 // 查询机种关联物料
                 LambdaQueryWrapper<LwCusWlData> lwcuswldatawrapper = new LambdaQueryWrapper<>();
-                lwcuswldatawrapper.eq(LwCusWlData::getMatnr, busiImBox.getGoodsNo());
+                lwcuswldatawrapper.eq(LwCusWlData::getMatnr, busiImBox.getMaterialCode());
                 lwcuswldatawrapper.eq(LwCusWlData::getQuery10, "KHGLJZ");
                 List<LwCusWlData> list3 = lwCusWlDataService.list(lwcuswldatawrapper);
                 String kh = " ";
@@ -3725,7 +3725,7 @@ public class LWWmsCheckUtil {
                 String printdateStr2 = printtoday2.format(printformatter2);
                 printApiEntity1.setListType(mb + query021);
                 printApiEntity1.setQuery01(kh); // 客户
-                printApiEntity1.setQuery02(busiImBox.getGoodsNo()); // 物料名
+                printApiEntity1.setQuery02(busiImBox.getMaterialCode()); // 物料名
                 printApiEntity1.setQuery03(String.valueOf(busiImBox.getBoxNum())); // 数量
                 printApiEntity1.setQuery04(printdateStr2); //年月日
                 printApiEntity1.setQuery05(String.valueOf(integer)); // 叉板号
@@ -3775,7 +3775,7 @@ public class LWWmsCheckUtil {
             LambdaQueryWrapper<BusiTaskIm> busitaskimquerywrapper = new LambdaQueryWrapper<>();
             busitaskimquerywrapper.in(BusiTaskIm::getStackNo, xlh);
             busitaskimquerywrapper.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
-            busitaskimquerywrapper.eq(BusiTaskIm::getWhNo, query05);
+            busitaskimquerywrapper.eq(BusiTaskIm::getWarehouseCode, query05);
             busitaskimquerywrapper.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_FALIAO);
             List<BusiTaskIm> list1 = busiTaskImService.list(busitaskimquerywrapper);
             if (CollectionUtil.isNotEmpty(list1)) {
@@ -3814,7 +3814,7 @@ public class LWWmsCheckUtil {
                                     .max(Comparator.naturalOrder());
                             itu = maxSackCode.get();
                         }
-                        Map<String, List<BusiTaskIm>> listMap = collectNULL.stream().collect(Collectors.groupingBy(item -> item.getGoodsNo()));
+                        Map<String, List<BusiTaskIm>> listMap = collectNULL.stream().collect(Collectors.groupingBy(item -> item.getMaterialCode()));
                         for (Map.Entry<String, List<BusiTaskIm>> entry : listMap.entrySet()) {
                             List<BusiTaskIm> BusiTaskImValue = entry.getValue();
                             List<BusiTaskIm> TaskImLIST2 = new ArrayList<>();
@@ -3858,7 +3858,7 @@ public class LWWmsCheckUtil {
         busitaskimwrapper.in(BusiTaskIm::getStackNo, Arrays.asList(split));
         busitaskimwrapper.eq(BusiTaskIm::getExpressNo, query06);
         busitaskimwrapper.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
-        busitaskimwrapper.eq(BusiTaskIm::getWhNo, query05);
+        busitaskimwrapper.eq(BusiTaskIm::getWarehouseCode, query05);
         busitaskimwrapper.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_FALIAO);
         List<BusiTaskIm> list = busiTaskImService.list(busitaskimwrapper);
         log.info("查询出来的下架任务"+JSON.toJSONString(list));
@@ -3877,7 +3877,7 @@ public class LWWmsCheckUtil {
         }
         // 查询下一任务储位
         LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-        basebinwrapper.eq(BaseBin::getWhNo, query05);
+        basebinwrapper.eq(BaseBin::getWarehouseCode, query05);
         if (query05.equals("PMZ")) {
             basebinwrapper.eq(BaseBin::getGoodsStorTypeNo, "700");
         } else {
@@ -3898,7 +3898,7 @@ public class LWWmsCheckUtil {
         Map<String, BusiTaskIm> mergedMap = new HashMap<>();
 
         for (BusiTaskIm busiOmInfo : list) {
-            String key = busiOmInfo.getLinkNo() + "-" + busiOmInfo.getGoodsNo() + "-" + busiOmInfo.getImBatchNo() + "-" + busiOmInfo.getStackNo() + "-" + busiOmInfo.getLinkLineItemNo();
+            String key = busiOmInfo.getLinkNo() + "-" + busiOmInfo.getMaterialCode() + "-" + busiOmInfo.getImBatchNo() + "-" + busiOmInfo.getStackNo() + "-" + busiOmInfo.getLinkLineItemNo();
             mergedMap.merge(key, busiOmInfo, (existingPlan, newPlan) -> {
                 BusiTaskIm busiTaskIm = new BusiTaskIm();
                 BeanUtils.copyProperties(existingPlan,busiTaskIm);
@@ -3914,10 +3914,10 @@ public class LWWmsCheckUtil {
             // 执行下架
             ApiEntity apiEntity1 = new ApiEntity();
             apiEntity1.setQuery01(one.getLinkNo()); // 柜号
-            apiEntity1.setQuery02(one.getSuplyCode()); // 供应商编码
-            apiEntity1.setQuery03(one.getSuplyName()); // 供应商名称
-            apiEntity1.setQuery04(one.getGoodsNo()); // 物料件号
-            apiEntity1.setQuery05(one.getGoodsName()); // 物料名称
+            apiEntity1.setQuery02(one.getSupplierCode()); // 供应商编码
+            apiEntity1.setQuery03(one.getSupplierName()); // 供应商名称
+            apiEntity1.setQuery04(one.getMaterialCode()); // 物料件号
+            apiEntity1.setQuery05(one.getMaterialName()); // 物料名称
             apiEntity1.setQuery06(one.getSourceStorage()); // 原仓位
             apiEntity1.setQuery10(one.getImBatchNo()); // 生产日期号
             apiEntity1.setQuery11(one.getStackNo()); // 箱号
@@ -3930,7 +3930,7 @@ public class LWWmsCheckUtil {
                 if(one.getApproUser().equals("THZZ")){
                     com.base.modules.wms.busi.pdaapi.entity.ApiEntity apiEntity2=new com.base.modules.wms.busi.pdaapi.entity.ApiEntity();
                     apiEntity2.setQuery01(s);
-                    apiEntity2.setQuery02(one.getGoodsNo());
+                    apiEntity2.setQuery02(one.getMaterialCode());
                     apiEntity2.setQuery03(one.getTaskNum().toString());
                     pdaPost.DjThzz(apiEntity2);
                 }
@@ -3947,7 +3947,7 @@ public class LWWmsCheckUtil {
                     int n = one.getTaskNum().intValue();
                     while (iterator.hasNext() && count < n) {
                         BusiScanLogWv item = iterator.next();
-                        if (item.getAttr4().equals(one.getGoodsNo())) {
+                        if (item.getAttr4().equals(one.getMaterialCode())) {
                             jieguo.add(item);
                             iterator.remove();
                             count++;
@@ -3967,11 +3967,11 @@ public class LWWmsCheckUtil {
                     log.info("SXxiajiabaocun查询序列号条件1:" + strings);
                 }
                 BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query05);
-                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, one.getGoodsNo());
+                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, one.getMaterialCode());
 //                BusiScanquerywrapper.eq(BusiScanLogWv::getLinkNo, s);
                 BusiScanquerywrapper.eq(BusiScanLogWv::getMarkType, CommonConstantLW.SX_GAO_JIA_QU);
                 List<BusiScanLogWv> BusiScanList2 = busiScanLogWvService.list(BusiScanquerywrapper);
-                log.info("SXxiajiabaocun查询序列号条件:" + query05 + ";" + one.getGoodsNo() + ";" + s + ";" + CommonConstantLW.SX_GAO_JIA_QU);
+                log.info("SXxiajiabaocun查询序列号条件:" + query05 + ";" + one.getMaterialCode() + ";" + s + ";" + CommonConstantLW.SX_GAO_JIA_QU);
                 log.info("SXxiajiabaocun查询结果条数:" + BusiScanList2.size());
                 if(one.getApproUser().equals("THZZ")){
                     if (query05.equals("PMZ")) {
@@ -4023,7 +4023,7 @@ public class LWWmsCheckUtil {
                 LambdaQueryWrapper<BusiTaskIm> busitaskimquerywrapper2 = new LambdaQueryWrapper<>();
                 busitaskimquerywrapper2.eq(BusiTaskIm::getStackNo, s1);
                 busitaskimquerywrapper2.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
-                busitaskimquerywrapper2.eq(BusiTaskIm::getWhNo, query05);
+                busitaskimquerywrapper2.eq(BusiTaskIm::getWarehouseCode, query05);
                 busitaskimquerywrapper2.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
                 BusiTaskIm one2 = busiTaskImService.getOne(busitaskimquerywrapper2, false);
                 if (query05.equals("PMZ")) {
@@ -4048,7 +4048,7 @@ public class LWWmsCheckUtil {
                     int n = one.getTaskNum().intValue();
                     while (iterator.hasNext() && count < n) {
                         BusiScanLogWv item = iterator.next();
-                        if (item.getAttr4().equals(one.getGoodsNo())) {
+                        if (item.getAttr4().equals(one.getMaterialCode())) {
                             jieguo.add(item);
                             iterator.remove();
                             count++;
@@ -4068,11 +4068,11 @@ public class LWWmsCheckUtil {
                     log.info("SXxiajiabaocun查询序列号条件1:" + strings);
                 }
                 BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query05);
-                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, one.getGoodsNo());
+                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, one.getMaterialCode());
 //                BusiScanquerywrapper.eq(BusiScanLogWv::getLinkNo, s);
                 BusiScanquerywrapper.eq(BusiScanLogWv::getMarkType, CommonConstantLW.SX_GAO_JIA_QU);
                 List<BusiScanLogWv> BusiScanList2 = busiScanLogWvService.list(BusiScanquerywrapper);
-                log.info("SXxiajiabaocun查询序列号条件:" + query05 + ";" + one.getGoodsNo() + ";" + s + ";" + CommonConstantLW.SX_GAO_JIA_QU);
+                log.info("SXxiajiabaocun查询序列号条件:" + query05 + ";" + one.getMaterialCode() + ";" + s + ";" + CommonConstantLW.SX_GAO_JIA_QU);
                 log.info("SXxiajiabaocun查询结果条数:" + BusiScanList2.size());
 
                 if (query05.equals("PMZ")) {
@@ -4207,7 +4207,7 @@ public class LWWmsCheckUtil {
         LambdaQueryWrapper<BusiTaskIm> busitaskimquerywrapper2 = new LambdaQueryWrapper<>();
         busitaskimquerywrapper2.eq(BusiTaskIm::getLinkNo, query06);
         busitaskimquerywrapper2.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
-        busitaskimquerywrapper2.eq(BusiTaskIm::getWhNo, query08);
+        busitaskimquerywrapper2.eq(BusiTaskIm::getWarehouseCode, query08);
         busitaskimquerywrapper2.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
         busitaskimquerywrapper2.eq(BusiTaskIm::getAttr2, CommonConstantLW.SX_DAI_KUN_BAO_QU);
 //        busitaskimquerywrapper2.ne(BusiTaskIm::getImBatchNo, query04);
@@ -4235,7 +4235,7 @@ public class LWWmsCheckUtil {
                 }
             }
             LambdaQueryWrapper<LwCusWlData> lwCusWlDataLambdaQueryWrapper = new LambdaQueryWrapper<>();
-            lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getKunnr, busiOm.getSuplyCode());
+            lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getKunnr, busiOm.getSupplierCode());
             lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getQuery10, "KHGLJZGM-MAITOU");
             List<LwCusWlData> list = lwCusWlDataService.list(lwCusWlDataLambdaQueryWrapper);
             if (CollectionUtil.isEmpty(list)) {
@@ -4249,7 +4249,7 @@ public class LWWmsCheckUtil {
             throw new JeecgBootException(String.format("T001(140):查询不到交货单 %s", query06));
         }
         LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-        basebinwrapper.eq(BaseBin::getWhNo, query08);
+        basebinwrapper.eq(BaseBin::getWarehouseCode, query08);
         basebinwrapper.eq(BaseBin::getGoodsStorTypeNo, "800");
         BaseBin BinOne = baseBinService.getOne(basebinwrapper, false);
         if (BinOne == null) {
@@ -4259,7 +4259,7 @@ public class LWWmsCheckUtil {
         LambdaQueryWrapper<BusiTaskIm> busitaskimquerywrapper4 = new LambdaQueryWrapper<>();
         busitaskimquerywrapper4.eq(BusiTaskIm::getLinkNo, query06);
         busitaskimquerywrapper4.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
-        busitaskimquerywrapper4.eq(BusiTaskIm::getWhNo, query08);
+        busitaskimquerywrapper4.eq(BusiTaskIm::getWarehouseCode, query08);
         busitaskimquerywrapper4.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
         busitaskimquerywrapper4.eq(BusiTaskIm::getAttr2, CommonConstantLW.SX_DAI_ZHUANG_CHE_QU);
         busitaskimquerywrapper4.eq(BusiTaskIm::getImBatchNo, query04);
@@ -4271,7 +4271,7 @@ public class LWWmsCheckUtil {
         } else {
             LambdaQueryWrapper<BusiTaskIm> busitaskimquerywrapper3 = new LambdaQueryWrapper<>();
             busitaskimquerywrapper3.eq(BusiTaskIm::getLinkNo, query06);
-            busitaskimquerywrapper3.eq(BusiTaskIm::getWhNo, query08);
+            busitaskimquerywrapper3.eq(BusiTaskIm::getWarehouseCode, query08);
             busitaskimquerywrapper3.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
             busitaskimquerywrapper3.eq(BusiTaskIm::getAttr2, CommonConstantLW.SX_DAI_ZHUANG_CHE_QU);
             busitaskimquerywrapper3.ne(BusiTaskIm::getImBatchNo, query04);
@@ -4324,7 +4324,7 @@ public class LWWmsCheckUtil {
         BigDecimal TJ = new BigDecimal(0);
         BigDecimal ZL = new BigDecimal(0);
         for (Map.Entry<String, List<BusiScanLogWv>> mentry : collect.entrySet()) {
-            String goodsNo = mentry.getKey();
+            String materialCode = mentry.getKey();
             List<BusiScanLogWv> value = mentry.getValue();
             String str = "";
             for (BusiScanLogWv busiScanLogWv : value) {
@@ -4336,7 +4336,7 @@ public class LWWmsCheckUtil {
             }
             LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
             BusiScanquerywrapper.in(BusiScanLogWv::getMarkNo, Arrays.asList(str.split(","))); // SN
-            BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, goodsNo); // 物料
+            BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, materialCode); // 物料
             BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query08); // 仓库
             List<BusiScanLogWv> list1 = busiScanLogWvService.list(BusiScanquerywrapper);
             if (CollectionUtils.isEmpty(list1)) {
@@ -4349,7 +4349,7 @@ public class LWWmsCheckUtil {
             // 校验物流是否捆包
             LambdaQueryWrapper<BusiWorkLogInfo> objectLambdaQueryWrapper = new LambdaQueryWrapper<>();
             objectLambdaQueryWrapper.eq(BusiWorkLogInfo::getWorkNo, query06);
-            objectLambdaQueryWrapper.eq(BusiWorkLogInfo::getGoodsName, goodsNo);
+            objectLambdaQueryWrapper.eq(BusiWorkLogInfo::getMaterialName, materialCode);
             objectLambdaQueryWrapper.like(BusiWorkLogInfo::getWorkSeq, sackCode);
             BusiWorkLogInfo one = iBusiWorkLogInfoService.getOne(objectLambdaQueryWrapper, false);
             if (one != null) {
@@ -4369,7 +4369,7 @@ public class LWWmsCheckUtil {
 
 
             LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
-            qwTaskIm.eq(BusiTaskIm::getGoodsNo, goodsNo);
+            qwTaskIm.eq(BusiTaskIm::getMaterialCode, materialCode);
             qwTaskIm.eq(BusiTaskIm::getLinkNo, query06);
             // TODO 4-14 修改逆向流程发现解捆之后再捆包没有查询到任务才修改
             qwTaskIm.in(BusiTaskIm::getAttr2,
@@ -4380,7 +4380,7 @@ public class LWWmsCheckUtil {
             qwTaskIm.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
             List<BusiTaskIm> list = busiTaskImService.list(qwTaskIm);
             if (CollectionUtil.isEmpty(list)) {
-                throw new JeecgBootException(String.format("T001(148):%s,%s:1根据物料和关联单号查询不到任务！",  query06,goodsNo));
+                throw new JeecgBootException(String.format("T001(148):%s,%s:1根据物料和关联单号查询不到任务！",  query06,materialCode));
             }
 
 
@@ -4392,29 +4392,29 @@ public class LWWmsCheckUtil {
 
             BigDecimal taskNum = list.stream().map(item -> item.getTaskNum().subtract(item.getCompleteNum())).reduce(BigDecimal.ZERO, BigDecimal::add);
 //            if (taskNum.intValue() < snNum) {
-//                throw new JeecgBootException(goodsNo + "物料" + taskNum + "：3未完成任务数量与序列数量不一致！序列号数量：" + snNum);
+//                throw new JeecgBootException(materialCode + "物料" + taskNum + "：3未完成任务数量与序列数量不一致！序列号数量：" + snNum);
 //            }
             if (taskNum.compareTo(snNum) < 0) {
-                throw new JeecgBootException(String.format("T001(149):%s:物料,%s:3未完成任务数量与序列数量不一致！序列号数量：%s",  goodsNo,taskNum,snNum));
+                throw new JeecgBootException(String.format("T001(149):%s:物料,%s:3未完成任务数量与序列数量不一致！序列号数量：%s",  materialCode,taskNum,snNum));
             }
 
             scanLogWvsall.addAll(list1);
             taskImsall.addAll(list);
 
 
-            BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+            BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
             BigDecimal bigDecimal = new BigDecimal(String.valueOf(snNum));
             if(StringUtils.isNotBlank(goods.getVolum())){
                 BigDecimal multiply = new BigDecimal(goods.getVolum().trim()).multiply(bigDecimal);
                 TJ =  TJ.add(multiply);
             }else {
-                throw new JeecgBootException(String.format("T001(150):%s:容积需要维护", goods.getGoodsNo()));
+                throw new JeecgBootException(String.format("T001(150):%s:容积需要维护", goods.getMaterialCode()));
             }
             if(StringUtils.isNotBlank(goods.getKhgw())){
                 BigDecimal multiply2 = new BigDecimal(goods.getKhgw().trim()).multiply(bigDecimal);
                 ZL =  ZL.add(multiply2);
             }else {
-                throw new JeecgBootException(String.format("T001(151):%s:容积需要维护", goods.getGoodsNo()));
+                throw new JeecgBootException(String.format("T001(151):%s:容积需要维护", goods.getMaterialCode()));
             }
 
 
@@ -4459,7 +4459,7 @@ public class LWWmsCheckUtil {
 
         Map<String, List<BusiScanLogWv>> listMap = scanLogWvsall.stream().collect(groupingBy(BusiScanLogWv::getAttr4, toList()));
 
-        Map<String, List<BusiTaskIm>> taskMap = taskImsall.stream().collect(groupingBy(BusiTaskIm::getGoodsNo, toList()));
+        Map<String, List<BusiTaskIm>> taskMap = taskImsall.stream().collect(groupingBy(BusiTaskIm::getMaterialCode, toList()));
 
         for (Map.Entry<String, List<BusiScanLogWv>> entry : listMap.entrySet()) {
             String key = entry.getKey();
@@ -4510,14 +4510,14 @@ public class LWWmsCheckUtil {
                     int breed = 0;
                     for (String s : split2) {
                         BusiImBox busiImBox = new BusiImBox();
-                        busiImBox.setWhNo(whno); // 仓库
+                        busiImBox.setWarehouseCode(whno); // 仓库
                         busiImBox.setBoxNo(query04); // 叉板
                         busiImBox.setStackNo(query04); // 叉板
                         busiImBox.setCharg(query04); // 叉板
                         BaseGoods goods2 = wmsGoodsUtil.getGoods(s);
-                        busiImBox.setGoodsNo(s); // 物料件号
+                        busiImBox.setMaterialCode(s); // 物料件号
                         if (goods2 != null) {
-                            busiImBox.setGoodsName(goods2.getGoodsName()); // 物料名称
+                            busiImBox.setMaterialName(goods2.getMaterialName()); // 物料名称
                             busiImBox.setUnit(goods2.getBasicUnit()); // 单位
                         }
                         busiImBox.setDrbs(split3[breed]);
@@ -4629,7 +4629,7 @@ public class LWWmsCheckUtil {
             // 库存
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.eq(BusiStockWv::getStackNo, busiTaskIm.getStackNo());
-            qwStockWv.eq(BusiStockWv::getGoodsNo, busiTaskIm.getGoodsNo());
+            qwStockWv.eq(BusiStockWv::getMaterialCode, busiTaskIm.getMaterialCode());
             qwStockWv.eq(BusiStockWv::getStorTypeNo, busiTaskIm.getSourceType());
             qwStockWv.gt(BusiStockWv::getStockNum, 0);
             List<BusiStockWv> stockWvs = busiStockWvService.list(qwStockWv);
@@ -4665,12 +4665,12 @@ public class LWWmsCheckUtil {
                     ydkc.setStorageType(StorageType);
                 }
                 ydkc.setStorageCode(BinOne.getBinNo());
-                ConfStorType storType = wmsRedisUtil.queryStorType(BinOne.getGoodsStorTypeNo(), BinOne.getWhNo());
+                ConfStorType storType = wmsRedisUtil.queryStorType(BinOne.getGoodsStorTypeNo(), BinOne.getWarehouseCode());
                 ydkc.setStorTypeNo(BinOne.getGoodsStorTypeNo());
                 ydkc.setStorTypeName(storType.getStorTypeName());
                 ydkc.setImBatchNo(imBatchNo);
                 ydkc.setUniqueNo(WmsStockUtil.getUniqueNo(ydkc));
-                log.info("第"+ i++ +"次循环，物料："+busiTaskIm.getGoodsNo()+":新库存："+JSON.toJSONString(ydkc));
+                log.info("第"+ i++ +"次循环，物料："+busiTaskIm.getMaterialCode()+":新库存："+JSON.toJSONString(ydkc));
                 busiStockService.save(ydkc);
             }
             if (StringUtils.isNotBlank(Attr2)){
@@ -4824,7 +4824,7 @@ public class LWWmsCheckUtil {
 
         BusiTaskIm busiTaskIm2 = list.get(0);
         LambdaQueryWrapper<BaseGoods> baseGoodsLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        baseGoodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, busiTaskIm2.getGoodsNo());
+        baseGoodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, busiTaskIm2.getMaterialCode());
         BaseGoods gos = baseGoodsService.getOne(baseGoodsLambdaQueryWrapper);
         if (StringUtil.isNotEmpty(gos.getGoodsGroup())) {
             if (gos.getGoodsGroup().equals("日产")) {
@@ -4835,7 +4835,7 @@ public class LWWmsCheckUtil {
         }
 
         LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-        basebinwrapper.eq(BaseBin::getWhNo, query07);
+        basebinwrapper.eq(BaseBin::getWarehouseCode, query07);
         basebinwrapper.eq(BaseBin::getGoodsStorTypeNo, "900");
         BaseBin BinOne = baseBinService.getOne(basebinwrapper, false);
         List<BusiScanLogWv> BusiScanListsave = new ArrayList<>();
@@ -4843,7 +4843,7 @@ public class LWWmsCheckUtil {
         String stacknos = "";
 
 
-        Map<String, List<BusiTaskIm>> collect = list.stream().collect(groupingBy(item -> item.getGoodsNo()));
+        Map<String, List<BusiTaskIm>> collect = list.stream().collect(groupingBy(item -> item.getMaterialCode()));
         List<DictModel> sx_chaxun_chengzhong = dictService.getDictItems("SX_CHAXUN_CHENGZHONG");
         String[] stringArray = new String[sx_chaxun_chengzhong.size()];
         for (int i = 0; i < sx_chaxun_chengzhong.size(); i++) {
@@ -4927,7 +4927,7 @@ public class LWWmsCheckUtil {
         String query04 = apiEntity.getQuery04(); // 叉板号
         LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
         qwTaskIm.eq(BusiTaskIm::getImBatchNo, query04);
-        qwTaskIm.eq(BusiTaskIm::getWhNo, query02);
+        qwTaskIm.eq(BusiTaskIm::getWarehouseCode, query02);
         qwTaskIm.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
         qwTaskIm.eq(BusiTaskIm::getSourceType, "900");
         qwTaskIm.eq(BusiTaskIm::getAttr2, CommonConstantLW.SX_YI_ZHUANG_CHE_QU);
@@ -4974,10 +4974,10 @@ public class LWWmsCheckUtil {
         }
 
         LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-        basebinwrapper.eq(BaseBin::getWhNo, query02);
+        basebinwrapper.eq(BaseBin::getWarehouseCode, query02);
         basebinwrapper.eq(BaseBin::getGoodsStorTypeNo, "800");
         BaseBin BinOne = baseBinService.getOne(basebinwrapper, false);
-        ConfStorType storType = wmsRedisUtil.queryStorType(BinOne.getGoodsStorTypeNo(), BinOne.getWhNo());
+        ConfStorType storType = wmsRedisUtil.queryStorType(BinOne.getGoodsStorTypeNo(), BinOne.getWarehouseCode());
 
         // 开始回退已装车任务
         log.info("开始回退已装车任务: " + JSON.toJSONString(list));
@@ -5013,7 +5013,7 @@ public class LWWmsCheckUtil {
             // 库存
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.eq(BusiStockWv::getStackNo, busiTaskIm.getStackNo());
-            qwStockWv.eq(BusiStockWv::getGoodsNo, busiTaskIm.getGoodsNo());
+            qwStockWv.eq(BusiStockWv::getMaterialCode, busiTaskIm.getMaterialCode());
             qwStockWv.eq(BusiStockWv::getStorTypeNo, "900");
             qwStockWv.gt(BusiStockWv::getStockNum, 0);
             qwStockWv.eq(BusiStockWv::getStorageType, STOCK_STATUS_ZY);
@@ -5048,7 +5048,7 @@ public class LWWmsCheckUtil {
         String query04 = apiEntity.getQuery04(); // 叉板号
 
         LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-        basebinwrapper.eq(BaseBin::getWhNo, query02);
+        basebinwrapper.eq(BaseBin::getWarehouseCode, query02);
         basebinwrapper.eq(BaseBin::getGoodsStorTypeNo, "700");
         BaseBin BinOne = baseBinService.getOne(basebinwrapper, false);
         if (BinOne == null) {
@@ -5080,7 +5080,7 @@ public class LWWmsCheckUtil {
         List<BusiTaskIm> taskImsall = new ArrayList<>();
         Map<String, List<BusiScanLogWv>> collect = objectssaomiaoxueliehao.stream().collect(groupingBy(item -> item.getAttr4()));
         for (Map.Entry<String, List<BusiScanLogWv>> mentry : collect.entrySet()) {
-            String goodsNo = mentry.getKey();
+            String materialCode = mentry.getKey();
             List<BusiScanLogWv> value = mentry.getValue();
             String str = "";
             for (BusiScanLogWv busiScanLogWv : value) {
@@ -5092,7 +5092,7 @@ public class LWWmsCheckUtil {
             }
             LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
             BusiScanquerywrapper.in(BusiScanLogWv::getMarkNo, Arrays.asList(str.split(","))); // SN
-            BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, goodsNo); // 物料
+            BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, materialCode); // 物料
             BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query02); // 仓库
             List<BusiScanLogWv> list1 = busiScanLogWvService.list(BusiScanquerywrapper);
             if (CollectionUtils.isEmpty(list1)) {
@@ -5104,14 +5104,14 @@ public class LWWmsCheckUtil {
             }
 
             LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
-            qwTaskIm.eq(BusiTaskIm::getGoodsNo, goodsNo);
+            qwTaskIm.eq(BusiTaskIm::getMaterialCode, materialCode);
             qwTaskIm.eq(BusiTaskIm::getImBatchNo, query04);
             qwTaskIm.in(BusiTaskIm::getAttr2, CommonConstantLW.SX_QU_XIAO_ZHUANG_CHE, CommonConstantLW.SX_DAI_ZHUANG_CHE_QU);
             qwTaskIm.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
             qwTaskIm.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
             List<BusiTaskIm> list = busiTaskImService.list(qwTaskIm);
             if (CollectionUtil.isEmpty(list)) {
-                throw new JeecgBootException(String.format("T001(174):%s,%s:1根据物料和关联单号查询不到任务！", query04,goodsNo));
+                throw new JeecgBootException(String.format("T001(174):%s,%s:1根据物料和关联单号查询不到任务！", query04,materialCode));
             }
             // 获取本次解捆总数量
             // todo 序列号数量是小数可能出现问题
@@ -5121,10 +5121,10 @@ public class LWWmsCheckUtil {
             // 获取本次解捆总任务数量
             BigDecimal taskNum = list.stream().map(item -> item.getTaskNum().subtract(item.getCompleteNum())).reduce(BigDecimal.ZERO, BigDecimal::add);
 //            if (taskNum.intValue() < snNum) {
-//                throw new JeecgBootException(goodsNo + "物料" + taskNum + "：3未完成任务数量与序列数量不一致！序列号数量：" + snNum);
+//                throw new JeecgBootException(materialCode + "物料" + taskNum + "：3未完成任务数量与序列数量不一致！序列号数量：" + snNum);
 //            }
             if (taskNum.compareTo(snNum) < 0) {
-                throw new JeecgBootException(String.format("T001(175):%s物料,%s：3未完成任务数量与序列数量不一致！序列号数量：%s", goodsNo,taskNum,snNum));
+                throw new JeecgBootException(String.format("T001(175):%s物料,%s：3未完成任务数量与序列数量不一致！序列号数量：%s", materialCode,taskNum,snNum));
             }
 
             scanLogWvsall.addAll(list1);
@@ -5133,7 +5133,7 @@ public class LWWmsCheckUtil {
 
         Map<String, List<BusiScanLogWv>> listMap = scanLogWvsall.stream().collect(groupingBy(BusiScanLogWv::getAttr4, toList()));
 
-        Map<String, List<BusiTaskIm>> taskMap = taskImsall.stream().collect(groupingBy(BusiTaskIm::getGoodsNo, toList()));
+        Map<String, List<BusiTaskIm>> taskMap = taskImsall.stream().collect(groupingBy(BusiTaskIm::getMaterialCode, toList()));
 
         for (Map.Entry<String, List<BusiScanLogWv>> entry : listMap.entrySet()) {
             String key = entry.getKey();
@@ -5234,9 +5234,9 @@ public class LWWmsCheckUtil {
             index ++ ;
         }
         LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
-        qwTaskIm.in(BusiTaskIm::getGoodsNo, Arrays.asList(aus));
+        qwTaskIm.in(BusiTaskIm::getMaterialCode, Arrays.asList(aus));
         qwTaskIm.eq(BusiTaskIm::getLinkNo, query08);
-        qwTaskIm.eq(BusiTaskIm::getWhNo, query02);
+        qwTaskIm.eq(BusiTaskIm::getWarehouseCode, query02);
         qwTaskIm.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
         qwTaskIm.eq(BusiTaskIm::getSourceType, "700");
         qwTaskIm.and(q -> {
@@ -5250,7 +5250,7 @@ public class LWWmsCheckUtil {
 
 
         LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-        basebinwrapper.eq(BaseBin::getWhNo, query02);
+        basebinwrapper.eq(BaseBin::getWarehouseCode, query02);
         basebinwrapper.eq(BaseBin::getGoodsStorTypeNo, "700");
         BaseBin BinOne = baseBinService.getOne(basebinwrapper, false);
         if (BinOne == null) {
@@ -5271,7 +5271,7 @@ public class LWWmsCheckUtil {
         List<BusiTaskIm> taskImsall = new ArrayList<>();
         Map<String, List<BusiScanLogWv>> collect = BusiScanList.stream().collect(groupingBy(item -> item.getAttr4()));
         for (Map.Entry<String, List<BusiScanLogWv>> mentry : collect.entrySet()) {
-            String goodsNo = mentry.getKey();
+            String materialCode = mentry.getKey();
             List<BusiScanLogWv> value = mentry.getValue();
             String str = "";
             for (BusiScanLogWv busiScanLogWv : value) {
@@ -5283,7 +5283,7 @@ public class LWWmsCheckUtil {
             }
             LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
             BusiScanquerywrapper.in(BusiScanLogWv::getMarkNo, Arrays.asList(str.split(","))); // SN
-            BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, goodsNo); // 物料
+            BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, materialCode); // 物料
             BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query02); // 仓库
             List<BusiScanLogWv> list1 = busiScanLogWvService.list(BusiScanquerywrapper);
             if (CollectionUtils.isEmpty(list1)) {
@@ -5296,7 +5296,7 @@ public class LWWmsCheckUtil {
 
 
             LambdaQueryWrapper<BusiTaskIm> qwTaskIm2 = new LambdaQueryWrapper<>();
-            qwTaskIm2.eq(BusiTaskIm::getGoodsNo, goodsNo);
+            qwTaskIm2.eq(BusiTaskIm::getMaterialCode, materialCode);
             qwTaskIm2.eq(BusiTaskIm::getLinkNo, query08);
             // TODO 4-14 修改逆向流程发现解捆之后再捆包没有查询到任务才修改
             qwTaskIm2.in(BusiTaskIm::getAttr2,
@@ -5307,7 +5307,7 @@ public class LWWmsCheckUtil {
             qwTaskIm2.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
             List<BusiTaskIm> list2 = busiTaskImService.list(qwTaskIm);
             if (CollectionUtil.isEmpty(list2)) {
-                throw new JeecgBootException(String.format("T001(180):%s：%s:1根据物料和关联单号查询不到任务！", query06,goodsNo));
+                throw new JeecgBootException(String.format("T001(180):%s：%s:1根据物料和关联单号查询不到任务！", query06,materialCode));
             }
 
 
@@ -5319,7 +5319,7 @@ public class LWWmsCheckUtil {
                     .map(BigDecimal::new).reduce(BigDecimal.ZERO, BigDecimal::add);
             BigDecimal taskNum = list2.stream().map(item -> item.getTaskNum().subtract(item.getCompleteNum())).reduce(BigDecimal.ZERO, BigDecimal::add);
             if (taskNum.compareTo(snNum) < 0) {
-                throw new JeecgBootException(String.format("T001(181):%s:物料,%s：3未完成任务数量与序列数量不一致！序列号数量：%s", goodsNo,taskNum,snNum));
+                throw new JeecgBootException(String.format("T001(181):%s:物料,%s：3未完成任务数量与序列数量不一致！序列号数量：%s", materialCode,taskNum,snNum));
             }
 
             scanLogWvsall.addAll(list1);
@@ -5327,7 +5327,7 @@ public class LWWmsCheckUtil {
         }
         Map<String, List<BusiScanLogWv>> listMap = scanLogWvsall.stream().collect(groupingBy(BusiScanLogWv::getAttr4, toList()));
 
-        Map<String, List<BusiTaskIm>> taskMap = taskImsall.stream().collect(groupingBy(BusiTaskIm::getGoodsNo, toList()));
+        Map<String, List<BusiTaskIm>> taskMap = taskImsall.stream().collect(groupingBy(BusiTaskIm::getMaterialCode, toList()));
 
         for (Map.Entry<String, List<BusiScanLogWv>> entry : listMap.entrySet()) {
             String key = entry.getKey();
@@ -5380,7 +5380,7 @@ public class LWWmsCheckUtil {
             String[] split = query03.split(",");
             LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
             qwTaskIm.in(BusiTaskIm::getStackNo, Arrays.asList(split));
-            qwTaskIm.eq(BusiTaskIm::getWhNo, query02);
+            qwTaskIm.eq(BusiTaskIm::getWarehouseCode, query02);
             qwTaskIm.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
             qwTaskIm.and(q -> {
                 q.eq(BusiTaskIm::getAttr2, CommonConstantLW.SX_XIA_JIA_TUI_HUI)
@@ -5416,7 +5416,7 @@ public class LWWmsCheckUtil {
                 // 序列号移动
                 LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
                 BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query02);
-                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiTaskIm.getGoodsNo());
+                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiTaskIm.getMaterialCode());
                 BusiScanquerywrapper.in(BusiScanLogWv::getLinkNo, busiTaskIm.getStackNo());
                 BusiScanquerywrapper.and(q -> {
                     q.eq(BusiScanLogWv::getMarkType, CommonConstantLW.SX_XIA_JIA_TUI_HUI)
@@ -5431,7 +5431,7 @@ public class LWWmsCheckUtil {
                 // 退回计划单生成发料数量
                 LambdaQueryWrapper<BusiOmInfo> BusiOmInfoQueryWrapper = new LambdaQueryWrapper<>();
                 BusiOmInfoQueryWrapper.eq(BusiOmInfo::getOmNo, busiTaskIm.getLinkNo());
-                BusiOmInfoQueryWrapper.eq(BusiOmInfo::getGoodsNo, busiTaskIm.getGoodsNo());
+                BusiOmInfoQueryWrapper.eq(BusiOmInfo::getMaterialCode, busiTaskIm.getMaterialCode());
                 BusiOmInfoQueryWrapper.eq(BusiOmInfo::getLineItemNo, busiTaskIm.getLinkLineItemNo());
                 BusiOmInfo one = omInfoService.getOne(BusiOmInfoQueryWrapper, false);
                 System.out.println("one:" + JSON.toJSONString(one));
@@ -5457,7 +5457,7 @@ public class LWWmsCheckUtil {
         }else {
 
             LambdaQueryWrapper<BaseBin> basebinwrapper = new LambdaQueryWrapper<>();
-            basebinwrapper.eq(BaseBin::getWhNo, query02);
+            basebinwrapper.eq(BaseBin::getWarehouseCode, query02);
             basebinwrapper.eq(BaseBin::getBinNo, query04);
             BaseBin BinOne = baseBinService.getOne(basebinwrapper, false);
             if(BinOne == null){
@@ -5467,7 +5467,7 @@ public class LWWmsCheckUtil {
             String[] split = query03.split(",");
             LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
             qwTaskIm.in(BusiTaskIm::getStackNo, Arrays.asList(split));
-            qwTaskIm.eq(BusiTaskIm::getWhNo, query02);
+            qwTaskIm.eq(BusiTaskIm::getWarehouseCode, query02);
             qwTaskIm.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
             qwTaskIm.and(q -> {
                 q.eq(BusiTaskIm::getAttr2, CommonConstantLW.SX_XIA_JIA_TUI_HUI)
@@ -5494,7 +5494,7 @@ public class LWWmsCheckUtil {
                     }
                     BusiScanLogWvList.addAll(BusiScanList);
                 }
-                Map<String, List<BusiTaskIm>> taskMap = list.stream().collect(groupingBy(BusiTaskIm::getGoodsNo, toList()));
+                Map<String, List<BusiTaskIm>> taskMap = list.stream().collect(groupingBy(BusiTaskIm::getMaterialCode, toList()));
 
                 Map<String, List<BusiScanLogWv>> listMap = BusiScanLogWvList.stream().collect(groupingBy(BusiScanLogWv::getAttr4, toList()));
 
@@ -5534,7 +5534,7 @@ public class LWWmsCheckUtil {
                     // 退回计划单生成发料数量
                     LambdaQueryWrapper<BusiOmInfo> BusiOmInfoQueryWrapper = new LambdaQueryWrapper<>();
                     BusiOmInfoQueryWrapper.eq(BusiOmInfo::getOmNo, busiTaskIm.getLinkNo());
-                    BusiOmInfoQueryWrapper.eq(BusiOmInfo::getGoodsNo, busiTaskIm.getGoodsNo());
+                    BusiOmInfoQueryWrapper.eq(BusiOmInfo::getMaterialCode, busiTaskIm.getMaterialCode());
                     BusiOmInfoQueryWrapper.eq(BusiOmInfo::getLineItemNo, busiTaskIm.getLinkLineItemNo());
                     BusiOmInfo one = omInfoService.getOne(BusiOmInfoQueryWrapper, false);
                     if (one != null) {
@@ -5592,7 +5592,7 @@ public class LWWmsCheckUtil {
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
         List<String> CB = Arrays.asList(query05.split(","));
         qwStockWv.in(BusiStockWv::getImBatchNo, CB);
-        qwStockWv.in(BusiStockWv::getWhNo, query02);
+        qwStockWv.in(BusiStockWv::getWarehouseCode, query02);
         qwStockWv.eq(BusiStockWv::getStorageCode, query04);
         qwStockWv.gt(BusiStockWv::getStockNum, 0);
         qwStockWv.isNotNull(BusiStockWv::getStorageCode);
@@ -5610,7 +5610,7 @@ public class LWWmsCheckUtil {
             LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
             qwStockWv2.eq(BusiStockWv::getStorageCode, query04);
             String[] split = query11.split(",");
-            qwStockWv2.in(BusiStockWv::getGoodsNo, Arrays.asList(split));
+            qwStockWv2.in(BusiStockWv::getMaterialCode, Arrays.asList(split));
             qwStockWv2.gt(BusiStockWv::getStockNum, 0);
             List<BusiStockWv> list2 = busiStockWvService.list(qwStockWv2);
             for (BusiStockWv busiStockWv : list2) {
@@ -5631,21 +5631,21 @@ public class LWWmsCheckUtil {
         //判断序列号库存和整版库存是否一致
         // 调用库存转移和序列号方法
         if (query09.equals("SWZY")) {
-            Map<String, List<BusiStockWv>> zyMap = list1.stream().collect(groupingBy(BusiStockWv::getGoodsNo, toList()));
+            Map<String, List<BusiStockWv>> zyMap = list1.stream().collect(groupingBy(BusiStockWv::getMaterialCode, toList()));
             // 查询目标仓位货物
             LambdaQueryWrapper<BusiStockWv> qwStockWv3 = new LambdaQueryWrapper<>();
             qwStockWv3.eq(BusiStockWv::getStorageCode, query06);
-            qwStockWv3.in(BusiStockWv::getWhNo, query02);
+            qwStockWv3.in(BusiStockWv::getWarehouseCode, query02);
             qwStockWv3.gt(BusiStockWv::getStockNum, 0);
             qwStockWv3.isNotNull(BusiStockWv::getStorageCode);
             qwStockWv3.ne(BusiStockWv::getStorageCode, "");
             List<BusiStockWv> list3 = busiStockWvService.list(qwStockWv3);
             if ("PMZ".equals(query02)) {
                 if (CollectionUtil.isNotEmpty(list3)) {
-                    Map<String, List<BusiStockWv>> tarMap = list3.stream().collect(groupingBy(BusiStockWv::getGoodsNo, toList()));
+                    Map<String, List<BusiStockWv>> tarMap = list3.stream().collect(groupingBy(BusiStockWv::getMaterialCode, toList()));
                     for (Map.Entry<String, List<BusiStockWv>> entry : zyMap.entrySet()) {
-                        String goodsNo = entry.getKey();
-                        List<BusiStockWv> tarStockWv = tarMap.get(goodsNo);
+                        String materialCode = entry.getKey();
+                        List<BusiStockWv> tarStockWv = tarMap.get(materialCode);
                         if (tarStockWv != null && !tarStockWv.isEmpty()) {
                             List<BusiStockWv> stockWvs = entry.getValue();
                             for (BusiStockWv stockWv : stockWvs) {
@@ -5680,9 +5680,9 @@ public class LWWmsCheckUtil {
                     if (CollectionUtil.isNotEmpty(list3)) {
                         BusiStockWv stockWv = list3.get(0);
                         ydkc.setImBatchNo(stockWv.getImBatchNo());
-                        Map<String, List<BusiStockWv>> tarMap = list3.stream().collect(groupingBy(BusiStockWv::getGoodsNo, toList()));
-                        String goodsNo = busiStockWv.getGoodsNo();
-                        List<BusiStockWv> tarStockWv = tarMap.get(goodsNo);
+                        Map<String, List<BusiStockWv>> tarMap = list3.stream().collect(groupingBy(BusiStockWv::getMaterialCode, toList()));
+                        String materialCode = busiStockWv.getMaterialCode();
+                        List<BusiStockWv> tarStockWv = tarMap.get(materialCode);
                         if (tarStockWv != null && !tarStockWv.isEmpty()) {
                             BusiStockWv stockWv1 = tarStockWv.get(0);
                             ydkc.setStackNo(stockWv1.getStackNo());
@@ -5694,10 +5694,10 @@ public class LWWmsCheckUtil {
                 BusiTaskYikuHis busiTaskYikuHis = new BusiTaskYikuHis();
                 busiTaskYikuHis.setSourceStorage(query04);
                 busiTaskYikuHis.setTarStorage(query06);
-                busiTaskYikuHis.setGoodsNo(ydkc.getGoodsNo());
-                busiTaskYikuHis.setGoodsName(ydkc.getGoodsName());
+                busiTaskYikuHis.setMaterialCode(ydkc.getMaterialCode());
+                busiTaskYikuHis.setMaterialName(ydkc.getMaterialName());
                 busiTaskYikuHis.setStackNo(ydkc.getStackNo());
-                busiTaskYikuHis.setSuplyName(busiStockWv.getUseType()); //转入库位
+                busiTaskYikuHis.setSupplierName(busiStockWv.getUseType()); //转入库位
                 busiTaskYikuHis.setUseType(busiStockWv.getUseType()); //转出库位
                 busiTaskYikuHis.setTaskNum(ydkc.getStockNum());
                 busiTaskYikuHis.setCompleteNum(ydkc.getStockNum());
@@ -5707,14 +5707,14 @@ public class LWWmsCheckUtil {
                 String no = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_BUSI_TASK_YIKU, "yiku");
                 busiTaskYikuHis.setTaskNo(no);
                 busiTaskYikuHis.setTaskType("JZZK");
-                busiTaskYikuHis.setAttr1(ydkc.getWhNo());
-                busiTaskYikuHis.setWhNo(ydkc.getWhNo());
+                busiTaskYikuHis.setAttr1(ydkc.getWarehouseCode());
+                busiTaskYikuHis.setWarehouseCode(ydkc.getWarehouseCode());
                 busiTaskYikuHisService.save(busiTaskYikuHis);
                 ydkc.setUniqueNo(WmsStockUtil.getUniqueNo(ydkc));
                 busiStockService.save(ydkc);
 //
 //                if (!query07.equals(busiStockWv.getUseType())) {
-//                    busiTaskYikuHis.setSuplyName(query07); //转入库位
+//                    busiTaskYikuHis.setSupplierName(query07); //转入库位
 //                    busiTaskYikuHis.setUseType(busiStockWv.getUseType()); //转出库位
 //                    try {
 //                        CompletableFuture.runAsync(() -> {
@@ -5732,7 +5732,7 @@ public class LWWmsCheckUtil {
                     LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
                     qwStockWv2.eq(BusiStockWv::getImBatchNo, query05);
                     qwStockWv2.eq(BusiStockWv::getStorageCode, query04);
-                    qwStockWv2.eq(BusiStockWv::getGoodsNo, query11);
+                    qwStockWv2.eq(BusiStockWv::getMaterialCode, query11);
                     qwStockWv2.eq(BusiStockWv::getUseType, query12);
                     qwStockWv2.eq(BusiStockWv::getStorageType, "lp");
                     qwStockWv2.gt(BusiStockWv::getStockNum, 0);
@@ -5799,7 +5799,7 @@ public class LWWmsCheckUtil {
                 LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
                 qwStockWv2.eq(BusiStockWv::getStorageCode, query04);
                 String[] split = query11.split(",");
-                qwStockWv2.in(BusiStockWv::getGoodsNo, Arrays.asList(split));
+                qwStockWv2.in(BusiStockWv::getMaterialCode, Arrays.asList(split));
                 qwStockWv2.gt(BusiStockWv::getStockNum, 0);
                 List<BusiStockWv> list2 = busiStockWvService.list(qwStockWv2);
                 if (CollectionUtil.isEmpty(list2)) {
@@ -5808,8 +5808,8 @@ public class LWWmsCheckUtil {
                 // 查询目标仓位货物
                 LambdaQueryWrapper<BusiStockWv> qwStockWv3 = new LambdaQueryWrapper<>();
                 qwStockWv3.eq(BusiStockWv::getStorageCode, query06);
-                qwStockWv2.in(BusiStockWv::getGoodsNo, Arrays.asList(split));
-                qwStockWv3.in(BusiStockWv::getWhNo, query02);
+                qwStockWv2.in(BusiStockWv::getMaterialCode, Arrays.asList(split));
+                qwStockWv3.in(BusiStockWv::getWarehouseCode, query02);
                 qwStockWv3.gt(BusiStockWv::getStockNum, 0);
                 qwStockWv3.isNotNull(BusiStockWv::getStorageCode);
                 qwStockWv3.ne(BusiStockWv::getStorageCode, "");
@@ -5818,9 +5818,9 @@ public class LWWmsCheckUtil {
                 if (CollectionUtil.isNotEmpty(list3)) {
                     for (BusiStockWv busiStockWv : list3) {
                         for (BusiStockWv stockWv : list2) {
-                            if (busiStockWv.getGoodsNo().equals(stockWv.getGoodsNo())
+                            if (busiStockWv.getMaterialCode().equals(stockWv.getMaterialCode())
                                     && !busiStockWv.getImDate().equals(stockWv.getImDate())) {
-                                throw new JeecgBootException(String.format("T001(193):%s物料日期冲突",busiStockWv.getGoodsNo()));
+                                throw new JeecgBootException(String.format("T001(193):%s物料日期冲突",busiStockWv.getMaterialCode()));
                             }
                         }
                     }
@@ -5830,7 +5830,7 @@ public class LWWmsCheckUtil {
                     // 序列号移动
                     LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
                     BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query02);
-                    BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiStockWv.getGoodsNo());
+                    BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiStockWv.getMaterialCode());
                     BusiScanquerywrapper.eq(BusiScanLogWv::getLinkNo, busiStockWv.getStackNo());
                     List<String> xlh = Arrays.asList(query03.split(","));
                     BusiScanquerywrapper.in(BusiScanLogWv::getMarkNo, xlh);
@@ -5850,7 +5850,7 @@ public class LWWmsCheckUtil {
                         ydkc.setUseableNum(bigDecimal);
                         ydkc.setStorageCode(query06);
                         ydkc.setImBatchNo(query08);
-                        String y = sxshengchengchaban("Y", null, busiStockWv.getGoodsNo(), query02);
+                        String y = sxshengchengchaban("Y", null, busiStockWv.getMaterialCode(), query02);
                         ydkc.setStackNo(y);
 //                        if (StringUtil.isNotEmpty(query07)) {
 //                            ydkc.setUseType(query07);
@@ -5864,10 +5864,10 @@ public class LWWmsCheckUtil {
                         BusiTaskYikuHis busiTaskYikuHis = new BusiTaskYikuHis();
                         busiTaskYikuHis.setSourceStorage(query04);
                         busiTaskYikuHis.setTarStorage(query06);
-                        busiTaskYikuHis.setGoodsNo(ydkc.getGoodsNo());
-                        busiTaskYikuHis.setGoodsName(ydkc.getGoodsName());
+                        busiTaskYikuHis.setMaterialCode(ydkc.getMaterialCode());
+                        busiTaskYikuHis.setMaterialName(ydkc.getMaterialName());
                         busiTaskYikuHis.setStackNo(ydkc.getStackNo());
-                        busiTaskYikuHis.setSuplyName(query07); //转入库位
+                        busiTaskYikuHis.setSupplierName(query07); //转入库位
                         busiTaskYikuHis.setUseType(busiStockWv.getUseType()); //转出库位
                         busiTaskYikuHis.setTaskNum(ydkc.getStockNum());
                         busiTaskYikuHis.setCompleteNum(ydkc.getStockNum());
@@ -5877,8 +5877,8 @@ public class LWWmsCheckUtil {
                         String no = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_BUSI_TASK_YIKU, "yiku");
                         busiTaskYikuHis.setTaskNo(no);
                         busiTaskYikuHis.setTaskType("XLHZK");
-                        busiTaskYikuHis.setAttr1(ydkc.getWhNo());
-                        busiTaskYikuHis.setWhNo(ydkc.getWhNo());
+                        busiTaskYikuHis.setAttr1(ydkc.getWarehouseCode());
+                        busiTaskYikuHis.setWarehouseCode(ydkc.getWarehouseCode());
                         busiTaskYikuHisService.save(busiTaskYikuHis);
                     }
                 }
@@ -5893,7 +5893,7 @@ public class LWWmsCheckUtil {
                         qwStockWv5.gt(BusiStockWv::getStockNum, 0);
                         List<BusiStockWv> list = busiStockWvService.list(qwStockWv5);
                         if (CollectionUtil.isNotEmpty(list)){
-                            Map<String, List<BusiStockWv>> collect = list.stream().collect(groupingBy(item -> item.getGoodsNo()));
+                            Map<String, List<BusiStockWv>> collect = list.stream().collect(groupingBy(item -> item.getMaterialCode()));
                             for (Map.Entry<String, List<BusiStockWv>> mentry : collect.entrySet()) {
                                 List<BusiStockWv> value = mentry.getValue();
                                 String stackNo = value.get(0).getStackNo();
@@ -5939,7 +5939,7 @@ public class LWWmsCheckUtil {
         sxshengchengchaban("Y", "2024-04-09", "MDDLN45BD0P1", query02);
         LambdaQueryWrapper<BusiImBox> busiimboxquery = new LambdaQueryWrapper<>();
         busiimboxquery.eq(BusiImBox::getCharg, query03);
-        busiimboxquery.eq(BusiImBox::getWhNo, query02);
+        busiimboxquery.eq(BusiImBox::getWarehouseCode, query02);
         busiimboxquery.eq(BusiImBox::getAttr2, CommonConstantLW.TASK_STATUS_WWC_EN);
         List<BusiImBox> list3 = busiImBoxService.list(busiimboxquery);
 
@@ -5947,7 +5947,7 @@ public class LWWmsCheckUtil {
             for (BusiImBox busiimbox : list3) {
                 LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
                 BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query02);
-                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiimbox.getGoodsNo());
+                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiimbox.getMaterialCode());
                 BusiScanquerywrapper.in(BusiScanLogWv::getLinkNo, busiimbox.getBoxNo());
                 List<BusiScanLogWv> BusiScanList = busiScanLogWvService.list(BusiScanquerywrapper);
                 for (BusiScanLogWv busiScanLogWv : BusiScanList) {
@@ -5968,7 +5968,7 @@ public class LWWmsCheckUtil {
                 for (BusiStockWv busiStockWv : list1) {
                     LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
                     BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query02);
-                    BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiStockWv.getGoodsNo());
+                    BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiStockWv.getMaterialCode());
                     BusiScanquerywrapper.in(BusiScanLogWv::getLinkNo, busiStockWv.getStackNo());
                     List<BusiScanLogWv> BusiScanList = busiScanLogWvService.list(BusiScanquerywrapper);
                     for (BusiScanLogWv busiScanLogWv : BusiScanList) {
@@ -6029,14 +6029,14 @@ public class LWWmsCheckUtil {
             } else if (query02.equals("PMC")) {
                 whno = "A002";
             }
-            busiImBox.setWhNo(whno); // 仓库
+            busiImBox.setWarehouseCode(whno); // 仓库
             busiImBox.setBreed(lwCusWlData.getQuery05()); // 仓库
             busiImBox.setBoxNo(query03); // 叉板
             busiImBox.setStackNo(query03); // 叉板
             busiImBox.setCharg(query03); // 叉板
-            busiImBox.setGoodsNo(lwCusWlData.getKdmat()); // 物料件号
+            busiImBox.setMaterialCode(lwCusWlData.getKdmat()); // 物料件号
             if (goods2 != null) {
-                busiImBox.setGoodsName(goods2.getGoodsName()); // 物料名称
+                busiImBox.setMaterialName(goods2.getMaterialName()); // 物料名称
                 busiImBox.setUnit(goods2.getBasicUnit()); // 单位
             }
             busiImBox.setPdNum(bigDecimal3); // 数量
@@ -6112,7 +6112,7 @@ public class LWWmsCheckUtil {
         BusiTaskIm RCbusiTaskIm2 = RClist.get(0);
         if (!"PMZ".equals(query02)) {
             LambdaQueryWrapper<BaseGoods> RCbaseGoodsLambdaQueryWrapper = new LambdaQueryWrapper<>();
-            RCbaseGoodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, RCbusiTaskIm2.getGoodsNo());
+            RCbaseGoodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, RCbusiTaskIm2.getMaterialCode());
             BaseGoods RCgos = baseGoodsService.getOne(RCbaseGoodsLambdaQueryWrapper);
             if (StringUtil.isNotEmpty(RCgos.getGoodsGroup())) {
                 if (RCgos.getGoodsGroup().equals("日产")) {
@@ -6137,7 +6137,7 @@ public class LWWmsCheckUtil {
         BusiOm busiOm = busiOmService.getOne(busiOmLambdaQueryWrapper);
         if (busiOm != null) {
             LambdaQueryWrapper<LwCusWlData> lwCusWlDataLambdaQueryWrapper = new LambdaQueryWrapper<>();
-            lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getKunnr, busiOm.getSuplyCode());
+            lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getKunnr, busiOm.getSupplierCode());
             lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getQuery10, "KHGLJZGM-MAITOU");
             List<LwCusWlData> list = lwCusWlDataService.list(lwCusWlDataLambdaQueryWrapper);
             if (CollectionUtil.isEmpty(list)) {
@@ -6178,9 +6178,9 @@ public class LWWmsCheckUtil {
         }
         LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
         qwTaskIm.in(BusiTaskIm::getImBatchNo, query03);
-        qwTaskIm.eq(BusiTaskIm::getWhNo, query02);
+        qwTaskIm.eq(BusiTaskIm::getWarehouseCode, query02);
         if (StringUtil.isNotEmpty(query04)) {
-            qwTaskIm.eq(BusiTaskIm::getGoodsNo, query04);
+            qwTaskIm.eq(BusiTaskIm::getMaterialCode, query04);
         }
         qwTaskIm.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
         qwTaskIm.eq(BusiTaskIm::getAttr2, query05);
@@ -6189,7 +6189,7 @@ public class LWWmsCheckUtil {
         if (StringUtil.isNotEmpty(query09)) {
             LambdaQueryWrapper<BusiTaskIm> qwTaskIm2 = new LambdaQueryWrapper<>();
             qwTaskIm2.eq(BusiTaskIm::getSackCode, String.valueOf(Integer.valueOf(one.getSackCode()) - 1));
-            qwTaskIm2.eq(BusiTaskIm::getWhNo, query02);
+            qwTaskIm2.eq(BusiTaskIm::getWarehouseCode, query02);
             qwTaskIm2.eq(BusiTaskIm::getLinkNo, query08);
             qwTaskIm2.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
             qwTaskIm2.eq(BusiTaskIm::getAttr2, query05);
@@ -6205,7 +6205,7 @@ public class LWWmsCheckUtil {
         }
         if ("PMP".equals(query02)) {
             LambdaQueryWrapper<BaseGoods> baseGoodsLambdaQueryWrapper = new LambdaQueryWrapper<>();
-            baseGoodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, one.getGoodsNo());
+            baseGoodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, one.getMaterialCode());
             BaseGoods gos = baseGoodsService.getOne(baseGoodsLambdaQueryWrapper);
             if ("出口GM".equals(gos.getGoodsGroup())) {
                 try {
@@ -6242,13 +6242,13 @@ public class LWWmsCheckUtil {
             String a1 = "";
             String taskNumAsString = String.valueOf(one.getTaskNum().intValue());
             a1 = s.replaceAll("<\\(>&\\<\\)>CASE<\\(>&\\<\\)>", one.getSackCode()); //
-            a1 = a1.replaceAll("<\\(>&\\<\\)>MATERIAL<\\(>&\\<\\)>", String.valueOf(one.getGoodsNo()));
+            a1 = a1.replaceAll("<\\(>&\\<\\)>MATERIAL<\\(>&\\<\\)>", String.valueOf(one.getMaterialCode()));
             a1 = a1.replaceAll("<\\(>&\\<\\)>QTY<\\(>&\\<\\)>", taskNumAsString);
             str = str + "^FT152," + nu + "^A0N,34,41^FH^CI28^FD" + a1 + "^FS^CI27";
             nu1 = nu1 + 40;
             String a12 = "";
             a12 = s.replaceAll("<\\(>&\\<\\)>CASE<\\(>&\\<\\)>", one.getSackCode());
-            a12 = a12.replaceAll("<\\(>&\\<\\)>MATERIAL<\\(>&\\<\\)>", String.valueOf(one.getGoodsNo()));
+            a12 = a12.replaceAll("<\\(>&\\<\\)>MATERIAL<\\(>&\\<\\)>", String.valueOf(one.getMaterialCode()));
 
             a12 = a12.replaceAll("<\\(>&\\<\\)>QTY<\\(>&\\<\\)>", taskNumAsString);
             str = str + "^FT152," + nu1 + "^A0N,34,41^FH^CI28^FD" + a12 + "^FS^CI27";
@@ -6265,7 +6265,7 @@ public class LWWmsCheckUtil {
         // 副唛头开始
         // 查询交货 单总板数
         LambdaQueryWrapper<BusiTaskIm> qwTaskIm2 = new LambdaQueryWrapper<>();
-        qwTaskIm2.eq(BusiTaskIm::getWhNo, query02);
+        qwTaskIm2.eq(BusiTaskIm::getWarehouseCode, query02);
         qwTaskIm2.eq(BusiTaskIm::getLinkNo, query08);
         qwTaskIm2.eq(BusiTaskIm::getAttr2, query05);
         qwTaskIm2.select(BusiTaskIm::getImBatchNo).groupBy(BusiTaskIm::getImBatchNo);
@@ -6275,14 +6275,14 @@ public class LWWmsCheckUtil {
         }
         // 查询物料
         QueryWrapper<BusiTaskIm> qwTaskIm3 = new QueryWrapper<>();
-        qwTaskIm3.eq("wh_no", query02);
+        qwTaskIm3.eq("warehouse_code", query02);
         qwTaskIm3.eq("link_no", query08);
         qwTaskIm3.eq("im_batch_no", query03);
         qwTaskIm3.eq("attr2", query05);
-        qwTaskIm3.select("goods_no", "sum(task_num) as task_num","sum(complete_num) as complete_num");
-        qwTaskIm3.groupBy("goods_no");
-//        qwTaskIm3.groupBy(BusiTaskIm::getGoodsNo);
-//        qwTaskIm3.select(BusiTaskIm::getGoodsNo,sum(BusiTaskIm::getTaskNum)).groupBy(BusiTaskIm::getGoodsNo);
+        qwTaskIm3.select("material_code", "sum(task_num) as task_num","sum(complete_num) as complete_num");
+        qwTaskIm3.groupBy("material_code");
+//        qwTaskIm3.groupBy(BusiTaskIm::getMaterialCode);
+//        qwTaskIm3.select(BusiTaskIm::getMaterialCode,sum(BusiTaskIm::getTaskNum)).groupBy(BusiTaskIm::getMaterialCode);
         List<BusiTaskIm> list2 = busiTaskImService.list(qwTaskIm3);
         if (CollectionUtil.isEmpty(list2)) {
             throw new JeecgBootException("T001(208):查询不到交货单任务信息");
@@ -6337,13 +6337,13 @@ public class LWWmsCheckUtil {
                 }
                 subtract = subtract.setScale(0, RoundingMode.DOWN);
                 String taskNumAsString = subtract.toPlainString();
-                str2 = str2 + "^FT44," + ui + "^A0N,28,28^FH^CI28^FD" + busitaskim.getGoodsNo() + "^FS^CI27" +
+                str2 = str2 + "^FT44," + ui + "^A0N,28,28^FH^CI28^FD" + busitaskim.getMaterialCode() + "^FS^CI27" +
                         "^FT310," + ui + "^A0N,28,28^FH^CI28^FD" + taskNumAsString + "^FS^CI27";
-                str2 = str2 + "^FT44," + ui1 + "^A0N,28,28^FH^CI28^FD" + busitaskim.getGoodsNo() + "^FS^CI27" +
+                str2 = str2 + "^FT44," + ui1 + "^A0N,28,28^FH^CI28^FD" + busitaskim.getMaterialCode() + "^FS^CI27" +
                         "^FT310," + ui1 + "^A0N,28,28^FH^CI28^FD" + taskNumAsString + "^FS^CI27";
 
                 LambdaQueryWrapper<LwCusWlData> lwCusWlDataLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getMatnr, busitaskim.getGoodsNo());
+                lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getMatnr, busitaskim.getMaterialCode());
                 lwCusWlDataLambdaQueryWrapper.eq(LwCusWlData::getQuery10, "KHGLJZGMMT");
                 List<LwCusWlData> list = lwCusWlDataService.list(lwCusWlDataLambdaQueryWrapper);
 
@@ -6370,7 +6370,7 @@ public class LWWmsCheckUtil {
 
         // 打印结束 修改打印标识
         LambdaQueryWrapper<BusiTaskIm> qwTaskIm4 = new LambdaQueryWrapper<>();
-        qwTaskIm4.eq(BusiTaskIm::getWhNo, query02);
+        qwTaskIm4.eq(BusiTaskIm::getWarehouseCode, query02);
         qwTaskIm4.eq(BusiTaskIm::getLinkNo, query08);
         qwTaskIm4.eq(BusiTaskIm::getAttr2, query05);
         qwTaskIm4.eq(BusiTaskIm::getImBatchNo, query03);
@@ -6412,7 +6412,7 @@ public class LWWmsCheckUtil {
             // 查询上架之前叉板
             LambdaQueryWrapper<BusiImBox> busiimboxquery = new LambdaQueryWrapper<>();
             busiimboxquery.eq(BusiImBox::getCharg, query03);
-            busiimboxquery.eq(BusiImBox::getWhNo, query02);
+            busiimboxquery.eq(BusiImBox::getWarehouseCode, query02);
             busiimboxquery.eq(BusiImBox::getAttr2, CommonConstantLW.TASK_STATUS_WWC_EN);
             List<BusiImBox> list3 = busiImBoxService.list(busiimboxquery);
             if (CollectionUtil.isNotEmpty(list3)) {
@@ -6421,7 +6421,7 @@ public class LWWmsCheckUtil {
                         ApiEntity printApiEntity1 = new ApiEntity();
                         // 查询机种关联物料
                         LambdaQueryWrapper<LwCusWlData> lwcuswldatawrapper = new LambdaQueryWrapper<>();
-                        lwcuswldatawrapper.eq(LwCusWlData::getMatnr, busiImBox.getGoodsNo());
+                        lwcuswldatawrapper.eq(LwCusWlData::getMatnr, busiImBox.getMaterialCode());
                         lwcuswldatawrapper.eq(LwCusWlData::getQuery10, "KHGLJZ");
                         List<LwCusWlData> list = lwCusWlDataService.list(lwcuswldatawrapper);
                         String kh = " ";
@@ -6441,7 +6441,7 @@ public class LWWmsCheckUtil {
                         String printdateStr = printtoday.format(printformatter);
                         printApiEntity1.setListType(mb + query021);
                         printApiEntity1.setQuery01(kh); // 客户
-                        printApiEntity1.setQuery02(busiImBox.getGoodsNo()); // 物料名
+                        printApiEntity1.setQuery02(busiImBox.getMaterialCode()); // 物料名
                         printApiEntity1.setQuery03(String.valueOf(busiImBox.getBoxNum())); // 数量
                         printApiEntity1.setQuery04(printdateStr); //年月日
                         printApiEntity1.setQuery05(String.valueOf(integer)); // 叉板号
@@ -6474,7 +6474,7 @@ public class LWWmsCheckUtil {
                             ApiEntity printApiEntity1 = new ApiEntity();
                             // 查询机种关联物料
                             LambdaQueryWrapper<LwCusWlData> lwcuswldatawrapper = new LambdaQueryWrapper<>();
-                            lwcuswldatawrapper.eq(LwCusWlData::getMatnr, busiStockWv.getGoodsNo());
+                            lwcuswldatawrapper.eq(LwCusWlData::getMatnr, busiStockWv.getMaterialCode());
                             lwcuswldatawrapper.eq(LwCusWlData::getQuery10, "KHGLJZ");
                             List<LwCusWlData> list = lwCusWlDataService.list(lwcuswldatawrapper);
                             String kh = " ";
@@ -6494,7 +6494,7 @@ public class LWWmsCheckUtil {
                             String printdateStr = printtoday.format(printformatter);
                             printApiEntity1.setListType(mb + query021);
                             printApiEntity1.setQuery01(kh); // 客户
-                            printApiEntity1.setQuery02(busiStockWv.getGoodsNo()); // 物料名
+                            printApiEntity1.setQuery02(busiStockWv.getMaterialCode()); // 物料名
                             printApiEntity1.setQuery03(String.valueOf(busiStockWv.getStockNum())); // 数量
                             printApiEntity1.setQuery04(printdateStr); //年月日
                             printApiEntity1.setQuery05(String.valueOf(integer)); // 叉板号
@@ -6538,14 +6538,14 @@ public class LWWmsCheckUtil {
         // 查询箱码表
         LambdaQueryWrapper<BusiImBox> busiimboxquery = new LambdaQueryWrapper<>();
         busiimboxquery.eq(BusiImBox::getCharg, query03);
-        busiimboxquery.eq(BusiImBox::getWhNo, query02);
+        busiimboxquery.eq(BusiImBox::getWarehouseCode, query02);
         busiimboxquery.eq(BusiImBox::getAttr2, CommonConstantLW.TASK_STATUS_WWC_EN);
         List<BusiImBox> list3 = busiImBoxService.list(busiimboxquery);
         if (CollectionUtil.isNotEmpty(list3)) {
             for (BusiImBox busiimbox : list3) {
                 LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
                 BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query02);
-                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiimbox.getGoodsNo());
+                BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiimbox.getMaterialCode());
                 BusiScanquerywrapper.in(BusiScanLogWv::getLinkNo, busiimbox.getBoxNo());
                 List<BusiScanLogWv> BusiScanList = busiScanLogWvService.list(BusiScanquerywrapper);
                 for (BusiScanLogWv busiScanLogWv : BusiScanList) {
@@ -6566,7 +6566,7 @@ public class LWWmsCheckUtil {
                 BusiImBox busiimbox = new BusiImBox();
                 busiimbox.setAttr1(CommonConstantLW.SX_RK_JIE_KUN_BL);
                 busiimbox.setAttr2(CommonConstantLW.TASK_STATUS_WWC_EN);
-                busiimbox.setGoodsNo(busiImBox.getGoodsNo());
+                busiimbox.setMaterialCode(busiImBox.getMaterialCode());
                 busiimbox.setBoxNo(busiImBox.getBoxNo());
                 busiimbox.setStackNo(busiImBox.getStackNo());
                 busiimbox.setCharg(busiImBox.getCharg());
@@ -6603,7 +6603,7 @@ public class LWWmsCheckUtil {
                 for (BusiStockWv busiStockWv : list1) {
                     LambdaQueryWrapper<BusiScanLogWv> BusiScanquerywrapper = new LambdaQueryWrapper<>();
                     BusiScanquerywrapper.eq(BusiScanLogWv::getAttr3, query02);
-                    BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiStockWv.getGoodsNo());
+                    BusiScanquerywrapper.eq(BusiScanLogWv::getAttr4, busiStockWv.getMaterialCode());
                     BusiScanquerywrapper.in(BusiScanLogWv::getLinkNo, busiStockWv.getStackNo());
                     List<BusiScanLogWv> BusiScanList = busiScanLogWvService.list(BusiScanquerywrapper);
                     for (BusiScanLogWv busiScanLogWv : BusiScanList) {
@@ -6637,7 +6637,7 @@ public class LWWmsCheckUtil {
                     BusiImBox busiimbox = new BusiImBox();
                     busiimbox.setAttr1(CommonConstantLW.SX_RK_JIE_KUN_BL);
                     busiimbox.setAttr2(CommonConstantLW.TASK_STATUS_WWC_EN);
-                    busiimbox.setGoodsNo(busiStockWv.getGoodsNo());
+                    busiimbox.setMaterialCode(busiStockWv.getMaterialCode());
                     busiimbox.setBoxNo(busiStockWv.getStackNo());
                     busiimbox.setStackNo(busiStockWv.getImBatchNo());
                     busiimbox.setCharg(busiStockWv.getImBatchNo());
@@ -6753,7 +6753,7 @@ public class LWWmsCheckUtil {
         omqueryW.in(BusiTaskIm::getExpressNo, Arrays.asList(query02.split(",")));
         omqueryW.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
         omqueryW.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
-        omqueryW.eq(BusiTaskIm::getGoodsNo, query03);
+        omqueryW.eq(BusiTaskIm::getMaterialCode, query03);
         List<BusiTaskIm> list = busiTaskImService.list(omqueryW);
         for (BusiTaskIm busiTaskIm : list) {
             ApiEntity apiEntity1 = new ApiEntity();

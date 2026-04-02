@@ -134,8 +134,8 @@ public class BusiCheckLogController {
 
 			 LambdaQueryWrapper<BusiTaskIm> qwTaskIm1 = new LambdaQueryWrapper<>();
 			 qwTaskIm1.eq(BusiTaskIm::getLinkNo,taskIm.getLinkNo());
-			 qwTaskIm1.eq(BusiTaskIm::getGoodsNo,taskIm.getGoodsNo());
-			 qwTaskIm1.eq(BusiTaskIm::getSuplyCode,taskIm.getSuplyCode());
+			 qwTaskIm1.eq(BusiTaskIm::getMaterialCode,taskIm.getMaterialCode());
+			 qwTaskIm1.eq(BusiTaskIm::getSupplierCode,taskIm.getSupplierCode());
 			 qwTaskIm1.eq(BusiTaskIm::getStackNo,taskIm.getStackNo());
 			 qwTaskIm1.eq(BusiTaskIm::getTaskType,taskIm.getTaskType());
 			 List<BusiTaskIm> list = taskImService.list(qwTaskIm1);
@@ -144,8 +144,8 @@ public class BusiCheckLogController {
 
 			 BusiCheckLog busiCheckLog = new BusiCheckLog();
 			 BeanUtils.copyProperties(busiCheckLogPage, busiCheckLog);
-			 busiCheckLog.setGoodsNo(taskIm.getGoodsNo());
-			 busiCheckLog.setGoodsName(taskIm.getGoodsName());
+			 busiCheckLog.setMaterialCode(taskIm.getMaterialCode());
+			 busiCheckLog.setMaterialName(taskIm.getMaterialName());
 			 busiCheckLog.setCheckNum(new BigDecimal(sum1));
 			 busiCheckLog.setNgNum(new BigDecimal("0"));
 			 busiCheckLog.setAllNum(new BigDecimal(sum));
@@ -159,8 +159,8 @@ public class BusiCheckLogController {
 			 busiCheckLog.setLinkNo(taskIm.getLinkNo());
 			 busiCheckLog.setLinkType(taskIm.getLinkType());
 			 busiCheckLog.setLinkLineItemNo(taskIm.getLineItemNo());
-			 busiCheckLog.setSuplyCode(taskIm.getSuplyCode());
-			 busiCheckLog.setSuplyName(taskIm.getSuplyName());
+			 busiCheckLog.setSupplierCode(taskIm.getSupplierCode());
+			 busiCheckLog.setSupplierName(taskIm.getSupplierName());
 
 			 busiCheckLogService.saveMain(busiCheckLog, busiCheckLogPage.getBusiCheckInfoList());
 			 return Result.OK(busiCheckLog);
@@ -284,11 +284,11 @@ public class BusiCheckLogController {
 		 String flag = CommonConstant.TASK_TYPE_JIANYAN+"_ngItemList";
 		 if(flag.equals(listType)){
 			 LambdaQueryWrapper<BaseGoods> qw1 = new LambdaQueryWrapper<>();
-			 qw1.eq(BaseGoods::getGoodsNo,query03);
+			 qw1.eq(BaseGoods::getMaterialCode,query03);
 			 BaseGoods goods = baseGoodsService.getOne(qw1, false);
 			 String goodsType = goods.getGoodsType();
 			 LambdaQueryWrapper<BaseCheckitem> qw = new LambdaQueryWrapper<>();
-			 qw.eq(BaseCheckitem::getGoodsNo,query03)
+			 qw.eq(BaseCheckitem::getMaterialCode,query03)
 					 .or().eq(BaseCheckitem::getGtypeName,goodsType)
 					 .or().eq(BaseCheckitem::getIsAll,1);
 			 List<BaseCheckitem> checkitems = baseCheckitemService.list(qw);

@@ -117,7 +117,7 @@ public class BusiWorkPage {
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
 	@ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**加工数量*/
 	@Excel(name = "加工数量", width = 15)
 	@ApiModelProperty(value = "加工数量")
@@ -156,7 +156,7 @@ public class BusiWorkPage {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
 	@ApiModelProperty(value = "仓库编号")
-	private java.lang.String whNo;
+	private java.lang.String warehouseCode;
 	/**关联单号*/
 	@Excel(name = "关联单号", width = 15)
 	@ApiModelProperty(value = "关联单号")
@@ -172,11 +172,11 @@ public class BusiWorkPage {
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
 	@ApiModelProperty(value = "供应商编码")
-	private java.lang.String suplyCode;
+	private java.lang.String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
 	@ApiModelProperty(value = "供应商名称")
-	private java.lang.String suplyName;
+	private java.lang.String supplierName;
 	/**取消数量*/
 	// @Excel(name = "取消数量", width = 15)
 	@ApiModelProperty(value = "取消数量")

@@ -11,7 +11,7 @@ public interface ISpsTaskService {
 
     String updateTask(SpsApiEntity param);
 
-    String mspSwitch(String agvCode, String scanMacNo, String epc, String whNo, String beLine);
+    String mspSwitch(String agvCode, String scanMacNo, String epc, String warehouseCode, String beLine);
 
     void fulfilTL(String agvCode,String binNo);
 
@@ -20,5 +20,5 @@ public interface ISpsTaskService {
     Map<String, String> getMspLC(String lcNo, String planNo, String linkNo);
 
     SpsBindingAgv bindingAgv(SpsDevice agv, String belongLine, String lcNo, BusiMesJoinEpc epc);
-    Map<String,String> getMspDL(String goodsNo, String binNo, String taskNum, String oneNum, String agvCode);
+    Map<String,String> getMspDL(String materialCode, String binNo, String taskNum, String oneNum, String agvCode);
 }

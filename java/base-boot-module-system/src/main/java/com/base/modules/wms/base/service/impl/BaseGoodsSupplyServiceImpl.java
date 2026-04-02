@@ -28,24 +28,24 @@ public class BaseGoodsSupplyServiceImpl extends ServiceImpl<BaseGoodsSupplyMappe
 	}
 
 	@Override
-	public BaseGoodsSupply getByWhNoGoods(String whNo, String goodsNo, String suplyCode) {
+	public BaseGoodsSupply getByWhNoGoods(String warehouseCode, String materialCode, String supplierCode) {
 		LambdaQueryWrapper<BaseGoodsSupply> qwGoodsSup = new LambdaQueryWrapper<>();
-		qwGoodsSup.eq(BaseGoodsSupply::getWhNo,whNo);
-		qwGoodsSup.eq(BaseGoodsSupply::getGoodsNo,goodsNo);
-		if(StringUtil.isNotEmpty(suplyCode)){
-			qwGoodsSup.eq(BaseGoodsSupply::getSupplyNo,suplyCode);
+		qwGoodsSup.eq(BaseGoodsSupply::getWarehouseCode,warehouseCode);
+		qwGoodsSup.eq(BaseGoodsSupply::getMaterialCode,materialCode);
+		if(StringUtil.isNotEmpty(supplierCode)){
+			qwGoodsSup.eq(BaseGoodsSupply::getSupplyNo,supplierCode);
 		}
 		return getOne(qwGoodsSup,false);
 	}
 
 	@Override
-	public BaseGoodsSupply getUniqueGoodsSupply(String whNo, String supplyNo, String goodsNo) {
+	public BaseGoodsSupply getUniqueGoodsSupply(String warehouseCode, String supplyNo, String materialCode) {
 		LambdaQueryWrapper<BaseGoodsSupply> qwGoodsSup = new LambdaQueryWrapper<>();
-		qwGoodsSup.eq(BaseGoodsSupply::getWhNo,whNo);
+		qwGoodsSup.eq(BaseGoodsSupply::getWarehouseCode,warehouseCode);
 		if(StringUtil.isNotEmpty(supplyNo)){
 			qwGoodsSup.eq(BaseGoodsSupply::getSupplyNo,supplyNo);
 		}
-		qwGoodsSup.eq(BaseGoodsSupply::getGoodsNo,goodsNo);
+		qwGoodsSup.eq(BaseGoodsSupply::getMaterialCode,materialCode);
 		return getOne(qwGoodsSup,false);
 	}
 }

@@ -60,7 +60,7 @@ public class OmsUpsRequest {
         // 发货人信息-start
 
         // 查询仓库
-        Result<?> result = wmsFeign.listConfWh(omsOrderDeals.getWhNo());
+        Result<?> result = wmsFeign.listConfWh(omsOrderDeals.getWarehouseCode());
         if(result.getCode() != 200){
             return null;
         }
@@ -240,7 +240,7 @@ public class OmsUpsRequest {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             String formattedDate = currentDate1.format(formatter);
             omsOrderDeliverLog.setOmsDeliverTime(formattedDate); // 下单时间
-            Result<?> result = wmsFeign.listConfWh(omsOrderDeals.getWhNo());
+            Result<?> result = wmsFeign.listConfWh(omsOrderDeals.getWarehouseCode());
             if(result.getCode() != 200){
                 boo = false;
             }

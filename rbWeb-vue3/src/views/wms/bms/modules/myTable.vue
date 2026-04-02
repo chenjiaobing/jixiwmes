@@ -210,7 +210,7 @@ export default {
         // console.log(arr,'909090909');
         this.$emit('ok', arr)
         this.visible = false
-          // this.modelDefault.supplyName = res.result.records[0].supplyZhName
+          // this.modelDefault.supplierName = res.result.records[0].supplyZhName
           // this.edit(this.modelDefault);
       })
     },

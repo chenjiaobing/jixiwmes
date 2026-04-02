@@ -27,7 +27,7 @@ public class BdtState {
     private  String orderStatusCn;//订单状态中文描述
     private  String orderStatusEn;//订单状态英文描述
     private  String remark;//操作备注
-    private  String goodsName; //物料名称
+    private  String materialName; //物料名称
     private  String goodsSku; //物料sku
     private  String quantity; //物料数量
     private  String remarks; //备注

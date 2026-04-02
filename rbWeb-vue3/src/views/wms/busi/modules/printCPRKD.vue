@@ -47,8 +47,8 @@
         </tr>
         <tr v-for="(item,v) in dataArray" :key="v">
           <td width="60px">{{v}}</td>
-          <td>{{item.goodsNo}}</td>
-          <td>{{item.goodsName}}</td>
+          <td>{{item.materialCode}}</td>
+          <td>{{item.materialName}}</td>
           <td></td>
           <td>{{item.charg}}</td>
           <td>{{item.procharg}}</td>

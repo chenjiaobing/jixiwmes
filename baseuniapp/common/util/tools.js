@@ -246,8 +246,8 @@ export function generatePalletCode() {
 /**
  * 生成托盘码标签的打印命令
  * @param {Object} params 打印参数对象
- * @param {string} params.query01 物料编号（GOODS_NO）
- * @param {string} params.query02 物料名称（GOODS_NAME）
+ * @param {string} params.query01 物料编号（material_code）
+ * @param {string} params.query02 物料名称（material_name）
  * @param {string} params.query03 创建时间（CREATE_TIME）
  * @param {string} params.query04 盛具
  * @param {string} params.query05 供应商

@@ -121,8 +121,8 @@ public class WmsGoodsUtil {
 
     public static String getGoodsScanBatchNo(BusiScanGoods busiScanGoodsVo) {
         StringBuilder sb = new StringBuilder();
-        if (StringUtils.isNotBlank(busiScanGoodsVo.getWhNo())) {
-            sb.append(busiScanGoodsVo.getWhNo());
+        if (StringUtils.isNotBlank(busiScanGoodsVo.getWarehouseCode())) {
+            sb.append(busiScanGoodsVo.getWarehouseCode());
         }
         if (StringUtils.isNotBlank(busiScanGoodsVo.getLinkNo())) {
             sb.append(busiScanGoodsVo.getLinkNo());
@@ -136,11 +136,11 @@ public class WmsGoodsUtil {
         if (StringUtils.isNotBlank(busiScanGoodsVo.getStackNo())) {
             sb.append(busiScanGoodsVo.getStackNo());
         }
-        if (StringUtils.isNotBlank(busiScanGoodsVo.getGoodsNo())) {
-            sb.append(busiScanGoodsVo.getGoodsNo());
+        if (StringUtils.isNotBlank(busiScanGoodsVo.getMaterialCode())) {
+            sb.append(busiScanGoodsVo.getMaterialCode());
         }
-        if (StringUtils.isNotBlank(busiScanGoodsVo.getSuplyCode())) {
-            sb.append(busiScanGoodsVo.getSuplyCode());
+        if (StringUtils.isNotBlank(busiScanGoodsVo.getSupplierCode())) {
+            sb.append(busiScanGoodsVo.getSupplierCode());
         }
         return sb.toString();
     }
@@ -148,43 +148,43 @@ public class WmsGoodsUtil {
     /**
      * 获取运输储位
      *
-     * @param whNo
-     * @param goodsNo
-     * @param suplyCode
+     * @param warehouseCode
+     * @param materialCode
+     * @param supplierCode
      * @param storageType
      * @return
      */
-    public BaseGoodsTransportStor getGoodsTrans(String whNo, String goodsNo, String suplyCode, String storageType) {
+    public BaseGoodsTransportStor getGoodsTrans(String warehouseCode, String materialCode, String supplierCode, String storageType) {
         LambdaQueryWrapper<BaseGoodsTransportStor> qwTra = new LambdaQueryWrapper<>();
-        if (StringUtil.isNotEmpty(whNo)) {
-            qwTra.eq(BaseGoodsTransportStor::getWhNo, whNo);
+        if (StringUtil.isNotEmpty(warehouseCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getWarehouseCode, warehouseCode);
         }
-        if (StringUtil.isNotEmpty(goodsNo)) {
-            qwTra.eq(BaseGoodsTransportStor::getGoodsNo, goodsNo);
+        if (StringUtil.isNotEmpty(materialCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getMaterialCode, materialCode);
         }
-        if (StringUtil.isNotEmpty(suplyCode)) {
-            qwTra.eq(BaseGoodsTransportStor::getSupplyNo, suplyCode);
+        if (StringUtil.isNotEmpty(supplierCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getSupplyNo, supplierCode);
         }
         if (StringUtil.isNotEmpty(storageType)) {
             qwTra.eq(BaseGoodsTransportStor::getStorTypeNo, storageType);
         }
         BaseGoodsTransportStor transportStor = baseGoodsTransportStorService.getOne(qwTra, false);
         if (transportStor == null) {
-            transportStor = generateTransportStor(whNo, storageType, suplyCode, goodsNo);
+            transportStor = generateTransportStor(warehouseCode, storageType, supplierCode, materialCode);
         }
         return transportStor;
 
     }
 
-    private BaseGoodsTransportStor generateTransportStor(String whNo, String storageType, String suplyCode, String goodsNo) {
-        BaseGoods goods = baseGoodsService.getByGoodsNo(goodsNo);
+    private BaseGoodsTransportStor generateTransportStor(String warehouseCode, String storageType, String supplierCode, String materialCode) {
+        BaseGoods goods = baseGoodsService.getByGoodsNo(materialCode);
         BaseGoodsTransportStor transportStor = new BaseGoodsTransportStor();
         if (goods != null) {
-            transportStor.setGoodsName(goods.getGoodsName());
+            transportStor.setMaterialName(goods.getMaterialName());
         }
-        transportStor.setGoodsNo(goodsNo);
+        transportStor.setMaterialCode(materialCode);
 
-        ConfStorType sourceConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType(TABLE_NAME_CONF_STORE_TYPE, whNo, storageType, null, null, null, null, null, null, null, null);
+        ConfStorType sourceConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType(TABLE_NAME_CONF_STORE_TYPE, warehouseCode, storageType, null, null, null, null, null, null, null, null);
         if (sourceConfStockTye != null) {
             transportStor.setStorTypeName(sourceConfStockTye.getStorTypeName());
         }
@@ -193,10 +193,10 @@ public class WmsGoodsUtil {
         transportStor.setTransportUnit1(CommonConstant.DEFAULT_GOODS_UNIT);
         transportStor.setTransportName1(CommonConstant.BUSI_COMT_TYPE_CODE);
 
-        BaseSupply supply = baseSupplyService.getBySuplyCode(suplyCode);
+        BaseSupply supply = baseSupplyService.getBySuplyCode(supplierCode);
         String zjcNo = "";
         if (supply != null) {
-            transportStor.setSupplyName(supply.getSupplyZhName());
+            transportStor.setSupplierName(supply.getSupplyZhName());
             zjcNo = supply.getZjcNo();
         }
 
@@ -205,21 +205,21 @@ public class WmsGoodsUtil {
         if (CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVER) ||
                 CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVERS)
         ) {
-            supBinItems = baseSupBinItemService.selectBinBySuplyCode(whNo, suplyCode, storageType);
+            supBinItems = baseSupBinItemService.selectBinBySuplyCode(warehouseCode, supplierCode, storageType);
         } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_MYSQL)) {
-            supBinItems = baseSupBinItemService.selectBinBySuplyCode2(whNo, suplyCode, storageType);
+            supBinItems = baseSupBinItemService.selectBinBySuplyCode2(warehouseCode, supplierCode, storageType);
         }
 
-        //List<BaseSupBinItem> supBinItems = baseSupBinItemService.selectBinBySuplyCode(whNo,suplyCode,storageType);
+        //List<BaseSupBinItem> supBinItems = baseSupBinItemService.selectBinBySuplyCode(warehouseCode,supplierCode,storageType);
         if (CollectionUtils.isEmpty(supBinItems)) {
             if (CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVER) ||
                     CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVERS)
             ) {
-                supBinItems = baseSupBinItemService.selectBinBySuplyCode(whNo, zjcNo, storageType);
+                supBinItems = baseSupBinItemService.selectBinBySuplyCode(warehouseCode, zjcNo, storageType);
             } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_MYSQL)) {
-                supBinItems = baseSupBinItemService.selectBinBySuplyCode2(whNo, zjcNo, storageType);
+                supBinItems = baseSupBinItemService.selectBinBySuplyCode2(warehouseCode, zjcNo, storageType);
             }
-            //supBinItems = baseSupBinItemService.selectBinBySuplyCode(whNo,zjcNo,storageType);
+            //supBinItems = baseSupBinItemService.selectBinBySuplyCode(warehouseCode,zjcNo,storageType);
         }
         if (!CollectionUtils.isEmpty(supBinItems)) {
             BaseSupBinItem binItem = supBinItems.get(0);
@@ -227,9 +227,9 @@ public class WmsGoodsUtil {
         } else {
             Page<BaseSupBinItem> page = new Page<>(1, 1);
             LambdaQueryWrapper<BaseSupBinItem> qwBin = new LambdaQueryWrapper<>();
-            qwBin.eq(BaseSupBinItem::getSupplyNo, suplyCode);
+            qwBin.eq(BaseSupBinItem::getSupplyNo, supplierCode);
             qwBin.eq(BaseSupBinItem::getStoreTypeNo, storageType);
-            qwBin.eq(BaseSupBinItem::getWhNo, whNo);
+            qwBin.eq(BaseSupBinItem::getWarehouseCode, warehouseCode);
             List<BaseSupBinItem> bins = baseSupBinItemService.page(page, qwBin).getRecords();
             if (!CollectionUtils.isEmpty(bins)) {
                 BaseSupBinItem bin = bins.get(0);
@@ -239,7 +239,7 @@ public class WmsGoodsUtil {
 
         transportStor.setMaxBin("0");
         transportStor.setMinBin("0");
-        BaseGoodsSupply goodsSupply = baseGoodsSupplyService.getUniqueGoodsSupply(whNo, suplyCode, goodsNo);
+        BaseGoodsSupply goodsSupply = baseGoodsSupplyService.getUniqueGoodsSupply(warehouseCode, supplierCode, materialCode);
         if (goodsSupply != null) {
             transportStor.setControlNum(goodsSupply.getEachDBoxNum());
             transportStor.setSupplyGoodsNo(goodsSupply.getSupplyGoodsNo());
@@ -253,10 +253,10 @@ public class WmsGoodsUtil {
         transportStor.setWidths(new BigDecimal("0"));
         transportStor.setHeighs(new BigDecimal("0"));
 
-        transportStor.setSupplyNo(suplyCode);
+        transportStor.setSupplyNo(supplierCode);
         transportStor.setMaxStackNum(0);
         transportStor.setIsConfirm("0");
-        transportStor.setWhNo(whNo);
+        transportStor.setWarehouseCode(warehouseCode);
 
         baseGoodsTransportStorService.save(transportStor);
         return transportStor;
@@ -266,23 +266,23 @@ public class WmsGoodsUtil {
     /**
      * 根据存储类型仓位查询
      *
-     * @param whNo
-     * @param goodsNo
-     * @param suplyCode
+     * @param warehouseCode
+     * @param materialCode
+     * @param supplierCode
      * @param storageType
      * @param storageCode
      * @return
      */
-    public BaseGoodsTransportStor getGoodsTrans(String whNo, String goodsNo, String suplyCode, String storageType, String storageCode) {
+    public BaseGoodsTransportStor getGoodsTrans(String warehouseCode, String materialCode, String supplierCode, String storageType, String storageCode) {
         LambdaQueryWrapper<BaseGoodsTransportStor> qwTra = new LambdaQueryWrapper<>();
-        if (StringUtil.isNotEmpty(whNo)) {
-            qwTra.eq(BaseGoodsTransportStor::getWhNo, whNo);
+        if (StringUtil.isNotEmpty(warehouseCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getWarehouseCode, warehouseCode);
         }
-        if (StringUtil.isNotEmpty(goodsNo)) {
-            qwTra.eq(BaseGoodsTransportStor::getGoodsNo, goodsNo);
+        if (StringUtil.isNotEmpty(materialCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getMaterialCode, materialCode);
         }
-        if (StringUtil.isNotEmpty(suplyCode)) {
-            qwTra.eq(BaseGoodsTransportStor::getSupplyNo, suplyCode);
+        if (StringUtil.isNotEmpty(supplierCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getSupplyNo, supplierCode);
         }
 
         if (StringUtil.isNotEmpty(storageType)) {
@@ -298,22 +298,22 @@ public class WmsGoodsUtil {
     /**
      * 获取最大运输储位
      *
-     * @param whNo
-     * @param goodsNo
-     * @param suplyCode
+     * @param warehouseCode
+     * @param materialCode
+     * @param supplierCode
      * @return
      */
-    public BaseGoodsTransportStor getGoodsTransLast(String whNo, String goodsNo, String suplyCode) {
+    public BaseGoodsTransportStor getGoodsTransLast(String warehouseCode, String materialCode, String supplierCode) {
 
         LambdaQueryWrapper<BaseGoodsTransportStor> qwTra = new LambdaQueryWrapper<>();
-        if (StringUtil.isNotEmpty(whNo)) {
-            qwTra.eq(BaseGoodsTransportStor::getWhNo, whNo);
+        if (StringUtil.isNotEmpty(warehouseCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getWarehouseCode, warehouseCode);
         }
-        if (StringUtil.isNotEmpty(goodsNo)) {
-            qwTra.eq(BaseGoodsTransportStor::getGoodsNo, goodsNo);
+        if (StringUtil.isNotEmpty(materialCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getMaterialCode, materialCode);
         }
-        if (StringUtil.isNotEmpty(suplyCode)) {
-            qwTra.eq(BaseGoodsTransportStor::getSupplyNo, suplyCode);
+        if (StringUtil.isNotEmpty(supplierCode)) {
+            qwTra.eq(BaseGoodsTransportStor::getSupplyNo, supplierCode);
         }
 
         qwTra.last("ORDER BY cast(stor_type_no as  DECIMAL (10, 0)) DESC");
@@ -321,10 +321,10 @@ public class WmsGoodsUtil {
 
     }
 
-    public BaseGoods getGoods(String goodsNo) {
+    public BaseGoods getGoods(String materialCode) {
         // 查询当前物料最大存储类型的仓位上限
         LambdaQueryWrapper<BaseGoods> qwTra = new LambdaQueryWrapper<>();
-        qwTra.eq(BaseGoods::getGoodsNo, goodsNo);
+        qwTra.eq(BaseGoods::getMaterialCode, materialCode);
         return baseGoodsService.getOne(qwTra, false);
 
     }
@@ -360,18 +360,18 @@ public class WmsGoodsUtil {
 
     }
 
-    public BaseGoodsSupply getGoodsSup(String whNo, String goodsNo, String supplyCode) {
+    public BaseGoodsSupply getGoodsSup(String warehouseCode, String materialCode, String supplierCode) {
         LambdaQueryWrapper<BaseGoodsSupply> qwTra = new LambdaQueryWrapper<>();
-        if (StringUtil.isNotEmpty(goodsNo)) {
+        if (StringUtil.isNotEmpty(materialCode)) {
 
-            qwTra.eq(BaseGoodsSupply::getGoodsNo, goodsNo);
+            qwTra.eq(BaseGoodsSupply::getMaterialCode, materialCode);
         }
-        if (StringUtil.isNotEmpty(whNo)) {
+        if (StringUtil.isNotEmpty(warehouseCode)) {
 
-            qwTra.eq(BaseGoodsSupply::getWhNo, whNo);
+            qwTra.eq(BaseGoodsSupply::getWarehouseCode, warehouseCode);
         }
-        if (StringUtil.isNotEmpty(supplyCode)) {
-            qwTra.eq(BaseGoodsSupply::getSupplyNo, supplyCode);
+        if (StringUtil.isNotEmpty(supplierCode)) {
+            qwTra.eq(BaseGoodsSupply::getSupplyNo, supplierCode);
         }
         return baseGoodsSupplyService.getOne(qwTra, false);
 
@@ -386,13 +386,13 @@ public class WmsGoodsUtil {
     }
 
 
-    public BaseBom getBOM(String mesNo, String goodsNo) {
+    public BaseBom getBOM(String mesNo, String materialCode) {
         LambdaQueryWrapper<BaseBom> qwBom = new LambdaQueryWrapper<>();
         if (StringUtil.isNotEmpty(mesNo)) {
             qwBom.eq(BaseBom::getAufnr, mesNo); // 订单组件生产订单号
         }
-        if (StringUtil.isNotEmpty(goodsNo)) {
-            qwBom.eq(BaseBom::getMotherNo1, goodsNo);
+        if (StringUtil.isNotEmpty(materialCode)) {
+            qwBom.eq(BaseBom::getMotherNo1, materialCode);
         }
         return bomService.getOne(qwBom, false);
 
@@ -421,7 +421,7 @@ public class WmsGoodsUtil {
                 //根据盛具类型查找存放区域
                 LambdaQueryWrapper<BaseBin> qw = new LambdaQueryWrapper<>();
                 qw.eq(BaseBin::getGoodsStorTypeNo, sysDictItem.getItemValue());
-                qw.eq(BaseBin::getWhNo, baseGoods.getWhNo());
+                qw.eq(BaseBin::getWarehouseCode, baseGoods.getWarehouseCode());
                 List<BaseBin> list1 = baseBinService.list(qw);
                 //itemText: "线边"
                 //itemValue: "1000"
@@ -437,19 +437,19 @@ public class WmsGoodsUtil {
                     baseGoodsTransportStor.setSupplyNo(baseGoodsSupplyList.get(0).getSupplyNo());
                     //测试供应商  不能写死
                     // TODO: 2022/10/16
-                    baseGoodsTransportStor.setSupplyName(baseGoodsSupplyList.get(0).getSupplyName());
+                    baseGoodsTransportStor.setSupplierName(baseGoodsSupplyList.get(0).getSupplierName());
                     //供应商物料编码
-                    baseGoodsTransportStor.setSupplyGoodsNo(baseGoods.getGoodsNo());
+                    baseGoodsTransportStor.setSupplyGoodsNo(baseGoods.getMaterialCode());
                     //单位
                     baseGoodsTransportStor.setTransportUnit1(baseGoods.getBasicUnit());
                     //存放区域
                     baseGoodsTransportStor.setFixedBin(list1.get(0).getBinNo());
                     //物料编码
-                    baseGoodsTransportStor.setGoodsNo(baseGoods.getGoodsNo());
+                    baseGoodsTransportStor.setMaterialCode(baseGoods.getMaterialCode());
                     //物料名称
-                    baseGoodsTransportStor.setGoodsName(baseGoods.getGoodsName());
+                    baseGoodsTransportStor.setMaterialName(baseGoods.getMaterialName());
                     //仓库编码
-                    baseGoodsTransportStor.setWhNo(baseGoods.getWhNo());
+                    baseGoodsTransportStor.setWarehouseCode(baseGoods.getWarehouseCode());
 
                     SysDictItem sysDictItem1 = cunchuDefaultTp.get(0);
                     //盛具类型
@@ -535,7 +535,7 @@ public class WmsGoodsUtil {
             //只查询高架库的仓位
             binLambdaQueryWrapper.eq(BaseBin::getBinType, "H");
         }
-        binLambdaQueryWrapper.eq(BaseBin::getWhNo, busiIm.getWhNo());
+        binLambdaQueryWrapper.eq(BaseBin::getWarehouseCode, busiIm.getWarehouseCode());
         List<BaseBin> binList = binService.list(binLambdaQueryWrapper);
         BaseBin baseBin = new BaseBin();
         if (CollectionUtils.isEmpty(binList)) {
@@ -555,20 +555,20 @@ public class WmsGoodsUtil {
     }
 
     /**
-     * @param whNo        仓库
+     * @param warehouseCode        仓库
      * @param storeType   存储类型
-     * @param goodsNo     物料编码
-     * @param suplyCode   供应商编码
+     * @param materialCode     物料编码
+     * @param supplierCode   供应商编码
      * @param excBinNoStr 排除仓位，逗号分割
      * @param binType     推荐储位类型
      * @param reqCode     分配仓位巷道
      * @return 空仓位
      */
-    public String getFixedBinNoSup(String whNo, String storeType, String goodsNo, String suplyCode, String excBinNoStr, String binType, String reqCode, String binArea, String special) {
+    public String getFixedBinNoSup(String warehouseCode, String storeType, String materialCode, String supplierCode, String excBinNoStr, String binType, String reqCode, String binArea, String special) {
         String binNo = "";
-        BaseGoodsTransportStor transportStor = this.getGoodsTrans(whNo, goodsNo, suplyCode, storeType);
+        BaseGoodsTransportStor transportStor = this.getGoodsTrans(warehouseCode, materialCode, supplierCode, storeType);
         if (transportStor == null) {
-            throw new JeecgBootException(storeType + ":" + goodsNo + ":" + suplyCode + ":物料运输类型未找到");
+            throw new JeecgBootException(storeType + ":" + materialCode + ":" + supplierCode + ":物料运输类型未找到");
         }
         List<String> excBinNos = new ArrayList<>();
         if (StringUtils.isNotBlank(excBinNoStr)) {
@@ -582,10 +582,10 @@ public class WmsGoodsUtil {
                 fixedBin = fixedBin.replace(excBinNo, "");
             }
             String[] bins = fixedBin.split(",");
-            TreeMap<Integer, Integer> orderMap = WmsUtil.getBinStrategy(whNo, storeType);
+            TreeMap<Integer, Integer> orderMap = WmsUtil.getBinStrategy(warehouseCode, storeType);
             TreeMap<Integer, String> binTreeMap = ListUtils.binOrderBy(bins, orderMap);
             for (Map.Entry<Integer, String> entry : binTreeMap.entrySet()) {
-                if (getIsFull(whNo, storeType, entry.getValue())) {
+                if (getIsFull(warehouseCode, storeType, entry.getValue())) {
                     binNo = entry.getValue();
                     break;
                 } else {
@@ -597,9 +597,9 @@ public class WmsGoodsUtil {
         if (StringUtils.isBlank(binNo)) {
             // 获取仓位方法
             if (wmsCheckUtil.getProdHL()){
-                binNo = getFixedBinNoHl(whNo, storeType, suplyCode, sbinNo, excBinNos, binType, reqCode, binArea, goodsNo, special);
+                binNo = getFixedBinNoHl(warehouseCode, storeType, supplierCode, sbinNo, excBinNos, binType, reqCode, binArea, materialCode, special);
             }else {
-                binNo = getFixedBinNo(whNo, storeType, suplyCode, sbinNo, excBinNos, binType, reqCode, binArea, goodsNo, special);
+                binNo = getFixedBinNo(warehouseCode, storeType, supplierCode, sbinNo, excBinNos, binType, reqCode, binArea, materialCode, special);
             }
             if (StringUtils.isBlank(binNo)) {
                 binNo = "";
@@ -609,7 +609,7 @@ public class WmsGoodsUtil {
         return binNo;
     }
 
-    public String getFixedBinNoHl(String whNo, String storeType, String suplyCode, String sbinNo, List<String> excBinNos, String binType, String reqCode, String binArea, String goodsNo, String special) {
+    public String getFixedBinNoHl(String warehouseCode, String storeType, String supplierCode, String sbinNo, List<String> excBinNos, String binType, String reqCode, String binArea, String materialCode, String special) {
         String binNo = "";
         String status = "zxz,wwc,dzx";
         String[] statusSplit = status.split(",");
@@ -687,7 +687,7 @@ public class WmsGoodsUtil {
             LambdaQueryWrapper<VHlBinGoodsStock> lamBin = new LambdaQueryWrapper<>();
             lamBin.eq(VHlBinGoodsStock::getAxisX,"4");
             lamBin.eq(VHlBinGoodsStock::getAxisZ0,"1");
-            lamBin.isNotNull(VHlBinGoodsStock::getGoodsNo);
+            lamBin.isNotNull(VHlBinGoodsStock::getMaterialCode);
             List<VHlBinGoodsStock> lambinList = binGoodsStockService.list(lamBin);
             List<VHlBinGoodsStock> filteredList3 = lambinList.stream()
                     .filter(im -> im.getBinNo().endsWith("1"))
@@ -708,9 +708,9 @@ public class WmsGoodsUtil {
             if (CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVER) ||
                     CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVERS)
             ) {
-                bins1 = binMapper.selectBlankBinList(whNo, storeType, excBinNos);
+                bins1 = binMapper.selectBlankBinList(warehouseCode, storeType, excBinNos);
             } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_MYSQL)) {
-                bins1 = binMapper.selectBlankBinListmysql(whNo, storeType);
+                bins1 = binMapper.selectBlankBinListmysql(warehouseCode, storeType);
 
             } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)) {
                 if (wmsCheckUtil.getProdHL()) {
@@ -730,8 +730,8 @@ public class WmsGoodsUtil {
                                         if ("2".equals(reqCode)) {
                                             roadWay = "2";
                                         } else {
-                                            // 取库存占用仓位最少的巷道 goodsNo
-                                            roadWays = binMapper.getRecommendRow(goodsNo);
+                                            // 取库存占用仓位最少的巷道 materialCode
+                                            roadWays = binMapper.getRecommendRow(materialCode);
                                         }
                                     } else if (special.equals("T")) {
                                         roadWay = reqCode;
@@ -741,8 +741,8 @@ public class WmsGoodsUtil {
                                     if ("2".equals(reqCode)) {
                                         roadWay = "2";
                                     } else {
-                                        // 取库存占用仓位最少的巷道 goodsNo
-                                        roadWays = binMapper.getRecommendRow(goodsNo);
+                                        // 取库存占用仓位最少的巷道 materialCode
+                                        roadWays = binMapper.getRecommendRow(materialCode);
                                     }
                                 }
                                 storeType = "300";
@@ -761,23 +761,23 @@ public class WmsGoodsUtil {
                                         }
                     }
                     if (StringUtils.isNotBlank(special) && special.equals("T")) {
-                        bins1 = binMapper.selectBlankBinListOracle(whNo, storeType, collect, binType, Arrays.asList(reqCode.split(",")));
+                        bins1 = binMapper.selectBlankBinListOracle(warehouseCode, storeType, collect, binType, Arrays.asList(reqCode.split(",")));
                     } else if (StringUtils.isNotBlank(roadWay)) {
                         System.out.println("二巷道入库计划数：" + special);
                         //托数
                         int stackNum = StringUtil.isNotEmpty(special) ? Integer.valueOf(special) : 0;
-                        List<Map<String, String>> rowOrder = binMapper.getRecommendRows(roadWay, goodsNo);
+                        List<Map<String, String>> rowOrder = binMapper.getRecommendRows(roadWay, materialCode);
                         for (Map<String, String> map : rowOrder) {
                             String row = map.get("AXISX");
-                            List<BaseGoods> list = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, goodsNo).list();
+                            List<BaseGoods> list = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, materialCode).list();
                             //物料满拖数
                             int intValue = 0;
-                            if (CollectionUtil.isNotEmpty(list) && !goodsNo.equals("KTP001")) {
+                            if (CollectionUtil.isNotEmpty(list) && !materialCode.equals("KTP001")) {
                                 BigDecimal multiply =
                                         new BigDecimal(StringUtil.isNotEmpty(list.get(0).getMtrrateqty()) ? list.get(0).getMtrrateqty() : "0").multiply(
                                                 new BigDecimal(StringUtil.isNotEmpty(list.get(0).getTrayProp()) ? list.get(0).getTrayProp() : "0"));
                                 intValue = multiply.setScale(0, RoundingMode.HALF_UP).intValue();
-                            } else if (goodsNo.equals("KTP001")) {
+                            } else if (materialCode.equals("KTP001")) {
                                 intValue = 10;
                             }
                             System.out.println("二巷道入库计划数对比满托数：" + (stackNum < intValue));
@@ -790,7 +790,7 @@ public class WmsGoodsUtil {
                                 String[] split = binArea.split(",");
                                 stringsList.addAll(Arrays.asList(split));
                             }
-                            bins1 = binService.getBlankBinListXYZOrderBy(whNo, storeType, collect, roadWay, stringsList, goodsNo, row);
+                            bins1 = binService.getBlankBinListXYZOrderBy(warehouseCode, storeType, collect, roadWay, stringsList, materialCode, row);
                             if (bins1 != null && !bins1.isEmpty()) {
                                 break;
                             } else {
@@ -801,7 +801,7 @@ public class WmsGoodsUtil {
                                 }
                                 String abc = "A,B,C,D,E";
                                 String[] split = abc.split(",");
-                                bins1 = binService.getBlankBinListXYZOrderBy(whNo, storeType, collect, roadWay, Arrays.asList(split), goodsNo, row);
+                                bins1 = binService.getBlankBinListXYZOrderBy(warehouseCode, storeType, collect, roadWay, Arrays.asList(split), materialCode, row);
                                 if (bins1 != null && !bins1.isEmpty()) {
                                     break;
                                 }
@@ -811,7 +811,7 @@ public class WmsGoodsUtil {
                         outer:
                         for (Map<String, String> way : roadWays) {
                             String axisX0 = way.get("AXISX0");
-                            List<Map<String, String>> rowOrder = binMapper.getRecommendRows(axisX0, goodsNo);
+                            List<Map<String, String>> rowOrder = binMapper.getRecommendRows(axisX0, materialCode);
                             for (Map<String, String> map : rowOrder) {
                                 String row = map.get("AXISX");
                                 List<String> stringList = new ArrayList<>();
@@ -819,7 +819,7 @@ public class WmsGoodsUtil {
                                     String[] split = binArea.split(",");
                                     stringList.addAll(Arrays.asList(split));
                                 }
-                                bins1 = binService.getBlankBinListXYZOrderBy(whNo, storeType, collect, roadWay, stringList, goodsNo, row);
+                                bins1 = binService.getBlankBinListXYZOrderBy(warehouseCode, storeType, collect, roadWay, stringList, materialCode, row);
                                 if (bins1 != null && !bins1.isEmpty()) {
                                     break outer;
                                 }
@@ -829,18 +829,18 @@ public class WmsGoodsUtil {
                             if (CollectionUtil.isEmpty(bins1)) {
                                 String abc = "A,B,C,D,E";
                                 String[] split = abc.split(",");
-                                bins1 = binService.getBlankBinListXYZOrderBy(whNo, storeType, collect, roadWay, Arrays.asList(split), goodsNo, null);
+                                bins1 = binService.getBlankBinListXYZOrderBy(warehouseCode, storeType, collect, roadWay, Arrays.asList(split), materialCode, null);
                             }
                         }
                     }
                 } else {
-                    bins1 = binMapper.selectBlankBinListOracle(whNo, storeType, excBinNos, binType, null);
+                    bins1 = binMapper.selectBlankBinListOracle(warehouseCode, storeType, excBinNos, binType, null);
                 }
             }
             if (bins1 != null && bins1.size() == 1) {
                 binNo = bins1.get(0).getBinNo();
             } else if (bins1 != null && bins1.size() > 1) {
-                TreeMap<Integer, Integer> orderMap = WmsUtil.getBinStrategy(whNo, storeType);
+                TreeMap<Integer, Integer> orderMap = WmsUtil.getBinStrategy(warehouseCode, storeType);
                 String[] bins = bins1.stream().map(BaseBin::getBinNo).collect(Collectors.toList()).toArray(new String[bins1.size()]);
                 binNo = ListUtils.getAboutBinNo(sbinNo, bins, orderMap);
             }
@@ -852,13 +852,13 @@ public class WmsGoodsUtil {
                 if (StringUtil.isEmpty(binNo)) {
                     //入库堵塞
                     if (StringUtil.isNotEmpty(special) && special.equals("T")) {
-                        bins1 = binMapper.selectBlankBinListOracle(whNo, storeType, collect, binType, Arrays.asList(reqCode.split(",")));
+                        bins1 = binMapper.selectBlankBinListOracle(warehouseCode, storeType, collect, binType, Arrays.asList(reqCode.split(",")));
                     } else {
                         //入库只入2
                         if (StringUtil.isNotEmpty(reqCode) && reqCode.equals("2")){
-                            bins1 = binMapper.selectBlankBinListOracle(whNo, storeType, collect, binType, Arrays.asList(reqCode.split(",")));
+                            bins1 = binMapper.selectBlankBinListOracle(warehouseCode, storeType, collect, binType, Arrays.asList(reqCode.split(",")));
                         }else {
-                            bins1 = binMapper.selectBlankBinListOracle(whNo, storeType, collect, binType, axisx0List);
+                            bins1 = binMapper.selectBlankBinListOracle(warehouseCode, storeType, collect, binType, axisx0List);
                         }
                     }
                     if (CollectionUtil.isNotEmpty(bins1)) {
@@ -870,7 +870,7 @@ public class WmsGoodsUtil {
                     if (binNo.startsWith("004")) {
                         String newBinNo = null;
                         LambdaQueryWrapper<VHlBinGoodsStock> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-                        lambdaQueryWrapper.eq(VHlBinGoodsStock::getGoodsNo, goodsNo);
+                        lambdaQueryWrapper.eq(VHlBinGoodsStock::getMaterialCode, materialCode);
                         lambdaQueryWrapper.apply("SUBSTR(BIN_NO, -1) = '2'");
                         List<VHlBinGoodsStock> binGoodsStockList = binGoodsStockService.list(lambdaQueryWrapper);
                         if (CollectionUtil.isNotEmpty(binGoodsStockList)) {
@@ -894,7 +894,7 @@ public class WmsGoodsUtil {
                                     //查询双深位是否库存已占用库位
                                     LambdaQueryWrapper<VHlBinGoodsStock> stockLambdaQueryWrapper = new LambdaQueryWrapper<>();
                                     stockLambdaQueryWrapper.eq(VHlBinGoodsStock::getBinNo, stock.getBinNo());
-                                    stockLambdaQueryWrapper.isNull(VHlBinGoodsStock::getGoodsNo);
+                                    stockLambdaQueryWrapper.isNull(VHlBinGoodsStock::getMaterialCode);
                                     List<VHlBinGoodsStock> goodsStockList = binGoodsStockService.list(stockLambdaQueryWrapper);
                                     if (CollectionUtil.isNotEmpty(goodsStockList)) {
                                         //查询双深位是否库存待入
@@ -919,7 +919,7 @@ public class WmsGoodsUtil {
                                     //查询双深位是否库存已占用库位
                                     LambdaQueryWrapper<VHlBinGoodsStock> stockLambdaQueryWrapper = new LambdaQueryWrapper<>();
                                     stockLambdaQueryWrapper.eq(VHlBinGoodsStock::getBinNo, result);
-                                    stockLambdaQueryWrapper.isNull(VHlBinGoodsStock::getGoodsNo);
+                                    stockLambdaQueryWrapper.isNull(VHlBinGoodsStock::getMaterialCode);
                                     List<VHlBinGoodsStock> goodsStockList = binGoodsStockService.list(stockLambdaQueryWrapper);
 
                                     //查询双深位是否库存待入
@@ -936,7 +936,7 @@ public class WmsGoodsUtil {
                                         boolean update = baseBinService.update(baseBinLambdaUpdateWrapper);
                                         System.out.println("入库上架分配储位，禁用储位：" + result + ":禁用结果：" + update);
                                         if (update) {
-                                            bins1 = binMapper.selectBlankBinListOracle(whNo, storeType, excBinNos, binType, axisx0List);
+                                            bins1 = binMapper.selectBlankBinListOracle(warehouseCode, storeType, excBinNos, binType, axisx0List);
                                             if (bins1 != null && bins1.size() > 0) {
                                                 binNo = bins1.get(0).getBinNo();
                                                 LambdaUpdateWrapper<BaseBin> baseBinLambdaUpdateWrapper1 = new LambdaUpdateWrapper<>();
@@ -960,7 +960,7 @@ public class WmsGoodsUtil {
                                     //查询双深位是否库存已占用库位
                                     LambdaQueryWrapper<VHlBinGoodsStock> stockLambdaQueryWrapper = new LambdaQueryWrapper<>();
                                     stockLambdaQueryWrapper.eq(VHlBinGoodsStock::getBinNo, result);
-                                    stockLambdaQueryWrapper.isNull(VHlBinGoodsStock::getGoodsNo);
+                                    stockLambdaQueryWrapper.isNull(VHlBinGoodsStock::getMaterialCode);
                                     List<VHlBinGoodsStock> goodsStockList = binGoodsStockService.list(stockLambdaQueryWrapper);
 
                                     //查询双深位是否库存待入
@@ -979,7 +979,7 @@ public class WmsGoodsUtil {
                             //如果该物料在双深位第一次入，先入深度2的
                             if (binNo.endsWith("1")) {
                                 LambdaQueryWrapper<VHlBinGoodsStock> stockLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                                stockLambdaQueryWrapper.isNull(VHlBinGoodsStock::getGoodsNo);
+                                stockLambdaQueryWrapper.isNull(VHlBinGoodsStock::getMaterialCode);
                                 stockLambdaQueryWrapper.eq(VHlBinGoodsStock::getStopUsing, "0");
                                 stockLambdaQueryWrapper.apply("SUBSTR(BIN_NO, -1) = '2'");
                                 List<VHlBinGoodsStock> hlBinGoodsStockList = binGoodsStockService.list(stockLambdaQueryWrapper);
@@ -1005,7 +1005,7 @@ public class WmsGoodsUtil {
         return binNo;
     }
 
-    public String getFixedBinNo(String whNo, String storeType, String suplyCode, String sbinNo, List<String> excBinNos, String binType, String reqCode, String binArea, String goodsNo, String special) {
+    public String getFixedBinNo(String warehouseCode, String storeType, String supplierCode, String sbinNo, List<String> excBinNos, String binType, String reqCode, String binArea, String materialCode, String special) {
         String binNo = "";
         if (Integer.parseInt(storeType) >= BASE_STORETYPE_500 && Integer.parseInt(storeType) < BASE_STORETYPE_600 && !wmsCheckUtil.getProdLw() && !wmsCheckUtil.getProdHL()) {
             // 查询为空的仓位
@@ -1013,26 +1013,26 @@ public class WmsGoodsUtil {
             if (CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVER) ||
                     CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVERS)
             ) {
-                supBinItems = supBinItemService.selectBinBySuplyCode(whNo, suplyCode, storeType);
+                supBinItems = supBinItemService.selectBinBySuplyCode(warehouseCode, supplierCode, storeType);
             } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_MYSQL)) {
-                supBinItems = supBinItemService.selectBinBySuplyCode2(whNo, suplyCode, storeType);
+                supBinItems = supBinItemService.selectBinBySuplyCode2(warehouseCode, supplierCode, storeType);
             } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)) {
-                supBinItems = supBinItemService.selectBinBySuplyCode2(whNo, suplyCode, storeType);
+                supBinItems = supBinItemService.selectBinBySuplyCode2(warehouseCode, supplierCode, storeType);
             }
-            TreeMap<Integer, Integer> orderMap = WmsUtil.getBinStrategy(whNo, storeType);
+            TreeMap<Integer, Integer> orderMap = WmsUtil.getBinStrategy(warehouseCode, storeType);
             String[] bins = supBinItems.stream().map(BaseSupBinItem::getBinNo).collect(Collectors.toList()).toArray(new String[supBinItems.size()]);
             binNo = ListUtils.getAboutBinNo(sbinNo, bins, orderMap);
             if (StringUtils.isBlank(binNo)) {
                 List<BaseSupBinItem> zjcBinItems = new ArrayList<>();
-                BaseSupply supply = supplyService.getBySuplyCode(suplyCode);
+                BaseSupply supply = supplyService.getBySuplyCode(supplierCode);
                 if (CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVER) ||
                         CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVERS)
                 ) {
-                    zjcBinItems = supBinItemService.selectBinBySuplyCode(whNo, supply.getZjcNo(), storeType);
+                    zjcBinItems = supBinItemService.selectBinBySuplyCode(warehouseCode, supply.getZjcNo(), storeType);
                 } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_MYSQL)) {
-                    zjcBinItems = supBinItemService.selectBinBySuplyCode2(whNo, supply.getZjcNo(), storeType);
+                    zjcBinItems = supBinItemService.selectBinBySuplyCode2(warehouseCode, supply.getZjcNo(), storeType);
                 } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)) {
-                    zjcBinItems = supBinItemService.selectBinBySuplyCode2(whNo, supply.getZjcNo(), storeType);
+                    zjcBinItems = supBinItemService.selectBinBySuplyCode2(warehouseCode, supply.getZjcNo(), storeType);
                 }
                 bins = zjcBinItems.stream().map(BaseSupBinItem::getBinNo).collect(Collectors.toList()).toArray(new String[supBinItems.size()]);
                 binNo = ListUtils.getAboutBinNo(sbinNo, bins, orderMap);
@@ -1043,9 +1043,9 @@ public class WmsGoodsUtil {
             if (CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVER) ||
                     CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVERS)
             ) {
-                bins1 = binMapper.selectBlankBinList(whNo, storeType, excBinNos);
+                bins1 = binMapper.selectBlankBinList(warehouseCode, storeType, excBinNos);
             } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_MYSQL)) {
-                bins1 = binMapper.selectBlankBinListmysql(whNo, storeType);
+                bins1 = binMapper.selectBlankBinListmysql(warehouseCode, storeType);
 
             } else if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)) {
                 if (wmsCheckUtil.getProdHL()) {
@@ -1065,8 +1065,8 @@ public class WmsGoodsUtil {
                                         if ("2".equals(reqCode)) {
                                             roadWay = "2";
                                         } else {
-                                            // 取库存占用仓位最少的巷道 goodsNo
-                                            roadWays = binMapper.getRecommendRow(goodsNo);
+                                            // 取库存占用仓位最少的巷道 materialCode
+                                            roadWays = binMapper.getRecommendRow(materialCode);
                                         }
                                     } else if (special.equals("T")) {
                                         roadWay = reqCode;
@@ -1076,8 +1076,8 @@ public class WmsGoodsUtil {
                                     if ("2".equals(reqCode)) {
                                         roadWay = "2";
                                     } else {
-                                        // 取库存占用仓位最少的巷道 goodsNo
-                                        roadWays = binMapper.getRecommendRow(goodsNo);
+                                        // 取库存占用仓位最少的巷道 materialCode
+                                        roadWays = binMapper.getRecommendRow(materialCode);
                                     }
                                 }
                                 storeType = "300";
@@ -1096,23 +1096,23 @@ public class WmsGoodsUtil {
                                         }
                     }
                     if (StringUtils.isNotBlank(special) && special.equals("T")) {
-                        bins1 = binMapper.selectBlankBinListOracle(whNo, storeType, excBinNos, binType, Arrays.asList(reqCode.split(",")));
+                        bins1 = binMapper.selectBlankBinListOracle(warehouseCode, storeType, excBinNos, binType, Arrays.asList(reqCode.split(",")));
                     } else if (StringUtils.isNotBlank(roadWay)) {
                         System.out.println("二巷道入库计划数：" + special);
                         //托数
                         int stackNum = StringUtil.isNotEmpty(special) ? Integer.valueOf(special) : 0;
-                        List<Map<String, String>> rowOrder = binMapper.getRecommendRows(roadWay, goodsNo);
+                        List<Map<String, String>> rowOrder = binMapper.getRecommendRows(roadWay, materialCode);
                         for (Map<String, String> map : rowOrder) {
                             String row = map.get("AXISX");
-                            List<BaseGoods> list = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, goodsNo).list();
+                            List<BaseGoods> list = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, materialCode).list();
                             //物料满拖数
                             int intValue = 0;
-                            if (CollectionUtil.isNotEmpty(list) && !goodsNo.equals("KTP001")) {
+                            if (CollectionUtil.isNotEmpty(list) && !materialCode.equals("KTP001")) {
                                 BigDecimal multiply =
                                         new BigDecimal(StringUtil.isNotEmpty(list.get(0).getMtrrateqty()) ? list.get(0).getMtrrateqty() : "0").multiply(
                                                 new BigDecimal(StringUtil.isNotEmpty(list.get(0).getTrayProp()) ? list.get(0).getTrayProp() : "0"));
                                 intValue = multiply.setScale(0, RoundingMode.HALF_UP).intValue();
-                            } else if (goodsNo.equals("KTP001")) {
+                            } else if (materialCode.equals("KTP001")) {
                                 intValue = 10;
                             }
                             System.out.println("二巷道入库计划数对比满托数：" + (stackNum < intValue));
@@ -1125,7 +1125,7 @@ public class WmsGoodsUtil {
                                 String[] split = binArea.split(",");
                                 stringsList.addAll(Arrays.asList(split));
                             }
-                            bins1 = binService.getBlankBinListXYZOrderBy(whNo, storeType, excBinNos, roadWay, stringsList, goodsNo, row);
+                            bins1 = binService.getBlankBinListXYZOrderBy(warehouseCode, storeType, excBinNos, roadWay, stringsList, materialCode, row);
                             if (bins1 != null && !bins1.isEmpty()) {
                                 break;
                             } else {
@@ -1136,7 +1136,7 @@ public class WmsGoodsUtil {
                                 }
                                 String abc = "A,B,C,D,E";
                                 String[] split = abc.split(",");
-                                bins1 = binService.getBlankBinListXYZOrderBy(whNo, storeType, excBinNos, roadWay, Arrays.asList(split), goodsNo, row);
+                                bins1 = binService.getBlankBinListXYZOrderBy(warehouseCode, storeType, excBinNos, roadWay, Arrays.asList(split), materialCode, row);
                                 if (bins1 != null && !bins1.isEmpty()) {
                                     break;
                                 }
@@ -1146,7 +1146,7 @@ public class WmsGoodsUtil {
                         outer:
                         for (Map<String, String> way : roadWays) {
                             String axisX0 = way.get("AXISX0");
-                            List<Map<String, String>> rowOrder = binMapper.getRecommendRows(axisX0, goodsNo);
+                            List<Map<String, String>> rowOrder = binMapper.getRecommendRows(axisX0, materialCode);
                             for (Map<String, String> map : rowOrder) {
                                 String row = map.get("AXISX");
                                 List<String> stringList = new ArrayList<>();
@@ -1154,7 +1154,7 @@ public class WmsGoodsUtil {
                                     String[] split = binArea.split(",");
                                     stringList.addAll(Arrays.asList(split));
                                 }
-                                bins1 = binService.getBlankBinListXYZOrderBy(whNo, storeType, excBinNos, roadWay, stringList, goodsNo, row);
+                                bins1 = binService.getBlankBinListXYZOrderBy(warehouseCode, storeType, excBinNos, roadWay, stringList, materialCode, row);
                                 if (bins1 != null && !bins1.isEmpty()) {
                                     break outer;
                                 }
@@ -1162,13 +1162,13 @@ public class WmsGoodsUtil {
                         }
                     }
                 } else {
-                    bins1 = binMapper.selectBlankBinListOracle(whNo, storeType, excBinNos, binType, null);
+                    bins1 = binMapper.selectBlankBinListOracle(warehouseCode, storeType, excBinNos, binType, null);
                 }
             }
             if (bins1 != null && bins1.size() == 1) {
                 binNo = bins1.get(0).getBinNo();
             } else if (bins1 != null && bins1.size() > 1) {
-                TreeMap<Integer, Integer> orderMap = WmsUtil.getBinStrategy(whNo, storeType);
+                TreeMap<Integer, Integer> orderMap = WmsUtil.getBinStrategy(warehouseCode, storeType);
                 String[] bins = bins1.stream().map(BaseBin::getBinNo).collect(Collectors.toList()).toArray(new String[bins1.size()]);
                 binNo = ListUtils.getAboutBinNo(sbinNo, bins, orderMap);
             }
@@ -1177,11 +1177,11 @@ public class WmsGoodsUtil {
     }
 
 
-    public String getFixedBinNogiSup(String whNo, String storeType, String goodsNo, String suplyCode, String binType, String reqCode, String special) {
+    public String getFixedBinNogiSup(String warehouseCode, String storeType, String materialCode, String supplierCode, String binType, String reqCode, String special) {
         String binNo = "";
-        BaseGoodsTransportStor transportStor = this.getGoodsTrans(whNo, goodsNo, suplyCode, storeType);
+        BaseGoodsTransportStor transportStor = this.getGoodsTrans(warehouseCode, materialCode, supplierCode, storeType);
         if (transportStor == null) {
-            throw new JeecgBootException(storeType + ":" + goodsNo + ":" + suplyCode + ":" + "未找到物料运输盛具信息");
+            throw new JeecgBootException(storeType + ":" + materialCode + ":" + supplierCode + ":" + "未找到物料运输盛具信息");
         }
         String fixedBin = transportStor.getFixedBin();
 
@@ -1197,11 +1197,11 @@ public class WmsGoodsUtil {
         if (StringUtils.isNotBlank(fixedBin)) {
             String[] strings = fixedBin.split(",");
 
-            TreeMap<Integer, Integer> orderMap = WmsUtil.getOmBinStrategy(whNo, storeType);
+            TreeMap<Integer, Integer> orderMap = WmsUtil.getOmBinStrategy(warehouseCode, storeType);
             TreeMap<Integer, String> binTreeMap = ListUtils.binOrderBy(strings, orderMap);
 
             for (Map.Entry<Integer, String> entry : binTreeMap.entrySet()) {
-                if (getIsFull(whNo, storeType, entry.getValue())) {
+                if (getIsFull(warehouseCode, storeType, entry.getValue())) {
                     binNo = entry.getValue();
                     break;
                 }
@@ -1210,9 +1210,9 @@ public class WmsGoodsUtil {
             if (StringUtils.isBlank(binNo)) {
                 // 获取仓位方法
                 if (wmsCheckUtil.getProdHL()){
-                    binNo = getFixedBinNoHl(whNo, storeType, suplyCode, strings[0], null, binType, reqCode, null, goodsNo, special);
+                    binNo = getFixedBinNoHl(warehouseCode, storeType, supplierCode, strings[0], null, binType, reqCode, null, materialCode, special);
                 }else {
-                    binNo = getFixedBinNo(whNo, storeType, suplyCode, strings[0], null, binType, reqCode, null, goodsNo, special);
+                    binNo = getFixedBinNo(warehouseCode, storeType, supplierCode, strings[0], null, binType, reqCode, null, materialCode, special);
                 }
                 if (StringUtils.isBlank(binNo)) {
                     binNo = "";
@@ -1224,10 +1224,10 @@ public class WmsGoodsUtil {
     }
 
 
-    public List<BusiStock> getBinNoGi(String whNo, String storeType, List<BusiStock> sotcks) {
+    public List<BusiStock> getBinNoGi(String warehouseCode, String storeType, List<BusiStock> sotcks) {
         String binNo = "";
 
-        TreeMap<Integer, Integer> orderMap = WmsUtil.getOmBinStrategy(whNo, storeType);
+        TreeMap<Integer, Integer> orderMap = WmsUtil.getOmBinStrategy(warehouseCode, storeType);
         TreeMap<String, BusiStock> binTreeMap = stockBinOrderBy(sotcks, orderMap);
         List<BusiStock> list = new ArrayList<>();
         for (Map.Entry<String, BusiStock> entry : binTreeMap.entrySet()) {
@@ -1269,11 +1269,11 @@ public class WmsGoodsUtil {
     }
 
     // 判断当前仓位是否装满
-    public boolean getIsFull(String whNo, String storType, String binNo) {
+    public boolean getIsFull(String warehouseCode, String storType, String binNo) {
 
         // 获取仓位详细信息
         QueryWrapper<BaseBin> qw = new QueryWrapper<>();
-        qw.eq("wh_no", whNo);
+        qw.eq("warehouse_code", warehouseCode);
         if (StringUtils.isNotBlank(storType)) {
             qw.eq("goods_stor_type_no", storType);
         }
@@ -1300,15 +1300,15 @@ public class WmsGoodsUtil {
         return Integer.parseInt(maxTray) > (count + resCount);
     }
 
-    public void savebin(String whNo, String binNo, String goodsStorTypeNo, int status) {
+    public void savebin(String warehouseCode, String binNo, String goodsStorTypeNo, int status) {
         try {
             LambdaQueryWrapper<BaseBin> queryWrapper = new LambdaQueryWrapper<>();
             queryWrapper.eq(BaseBin::getBinNo, binNo);
-            queryWrapper.eq(BaseBin::getWhNo, whNo);
+            queryWrapper.eq(BaseBin::getWarehouseCode, warehouseCode);
             BaseBin one = baseBinService.getOne(queryWrapper, false);
             if (one == null) {
                 BaseBin save = new BaseBin();
-                save.setWhNo(whNo);
+                save.setWarehouseCode(warehouseCode);
                 save.setGoodsStorTypeNo(goodsStorTypeNo);
                 save.setBinNo(binNo);
                 save.setBinBarCode(binNo);

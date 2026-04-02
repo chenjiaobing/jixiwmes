@@ -52,7 +52,7 @@ import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static com.base.common.constant.CommonConstant.BUSI_DEFAULT_WHNO_100;
+import static com.base.common.constant.CommonConstant.BUSI_DEFAULT_warehouseCode_100;
 import static com.base.common.constant.CommonConstant.TASK_DAYPLAN_STATUS_YWC;
 import static java.util.stream.Collectors.toList;
 
@@ -344,7 +344,7 @@ public class OmsSaleOrdersController {
 // TODO: 2023/2/6 lyd
                 List<OmsSaleOrdersimportPage> list = ExcelImportUtil.importExcel(file.getInputStream(), OmsSaleOrdersimportPage.class, params);
                 List<String> FieldJudgment = new ArrayList<>();
-                Collections.addAll(FieldJudgment, "whNo", "omsCommercePlatform", "omsThirdpartyorderCode",
+                Collections.addAll(FieldJudgment, "warehouseCode", "omsCommercePlatform", "omsThirdpartyorderCode",
                                   "omsOrderTime","omsReceiverName","omsReceiverPhone","omsReceiverCountry","omsReceiverProvince",
                                   "omsReceiverCity","omsReceiverArea","omsReceiverAddr","omsGoodsCode","omsBuyorderNumber");
                 list = list.stream().filter(item -> item.getOmsThirdpartyorderCode()!=null).collect(Collectors.toList());
@@ -354,7 +354,7 @@ public class OmsSaleOrdersController {
                                         Comparator.comparing(o -> o.getOmsThirdpartyorderCode()))), ArrayList::new));
                 for (OmsSaleOrdersimportPage pageqc : list2) {
                     //查询供应商
-                    Result<?> result = wmsFeign.listbaseSupply(loginUser.getSuplyCodes());
+                    Result<?> result = wmsFeign.listbaseSupply(loginUser.getSupplierCodes());
                     BaseSupplyVo baseSupplyVo = new BaseSupplyVo();
                     if (result.getCode()==200){
                         baseSupplyVo = JSON.parseObject(result.getResult().toString(), BaseSupplyVo.class);
@@ -375,7 +375,7 @@ public class OmsSaleOrdersController {
                             if(pageqc.getOmsThirdpartyorderCode().equals(page.getOmsThirdpartyorderCode())){
                                 ConfWhs confWhs = new ConfWhs();
                                 //查询仓库
-                                Result<?> result2 = wmsFeign.listConfWh(pageqc.getWhNo());
+                                Result<?> result2 = wmsFeign.listConfWh(pageqc.getWarehouseCode());
                                 if (result.getCode()==200){
                                     confWhs = JSON.parseObject(result.getResult().toString(), ConfWhs.class);
                                 }
@@ -728,8 +728,8 @@ public class OmsSaleOrdersController {
         List<OmsSaleOrdersDetail> omsSaleOrdersDetailList = omsSaleOrdersDetailService.selectByMainId(omsSaleOrders.getOmsOrderCode());
 
         BusiImPageVo busiImPageVo = new BusiImPageVo();
-        busiImPageVo.setWhNo(BUSI_DEFAULT_WHNO_100);
-        busiImPageVo.setSuplyCode("E0002");
+        busiImPageVo.setWarehouseCode(BUSI_DEFAULT_warehouseCode_100);
+        busiImPageVo.setSupplierCode("E0002");
         busiImPageVo.setOrderType("naru");
         busiImPageVo.setDriver(omsSaleOrders.getOmsOrderCode());
         busiImPageVo.setCarNo(omsSaleOrders.getOmsCommercePlatform());
@@ -737,8 +737,8 @@ public class OmsSaleOrdersController {
 
         for (OmsSaleOrdersDetail omsSaleOrdersDetail : omsSaleOrdersDetailList) {
             BusiImInfoVo busiImInfoVo = new BusiImInfoVo();
-            busiImInfoVo.setGoodsNo(omsSaleOrdersDetail.getOmsGoodsCode());
-            busiImInfoVo.setGoodsName(omsSaleOrdersDetail.getOmsGoodsName());
+            busiImInfoVo.setMaterialCode(omsSaleOrdersDetail.getOmsGoodsCode());
+            busiImInfoVo.setMaterialName(omsSaleOrdersDetail.getOmsGoodsName());
             busiImInfoVo.setBatchNo("oms批次");
             busiImInfoVo.setPlanNum(NumberUtil.toBigDecimal(omsSaleOrdersDetail.getOmsBuyorderNumber()));
             busiImInfoVos.add(busiImInfoVo);

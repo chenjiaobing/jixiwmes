@@ -135,7 +135,7 @@ export default {
           },
           {
             title: this.$t('仓库代码'),
-            key: 'whNo',
+            key: 'warehouseCode',
             type: FormTypes.input,
             disabled: true,
             width: '200px',
@@ -147,8 +147,8 @@ export default {
             key: 'binNo',
             type: FormTypes.popup,
             popupCode: 'base_bin_pop',
-            destFields: 'whNo,binNo,binBarCode,rfid,gpsId',
-            orgFields: 'wh_no,bin_no,bin_bar_code,rfid,gps_id',
+            destFields: 'warehouseCode,binNo,binBarCode,rfid,gpsId',
+            orgFields: 'warehouse_code,bin_no,bin_bar_code,rfid,gps_id',
             width: '200px',
             placeholder: this.$t('请输入'),
             defaultValue: '',
@@ -182,8 +182,8 @@ export default {
           },
 
           {
-            title: this.$t('wh_no'),
-            key: 'wh_no',
+            title: this.$t('warehouse_code'),
+            key: 'warehouse_code',
             type: 'hidden',
           },
 

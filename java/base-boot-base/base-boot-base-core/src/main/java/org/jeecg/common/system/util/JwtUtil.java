@@ -225,8 +225,8 @@ public class JwtUtil {
 			}
 		}
 		// 多供应商作为系统变量
-		else if (key.equals(DataBaseConstant.SUPLY_CODE) || key.equalsIgnoreCase(DataBaseConstant.SUPLY_CODE_TABLE)){
-			returnValue = sysUser.getSuplyCodes();
+		else if (key.equals(DataBaseConstant.supplier_code) || key.equalsIgnoreCase(DataBaseConstant.supplier_code_TABLE)){
+			returnValue = sysUser.getSupplierCodes();
 			if (StringUtils.isNotBlank(returnValue)){
 				String[] split = returnValue.split(",");
 				StringBuilder sb = new StringBuilder();
@@ -243,8 +243,8 @@ public class JwtUtil {
 			}
 		}
 		// 多仓库作为系统变量
-		else if (key.equals(DataBaseConstant.WH_NO) || key.equalsIgnoreCase(DataBaseConstant.WH_NO_TABLE)){
-			returnValue = sysUser.getWhNos();
+		else if (key.equals(DataBaseConstant.warehouse_code) || key.equalsIgnoreCase(DataBaseConstant.warehouse_code_TABLE)){
+			returnValue = sysUser.getWarehouseCodes();
 			if (StringUtils.isNotBlank(returnValue)){
 				String[] split = returnValue.split(",");
 				StringBuilder sb = new StringBuilder();

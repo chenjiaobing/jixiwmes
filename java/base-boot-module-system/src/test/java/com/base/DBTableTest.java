@@ -77,27 +77,27 @@ public class DBTableTest {
     public static void main(String[] args) {
         List<BusiTaskPandianHis> list = new ArrayList<>();
         BusiTaskPandianHis busiTaskPandianHis1 = new BusiTaskPandianHis();
-        busiTaskPandianHis1.setGoodsNo("a");
+        busiTaskPandianHis1.setMaterialCode("a");
         busiTaskPandianHis1.setImBatchNo("a");
         busiTaskPandianHis1.setCreateTime(new Date(20240304));
         list.add(busiTaskPandianHis1);
         BusiTaskPandianHis busiTaskPandianHis2 = new BusiTaskPandianHis();
-        busiTaskPandianHis2.setGoodsNo("a");
+        busiTaskPandianHis2.setMaterialCode("a");
         busiTaskPandianHis2.setImBatchNo("a");
         busiTaskPandianHis2.setCreateTime(new Date(20240305));
         list.add(busiTaskPandianHis2);
         BusiTaskPandianHis busiTaskPandianHis3 = new BusiTaskPandianHis();
-        busiTaskPandianHis3.setGoodsNo("a");
+        busiTaskPandianHis3.setMaterialCode("a");
         busiTaskPandianHis3.setImBatchNo("a");
         busiTaskPandianHis3.setCreateTime(new Date(20240306));
         list.add(busiTaskPandianHis3);
         BusiTaskPandianHis busiTaskPandianHis4 = new BusiTaskPandianHis();
-        busiTaskPandianHis4.setGoodsNo("b");
+        busiTaskPandianHis4.setMaterialCode("b");
         busiTaskPandianHis4.setImBatchNo("b");
         busiTaskPandianHis4.setCreateTime(new Date(20240306));
         list.add(busiTaskPandianHis4);
         BusiTaskPandianHis busiTaskPandianHis5 = new BusiTaskPandianHis();
-        busiTaskPandianHis5.setGoodsNo("c");
+        busiTaskPandianHis5.setMaterialCode("c");
         busiTaskPandianHis5.setImBatchNo("c");
         busiTaskPandianHis5.setCreateTime(new Date(20240306));
         list.add(busiTaskPandianHis5);
@@ -106,7 +106,7 @@ public class DBTableTest {
         List<BusiTaskPandianHis> busiScanLogWvs = new ArrayList<>(list.subList(0, 2 ));
         list.subList(0, 2).clear();
             List<String> markNoList = busiScanLogWvs.stream()
-                    .map(BusiTaskPandianHis::getGoodsNo)
+                    .map(BusiTaskPandianHis::getMaterialCode)
                     .collect(Collectors.toList());
         System.out.println(JSON.toJSONString(markNoList));
 //        String[] split = biao.split(",");

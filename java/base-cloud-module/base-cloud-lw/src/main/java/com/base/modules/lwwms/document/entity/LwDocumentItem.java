@@ -88,17 +88,17 @@ public class LwDocumentItem implements Serializable {
 	/**工厂*/
 	@Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private String werks;
+    private String factory;
 	/**库存地点*/
 	@Excel(name = "库存地点", width = 15)
     @ApiModelProperty(value = "库存地点")
     private String lgort;
 
-    /**工厂werks2*/
+    /**工厂factory2*/
     @Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
     @TableField(exist = false)
-    private String werks2;
+    private String factory2;
     /**库存地点lgort2*/
     @Excel(name = "库存地点", width = 15)
     @ApiModelProperty(value = "库存地点lgort2")

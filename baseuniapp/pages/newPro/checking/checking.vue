@@ -26,8 +26,8 @@
 				<template slot="content">
 							<ArrangeText type="text" title="盘点单号" v-model="item.taskNo"></ArrangeText>
 							<ArrangeText type="text" title="托盘号" v-model="item.stackNo"></ArrangeText>
-							<ArrangeText type="text" title="货品编码" v-model="item.goodsNo"></ArrangeText>
-							<ArrangeText type="text" title="货品名称" v-model="item.goodsName"></ArrangeText>
+							<ArrangeText type="text" title="货品编码" v-model="item.materialCode"></ArrangeText>
+							<ArrangeText type="text" title="货品名称" v-model="item.materialName"></ArrangeText>
 							<ArrangeText type="text" title="数量" v-model="item.taskNum" v-if="item.taskType == 'mingpan'"></ArrangeText>
 							<ArrangeText type="inputNumber" title="盘点数量" v-model="item.completeNum"></ArrangeText>
 					<!-- <ArrangeText v-for="(v,i) in Domlist" :key="v.key" :type="v.type" :title="v.text" v-model="item[v.key]"  fontSize='14' :isInteger='v.isInteger'/> -->
@@ -73,11 +73,11 @@
 					type:'text'
 				},{
 					text:this.$t('货品编码'),
-					key:'goodsNo',
+					key:'materialCode',
 					type:'text'
 				},{
 					text:this.$t('货品名称'),
-					key:'goodsName',
+					key:'materialName',
 					type:'text'
 				},{
 					text:this.$t('数量'),

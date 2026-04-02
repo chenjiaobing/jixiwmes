@@ -324,8 +324,8 @@ public class OmsBusiImController {
 //				3，omsBusiImService.saveMain
 // TODO: 2023/2/6 刘亚东
 			  List<String> FieldJudgment = new ArrayList<>();
-			  Collections.addAll(FieldJudgment, "whNo", "omsThirdpartyorderCode", "orderType",
-					  "shPlace","goodsNo","goodsName","batchNo","expectTime",
+			  Collections.addAll(FieldJudgment, "warehouseCode", "omsThirdpartyorderCode", "orderType",
+					  "shPlace","materialCode","materialName","batchNo","expectTime",
 					  "planNum");
 
 			  list = list.stream().filter(item -> item.getOmsThirdpartyorderCode()!=null).collect(Collectors.toList());
@@ -337,7 +337,7 @@ public class OmsBusiImController {
 			  System.out.println(JSON.toJSONString(list2));
 			  for (OmsBusiImimportPage page : list2) {
 				  //查询供应商
-				  Result<?> result = wmsFeign.listbaseSupply(loginUser.getSuplyCodes());
+				  Result<?> result = wmsFeign.listbaseSupply(loginUser.getSupplierCodes());
 				  BaseSupplyVo baseSupplyVo = new BaseSupplyVo();
 				  if (result.getCode()==200){
 					  baseSupplyVo = JSON.parseObject(result.getResult().toString(), BaseSupplyVo.class);
@@ -357,7 +357,7 @@ public class OmsBusiImController {
 							if(page.getOmsThirdpartyorderCode().equals(page2.getOmsThirdpartyorderCode())){
 								ConfWhs confWhs = new ConfWhs();
 								//查询仓库
-								Result<?> result2 = wmsFeign.listConfWh(page2.getWhNo());
+								Result<?> result2 = wmsFeign.listConfWh(page2.getWarehouseCode());
 								if (result.getCode()==200){
 									confWhs = JSON.parseObject(result.getResult().toString(), ConfWhs.class);
 								}
@@ -366,7 +366,7 @@ public class OmsBusiImController {
 								}
 								//查询物料
 								LambdaQueryWrapper<OmsGoods> qw = new LambdaQueryWrapper<>();
-								qw.eq(OmsGoods::getOmsGoodsCode,page2.getGoodsNo());
+								qw.eq(OmsGoods::getOmsGoodsCode,page2.getMaterialCode());
 								qw.eq(OmsGoods::getOmsSuplyCode,baseSupplyVo.getSupplyNo());
 								OmsGoods omsGoods = omsGoodsService.getOne(qw,false);
 								if(omsGoods == null){
@@ -374,7 +374,7 @@ public class OmsBusiImController {
 								}
 								OmsBusiImInfo omsBusiImInfo = new OmsBusiImInfo();
 								BeanUtils.copyProperties(page2, omsBusiImInfo);
-								omsBusiImInfo.setGoodsName(omsGoods.getOmsGoodsName());
+								omsBusiImInfo.setMaterialName(omsGoods.getOmsGoodsName());
 								omsBusiImInfo.setUnit(omsGoods.getOmsGoodsUnit());
 								listDetail.add(omsBusiImInfo);
 							}

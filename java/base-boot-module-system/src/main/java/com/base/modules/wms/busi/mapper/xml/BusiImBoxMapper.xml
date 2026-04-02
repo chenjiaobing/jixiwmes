@@ -19,8 +19,8 @@
         BUSI_IM_BOX a
         WHERE
         a.ATTR1= 'SNSaoMiaoBaoCun'
-        AND a.wh_no= #{busiStock.query01}
-        AND a.GOODS_NO IN (SELECT GOODS_NO FROM BASE_GOODS
+        AND a.warehouse_code= #{busiStock.query01}
+        AND a.material_code IN (SELECT material_code FROM BASE_GOODS
         <if test="busiStock.query31 !=null and busiStock.query31!=''">
             <where>
                 goods_property in

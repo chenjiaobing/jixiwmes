@@ -64,10 +64,10 @@ public class ConfWave implements Serializable {
 	//	@TableLogic
     private String isDel;
 	/**仓库编号*/
-	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
-	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
+	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
+	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
 	/**相同仓库*/
 	@Excel(name = "相同仓库", width = 15, dicCode = "is_select")
 	@Dict(dicCode = "is_select")

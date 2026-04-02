@@ -15,13 +15,13 @@ public class BusiScanLogTwoImport implements Serializable {
      */
     @Excel(name = "仓库", width = 15)
     @ApiModelProperty(value = "仓库")
-    private String whNo;
+    private String warehouseCode;
     /**
      * 机种/叉板
      */
     @Excel(name = "机种/叉板", width = 15)
     @ApiModelProperty(value = "机种/叉板")
-    private String goodsNoStackNo;
+    private String materialCodeStackNo;
 //    /**
 //     * 叉板
 //     */

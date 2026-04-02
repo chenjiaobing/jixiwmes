@@ -36,8 +36,8 @@
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
   <a-form-item :label="$t('仓库代码')">
      <j-search-select-tag
-v-model="queryParam.whNo"
-dict="conf_wh,wh_name,wh_no"
+v-model="queryParam.warehouseCode"
+dict="conf_wh,wh_name,warehouse_code"
 :placeholder="$t('请选择仓库代码')"
   >
   </j-search-select-tag>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiPlanMapper">
+
+    <select id="getJhpccl" resultType="java.util.Map">
+        SELECT
+        ISNULL(SUM(a.PLAN_NUM), 0) as value
+        FROM
+        busi_plan a
+        where DATEDIFF(${type}, a.PLAN_TIME, GETDATE()) = 0
+    </select>
+    <select id="getDdzs" resultType="java.util.Map">
+        SELECT
+        COUNT(*) as value
+        FROM
+        busi_plan a
+        where DATEDIFF(${type}, a.PLAN_TIME, GETDATE()) = 0
+    </select>
+    <select id="getStatusTotal" resultType="java.util.Map">
+        SELECT
+        SUM(CASE WHEN a.STATUS = '未上线' THEN 1 ELSE 0 END) as wsx,
+        SUM(CASE WHEN a.STATUS = '已上线' THEN 1 ELSE 0 END) as ysx,
+        SUM(CASE WHEN a.STATUS = '已完成' THEN 1 ELSE 0 END) as ywc,
+        SUM(CASE WHEN a.STATUS = '已取消' THEN 1 ELSE 0 END) as yqx
+        FROM
+        busi_plan a
+    </select>
+
+    <select id="listspsPlan" resultType="com.base.modules.wms.busi.entity.vo.SpsPlanReport">
+        select * from v_sps_jhzxqk a
+        <where>
+            <if test="mesNo != null and mesNo != ''">
+                and a.mes_no = #{mesNo}
+            </if>
+            <if test="vsn != null and vsn != ''">
+                and a.vsn = #{vsn}
+            </if>
+            <if test="xqsj != null and xqsj != ''">
+                and a.sxsj = #{xqsj}
+            </if>
+        </where>
+        order by a.sxsj DESC, cast(a.SEQ as DECIMAL (10, 0)) DESC
+    </select>
+</mapper>

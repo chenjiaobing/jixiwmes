@@ -276,7 +276,7 @@ export default {
     getSuperFieldList() {
       let fieldList = [];
       fieldList.push({ type: 'string', value: 'seq', text: '序号', dictCode: '' })
-      fieldList.push({ type: 'popup', value: 'motherNo1', text: '母件号', popup: { code: 'base_goods', field: 'goods_no', orgFields: 'goods_no', destFields: 'motherNo1' } })
+      fieldList.push({ type: 'popup', value: 'motherNo1', text: '母件号', popup: { code: 'base_goods', field: 'material_code', orgFields: 'material_code', destFields: 'motherNo1' } })
       // fieldList.push({type:'string',value:'motherNo2',text:'母件号2',dictCode:''})
       // fieldList.push({type:'string',value:'motherNo3',text:'母件号3',dictCode:''})
       fieldList.push({ type: 'string', value: 'wholeZhName', text: '总成中文名称', dictCode: '' })

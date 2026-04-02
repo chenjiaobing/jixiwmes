@@ -204,8 +204,8 @@ public class JmReportApi {
 
         String orderTypeText = sysDictService.queryDictTextByKey("order_type", busiIm.getOrderType());
         map.put("orderType",orderTypeText);
-        map.put("suplyCode",busiIm.getSuplyCode());
-        map.put("suplyName",busiIm.getSuplyName());
+        map.put("supplierCode",busiIm.getSupplierCode());
+        map.put("supplierName",busiIm.getSupplierName());
         map.put("phone",busiIm.getDriverTel());
         map.put("carNo",busiIm.getCarNo());
         map.put("date",DateUtils.date2Str(busiIm.getExpectTime(),DateUtils.datetimeFormat.get()));
@@ -213,7 +213,7 @@ public class JmReportApi {
         map.put("sjdate",busiIm.getActTime());
         map.put("shk",busiIm.getPlatformCode());
 
-        String num = binService.getOverflowBinNumBySupplyNo(busiIm.getSuplyCode());
+        String num = binService.getOverflowBinNumBySupplyNo(busiIm.getSupplierCode());
         String s2 = num != null ? num : "0";
         if (Integer.parseInt(s2) > 0) {
             s2 = "0";
@@ -222,15 +222,15 @@ public class JmReportApi {
         }
         map.put("cckw",s2);
 
-        int supBinFullNum = stockService.getBinIsFull(busiIm.getWhNo(),busiIm.getSuplyCode());
+        int supBinFullNum = stockService.getBinIsFull(busiIm.getWarehouseCode(),busiIm.getSupplierCode());
         LambdaQueryWrapper<BaseSupBinItem> qwGys = new LambdaQueryWrapper<>();
-        qwGys.eq(BaseSupBinItem::getSupplyNo,busiIm.getSuplyCode());
+        qwGys.eq(BaseSupBinItem::getSupplyNo,busiIm.getSupplierCode());
         int binSum = supBinItemService.count(qwGys);
         BigDecimal tpcount = new BigDecimal("0");
 
         for (BusiImInfo imInfo : busiImInfoList) {
             try{
-                BigDecimal tpsum = wmsPrintUtil.countTpsum(busiIm.getWhNo(),"200",imInfo.getGoodsNo(),busiIm.getSuplyCode(),imInfo.getPlanNum());
+                BigDecimal tpsum = wmsPrintUtil.countTpsum(busiIm.getWarehouseCode(),"200",imInfo.getMaterialCode(),busiIm.getSupplierCode(),imInfo.getPlanNum());
                 tpcount = tpcount.add(tpsum);
             }catch (Exception e){
                 e.printStackTrace();
@@ -273,7 +273,7 @@ public class JmReportApi {
         map.put("title",String.format("%s-%s-%s", busiOm.getOmNo(), busiOm.getCreateBy(), DateUtils.date2Str(busiOm.getCreateTime(),DateUtils.datetimeFormat.get()) ));
         map.put("omNo",busiOm.getOmNo());
         map.put("priority",s);
-        map.put("whNo",busiOm.getWhNo());
+        map.put("warehouseCode",busiOm.getWarehouseCode());
 
         String orderTypeText = sysDictService.queryDictTextByKey("order_types", busiOm.getOmType());
         map.put("orderType",orderTypeText);
@@ -296,10 +296,10 @@ public class JmReportApi {
 
         map.put("workNo",busiWork.getWorkNo());
         map.put("priority",s);
-        map.put("whNo",busiWork.getWhNo());
+        map.put("warehouseCode",busiWork.getWarehouseCode());
 
-        map.put("goodsNo",busiWork.getWorkGoodsNo());
-        map.put("goodsName",busiWork.getGoodsName());
+        map.put("materialCode",busiWork.getWorkGoodsNo());
+        map.put("materialName",busiWork.getMaterialName());
         map.put("num",busiWork.getPlanNum());
         map.put("unit",busiWork.getUnit());
         map.put("bcDate",DateUtils.date2Str(busiWork.getPlanTime(),DateUtils.datetimeFormat.get()));
@@ -317,8 +317,8 @@ public class JmReportApi {
         List<BusiImInfo> busiImInfoList = busiImInfoService.selectByMainId(dataId);
         for (BusiImInfo imInfo : busiImInfoList) {
             Map<String,Object> map = new HashMap<>();
-            map.put("goodsNo",imInfo.getGoodsNo());
-            map.put("goodsName",imInfo.getGoodsName());
+            map.put("materialCode",imInfo.getMaterialCode());
+            map.put("materialName",imInfo.getMaterialName());
             map.put("planNum",imInfo.getPlanNum());
             map.put("shNum",imInfo.getYsNum());
             map.put("unit",imInfo.getUnit());
@@ -330,7 +330,7 @@ public class JmReportApi {
             map.put("stackNum",sum);
 
             try{
-                BigDecimal tpsum = wmsPrintUtil.countTpsum(busiIm.getWhNo(),"200",imInfo.getGoodsNo(),busiIm.getSuplyCode(),imInfo.getPlanNum());
+                BigDecimal tpsum = wmsPrintUtil.countTpsum(busiIm.getWarehouseCode(),"200",imInfo.getMaterialCode(),busiIm.getSupplierCode(),imInfo.getPlanNum());
                 map.put("yztp",tpsum);
             }catch (Exception e){
                 e.printStackTrace();
@@ -350,20 +350,20 @@ public class JmReportApi {
         List<BusiOmInfo> busiOmInfoList = omInfoService.selectByMainId(dataId);
         for (BusiOmInfo omInfo : busiOmInfoList) {
             Map<String,Object> map = new HashMap<>();
-            map.put("goodsNo",omInfo.getGoodsNo());
-            map.put("goodsName",omInfo.getGoodsName());
+            map.put("materialCode",omInfo.getMaterialCode());
+            map.put("materialName",omInfo.getMaterialName());
             map.put("planNum",omInfo.getPlanNum());
             map.put("unit",omInfo.getUnit());
             map.put("remark",omInfo.getRemark());
             String text = sysDictService.getTextByCode("im_Goods_Type",omInfo.getImGoodsType());
             map.put("imGoodsType",text);
             map.put("productionTime",omInfo.getBatchNo());
-            map.put("suplyCode",omInfo.getSuplyCode());
-            map.put("suplyName",omInfo.getSuplyName());
+            map.put("supplierCode",omInfo.getSupplierCode());
+            map.put("supplierName",omInfo.getSupplierName());
             map.put("batchNo",omInfo.getBatchNo());
 
             try{
-                BigDecimal tpsum = wmsPrintUtil.countTpsum(busiOm.getWhNo(),"200",omInfo.getGoodsNo(),busiOm.getSuplyCode(),omInfo.getPlanNum());
+                BigDecimal tpsum = wmsPrintUtil.countTpsum(busiOm.getWarehouseCode(),"200",omInfo.getMaterialCode(),busiOm.getSupplierCode(),omInfo.getPlanNum());
                 map.put("yztp",tpsum);
             }catch (Exception e){
                 e.printStackTrace();
@@ -382,10 +382,10 @@ public class JmReportApi {
         List<BusiWorkInfo> busiWorkInfoList = workInfoService.selectByMainId(dataId);
         for (BusiWorkInfo workInfo : busiWorkInfoList) {
             Map<String,Object> map = new HashMap<>();
-            map.put("goodsNo",workInfo.getGoodsNo());
-            map.put("goodsName",workInfo.getGoodsName());
-            map.put("suplyCode",workInfo.getSuplyCode());
-            map.put("suplyName",workInfo.getSuplyName());
+            map.put("materialCode",workInfo.getMaterialCode());
+            map.put("materialName",workInfo.getMaterialName());
+            map.put("supplierCode",workInfo.getSupplierCode());
+            map.put("supplierName",workInfo.getSupplierName());
             map.put("planNum",workInfo.getPlanNum());
             map.put("unit",workInfo.getUnit());
 
@@ -410,10 +410,10 @@ public class JmReportApi {
     @ApiOperation(value="报表api-获取数据报表分页列表", notes="报表api-获取数据报表分页列表")
     @GetMapping(value = "/getkccx")
     public Result<?> getkccx(ReportParamsVo reportParamsVo,
-                             @RequestParam(name = "whNo", required = false)String whNO,
-                             @RequestParam(name = "goodsNo", required = false)String goodsNo,
+                             @RequestParam(name = "warehouseCode", required = false)String whNO,
+                             @RequestParam(name = "materialCode", required = false)String materialCode,
                              @RequestParam(name = "id", required = false)String id,
-                             @RequestParam(name = "suplyCode", required = false)String suplyCode) throws Exception {
+                             @RequestParam(name = "supplierCode", required = false)String supplierCode) throws Exception {
 
 
         HashMap<String, String> map = new HashMap<>();
@@ -436,10 +436,10 @@ public class JmReportApi {
         Map<String,Object> params = new HashMap<String,Object>();
         params = JSON.parseObject(JSON.toJSONString(reportParamsVo), new TypeReference<Map<String, Object>>() {
         });
-        params.put("whNo",whNO);
+        params.put("warehouseCode",whNO);
         params.put("id",id);
-        params.put("goodsNo",goodsNo);
-        params.put("suplyCode",suplyCode);
+        params.put("materialCode",materialCode);
+        params.put("supplierCode",supplierCode);
         Page<BusiStock> page = new Page(reportParamsVo.getPageNo(),reportParamsVo.getPageSize());
         IPage<BusiStock> pagelist = busiStockService.getListkccx(page,params);
         return Result.OK(pagelist);

@@ -57,7 +57,7 @@ public class DayPlanManageJob implements Job {
                 qwPlan.eq(BusiDayPlan::getIsGenerate, BUSI_DEFAULT_STATUS_0);
                 qwPlan.eq(BusiDayPlan::getIsInvalid, BUSI_DEFAULT_STATUS_0);
                 qwPlan.eq(BusiDayPlan::getIsRefuse, BUSI_DEFAULT_STATUS_0);
-                String sql = "SELECT 1 FROM BASE_GOODS_SUPPLY a WHERE busi_day_plan.part_code = a.goods_no and busi_day_plan.sup_cus_code = a.SUPPLY_NO";
+                String sql = "SELECT 1 FROM BASE_GOODS_SUPPLY a WHERE busi_day_plan.part_code = a.material_code and busi_day_plan.sup_cus_code = a.SUPPLY_NO";
                 qwPlan.exists(sql);
                 Page<BusiDayPlan> page = new Page<>(1, 99999);
                 page = dayPlanService.page(page, qwPlan);

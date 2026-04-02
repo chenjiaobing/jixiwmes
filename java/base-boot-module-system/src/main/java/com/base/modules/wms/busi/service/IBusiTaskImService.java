@@ -25,15 +25,15 @@ public interface IBusiTaskImService extends IService<BusiTaskIm> {
 
     BusiTaskIm generateTaskIm(BusiTaskIm taskIm,String taskType,String stockType);
     BusiTaskIm generateTaskOm(BusiTaskIm taskIm) throws InvocationTargetException, IllegalAccessException;
-    BusiTaskIm generateTaskOm(BusiStock stock,String whNo,BusiTaskIm yueku) throws InvocationTargetException, IllegalAccessException;
+    BusiTaskIm generateTaskOm(BusiStock stock,String warehouseCode,BusiTaskIm yueku) throws InvocationTargetException, IllegalAccessException;
     BusiTaskIm generateTaskJianyan(BusiTaskIm taskIm, String taskType, String stockType);
-    ConfStorType getNextStoreType(String whNo, String storeType);
+    ConfStorType getNextStoreType(String warehouseCode, String storeType);
     BusiTaskIm fulfilTask(BusiTaskIm taskIm, String stackNo) throws InvocationTargetException, IllegalAccessException;
     void deleteByImNo(String imNo);
 
-    int getCountJyTaskNum(String linkNo, String goodsNo);
+    int getCountJyTaskNum(String linkNo, String materialCode);
 
-    List<BusiTaskIm> getCountJyTasks(String linkNo, String goodsNo);
+    List<BusiTaskIm> getCountJyTasks(String linkNo, String materialCode);
 
     void ngGenerateJyTask(BusiTaskIm taskIm);
 
@@ -67,7 +67,7 @@ public interface IBusiTaskImService extends IService<BusiTaskIm> {
 
 
     BusiTaskIm getYuekuByGoodsNo(String taskNo);
-    List<BusiTaskIm> getYuekuListByGoodsNo(String goodsNo,String suplyCode,String whNo);
+    List<BusiTaskIm> getYuekuListByGoodsNo(String materialCode,String supplierCode,String warehouseCode);
     List<BusiTaskIm> getYuekuListByTaskNo(String taskNo);
 
     int getJianyanByStackNo(String stackNo);

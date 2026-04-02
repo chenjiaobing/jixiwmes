@@ -37,5 +37,5 @@ public interface IBaseSupBinService extends IService<BaseSupBin> {
 	 */
     void delBatchMain(Collection<? extends Serializable> idList);
 
-    BaseSupBin getBySupLyCode(String suplyCode);
+    BaseSupBin getBySupLyCode(String supplierCode);
 }

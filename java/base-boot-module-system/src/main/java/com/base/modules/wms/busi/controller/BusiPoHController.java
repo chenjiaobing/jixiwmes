@@ -465,14 +465,14 @@ public class BusiPoHController {
 							 return Result.error("C100(11):[PlanDate:%s]到货日期不能为空" , busiPoImport.getPlanDate());
 						 }
 
-						 BaseGoods goodsNo = goodsService.getByGoodsNo(busiPoImport.getGoodsNo());
-						 if (goodsNo == null) {
-							 return Result.error("C100(12):[goodsNo:%s]物料信息不存在",busiPoImport.getGoodsNo());
+						 BaseGoods materialCode = goodsService.getByGoodsNo(busiPoImport.getMaterialCode());
+						 if (materialCode == null) {
+							 return Result.error("C100(12):[materialCode:%s]物料信息不存在",busiPoImport.getMaterialCode());
 						 }
 
 						 BeanUtils.copyProperties(busiPoImport,poI);
-						 String trim = busiPoImport.getGoodsNo().trim();
-						 poI.setGoodsNo(trim);
+						 String trim = busiPoImport.getMaterialCode().trim();
+						 poI.setMaterialCode(trim);
 						 poI.setPoNum(busiPoImport.getPoNum());
 						 poI.setIsReturn("0");
 						 poI.setStatus("未清");

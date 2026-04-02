@@ -10,7 +10,7 @@
 				<u-radio name="BBL">不保留板号</u-radio>
 				<u-radio name="BL" >保留板号</u-radio>
 			</u-radio-group> -->
-			<u-radio-group v-model="value2" v-if="whNo !== 'PMZ'">
+			<u-radio-group v-model="value2" v-if="warehouseCode !== 'PMZ'">
 			    <u-radio name="BBL">不保留板号</u-radio>
 			    <u-radio name="BL">保留板号</u-radio>
 			  </u-radio-group>
@@ -52,7 +52,7 @@
 		data() {
 			return {
 				inputIndex:-1,
-				whNo:"",
+				warehouseCode:"",
 				params: {
 					pageNo: 1,
 					pageSize: 10
@@ -95,7 +95,7 @@
 			};
 		},
 		onShow(){
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods: {
 			empty(){
@@ -114,7 +114,7 @@
 							let arr = []
 							let data = {
 								listType:"SXRKjiekun",// 操作类型
-								query02:that.whNo,// 仓库
+								query02:that.warehouseCode,// 仓库
 								query03:ev.query01,// 叉板
 								query04:that.value2,// 解捆类型
 								query10:ev.query10, //抬头文本
@@ -136,7 +136,7 @@
 			let data = {
 				params:{
 					listType:'RKjiekun',
-					query02:this.whNo,
+					query02:this.warehouseCode,
 					query03:this.value,
 				}
 			}

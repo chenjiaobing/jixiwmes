@@ -209,15 +209,15 @@ public class BmsCostSourceController extends BaseController<BmsCostSource, IBmsC
 						 //增值服务指令回推
 						 //查询物料
 						 LambdaQueryWrapper<BaseGoods> baseGoodqw = new LambdaQueryWrapper<>();
-						 baseGoodqw.eq(BaseGoods::getGoodsNo,bmsCostSource1.getCostSoName());
+						 baseGoodqw.eq(BaseGoods::getMaterialCode,bmsCostSource1.getCostSoName());
 						 BaseGoods baseGoods = baseGoodsService.getOne(baseGoodqw, false);
 						 Map map2 = new LinkedHashMap();
 						 map2.put("goodsCode",bmsCostSource1.getCostSoName());
 						 map2.put("goodsId",bmsCostSource1.getCostSoName());
 						 if(baseGoods != null){
-							 map2.put("goodsName",baseGoods.getGoodsName());
+							 map2.put("materialName",baseGoods.getMaterialName());
 						 }else {
-							 map2.put("goodsName","");
+							 map2.put("materialName","");
 						 }
 						 map2.put("imgUrl",bmsCostSource.getAttr4());
 						 map2.put("opDate",new Date());
@@ -251,9 +251,9 @@ public class BmsCostSourceController extends BaseController<BmsCostSource, IBmsC
 						 BigDecimal omquantity = new BigDecimal(busiOm.getNumberOfPrepackages());
 						 for (BusiOmInfo busiOmInfo : list) {
 							 Map map2 = new LinkedHashMap();
-							 map2.put("goodsCode",busiOmInfo.getGoodsNo());
-							 map2.put("goodsId",busiOmInfo.getGoodsNo());
-							 map2.put("goodsName",busiOmInfo.getGoodsName());
+							 map2.put("goodsCode",busiOmInfo.getMaterialCode());
+							 map2.put("goodsId",busiOmInfo.getMaterialCode());
+							 map2.put("materialName",busiOmInfo.getMaterialName());
 							 map2.put("imgUrl",bmsCostSource.getAttr4());
 							 map2.put("opDate",new Date());
 							 map2.put("quantity",busiOmInfo.getPlanNum().multiply(omquantity));
@@ -283,9 +283,9 @@ public class BmsCostSourceController extends BaseController<BmsCostSource, IBmsC
 						 List<BusiTaskYiku> BusiTaskYikulist = busiTaskYikuService.list(busiTaskYikuqw);
 						 for (BusiTaskYiku busiTaskYiku : BusiTaskYikulist) {
 							 Map map2 = new LinkedHashMap();
-							 map2.put("goodsCode",busiTaskYiku.getGoodsNo());
-							 map2.put("goodsId",busiTaskYiku.getGoodsNo());
-							 map2.put("goodsName",busiTaskYiku.getGoodsName());
+							 map2.put("goodsCode",busiTaskYiku.getMaterialCode());
+							 map2.put("goodsId",busiTaskYiku.getMaterialCode());
+							 map2.put("materialName",busiTaskYiku.getMaterialName());
 							 map2.put("imgUrl",bmsCostSource.getAttr4());
 							 map2.put("opDate",new Date());
 							 map2.put("quantity",busiTaskYiku.getCompleteNum());

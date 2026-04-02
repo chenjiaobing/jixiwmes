@@ -168,13 +168,13 @@ export default {
 			query01:"", // 物料编码
 			query02:"", // 序列号
 		}
-		if(JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo == 'PMP'){
+		if(JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode == 'PMP'){
 			let strArr = str.split(' ')
 			let arr = strArr.filter(item => item !== '')
 			obj.query01 = arr[0]
 			obj.query02 = arr.slice(2).join(' ')  
 			obj.query03 = arr[1] 
-		}else if(JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo == 'PMC'){
+		}else if(JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode == 'PMC'){
 			let strArr = str.split(' ')
 			let arr = strArr.filter(item => item !== '')
 			let sx_chaxunwuliao_PMC = JSON.parse(uni.getStorageSync("sx_chaxunwuliao_PMC"))

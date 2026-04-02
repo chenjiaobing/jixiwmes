@@ -155,7 +155,7 @@ public class BmsApiController {
         bmsCostDetail.setCostSoSum(listbmsd.getCostSoSum());
         bmsCostDetail.setCostSoUnit(listbmsd.getCostSoUnit());
         bmsCostDetail.setCostSoDate(listbmsd.getCostSoDate());
-        bmsCostDetail.setWhNo(listbmsd.getWhNo());//仓库
+        bmsCostDetail.setWarehouseCode(listbmsd.getWarehouseCode());//仓库
         bmsCostDetail.setImNo(listbmsd.getImNo());//单号
         bmsCostDetail.setAttr1(listbmsd.getAttr1());//订单类型
         bmsCostDetail.setAttr2(listbmsd.getAttr2());//数据类型
@@ -168,7 +168,7 @@ public class BmsApiController {
         //根据来源编号，计费对象类型 计费对象编号 来源日期 获取计费规则
         /**来源类型编号*/
         String costSNo = listbmsd.getCostSNo();
-        String whNo = listbmsd.getWhNo();
+        String warehouseCode = listbmsd.getWarehouseCode();
         /**计费对象类型*/
         String costObjType = listbmsd.getCostObjType();
         /**计费对象编号*/
@@ -179,8 +179,8 @@ public class BmsApiController {
         BigDecimal costSoSum = bmsCostDetail.getCostSoSum();
         LambdaQueryWrapper<BmsCostRuleH> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(BmsCostRuleH::getCostSNo, costSNo);
-        if(StringUtil.isNotEmpty(whNo)){
-            queryWrapper.eq(BmsCostRuleH::getWhNo, whNo);
+        if(StringUtil.isNotEmpty(warehouseCode)){
+            queryWrapper.eq(BmsCostRuleH::getWarehouseCode, warehouseCode);
         }
         queryWrapper.eq(BmsCostRuleH::getCostObjType, costObjType);
         queryWrapper.like(BmsCostRuleH::getCostObjNo, costObjNo);
@@ -195,7 +195,7 @@ public class BmsApiController {
             bmsCostDetail.setStatus(TASK_DAYPLAN_STATUS_WSC);
             return bmsCostDetail;
         }
-        bmsCostDetail.setWhNo(bmsCostRuleH.getWhNo());
+        bmsCostDetail.setWarehouseCode(bmsCostRuleH.getWarehouseCode());
         bmsCostDetail.setCostNo(bmsCostRuleH.getCostNo());
         bmsCostDetail.setCostName(bmsCostRuleH.getCostName());
         bmsCostDetail.setCostDesc(bmsCostRuleH.getCostName());
@@ -271,7 +271,7 @@ public class BmsApiController {
                 &&StringUtil.isNotEmpty(bmsCostRuleH.getZhekouLv())){
             String sku="";
             if(BMSCOSTTYPESKU.equals(bmsCostRuleH.getZhekouType())){
-                sku = listbmsd.getGoodsNo();
+                sku = listbmsd.getMaterialCode();
             }
             int zhekouTime = 0;
             try {
@@ -304,7 +304,7 @@ public class BmsApiController {
         queryWrapper.eq("cost_s_no",ruleno);
         queryWrapper.eq("cost_obj_no",objno);
         if(StringUtil.isNotEmpty(sku)){
-            queryWrapper.eq("goods_no",sku);
+            queryWrapper.eq("material_code",sku);
         }
         queryWrapper.orderByAsc("create_by");
         Page<BmsCostSource> page = new Page<BmsCostSource>(1, 1);

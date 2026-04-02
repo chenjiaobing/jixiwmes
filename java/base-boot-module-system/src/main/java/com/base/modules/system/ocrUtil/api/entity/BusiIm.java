@@ -88,11 +88,11 @@ public class BusiIm implements Serializable {
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private String suplyCode;
+    private String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
 	/**客户单号*/
 	@Excel(name = "客户单号", width = 15)
     @ApiModelProperty(value = "客户单号")
@@ -156,7 +156,7 @@ public class BusiIm implements Serializable {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
     /**需求时间*/
     @JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")

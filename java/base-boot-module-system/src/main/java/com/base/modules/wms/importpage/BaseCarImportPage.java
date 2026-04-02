@@ -51,7 +51,7 @@ public class BaseCarImportPage implements Serializable {
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String supplyName;
+    private String supplierName;
 	/**司机姓名*/
 	@Excel(name = "司机姓名", width = 15)
     @ApiModelProperty(value = "司机姓名")

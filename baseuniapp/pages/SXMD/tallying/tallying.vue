@@ -37,7 +37,7 @@
 				</template>
 				<template slot="btn">
 					<!--  -->
-					<text v-if="isBF && whNo == 'PMZ'">获取SN<u-switch size="30" v-model="checked" ></u-switch></text>	
+					<text v-if="isBF && warehouseCode == 'PMZ'">获取SN<u-switch size="30" v-model="checked" ></u-switch></text>	
 					<u-button type="primary" @click="save(item)" size="medium">{{isBF?'完成':'确认理货'}}</u-button>
 				</template>
 			</detailCard>
@@ -105,7 +105,7 @@
 				uSelectShow:false,
 				popupshow:false,
 				inputIndex:-1,
-				whNo:"",
+				warehouseCode:"",
 				params: {
 					pageNo: 1,
 					pageSize: 10
@@ -149,7 +149,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			if(uni.getStorageSync("SX_DAYIN_JI")){
 				this.value2 = uni.getStorageSync("SX_DAYIN_JI")
 			}
@@ -167,7 +167,7 @@
 					return uni.showToast({title:"扫描物料数量不为空,请关闭开关再扫描",icon: 'none', duration: 2000})
 				}
 				let xb = this.value
-				if(this.whNo == 'PMZ' && this.value.substring(0,2) != '88'){
+				if(this.warehouseCode == 'PMZ' && this.value.substring(0,2) != '88'){
 					xb = this.setVALUE()
 				}
 				let data = {
@@ -175,7 +175,7 @@
 						listType: 'sx_lihuo_get_sn',
 						query02: xb,
 						query03: e.query01,
-						query04: this.whNo,
+						query04: this.warehouseCode,
 					}
 				}
 				uni.showLoading({title: '请稍后,正在叉板中：'+e.query01 +"的序列号",mask: true});
@@ -256,7 +256,7 @@
 				let data = {
 					params: {
 						listType: 'SX_LH_XLH',
-						query02: this.whNo,
+						query02: this.warehouseCode,
 						query03: str,
 					}
 				}
@@ -274,7 +274,7 @@
 						if(e == 'SX_KUWEI_SHUXING'){
 							let arr = []
 							res.data.result.map(item=>{
-								if(item.text == this.whNo){
+								if(item.text == this.warehouseCode){
 									arr.push({value: item.value, label: item.value })
 								}
 							})
@@ -317,7 +317,7 @@
 			},
 			modalConfirm2(){
 				let xb = this.value
-				if(this.whNo == 'PMZ' && this.value.substring(0,2) != '88'){
+				if(this.warehouseCode == 'PMZ' && this.value.substring(0,2) != '88'){
 					xb = this.setVALUE()
 				}
 				let data = {
@@ -326,7 +326,7 @@
 					query02:xb,// 源叉板
 					query03:this.data[0].query20,// 新叉板
 					query05:"",// 源叉板的上架任务单号
-					query06:this.whNo,// 仓库
+					query06:this.warehouseCode,// 仓库
 					query07:this.value2.value,// 仓库
 				}
 				if(this.isBF){
@@ -380,7 +380,7 @@
 			},
 			// 部分移动调用事件
 			modalCancel(){
-				if(this.whNo != 'PMZ' && this.value.substring(0,2) != '99'){
+				if(this.warehouseCode != 'PMZ' && this.value.substring(0,2) != '99'){
 					return uni.showToast({title: "端数不可以扫描序列号理货，请确认" ,icon: 'none', duration: 3000})
 				}
 				// this.Domlist = [
@@ -420,13 +420,13 @@
 					this.data = []
 				}
 				let xb = this.value
-				if(this.whNo == 'PMZ' && this.value.substring(0,2) != '88'){
+				if(this.warehouseCode == 'PMZ' && this.value.substring(0,2) != '88'){
 					xb = this.setVALUE()
 				}
 				let data = {
 					params:{
 						listType:'SXshangjia',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:xb,
 						...this.params
 					}
@@ -455,7 +455,7 @@
 				this.modalConfirm2()
 				// let data = {
 				// 	listType:"SXPBDYchabanbiaoq", // 操作类型
-				// 	query02:this.whNo,
+				// 	query02:this.warehouseCode,
 				// 	query03:"",
 				// 	query05:this.value2.value,
 				// 	query06:"lihuo",
@@ -485,7 +485,7 @@
 					  return uni.showToast({title: "序列号解析失败，请确认" ,icon: 'none'})
 				  } 
 				  let xb = this.value
-				  if(this.whNo == 'PMZ' && this.value.substring(0,2) != '88'){
+				  if(this.warehouseCode == 'PMZ' && this.value.substring(0,2) != '88'){
 				  	xb = this.setVALUE()
 				  }
 				  
@@ -507,7 +507,7 @@
 				  let data = {
 				  	params:{
 				  		listType:'lihuochaxxuliehao2',
-				  		query02:this.whNo,
+				  		query02:this.warehouseCode,
 				  		query03:obj.query02,
 				  		query04:xb,
 				  		query05:'SXDaiShangJiaQu',

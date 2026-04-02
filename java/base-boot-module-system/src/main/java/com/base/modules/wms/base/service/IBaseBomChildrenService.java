@@ -17,7 +17,7 @@ public interface IBaseBomChildrenService extends IService<BaseBomChildren> {
 
     List<BaseBomChildren> getChildrenBySeqBinNo(String seq, String binNo);
 
-    int checkNeedGoods(String needDate, String goodsNo, String binNo);
+    int checkNeedGoods(String needDate, String materialCode, String binNo);
 
     List<BaseBomChildren> listGroup(String mesNo, String binNo);
 }

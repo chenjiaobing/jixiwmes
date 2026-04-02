@@ -6,11 +6,11 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库代码')">
-              <!-- <j-search-select-tag :placeholder="$t('请选择仓库代码')" v-model="queryParam.whNo" dict="conf_wh,wh_no,wh_no"/> -->
-              <!-- <a-input v-model="queryParam.whNo" :placeholder="$t('请输入仓库代码')"></a-input> -->
+              <!-- <j-search-select-tag :placeholder="$t('请选择仓库代码')" v-model="queryParam.warehouseCode" dict="conf_wh,warehouse_code,warehouse_code"/> -->
+              <!-- <a-input v-model="queryParam.warehouseCode" :placeholder="$t('请输入仓库代码')"></a-input> -->
               <j-search-select-tag
-                v-model="queryParam.whNo"
-                dict="conf_wh,wh_name,wh_no"
+                v-model="queryParam.warehouseCode"
+                dict="conf_wh,wh_name,warehouse_code"
                 :placeholder="$t('请选择仓库代码')"
               >
               </j-search-select-tag>
@@ -211,7 +211,7 @@ export default {
         {
           title: this.$t('仓库代码'),
           align: 'center',
-          dataIndex: 'whNo_dictText',
+          dataIndex: 'warehouseCode_dictText',
         },
         {
           title: this.$t('仓库名称'),
@@ -410,11 +410,11 @@ export default {
       let fieldList = []
       fieldList.push({
         type: 'sel_search',
-        value: 'whNo',
+        value: 'warehouseCode',
         text: '仓库代码',
         dictTable: 'conf_wh',
-        dictText: 'wh_no',
-        dictCode: 'wh_no',
+        dictText: 'warehouse_code',
+        dictCode: 'warehouse_code',
       })
       fieldList.push({
         type: 'sel_search',

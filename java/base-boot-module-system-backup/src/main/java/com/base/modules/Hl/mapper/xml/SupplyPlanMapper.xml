@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.Hl.mapper.SupplyPlanMapper">
+
+    <resultMap id="BaseResultMap" type="com.base.modules.Hl.entity.SupplyPlan">
+            <id property="pickdate" column="PICKDATE" jdbcType="VARCHAR"/>
+            <id property="batchno" column="BATCHNO" jdbcType="VARCHAR"/>
+            <id property="sortlinecode" column="SORTLINECODE" jdbcType="VARCHAR"/>
+            <id property="planno" column="PLANNO" jdbcType="DECIMAL"/>
+            <result property="channelid" column="CHANNELID" jdbcType="DECIMAL"/>
+            <result property="productcode" column="PRODUCTCODE" jdbcType="VARCHAR"/>
+            <result property="productname" column="PRODUCTNAME" jdbcType="VARCHAR"/>
+            <result property="piecebitcode" column="PIECEBITCODE" jdbcType="VARCHAR"/>
+            <result property="quantity" column="QUANTITY" jdbcType="DECIMAL"/>
+            <result property="scanstatus1" column="SCANSTATUS1" jdbcType="CHAR"/>
+            <result property="scantime1" column="SCANTIME1" jdbcType="TIMESTAMP"/>
+            <result property="supplystatus" column="SUPPLYSTATUS" jdbcType="CHAR"/>
+            <result property="supplytime" column="SUPPLYTIME" jdbcType="TIMESTAMP"/>
+            <result property="createtime" column="CREATETIME" jdbcType="VARCHAR"/>
+            <result property="exitno" column="EXITNO" jdbcType="DECIMAL"/>
+            <result property="hoststatus" column="HOSTSTATUS" jdbcType="VARCHAR"/>
+            <result property="firstround" column="FIRSTROUND" jdbcType="DECIMAL"/>
+            <result property="sortpickno" column="SORTPICKNO" jdbcType="DECIMAL"/>
+            <result property="sortpicknoflag" column="SORTPICKNOFLAG" jdbcType="DECIMAL"/>
+            <result property="realplanno" column="REALPLANNO" jdbcType="DECIMAL"/>
+            <result property="manualautosupply" column="MANUALAUTOSUPPLY" jdbcType="CHAR"/>
+            <result property="scanstatus2" column="SCANSTATUS2" jdbcType="CHAR"/>
+            <result property="scantime2" column="SCANTIME2" jdbcType="TIMESTAMP"/>
+            <result property="scanstatus3" column="SCANSTATUS3" jdbcType="CHAR"/>
+            <result property="scantime3" column="SCANTIME3" jdbcType="TIMESTAMP"/>
+            <result property="mergestatus" column="MERGESTATUS" jdbcType="CHAR"/>
+            <result property="sublineid" column="SUBLINEID" jdbcType="DECIMAL"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        PICKDATE,BATCHNO,SORTLINECODE,
+        PLANNO,CHANNELID,PRODUCTCODE,
+        PRODUCTNAME,PIECEBITCODE,QUANTITY,
+        SCANSTATUS1,SCANTIME1,SUPPLYSTATUS,
+        SUPPLYTIME,CREATETIME,EXITNO,
+        HOSTSTATUS,FIRSTROUND,SORTPICKNO,
+        SORTPICKNOFLAG,REALPLANNO,MANUALAUTOSUPPLY,
+        SCANSTATUS2,SCANTIME2,SCANSTATUS3,
+        SCANTIME3,MERGESTATUS,SUBLINEID
+    </sql>
+</mapper>

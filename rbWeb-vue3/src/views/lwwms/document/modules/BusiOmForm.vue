@@ -23,11 +23,11 @@
                 </a-form-model-item>
               </a-col>
               <a-col hidden :span="span">
-                <a-form-model-item :label="$t('工厂编码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="werks">
+                <a-form-model-item :label="$t('工厂编码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="factory">
                   <j-dict-select-tag
                     type="list"
-                    v-model="model.werks"
-                    dictCode="werks_type"
+                    v-model="model.factory"
+                    dictCode="factory_type"
                     :placeholder="$t('请输入')"
                   />
                 </a-form-model-item>
@@ -57,7 +57,7 @@
                 <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="lgort">
                    <j-search-select-tag
                     v-model="model.lgort"
-                    dict="conf_wh,wh_name,wh_no"
+                    dict="conf_wh,wh_name,warehouse_code"
                     :placeholder="$t('请输入')"
                   />
                 </a-form-model-item>
@@ -113,8 +113,8 @@ export default {
   data() {
     return {
       param:{
-        whNo:'',
-        suplyCode:'',
+        warehouseCode:'',
+        supplierCode:'',
         freezeStatus:''
       },
       linkNo:'',//附件ID
@@ -129,7 +129,7 @@ export default {
       span: '8',
       model: {
         type: 'DJD',
-        werks: '1010',
+        factory: '1010',
       },
       param1: {
         supply_no1: this.$store.getters.authSql.supplyAuthSql,
@@ -141,13 +141,13 @@ export default {
         supply_no1: " and bel_unit_no = '-1' ",
       },
       param4: {
-        goods_no1: " and goods_no = '-1' ",
+        material_code1: " and material_code = '-1' ",
       },
       validatorRules: {
         bedat: [{ required: true, message: '请选择冻结审批时间!' }],
         lgort: [{ required: true, message: '请选择仓库!' }],
         type: [{ required: true, message: '请选择冻结类型!' }],
-        // werks: [{ required: true, message: '请选择工厂!' }],
+        // factory: [{ required: true, message: '请选择工厂!' }],
         aenam: [{ required: true, message: '请选择质权人!' }],
         query10: [{ required: true, message: '请选择出质人!' }],
       },
@@ -164,19 +164,19 @@ export default {
         columns: [
           {
             title: this.$t('物料编码'),
-            key: 'goodsNo',
+            key: 'materialCode',
             type: FormTypes.popup,
             popupCode: 'v_busi_stock',
-            destFields: 'goodsNo,goodsName,unit,suplyCode,suplyName,linkNo,uniqueNo,batchNo,imGoodsType,stockNum',
+            destFields: 'materialCode,materialName,unit,supplierCode,supplierName,linkNo,uniqueNo,batchNo,imGoodsType,stockNum',
             orgFields:
-              'goods_no,goods_name,unit,suply_code,suply_name,im_no,unique_no,produce_batch_no,use_type,stock_num',
+              'material_code,material_name,unit,suply_code,suply_name,im_no,unique_no,produce_batch_no,use_type,stock_num',
             width: '200px',
             placeholder: this.$t('请输入'),
             defaultValue: '',
           },
           {
             title: this.$t('物料名称'),
-            key: 'goodsName',
+            key: 'materialName',
             type: FormTypes.input,
             width: '200px',
             disabled: true,
@@ -204,7 +204,7 @@ export default {
           },
           {
             title: this.$t('供应商代码'),
-            key: 'suplyCode',
+            key: 'supplierCode',
             type: FormTypes.input,
             disabled: true,
             width: '200px',
@@ -213,7 +213,7 @@ export default {
           },
           {
             title: this.$t('供应商名称'),
-            key: 'suplyName',
+            key: 'supplierName',
             type: FormTypes.input,
             disabled: true,
             width: '200px',
@@ -295,18 +295,18 @@ export default {
         columns1: [
           {
             title: this.$t('物料编码'),
-            key: 'goodsNo',
+            key: 'materialCode',
             type: FormTypes.popup,
             popupCode: 'v_busi_stock_group_goods',
-            destFields: 'goodsNo,goodsName,unit,suplyCode,suplyName,imGoodsType,qrcode',
-            orgFields: 'goods_no,goods_name,unit,suply_code,suply_name,use_type,stack_no',
+            destFields: 'materialCode,materialName,unit,supplierCode,supplierName,imGoodsType,qrcode',
+            orgFields: 'material_code,material_name,unit,suply_code,suply_name,use_type,stack_no',
             width: '200px',
             placeholder: this.$t('请输入'),
             defaultValue: '',
           },
           {
             title: this.$t('物料名称'),
-            key: 'goodsName',
+            key: 'materialName',
             type: FormTypes.input,
             width: '200px',
             disabled: true,
@@ -343,7 +343,7 @@ export default {
           },
           {
             title: this.$t('供应商代码'),
-            key: 'suplyCode',
+            key: 'supplierCode',
             type: FormTypes.input,
             disabled: true,
             width: '200px',
@@ -352,7 +352,7 @@ export default {
           },
           {
             title: this.$t('供应商名称'),
-            key: 'suplyName',
+            key: 'supplierName',
             type: FormTypes.input,
             disabled: true,
             width: '200px',
@@ -456,10 +456,10 @@ export default {
       this.outmType(newVal)
     },
     'model.query10'(newVal, oldVal) {
-      this.setSuplyCode(newVal);
+      this.setSupplierCode(newVal);
     },
     'model.lgort'(newVal, oldVal) {
-      this.setWhNo(newVal);
+      this.setWarehouseCode(newVal);
     },
     'model.type'(newVal, oldVal) {
       this.setType(newVal);
@@ -484,17 +484,17 @@ export default {
         that.param.freeze_status1 = " and vbs.FREEZE_STATUS = 0 ";
       }
     },
-    setSuplyCode(cs) {  //新增冻结解冻，根据选择仓库和出质人联动详情
+    setSupplierCode(cs) {  //新增冻结解冻，根据选择仓库和出质人联动详情
       let that = this;
-      that.param.supply_no1 = " and vbs.SUPLY_CODE = '" + cs + "'";
+      that.param.supply_no1 = " and vbs.supplier_code = '" + cs + "'";
     },
-    setWhNo(cs) {  //新增冻结解冻，根据选择仓库和出质人联动详情
+    setWarehouseCode(cs) {  //新增冻结解冻，根据选择仓库和出质人联动详情
       let that = this;
-      that.param.wh_no1 = " and vbs.wh_no = '" + cs + "'";
+      that.param.warehouse_code1 = " and vbs.warehouse_code = '" + cs + "'";
     },
     addBefore() {
       this.model = {
-        werks: '1010',
+        factory: '1010',
       }
       this.busiOmInfoTable.dataSource = []
     },
@@ -508,10 +508,10 @@ export default {
       // 加载子表数据
       if (this.model.id) {
         this.param2 = {
-          supply_no1: " and vbs.suply_code = '" + this.model.suplyCode + "' ",
+          supply_no1: " and vbs.suply_code = '" + this.model.supplierCode + "' ",
         }
         this.param3 = {
-          supply_no1: " and bel_unit_no = '" + this.model.suplyCode + "' ",
+          supply_no1: " and bel_unit_no = '" + this.model.supplierCode + "' ",
         }
         let params = { id: this.model.omNo }
         this.requestSubTableData(this.url.busiOmInfo.list, params, this.busiOmInfoTable)
@@ -520,7 +520,7 @@ export default {
     outmType() {
       if (this.model.outmType == '供应商') {
         this.param3 = {
-          supply_no1: " and bel_unit_no = '" + this.model.suplyCode + "' ",
+          supply_no1: " and bel_unit_no = '" + this.model.supplierCode + "' ",
         }
       } else {
         this.param3 = {
@@ -620,29 +620,29 @@ export default {
 
     valueChange(pop) {
       let row = pop.row
-      if (row.goodsNo) {
-        this.goodsNoChange1(row.goodsNo)
+      if (row.materialCode) {
+        this.materialCodeChange1(row.materialCode)
       }
     },
     popupCallback(value, row) {
-      if (row.suplyCode) {
-        this.goodsNoChange(row.suplyCode)
+      if (row.supplierCode) {
+        this.materialCodeChange(row.supplierCode)
       }
       this.model = Object.assign(this.model, row)
     },
 
-    goodsNoChange1(goodsNo) {
+    materialCodeChange1(materialCode) {
       this.param4 = {
-        goods_no1: " and goods_no = '" + goodsNo + "' ",
+        material_code1: " and material_code = '" + materialCode + "' ",
       }
     },
-    goodsNoChange(suplyCode) {
+    materialCodeChange(supplierCode) {
       this.param2 = {
-        supply_no1: " and vbs.suply_code = '" + suplyCode + "' ",
+        supply_no1: " and vbs.suply_code = '" + supplierCode + "' ",
       }
       if (this.model.outmType == '供应商') {
         this.param3 = {
-          supply_no1: " and bel_unit_no = '" + suplyCode + "' ",
+          supply_no1: " and bel_unit_no = '" + supplierCode + "' ",
         }
       } else {
         this.param3 = {

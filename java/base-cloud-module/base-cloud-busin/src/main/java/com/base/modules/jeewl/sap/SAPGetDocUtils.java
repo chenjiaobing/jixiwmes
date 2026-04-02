@@ -16,29 +16,29 @@ public class SAPGetDocUtils {
 
 
     //获取物料基本信息 返回一个表
-    public static List<wmientity>    getMaterial(String werks) {
-       return   SAPGetDoc.getMaterial(werks);
+    public static List<wmientity>    getMaterial(String factory) {
+       return   SAPGetDoc.getMaterial(factory);
     }
     //获取SAP实时库存 返回一个表
-    public static List<wmientity>    getSAPStock(String werks,String lgort) {
-        return   SAPGetDoc.getSAPStock(werks,lgort);
+    public static List<wmientity>    getSAPStock(String factory,String lgort) {
+        return   SAPGetDoc.getSAPStock(factory,lgort);
     }
     //获取SAP物料凭证 返回一个表  datenow 示例 20210102   bwart 101 261
     public static List<wmientity>    getMatDoc(String DATENOW,String bwart) {
         return   SAPGetDoc.getMatdoc(DATENOW,bwart);
     }
     //获取SAP生产订单 返回3个表
-    public static  HashMap<String,List<wmientity>>     getProductionOrder(String werks) {
-        return   SAPGetDoc.getProductionOrder(werks);
+    public static  HashMap<String,List<wmientity>>     getProductionOrder(String factory) {
+        return   SAPGetDoc.getProductionOrder(factory);
     }
 //    员工信息
-    public static List<wmientity>    getUserInfo(String werks) {
-    return   SAPGetDoc.getUserInfo(werks);
+    public static List<wmientity>    getUserInfo(String factory) {
+    return   SAPGetDoc.getUserInfo(factory);
 }
 
 //    工艺主数据
-public static Map<String,List<wmientity>>     getSAPSOP(String werks) {
-    return   SAPGetDoc.getSAPSOP(werks);
+public static Map<String,List<wmientity>>     getSAPSOP(String factory) {
+    return   SAPGetDoc.getSAPSOP(factory);
 }
 
     //获取供应商

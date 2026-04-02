@@ -15,8 +15,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
-            <a-form-model-item label="工厂" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="werks">
-              <a-input v-model="model.werks" placeholder="请输入工厂"  ></a-input>
+            <a-form-model-item label="工厂" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="factory">
+              <a-input v-model="model.factory" placeholder="请输入工厂"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">

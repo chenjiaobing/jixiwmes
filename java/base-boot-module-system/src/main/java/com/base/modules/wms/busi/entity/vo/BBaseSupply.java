@@ -21,6 +21,6 @@ public class BBaseSupply {
     /**
      * 货主名称
      */
-    private String supplyName;
+    private String supplierName;
 
 }

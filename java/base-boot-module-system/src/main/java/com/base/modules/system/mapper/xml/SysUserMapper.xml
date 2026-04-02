@@ -178,7 +178,7 @@
 		buc.conf_item,
 		buc.conf_item,
 		buc.priority,
-		buc.wh_no,
+		buc.warehouse_code,
 		buc.bin_group,
 		buc.supply_no suply_code,
 		bu.tenant_id

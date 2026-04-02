@@ -6,10 +6,10 @@
 		<view class="list">
 			<view class="item" v-for="(v,i) in dataList" :key='i'>
 				<view class="">
-					件号：<text style="font-weight: 600;color: #000;">{{v.goodsNo}}</text>
+					件号：<text style="font-weight: 600;color: #000;">{{v.materialCode}}</text>
 				</view>
 				<view class="">
-					名称：<text style="color: #717171;">{{v.goodsName}}</text>
+					名称：<text style="color: #717171;">{{v.materialName}}</text>
 				</view>
 				<view class="">
 					盛具：<text style="font-weight: 600;color: #FA8A62;">{{v.containerType}}</text>
@@ -74,7 +74,7 @@
 				base64: '',
 				dataId:'',
 				dataType:'',
-				dataList:[{taskNo:'FB-1212222222222222222',goodsNo:'1231231',goodsName:'巴斯而',containerType:'盛具1'}],
+				dataList:[{taskNo:'FB-1212222222222222222',materialCode:'1231231',materialName:'巴斯而',containerType:'盛具1'}],
 				returnPage:'index'
             }
         },
@@ -309,15 +309,15 @@
 					
 				//     "SETMAG 0 2\r\n" +
 				// 	"SETBOLD 2\r\n" +
-				//     "TEXT 8 0 10 30 件号：" + item.goodsNo + "\r\n" +
+				//     "TEXT 8 0 10 30 件号：" + item.materialCode + "\r\n" +
 				//     "TEXT 8 0 10 90 需求数量：" + item.needNum + "\r\n" +
-				//     "TEXT 8 0 10 150 名称：" + item.goodsName + "\r\n" +
+				//     "TEXT 8 0 10 150 名称：" + item.materialName + "\r\n" +
 				// 	"SETBOLD 2\r\n" +
 				// 	"SETMAG 0 2\r\n" +
 				
 				//     "SETMAG 0 1\r\n" +
 				// 	"SETBOLD 2\r\n" +
-				//     "TEXT 8 0 10 205 供应商：" + item.supplyCode + "\r\n" +
+				//     "TEXT 8 0 10 205 供应商：" + item.supplierCode + "\r\n" +
 				//     "TEXT 8 0 260 205 盛具：" + item.containerType + "\r\n" +
 				//     "TEXT 8 0 10 240 计划要求：" + item.planNeed + "\r\n" +
 				//     "TEXT 8 0 10 280 拆包地址：" + item.fbAddr + "\r\n" +

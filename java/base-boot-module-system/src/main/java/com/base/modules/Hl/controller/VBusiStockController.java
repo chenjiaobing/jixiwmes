@@ -121,12 +121,12 @@ public class VBusiStockController {
     public Result<?> sumGoodsHisStockNum(BusiTaskImHis busiStockWv, HttpServletRequest request) {
         Map map = new HashMap();
         QueryWrapper<BusiTaskImHis> qwStockWv = QueryGenerator.initQueryWrapper(busiStockWv, request.getParameterMap());
-        qwStockWv.lambda().ne(BusiTaskImHis::getGoodsNo,"KTP001");
+        qwStockWv.lambda().ne(BusiTaskImHis::getMaterialCode,"KTP001");
         List<BusiTaskImHis> pageList = busiTaskImHisService.list(qwStockWv);
         for (BusiTaskImHis record : pageList) {
             try {
-                BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, record.getGoodsNo()).one();
-                if (goods.getGoodsNo().equals("KTP001")) {
+                BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, record.getMaterialCode()).one();
+                if (goods.getMaterialCode().equals("KTP001")) {
                     continue;
                 }
                 //条数(STOCK_NUM)*条支比例(T_SIZE)/件支比例(J_SIZE)=件数
@@ -246,7 +246,7 @@ public class VBusiStockController {
         LambdaQueryWrapper<VHlBinGoodsStock> lamBin = new LambdaQueryWrapper<>();
         lamBin.eq(VHlBinGoodsStock::getAxisX, "4");
         lamBin.eq(VHlBinGoodsStock::getAxisZ0, "1");
-        lamBin.isNotNull(VHlBinGoodsStock::getGoodsNo);
+        lamBin.isNotNull(VHlBinGoodsStock::getMaterialCode);
         List<VHlBinGoodsStock> lambinList = binGoodsStockService.list(lamBin);
         List<VHlBinGoodsStock> filteredList3 = lambinList.stream()
                 .filter(im -> im.getBinNo().endsWith("1"))
@@ -259,7 +259,7 @@ public class VBusiStockController {
         List<String> collect5 = filteredList3.stream().map(VHlBinGoodsStock::getBinNo).collect(Collectors.toList());
         collect.addAll(collect5);
 
-        List<VHlBinGoodsStock> vHlBinGoodsStockList = binGoodsStockService.lambdaQuery().isNotNull(VHlBinGoodsStock::getGoodsNo).list();
+        List<VHlBinGoodsStock> vHlBinGoodsStockList = binGoodsStockService.lambdaQuery().isNotNull(VHlBinGoodsStock::getMaterialCode).list();
         List<String> collect6 = vHlBinGoodsStockList.stream().map(VHlBinGoodsStock::getBinNo).collect(Collectors.toList());
         collect.addAll(collect6);
 
@@ -277,8 +277,8 @@ public class VBusiStockController {
         List<VHlBinGoodsStock> stockList1 = binGoodsStockService.list(stockLambdaQueryWrapper1);
 
         LambdaQueryWrapper<VHlBinGoodsStock> goodsStockLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        goodsStockLambdaQueryWrapper.isNotNull(VHlBinGoodsStock::getGoodsNo);
-        goodsStockLambdaQueryWrapper.ne(VHlBinGoodsStock::getGoodsNo,"KTP001");
+        goodsStockLambdaQueryWrapper.isNotNull(VHlBinGoodsStock::getMaterialCode);
+        goodsStockLambdaQueryWrapper.ne(VHlBinGoodsStock::getMaterialCode,"KTP001");
         List<VHlBinGoodsStock> stockList2 = binGoodsStockService.list(goodsStockLambdaQueryWrapper);
 
         //立库总条数
@@ -324,10 +324,10 @@ public class VBusiStockController {
             qwStockWv.lambda().in(VHlBinGoodsStock::getAxisX,strings);
         }
         if (StringUtil.isNotEmpty(busiStockWv.getIsNullBin()) && busiStockWv.getIsNullBin().contains("1")){
-            qwStockWv.lambda().isNull(VHlBinGoodsStock::getGoodsNo);
+            qwStockWv.lambda().isNull(VHlBinGoodsStock::getMaterialCode);
         }
         if (StringUtil.isNotEmpty(busiStockWv.getIsNotKtp()) && busiStockWv.getIsNotKtp().contains("1")){
-            qwStockWv.lambda().eq(VHlBinGoodsStock::getGoodsNo,"KTP001");
+            qwStockWv.lambda().eq(VHlBinGoodsStock::getMaterialCode,"KTP001");
         }
         Page<VHlBinGoodsStock> pageList = binGoodsStockService.page(page, qwStockWv);
         if (CollectionUtil.isEmpty(pageList.getRecords())){
@@ -412,12 +412,12 @@ public class VBusiStockController {
         Page<VHlKqkc> page = new Page<VHlKqkc>(pageNo, pageSize);
         QueryWrapper<VHlKqkc> qwStockWv = QueryGenerator.initQueryWrapper(busiStockWv, req.getParameterMap());
         if (StringUtil.isNotEmpty(busiStockWv.getIsNotGoodsKtp()) && busiStockWv.getIsNotGoodsKtp() == 0) {
-            qwStockWv.lambda().ne(VHlKqkc::getGoodsNo, "KTP001");
+            qwStockWv.lambda().ne(VHlKqkc::getMaterialCode, "KTP001");
         }
         Page<VHlKqkc> pageList = vHlKqkcService.page(page, qwStockWv);
         for (VHlKqkc record : pageList.getRecords()) {
-            BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, record.getGoodsNo()).one();
-            if (goods.getGoodsNo().equals("KTP001")) {
+            BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, record.getMaterialCode()).one();
+            if (goods.getMaterialCode().equals("KTP001")) {
                 continue;
             }
             //条数(STOCK_NUM)*条支比例(T_SIZE)/件支比例(J_SIZE)=件数
@@ -472,7 +472,7 @@ public class VBusiStockController {
             qwStockWv.lambda().in(VHlKwkc::getAxisX,strings);
         }
         if (StringUtil.isNotEmpty(busiStockWv.getIsNotGoodsKtp()) && busiStockWv.getIsNotGoodsKtp() == 0) {
-            qwStockWv.lambda().ne(VHlKwkc::getGoodsNo, "KTP001");
+            qwStockWv.lambda().ne(VHlKwkc::getMaterialCode, "KTP001");
         }
         Page<VHlKwkc> pageList = vHlKwkcService.page(page, qwStockWv);
         return Result.OK(pageList);
@@ -489,10 +489,10 @@ public class VBusiStockController {
             qwStockWv.lambda().in(VHlBinGoodsStock::getAxisX,strings);
         }
         if (StringUtil.isNotEmpty(busiStockWv.getIsNullBin()) && busiStockWv.getIsNullBin().equals("1")){
-            qwStockWv.lambda().isNotNull(VHlBinGoodsStock::getGoodsNo);
+            qwStockWv.lambda().isNotNull(VHlBinGoodsStock::getMaterialCode);
         }
         if (StringUtil.isNotEmpty(busiStockWv.getIsNotKtp()) && busiStockWv.getIsNotKtp().equals("1")){
-            qwStockWv.lambda().ne(VHlBinGoodsStock::getGoodsNo,"KTP001");
+            qwStockWv.lambda().ne(VHlBinGoodsStock::getMaterialCode,"KTP001");
         }
         //Step.2 获取导出数据
         List<VHlBinGoodsStock> queryList = binGoodsStockService.list(qwStockWv);
@@ -514,7 +514,7 @@ public class VBusiStockController {
         busiStockWv.setAxisX(null);
         QueryWrapper<VHlKwkc> qwStockWv = QueryGenerator.initQueryWrapper(busiStockWv, request.getParameterMap());
         if (StringUtil.isNotEmpty(busiStockWv.getIsNotGoodsKtp()) && busiStockWv.getIsNotGoodsKtp() == 0) {
-            qwStockWv.lambda().ne(VHlKwkc::getGoodsNo, "KTP001");
+            qwStockWv.lambda().ne(VHlKwkc::getMaterialCode, "KTP001");
         }
         if (StringUtil.isNotEmpty(storTypeNo)){
             String[] strings = storTypeNo.replaceAll("\\*", "").split(",");
@@ -543,13 +543,13 @@ public class VBusiStockController {
         // Step.1 组装查询条件查询数据
         QueryWrapper<VHlKqkc> qwStockWv = QueryGenerator.initQueryWrapper(busiStockWv, request.getParameterMap());
         if (StringUtil.isNotEmpty(busiStockWv.getIsNotGoodsKtp()) && busiStockWv.getIsNotGoodsKtp() == 0) {
-            qwStockWv.lambda().ne(VHlKqkc::getGoodsNo, "KTP001");
+            qwStockWv.lambda().ne(VHlKqkc::getMaterialCode, "KTP001");
         }
         //Step.2 获取导出数据
         List<VHlKqkc> queryList = vHlKqkcService.list(qwStockWv);
         for (VHlKqkc record : queryList) {
-            BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, record.getGoodsNo()).one();
-            if (goods.getGoodsNo().equals("KTP001")) {
+            BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, record.getMaterialCode()).one();
+            if (goods.getMaterialCode().equals("KTP001")) {
                 continue;
             }
             //条数(STOCK_NUM)*条支比例(T_SIZE)/件支比例(J_SIZE)=件数

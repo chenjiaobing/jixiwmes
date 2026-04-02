@@ -63,7 +63,7 @@ public class BusiPoImport implements Serializable {
     /**仓库编码*/
     @Excel(name = "仓库编码", width = 15)
     @ApiModelProperty(value = "仓库编码")
-    private String whNo;
+    private String warehouseCode;
     /**工厂*/
     @Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
@@ -87,15 +87,15 @@ public class BusiPoImport implements Serializable {
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String supplyName;
+    private String supplierName;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
     /**需求日期*/
     @Excel(name = "需求日期", width = 15, format = "yyyyMMdd")
     @JsonFormat(timezone = "GMT+8",pattern = "yyyyMMdd")

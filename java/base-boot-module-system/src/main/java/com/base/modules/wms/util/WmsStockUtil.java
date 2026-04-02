@@ -48,25 +48,25 @@ public class WmsStockUtil {
     private IBaseBinService binService;
 
 
-    public List<BusiStockWv> getStock(String whNo,String binNo) {
+    public List<BusiStockWv> getStock(String warehouseCode,String binNo) {
         LambdaQueryWrapper<BusiStockWv> qwStore = new LambdaQueryWrapper<>();
-        qwStore.eq(BusiStockWv::getWhNo,whNo);
+        qwStore.eq(BusiStockWv::getWarehouseCode,warehouseCode);
         qwStore.eq(BusiStockWv::getStorageCode,binNo);
         qwStore.ge(BusiStockWv::getStockNum,0);
         return busiStockWvService.list(qwStore);
     }
 
     public static String getUniqueNo(BusiStock obj){
-        return getUniqueNo(obj.getWhNo(),obj.getStorTypeNo(),obj.getStorageCode(),obj.getStackNo(),obj.getGoodsNo(),obj.getSuplyCode(),obj.getProduceBatchNo(),obj.getStorageType(),obj.getUseType(),obj.getBinv(),obj.getImBatchNo(),obj.getImDate());
+        return getUniqueNo(obj.getWarehouseCode(),obj.getStorTypeNo(),obj.getStorageCode(),obj.getStackNo(),obj.getMaterialCode(),obj.getSupplierCode(),obj.getProduceBatchNo(),obj.getStorageType(),obj.getUseType(),obj.getBinv(),obj.getImBatchNo(),obj.getImDate());
     }
     public static String getUniqueNo(BusiStockWv obj){
-        return getUniqueNo(obj.getWhNo(),obj.getStorTypeNo(),obj.getStorageCode(),obj.getStackNo(),obj.getGoodsNo(),obj.getSuplyCode(),obj.getProduceBatchNo(),obj.getStorageType(),obj.getUseType(),obj.getBinv(),obj.getImBatchNo(),obj.getImDate());
+        return getUniqueNo(obj.getWarehouseCode(),obj.getStorTypeNo(),obj.getStorageCode(),obj.getStackNo(),obj.getMaterialCode(),obj.getSupplierCode(),obj.getProduceBatchNo(),obj.getStorageType(),obj.getUseType(),obj.getBinv(),obj.getImBatchNo(),obj.getImDate());
     }
 
-    public static String getUniqueNo(String whNo,String storeTypeNo,String binNo,String stackNo,String goodsNo,String suplyCode,String proBatchNo,String storageType,String useType,String binv,String imBatchNo,String imDate) {
+    public static String getUniqueNo(String warehouseCode,String storeTypeNo,String binNo,String stackNo,String materialCode,String supplierCode,String proBatchNo,String storageType,String useType,String binv,String imBatchNo,String imDate) {
         StringBuilder sb = new StringBuilder();
-        if (StringUtils.isNotBlank(whNo)){
-            sb.append(whNo);
+        if (StringUtils.isNotBlank(warehouseCode)){
+            sb.append(warehouseCode);
         }
         if(StringUtils.isNotBlank(storeTypeNo)){
             sb.append(storeTypeNo);
@@ -77,11 +77,11 @@ public class WmsStockUtil {
         if(StringUtils.isNotBlank(stackNo)){
             sb.append(stackNo);
         }
-        if(StringUtils.isNotBlank(goodsNo)){
-            sb.append(goodsNo);
+        if(StringUtils.isNotBlank(materialCode)){
+            sb.append(materialCode);
         }
-        if(StringUtils.isNotBlank(suplyCode)){
-            sb.append(suplyCode);
+        if(StringUtils.isNotBlank(supplierCode)){
+            sb.append(supplierCode);
         }
         if(StringUtils.isNotBlank(proBatchNo)){
             sb.append(proBatchNo);
@@ -105,10 +105,10 @@ public class WmsStockUtil {
     }
 
 
-    public void updateJyStock2LP(String linkNo,String goodsNo) {
+    public void updateJyStock2LP(String linkNo,String materialCode) {
         LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
         qwTaskIm.eq(BusiTaskIm::getLinkNo,linkNo);
-        qwTaskIm.eq(BusiTaskIm::getGoodsNo,goodsNo);
+        qwTaskIm.eq(BusiTaskIm::getMaterialCode,materialCode);
         qwTaskIm.in(BusiTaskIm::getTaskType, CommonConstant.TASK_TYPE_PEISONG,CommonConstant.TASK_TYPE_FALIAO,CommonConstant.TASK_TYPE_SHANGJIA,CommonConstant.TASK_TYPE_JIPEI);
         qwTaskIm.ne(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_YWC);
         List<BusiTaskIm> list = busiTaskImService.list(qwTaskIm);
@@ -146,10 +146,10 @@ public class WmsStockUtil {
     /**
      * 是否允许重复使用托盘
      * @param stackNo
-     * @param whNo
+     * @param warehouseCode
      * @return
      */
-    public boolean isExist(String stackNo,String whNo) {
+    public boolean isExist(String stackNo,String warehouseCode) {
         BaseContainerType containerType = baseContainerTypeService.getByStackNo(stackNo);
         if (containerType == null) {
             return false;
@@ -166,7 +166,7 @@ public class WmsStockUtil {
             return false;
         }
 
-        if (StringUtils.isNotBlank(whNo)) {
+        if (StringUtils.isNotBlank(warehouseCode)) {
             BigDecimal stackNum = stockService.getSumStockNumByStackNo(null, null, stackNo);
             return stackNum != null && stackNum.compareTo(BigDecimal.ZERO) != 0;
         }else{
@@ -184,9 +184,9 @@ public class WmsStockUtil {
 
     }
 
-    public List<BusiStockWv> getStockByStack(String whNo,String stackNo) {
+    public List<BusiStockWv> getStockByStack(String warehouseCode,String stackNo) {
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-        qwStockWv.eq(BusiStockWv::getWhNo,whNo);
+        qwStockWv.eq(BusiStockWv::getWarehouseCode,warehouseCode);
         qwStockWv.eq(BusiStockWv::getStackNo,stackNo);
         qwStockWv.gt(BusiStockWv::getStockNum,0);
         return stockWvService.list(qwStockWv);
@@ -197,7 +197,7 @@ public class WmsStockUtil {
         BeanUtils.copyProperties(stockWv1,stock);
         stock.setStorTypeNo(tarType);
         try {
-            ConfStorType storType = wmsRedisUtil.queryStorType(tarType, stockWv1.getWhNo());
+            ConfStorType storType = wmsRedisUtil.queryStorType(tarType, stockWv1.getWarehouseCode());
             stock.setStorTypeName(storType.getStorTypeName());
         } catch (Exception e) {
         }

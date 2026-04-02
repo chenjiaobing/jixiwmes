@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.base.mapper.BaseSupBinItemMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE
+		FROM  base_sup_bin_item
+		WHERE
+			 supply_no = #{mainId} 	</delete>
+
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.wms.base.entity.BaseSupBinItem">
+		SELECT *
+		FROM  base_sup_bin_item
+		WHERE
+			 supply_no = #{mainId} 	</select>
+
+    <select id="selectBinBySuplyCode" resultType="com.base.modules.wms.base.entity.BaseSupBinItem">
+		SELECT
+		bsbi.*
+		FROM
+		base_bin bb
+		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.warehouseCode = bb.warehouseCode
+		LEFT JOIN (
+		SELECT
+		bru.status,
+		bru.RESOURSE_NO,
+		COUNT ( 1 ) occupy
+		FROM
+		busi_resourse_use bru
+		WHERE
+		bru.status = 'occupy'
+		GROUP BY
+		bru.status,
+		bru.RESOURSE_NO
+		) bru ON bru.RESOURSE_NO = bb.BIN_NO
+		LEFT JOIN (
+		SELECT
+		bs.STORAGE_CODE bin_no,
+		COUNT (DISTINCT BS.STACK_NO ) occupy
+		FROM
+		getmergestock bs
+		LEFT JOIN busi_resourse_use bru ON bs.STORAGE_CODE = bru.RESOURSE_NO
+		AND bru.status = 'occupy'
+		WHERE
+		bS.warehouseCode = #{whNo}
+		<if test="storeType != null and storeType != ''">
+			AND bS.STOR_TYPE_NO = #{storeType}
+		</if>
+		AND bs.STOCK_NUM > 0
+		AND bru.ID IS NULL
+		GROUP BY
+		bS.STORAGE_CODE
+		) b ON bb.BIN_NO = b.bin_no
+		WHERE
+		bsbi.warehouseCode = #{whNo}
+		<if test="supplierCode != null and supplierCode != ''">
+			and bsbi.supply_no = #{supplierCode}
+		</if>
+		<if test="storeType != null and storeType != ''">
+			and bsbi.store_type_no = #{storeType}
+		</if>
+		AND CAST ( bb.MAX_TRAY AS DECIMAL ( 10, 0 ) ) - ISNULL( b.occupy, 0 ) - ISNULL( bru.occupy, 0 ) > 0
+	</select>
+
+	<select id="selectBinBySuplyCode2" resultType="com.base.modules.wms.base.entity.BaseSupBinItem">
+		SELECT
+		bsbi.*
+		FROM
+		base_bin bb
+		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.warehouseCode = bb.warehouseCode
+		LEFT JOIN (
+		SELECT
+		bru.status,
+		bru.RESOURSE_NO,
+		COUNT ( 1 ) occupy
+		FROM
+		busi_resourse_use bru
+		WHERE
+		bru.status = 'occupy'
+		GROUP BY
+		bru.status,
+		bru.RESOURSE_NO
+		) bru ON bru.RESOURSE_NO = bb.BIN_NO
+		LEFT JOIN (
+		SELECT
+		bs.STORAGE_CODE bin_no,
+		COUNT (DISTINCT bs.STACK_NO ) occupy
+		FROM
+		getmergestock bs
+		LEFT JOIN busi_resourse_use bru ON bs.STORAGE_CODE = bru.RESOURSE_NO
+		AND bru.status = 'occupy'
+		WHERE
+		bs.warehouseCode = #{whNo}
+		<if test="storeType != null and storeType != ''">
+			AND bs.STOR_TYPE_NO = #{storeType}
+		</if>
+		AND bs.STOCK_NUM > 0
+		AND bru.ID IS NULL
+		GROUP BY
+		bs.STORAGE_CODE
+		) b ON bb.BIN_NO = b.bin_no
+		WHERE
+		bsbi.warehouseCode = #{whNo}
+		<if test="supplierCode != null and supplierCode != ''">
+			and bsbi.supply_no = #{supplierCode}
+		</if>
+		<if test="storeType != null and storeType != ''">
+			and bsbi.store_type_no = #{storeType}
+		</if>
+		AND CAST ( bb.MAX_TRAY AS DECIMAL ( 10, 0 ) ) - IFNULL( b.occupy, 0 ) - IFNULL( bru.occupy, 0 ) > 0
+	</select>
+	<select id="selectBinBySuplyCode2Oracle" resultType="com.base.modules.wms.base.entity.BaseSupBinItem">
+		SELECT
+		bsbi.*
+		FROM
+		base_bin bb
+		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.warehouseCode = bb.warehouseCode
+		LEFT JOIN (
+		SELECT
+		bru.status,
+		bru.RESOURSE_NO,
+		COUNT ( 1 ) occupy
+		FROM
+		busi_resourse_use bru
+		WHERE
+		bru.status = 'occupy'
+		GROUP BY
+		bru.status,
+		bru.RESOURSE_NO
+		) bru ON bru.RESOURSE_NO = bb.BIN_NO
+		LEFT JOIN (
+		SELECT
+		bs.STORAGE_CODE bin_no,
+		COUNT (DISTINCT bs.STACK_NO ) occupy
+		FROM
+		getmergestock bs
+		LEFT JOIN busi_resourse_use bru ON bs.STORAGE_CODE = bru.RESOURSE_NO
+		AND bru.status = 'occupy'
+		WHERE
+		bs.warehouseCode = #{whNo}
+		<if test="storeType != null and storeType != ''">
+			AND bs.STOR_TYPE_NO = #{storeType}
+		</if>
+		AND bs.STOCK_NUM > 0
+		AND bru.ID IS NULL
+		GROUP BY
+		bs.STORAGE_CODE
+		) b ON bb.BIN_NO = b.bin_no
+		WHERE
+		bsbi.warehouseCode = #{whNo}
+		<if test="supplierCode != null and supplierCode != ''">
+			and bsbi.supply_no = #{supplierCode}
+		</if>
+		<if test="storeType != null and storeType != ''">
+			and bsbi.store_type_no = #{storeType}
+		</if>
+		AND CAST ( bb.MAX_TRAY AS DECIMAL ( 10, 0 ) ) - NVL( b.occupy, 0 ) - NVL( bru.occupy, 0 ) > 0
+	</select>
+</mapper>

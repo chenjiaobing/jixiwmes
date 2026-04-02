@@ -114,7 +114,7 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
     }
 
     @Override
-    public String mspSwitch(String agvCode, String scanMacNo, String epc,String whNo,String beLine) {
+    public String mspSwitch(String agvCode, String scanMacNo, String epc,String warehouseCode,String beLine) {
         Map<String,Map<String,List<String>>> map = new HashMap<>();
         List<BusiTaskFanbao> fanbaos = new ArrayList<>();
         List<String> omNos = new ArrayList<>();
@@ -145,7 +145,7 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
                 spsToAgvUtil.sendCmd(map);
                 return "绑定AGV为空";
             }
-            whNo = agvDev.getAttr1();
+            warehouseCode = agvDev.getAttr1();
             synchronized (this) {
 //                Map<String, String> mapParam = getMspHX(binNo);
                 Map<String,String> mapParam = new HashMap<>();
@@ -185,10 +185,10 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
         }
         omNos = list.stream().map(SpsBindingAgv::getOmNo).collect(Collectors.toList());
 
-        if (StringUtils.isBlank(whNo)){
-            whNo = "100";
+        if (StringUtils.isBlank(warehouseCode)){
+            warehouseCode = "100";
         }
-        ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(whNo);
+        ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(warehouseCode);
 
         // 点亮下一个墨水屏
         // 根据出库单号拿到需要点亮的工位
@@ -264,7 +264,7 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
             }
 
             if (taskFanbaos.size() > 1){
-                ConfStorType confStockTye = wmsRedisUtil.queryStorType(CommonConstant.BASE_STORETYPE_SPSFJQ, whNo);
+                ConfStorType confStockTye = wmsRedisUtil.queryStorType(CommonConstant.BASE_STORETYPE_SPSFJQ, warehouseCode);
                 // 通过出库排序策略对工位排序
                 String[] sortNameArr = {"sourceStorage"};
                 boolean[] isAscArr = {true};
@@ -307,7 +307,7 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
                     device.setProdNo(agvCode);  // 绑定的小车号
                     // 点亮工位
                     // 调用墨水屏点亮接口
-                    Map<String, String> mapParam = getMspDL(fanbao.getGoodsNo(),fanbao.getTarStorage(),big.intValue()+"",fanbao.getTaskNum().intValue()+"",agvCode);
+                    Map<String, String> mapParam = getMspDL(fanbao.getMaterialCode(),fanbao.getTarStorage(),big.intValue()+"",fanbao.getTaskNum().intValue()+"",agvCode);
                     spsToAgvUtil.postMsp(device,mapParam,map);
 
                     device.setStatus("1");  // 设置为点亮
@@ -322,7 +322,7 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
                                 device.setStatus("1");  // 设置为点亮
                                 device.setAttr6("0");  // 未收到回调
                                 device.setProdNo(agvCode);  // 绑定的小车号
-                                Map<String, String> mapParam = getMspDL(fanbao.getGoodsNo(),fanbao.getTarStorage(),big.intValue()+"",fanbao.getTaskNum().intValue()+"",agvCode);
+                                Map<String, String> mapParam = getMspDL(fanbao.getMaterialCode(),fanbao.getTarStorage(),big.intValue()+"",fanbao.getTaskNum().intValue()+"",agvCode);
                                 spsToAgvUtil.postMsp(device,mapParam,map);
                                 spsDeviceService.updateById(device);
                             }
@@ -351,9 +351,9 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
         return message;
     }
 
-    public Map<String,String> getMspDL(String goodsNo,String binNo,String taskNum,String oneNum,String ageCode){
+    public Map<String,String> getMspDL(String materialCode,String binNo,String taskNum,String oneNum,String ageCode){
         Map<String,String> map = new HashMap<>();
-        String lineCont1 = "物料件号：{"+goodsNo+"}";
+        String lineCont1 = "物料件号：{"+materialCode+"}";
         map.put("isOFF","true");
         String lineCont2 = "料车：{"+ageCode+"_"+binNo+"}";
         String lineCont3 = "总数：["+taskNum+".]单车：["+oneNum+".]";
@@ -385,7 +385,7 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
         map.put("isOFF","false");
         map.put("lineCont2",lineCont2);
         if (stock != null) {
-            String lineCont1 = "物料件号：{"+stock.getGoodsNo()+"}";
+            String lineCont1 = "物料件号：{"+stock.getMaterialCode()+"}";
             lineCont2 = "仓位：{"+binNo+"}";
             String lineCont3 = "库存：{"+stock.getStockNum()+"}";
             map.put("lineCont1",lineCont1);
@@ -486,7 +486,7 @@ public class SpsTaskServiceImpl implements ISpsTaskService {
 
         LambdaQueryWrapper<BusiOm> qwOm = new LambdaQueryWrapper<>();
         qwOm.eq(BusiOm::getOmType, CommonConstant.PLAN_TYPE_SPSSX);
-        qwOm.eq(BusiOm::getWhNo, agv.getAttr1());
+        qwOm.eq(BusiOm::getWarehouseCode, agv.getAttr1());
         qwOm.eq(BusiOm::getLinkType, belongLine);
         qwOm.eq(BusiOm::getStatus, CommonConstant.TASK_DAYPLAN_STATUS_WWC);
         qwOm.eq(BusiOm::getAttr5, CommonConstant.SPS_OM_STATUS_DDZ);

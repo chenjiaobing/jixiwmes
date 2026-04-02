@@ -5,8 +5,8 @@
 <a-form-model ref="form" :model="model" :rules="validatorRules" >
         <a-row>
           <a-col :span="24">
-            <a-form-model-item :label="$t('工厂编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="factoryNo">
-              <j-search-select-tag v-model="model.factoryNo" dict="conf_factory,factory_name,factory_no" :placeholder="$t('请选择')"  />
+            <a-form-model-item :label="$t('工厂编号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="factory">
+              <j-search-select-tag v-model="model.factory" dict="conf_factory,factory_name,factory" :placeholder="$t('请选择')"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
@@ -15,8 +15,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
-            <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')"  />
+            <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+              <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择')"  />
             </a-form-model-item>
           </a-col>
         </a-row>
@@ -57,13 +57,13 @@
         },
         confirmLoading: false,
         validatorRules: {
-           factoryNo: [
+           factory: [
               { required: true, message: '请输入工厂编号!'},
            ],
             addrNo: [
               { required: true, message: '请输入地点编号!'},
            ],
-           whNo: [
+           warehouseCode: [
               { required: true, message: '请输入仓库代码!'},
            ],
         },

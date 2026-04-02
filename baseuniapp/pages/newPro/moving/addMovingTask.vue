@@ -4,7 +4,7 @@
 		<view class="searcher">
 			<!-- <search v-model="barCode" :placeholder="$t('输入或扫描货品条码查询')" @confirm="getDetails(1)" :isFocus="focus1" @close="clear('barCode')" ></search> -->
 			<search v-model="storageCode" :placeholder="$t('输入或扫描箱码/储位')" @confirm="getDetails(1)" :isFocus="focus1" @close="clear('storageCode')" ></search>
-			<!-- <search v-model="suplyCode" :placeholder="$t('输入货品名称查询')" @confirm="getDetails(1)" :isFocus="focus2" @close="clear('suplyCode')" ></search> -->
+			<!-- <search v-model="supplierCode" :placeholder="$t('输入货品名称查询')" @confirm="getDetails(1)" :isFocus="focus2" @close="clear('supplierCode')" ></search> -->
 			<!-- <search v-model="storageCode" :placeholder="$t('输入或扫描仓位查询')" @confirm="getDetails(1)" :isFocus="focus3" @close="clear('storageCode')" ></search> -->
 			<search v-model="barCode" :placeholder="$t('输入或扫描物料号/物料名称')" @confirm="getDetails(1)" :isFocus="focus3" @close="clear('barCode')" ></search>
 		</view>
@@ -29,7 +29,7 @@
 			return {
 				allNum: '',
 				barCode: '',
-				suplyCode: '',
+				supplierCode: '',
 				storageCode: '',
 				storageType:'',
 				type: '',
@@ -46,12 +46,12 @@
 				Domlist:[
 					{
 					text:this.$t('客户编码'),
-					key:'suplyCode',
+					key:'supplierCode',
 					type:'text'
 				},
 					{
 					text:this.$t('客户名称'),
-					key:'suplyName',
+					key:'supplierName',
 					type:'text'
 				},
 					{
@@ -61,7 +61,7 @@
 				}
 				,{
 					text:this.$t('商品名称'),
-					key:'goodsName',
+					key:'materialName',
 					type:'text'
 				},{
 					text:this.$t('仓位'),
@@ -92,7 +92,7 @@
 				let data = {
 					params:{
 						barCode:this.barCode,
-						suplyCode:this.suplyCode,
+						supplierCode:this.supplierCode,
 						storageType:this.storageType,
 						storageCode:this.storageCode,
 						pageSize:this.params.pageSize,
@@ -128,7 +128,7 @@
 										prevPage.$vm.queryCondition = {
 											stackNo: item.stackNo,
 											sourceStorage: item.storageCode,
-											goodsNo: item.goodsNo
+											materialCode: item.materialCode
 										}
 										prevPage.$vm.value = item.stackNo
 										prevPage.$vm.mbnum = item.useableNum
@@ -153,8 +153,8 @@
 				this.data = []
 				if(e == 'barCode') {
 					this.barCode = ''
-				} else if(e == 'suplyCode') {
-					this.suplyCode = ''
+				} else if(e == 'supplierCode') {
+					this.supplierCode = ''
 				} else {
 					this.storageCode = ''
 				}

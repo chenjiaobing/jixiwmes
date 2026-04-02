@@ -63,7 +63,7 @@ public class BusiOmPrintInfo {
 
 	private java.lang.String priority;
 
-	private java.lang.String whNo;
+	private java.lang.String warehouseCode;
 
 	private java.lang.String linkNo;
 
@@ -77,9 +77,9 @@ public class BusiOmPrintInfo {
 
 	private java.lang.String outmType;
 
-	private java.lang.String suplyCode;
+	private java.lang.String supplierCode;
 
-	private java.lang.String suplyName;
+	private java.lang.String supplierName;
 
 	private java.lang.String idCard;
 

@@ -36,7 +36,7 @@ public class ReqMMI013Item {
     /**
      * 工厂
      */
-    private String werks;
+    private String factory;
 
     /**
      * 库存地点

@@ -214,7 +214,7 @@ public class OcrUtil {
 //            if (binconfig == null) {
 //                binconfig = new MomOcrConfig();
 //                binconfig.setQtyRep("");
-//                binconfig.setSuplyName(cycleconfig.getSuplyName());
+//                binconfig.setSupplierName(cycleconfig.getSupplierName());
 //                binconfig.setTypeCode(cycleconfig.getTypeCode());
 //            }
 //            //led需要识别bin值
@@ -225,7 +225,7 @@ public class OcrUtil {
 //        MomOcrConfig config = modellist.get(0);
 //        IMomOcrLogService momOcrLogService = SpringContextUtils.getApplicationContext().getBean(IMomOcrLogService.class);
 //        MomOcrLog log = new MomOcrLog();
-//        log.setSuplyName(suplyname);
+//        log.setSupplierName(suplyname);
 //        log.setQrCode(jsonstr);   //这一句调试用，把识别出得数据存入这个字段，传给前端，方便查看,后面稳定记得去掉
 //        log.setBatchNo(batchno+"01");
 //        log.setLotNo(lot);
@@ -292,7 +292,7 @@ public class OcrUtil {
 //        }
 //        //全部查找不到，此次查找失败，记录log
 //        if (mater == null) {
-//            log.error("ocr识别物料号失败:" + config.getSuplyName() + ":" + config.getTypeCode());
+//            log.error("ocr识别物料号失败:" + config.getSupplierName() + ":" + config.getTypeCode());
 //            mater = new MwoMaterielInfo();
 //            mater.setMpn(mpn);
 //        }
@@ -344,7 +344,7 @@ public class OcrUtil {
 //        //全部查找不到，此次查找失败，记录log
 //        if (StringUtil.isEmpty(retbatch) || retbatch.length() != 8) {
 //            ret = null;
-//            log.error("ocr识别批次号失败:" + lotconfig.getSuplyName() + ":" + lotconfig.getTypeCode());
+//            log.error("ocr识别批次号失败:" + lotconfig.getSupplierName() + ":" + lotconfig.getTypeCode());
 //        }
 //        return ret;
 //    }
@@ -372,7 +372,7 @@ public class OcrUtil {
 //        }
 //        //全部查找不到，此次查找失败，记录log
 //        if (getInt(ret) < 0) {
-//            log.error("ocr识别数量失败:" + config.getSuplyName() + ":" + config.getTypeCode());
+//            log.error("ocr识别数量失败:" + config.getSupplierName() + ":" + config.getTypeCode());
 //        }
 //        return ret;
 //    }
@@ -507,7 +507,7 @@ public class OcrUtil {
 //            }
 //        }
 //        //全部查找不到，此次查找失败，记录log
-//        log.error("ocr识别数量失败:"+config.getSuplyName()+":"+config.getTypeCode());
+//        log.error("ocr识别数量失败:"+config.getSupplierName()+":"+config.getTypeCode());
 //        return ret;
 //    }
 //

@@ -79,10 +79,10 @@ public class BaseGoodsStor implements Serializable {
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**物料件号*/
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**仓储类型*/
 	@Excel(name = "存储类型", width = 15, dictTable = "conf_stor_type", dicText = "stor_type_no", dicCode = "stor_type_no")
     @Dict(dictTable = "conf_stor_type", dicText = "stor_type_name", dicCode = "stor_type_no")

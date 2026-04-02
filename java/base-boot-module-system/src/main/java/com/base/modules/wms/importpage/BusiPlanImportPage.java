@@ -113,7 +113,7 @@ public class BusiPlanImportPage implements Serializable {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
 	/**成品名称*/
 	@Excel(name = "成品名称", width = 15)
     @ApiModelProperty(value = "成品名称")
@@ -134,9 +134,9 @@ public class BusiPlanImportPage implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private String suplyCode;
+    private String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
 }

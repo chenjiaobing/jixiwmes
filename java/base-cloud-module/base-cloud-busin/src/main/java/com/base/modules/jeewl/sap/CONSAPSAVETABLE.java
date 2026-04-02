@@ -3,7 +3,7 @@ package com.base.modules.jeewl.sap;
 public  class CONSAPSAVETABLE {
     public static  String getMaterial[] =  {"MATNR",
             "MTART",
-            "WERKS",
+            "factory",
             "GCJLH",
             "LINES",
             "MAKTX",
@@ -34,7 +34,7 @@ public  class CONSAPSAVETABLE {
     };
     public static  String getSAPStock[] =  {
             "MATNR",
-            "WERKS",
+            "factory",
             "LGORT",
             "CHARG",
             "SOBKZ",
@@ -55,7 +55,7 @@ public  class CONSAPSAVETABLE {
     };
     public static  String getSAPSOPH[] =  {
             "MATNR",
-            "WERKS",
+            "factory",
             "LOEKZ",
             "PLNNR",
             "PLNAL",
@@ -69,7 +69,7 @@ public  class CONSAPSAVETABLE {
             "KTSCH",
             "LTXA1",
             "LTXA2",
-            "WERKS",
+            "factory",
             "PLNTY",
             "PLNKN",
             "ZAEHL"
@@ -99,7 +99,7 @@ public  class CONSAPSAVETABLE {
 
     };
     public static  String getSAPSD[] =  {
-            "WERKS",
+            "factory",
             "ERDAT",
             "VDATU",
             "VKORG",
@@ -120,7 +120,7 @@ public  class CONSAPSAVETABLE {
             "BKTXT",
             "BWART",
             "MATNR",
-            "WERKS",
+            "factory",
             "LGORT",
             "CHARG",
             "SOBKZ",
@@ -139,7 +139,7 @@ public  class CONSAPSAVETABLE {
 
     public static  String getProductionOrderh[] =  {"AUFNR",
             "AUART",
-            "WERKS",
+            "factory",
             "TXT30",
             "MATNR",
             "GAMNG",
@@ -180,7 +180,7 @@ public  class CONSAPSAVETABLE {
 
     };
     public static  String getProductionOrderi1[] =  {"AUFNR",
-            "WERKS_RE",
+            "factory_RE",
             "POSNR",
             "MATNR",
             "ERFME",
@@ -286,7 +286,7 @@ public  class CONSAPSAVETABLE {
             "USR00",
             "USR01",
             "USR02",
-            "WERKS"
+            "factory"
 
     };
     public static  String getUserInfo[] =  {"STEXT",
@@ -296,7 +296,7 @@ public  class CONSAPSAVETABLE {
             "ENDDA",
             "AEDTM",
             "PERNR",
-            "WERKS",
+            "factory",
             "BTRTL",
             "PERSG",
             "PERSK",
@@ -346,7 +346,7 @@ public  class CONSAPSAVETABLE {
             "KALNR",
             "KADKY",
             "MATNR",
-            "WERKS",
+            "factory",
             "BWKEY",
             "BWTAR",
             "KOKRS",
@@ -365,7 +365,7 @@ public  class CONSAPSAVETABLE {
             "KALNR",
             "KSTAR",
             "BUKRS",
-            "WERKS",
+            "factory",
             "MATNR",
             "GPREIS",
             "FWAER",

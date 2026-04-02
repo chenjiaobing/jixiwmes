@@ -93,19 +93,19 @@ public class SupplyPlanOmJob implements Job {
                             taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskType, "faliao");
                             taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskStatus, "wwc");
                             taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
-                            taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiOmInfo.getGoodsNo());
+                            taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiOmInfo.getMaterialCode());
                             taskImLambdaQueryWrapper.eq(BusiTaskIm::getLinkLineItemNo, busiOmInfo.getLineItemNo());
                             List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
-                            log.info("定时下架任务查询：" + om.getOmNo() + ":" + busiOmInfo.getGoodsNo() + ":" + "下架任务条数 循环数：" + busiImList.size());
+                            log.info("定时下架任务查询：" + om.getOmNo() + ":" + busiOmInfo.getMaterialCode() + ":" + "下架任务条数 循环数：" + busiImList.size());
                             if (CollectionUtil.isNotEmpty(busiImList)) {
                                 for (BusiTaskIm busiTaskIm : busiImList) {
                                     //执行下架
                                     ApiEntity apiEntity = new ApiEntity();
                                     apiEntity.setQuery01(busiTaskIm.getLinkNo());
-                                    apiEntity.setQuery02(busiTaskIm.getSuplyCode());
-                                    apiEntity.setQuery03(busiTaskIm.getSuplyName());
-                                    apiEntity.setQuery04(busiTaskIm.getGoodsNo());
-                                    apiEntity.setQuery05(busiTaskIm.getGoodsName());
+                                    apiEntity.setQuery02(busiTaskIm.getSupplierCode());
+                                    apiEntity.setQuery03(busiTaskIm.getSupplierName());
+                                    apiEntity.setQuery04(busiTaskIm.getMaterialCode());
+                                    apiEntity.setQuery05(busiTaskIm.getMaterialName());
                                     apiEntity.setQuery06(busiTaskIm.getSourceStorage());
                                     apiEntity.setQuery07(String.valueOf(busiTaskIm.getTaskNum()));
                                     apiEntity.setQuery08(busiTaskIm.getTaskUnit());
@@ -114,7 +114,7 @@ public class SupplyPlanOmJob implements Job {
                                     apiEntity.setListType(TASK_TYPE_XIAJIA);
                                     apiEntity.setQuery11(busiTaskIm.getStackNo());
                                     Result<?> xiajiaResult = entityConverterUtil.xiajia2(apiEntity);
-                                    log.info("定时执行下架任务：" + om.getOmNo() + busiTaskIm.getStackNo() + ":" + busiOmInfo.getGoodsNo() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
+                                    log.info("定时执行下架任务：" + om.getOmNo() + busiTaskIm.getStackNo() + ":" + busiOmInfo.getMaterialCode() + ":" + busiOmInfo.getLineItemNo() + "：下架结果：" + JSON.toJSONString(xiajiaResult));
                                 }
                             }
                         }

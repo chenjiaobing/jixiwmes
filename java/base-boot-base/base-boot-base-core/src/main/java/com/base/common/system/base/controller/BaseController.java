@@ -234,4 +234,9 @@ public class BaseController<T, S extends IService<T>> {
             return null;
         }
     }
+
+    protected void startPage() {
+        Page<T> page = new Page<>(1, 10);
+        IPage<T> iPage = service.page(page);
+    }
 }

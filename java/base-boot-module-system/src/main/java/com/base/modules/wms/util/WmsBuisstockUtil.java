@@ -47,7 +47,7 @@ public class WmsBuisstockUtil {
 //         stock.setUniqueNo(WmsStockUtil.getUniqueNo(stock));
         try {
             LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-            qw.eq(BaseGoods::getGoodsNo, stock.getGoodsNo());
+            qw.eq(BaseGoods::getMaterialCode, stock.getMaterialCode());
             BaseGoods baseGoods = baseGoodsMapper.selectOne(qw);
             stock.setBarCode(baseGoods.getBarCode());
         } catch (Exception e) {

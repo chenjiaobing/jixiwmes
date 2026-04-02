@@ -21,7 +21,7 @@ public interface BusiResourcePlanMapper extends BaseMapper<BusiResourcePlan> {
     List<BusiResourcePlan> getFanbaoResPlan1(@Param("linkNo")String linkNo,@Param("linkType") String linkType,@Param("resourceType") String resourceType,@Param("storageArea") String storageArea);
     List<BusiResourcePlan> getFanbaoResPlan2(@Param("linkNo")String linkNo,@Param("linkType") String linkType);
 
-    List<BusiResourcePlan> getPlanByLinkNo(@Param("linkNo")String linkNo,@Param("userNO") String userNO,@Param("resType") String resType,@Param("goodsNo") String goodsNo);
+    List<BusiResourcePlan> getPlanByLinkNo(@Param("linkNo")String linkNo,@Param("userNO") String userNO,@Param("resType") String resType,@Param("materialCode") String materialCode);
 
     List<BusiTaskIm> getPlanByLinkNo1(@Param("linkNo")String linkNo, @Param("userNO") String userNO, @Param("taskType") String taskType, @Param("taskStatus") String taskStatus);
 }

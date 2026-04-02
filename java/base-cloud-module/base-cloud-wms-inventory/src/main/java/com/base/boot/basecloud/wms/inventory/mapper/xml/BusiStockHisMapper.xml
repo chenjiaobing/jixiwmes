@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiStockHisMapper">
+    <select id="getStockHisNum" resultType="com.base.modules.wms.busi.entity.BusiTaskImHis">
+        SELECT
+        a.material_code,
+        a.material_name,
+        IF(a.TASK_TYPE = 'shangjia','入库','出库') as link_type,
+        (
+        SELECT
+        IFNULL(SUM( IF(b.TASK_TYPE = 'shangjia',b.task_num,-b.task_num) ),0)
+        FROM
+        busi_task_im_his b
+        WHERE
+        ( b.TASK_TYPE = 'shangjia' OR b.TASK_TYPE = 'chuku' )
+        AND a.material_code = b.material_code
+        AND b.CREATE_TIME &lt; a.CREATE_TIME
+        ) AS completeNum,
+        a.task_num,
+        (
+        SELECT
+        IFNULL(SUM( IF(c.TASK_TYPE = 'shangjia',c.task_num,-c.task_num)),0)
+        FROM
+        busi_task_im_his c
+        WHERE
+        ( c.TASK_TYPE = 'shangjia' OR c.TASK_TYPE = 'chuku' )
+        AND a.material_code = c.material_code
+        AND c.CREATE_TIME &lt; a.CREATE_TIME
+        ) + IF(a.TASK_TYPE = 'shangjia',a.task_num,-a.task_num) AS confirmNum,
+        a.im_batch_no,
+        a.CREATE_TIME,
+        a.oms_orderid
+        FROM
+        busi_task_im_his a
+        WHERE
+        ( TASK_TYPE = 'shangjia' OR TASK_TYPE = 'chuku' )
+        AND a.material_code = #{materialCode}
+        GROUP BY a.oms_orderid
+        ORDER BY
+        CREATE_TIME ASC
+    </select>
+</mapper>

@@ -11,7 +11,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsNo"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
 
@@ -165,17 +165,17 @@
           {
             title:this.$t('供应商名称'),
             align:"center",
-            dataIndex: 'supplyName'
+            dataIndex: 'supplierName'
           },
           {
             title:this.$t('物料件号'),
             align:"center",
-            dataIndex: 'goodsNo'
+            dataIndex: 'materialCode'
           },
           {
             title:this.$t('物料名称'),
             align:"center",
-            dataIndex: 'goodsName'
+            dataIndex: 'materialName'
           },
           {
             title:this.$t('任务数量'),
@@ -267,10 +267,10 @@
         fieldList.push({type:'string',value:'operUser',text:'确认人',dictCode:''})
         fieldList.push({type:'date',value:'operTime',text:'确认时间'})
         fieldList.push({type:'int',value:'isUnnormal',text:'是否异常',dictCode:''})
-        fieldList.push({type:'string',value:'goodsNo',text:'物料件号',dictCode:''})
-        fieldList.push({type:'string',value:'goodsName',text:'物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'materialCode',text:'物料件号',dictCode:''})
+        fieldList.push({type:'string',value:'materialName',text:'物料名称',dictCode:''})
         fieldList.push({type:'string',value:'supplyNo',text:'供应商',dictCode:''})
-        fieldList.push({type:'string',value:'supplyName',text:'供应商',dictCode:''})
+        fieldList.push({type:'string',value:'supplierName',text:'供应商',dictCode:''})
         fieldList.push({type:'string',value:'sourceStorage',text:'源储位',dictCode:''})
         fieldList.push({type:'string',value:'tarStorage',text:'目标储位',dictCode:''})
         fieldList.push({type:'string',value:'workClass',text:'班次',dictCode:''})

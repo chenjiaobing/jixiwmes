@@ -4,13 +4,13 @@
 			<view>
 				物料名称
 			</view>
-			<view>{{goodsName}}</view>
+			<view>{{materialName}}</view>
 		</view>
 		<view class="text-input-box">
 			<view>
 				物料编号
 			</view>
-			<view>{{goodsNo}}</view>
+			<view>{{materialCode}}</view>
 		</view>
 		<view v-show="false" class="text-input-box">
 			<view>
@@ -79,8 +79,8 @@
 				firstFocus:true,
 				showObj:{
 				},
-				goodsNo: '',
-				goodsName: '',
+				materialCode: '',
+				materialName: '',
 				maxNum: '',
 				obj:'',
 				index:0,
@@ -102,8 +102,8 @@
 		onLoad(option){
 			this.scanGoods.jsonContent = option.obj
 			this.maxNum = option.maxNum
-			this.goodsNo = option.goodsNo
-			this.goodsName = option.goodsName
+			this.materialCode = option.materialCode
+			this.materialName = option.materialName
 			this.scanGoods.path = option.path
 			uni.$off('scan')
 			let that = this

@@ -126,8 +126,8 @@ const apiService = {
 	 * @returns {Promise} 返回处理后的标签数据，包含以下字段：
 	 *   - supplierCode: 供应商编码
 	 *   - supplierName: 供应商名称
-	 *   - goodsNo: 物料编码
-	 *   - goodsName: 物料名称
+	 *   - materialCode: 物料编码
+	 *   - materialName: 物料名称
 	 *   - quantity: 本托收货数量
 	 *   - batchNo: 原厂批次
 	 *   - imBatchNo: 生产日期
@@ -147,8 +147,8 @@ const apiService = {
 					return {
 						supplierCode: item.query01 || item.supplierCode || '',
 						supplierName: item.query02 || item.supplierName || '',
-						goodsNo: item.query03 || item.goodsNo || '',
-						goodsName: item.query04 || item.goodsName || '',
+						materialCode: item.query03 || item.materialCode || '',
+						materialName: item.query04 || item.materialName || '',
 						quantity: item.query05 || item.quantity || 0,
 						batchNo: item.query06 || item.batchNo || '',
 						imBatchNo: item.query07 || item.imBatchNo || '',

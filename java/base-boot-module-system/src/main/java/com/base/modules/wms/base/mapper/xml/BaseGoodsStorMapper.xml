@@ -4,7 +4,7 @@
 
 	<delete id="deleteByMainId" parameterType="java.lang.String">
 		DELETE bgs from  base_goods_stor bgs
-		inner join base_goods bg on bgs.goods_no = bg.goods_no
+		inner join base_goods bg on bgs.material_code = bg.material_code
 		where bg.id = #{mainId}
 	</delete>
 
@@ -14,7 +14,7 @@
 		WHERE EXISTS (
 					  SELECT 1
 					  FROM base_goods bg
-					  WHERE bgs.goods_no = bg.goods_no AND bg.id = #{mainId}
+					  WHERE bgs.material_code = bg.material_code AND bg.id = #{mainId}
 				  );
 
 	</delete>
@@ -23,5 +23,5 @@
 		SELECT * 
 		FROM  base_goods_stor
 		WHERE
-			 goods_no = #{mainId} 	</select>
+			 material_code = #{mainId} 	</select>
 </mapper>

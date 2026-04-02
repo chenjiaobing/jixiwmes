@@ -28,5 +28,5 @@ public interface IBusiResourcePlanService extends IService<BusiResourcePlan> {
     List<BusiResourcePlan> getFanbaoResPlan1(String linkNo, String linkType,String resourceType,String storageArea);
     List<BusiResourcePlan> getFanbaoResPlan2(String linkNo, String linkType);
 
-    List<BusiResourcePlan> getPlanByLinkNo(String linkNo, String userNO, String resType,String goodsNo);
+    List<BusiResourcePlan> getPlanByLinkNo(String linkNo, String userNO, String resType,String materialCode);
 }

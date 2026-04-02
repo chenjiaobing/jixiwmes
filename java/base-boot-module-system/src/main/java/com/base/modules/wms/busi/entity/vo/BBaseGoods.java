@@ -17,11 +17,11 @@ public class BBaseGoods {
     /**
      * 物料编码
      */
-    private String goodsNo;
+    private String materialCode;
 
     /**
      * 物料名称
      */
-    private String goodsName;
+    private String materialName;
 
 }

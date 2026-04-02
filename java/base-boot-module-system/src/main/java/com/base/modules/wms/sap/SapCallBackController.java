@@ -128,9 +128,9 @@ public class SapCallBackController {
                 continue;
             }
             planInfo.setPlanNo(aufnr);
-            planInfo.setGoodsNo(matnr);
+            planInfo.setMaterialCode(matnr);
             // 车间
-            planInfo.setGoodsName(dtype);
+            planInfo.setMaterialName(dtype);
             try {
                 planInfo.setPlanNum(new BigDecimal(menge));
                 planInfo.setSeq(Integer.parseInt(seq));
@@ -217,7 +217,7 @@ public class SapCallBackController {
 
         JSONArray array = new JSONArray();
         try {
-            ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(BUSI_DEFAULT_WHNO_100);
+            ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(BUSI_DEFAULT_warehouseCode_100);
             array = result.getJSONArray("DATA");
 
             String goodsTypes = sysDictService.queryDictTextByKey(CommonConstant.DICT_CODE_PC_FALIAO_GOODS_TYPE,CommonConstant.DICT_PC_TEXT_DEFAULT);
@@ -231,11 +231,11 @@ public class SapCallBackController {
             }
 
             LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-            qwGoods.isNotNull(BaseGoods::getGoodsNo);
+            qwGoods.isNotNull(BaseGoods::getMaterialCode);
             qwGoods.isNotNull(BaseGoods::getGoodsType);
             List<BaseGoods> goodsList = goodsService.list();
 
-            Map<String, List<BaseGoods>> goodsNoMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getGoodsNo, Collectors.toList()));
+            Map<String, List<BaseGoods>> materialCodeMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getMaterialCode, Collectors.toList()));
 
             List<BusiDayPlan> dayPlans = new ArrayList<>();
             List<BusiPoH> poHS = new ArrayList<>();
@@ -245,7 +245,7 @@ public class SapCallBackController {
                 String entlu = jsonObject.getString("ENTLU"); // 期间标识
                 String ebeln = jsonObject.getString("EBELN"); //采购计划号
                 String ebelp = jsonObject.getString("EBELP"); //采购计划项目编号
-                String werks = jsonObject.getString("WERKS"); //工厂
+                String factory = jsonObject.getString("factory"); //工厂
                 String lgort = jsonObject.getString("LGORT"); //库存地点
                 String lifnr = jsonObject.getString("LIFNR"); //供应商
                 String name1 = jsonObject.getString("NAME1"); //供应商描述
@@ -329,9 +329,9 @@ public class SapCallBackController {
                     }else{
                         // 日计划
                         BusiDayPlan dayPlan = new BusiDayPlan();
-                        dayPlan.setWhCusCode(BUSI_DEFAULT_WHNO_100);
-                        dayPlan.setWhNo(BUSI_DEFAULT_WHNO_100);
-                        dayPlan.setFacName(werks);
+                        dayPlan.setWhCusCode(BUSI_DEFAULT_warehouseCode_100);
+                        dayPlan.setWarehouseCode(BUSI_DEFAULT_warehouseCode_100);
+                        dayPlan.setFacName(factory);
                         dayPlan.setPlanId(ebeln);
                         dayPlan.setSupCusCode(lifnr);
                         dayPlan.setXkGoodsNo(zby2);
@@ -396,7 +396,7 @@ public class SapCallBackController {
                         dayPlan.setAbnorNum("");
                         dayPlan.setTenantId("");
                         dayPlan.setIsDel(0);
-                        List<BaseGoods> baseGoods = goodsNoMap.get(matnr);
+                        List<BaseGoods> baseGoods = materialCodeMap.get(matnr);
                         String type = null;
                         String goodsProperty = null;
                         if (baseGoods != null && baseGoods.size() > 0) {
@@ -440,7 +440,7 @@ public class SapCallBackController {
                                 dayPlan.setTypeoforder(PLAN_TYPE_SPSCK);
 
                                 LambdaQueryWrapper<BaseGoodsTransportStor> qwTran = new LambdaQueryWrapper<>();
-                                qwTran.eq(BaseGoodsTransportStor::getGoodsNo,matnr);
+                                qwTran.eq(BaseGoodsTransportStor::getMaterialCode,matnr);
                                 qwTran.eq(BaseGoodsTransportStor::getStorTypeNo,BASE_STORETYPE_SPSFJQ);
                                 int count = transportStorService.count(qwTran);
                                 dayPlan.setOrderStatus(TASK_DAYPLAN_STATUS_WWC);
@@ -469,7 +469,7 @@ public class SapCallBackController {
                     BusiPoH poH = new BusiPoH();
                     poH.setPoNo(ebeln);
                     poH.setSupplyNo(lifnr);
-                    poH.setSupplyName(name1);
+                    poH.setSupplierName(name1);
                     poH.setContacts(ernam);
                     poH.setPhoneNum("");
                     poH.setAddr(abtkz);
@@ -480,14 +480,14 @@ public class SapCallBackController {
                     poH.setPoGroup(ekgrp);
                     poH.setPoCgy("");
                     poH.setStatus(TASK_DAYPLAN_STATUS_WWC);
-                    poH.setWhNo(BUSI_DEFAULT_WHNO_100);
-                    poH.setFactory(werks);
+                    poH.setWarehouseCode(BUSI_DEFAULT_warehouseCode_100);
+                    poH.setFactory(factory);
 
                     BusiPoI poI = new BusiPoI();
                     poI.setPoNo(ebeln);
                     poI.setPoItem(ebelp);
-                    poI.setGoodsNo(matnr);
-                    poI.setGoodsName(txz01);
+                    poI.setMaterialCode(matnr);
+                    poI.setMaterialName(txz01);
                     poI.setPoNum(new BigDecimal(menge));
                     poI.setYqNum(new BigDecimal("0"));
                     poI.setUnit(meins);
@@ -567,11 +567,11 @@ public class SapCallBackController {
             }
 
             LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-            qwGoods.isNotNull(BaseGoods::getGoodsNo);
+            qwGoods.isNotNull(BaseGoods::getMaterialCode);
             qwGoods.isNotNull(BaseGoods::getGoodsType);
             List<BaseGoods> goodsList = goodsService.list();
 
-            Map<String, List<BaseGoods>> goodsNoMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getGoodsNo, Collectors.toList()));
+            Map<String, List<BaseGoods>> materialCodeMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getMaterialCode, Collectors.toList()));
 
 
             List<BaseBom> boms = new ArrayList<>();
@@ -612,15 +612,15 @@ public class SapCallBackController {
                 plan.setFulfilProd(maktx1);
                 plan.setPlanNum(new BigDecimal(gamng1));
                 plan.setStatus("未上线");
-                plan.setWhNo(BUSI_DEFAULT_WHNO_100);
+                plan.setWarehouseCode(BUSI_DEFAULT_warehouseCode_100);
                 plan.setActualNum(new BigDecimal("0"));
                 plan.setIsXuni(0);
                 plan.setWorkSeat("");
                 plan.setBeforePlanDate("");
                 plan.setIsReverse(0);
                 plan.setCxxhNum(new BigDecimal("0"));
-                plan.setSuplyCode("");
-                plan.setSuplyName("");
+                plan.setSupplierCode("");
+                plan.setSupplierName("");
                 plan.setRemark("");
                 plan.setMiddleId(gstrp1);
                 plan.setNeedDate(bdter1);
@@ -666,7 +666,7 @@ public class SapCallBackController {
                     children.setUnit("个");
                     children.setAttr1("0");
 
-                    List<BaseGoods> goods = goodsNoMap.get(matnr);
+                    List<BaseGoods> goods = materialCodeMap.get(matnr);
                     if (goods != null && goods.size() > 0) {
                         BaseGoods baseGoods = goods.get(0);
                         String goodsType = baseGoods.getGoodsType();

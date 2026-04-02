@@ -57,17 +57,17 @@ public class VLwMatnrController extends BaseController<VLwMatnr, IVLwMatnrServic
 								   @RequestParam(name="pageNo", defaultValue="1") Integer pageNo,
 								   @RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
 								   HttpServletRequest req) {
-		String goodsNo= vLwMatnr.getGoodsNo();
-		vLwMatnr.setGoodsNo("");
+		String materialCode= vLwMatnr.getMaterialCode();
+		vLwMatnr.setMaterialCode("");
 		QueryWrapper<VLwMatnr> queryWrapper = QueryGenerator.initQueryWrapper(vLwMatnr, req.getParameterMap());
 		Page<VLwMatnr> page = new Page<VLwMatnr>(pageNo, pageSize);
-		if (StringUtils.isNotEmpty(goodsNo)){
-			goodsNo = goodsNo.replace("*","");
-			if (goodsNo.contains(",")){
-				String[] split = goodsNo.split(",");
-				queryWrapper.in("goods_no",split);
+		if (StringUtils.isNotEmpty(materialCode)){
+			materialCode = materialCode.replace("*","");
+			if (materialCode.contains(",")){
+				String[] split = materialCode.split(",");
+				queryWrapper.in("material_code",split);
 			}else {
-				queryWrapper.eq("goods_no",goodsNo);
+				queryWrapper.eq("material_code",materialCode);
 			}
 		}
 		IPage<VLwMatnr> pageList = vLwMatnrService.page(page, queryWrapper);
@@ -85,17 +85,17 @@ public class VLwMatnrController extends BaseController<VLwMatnr, IVLwMatnrServic
     @RequestMapping(value = "/exportXls")
     public ModelAndView exportXls(HttpServletRequest request, VLwMatnr vLwMatnr) {
 		// Step.1 组装查询条件查询数据
-		String goodsNo= vLwMatnr.getGoodsNo();
-		vLwMatnr.setGoodsNo("");
+		String materialCode= vLwMatnr.getMaterialCode();
+		vLwMatnr.setMaterialCode("");
 		QueryWrapper<VLwMatnr> queryWrapper = QueryGenerator.initQueryWrapper(vLwMatnr, request.getParameterMap());
 		LoginUser sysUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
-		if (StringUtils.isNotEmpty(goodsNo)){
-			goodsNo = goodsNo.replace("*","");
-			if (goodsNo.contains(",")){
-				String[] split = goodsNo.split(",");
-				queryWrapper.in("goods_no",split);
+		if (StringUtils.isNotEmpty(materialCode)){
+			materialCode = materialCode.replace("*","");
+			if (materialCode.contains(",")){
+				String[] split = materialCode.split(",");
+				queryWrapper.in("material_code",split);
 			}else {
-				queryWrapper.eq("goods_no",goodsNo);
+				queryWrapper.eq("material_code",materialCode);
 			}
 		}
 		//Step.2 获取导出数据

@@ -81,10 +81,10 @@ public class ConfStorType implements Serializable {
     //	 @ApiModelProperty(value = "租户字段")
     private java.lang.String tenantId;
 	/**仓库编号*/
-	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_no", dicCode = "wh_no")
-	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
+	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "warehouse_code", dicCode = "warehouse_code")
+	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 	/**存储类型编号*/
 	@Excel(name = "存储类型编号", width = 15)
     @ApiModelProperty(value = "存储类型编号")

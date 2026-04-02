@@ -37,7 +37,6 @@ import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -135,8 +134,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     private ConfStorTypeServiceImpl confStorTypeService;
 
     @Override
-    public void deleteZW(String goodsNo, String binNo, String batchNo, String stockStatusZw) {
-        stockMapper.deleteZW(goodsNo, binNo, batchNo, stockStatusZw);
+    public void deleteZW(String materialCode, String binNo, String batchNo, String stockStatusZw) {
+        stockMapper.deleteZW(materialCode, binNo, batchNo, stockStatusZw);
     }
     @Override
     public String saveStock(BusiImInfo imInfo, BusiTaskIm taskIm, String stockType, BigDecimal storNum, BigDecimal useableNum) {
@@ -179,16 +178,16 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             stock.setStorageType(stockType);
         }
         stock.setBinv(taskIm.getBinv());
-        stock.setGoodsNo(taskIm.getGoodsNo());
+        stock.setMaterialCode(taskIm.getMaterialCode());
         try {
             LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-            qw.eq(BaseGoods::getGoodsNo, taskIm.getGoodsNo());
+            qw.eq(BaseGoods::getMaterialCode, taskIm.getMaterialCode());
             BaseGoods baseGoods = baseGoodsService.getOne(qw);
             stock.setBarCode(baseGoods.getBarCode());
         } catch (Exception e) {
 
         }
-        stock.setGoodsName(taskIm.getGoodsName());
+        stock.setMaterialName(taskIm.getMaterialName());
 
         BaseBin bin = binService.getByBinNoOrRfid(binNo);
 
@@ -199,12 +198,12 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
         stock.setStorTypeNo(storTypeNo);
 
-        ConfStorType confStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), storTypeNo, null, null, null, null, null, null, null, null);
+        ConfStorType confStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), storTypeNo, null, null, null, null, null, null, null, null);
 
         stock.setStorTypeName(confStockTye.getStorTypeName());
 
-        stock.setSuplyCode(taskIm.getSuplyCode());
-        stock.setSuplyName(taskIm.getSuplyName());
+        stock.setSupplierCode(taskIm.getSupplierCode());
+        stock.setSupplierName(taskIm.getSupplierName());
         stock.setProduceBatchNo(taskIm.getProduceBatchNo());
         stock.setImBatchNo(taskIm.getImBatchNo());
         stock.setStockNum(storNum);
@@ -216,7 +215,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             stock.setStorageType(stockType);
         }
         stock.setImNo(taskIm.getLinkNo());
-        stock.setWhNo(taskIm.getWhNo());
+        stock.setWarehouseCode(taskIm.getWarehouseCode());
         stock.setUseType(taskIm.getImGoodsType());
         stock.setFxFlag(taskIm.getFxFlag());
         stock.setImDate(taskIm.getImDate());
@@ -253,11 +252,11 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         storTypeNo = taskIm.getTarType();
 
         BusiStock stock = new BusiStock();
-        stock.setGoodsNo(taskIm.getGoodsNo());
-        stock.setGoodsName(taskIm.getGoodsName());
+        stock.setMaterialCode(taskIm.getMaterialCode());
+        stock.setMaterialName(taskIm.getMaterialName());
         try {
             LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-            qw.eq(BaseGoods::getGoodsNo, taskIm.getGoodsNo());
+            qw.eq(BaseGoods::getMaterialCode, taskIm.getMaterialCode());
             BaseGoods baseGoods = baseGoodsService.getOne(qw);
             stock.setBarCode(baseGoods.getBarCode());
         } catch (Exception e) {
@@ -272,14 +271,14 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
         stock.setStorTypeNo(storTypeNo);
 
-        ConfStorType confStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWhNo(), storTypeNo, null, null, null, null, null, null, null, null);
+        ConfStorType confStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", taskIm.getWarehouseCode(), storTypeNo, null, null, null, null, null, null, null, null);
 
         if (confStockTye != null) {
             stock.setStorTypeName(confStockTye.getStorTypeName());
         }
 
-        stock.setSuplyCode(taskIm.getSuplyCode());
-        stock.setSuplyName(taskIm.getSuplyName());
+        stock.setSupplierCode(taskIm.getSupplierCode());
+        stock.setSupplierName(taskIm.getSupplierName());
         stock.setProduceBatchNo(taskIm.getProduceBatchNo());
         stock.setImBatchNo(taskIm.getImBatchNo());
         stock.setStockNum(storNum);
@@ -288,7 +287,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         stock.setUnit(taskIm.getTaskUnit());
         stock.setStorageType(stockType);
         stock.setImNo(taskIm.getLinkNo());
-        stock.setWhNo(taskIm.getWhNo());
+        stock.setWarehouseCode(taskIm.getWarehouseCode());
         stock.setUseType(taskIm.getImGoodsType());
         String stockNo = WmsStockUtil.getUniqueNo(stock);
         stock.setUniqueNo(stockNo);
@@ -307,7 +306,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         stockz.setUniqueNo(stockNo);
         try {
             LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-            qw.eq(BaseGoods::getGoodsNo, stockz.getGoodsNo());
+            qw.eq(BaseGoods::getMaterialCode, stockz.getMaterialCode());
             BaseGoods baseGoods = baseGoodsService.getOne(qw);
             stockz.setBarCode(baseGoods.getBarCode());
         } catch (Exception e) {
@@ -324,8 +323,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public List<BusiStock> getMergeStock(String goodsNo) {
-        return stockMapper.getMergeStock(goodsNo);
+    public List<BusiStock> getMergeStock(String materialCode) {
+        return stockMapper.getMergeStock(materialCode);
     }
 
     @Override
@@ -349,18 +348,18 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public List<BusiStock> getJyStockByImNoAndGoods(String imNo, String goodsNo) {
-        return stockMapper.getJyStockByImNoAndGoods(imNo, goodsNo);
+    public List<BusiStock> getJyStockByImNoAndGoods(String imNo, String materialCode) {
+        return stockMapper.getJyStockByImNoAndGoods(imNo, materialCode);
     }
 
     @Override
-    public List<BusiStock> getMergeJyStockByImNoGoodsNo(String imNo, String goodsNo) {
-        return stockMapper.getMergeJyStockByImNoGoodsNo(imNo, goodsNo);
+    public List<BusiStock> getMergeJyStockByImNoGoodsNo(String imNo, String materialCode) {
+        return stockMapper.getMergeJyStockByImNoGoodsNo(imNo, materialCode);
     }
 
     @Override
-    public Integer getBinIsFull(String whNo, String suplyCode) {
-        return stockMapper.getBinIsFull(whNo, suplyCode);
+    public Integer getBinIsFull(String warehouseCode, String supplierCode) {
+        return stockMapper.getBinIsFull(warehouseCode, supplierCode);
     }
 
     @Override
@@ -369,8 +368,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public List<BusiStock> getStockByBinNoAndStackNo(String sourceStorage, String stackNo, String goodsNo) {
-        return stockMapper.getStockByBinNoAndStackNo(sourceStorage, stackNo, goodsNo);
+    public List<BusiStock> getStockByBinNoAndStackNo(String sourceStorage, String stackNo, String materialCode) {
+        return stockMapper.getStockByBinNoAndStackNo(sourceStorage, stackNo, materialCode);
     }
 
     @Override
@@ -500,7 +499,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         } else {
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.eq(BusiStockWv::getStackNo, yiku.getStackNo());
-            qwStockWv.eq(BusiStockWv::getGoodsNo, yiku.getGoodsNo());
+            qwStockWv.eq(BusiStockWv::getMaterialCode, yiku.getMaterialCode());
             if (StringUtils.isNotBlank(yiku.getAttr1())) {
                 qwStockWv.eq(BusiStockWv::getStorageType, yiku.getAttr1());
             }
@@ -579,19 +578,19 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             }
 
             if (StringUtil.isNotEmpty(yiku.getTarWhNo())) {
-                newStock1.setWhNo(yiku.getTarWhNo());
+                newStock1.setWarehouseCode(yiku.getTarWhNo());
             }
             if (StringUtil.isNotEmpty(yiku.getTarGoodsNo())) {
-                newStock1.setGoodsNo(yiku.getTarGoodsNo());
+                newStock1.setMaterialCode(yiku.getTarGoodsNo());
             }
             if (StringUtil.isNotEmpty(yiku.getTarGoodsName())) {
-                newStock1.setGoodsName(yiku.getTarGoodsName());
+                newStock1.setMaterialName(yiku.getTarGoodsName());
             }
             if (StringUtil.isNotEmpty(yiku.getTarSuplyCode())) {
-                newStock1.setSuplyCode(yiku.getTarSuplyCode());
+                newStock1.setSupplierCode(yiku.getTarSuplyCode());
             }
             if (StringUtil.isNotEmpty(yiku.getTarSuplyName())) {
-                newStock1.setSuplyName(yiku.getTarSuplyName());
+                newStock1.setSupplierName(yiku.getTarSuplyName());
             }
             if (StringUtil.isNotEmpty(yiku.getTarImBatchNo())) {
                 newStock1.setImBatchNo(yiku.getTarImBatchNo());
@@ -604,15 +603,15 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             }
             if (StringUtil.isNotEmpty(yiku.getTarStorage())) {
                 if (bin != null) {
-                    ConfStorType confStorType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
-                    newStock1.setWhNo(bin.getWhNo());
+                    ConfStorType confStorType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
+                    newStock1.setWarehouseCode(bin.getWarehouseCode());
                     if (confStorType != null) {
                         newStock1.setStorTypeName(confStorType.getStorTypeName());
                     }
                     newStock1.setStorTypeNo(bin.getGoodsStorTypeNo());
                     newStock1.setStorageCode(bin.getBinNo());
                     if (StringUtils.isBlank(yiku.getTarWhNo())) {
-                        yiku.setTarWhNo(bin.getWhNo());
+                        yiku.setTarWhNo(bin.getWarehouseCode());
                     }
                 }else{
                     newStock1.setStorageCode(yiku.getTarStorage());
@@ -623,10 +622,10 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             String stockNo = WmsStockUtil.getUniqueNo(newStock1);
             newStock1.setUniqueNo(stockNo);
             if (StringUtil.isNotEmpty(newGoodsNo)) {
-                newStock1.setGoodsNo(newGoodsNo);
+                newStock1.setMaterialCode(newGoodsNo);
                 BaseGoods goods = wmsGoodsUtil.getGoods(newGoodsNo);
                 if (goods != null) {
-                    newStock1.setGoodsName(goods.getGoodsName());
+                    newStock1.setMaterialName(goods.getMaterialName());
                 }
             }
             this.save(newStock1);
@@ -737,7 +736,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     @Override
     public void fulfilYiku1(BusiTaskYiku yiku, String newGoodsNo) {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
-        String goodsName = "";
+        String materialName = "";
         String tarStorage = yiku.getTarStorage();
         BaseBin bin = binService.getByBinNoOrRfid(tarStorage);
         if (bin == null) {
@@ -756,14 +755,14 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
 
         LambdaQueryWrapper<BusiStockWv> qwStore = new LambdaQueryWrapper<>();
-        qwStore.eq(BusiStockWv::getGoodsNo, yiku.getGoodsNo());
+        qwStore.eq(BusiStockWv::getMaterialCode, yiku.getMaterialCode());
         qwStore.eq(BusiStockWv::getStorageCode, yiku.getOperUser());
         qwStore.eq(BusiStockWv::getStackNo, yiku.getTarStackNo());
         qwStore.gt(BusiStockWv::getStockNum, 0);
 
         yiku.setTarType(bin.getGoodsStorTypeNo());
         if (StringUtils.isBlank(yiku.getTarWhNo())) {
-            yiku.setTarWhNo(bin.getWhNo());
+            yiku.setTarWhNo(bin.getWarehouseCode());
         }
 
         List<BusiStockWv> list = stockWvService.list(qwStore);
@@ -775,20 +774,20 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             BeanUtils.copyProperties(stockWv, stock);
 
             String goodsStorTypeNo = bin.getGoodsStorTypeNo();
-            ConfStorType confStorType = wmsRedisUtil.queryStorType(goodsStorTypeNo, stock.getWhNo());
+            ConfStorType confStorType = wmsRedisUtil.queryStorType(goodsStorTypeNo, stock.getWarehouseCode());
             stock.setStorageCode(bin.getBinNo());
-            stock.setWhNo(bin.getWhNo());
+            stock.setWarehouseCode(bin.getWarehouseCode());
             if (STOCK_STATUS_XX.equals(stockWv.getStorageType())){
                 stock.setStorageType(confStorType.getStockType());
             }
             stock.setStorTypeNo(bin.getGoodsStorTypeNo());
             stock.setStorTypeName(confStorType.getStorTypeName());
             if (StringUtil.isNotEmpty(newGoodsNo)) {
-                stock.setGoodsNo(newGoodsNo);
+                stock.setMaterialCode(newGoodsNo);
                 BaseGoods goods = wmsGoodsUtil.getGoods(newGoodsNo);
                 if (goods != null) {
-                    goodsName = goods.getGoodsName();
-                    stock.setGoodsName(goodsName);
+                    materialName = goods.getMaterialName();
+                    stock.setMaterialName(materialName);
                 }
 
             }
@@ -842,8 +841,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         yikuHis.setUpdateBy("");
         yikuHis.setUpdateTime(null);
         if(StringUtil.isNotEmpty(newGoodsNo)){
-            yikuHis.setGoodsNo(newGoodsNo);
-            yikuHis.setGoodsName(goodsName);
+            yikuHis.setMaterialCode(newGoodsNo);
+            yikuHis.setMaterialName(materialName);
         }
         taskYikuHisService.save(yikuHis);
 
@@ -870,8 +869,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public Integer getGoodsNum(String goodsNo, String suplyCode) {
-        return stockMapper.getGoodsNum(goodsNo, suplyCode);
+    public Integer getGoodsNum(String materialCode, String supplierCode) {
+        return stockMapper.getGoodsNum(materialCode, supplierCode);
     }
 
 
@@ -881,7 +880,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         log.info("开始执行扣减库存逻辑，当前工位：{}", macId);
 
         BusiPlan plan = planService.getByMesNo(mesNo);
-        String whNo = plan.getWhNo();
+        String warehouseCode = plan.getWarehouseCode();
         // 有bom 查询对应bom子件的库存
         List<BaseBomChildren> bomChildrens = bomChildrenService.listGroup(mesNo, macId);
         // 根据当前工位查询需要扣除库存的物料
@@ -915,21 +914,21 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                     }
                 }
             }
-            updateStock2(whNo, sonNo1, big3, StringUtil.replaceLR(bomChildren.getVspvb()), BASE_DEFAULT_WERKS_1000, flag, mesNo, goodsMap, isSps);
+            updateStock2(warehouseCode, sonNo1, big3, StringUtil.replaceLR(bomChildren.getVspvb()), BASE_DEFAULT_factory_1000, flag, mesNo, goodsMap, isSps);
             log.info("结束执行扣减库存逻辑，当前工位：{},物料编码：{},扣减数量：{}", bomChildren.getVspvb(), bomChildren.getSonNo1(), big3);
         }
 
         log.info("结束执行扣减库存逻辑");
     }
 
-    public String updateStock2(String whNo, String goodsNo, BigDecimal big3, String storageCode, String storTypeNo, boolean flag, String mesNo, Map<String, List<BaseGoods>> goodsMap, String isSps) {
-        List<BaseGoods> goodss = goodsMap.get(goodsNo);
+    public String updateStock2(String warehouseCode, String materialCode, BigDecimal big3, String storageCode, String storTypeNo, boolean flag, String mesNo, Map<String, List<BaseGoods>> goodsMap, String isSps) {
+        List<BaseGoods> goodss = goodsMap.get(materialCode);
         BaseGoods goods = goodss.get(0);
         String property = goods.getGoodsProperty();
 
         LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
-        qwStockWv2.eq(BusiStockWv::getWhNo, whNo);
-        qwStockWv2.eq(BusiStockWv::getGoodsNo, goodsNo);
+        qwStockWv2.eq(BusiStockWv::getWarehouseCode, warehouseCode);
+        qwStockWv2.eq(BusiStockWv::getMaterialCode, materialCode);
         qwStockWv2.eq(BusiStockWv::getStorTypeNo, storTypeNo);
         if (GOODS_SPS_PROP.equals(property) && BUSI_STATUS_ONE.equals(isSps)) {
             qwStockWv2.eq(BusiStockWv::getStorageType, STOCK_STATUS_ZY);
@@ -998,8 +997,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         // 切换车型的时候把现有库存移走同时清空临时库存
         if (flag && !(GOODS_SPS_PROP.equals(property) && BUSI_STATUS_ONE.equals(isSps))) {
             LambdaQueryWrapper<BusiStockWv> qwStockWv3 = new LambdaQueryWrapper<>();
-            qwStockWv3.eq(BusiStockWv::getWhNo, whNo);
-            qwStockWv3.eq(BusiStockWv::getGoodsNo, goodsNo);
+            qwStockWv3.eq(BusiStockWv::getWarehouseCode, warehouseCode);
+            qwStockWv3.eq(BusiStockWv::getMaterialCode, materialCode);
             qwStockWv3.eq(BusiStockWv::getStorTypeNo, storTypeNo);
             qwStockWv3.eq(BusiStockWv::getStorageType, STOCK_STATUS_TEMP);
             qwStockWv3.likeRight(BusiStockWv::getStorageCode, storageCode);
@@ -1018,8 +1017,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
             log.info("线边库存不足查询库内是否有库存");
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-            qwStockWv.eq(BusiStockWv::getWhNo, whNo);
-            qwStockWv.eq(BusiStockWv::getGoodsNo, goodsNo);
+            qwStockWv.eq(BusiStockWv::getWarehouseCode, warehouseCode);
+            qwStockWv.eq(BusiStockWv::getMaterialCode, materialCode);
             qwStockWv.eq(BusiStockWv::getStorageType, CommonConstant.STOCK_STATUS_ZY);
             qwStockWv.gt(BusiStockWv::getStockNum, 0);
             List<BusiStockWv> list = stockWvService.list(qwStockWv);
@@ -1029,8 +1028,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 log.info("库内库存数量：{}", sum);
 
                 LambdaQueryWrapper<BusiStockWv> qwStockWv1 = new LambdaQueryWrapper<>();
-                qwStockWv1.eq(BusiStockWv::getWhNo, whNo);
-                qwStockWv1.eq(BusiStockWv::getGoodsNo, goodsNo);
+                qwStockWv1.eq(BusiStockWv::getWarehouseCode, warehouseCode);
+                qwStockWv1.eq(BusiStockWv::getMaterialCode, materialCode);
                 qwStockWv1.eq(BusiStockWv::getStorageCode, storageCode);
                 qwStockWv1.eq(BusiStockWv::getStorageType, STOCK_STATUS_QL);
                 qwStockWv1.gt(BusiStockWv::getStockNum, 0);
@@ -1042,16 +1041,16 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 }
                 if ((sum -= sum1) > 0) {
                     if (sum - big3.intValue() > 0) {
-//                            storageCode,goodsNo,storTypeNo
+//                            storageCode,materialCode,storTypeNo
                         BusiStock stock = new BusiStock();
 
-                        stock.setGoodsNo(goodsNo);
+                        stock.setMaterialCode(materialCode);
                         stock.setStorageCode(storageCode);
                         stock.setStockNum(big3);
                         stock.setUseableNum(BigDecimal.ZERO);
                         stock.setStorageType(CommonConstant.STOCK_STATUS_QL);
                         stock.setStackNo(mesNo);
-                        stock.setWhNo(whNo);
+                        stock.setWarehouseCode(warehouseCode);
                         String stockNo = WmsStockUtil.getUniqueNo(stock);
                         stock.setUniqueNo(stockNo);
                         this.save(stock);
@@ -1059,13 +1058,13 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                         big3 = BigDecimal.ZERO;
                     } else {
                         BusiStock stock = new BusiStock();
-                        stock.setGoodsNo(goodsNo);
+                        stock.setMaterialCode(materialCode);
                         stock.setStorageCode(storageCode);
                         stock.setStockNum(new BigDecimal(sum));
                         stock.setUseableNum(BigDecimal.ZERO);
                         stock.setStorageType(CommonConstant.STOCK_STATUS_QL);
                         stock.setStackNo(mesNo);
-                        stock.setWhNo(whNo);
+                        stock.setWarehouseCode(warehouseCode);
                         String stockNo = WmsStockUtil.getUniqueNo(stock);
                         stock.setUniqueNo(stockNo);
                         this.save(stock);
@@ -1086,15 +1085,15 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             // 生成迂回日计划
             BusiDayPlan dayPlan = new BusiDayPlan();
 
-            dayPlan.setWhCusCode(BUSI_DEFAULT_WHNO_100);
-            dayPlan.setWhNo(whNo);
+            dayPlan.setWhCusCode(BUSI_DEFAULT_warehouseCode_100);
+            dayPlan.setWarehouseCode(warehouseCode);
             dayPlan.setPlanId(code);
             dayPlan.setNum(big3.intValue());
 
             if (goods != null) {
-                dayPlan.setPartName(goods.getGoodsName());
+                dayPlan.setPartName(goods.getMaterialName());
             }
-            dayPlan.setPartCode(goodsNo);
+            dayPlan.setPartCode(materialCode);
             dayPlan.setSupCusCode("");
             dayPlan.setSupCusName("");
             dayPlan.setStatus(TASK_DAYPLAN_STATUS_WSC);
@@ -1106,14 +1105,14 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             dayPlan.setTqzbDate(BUSI_DEFAULT_STATUS_0);
             dayPlan.setHyProxy(BUSI_HYPROXY_C016);
             dayPlan.setHyProxyName(BUSI_HYPROXY_NAME);
-            dayPlan.setFacName(BASE_DEFAULT_WERKS_1000);
+            dayPlan.setFacName(BASE_DEFAULT_factory_1000);
             dayPlan.setDatee(new Date());
             dayPlan.setPlanMen(USER_DATA_AUTH_ADMIN);
             dayPlan.setDhTime(DateUtil.convert2String(new Date(), "HHmmss"));
             dayPlan.setArriDate(new Date());
 
             dayPlanService.save(dayPlan);
-            List<BusiTaskIm> taskYuekus = taskImService.getYuekuListByGoodsNo(goodsNo,null, dayPlan.getWhCusCode());
+            List<BusiTaskIm> taskYuekus = taskImService.getYuekuListByGoodsNo(materialCode,null, dayPlan.getWhCusCode());
 
             for (BusiTaskIm yuekus : taskYuekus) {
                 BigDecimal taskNum = yuekus.getTaskNum().subtract(yuekus.getCompleteNum());
@@ -1154,7 +1153,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 //            newStock.setUniqueNo(stockNo);
 //            newStock.setStorageType(bin.getBinNo());
 //            newStock.setStorTypeNo(bin.getGoodsStorTypeNo());
-//            ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
+//            ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
 //            newStock.setStorTypeName(storType.getStorTypeName());
 //            this.save(newStock);
         }
@@ -1168,9 +1167,9 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public BusiStock getStockCountByBinNo(String whNo, String binNo, String stackNo) {
+    public BusiStock getStockCountByBinNo(String warehouseCode, String binNo, String stackNo) {
 
-        return stockMapper.getStockCountByBinNo(whNo, binNo, stackNo);
+        return stockMapper.getStockCountByBinNo(warehouseCode, binNo, stackNo);
     }
 
     @Override
@@ -1223,8 +1222,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
 
     @Override
-    public int getBinIsFull1(String whNo, String suplyCode) {
-        return stockMapper.getBinIsFull1(whNo, suplyCode);
+    public int getBinIsFull1(String warehouseCode, String supplierCode) {
+        return stockMapper.getBinIsFull1(warehouseCode, supplierCode);
     }
 
     @Override
@@ -1246,8 +1245,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
         qwStockWv.eq(BusiStockWv::getStackNo, taskIm.getStackNo());
-        qwStockWv.eq(BusiStockWv::getGoodsNo, taskIm.getGoodsNo());
-        qwStockWv.eq(BusiStockWv::getSuplyCode, taskIm.getSuplyCode());
+        qwStockWv.eq(BusiStockWv::getMaterialCode, taskIm.getMaterialCode());
+        qwStockWv.eq(BusiStockWv::getSupplierCode, taskIm.getSupplierCode());
         qwStockWv.eq(BusiStockWv::getImBatchNo, taskIm.getImBatchNo());
         qwStockWv.eq(BusiStockWv::getProduceBatchNo, taskIm.getProduceBatchNo());
         qwStockWv.gt(BusiStockWv::getStockNum, 0);
@@ -1270,13 +1269,13 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 } else {
                     binNo = bin.getBinNo();
                 }
-                ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
+                ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
                 ydkc.setStorTypeNo(bin.getGoodsStorTypeNo());
                 if (storType != null) {
                     ydkc.setStorTypeName(storType.getStorTypeName());
                 }
                 ydkc.setStorageCode(binNo);
-                ydkc.setWhNo(bin.getWhNo());
+                ydkc.setWarehouseCode(bin.getWarehouseCode());
             } else {
                 ydkc.setStorageCode(loginUser.getWorkNo());
             }
@@ -1290,7 +1289,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
             try {
                 LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                qw.eq(BaseGoods::getGoodsNo, ydkc.getGoodsNo());
+                qw.eq(BaseGoods::getMaterialCode, ydkc.getMaterialCode());
                 BaseGoods baseGoods = baseGoodsService.getOne(qw);
                 ydkc.setBarCode(baseGoods.getBarCode());
             } catch (Exception e) {
@@ -1329,7 +1328,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
         busiScanLog.setBinNo(bin.getBinNo());
         String storTypeNo = bin.getGoodsStorTypeNo();
-        ConfStorType storType = wmsRedisUtil.queryStorType(storTypeNo, bin.getWhNo());
+        ConfStorType storType = wmsRedisUtil.queryStorType(storTypeNo, bin.getWarehouseCode());
 
         BaseContainerType conType = containerTypeService.getByStackNo(markType);
         if (conType == null) {
@@ -1373,14 +1372,14 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
             LambdaQueryWrapper<BusiWorkInfo> qwWorkInfo = new LambdaQueryWrapper<>();
             qwWorkInfo.eq(BusiWorkInfo::getWorkNo, workNo);
-            qwWorkInfo.eq(BusiWorkInfo::getGoodsNo, sonNo1);
+            qwWorkInfo.eq(BusiWorkInfo::getMaterialCode, sonNo1);
             BusiWorkInfo workInfo = workInfoService.getOne(qwWorkInfo);
 
             LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
-            qwStockWv2.eq(BusiStockWv::getGoodsNo, sonNo1);
+            qwStockWv2.eq(BusiStockWv::getMaterialCode, sonNo1);
             qwStockWv2.eq(BusiStockWv::getStorageType, STOCK_STATUS_JGZ);
             qwStockWv2.gt(BusiStockWv::getStockNum, 0);
-            qwStockWv2.eq(BusiStockWv::getSuplyCode, workInfo.getSuplyCode());
+            qwStockWv2.eq(BusiStockWv::getSupplierCode, workInfo.getSupplierCode());
             qwStockWv2.in(BusiStockWv::getStackNo, stackNoList);
             qwStockWv2.orderByAsc(BusiStockWv::getStockNum);
             List<BusiStockWv> stocks = stockWvService.list(qwStockWv2);
@@ -1413,14 +1412,14 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
             LambdaQueryWrapper<BusiWorkInfo> qwWorkInfo = new LambdaQueryWrapper<>();
             qwWorkInfo.eq(BusiWorkInfo::getWorkNo, workNo);
-            qwWorkInfo.eq(BusiWorkInfo::getGoodsNo, sonNo1);
+            qwWorkInfo.eq(BusiWorkInfo::getMaterialCode, sonNo1);
             BusiWorkInfo workInfo = workInfoService.getOne(qwWorkInfo);
 
             LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
-            qwStockWv2.eq(BusiStockWv::getGoodsNo, sonNo1);
+            qwStockWv2.eq(BusiStockWv::getMaterialCode, sonNo1);
             qwStockWv2.eq(BusiStockWv::getStorageType, STOCK_STATUS_JGZ);
             qwStockWv2.gt(BusiStockWv::getStockNum, 0);
-            qwStockWv2.eq(BusiStockWv::getSuplyCode, workInfo.getSuplyCode());
+            qwStockWv2.eq(BusiStockWv::getSupplierCode, workInfo.getSupplierCode());
             qwStockWv2.in(BusiStockWv::getStackNo, stackNoList);
             qwStockWv2.orderByAsc(BusiStockWv::getStockNum);
             List<BusiStockWv> stocks = stockWvService.list(qwStockWv2);
@@ -1455,7 +1454,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 xx.setStorageType(STOCK_STATUS_XX);
                 xx.setStackNo("xx00001");
                 xx.setStorTypeNo(BASE_STORETYPE_FZQ);
-                ConfStorType storType1 = wmsRedisUtil.queryStorType(BASE_STORETYPE_FZQ, newStock.getWhNo());
+                ConfStorType storType1 = wmsRedisUtil.queryStorType(BASE_STORETYPE_FZQ, newStock.getWarehouseCode());
                 if (storType1 != null) {
                     xx.setStorTypeName(storType1.getStorTypeName());
                 }
@@ -1474,8 +1473,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
 
         BusiStock stock = new BusiStock();
-        stock.setGoodsNo(markNo);
-        stock.setGoodsName(bom.getWholeZhName());
+        stock.setMaterialCode(markNo);
+        stock.setMaterialName(bom.getWholeZhName());
         stock.setIsXuni(1);
         stock.setStorageCode(bin.getBinNo());
         stock.setStockNum(new BigDecimal(operResult));
@@ -1489,8 +1488,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         stock.setProduceBatchNo(str);
         stock.setUnit("个");
         stock.setImBatchNo(str);
-        stock.setSuplyCode(bom.getWholeSupplyNo());
-        stock.setSuplyName(bom.getWholeSupply());
+        stock.setSupplierCode(bom.getWholeSupplyNo());
+        stock.setSupplierName(bom.getWholeSupply());
         stock.setStorageType(CommonConstant.STOCK_STATUS_LP);
         stock.setStorTypeNo(storTypeNo);
         stock.setStorTypeName(storType.getStorTypeName());
@@ -1502,12 +1501,12 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
         String stockNo = WmsStockUtil.getUniqueNo(stock);
         stock.setUniqueNo(stockNo);
-        stock.setWhNo(bin.getWhNo());
+        stock.setWarehouseCode(bin.getWarehouseCode());
         stockMapper.insert(stock);
         // 生成集配任务
         try {
             // 查询是否有未导入计划生成对应集配任务
-            List<BusiTaskIm> taskYuekus = taskImService.getYuekuListByGoodsNo(stock.getGoodsNo(),stock.getSuplyCode(), stock.getWhNo());
+            List<BusiTaskIm> taskYuekus = taskImService.getYuekuListByGoodsNo(stock.getMaterialCode(),stock.getSupplierCode(), stock.getWarehouseCode());
             BigDecimal stockNum = stock.getStockNum();
             BigDecimal taskNum = stock.getStockNum();
             for (BusiTaskIm taskYueku : taskYuekus) {
@@ -1569,17 +1568,17 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
     }
 
-    public void startShangxian(String whNo, String goodsNo, String supplyNo) {
+    public void startShangxian(String warehouseCode, String materialCode, String supplyNo) {
         // 查询当前物料最大存储类型的仓位上限 bom子件的最大存储类型应该是分装区，bom的是线边
 
-        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTransLast(whNo, goodsNo, supplyNo);
+        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTransLast(warehouseCode, materialCode, supplyNo);
         int maxBin = Integer.parseInt(StringUtils.isNotBlank(transportStor.getMaxBin()) ? transportStor.getMaxBin() : "0"); // 仓位上限
         int minBin = Integer.parseInt(StringUtils.isNotBlank(transportStor.getMinBin()) ? transportStor.getMinBin() : "0"); // 仓位上限
 
         // 查询当前物料的上线任务
         LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
-        qwTask.eq(BusiTaskIm::getGoodsNo, goodsNo);
-        qwTask.eq(BusiTaskIm::getSuplyCode, supplyNo);
+        qwTask.eq(BusiTaskIm::getMaterialCode, materialCode);
+        qwTask.eq(BusiTaskIm::getSupplierCode, supplyNo);
         qwTask.eq(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_WWC);
         qwTask.eq(BusiTaskIm::getTaskType, CommonConstant.TASK_TYPE_SHANGXIAN);
 
@@ -1594,7 +1593,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
 //                int syNum = plan.getPlanNum().subtract(plan.getCxxhNum() != null ? plan.getCxxhNum() : BigDecimal.ZERO).intValue();
         String storTypeNo = transportStor.getStorTypeNo();
-        List<BusiStock> stocks = this.getXbStock(null, goodsNo, storTypeNo);
+        List<BusiStock> stocks = this.getXbStock(null, materialCode, storTypeNo);
 
         int sum = 0;
         if (stocks != null && stocks.size() > 0) {
@@ -1616,7 +1615,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                     // 重新计算一下送到哪
                     String binNo = null;
                     try {
-                        binNo = wmsGoodsUtil.getFixedBinNogiSup(taskIm.getWhNo(), storTypeNo, taskIm.getGoodsNo(), taskIm.getSuplyCode(),null,null,null);
+                        binNo = wmsGoodsUtil.getFixedBinNogiSup(taskIm.getWarehouseCode(), storTypeNo, taskIm.getMaterialCode(), taskIm.getSupplierCode(),null,null,null);
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -1636,22 +1635,22 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
 
-    public String updateStock1(String whNo, String goodsNo, BigDecimal big3, String storageCode, String storTypeNo, String supplyNo) {
+    public String updateStock1(String warehouseCode, String materialCode, BigDecimal big3, String storageCode, String storTypeNo, String supplyNo) {
 
         // 通过工位查询对应物料运输信息中的固定储位
 
-        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(whNo, goodsNo, supplyNo, "900", storageCode);
+        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(warehouseCode, materialCode, supplyNo, "900", storageCode);
         List<String> list2 = Arrays.asList(transportStor.getFixedBin().split(","));
 
 
         LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
-        qwStockWv2.eq(BusiStockWv::getGoodsNo, goodsNo);
+        qwStockWv2.eq(BusiStockWv::getMaterialCode, materialCode);
         qwStockWv2.eq(BusiStockWv::getStorTypeNo, storTypeNo);
         qwStockWv2.in(BusiStockWv::getStorageCode, list2);
         List<BusiStockWv> stocks = stockWvService.list(qwStockWv2);
 
         // 查找对应库存并减去
-//        List<BusiStock> stocks = this.getXbStock(storageCode,goodsNo,storTypeNo);
+//        List<BusiStock> stocks = this.getXbStock(storageCode,materialCode,storTypeNo);
 
         String unique = "";
         BusiStock stock1 = new BusiStock();
@@ -1690,7 +1689,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
         if (big3.compareTo(BigDecimal.ZERO) > 0) {
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-            qwStockWv.eq(BusiStockWv::getGoodsNo, goodsNo);
+            qwStockWv.eq(BusiStockWv::getMaterialCode, materialCode);
             qwStockWv.eq(BusiStockWv::getStorageType, CommonConstant.STOCK_STATUS_ZY);
             qwStockWv.gt(BusiStockWv::getStockNum, 0);
             List<BusiStockWv> list = stockWvService.list(qwStockWv);
@@ -1699,7 +1698,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 int sum = list.stream().mapToInt(item -> item.getStockNum().intValue()).sum();
 
                 LambdaQueryWrapper<BusiStockWv> qwStockWv1 = new LambdaQueryWrapper<>();
-                qwStockWv1.eq(BusiStockWv::getGoodsNo, goodsNo);
+                qwStockWv1.eq(BusiStockWv::getMaterialCode, materialCode);
                 qwStockWv1.eq(BusiStockWv::getStorageCode, storageCode);
                 qwStockWv1.lt(BusiStockWv::getStockNum, 0);
                 qwStockWv1.isNull(BusiStockWv::getUniqueNo);
@@ -1709,27 +1708,27 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                     int sum1 = list1.stream().mapToInt(item -> item.getStockNum().intValue()).sum();
                     if ((sum -= sum1) > 0) {
                         if (sum - big3.intValue() > 0) {
-//                            storageCode,goodsNo,storTypeNo
+//                            storageCode,materialCode,storTypeNo
                             BusiStock stock = new BusiStock();
 
-                            stock.setGoodsNo(goodsNo);
+                            stock.setMaterialCode(materialCode);
                             stock.setStorageCode(storageCode);
                             stock.setStockNum(big3);
                             stock.setUseableNum(BigDecimal.ZERO);
                             stock.setStorageType(CommonConstant.STOCK_STATUS_QL);
-                            stock.setWhNo(whNo);
+                            stock.setWarehouseCode(warehouseCode);
                             String stockNo = WmsStockUtil.getUniqueNo(stock);
                             stock.setUniqueNo(stockNo);
                             this.save(stock);
                             big3 = BigDecimal.ZERO;
                         } else {
                             BusiStock stock = new BusiStock();
-                            stock.setGoodsNo(goodsNo);
+                            stock.setMaterialCode(materialCode);
                             stock.setStorageCode(storageCode);
                             stock.setStockNum(new BigDecimal(sum));
                             stock.setUseableNum(BigDecimal.ZERO);
                             stock.setStorageType(CommonConstant.STOCK_STATUS_QL);
-                            stock.setWhNo(whNo);
+                            stock.setWarehouseCode(warehouseCode);
                             String stockNo = WmsStockUtil.getUniqueNo(stock);
                             stock.setUniqueNo(stockNo);
                             this.save(stock);
@@ -1747,17 +1746,17 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             // 生成迂回日计划
             BusiDayPlan dayPlan = new BusiDayPlan();
 
-            dayPlan.setWhCusCode(BUSI_DEFAULT_WHNO_100);
-            dayPlan.setWhNo(BUSI_DEFAULT_WHNO_100);
+            dayPlan.setWhCusCode(BUSI_DEFAULT_warehouseCode_100);
+            dayPlan.setWarehouseCode(BUSI_DEFAULT_warehouseCode_100);
             dayPlan.setFacName("");
             dayPlan.setPlanId(code);
             dayPlan.setNum(big3.intValue());
 
-            BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+            BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
             BaseSupply supply = supplyService.getBySuplyCode(supplyNo);
 
-            dayPlan.setPartCode(goodsNo);
-            dayPlan.setPartName(goods.getGoodsName());
+            dayPlan.setPartCode(materialCode);
+            dayPlan.setPartName(goods.getMaterialName());
             dayPlan.setSupCusCode(supplyNo);
             dayPlan.setSupCusName(supply.getSupplyZhName());
             dayPlan.setPlanType(CommonConstant.PLAN_TYPE_YHJH);
@@ -1774,27 +1773,27 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
 
-    public String updateStock(String goodsNo, BigDecimal big3, String storageCode, String storTypeNo, String workNo) {
+    public String updateStock(String materialCode, BigDecimal big3, String storageCode, String storTypeNo, String workNo) {
 
         // 通过工位查询对应物料运输信息中的固定储位
         List<String> list2 = Arrays.asList(storageCode.split(","));
 
         LambdaQueryWrapper<BusiWorkInfo> qwWorkInfo = new LambdaQueryWrapper<>();
         qwWorkInfo.eq(BusiWorkInfo::getWorkNo, workNo);
-        qwWorkInfo.eq(BusiWorkInfo::getGoodsNo, goodsNo);
+        qwWorkInfo.eq(BusiWorkInfo::getMaterialCode, materialCode);
         BusiWorkInfo workInfo = workInfoService.getOne(qwWorkInfo);
 
         LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
-        qwStockWv2.eq(BusiStockWv::getGoodsNo, goodsNo);
+        qwStockWv2.eq(BusiStockWv::getMaterialCode, materialCode);
         qwStockWv2.eq(BusiStockWv::getStorTypeNo, storTypeNo);
         qwStockWv2.eq(BusiStockWv::getStorageType, "zy");
         qwStockWv2.gt(BusiStockWv::getStockNum, 0);
-        qwStockWv2.eq(BusiStockWv::getSuplyCode, workInfo.getSuplyCode());
+        qwStockWv2.eq(BusiStockWv::getSupplierCode, workInfo.getSupplierCode());
         qwStockWv2.in(BusiStockWv::getStorageCode, list2);
         List<BusiStockWv> stocks = stockWvService.list(qwStockWv2);
 
         // 查找对应库存并减去
-//        List<BusiStock> stocks = this.getXbStock(storageCode,goodsNo,storTypeNo);
+//        List<BusiStock> stocks = this.getXbStock(storageCode,materialCode,storTypeNo);
 
         if (CollectionUtils.isEmpty(stocks)) {
             throw new JeecgBootException("S016(15):可用子件不足！");
@@ -1843,8 +1842,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public List<BusiStock> getXbStock(String storageCode, String goodsNo, String storTypeNo) {
-        return stockMapper.getXbStock(storageCode, goodsNo, storTypeNo);
+    public List<BusiStock> getXbStock(String storageCode, String materialCode, String storTypeNo) {
+        return stockMapper.getXbStock(storageCode, materialCode, storTypeNo);
     }
 
     @Override
@@ -1872,7 +1871,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         if(StringUtil.isEmpty(stock.getBarCode())){
             try {
                 LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                qw.eq(BaseGoods::getGoodsNo, stock.getGoodsNo());
+                qw.eq(BaseGoods::getMaterialCode, stock.getMaterialCode());
                 BaseGoods baseGoods = baseGoodsService.getOne(qw);
                 stock.setBarCode(baseGoods.getBarCode());
             } catch (Exception e) {
@@ -1969,11 +1968,11 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             }
             if (bin != null) {
                 binNo = bin.getBinNo();
-                ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
+                ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
                 ydkc.setStorTypeNo(bin.getGoodsStorTypeNo());
                 ydkc.setStorTypeName(storType.getStorTypeName());
                 ydkc.setStorageCode(binNo);
-                ydkc.setWhNo(bin.getWhNo());
+                ydkc.setWarehouseCode(bin.getWarehouseCode());
             }else{
                 ydkc.setStorageCode("");
             }
@@ -2026,13 +2025,13 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 } else {
                     binNo = bin.getBinNo();
                 }
-                ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
+                ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
                 ydkc.setStorTypeNo(bin.getGoodsStorTypeNo());
                 if (storType != null) {
                     ydkc.setStorTypeName(storType.getStorTypeName());
                 }
                 ydkc.setStorageCode(binNo);
-                ydkc.setWhNo(bin.getWhNo());
+                ydkc.setWarehouseCode(bin.getWarehouseCode());
             } else {
                 ydkc.setStorageCode(loginUser.getWorkNo());
             }
@@ -2045,7 +2044,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
             try {
                 LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                qw.eq(BaseGoods::getGoodsNo, ydkc.getGoodsNo());
+                qw.eq(BaseGoods::getMaterialCode, ydkc.getMaterialCode());
                 BaseGoods baseGoods = baseGoodsService.getOne(qw);
                 ydkc.setBarCode(baseGoods.getBarCode());
             } catch (Exception e) {
@@ -2057,7 +2056,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public String stockYD(String stackNo, String linkNo, String binNo,String whNo) {
+    public String stockYD(String stackNo, String linkNo, String binNo,String warehouseCode) {
         LoginUser loginUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
 
         BaseBin bin = null;
@@ -2069,8 +2068,8 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                         .or().eq(BaseBin::getRfid, binNo);
                 bin = binService.getOne(qwBin, false);
             }else{
-                if (StringUtil.isNotEmpty(whNo)){
-                    bin = binService.getByBinNoOrRfid(binNo,whNo);
+                if (StringUtil.isNotEmpty(warehouseCode)){
+                    bin = binService.getByBinNoOrRfid(binNo,warehouseCode);
                 }else {
                     bin = binService.getByBinNoOrRfid(binNo);
                 }
@@ -2098,13 +2097,13 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 } else {
                     binNo = bin.getBinNo();
                 }
-                ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
+                ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
                 ydkc.setStorTypeNo(bin.getGoodsStorTypeNo());
                 if (storType != null) {
                     ydkc.setStorTypeName(storType.getStorTypeName());
                 }
                 ydkc.setStorageCode(binNo);
-                ydkc.setWhNo(bin.getWhNo());
+                ydkc.setWarehouseCode(bin.getWarehouseCode());
             } else {
                 ydkc.setStorageCode(loginUser.getWorkNo());
             }
@@ -2117,7 +2116,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
             ydkc.setStorageType("lp");
             try {
                 LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                qw.eq(BaseGoods::getGoodsNo, ydkc.getGoodsNo());
+                qw.eq(BaseGoods::getMaterialCode, ydkc.getMaterialCode());
                 BaseGoods baseGoods = baseGoodsService.getOne(qw);
                 ydkc.setBarCode(baseGoods.getBarCode());
             } catch (Exception e) {
@@ -2153,7 +2152,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 BusiStock ydkc = new BusiStock();
                 BeanUtils.copyProperties(stockWv, ydkc);
                 if (bin != null) {
-                    ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
+                    ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
                     ydkc.setStorTypeNo(bin.getGoodsStorTypeNo());
                     ydkc.setStorTypeName(storType.getStorTypeName());
                     ydkc.setStorageCode(bin.getBinNo());
@@ -2162,7 +2161,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                     }else {
                         ydkc.setStorageType(storType.getStockType());
                     }
-                    ydkc.setWhNo(bin.getWhNo());
+                    ydkc.setWarehouseCode(bin.getWarehouseCode());
                 }
                 if (StringUtil.isNotEmpty(linkType)&& linkType.contains(ReqTypeConstant.REQ_TYPE_PLD)
                         ) {
@@ -2172,10 +2171,10 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
 
                 }
                 if(StringUtil.isNotEmpty(supCode)){
-                    ydkc.setSuplyCode(supCode);
+                    ydkc.setSupplierCode(supCode);
                 }
                 if(StringUtil.isNotEmpty(supName)){
-                    ydkc.setSuplyName(supName);
+                    ydkc.setSupplierName(supName);
                 }
                 if (wmsCheckUtil.getProdHL()){
                     if ("HPD".equals(linkType)){
@@ -2219,7 +2218,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
         try {
             LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-            qw.eq(BaseGoods::getGoodsNo, stock.getGoodsNo());
+            qw.eq(BaseGoods::getMaterialCode, stock.getMaterialCode());
             BaseGoods baseGoods = baseGoodsService.getOne(qw);
             stock.setBarCode(baseGoods.getBarCode());
         } catch (Exception e) {
@@ -2243,6 +2242,17 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
+    public void updateStockStorageCode(String stackNo, String storageCode) {
+        LambdaQueryWrapper<BusiStock> qw = new LambdaQueryWrapper<>();
+        qw.eq(BusiStock::getStackNo, stackNo);
+        List<BusiStock> stocks = this.list(qw);
+        for (BusiStock stock : stocks) {
+            stock.setStorageCode(storageCode);
+            this.updateById(stock);
+        }
+    }
+
+    @Override
     public IPage<BusiStock> getSXStockKwkc(Page<BusiStock> page, BusiStock stock) {
         return stockMapper.getSXStockKwkc(page, stock);
     }
@@ -2258,42 +2268,42 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public List<BusiStock> getMergeStock1(String whNo, String goodsNo, String batchNo, String useType, String storTypeNos, String binv, String suplyCode, String macBin) {
+    public List<BusiStock> getMergeStock1(String warehouseCode, String materialCode, String batchNo, String useType, String storTypeNos, String binv, String supplierCode, String macBin) {
         List<BusiStock> mergeStock1 = null;
         if (!wmsCheckUtil.getProdLw() && !wmsCheckUtil.getProdHL()) {
-            mergeStock1 = stockMapper.getMergeStock1(whNo, goodsNo, batchNo, useType, storTypeNos, binv, suplyCode);
+            mergeStock1 = stockMapper.getMergeStock1(warehouseCode, materialCode, batchNo, useType, storTypeNos, binv, supplierCode);
         } else {
             if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)){
-                mergeStock1 = stockMapper.getMergeStockLwOracle(whNo, goodsNo, batchNo, useType, storTypeNos, binv, suplyCode,macBin);
+                mergeStock1 = stockMapper.getMergeStockLwOracle(warehouseCode, materialCode, batchNo, useType, storTypeNos, binv, supplierCode,macBin);
             }else {
                 // 是否排除冻结库存数据字典
                 String isDongJie = sysDictService.queryDictTextByKey(SX_IS_DONGJIE, "SXPAICHU");
                 if(StringUtils.isNotBlank(isDongJie)){
-                    mergeStock1 = stockMapper.getMergeStockSX(whNo, goodsNo, batchNo, useType, storTypeNos, binv, suplyCode,macBin);
+                    mergeStock1 = stockMapper.getMergeStockSX(warehouseCode, materialCode, batchNo, useType, storTypeNos, binv, supplierCode,macBin);
                 }else {
-                    mergeStock1 = stockMapper.getMergeStockLw(whNo, goodsNo, batchNo, useType, storTypeNos, binv, suplyCode,macBin);
+                    mergeStock1 = stockMapper.getMergeStockLw(warehouseCode, materialCode, batchNo, useType, storTypeNos, binv, supplierCode,macBin);
                 }
             }
         }
         return mergeStock1;
     }
     @Override
-    public List<BusiStock> getMergeStockLw(String whNo, String goodsNo, String batchNo, String useType, String storTypeNos, String binv, String suplyCode, String macBin) {
-        return stockMapper.getMergeStockLw(whNo, goodsNo, batchNo, useType, storTypeNos, binv, suplyCode,macBin);
+    public List<BusiStock> getMergeStockLw(String warehouseCode, String materialCode, String batchNo, String useType, String storTypeNos, String binv, String supplierCode, String macBin) {
+        return stockMapper.getMergeStockLw(warehouseCode, materialCode, batchNo, useType, storTypeNos, binv, supplierCode,macBin);
     }
     @Override
-    public List<BusiStock> getMergeStockSX(String whNo, String goodsNo, String batchNo, String useType, String storTypeNos, String binv, String suplyCode, String macBin) {
-        return stockMapper.getMergeStockSX(whNo, goodsNo, batchNo, useType, storTypeNos, binv, suplyCode,macBin);
-    }
-
-    @Override
-    public List<BusiStock> getMergeStock3(String whNo, String goodsNo, String batchNo, String useType, String uniqueNo) {
-        return stockMapper.getMergeStock3(whNo, goodsNo, batchNo, useType, uniqueNo);
+    public List<BusiStock> getMergeStockSX(String warehouseCode, String materialCode, String batchNo, String useType, String storTypeNos, String binv, String supplierCode, String macBin) {
+        return stockMapper.getMergeStockSX(warehouseCode, materialCode, batchNo, useType, storTypeNos, binv, supplierCode,macBin);
     }
 
     @Override
-    public List<BusiStock> getMergeStock2(String whNo, String goodsNo, String batchNo, String useType, String storageType, String storTypeNos) {
-        return stockMapper.getMergeStock2(whNo, goodsNo, batchNo, useType, storageType,storTypeNos);
+    public List<BusiStock> getMergeStock3(String warehouseCode, String materialCode, String batchNo, String useType, String uniqueNo) {
+        return stockMapper.getMergeStock3(warehouseCode, materialCode, batchNo, useType, uniqueNo);
+    }
+
+    @Override
+    public List<BusiStock> getMergeStock2(String warehouseCode, String materialCode, String batchNo, String useType, String storageType, String storTypeNos) {
+        return stockMapper.getMergeStock2(warehouseCode, materialCode, batchNo, useType, storageType,storTypeNos);
     }
 
 
@@ -2323,7 +2333,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
                 }
                 try {
                     LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                    qw.eq(BaseGoods::getGoodsNo, stock.getGoodsNo());
+                    qw.eq(BaseGoods::getMaterialCode, stock.getMaterialCode());
                     BaseGoods baseGoods = baseGoodsService.getOne(qw);
                     stock.setBarCode(baseGoods.getBarCode());
                 } catch (Exception e) {
@@ -2336,15 +2346,15 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
     }
 
     @Override
-    public List<BusiStock> getListByStorTypeNo(String goodsNo, String supplyNo, String storTypeNo, String orderBy) {
-        return stockMapper.getListByStorTypeNo(goodsNo, supplyNo, storTypeNo, orderBy);
+    public List<BusiStock> getListByStorTypeNo(String materialCode, String supplyNo, String storTypeNo, String orderBy) {
+        return stockMapper.getListByStorTypeNo(materialCode, supplyNo, storTypeNo, orderBy);
     }
 
 
 
     @Override
-    public BusiStock getListByStorTypeNoStockNum(String goodsNo, String supply, String storTypeNo, int intValue) {
-        return stockMapper.getListByStorTypeNoStockNum(goodsNo, supply, storTypeNo, intValue);
+    public BusiStock getListByStorTypeNoStockNum(String materialCode, String supply, String storTypeNo, int intValue) {
+        return stockMapper.getListByStorTypeNoStockNum(materialCode, supply, storTypeNo, intValue);
     }
 
     /**
@@ -2384,7 +2394,7 @@ public class BusiStockServiceImpl extends ServiceImpl<BusiStockMapper, BusiStock
         }
         try {
             LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-            qw.eq(BaseGoods::getGoodsNo, newLp.getGoodsNo());
+            qw.eq(BaseGoods::getMaterialCode, newLp.getMaterialCode());
             BaseGoods baseGoods = baseGoodsService.getOne(qw);
             newLp.setBarCode(baseGoods.getBarCode());
         } catch (Exception e) {

@@ -96,8 +96,8 @@
 				// }
 			},
 			// initCheckItem() {
-			// 	this.checkItem.goodsNo = this.taskItem.goodsNo
-			// 	this.checkItem.goodsName = this.taskItem.name
+			// 	this.checkItem.materialCode = this.taskItem.materialCode
+			// 	this.checkItem.materialName = this.taskItem.name
 			// 	this.checkItem.checkType = this.taskItem.checkType
 			// 	this.checkItem.checkNum = this.taskItem.taskNum
 			// 	this.checkItem.checkCode = this.taskItem.checkCode

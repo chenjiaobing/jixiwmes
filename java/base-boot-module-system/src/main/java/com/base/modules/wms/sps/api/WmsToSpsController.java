@@ -145,7 +145,7 @@ public class WmsToSpsController {
         String msg = "";
         try {
             dataShow = new ArrayList<>();
-            String whNo = "";
+            String warehouseCode = "";
 
             SpsDevice agv = null;
             SpsAgvAddr spsAgvAddr = null;
@@ -185,7 +185,7 @@ public class WmsToSpsController {
                         return Result.error("C202(05):未找到agv");
                     }
                     agvCode = agv.getDeviceNo();
-                    whNo = agv.getAttr1();
+                    warehouseCode = agv.getAttr1();
                 } else {
                     LambdaQueryWrapper<SpsDevice> qwDevice = new LambdaQueryWrapper<>();
                     qwDevice.eq(SpsDevice::getDeviceNo, agvCode);
@@ -193,7 +193,7 @@ public class WmsToSpsController {
                     if (agv == null) {
                         return Result.error("C202(06):未找到agv");
                     }
-                    whNo = agv.getAttr1();
+                    warehouseCode = agv.getAttr1();
                     stationName = agv.getDevicePosition();
                     spsAgvAddr = spsAgvAddrService.getByStationName(stationName);
                 }
@@ -316,7 +316,7 @@ public class WmsToSpsController {
                 }
             }
             bindingAgvService.saveBatch(bindingAgvs);
-//            msg = spsTaskService.mspSwitch(agvCode, null, null, whNo);
+//            msg = spsTaskService.mspSwitch(agvCode, null, null, warehouseCode);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }finally {
@@ -639,7 +639,7 @@ public class WmsToSpsController {
                     }
                     map.put("lineCont2", lineCont2);
                     if (stock != null) {
-                        String lineCont1 = "物料件号：{" + stock.getGoodsNo() + "}";
+                        String lineCont1 = "物料件号：{" + stock.getMaterialCode() + "}";
                         lineCont2 = "仓位：{" + binNo + "}";
                         String lineCont3 = "数量：{" + stock.getStockNum() + "}";
                         map.put("lineCont1", lineCont1);
@@ -700,7 +700,7 @@ public class WmsToSpsController {
         }
         map.put("lineCont2", lineCont2);
         if (stock != null) {
-            String lineCont1 = "物料件号：{" + stock.getGoodsNo() + "}";
+            String lineCont1 = "物料件号：{" + stock.getMaterialCode() + "}";
             lineCont2 = "仓位：{" + binNo + "}";
             String lineCont3 = "数量：{" + stock.getStockNum() + "}";
             map.put("lineCont1", lineCont1);
@@ -786,7 +786,7 @@ public class WmsToSpsController {
             }
             map.put("lineCont2", lineCont2);
             if (stock != null) {
-                String lineCont1 = "物料件号：{" + stock.getGoodsNo() + "}";
+                String lineCont1 = "物料件号：{" + stock.getMaterialCode() + "}";
                 lineCont2 = "仓位：{" + binNo + "}";
                 String lineCont3 = "库存：{" + stock.getStockNum() + "}";
                 map.put("lineCont1", lineCont1);
@@ -892,7 +892,7 @@ public class WmsToSpsController {
         if ("1".equals(device.getStatus())) {
             String attr4 = device.getAttr4();
             if (attr4.contains(id)){
-                Map<String, String> mapParam = spsTaskService.getMspDL(byId.getGoodsNo(),byId.getTarStorage(),big.intValue()+"",byId.getTaskNum().intValue()+"",bindingAgv.getAgvCode());
+                Map<String, String> mapParam = spsTaskService.getMspDL(byId.getMaterialCode(),byId.getTarStorage(),big.intValue()+"",byId.getTaskNum().intValue()+"",bindingAgv.getAgvCode());
                 spsToAgvUtil.postMsp(device,mapParam,map2);
             }else{
                 return Result.error("C202(21):墨水屏分拣任务未完成！");
@@ -903,7 +903,7 @@ public class WmsToSpsController {
             device.setAttr4(taskId);  // 绑定的小车号
             // 点亮工位
             // 调用墨水屏点亮接口
-            Map<String, String> mapParam = spsTaskService.getMspDL(byId.getGoodsNo(),byId.getTarStorage(),big.intValue()+"",byId.getTaskNum().intValue()+"",bindingAgv.getAgvCode());
+            Map<String, String> mapParam = spsTaskService.getMspDL(byId.getMaterialCode(),byId.getTarStorage(),big.intValue()+"",byId.getTaskNum().intValue()+"",bindingAgv.getAgvCode());
             spsToAgvUtil.postMsp(device,mapParam,map2);
             spsDeviceService.updateById(device);
         }

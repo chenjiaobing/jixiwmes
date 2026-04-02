@@ -33,7 +33,7 @@
         LEFT JOIN busi_resourse_use bru ON bb.bin_no = bru.RESOURSE_NO
         AND bru.status = 'occupy'
         WHERE
-        bb.wh_no = #{whNo}
+        bb.warehouse_code = #{warehouseCode}
         AND bb.GOODS_STOR_TYPE_NO = #{storType}
         AND bb.is_del = 0
         AND ( bs.STORAGE_CODE IS NOT NULL OR bru.status IS NOT NULL )
@@ -41,7 +41,7 @@
         bb.bin_no
         ) b ON bb.BIN_NO = b.bin_no
         WHERE
-        bb.wh_no = #{whNo}
+        bb.warehouse_code = #{warehouseCode}
         AND bb.GOODS_STOR_TYPE_NO = #{storType}
         AND bb.is_del = 0
         AND CAST ( bb.MAX_TRAY as  DECIMAL (10, 0) ) - IfNULL( b.occupy, 0 ) - IfNULL( bru.occupy, 0 ) &gt; 0
@@ -52,7 +52,7 @@
         SELECT
         a.BIN_NO
         ,a.GOODS_STOR_TYPE_NO
-        ,a.wh_no
+        ,a.warehouse_code
         ,concat(
         CASE 1
         WHEN b.GR_ORDER_BY1 THEN val1
@@ -177,7 +177,7 @@
         ) attr1
         FROM
         (SELECT
-        a.wh_no
+        a.warehouse_code
         ,a.GOODS_STOR_TYPE_NO
         ,a.BIN_NO
         ,SUBSTRING(a.BIN_NO, 1, 1) val1
@@ -209,10 +209,10 @@
         ) ab on A.BIN_NO = ab.TAR_STORAGE
         WHERE
         CAST ( ISNULL(A.MAX_TRAY, 1) AS DECIMAL ( 10, 0 ) ) - ISNULL(bs.stack_num, 0) - ISNULL(ab.a1, 0) > 0) a
-        LEFT JOIN conf_strategy_gr_order_by b on a.GOODS_STOR_TYPE_NO = b.STOR_TYPE_NO and a.wh_no = b.wh_no
+        LEFT JOIN conf_strategy_gr_order_by b on a.GOODS_STOR_TYPE_NO = b.STOR_TYPE_NO and a.warehouse_code = b.warehouse_code
         ) va
         WHERE
-        va.wh_no = #{ whNo }
+        va.warehouse_code = #{ warehouseCode }
         AND va.GOODS_STOR_TYPE_NO = #{ storType }
         <if test="excBinNos !=null and excBinNos.size() > 0">
             and va.BIN_NO not in
@@ -230,14 +230,14 @@
         SELECT
         va.BIN_NO,
         va.GOODS_STOR_TYPE_NO,
-        va.wh_no,
+        va.warehouse_code,
         va.ATTR1
         FROM
         (
         SELECT
         a.BIN_NO,
         a.GOODS_STOR_TYPE_NO,
-        a.wh_no,
+        a.warehouse_code,
         (
         CASE
 
@@ -473,7 +473,7 @@
         FROM
         (
         SELECT
-        a.wh_no,
+        a.warehouse_code,
         a.GOODS_STOR_TYPE_NO,
         a.BIN_NO,
         substr( a.BIN_NO, 1, 1 ) val1,
@@ -551,11 +551,11 @@
         AND a.tenant_id = 0
         ) a
         LEFT JOIN conf_strategy_gr_order_by b ON a.GOODS_STOR_TYPE_NO = b.STOR_TYPE_NO
-        AND a.wh_no = b.wh_no
+        AND a.warehouse_code = b.warehouse_code
         AND b.tenant_id = 0
         ) va
         WHERE
-        va.wh_no = #{ whNo }
+        va.warehouse_code = #{ warehouseCode }
         AND va.GOODS_STOR_TYPE_NO = #{ storType }
         <if test="excBinNos !=null and excBinNos.size() > 0">
             and va.BIN_NO not in
@@ -580,13 +580,13 @@
         GROUP BY bsbi.supply_no
         ) bsbi ON bsb.supply_no = bsbi.SUPPLY_NO
         LEFT JOIN (
-        select count(1) as occupy,a.SUPLY_CODE as SUPLY_CODE from (
-        SELECT bs.STORAGE_CODE STORAGE_CODE, SUM ( bs.STOCK_NUM ) STOCK_NUM,bs.SUPLY_CODE FROM getmergestock bs WHERE
+        select count(1) as occupy,a.supplier_code as supplier_code from (
+        SELECT bs.STORAGE_CODE STORAGE_CODE, SUM ( bs.STOCK_NUM ) STOCK_NUM,bs.supplier_code FROM getmergestock bs WHERE
         bs.STOCK_NUM > 0
-        GROUP BY bs.STORAGE_CODE,bs.SUPLY_CODE
-        ) a GROUP BY a.SUPLY_CODE
-        ) bs ON bs.SUPLY_CODE = bsb.supply_no
-        where bs.SUPLY_CODE = #{suplyCode}
+        GROUP BY bs.STORAGE_CODE,bs.supplier_code
+        ) a GROUP BY a.supplier_code
+        ) bs ON bs.supplier_code = bsb.supply_no
+        where bs.supplier_code = #{supplierCode}
         ORDER BY can_use_storage ASC
 
     </select>
@@ -599,7 +599,7 @@
         FROM
         (
         SELECT
-        a.wh_no
+        a.warehouse_code
         ,a.GOODS_STOR_TYPE_NO
         ,a.BIN_NO
         ,LPAD(a.AXIS_Z0,3,'0') AXIS_Z0
@@ -608,7 +608,7 @@
         ,LPAD(a.AXIS_X,3,'0') AXIS_X
         ,AXIS_X0
         ,NVL( a.BIN_GROUP, 'Z' ) BIN_GROUP
-        ,NVL(bs1.GOODS_NO, '0000000000') AXIS_A
+        ,NVL(bs1.material_code, '0000000000') AXIS_A
         FROM
         base_bin a
         LEFT JOIN (
@@ -637,7 +637,7 @@
         LEFT JOIN (
         SELECT
         STORAGE_CODE,
-        GOODS_NO
+        material_code
         FROM
         busi_stock bs
         WHERE
@@ -645,7 +645,7 @@
         AND bs.tenant_id = 0
         GROUP BY
         STORAGE_CODE,
-        GOODS_NO
+        material_code
         HAVING
         SUM( STOCK_NUM ) > 0
         ) bs1 ON SUBSTR(bs1.STORAGE_CODE, 1, LENGTH(bs1.STORAGE_CODE)-1) = SUBSTR(A.BIN_NO, 1, LENGTH(A.BIN_NO)-1) and a.GOODS_STOR_TYPE_NO = '300'
@@ -679,10 +679,10 @@
         </if>
         ) A
         WHERE
-        a.WH_NO = #{whNo}
+        a.warehouse_code = #{warehouseCode}
         AND a.GOODS_STOR_TYPE_NO = #{storeType}
         AND NOT EXISTS(SELECT 1 FROM BUSI_TASK_IM AA WHERE SUBSTR(AA.TAR_STORAGE, 1, LENGTH(AA.TAR_STORAGE)-1) = SUBSTR(A.BIN_NO, 1, LENGTH(A.BIN_NO)-1) AND AA.TASK_TYPE = 'shangjia' AND AA.TASK_STATUS in ('zxz','dzx','wwc') AND a.GOODS_STOR_TYPE_NO = '300')
-        AND (A.AXIS_A = '0000000000' OR A.AXIS_A = #{goodsNo})
+        AND (A.AXIS_A = '0000000000' OR A.AXIS_A = #{materialCode})
         <if test="roadWay != null and roadWay != ''">
             AND a.AXIS_X0 = #{roadWay}
         </if>
@@ -727,7 +727,7 @@
         ,B.AXIS_X0
         FROM
         BASE_BIN B
-        LEFT JOIN GETMERGESTOCK A ON A.STORAGE_CODE = B.BIN_NO AND A.GOODS_NO = #{goodsNo} AND A.STOCK_NUM > 0
+        LEFT JOIN GETMERGESTOCK A ON A.STORAGE_CODE = B.BIN_NO AND A.material_code = #{materialCode} AND A.STOCK_NUM > 0
         WHERE
         B.GOODS_STOR_TYPE_NO = '300'
         GROUP BY B.AXIS_X0
@@ -737,7 +737,7 @@
         ,B.AXIS_X0
         FROM
         BASE_BIN B
-        LEFT JOIN BUSI_TASK_IM A ON A.TAR_STORAGE = B.BIN_NO AND A.TASK_STATUS in ('zxz','dzx','wwc')  AND A.GOODS_NO = #{goodsNo}
+        LEFT JOIN BUSI_TASK_IM A ON A.TAR_STORAGE = B.BIN_NO AND A.TASK_STATUS in ('zxz','dzx','wwc')  AND A.material_code = #{materialCode}
         WHERE B.GOODS_STOR_TYPE_NO = '300'
         GROUP BY B.AXIS_X0
         ) A
@@ -769,7 +769,7 @@
         ,B.AXIS_X
         FROM
         BASE_BIN B
-        LEFT JOIN GETMERGESTOCK A ON A.STORAGE_CODE = B.BIN_NO AND A.GOODS_NO = #{goodsNo} AND A.STOCK_NUM > 0
+        LEFT JOIN GETMERGESTOCK A ON A.STORAGE_CODE = B.BIN_NO AND A.material_code = #{materialCode} AND A.STOCK_NUM > 0
         WHERE
         B.GOODS_STOR_TYPE_NO = '300'
         GROUP BY B.AXIS_X0,B.AXIS_X
@@ -779,7 +779,7 @@
         ,B.AXIS_X0,B.AXIS_X
         FROM
         BASE_BIN B
-        LEFT JOIN BUSI_TASK_IM A ON A.TAR_STORAGE = B.BIN_NO AND A.TASK_STATUS in ('zxz','dzx','wwc')  AND A.GOODS_NO = #{goodsNo}
+        LEFT JOIN BUSI_TASK_IM A ON A.TAR_STORAGE = B.BIN_NO AND A.TASK_STATUS in ('zxz','dzx','wwc')  AND A.material_code = #{materialCode}
         WHERE B.GOODS_STOR_TYPE_NO = '300'
         GROUP BY B.AXIS_X0,B.AXIS_X
         ) A

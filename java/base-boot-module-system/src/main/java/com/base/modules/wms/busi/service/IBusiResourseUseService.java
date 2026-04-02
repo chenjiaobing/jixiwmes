@@ -12,7 +12,7 @@ import com.base.modules.wms.busi.entity.BusiTaskIm;
  */
 public interface IBusiResourseUseService extends IService<BusiResourseUse> {
     void generateResource (BusiTaskIm onlineTask);
-    void generateResourse(String whNo, String taskNo, String resourseNo);
+    void generateResourse(String warehouseCode, String taskNo, String resourseNo);
 
     void generateResourceBin(BusiTaskIm taskIm);
 

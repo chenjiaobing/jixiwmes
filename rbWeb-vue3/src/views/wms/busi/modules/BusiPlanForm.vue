@@ -10,10 +10,10 @@
             </a-form-model-item>
           </a-col> -->
           <a-col :span="span">
-            <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
+            <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
               <j-search-select-tag
-                v-model="model.whNo"
-                dict="conf_wh,wh_name,wh_no"
+                v-model="model.warehouseCode"
+                dict="conf_wh,wh_name,warehouse_code"
                 :placeholder="$t('请选择仓库代码')"
                 disabled
               />
@@ -30,7 +30,7 @@
                 v-model="model.vsnCode"
                 field="vsnCode"
                 org-fields="mother_no1,whole_zh_name,whole_supply_no,whole_supply,unit"
-                dest-fields="vsnCode,fulfilProd,suplyCode,suplyName,unit"
+                dest-fields="vsnCode,fulfilProd,supplierCode,supplierName,unit"
                 code="base_bom"
                 :multi="false"
                 disabled
@@ -44,13 +44,13 @@
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="span">
-            <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
-              <a-input v-model="model.suplyCode" :placeholder="$t('请输入供应商代码')" disabled></a-input>
+            <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
+              <a-input v-model="model.supplierCode" :placeholder="$t('请输入供应商代码')" disabled></a-input>
             </a-form-model-item>
           </a-col>
          <a-col :span="span">
-            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
+            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
             </a-form-model-item>
           </a-col> -->
           <!-- <a-col :span="span">
@@ -219,8 +219,8 @@ export default {
         mesNo: [{ required: true, message: '请输入MES计划编号!' }],
         vsnCode: [{ required: true, message: '请输入VSN编码!' }],
         fulfilProd: [{ required: true, message: '请输入VSN名称!' }],
-        suplyCode: [{ required: true, message: '请输入供应商代码!' }],
-        suplyName: [{ required: true, message: '请输入供应商名称!' }],
+        supplierCode: [{ required: true, message: '请输入供应商代码!' }],
+        supplierName: [{ required: true, message: '请输入供应商名称!' }],
         unit: [{ required: true, message: '请输入单位!' }],
         planType: [{ required: true, message: '请输入计划类型!' }],
         planType: [{ required: true, message: '请输入计划类型!' }],
@@ -231,7 +231,7 @@ export default {
         planTime: [{ required: true, message: '请输入生产时间!' }],
         status: [{ required: true, message: '请输入状态!' }],
         priority: [{ required: true, message: '请输入优先级!' }],
-        whNo: [{ required: true, message: '请输入仓库代码!' }],
+        warehouseCode: [{ required: true, message: '请输入仓库代码!' }],
         beforePlanDate: [{ required: true, message: '请输入提前准备时间(小时)!' }],
       },
       url: {

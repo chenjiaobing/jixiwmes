@@ -199,7 +199,7 @@ public class BaseBomServiceImpl extends ServiceImpl<BaseBomMapper, BaseBom> impl
 		Map<String, BigDecimal> stockMap = new HashMap<>();
 		for (BusiStockWv stockWv : stockWvs) {
 			// 转map方便计算
-			stockMap.put(stockWv.getGoodsNo(),stockWv.getStockNum());
+			stockMap.put(stockWv.getMaterialCode(),stockWv.getStockNum());
 		}
 
 		BaseBom boms1 = baseBomMapper.getOneBomByVsn(vsn);

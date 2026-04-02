@@ -17,12 +17,12 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-              <a-input :placeholder="$t('请输入物料件号')" v-model="table1.queryParam.goodsNo"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model="table1.queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料名称')">
-              <a-input :placeholder="$t('请输入物料名称')" v-model="table1.queryParam.goodsName"></a-input>
+              <a-input :placeholder="$t('请输入物料名称')" v-model="table1.queryParam.materialName"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -32,7 +32,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商名称')">
-              <a-input :placeholder="$t('请输入供应商名称')" v-model="table1.queryParam.supplyName"></a-input>
+              <a-input :placeholder="$t('请输入供应商名称')" v-model="table1.queryParam.supplierName"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -163,27 +163,27 @@ export default {
             title:this.$t('供应商代码'),
             align:"center",
             // dataIndex: 'supplyNo',
-            dataIndex: 'suplyCode',
+            dataIndex: 'supplierCode',
             width:100
           },
           {
             title:this.$t('供应商名称'),
             align:"center",
-            dataIndex: 'suplyName',
+            dataIndex: 'supplierName',
             width:100,
             ellipsis: true,
           },
           {
             title:this.$t('物料件号'),
             align:"center",
-            dataIndex: 'goodsNo',
+            dataIndex: 'materialCode',
             width:100,
             ellipsis: true,
           },
           {
             title:this.$t('物料名称'),
             align:"center",
-            dataIndex: 'goodsName',
+            dataIndex: 'materialName',
             width:100,
             ellipsis: true,
           },
@@ -285,8 +285,8 @@ export default {
       let confirmTitle = ''
       let goodsSupply = that.table1.selectionRows[0]
       let param = {
-        goodsNo: goodsSupply.goodsNo,
-        suplyCode: goodsSupply.supplyGoodsNo,
+        materialCode: goodsSupply.materialCode,
+        supplierCode: goodsSupply.supplyGoodsNo,
         freezeType: type
       }
       if(!that.table2.selectionRows || that.table2.selectionRows.length == 0) {
@@ -436,8 +436,8 @@ export default {
       }
       this.onClearSelected2()
       let params = this.getQueryParams2();//查询条件
-      params.goodsNo = param.goodsNo
-      params.suplyCode = param.supplyNo
+      params.materialCode = param.materialCode
+      params.supplierCode = param.supplyNo
       this.table2.loading = true;
       getAction(this.url.getStockListPage, params).then((res) => {
         if (res.success) {

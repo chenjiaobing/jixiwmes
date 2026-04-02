@@ -143,14 +143,14 @@ public class GmController {
         String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_OM, busiOmPage.getOmType());
         busiOmPage.setOmNo(code);
         busiOmPage.setIsGenerate(BUSI_DEFAULT_STATUS_0);
-        busiPlan.setWhCusCode(busiOmPage.getWhNo());//仓库编码
+        busiPlan.setWhCusCode(busiOmPage.getWarehouseCode());//仓库编码
         BeanUtils.copyProperties(busiOmPage, busiPlan);
         busiPlan.setSysOrgCode(busiOmPage.getSysOrgCode());//所属部门
         busiPlan.setFaliaoDate(busiOmPage.getPlanTime());//发料时间
         busiPlan.setFacAddr(busiOmPage.getOmsReceiverAddr());//收获人详细地址
         busiPlan.setExpressNo(busiOmPage.getOmsShipmentsTrackingNumber());//物流单号
         busiPlan.setRemark(busiOmPage.getRemark());//备注
-        busiPlan.setWhNo(busiOmPage.getWhNo());//仓库编号
+        busiPlan.setWarehouseCode(busiOmPage.getWarehouseCode());//仓库编号
         busiPlan.setPlanType(busiOmPage.getOmType());//出库类型
         busiPlan.setOmsOrderid(busiOmPage.getPlanUser());//oms订单号
         busiPlan.setTqzbDate(BUSI_DEFAULT_STATUS_1);//oms订单号
@@ -175,7 +175,7 @@ public class GmController {
         Integer lineItemNo = 0;
         List<BusiOmInfo> busiOmInfoList = busiOmPage.getBusiOmInfoList();
         for (BusiOmInfo info : busiOmInfoList) {
-            if (StringUtil.isEmpty(info.getGoodsNo())) {
+            if (StringUtil.isEmpty(info.getMaterialCode())) {
                 return Result.error("C009(04):物料件号不能为空");
             }
 //            if (info.getPlanNum() == null) {
@@ -286,12 +286,12 @@ public class GmController {
             int dataType = data.getInt("dataType");
             if (baseGoodsPage != null) {
                 LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                qw.eq(BaseGoods::getGoodsNo, baseGoodsPage.getGoodsNo());
+                qw.eq(BaseGoods::getMaterialCode, baseGoodsPage.getMaterialCode());
                 BaseGoods baseGoods1 = baseGoodsService.getOne(qw);
                 //查询物料供应商子数据
                 LambdaQueryWrapper<BaseGoodsSupply> qw2 = new LambdaQueryWrapper<>();
-                qw2.eq(BaseGoodsSupply::getWhNo, baseGoodsPage.getWhNo());
-                qw2.eq(BaseGoodsSupply::getGoodsNo, baseGoodsPage.getGoodsNo());
+                qw2.eq(BaseGoodsSupply::getWarehouseCode, baseGoodsPage.getWarehouseCode());
+                qw2.eq(BaseGoodsSupply::getMaterialCode, baseGoodsPage.getMaterialCode());
                 BaseGoodsSupply baseGoodsSupplycx = baseGoodsSupplyService.getOne(qw2, false);
                 BeanUtils.copyProperties(baseGoodsPage, baseGoods);
                 baseGoods.setIsDel(0);
@@ -312,7 +312,7 @@ public class GmController {
                 //是否启用入库批
                 baseGoods.setIsBatch(0);
                 //物料编码外部
-                baseGoods.setGoodsNoOut(baseGoods.getGoodsNo());
+                baseGoods.setMaterialCodeOut(baseGoods.getMaterialCode());
                 //库存上限
                 baseGoods.setMaxStock("100");
                 //库存下限
@@ -333,18 +333,18 @@ public class GmController {
                 if (dataType == CommonConstant2022.DATATYPE_ZERO) {
                     List<BaseGoodsSupply> baseGoodsSupplyList = new ArrayList<>();
                     BaseGoodsSupply baseGoodsSupply = new BaseGoodsSupply();
-                    baseGoodsSupply.setSupplyName(baseGoodsPage.getSupplyName());
+                    baseGoodsSupply.setSupplierName(baseGoodsPage.getSupplierName());
                     baseGoodsSupply.setSupplyNo(baseGoodsPage.getSupplyNo());
-                    baseGoodsSupply.setGoodsNo(baseGoodsPage.getGoodsNo());
-                    baseGoodsSupply.setGoodsName(baseGoodsPage.getGoodsName());
+                    baseGoodsSupply.setMaterialCode(baseGoodsPage.getMaterialCode());
+                    baseGoodsSupply.setMaterialName(baseGoodsPage.getMaterialName());
                     baseGoodsSupply.setDmBoxNum("4");
                     baseGoodsSupply.setDmNum("5");
                     baseGoodsSupply.setEachDBoxNum("20");
                     baseGoodsSupply.setMianjianType("mianjian");
                     baseGoodsSupply.setIsSongjian(0);
                     baseGoodsSupply.setIsStack("0");
-                    baseGoodsSupply.setWhNo(baseGoodsPage.getWhNo());
-                    baseGoodsSupply.setSupplyGoodsNo(baseGoodsPage.getGoodsNo());
+                    baseGoodsSupply.setWarehouseCode(baseGoodsPage.getWarehouseCode());
+                    baseGoodsSupply.setSupplyGoodsNo(baseGoodsPage.getMaterialCode());
                     baseGoodsSupplyList.add(baseGoodsSupply);
                     baseGoodsPage.setBaseGoodsSupplyList(baseGoodsSupplyList);
                     if (baseGoods1 != null) {
@@ -355,18 +355,18 @@ public class GmController {
                             List<BaseGoodsSupply> baseGoodsSupplieslist1 = new ArrayList<>();
                             //物料供应商子数据
                             BaseGoodsSupply baseGoodsSupply1 = new BaseGoodsSupply();
-                            baseGoodsSupply1.setSupplyName(baseGoodsPage.getSupplyName());
+                            baseGoodsSupply1.setSupplierName(baseGoodsPage.getSupplierName());
                             baseGoodsSupply1.setSupplyNo(baseGoodsPage.getSupplyNo());
-                            baseGoodsSupply1.setGoodsNo(baseGoodsPage.getGoodsNo());
-                            baseGoodsSupply1.setGoodsName(baseGoodsPage.getGoodsName());
+                            baseGoodsSupply1.setMaterialCode(baseGoodsPage.getMaterialCode());
+                            baseGoodsSupply1.setMaterialName(baseGoodsPage.getMaterialName());
                             baseGoodsSupply1.setDmBoxNum("4");
                             baseGoodsSupply1.setDmNum("5");
                             baseGoodsSupply1.setEachDBoxNum("20");
                             baseGoodsSupply1.setMianjianType("mianjian");
                             baseGoodsSupply1.setIsSongjian(0);
                             baseGoodsSupply1.setIsStack("0");
-                            baseGoodsSupply1.setSupplyGoodsNo(baseGoodsPage.getGoodsNo());
-                            baseGoodsSupply1.setWhNo(baseGoodsPage.getWhNo());
+                            baseGoodsSupply1.setSupplyGoodsNo(baseGoodsPage.getMaterialCode());
+                            baseGoodsSupply1.setWarehouseCode(baseGoodsPage.getWarehouseCode());
                             baseGoodsSupplieslist1.add(baseGoodsSupply1);
                             baseGoodsSupplyService.save(baseGoodsSupply1);
                             //物料运输子仓位

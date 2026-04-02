@@ -143,11 +143,11 @@ public class BusiPandianCmpre implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
     /**备注*/
     @Excel(name = "备注", width = 15)
     @ApiModelProperty(value = "备注")
@@ -176,7 +176,7 @@ public class BusiPandianCmpre implements Serializable {
 
     /**仓库*/
     @ApiModelProperty(value = "仓库")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 
     /**特殊库存*/
     @ApiModelProperty(value = "特殊库存")

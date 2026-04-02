@@ -17,12 +17,12 @@
           </a-col>-->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商代码')">
-              <a-input v-model="queryParam.suplyCode" :placeholder="$t('请输入供应商代码')" />
+              <a-input v-model="queryParam.supplierCode" :placeholder="$t('请输入供应商代码')" />
             </a-form-item>
           </a-col>
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商名称')">
-             <a-input v-model="queryParam.suplyName" :placeholder="$t('请输入供应商名称')"/>
+             <a-input v-model="queryParam.supplierName" :placeholder="$t('请输入供应商名称')"/>
             </a-form-item>
           </a-col>-->
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -501,12 +501,12 @@ export default {
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode',
+          dataIndex: 'supplierCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName',
+          dataIndex: 'supplierName',
         },
         // {
         //   title: this.$t('采购订单'),
@@ -736,8 +736,8 @@ export default {
       let fieldList = []
       fieldList.push({ type: 'string', value: 'imNo', text: '收货计划单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'orderType', text: '订单类型', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierCode', text: '供应商代码', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierName', text: '供应商名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'cusNo', text: '采购订单', dictCode: '' })
       fieldList.push({ type: 'string', value: 'platformCode', text: '月台编码', dictCode: '' })
       fieldList.push({ type: 'int', value: 'isYuyue', text: '是否预约', dictCode: '' })

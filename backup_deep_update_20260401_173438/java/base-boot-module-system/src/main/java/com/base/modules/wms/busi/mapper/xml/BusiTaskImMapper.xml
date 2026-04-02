@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiTaskImMapper">
+
+    <delete id="deleteByImNo">
+        delete
+        from busi_task_im
+        where LINK_NO = #{imNo}
+    </delete>
+    <select id="getCountJyTaskNum" resultType="java.lang.Integer">
+        SELECT COUNT ( 1 ) FROM busi_task_im
+        WHERE
+        TASK_TYPE = 'jianyan'
+        AND ( TASK_STATUS = 'wwc')
+        AND LINK_NO = #{ linkNo }
+        <if test="goodsNo != null and goodsNo != ''">
+            AND material_code = #{ goodsNo }
+        </if>
+    </select>
+    <select id="getCountJyTasks" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT * FROM busi_task_im
+        WHERE
+        TASK_TYPE = 'jianyan'
+        AND LINK_NO = #{ linkNo }
+        <if test="goodsNo != null and goodsNo != ''">
+            AND material_code = #{ goodsNo }
+        </if>
+    </select>
+    <select id="treeTaskImMenu" resultType="com.base.modules.wms.busi.vo.BusiTaskImVo">
+        SELECT DISTINCT
+        cw.wh_no,
+        cw.wh_name,
+        bti.work_class,
+        cs.shift_name,
+        CONVERT ( VARCHAR ( 50 ),
+        CASE WHEN appro_Time &lt;
+        concat(CONVERT(varchar(100), appro_Time, 23),' ', cs.shift_begin)
+        THEN DATEADD(dd, -1, appro_Time)
+        ELSE appro_Time
+        END
+        , 23 )
+        as work_class_date
+        FROM
+        busi_task_im bti
+        JOIN CONF_WH cw ON cw.wh_no = bti.wh_no
+        JOIN comconf_shift cs ON cs.shift_code = bti.WORK_CLASS
+        WHERE
+        ( TASK_STATUS &lt;&gt; 'ywc' OR TASK_STATUS IS NULL )
+        AND TASK_TYPE &lt;&gt; 'yueku'
+        <if test="taskType != null and taskType != ''">
+            AND TASK_TYPE = #{taskType}
+        </if>
+    </select>
+    <select id="getTaskList" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT
+        bti.*
+        FROM
+        busi_task_im bti
+        JOIN comconf_shift cs ON cs.shift_code = bti.WORK_CLASS
+        WHERE
+        1=1
+        and (bti.task_status != 'ywc' or bti.task_status is null)
+        <if test="taskIm.whNo != null and taskIm.whNo != ''">
+            AND bti.wh_no = #{taskIm.whNo}
+        </if>
+        <if test="taskIm.workClass != null and taskIm.workClass != ''">
+            AND bti.WORK_CLASS = #{taskIm.workClass}
+        </if>
+        <if test="taskIm.taskType != null and taskIm.taskType != ''">
+            AND bti.TASK_TYPE = #{taskIm.taskType}
+        </if>
+        <if test="taskIm.operUser != null and taskIm.operUser != ''">
+            AND bti.oper_user = #{taskIm.operUser}
+        </if>
+        <if test="taskIm.stackNo != null and taskIm.stackNo != ''">
+            AND bti.stack_no = #{taskIm.stackNo}
+        </if>
+        <if test="taskIm.goodsNo != null and taskIm.goodsNo != ''">
+            AND bti.goods_no = #{taskIm.goodsNo}
+        </if>
+        <if test="taskIm.suplyCode != null and taskIm.suplyCode != ''">
+            AND bti.suply_code = #{taskIm.suplyCode}
+        </if>
+        <if test="taskIm.sourceStorage != null">
+            AND bti.source_storage = #{taskIm.sourceStorage}
+        </if>
+        <if test="taskIm.tarStorage != null">
+            AND bti.tar_storage = #{taskIm.tarStorage}
+        </if>
+        <if test="taskIm.workClassDate != null">
+            AND APPRO_TIME &gt; concat ( CONVERT ( VARCHAR ( 50 ), #{taskIm.appro_time}, 23 ), ' ',
+            cs.shift_begin )
+            AND APPRO_TIME &lt; concat (
+            CONVERT ( VARCHAR ( 50 ), DATEADD( dd, CAST ( cs.shift_is_next_day as DECIMAL (10, 0) ),
+            #{taskIm.appro_time} ), 23 ),
+            ' ',
+            cs.shift_end
+            )
+        </if>
+    </select>
+    <select id="getByByllbl" resultType="java.util.Map">
+        SELECT top 5
+        *
+        FROM (SELECT a.supplier_code             as supply_no,
+                     a.supplier_name             as supply_name,
+                     a.material_code               as goods_no,
+                     SUM(ISNULL(a.ng_num, 0)) as defective_quantity
+              FROM busi_task_im a
+              where datediff(month,a.APPRO_TIME, getdate()) = 0
+              GROUP BY a.supplier_code,
+                       a.supplier_name,
+                       a.material_code) a
+        where a.defective_quantity > 0
+        ORDER BY a.defective_quantity desc
+    </select>
+    <select id="getCsrw" resultType="java.util.Map">
+        SELECT a.link_no                                                                   as order_no,
+               CONVERT(varchar (19), DATEADD(mi, ISNULL(a.LIMIT_HOUR, 0), a.REQ_TIME), 20) as need_com_time,
+               a.SOURCE_STORAGE                                                            as current_area,
+               a.TAR_STORAGE                                                               as final_send
+        FROM busi_task_im a
+        where DATEADD(mm, ISNULL(a.LIMIT_HOUR, 0), a.REQ_TIME) &lt; GETDATE()
+          and a.task_type != 'yueku'
+        and a.task_status != 'ywc'
+    </select>
+    <select id="getyczs" resultType="java.util.Map">
+        SELECT COUNT(*) as value
+        FROM busi_task_im a
+        where a.IS_UNNORMAL = '1'
+          and a.task_type = 'shangxian'
+    </select>
+
+
+    <select id="getTaskListexpressNo" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        select
+        max(id) as id,
+        max(express_no) as expressNo,
+        sum(TASK_NUM) as TASKNUM,
+        max(STACK_NO) as stackNo,
+        max(fx_flag) as fxFlag,
+        max(link_no) as linkNo,
+        max(oms_orderid) as omsOrderid
+        from
+        busi_task_im
+        where
+        1=1
+        <if test="map.expressNo != null and map.expressNo != ''">
+            AND (express_no = #{map.expressNo} or oms_orderid = #{map.expressNo} or STACK_NO = #{map.expressNo} or
+            warehouse_code = #{map.expressNo})
+        </if>
+        <if test="map.taskType != null and map.taskType != ''">
+            AND task_type = #{map.taskType}
+        </if>
+        <if test="map.linkNo != null and map.linkNo != ''">
+            AND link_no = #{map.linkNo}
+        </if>
+        AND task_status = 'wwc'
+        AND (order_intercept = '订单拦截取消' or order_intercept is null)
+        -- AND busi_task_im.fx_flag!='2bck'
+        GROUP BY oms_orderid,express_no
+    </select>
+
+
+    <select id="getTaskListexpressNo2" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        select
+        max(a.express_no) as expressNo,
+        sum(a.TASK_NUM) as TASKNUM,
+        max(a.goods_no) as goodsNo,
+        max(a.goods_name) as goodsName,
+        max(b.bar_code) as barCode
+        from
+        busi_task_im a
+        LEFT JOIN base_goods b
+        on a.goods_no = b.goods_no
+        where
+        1=1
+        <if test="map.expressNo != null and map.expressNo != ''">
+            AND (a.express_no = #{map.expressNo} or a.oms_orderid = #{map.expressNo} or a.warehouse_code =
+            #{map.expressNo})
+        </if>
+        <if test="map.taskType != null and map.taskType != ''">
+            AND a.task_type = #{map.taskType}
+        </if>
+        <if test="map.linkNo != null and map.linkNo != ''">
+            AND a.link_no = #{map.linkNo}
+        </if>
+        AND a.task_status = 'wwc'
+        GROUP BY a.express_no,a.goods_no
+    </select>
+
+    <select id="getTaskListecfj" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        select
+        sum(a.TASK_NUM) as TASKNUM,
+        max(a.goods_no) as goodsNo,
+        max(a.goods_name) as goodsName,
+        max(a.link_no) as linkNo,
+        max(b.bar_code) as barCode
+        <!--,
+        ( SELECT count(express_no) FROM busi_task_im WHERE 1 = 1 AND task_status = 'wwc'
+        <if test="map.linkNo != null and map.linkNo != ''">
+        AND  link_no = #{map.linkNo}
+        </if>
+        <if test="map.goodsNo != null and map.goodsNo != ''">
+            AND  goods_no = #{map.goodsNo}
+        </if>
+        <if test="map.taskType != null and map.taskType != ''">
+            AND  task_type = #{map.taskType}
+        </if> GROUP BY express_no )  ts-->
+        from
+        busi_task_im a
+        LEFT JOIN base_goods b
+        on a.goods_no = b.material_code
+        where
+        1=1
+        <if test="map.linkNo != null and map.linkNo != ''">
+            AND a.link_no = #{map.linkNo}
+        </if>
+        <if test="map.goodsNo != null and map.goodsNo != ''">
+            AND a.goods_no = #{map.goodsNo}
+        </if>
+        <if test="map.taskType != null and map.taskType != ''">
+            AND a.task_type = #{map.taskType}
+        </if>
+        AND a.task_status = 'wwc'
+        GROUP BY a.link_no,a.goods_no
+    </select>
+
+    <select id="getTaskImO" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT *
+        FROM (SELECT *
+              FROM busi_task_im
+              WHERE is_del = 0
+                AND (goods_no = #{goods_no} AND wh_no = #{wh_no} AND task_type = #{task_type} AND task_status = #{task_status} AND
+                     tar_storage != '')
+                AND tenant_id = 0
+              ORDER BY UPDATE_TIME DESC) as [bti*]
+        WHERE ROWNUM &lt;= 1;
+    </select>
+
+
+    <select id="getTaskListecfjxq" resultType="com.base.modules.wms.busi.entity.BusiDayPlan">
+        select
+        express_no as expressNo,
+        num as num,
+        part_code as partCode,
+        part_name as partName,
+        mea_unit as meaUnit,
+        bc_no as bcNo,
+        id,
+        oms_orderid as omsOrderid,
+        order_intercept as orderIntercept,
+        customs_clearance as customsClearance
+        from
+        busi_day_plan
+        where
+        1=1
+        <if test="map.linkNo != null and map.linkNo != ''">
+            AND bc_no = #{map.linkNo}
+        </if>
+        <if test="map.goodsNo != null and map.goodsNo != ''">
+            AND part_code = #{map.goodsNo}
+        </if>
+    </select>
+
+
+    <select id="getTaskListecfjxq2" resultType="com.base.modules.wms.busi.entity.BusiDayPlan">
+        select
+        express_no as expressNo,
+        num as num,
+        part_code as partCode,
+        part_name as partName,
+        mea_unit as meaUnit,
+        bc_no as bcNo,
+        id,
+        oms_orderid as omsOrderid,
+        order_intercept as orderIntercept,
+        customs_clearance as customsClearance
+        from
+        busi_day_plan
+        where
+        1=1
+        <if test="map.linkNo != null and map.linkNo != ''">
+            AND bc_no = #{map.linkNo}
+        </if>
+        <if test="map.goodsNo != null and map.goodsNo != ''">
+            AND part_code = #{map.goodsNo}
+        </if>
+        AND order_status is null
+        AND(customs_status = '清关完成' or customs_status is null)
+        AND(order_intercept = '订单拦截取消' or order_intercept is null)
+    </select>
+
+
+    <select id="getAllChukuYwc" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT
+        max(im.UPDATE_TIME) as updateTime,
+        max(im.link_id) as link_id,
+        max(im.STACK_NO) as stackNo,
+        max(p.oms_orderid) as omsOrderid,
+        max(im.express_no) as expressNo,
+        max(p.warehouse_code) as warehouseCode,
+        max(p.product_link) as productLink
+        FROM
+        busi_task_im im
+        LEFT JOIN busi_day_plan p
+        on im.express_no = p.express_no
+        where
+        1=1
+        <if test="map.updateTime != null and map.updateTime != ''">
+            AND to_days(im.UPDATE_TIME) = to_days(#{map.updateTime})
+        </if>
+        <if test="map.stackNo != null and map.stackNo != ''">
+            AND im.STACK_NO LIKE #{map.stackNo}
+        </if>
+        <if test="map.omsOrderid != null and map.omsOrderid != ''">
+            AND p.oms_orderid LIKE #{map.omsOrderid}
+        </if>
+        <if test="map.expressNo != null and map.expressNo != ''">
+            AND im.express_no LIKE #{map.expressNo}
+        </if>
+        <if test="map.warehouseCode != null and map.warehouseCode != ''">
+            AND p.warehouse_code LIKE #{map.warehouseCode}
+        </if>
+        <if test="map.productLink != null and map.productLink != ''">
+            AND p.product_link LIKE #{map.productLink}
+        </if>
+        and
+        im.TASK_TYPE = 'chuku'
+        and im.TASK_STATUS = 'ywc'
+        GROUP BY im.express_no
+    </select>
+
+
+    <select id="getImNoLiHuo" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT a.goods_no                                         AS goodsNo,
+               a.goods_name                                       As goodsName,
+               bg.bar_code                                        AS barCode,
+               a.PRODUCE_BATCH_NO                                 AS produceBatchNo,
+               a.IM_BATCH_NO                                      AS imBatchNo,
+               (SELECT b.TASK_NUM
+                FROM busi_task_im b
+                WHERE b.link_no = #{imNo}
+                  AND b.TASK_TYPE = 'naru'
+                  AND a.goods_no = b.goods_no
+                  AND a.PRODUCE_BATCH_NO = b.PRODUCE_BATCH_NO
+                  AND a.IM_BATCH_NO = b.IM_BATCH_NO)              AS completeNum,
+               SUM(
+                       IF
+                           (a.bdt_kctype IS NULL, a.TASK_NUM, 0)) AS taskNum,
+               SUM(
+                       IF
+                           (a.bdt_kctype = 'blp', a.TASK_NUM, 0)) AS ngNum
+        FROM busi_task_im a
+                 LEFT JOIN base_goods bg ON a.goods_no = bg.material_code
+        WHERE a.link_no = #{imNo}
+          AND a.TASK_TYPE = 'shangjia'
+          AND a.examine_status = '未确认'
+        GROUP BY a.goods_no,
+                 a.PRODUCE_BATCH_NO,
+                 a.IM_BATCH_NO, bg.bar_code, a.goods_name
+    </select>
+
+
+    <select id="getImNoLiHuo2" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT max(a.goods_no)                                                as goodsNo,
+               max(a.goods_name)                                              as goodsName,
+               max(a.PRODUCE_BATCH_NO)                                        as produceBatchNo,
+               max(a.IM_BATCH_NO)                                             as imBatchNo,
+               (SELECT b.TASK_NUM
+                FROM busi_task_im b
+                WHERE b.link_no = #{imNo}
+                  AND b.TASK_TYPE = 'naru'
+                  and a.goods_no = b.goods_no
+                  and a.PRODUCE_BATCH_NO = b.PRODUCE_BATCH_NO
+                  and a.IM_BATCH_NO = b.IM_BATCH_NO)                          AS completeNum,
+               SUM(case when a.bdt_kctype is null then a.TASK_NUM else 0 end) as taskNum,
+               SUM(case when a.bdt_kctype = 'blp' then a.TASK_NUM else 0 end) as ngNum
+        FROM busi_task_im a
+        WHERE a.link_no = #{imNo}
+          and a.TASK_TYPE = 'shangjia'
+          and a.examine_status = '未确认'
+        GROUP BY a.goods_no,
+                 a.PRODUCE_BATCH_NO,
+                 a.IM_BATCH_NO
+    </select>
+
+
+    <select id="getImNoLiHuo3" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT a.goods_no                                         AS goodsNo,
+               a.goods_name                                       As goodsName,
+               bg.bar_code                                        AS barCode,
+               a.PRODUCE_BATCH_NO                                 AS produceBatchNo,
+               a.IM_BATCH_NO                                      AS imBatchNo,
+               (SELECT b.TASK_NUM
+                FROM busi_task_im b
+                WHERE b.link_no = #{imNo}
+                  AND b.TASK_TYPE = 'naru'
+                  AND a.goods_no = b.goods_no
+                  AND a.PRODUCE_BATCH_NO = b.PRODUCE_BATCH_NO
+                  AND a.IM_BATCH_NO = b.IM_BATCH_NO)              AS completeNum,
+               SUM(
+                       IF
+                           (a.bdt_kctype IS NULL, a.TASK_NUM, 0)) AS taskNum,
+               SUM(
+                       IF
+                           (a.bdt_kctype = 'blp', a.TASK_NUM, 0)) AS ngNum
+        FROM busi_task_im a
+                 LEFT JOIN base_goods bg ON a.goods_no = bg.material_code
+        WHERE a.link_no = #{imNo}
+          AND a.TASK_TYPE = 'shangjia'
+          AND a.examine_status = '理货驳回'
+        GROUP BY a.goods_no,
+                 a.PRODUCE_BATCH_NO,
+                 a.IM_BATCH_NO, a.goods_name, bg.bar_code
+    </select>
+
+
+    <select id="getImNoLiHuo4" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT max(a.goods_no)                                                as goodsNo,
+               max(a.goods_name)                                              as goodsName,
+               max(a.PRODUCE_BATCH_NO)                                        as produceBatchNo,
+               max(a.IM_BATCH_NO)                                             as imBatchNo,
+               max((SELECT b.TASK_NUM
+                    FROM busi_task_im b
+                    WHERE b.link_no = #{imNo}
+                      AND b.TASK_TYPE = 'naru'
+                      and a.goods_no = b.goods_no
+                      and a.PRODUCE_BATCH_NO = b.PRODUCE_BATCH_NO
+                      and a.IM_BATCH_NO = b.IM_BATCH_NO))                     AS completeNum,
+               SUM(case when a.bdt_kctype is null then a.TASK_NUM else 0 end) as taskNum,
+               SUM(case when a.bdt_kctype = 'blp' then a.TASK_NUM else 0 end) as ngNum
+        FROM busi_task_im a
+        WHERE a.link_no = #{imNo}
+          and a.TASK_TYPE = 'shangjia'
+          and a.examine_status = '理货驳回'
+        GROUP BY a.goods_no,
+                 a.PRODUCE_BATCH_NO,
+                 a.IM_BATCH_NO
+    </select>
+
+
+    <select id="getTaskOccupation" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT
+        max( a.oms_orderid ) as oms_orderid,
+        max( a.Goods_NO ) as Goods_NO,
+        max( a.material_name ) as material_name,
+        SUM( a.TASK_NUM ) AS task_num,
+        max( a.supplier_code ) as supplier_code,
+        max( a.supplier_name ) as supplier_name,
+        max( g.bar_code ) as bar_code
+        FROM
+        busi_task_im a LEFT JOIN base_goods g on a.goods_no=g.material_code
+        WHERE
+        1=1
+        <if test="map.goodsNo != null and map.goodsNo != ''">
+            AND a.material_code = #{map.goodsNo}
+        </if>
+        <if test="map.suplyCode != null and map.suplyCode != ''">
+            AND a.supplier_code = #{map.suplyCode}
+        </if>
+        <if test="map.imBatchNo != null and map.imBatchNo != ''">
+            AND a.im_batch_no = #{map.imBatchNo}
+        </if>
+        <if test="map.produceBatchNo != null and map.produceBatchNo != ''">
+            AND a.PRODUCE_BATCH_NO = #{map.produceBatchNo}
+        </if>
+        <if test="map.whNo != null and map.whNo != ''">
+            AND a.wh_no = #{map.whNo}
+        </if>
+        <if test="map.oms_orderid != null and map.oms_orderid != ''">
+            AND a.oms_orderid = #{map.oms_orderid}
+        </if>
+        AND a.TASK_STATUS = 'wwc'
+        AND a.task_type != 'naru'
+        AND a.task_type != 'sahngjia'
+        GROUP BY
+        a.LINK_NO,
+        a.Goods_NO,
+        a.supplier_code,
+        a.wh_no,
+        a.PRODUCE_BATCH_NO,
+        a.im_batch_no
+    </select>
+    <select id="checkBinGroup" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM busi_task_im A
+                 LEFT JOIN base_bin B ON A.TAR_STORAGE = B.BIN_NO
+        WHERE A.LINK_NO = #{linkNo}
+          AND A.STACK_NO = #{stackNo}
+          AND A.TASK_TYPE = 'faliao'
+          AND A.COMPLETE_NUM > 0
+          AND ISNULL(B.BIN_GROUP, '') != #{binGroup}
+    </select>
+
+    <select id="getByLineItemNo" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
+        SELECT
+            *
+        FROM
+            ( SELECT * FROM busi_task_im WHERE ( link_no = #{linkNo} ) AND tenant_id = 0 ORDER BY TO_NUMBER( line_item_no ) DESC ) as [bti*]
+        WHERE
+            ROWNUM = 1;
+    </select>
+
+</mapper>

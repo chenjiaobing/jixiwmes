@@ -90,17 +90,17 @@ public class PzFlowPage {
 	@ApiModelProperty(value = "物料分类")
     private java.lang.String gtypeName;
 	/**物料件号*/
-	@Excel(name = "物料件号", width = 15, dictTable = "base_goods", dicText = "goods_name", dicCode = "goods_no")
-    @Dict(dictTable = "base_goods", dicText = "goods_name", dicCode = "goods_no")
+	@Excel(name = "物料件号", width = 15, dictTable = "base_goods", dicText = "material_name", dicCode = "material_code")
+    @Dict(dictTable = "base_goods", dicText = "material_name", dicCode = "material_code")
 	@ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
 	@ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**仓库编码*/
-	@Excel(name = "仓库编码", width = 15, dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
-    @Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
+	@Excel(name = "仓库编码", width = 15, dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
+    @Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
 	@ApiModelProperty(value = "仓库编码")
     private java.lang.String wareCode;
 	/**仓库名称*/
@@ -119,11 +119,11 @@ public class PzFlowPage {
 	@Excel(name = "供应商编码", width = 15, dictTable = "base_supply", dicText = "supply_zh_name", dicCode = "supply_no")
     @Dict(dictTable = "base_supply", dicText = "supply_zh_name", dicCode = "supply_no")
 	@ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
 	@ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
 
 	@ExcelCollection(name="流程配置子")
 	@ApiModelProperty(value = "流程配置子")

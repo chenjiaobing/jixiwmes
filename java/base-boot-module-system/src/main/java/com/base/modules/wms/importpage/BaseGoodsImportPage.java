@@ -37,11 +37,11 @@ public class BaseGoodsImportPage implements Serializable {
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
     /**物料属性*/
     @Excel(name = "物料属性", width = 15)
     @ApiModelProperty(value = "物料属性")
@@ -49,7 +49,7 @@ public class BaseGoodsImportPage implements Serializable {
 	/**物料件号外部*/
 	@Excel(name = "物料自编号", width = 15)
     @ApiModelProperty(value = "物料自编号")
-    private String goodsNoOut;
+    private String materialCodeOut;
 	/**物料层次*/
 	@Excel(name = "物料层级", width = 15)
     @ApiModelProperty(value = "物料层级")
@@ -118,7 +118,7 @@ public class BaseGoodsImportPage implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
     /**长*/
     @Excel(name = "长", width = 15)
     @ApiModelProperty(value = "长")

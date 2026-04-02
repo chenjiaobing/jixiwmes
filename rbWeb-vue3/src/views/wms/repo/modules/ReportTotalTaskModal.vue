@@ -77,12 +77,12 @@ export default {
           {
             title: this.$t('物料件号'),
             align:"center",
-            dataIndex: 'goodsNo'
+            dataIndex: 'materialCode'
           },
           {
             title: this.$t('物料名称'),
             align:"center",
-            dataIndex: 'goodsName'
+            dataIndex: 'materialName'
           },
           {
             title: this.$t('载具码'),
@@ -92,12 +92,12 @@ export default {
           {
             title: this.$t('供应商代码'),
             align:"center",
-            dataIndex: 'suplyCode'
+            dataIndex: 'supplierCode'
           },
           {
             title: this.$t('供应商名称'),
             align:"center",
-            dataIndex: 'suplyName'
+            dataIndex: 'supplierName'
           },
           {
             title: this.$t('任务类型'),
@@ -291,8 +291,8 @@ export default {
         list2: '/busi/busiTaskImHis/getListJoinOm',
         list3: '/busi/busiTaskImHis/list1',
       },
-      goodsNo:'',
-      suplyCode:'',
+      materialCode:'',
+      supplierCode:'',
       startTime:'',
       endTime:'',
       taskType:''
@@ -308,8 +308,8 @@ export default {
         }
       },
     list(record) {
-      this.goodsNo = record.query03
-      this.suplyCode = record.query01
+      this.materialCode = record.query03
+      this.supplierCode = record.query01
       this.visible = true;
       this.loadData()
     },
@@ -325,8 +325,8 @@ export default {
       }
 
       var params = this.getQueryParams();//查询条件
-      params.goodsNo = this.goodsNo
-      params.suplyCode = this.suplyCode
+      params.materialCode = this.materialCode
+      params.supplierCode = this.supplierCode
       if(this.taskType == 'zth') {
         params.tarType = '110'
       }else if(this.taskType == 'cjrk') {

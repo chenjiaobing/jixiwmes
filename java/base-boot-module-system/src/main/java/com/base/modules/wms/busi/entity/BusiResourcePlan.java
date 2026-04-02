@@ -126,5 +126,5 @@ public class BusiResourcePlan implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 }

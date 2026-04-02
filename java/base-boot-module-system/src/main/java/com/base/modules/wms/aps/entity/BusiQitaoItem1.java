@@ -68,19 +68,19 @@ public class BusiQitaoItem1 implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**供应商*/
 //	@Excel(name = "供应商", width = 15)
     @ApiModelProperty(value = "供应商")
-    private String suplyCode;
+    private String supplierCode;
 	/**供应商名称*/
 //	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
 	/**单个需求量*/
 	@Excel(name = "单个需求量", width = 15)
     @ApiModelProperty(value = "单个需求量")

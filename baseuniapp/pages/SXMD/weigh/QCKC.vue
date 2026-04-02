@@ -65,7 +65,7 @@
 				query0222: "",
 				oldScanEquip: '',
 
-				whNo: "",
+				warehouseCode: "",
 				form: {
 					query04: {}
 				},
@@ -100,7 +100,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			if (uni.getStorageSync("SX_DAYIN_JI")) {
 				this.form.query04 = uni.getStorageSync("SX_DAYIN_JI")
 			}
@@ -213,7 +213,7 @@
 						if (e == 'SX_KUWEI_SHUXING') {
 							let arr = []
 							res.data.result.map(item => {
-								if (item.text == this.whNo) {
+								if (item.text == this.warehouseCode) {
 									arr.push({
 										value: item.value,
 										label: item.value
@@ -333,7 +333,7 @@
 					item.attr5 = item.query03
 					item.markNo = item.query02
 					item.attr2 = this.form.query05
-					item.attr3 = this.whNo
+					item.attr3 = this.warehouseCode
 					item.remark = this.form.query01
 					item.linkType = this.form.query03
 					item.linkLineItemNo = this.form.query04.value

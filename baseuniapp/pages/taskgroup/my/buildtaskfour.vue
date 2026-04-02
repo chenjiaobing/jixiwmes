@@ -4,13 +4,13 @@
 			<view class="info-detail">
 				物料件号：
 			</view>
-			<input type="text" v-model="buildColTask.goodsNo" />
+			<input type="text" v-model="buildColTask.materialCode" />
 		</view>
 		<view class="text-input-box">
 			<view class="info-detail">
 				物料名称：
 			</view>
-			<input type="text" v-model="buildColTask.goodsName" />
+			<input type="text" v-model="buildColTask.materialName" />
 		</view>
 		<view class="text-input-box">
 			<view class="info-detail">
@@ -54,8 +54,8 @@
 		setup() {
 			// 响应式数据
 			const buildColTask = reactive({
-				goodsNo: '',
-				goodsName: '',
+				materialCode: '',
+				materialName: '',
 				imBatchNo: '',
 				ngNum: '',
 				returnSum: ''

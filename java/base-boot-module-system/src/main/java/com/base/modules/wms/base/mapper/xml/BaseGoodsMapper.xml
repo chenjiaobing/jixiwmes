@@ -4,14 +4,14 @@
     <update id="updateGoodsDel">
         UPDATE base_goods
         SET is_del=#{stat}
-        WHERE goods_no = #{goodsNo}
+        WHERE material_code = #{materialCode}
     </update>
 
     <select id="queryOnlineFiveList2" resultType="com.base.modules.wms.busi.entity.SXOnlineFive">
         SELECT
-        a.GOODS_NO query01,
+        a.material_code query01,
         a.goods_property query02,
-        (SELECT SUM(BOX_NUM) FROM BUSI_IM_BOX WHERE GOODS_NO = a.GOODS_NO and ATTR1 = 'SNSaoMiaoBaoCun' and attr2 =
+        (SELECT SUM(BOX_NUM) FROM BUSI_IM_BOX WHERE material_code = a.material_code and ATTR1 = 'SNSaoMiaoBaoCun' and attr2 =
         'ywc'
         <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
             and CREATE_TIME <![CDATA[ >= ]]> #{beginTime}
@@ -19,7 +19,7 @@
         <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
             and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}) query03,
         </if>
-        (SELECT SUM(task_num) FROM BUSI_TASK_IM WHERE GOODS_NO = a.GOODS_NO and ATTR2 = 'SXYiZhuangCheQu' and
+        (SELECT SUM(task_num) FROM BUSI_TASK_IM WHERE material_code = a.material_code and ATTR2 = 'SXYiZhuangCheQu' and
         TASK_STATUS = 'wwc'
         <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
             and CREATE_TIME <![CDATA[ >= ]]> #{beginTime}
@@ -29,7 +29,7 @@
         </if>
         (SELECT SUM(task_num)
         FROM BUSI_TASK_IM
-        WHERE GOODS_NO = a.GOODS_NO
+        WHERE material_code = a.material_code
         and ATTR2 = 'SXxiajiatuihui'
         and TASK_STATUS = 'ywc'
         <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
@@ -40,7 +40,7 @@
         </if>
         (SELECT SUM(STOCK_NUM)
         FROM BUSI_STOCK
-        WHERE GOODS_NO = a.GOODS_NO
+        WHERE material_code = a.material_code
         and STORAGE_TYPE in ('lp', 'zy')
         <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
             and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}) query06
@@ -55,7 +55,7 @@
                 </foreach>
             </where>
         </if>
-        GROUP BY a.GOODS_NO, a.goods_property
+        GROUP BY a.material_code, a.goods_property
 
     </select>
 
@@ -66,7 +66,7 @@
         FROM
         BUSI_IM_BOX
         WHERE
-        GOODS_NO IN ( SELECT GOODS_NO FROM BASE_GOODS a
+        material_code IN ( SELECT material_code FROM BASE_GOODS a
         <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
             <where>
                 a.goods_property in
@@ -91,7 +91,7 @@
         FROM
         BUSI_TASK_IM
         WHERE
-        GOODS_NO IN ( SELECT GOODS_NO FROM BASE_GOODS a
+        material_code IN ( SELECT material_code FROM BASE_GOODS a
         <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
             <where>
                 a.goods_property in
@@ -116,7 +116,7 @@
         FROM
         BUSI_TASK_IM
         WHERE
-        GOODS_NO IN ( SELECT GOODS_NO FROM BASE_GOODS a
+        material_code IN ( SELECT material_code FROM BASE_GOODS a
         <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
             <where>
                 a.goods_property in
@@ -141,7 +141,7 @@
         FROM
         BUSI_STOCK
         WHERE
-        GOODS_NO IN ( SELECT GOODS_NO FROM BASE_GOODS a
+        material_code IN ( SELECT material_code FROM BASE_GOODS a
         <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
             <where>
                 a.goods_property in

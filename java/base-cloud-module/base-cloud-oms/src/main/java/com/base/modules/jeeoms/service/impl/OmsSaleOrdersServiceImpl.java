@@ -259,31 +259,31 @@ public class OmsSaleOrdersServiceImpl extends ServiceImpl<OmsSaleOrdersMapper, O
     public void createOmsBusiIm(OmsSaleOrders omsSaleOrders,List<OmsSaleOrdersDetail> omsSaleOrdersDetailList) {
         OmsBusiIm omsBusiIm = new OmsBusiIm();
         /**仓库编号*/
-        omsBusiIm.setWhNo(omsSaleOrders.getWhNo());
+        omsBusiIm.setWarehouseCode(omsSaleOrders.getWarehouseCode());
         /**订单类型*/
         omsBusiIm.setOrderType("naru");
         /**货物来源*/
         omsBusiIm.setShPlace("gys");
         /**供应商编码*/
-        omsBusiIm.setSuplyCode(omsSaleOrders.getOmsSuplyCode());
+        omsBusiIm.setSupplierCode(omsSaleOrders.getOmsSuplyCode());
         //获取供应商
         Result<?> result = wmsFeign.listbaseSupply(omsSaleOrders.getOmsSuplyCode());
         if (result.getCode()==200){
             BaseSupplyVo baseSupplyVo = JSON.parseObject(result.getResult().toString(), BaseSupplyVo.class);
             if (baseSupplyVo!=null){
                 /**供应商编码*/
-                omsBusiIm.setSuplyCode(baseSupplyVo.getSupplyNo());
+                omsBusiIm.setSupplierCode(baseSupplyVo.getSupplyNo());
                 /**供应商名称*/
-                omsBusiIm.setSuplyName(baseSupplyVo.getSupplyZhName());
+                omsBusiIm.setSupplierName(baseSupplyVo.getSupplyZhName());
             }
         }
         List<OmsBusiImInfo> omsBusiImInfos = new ArrayList<>();
         for (OmsSaleOrdersDetail omsSaleOrdersDetail : omsSaleOrdersDetailList) {
             OmsBusiImInfo busiImInfo = new OmsBusiImInfo();
             /**物料件号*/
-            busiImInfo.setGoodsNo(omsSaleOrdersDetail.getOmsGoodsCode());
+            busiImInfo.setMaterialCode(omsSaleOrdersDetail.getOmsGoodsCode());
             /**物料名称*/
-            busiImInfo.setGoodsName(omsSaleOrdersDetail.getOmsGoodsName());
+            busiImInfo.setMaterialName(omsSaleOrdersDetail.getOmsGoodsName());
             /**计划数量*/
             busiImInfo.setPlanNum(NumberUtil.toBigDecimal(omsSaleOrdersDetail.getOmsBuyorderNumber()));
             /**物料单位*/

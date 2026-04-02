@@ -21,15 +21,15 @@ public class WmsContainerUtil {
     @Autowired
     private IBaseContainerTypeService containerTypeService;
 
-    public int getCountUse(String tarStorage, String GoodsNo, String whNo) {
+    public int getCountUse(String tarStorage, String GoodsNo, String warehouseCode) {
         LambdaQueryWrapper<BaseContainerType> qwCon = new LambdaQueryWrapper<>();
         qwCon.likeRight(BaseContainerType::getNowAddr, tarStorage);
         qwCon.exists("SELECT 1 FROM v_busi_stock bu WHERE " +
                 "base_container_type.CONTAINER_NO = bu.STACK_NO and bu.STOCK_NUM > 0 and" +
-                " bu.goods_no = '" + GoodsNo + "' and " +
+                " bu.material_code = '" + GoodsNo + "' and " +
                 " bu.STORAGE_TYPE = 'temp' and " +
                 "bu.STORAGE_CODE like '" + tarStorage + "%' and " +
-                "bu.wh_no = '" + whNo + "'");
+                "bu.warehouse_code = '" + warehouseCode + "'");
         int count = containerTypeService.count(qwCon);
         return count;
     }

@@ -230,16 +230,16 @@ public class ApiGetControler {
     @AutoLog(value = "PDA查询传入目的地是否需要打印")
     @ApiOperation(value="PDA查询传入目的地是否需要打印", notes="PDA查询传入目的地是否需要打印")
     @GetMapping(value = "/getIsPrint")
-    public Result<?> getIsPrint(@RequestParam("whNo") String whNo,
+    public Result<?> getIsPrint(@RequestParam("warehouseCode") String warehouseCode,
                                 @RequestParam("binNo") String binNo,
-                                @RequestParam("goodsNo") String goodsNo,
-                                @RequestParam("suplyCode") String suplyCode,
+                                @RequestParam("materialCode") String materialCode,
+                                @RequestParam("supplierCode") String supplierCode,
                                 HttpServletRequest req) {
         LoginUser loginUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         BaseBin bin = binService.getByBinNoOrRfid(binNo);
         String barCode = "0";
         if (bin != null) {
-            BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(whNo, goodsNo, suplyCode, bin.getGoodsStorTypeNo());
+            BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(warehouseCode, materialCode, supplierCode, bin.getGoodsStorTypeNo());
             if (trans != null) {
                 barCode = StringUtils.isNotBlank(trans.getBarCode()) ? trans.getBarCode() : "0";
             }
@@ -321,7 +321,7 @@ public class ApiGetControler {
                                           HttpServletRequest req) {
         if (StringUtils.isNotBlank(imNo)) {
             BusiIm im = imService.getByImNo(imNo);
-            if (wmsStockUtil.isExist(stackNo,im.getWhNo())){
+            if (wmsStockUtil.isExist(stackNo,im.getWarehouseCode())){
                 return Result.error("C233(03):请勿重复使用托盘！");
             }
         }else{
@@ -461,13 +461,13 @@ public class ApiGetControler {
         QueryWrapper<BusiIm> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("im_no",imNo);
         BusiIm im = imService.getOne(queryWrapper);
-        String suplyCode = im.getSuplyCode();
-        Integer binFullNum = stockService.getBinIsFull(im.getWhNo(),suplyCode);
+        String supplierCode = im.getSupplierCode();
+        Integer binFullNum = stockService.getBinIsFull(im.getWarehouseCode(),supplierCode);
         if (binFullNum == 0){
             return Result.OK();
         }
         LambdaQueryWrapper<BaseSupBin> qwSup = new LambdaQueryWrapper<>();
-        qwSup.eq(BaseSupBin::getSupplyNo,suplyCode);
+        qwSup.eq(BaseSupBin::getSupplyNo,supplierCode);
         BaseSupBin supBin = supBinService.getOne(qwSup, false);
         BigDecimal binSum = supBin.getBinSum();
         if (binFullNum < binSum.intValue()){
@@ -485,7 +485,7 @@ public class ApiGetControler {
                                    HttpServletRequest req) {
 
         BusiIm im = imService.getByImNo(taskNo);
-        String suplyCode = im.getSuplyCode();
+        String supplierCode = im.getSupplierCode();
 
         // 查询已完成收货任务统计数量加到已占仓位上
         LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
@@ -494,10 +494,10 @@ public class ApiGetControler {
         int count = busiTaskImService.count(qwTask);
 
         // 供应商已用库位
-        int supBinFullNum = stockService.getBinIsFull(im.getWhNo(),suplyCode) + count;
+        int supBinFullNum = stockService.getBinIsFull(im.getWarehouseCode(),supplierCode) + count;
 
         LambdaQueryWrapper<BaseSupBinItem> qwGys = new LambdaQueryWrapper<>();
-        qwGys.eq(BaseSupBinItem::getSupplyNo,suplyCode);
+        qwGys.eq(BaseSupBinItem::getSupplyNo,supplierCode);
         int binSum = supBinItemService.count(qwGys);
 
         List<BaseSupBinItem> supBinItems = new ArrayList<>();
@@ -505,9 +505,9 @@ public class ApiGetControler {
             if(CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVER)||
                     CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVERS)
             ){
-                supBinItems = supBinItemService.selectBinBySuplyCode(im.getWhNo(),suplyCode,null);
+                supBinItems = supBinItemService.selectBinBySuplyCode(im.getWarehouseCode(),supplierCode,null);
             }else if(CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_MYSQL)) {
-                supBinItems = supBinItemService.selectBinBySuplyCode2(im.getWhNo(),suplyCode,null);
+                supBinItems = supBinItemService.selectBinBySuplyCode2(im.getWarehouseCode(),supplierCode,null);
             }
 
             // 查询供应商签约库位是否被占
@@ -518,7 +518,7 @@ public class ApiGetControler {
             }
         }
         LambdaQueryWrapper<BaseSupply> qwSup = new LambdaQueryWrapper<>();
-        qwSup.eq(BaseSupply::getSupplyNo,suplyCode);
+        qwSup.eq(BaseSupply::getSupplyNo,supplierCode);
         qwSup.eq(BaseSupply::getNowType,"supply");
         BaseSupply supply = supplyService.getOne(qwSup, false);
         String zjcNo = supply.getZjcNo();
@@ -578,13 +578,13 @@ public class ApiGetControler {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         BusiTaskIm taskIm = busiTaskImService.getByTaskNo(taskNo);
 
-        BaseGoods goodsNo = goodsService.getByGoodsNo(taskIm.getGoodsNo());
-        String hcType = StringUtils.isBlank(goodsNo.getHcType()) ? "" : goodsNo.getHcType();
+        BaseGoods materialCode = goodsService.getByGoodsNo(taskIm.getMaterialCode());
+        String hcType = StringUtils.isBlank(materialCode.getHcType()) ? "" : materialCode.getHcType();
         List<String> list = Arrays.asList(hcType.split(","));
 
         LambdaQueryWrapper<BusiStockWv> qwStockWv1 = new LambdaQueryWrapper<>();
         qwStockWv1.eq(BusiStockWv::getStackNo,stackNo);
-        qwStockWv1.in(BusiStockWv::getGoodsNo,list);
+        qwStockWv1.in(BusiStockWv::getMaterialCode,list);
         qwStockWv1.gt(BusiStockWv::getStockNum,0);
         int count2 = stockWvService.count(qwStockWv1);
         if (count2 > 0){
@@ -593,7 +593,7 @@ public class ApiGetControler {
 
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
         qwStockWv.eq(BusiStockWv::getStackNo,stackNo);
-        qwStockWv.eq(BusiStockWv::getGoodsNo,taskIm.getGoodsNo());
+        qwStockWv.eq(BusiStockWv::getMaterialCode,taskIm.getMaterialCode());
         qwStockWv.ne(BusiStockWv::getProduceBatchNo,taskIm.getProduceBatchNo());
         qwStockWv.gt(BusiStockWv::getStockNum,0);
         int count1 = stockWvService.count(qwStockWv);
@@ -674,7 +674,7 @@ public class ApiGetControler {
                                        @RequestParam("stackNo") String stackNo,
                                        HttpServletRequest req) {
         BusiTaskYiku yiku = taskYikuService.getById(taskId);
-        String goodsNo = yiku.getGoodsNo();
+        String materialCode = yiku.getMaterialCode();
         String sourceStorage = yiku.getSourceStorage();
         BigDecimal taskNum = yiku.getTaskNum();
         BigDecimal completeNum = yiku.getCompleteNum();
@@ -682,7 +682,7 @@ public class ApiGetControler {
             throw new JeecgBootException("C233(16):当前移库已收取");
         }
 
-        List<BusiStock> stores = stockService.getStockByBinNoAndStackNo(null, stackNo, goodsNo);
+        List<BusiStock> stores = stockService.getStockByBinNoAndStackNo(null, stackNo, materialCode);
 
         if (stores == null || stores.size() == 0) {
             return Result.error("C233(17):未找到对应库存");
@@ -700,8 +700,8 @@ public class ApiGetControler {
 
         yiku.setAttr4(stock.getUniqueNo());
         yiku.setStackNo(stackNo);
-        yiku.setSuplyCode(stock.getSuplyCode());
-        yiku.setSuplyName(stock.getSuplyName());
+        yiku.setSupplierCode(stock.getSupplierCode());
+        yiku.setSupplierName(stock.getSupplierName());
         taskYikuService.updateById(yiku);
         return Result.OK(yiku);
     }
@@ -723,12 +723,12 @@ public class ApiGetControler {
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.eq(BusiStockWv::getStackNo,query03);
             if (StringUtils.isNotBlank(query04)){
-                qwStockWv.eq(BusiStockWv::getGoodsNo,query04);
+                qwStockWv.eq(BusiStockWv::getMaterialCode,query04);
             }
             qwStockWv.gt(BusiStockWv::getStockNum,0);
             List<BusiStockWv> stockWvs = stockWvService.list(qwStockWv);
             if (!CollectionUtils.isEmpty(stockWvs)){
-                Map<String, List<BusiStockWv>> listMap = stockWvs.stream().collect(Collectors.groupingBy(BusiStockWv::getGoodsNo, Collectors.toList()));
+                Map<String, List<BusiStockWv>> listMap = stockWvs.stream().collect(Collectors.groupingBy(BusiStockWv::getMaterialCode, Collectors.toList()));
                 if (listMap.size() > 1){
                     for (Map.Entry<String, List<BusiStockWv>> entry : listMap.entrySet()) {
                         records.add(new ApiEntity());
@@ -738,7 +738,7 @@ public class ApiGetControler {
 
                         LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
                         qwTaskIm.eq(BusiTaskIm::getLinkNo,query02);
-                        qwTaskIm.eq(BusiTaskIm::getGoodsNo,stockWv.getGoodsNo());
+                        qwTaskIm.eq(BusiTaskIm::getMaterialCode,stockWv.getMaterialCode());
                         qwTaskIm.eq(BusiTaskIm::getTaskType,CommonConstant.TASK_TYPE_JIANYAN);
                         qwTaskIm.eq(BusiTaskIm::getTaskStatus,CommonConstant.TASK_STATUS_WWC);
                         List<BusiTaskIm> taskIms = busiTaskImService.list(qwTaskIm);
@@ -781,8 +781,8 @@ public class ApiGetControler {
         entity.setQuery04(taskIm.getTaskType());   // this.taskItem.listType = array[0].query04
         entity.setQuery05(taskIm.getTaskNum().intValue() + "");   // this.taskItem.taskNum = array[0].query05
         entity.setQuery06(taskIm.getProduceBatchNo());   // this.taskItem.batchNo = array[0].query06
-        entity.setQuery07(taskIm.getGoodsName());   // this.taskItem.name = array[0].query07
-        entity.setQuery08(taskIm.getGoodsNo());   // this.taskItem.goodsNo = array[0].query08
+        entity.setQuery07(taskIm.getMaterialName());   // this.taskItem.name = array[0].query07
+        entity.setQuery08(taskIm.getMaterialCode());   // this.taskItem.materialCode = array[0].query08
         entity.setQuery09(taskIm.getCompleteNum().intValue() + "");   // this.taskItem.num = array[0].query09
         entity.setQuery10(taskIm.getTaskNum().subtract(taskIm.getCompleteNum()).intValue() + "");   // this.taskItem.shNum = array[0].query10
 
@@ -879,7 +879,7 @@ public class ApiGetControler {
                             .isNull("task_status");
                 });
                 qwYiku.and(q -> {
-                    q.like("goods_no", stackNo)
+                    q.like("material_code", stackNo)
                             .or()
                             .like("stack_no", stackNo)
                             .or()

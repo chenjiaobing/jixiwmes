@@ -205,8 +205,8 @@ public class BdtPushInterface {
             List<BaseGoods> baseGoods = bdtState.getBaseGoods();
             for (BaseGoods baseGood : baseGoods) {
                 Map map2 = new LinkedHashMap();
-                map2.put("goodsName", baseGood.getGoodsName());
-                map2.put("goodsSku", baseGood.getGoodsNo());
+                map2.put("materialName", baseGood.getMaterialName());
+                map2.put("goodsSku", baseGood.getMaterialCode());
                 map2.put("quantity", baseGood.getQuantity());
                 map2.put("quantityGood", baseGood.getQuantityGood());
                 map2.put("quantityDefective", baseGood.getQuantityDefective());
@@ -290,11 +290,11 @@ public class BdtPushInterface {
         Map map2 = new LinkedHashMap();
         //查询仓库
         LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-        qw.eq(ConfWh::getWhNo, busiStock.getWhNo());
+        qw.eq(ConfWh::getWarehouseCode, busiStock.getWarehouseCode());
         ConfWh confWh = confWhService.getOne(qw);
         //查询物料
         LambdaQueryWrapper<BaseGoods> qw2 = new LambdaQueryWrapper<>();
-        qw2.eq(BaseGoods::getGoodsNo, busiStock.getGoodsNo());
+        qw2.eq(BaseGoods::getMaterialCode, busiStock.getMaterialCode());
         BaseGoods baseGoods = baseGoodsService.getOne(qw2);
         //库存类型
         List<SysDictItem> list = new ArrayList<>();
@@ -361,17 +361,17 @@ public class BdtPushInterface {
         //创建人
         map2.put("createMan", busiStock.getCreateBy());
         //客户编码
-        map2.put("customerCode", busiStock.getSuplyCode());
+        map2.put("customerCode", busiStock.getSupplierCode());
         //客户名
-        map2.put("customerName", busiStock.getSuplyName());
+        map2.put("customerName", busiStock.getSupplierName());
         //操作类型
         map2.put("dataType", 0);
         //货品编码
-        map2.put("goodsCode", busiStock.getGoodsNo());
+        map2.put("goodsCode", busiStock.getMaterialCode());
         //货品名
-        map2.put("goodsName", busiStock.getGoodsName());
+        map2.put("materialName", busiStock.getMaterialName());
         //货品id
-        map2.put("goodsId", busiStock.getGoodsNo());
+        map2.put("goodsId", busiStock.getMaterialCode());
         //托盘码
         map2.put("palletCode", busiStock.getStackNo());
         //生产批次
@@ -379,7 +379,7 @@ public class BdtPushInterface {
         //失效期
         map2.put("goodsValidity", busiStock.getImBatchNo());
         //仓库编码
-        map2.put("siteCode", busiStock.getWhNo());
+        map2.put("siteCode", busiStock.getWarehouseCode());
         //仓库名
         map2.put("siteName", confWh.getWhName());
         //库位编码
@@ -504,17 +504,17 @@ public class BdtPushInterface {
         //数据
         Map map1 = new LinkedHashMap();
         //查询仓库
-        if (StringUtil.isNotEmpty(bmsCostDetail.getWhNo())) {
+        if (StringUtil.isNotEmpty(bmsCostDetail.getWarehouseCode())) {
             LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-            qw.eq(ConfWh::getWhNo, bmsCostDetail.getWhNo());
+            qw.eq(ConfWh::getWarehouseCode, bmsCostDetail.getWarehouseCode());
             ConfWh confWh = confWhService.getOne(qw);
             if (confWh != null) {
                 //操作仓库
                 map1.put("balanceSite", confWh.getWhName());
                 //操作仓库编码
-                map1.put("balanceSiteCode", confWh.getWhNo());
+                map1.put("balanceSiteCode", confWh.getWarehouseCode());
                 //操作仓库
-                map1.put("siteCode", confWh.getWhNo());
+                map1.put("siteCode", confWh.getWarehouseCode());
                 //操作仓库编码
                 map1.put("siteName", confWh.getWhName());
             }
@@ -597,11 +597,11 @@ public class BdtPushInterface {
                 //任务单号
                 map2.put("data01", busiTaskIm.getTaskNo());
                 //客户名称
-                map2.put("data02", busiTaskIm.getSuplyCode());
+                map2.put("data02", busiTaskIm.getSupplierCode());
                 //物料编码
-                map2.put("data03", busiTaskIm.getGoodsNo());
+                map2.put("data03", busiTaskIm.getMaterialCode());
                 //物料名称
-                map2.put("data04", busiTaskIm.getGoodsName());
+                map2.put("data04", busiTaskIm.getMaterialName());
                 //数量
                 map2.put("data05", num);
                 //时间
@@ -684,11 +684,11 @@ public class BdtPushInterface {
 
     public JSONObject acceptCommodityModification(BaseGoods baseGoods, String goodsMaterial, String whNO) {
         LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-        qw.eq(BaseGoods::getGoodsNo, baseGoods.getGoodsNo()).eq(BaseGoods::getBarCode, baseGoods.getBarCode())
-                .eq(BaseGoods::getWhNo, baseGoods.getWhNo());
+        qw.eq(BaseGoods::getMaterialCode, baseGoods.getMaterialCode()).eq(BaseGoods::getBarCode, baseGoods.getBarCode())
+                .eq(BaseGoods::getWarehouseCode, baseGoods.getWarehouseCode());
         BaseGoods baseGoods1 = iBaseGoodsService.getOne(qw, false);
         LambdaQueryWrapper<BaseGoodsSupply> qw2 = new LambdaQueryWrapper<>();
-        qw2.eq(BaseGoodsSupply::getGoodsNo, baseGoods1.getGoodsNo());
+        qw2.eq(BaseGoodsSupply::getMaterialCode, baseGoods1.getMaterialCode());
         BaseGoodsSupply baseGoodsSupply = iBaseGoodsSupplyService.getOne(qw2, false);
         //主表数据
         Map mapdata = new LinkedHashMap();
@@ -699,14 +699,14 @@ public class BdtPushInterface {
         map1.put("confirmDate", "");
         map1.put("confirmRemark", baseGoods1.getRemark());
         map1.put("customerCode", baseGoodsSupply.getSupplyNo());
-        map1.put("customerName", baseGoodsSupply.getSupplyName());
+        map1.put("customerName", baseGoodsSupply.getSupplierName());
         map1.put("dataType", 1);
         map1.put("goodsCode", baseGoods1.getBarCode());
-        map1.put("goodsId", baseGoods1.getGoodsNo());
+        map1.put("goodsId", baseGoods1.getMaterialCode());
         map1.put("siteCode", whNO);
-        map1.put("siteName", baseGoodsSupply.getWhNo());
+        map1.put("siteName", baseGoodsSupply.getWarehouseCode());
         map1.put("wmsAttach", "");
-        map1.put("wmsGoodsName", baseGoods1.getGoodsName());
+        map1.put("wmsGoodsName", baseGoods1.getMaterialName());
         map1.put("wmsGoodsValue", baseGoods1.getGoodsProperty());
         map1.put("wmsHeight", baseGoods1.getHeighs());
         map1.put("wmsLength", baseGoods1.getLongs());
@@ -846,7 +846,7 @@ public class BdtPushInterface {
                List<BusiTaskIm> list2 = busiTaskImService.list(sumTasknum);
                //查询仓库
                LambdaQueryWrapper<ConfWh> confWhqw = new LambdaQueryWrapper<>();
-               confWhqw.eq(ConfWh::getWhNo,busiTaskIm.getWhNo());
+               confWhqw.eq(ConfWh::getWarehouseCode,busiTaskIm.getWarehouseCode());
                ConfWh confWh = confWhService.getOne(confWhqw);
                //查询面单重量
                BigDecimal sum = BigDecimal.ZERO;
@@ -855,7 +855,7 @@ public class BdtPushInterface {
                }
                map2.put("orderCode",busiTaskIm.getOmsOrderid());
                map2.put("pieceNumber",sum);
-               map2.put("sendSiteCode",busiTaskIm.getWhNo());
+               map2.put("sendSiteCode",busiTaskIm.getWarehouseCode());
                map2.put("sendSite",confWh.getWhName());
                map2.put("weight","0");
                try{
@@ -874,7 +874,7 @@ public class BdtPushInterface {
            }
            map1.put("pushDate",new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date()));
            map1.put("quantity",list1.size());
-           map1.put("customerCode",list1.get(0).getSuplyCode());
+           map1.put("customerCode",list1.get(0).getSupplierCode());
            map1.put("weight",sumweight);
            map1.put("details",mapList);
            mapdata.put("data",map1);

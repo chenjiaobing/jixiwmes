@@ -308,11 +308,11 @@ public class BusiBoardController {
         lambdaQueryWrapper.lambda().eq(BusiOmInfo::getStatus,"已完成");
         lambdaQueryWrapper.lambda().ge(BusiOmInfo::getCreateTime,firstDayOfMonth);
         lambdaQueryWrapper.lambda().le(BusiOmInfo::getCreateTime,lastDayOfMonth);
-        lambdaQueryWrapper.select(" SUM(gen_num) gen_num,suply_name,status,goods_no,goods_name ");
-        lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getGoodsName);
-        lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getGoodsNo);
-        lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getSuplyCode);
-        lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getSuplyName);
+        lambdaQueryWrapper.select(" SUM(gen_num) gen_num,suply_name,status,material_code,material_name ");
+        lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getMaterialName);
+        lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getMaterialCode);
+        lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getSupplierCode);
+        lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getSupplierName);
         lambdaQueryWrapper.lambda().groupBy(BusiOmInfo::getStatus);
 
         List<BusiOmInfo> list = busiOmInfoService.list(lambdaQueryWrapper);
@@ -324,8 +324,8 @@ public class BusiBoardController {
                 omInfo.setSerialNumber(i+1);
                 omInfo.setStatus(busiOmInfo.getStatus());
                 omInfo.setGenNum(busiOmInfo.getGenNum());
-                omInfo.setSupplyName(busiOmInfo.getSuplyName());
-                omInfo.setGoodsName(busiOmInfo.getGoodsName());
+                omInfo.setSupplierName(busiOmInfo.getSupplierName());
+                omInfo.setMaterialName(busiOmInfo.getMaterialName());
 
                 bBusiImInfos.add(omInfo);
             }
@@ -366,8 +366,8 @@ public class BusiBoardController {
                 BaseGoods baseGoods = list.get(i);
                 BBaseGoods bBaseGoods = new BBaseGoods();
                 bBaseGoods.setSerialNumber(i+1);
-                bBaseGoods.setGoodsNo(baseGoods.getGoodsNo());
-                bBaseGoods.setGoodsName(baseGoods.getGoodsName());
+                bBaseGoods.setMaterialCode(baseGoods.getMaterialCode());
+                bBaseGoods.setMaterialName(baseGoods.getMaterialName());
 
                 bBaseGoodsList.add(bBaseGoods);
             }
@@ -388,7 +388,7 @@ public class BusiBoardController {
                 BBaseSupply baseSupply = new BBaseSupply();
                 baseSupply.setSerialNumber(i+1);
                 baseSupply.setSupplyNo(supply.getSupplyNo());
-                baseSupply.setSupplyName(supply.getSupplyZhName());
+                baseSupply.setSupplierName(supply.getSupplyZhName());
 
                 baseSupplyList.add(baseSupply);
             }
@@ -413,15 +413,15 @@ public class BusiBoardController {
         List<BusiIm> busiImList = busiImService.list(lambdaQueryWrapper.eq(BusiIm::getStatus, "已完成"));
         if (CollectionUtils.isNotEmpty(busiImList)){
             QueryWrapper<BusiImInfo> busiImInfoLambdaQueryWrapper = new QueryWrapper<>();
-            busiImInfoLambdaQueryWrapper.select(" SUM(ys_num) ys_num,suply_name,status,goods_no,goods_name ");
+            busiImInfoLambdaQueryWrapper.select(" SUM(ys_num) ys_num,suply_name,status,material_code,material_name ");
 //        busiImInfoLambdaQueryWrapper.lambda().eq(BusiImInfo::getStatus,"已完成");
             busiImInfoLambdaQueryWrapper.lambda().in(BusiImInfo::getImNo,busiImList.stream().map(BusiIm::getImNo).collect(Collectors.toList()));
             busiImInfoLambdaQueryWrapper.lambda().ge(BusiImInfo::getCreateTime,firstDayOfMonth);
             busiImInfoLambdaQueryWrapper.lambda().le(BusiImInfo::getCreateTime,lastDayOfMonth);
-            busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getSuplyCode);
-            busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getSuplyName);
-            busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getGoodsNo);
-            busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getGoodsName);
+            busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getSupplierCode);
+            busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getSupplierName);
+            busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getMaterialCode);
+            busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getMaterialName);
             busiImInfoLambdaQueryWrapper.lambda().groupBy(BusiImInfo::getStatus);
             List<BusiImInfo> list = busiImInfoService.list(busiImInfoLambdaQueryWrapper);
 
@@ -432,8 +432,8 @@ public class BusiBoardController {
                     imInfo.setSerialNumber(i+1);
                     imInfo.setStatus("已完成");
                     imInfo.setCountNumber(busiImInfo.getYsNum());
-                    imInfo.setSupplyName(busiImInfo.getSuplyName());
-                    imInfo.setGoodsName(busiImInfo.getGoodsName());
+                    imInfo.setSupplierName(busiImInfo.getSupplierName());
+                    imInfo.setMaterialName(busiImInfo.getMaterialName());
 
                     bBusiImInfos.add(imInfo);
                 }
@@ -453,12 +453,12 @@ public class BusiBoardController {
         qwStockWv.lambda().in(BusiStockWv::getStorageType,"lp");
         qwStockWv.lambda().ne(BusiStockWv::getStorageCode,"");
         qwStockWv.lambda().isNotNull(BusiStockWv::getStorageCode);
-        qwStockWv.select(" GOODS_NO,GOODS_NAME,SUPLY_NAME,SUM(STOCK_NUM) STOCK_NUM ");
-        qwStockWv.lambda().groupBy(BusiStockWv::getGoodsNo);
-        qwStockWv.lambda().groupBy(BusiStockWv::getGoodsName);
-        qwStockWv.lambda().groupBy(BusiStockWv::getSuplyCode);
-        qwStockWv.lambda().groupBy(BusiStockWv::getSuplyName);
-        qwStockWv.lambda().groupBy(BusiStockWv::getWhNo);
+        qwStockWv.select(" material_code,material_name,supplier_name,SUM(STOCK_NUM) STOCK_NUM ");
+        qwStockWv.lambda().groupBy(BusiStockWv::getMaterialCode);
+        qwStockWv.lambda().groupBy(BusiStockWv::getMaterialName);
+        qwStockWv.lambda().groupBy(BusiStockWv::getSupplierCode);
+        qwStockWv.lambda().groupBy(BusiStockWv::getSupplierName);
+        qwStockWv.lambda().groupBy(BusiStockWv::getWarehouseCode);
         qwStockWv.lambda().groupBy(BusiStockWv::getUnit);
         qwStockWv.lambda().groupBy(BusiStockWv::getUseType);
         List<BusiStockWv> list = stockWvService.list(qwStockWv);
@@ -468,10 +468,10 @@ public class BusiBoardController {
             BusiStockWv wv = list.get(i);
             BStockGoods stockGoods = new BStockGoods();
             stockGoods.setSerialNumber(i+1);
-            stockGoods.setGoodsName(wv.getGoodsName());
-            stockGoods.setGoodsNo(wv.getGoodsNo());
+            stockGoods.setMaterialName(wv.getMaterialName());
+            stockGoods.setMaterialCode(wv.getMaterialCode());
             stockGoods.setStockNum(wv.getStockNum());
-            stockGoods.setSupplyName(wv.getSuplyName());
+            stockGoods.setSupplierName(wv.getSupplierName());
             bStockGoodsList.add(stockGoods);
         }
         return bStockGoodsList;

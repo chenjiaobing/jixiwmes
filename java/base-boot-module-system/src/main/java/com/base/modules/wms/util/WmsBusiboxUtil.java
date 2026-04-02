@@ -138,7 +138,7 @@ public class WmsBusiboxUtil {
 
                     return com.base.common.api.vo.Result.error(String.format("T007(02):%s;此行类型不一致",index));
                 }
-                if (StringUtil.isEmpty(busiImImport.getWerks())) {
+                if (StringUtil.isEmpty(busiImImport.getFactory())) {
                     return com.base.common.api.vo.Result.error(String.format("T007(03):%s;此行工厂为空",index));
                 }
                 if (StringUtil.isEmpty(busiImImport.getLgort())) {
@@ -147,23 +147,23 @@ public class WmsBusiboxUtil {
                     return com.base.common.api.vo.Result.error(String.format("T007(04):%s;此行库存地点为空",index));
                 }
 
-                ConfWhPick one1 = confWhPickService.lambdaQuery().eq(ConfWhPick::getFactoryNo, busiImImport.getWerks()).eq(ConfWhPick::getAddrNo, busiImImport.getLgort()).one();
+                ConfWhPick one1 = confWhPickService.lambdaQuery().eq(ConfWhPick::getFactory, busiImImport.getFactory()).eq(ConfWhPick::getAddrNo, busiImImport.getLgort()).one();
                 if (one1 == null) {
                     return com.base.common.api.vo.Result.error("T007(05):根据工厂和库存地点找不到仓库");
                 }
 
-                if (StringUtil.isEmpty(busiImImport.getGoodsNo())) {
+                if (StringUtil.isEmpty(busiImImport.getMaterialCode())) {
                     return com.base.common.api.vo.Result.error(String.format("T007(06):%s;此行物料编码为空",index));
                 }
                 if (StringUtil.isEmpty(busiImImport.getUnit())) {
                     return com.base.common.api.vo.Result.error(String.format("T007(07):%s;此行物料单位为空",index));
                 }
-                BaseGoods goods = wmsGoodsUtil.getGoods(busiImImport.getGoodsNo());
+                BaseGoods goods = wmsGoodsUtil.getGoods(busiImImport.getMaterialCode());
                 if (goods == null) {
-                    return com.base.common.api.vo.Result.error(String.format("T007(08):%s:%s;此行物料在WMS中不存在",index,busiImImport.getGoodsNo()));
+                    return com.base.common.api.vo.Result.error(String.format("T007(08):%s:%s;此行物料在WMS中不存在",index,busiImImport.getMaterialCode()));
                 } else {
                     if (!busiImImport.getUnit().equals(goods.getBasicUnit())) {
-                        return com.base.common.api.vo.Result.error(String.format("T007(09):%s此行物料单位为%s物料主数据单位为：%s",index,busiImImport.getGoodsNo(),busiImImport.getUnit()));
+                        return com.base.common.api.vo.Result.error(String.format("T007(09):%s此行物料单位为%s物料主数据单位为：%s",index,busiImImport.getMaterialCode(),busiImImport.getUnit()));
                     }
                 }
                 if (StringUtil.isEmpty(busiImImport.getBoxNo())) {
@@ -208,19 +208,19 @@ public class WmsBusiboxUtil {
                     return com.base.common.api.vo.Result.error(String.format("T007(18):%s;此行盘点数量要大于等于箱数量",index));
                 }
                 if (type.contains("touliao") || type.contains("tuiku")) {
-                    String whNo = "test";
+                    String warehouseCode = "test";
                     if (one1 != null) {
-                        whNo = one1.getWhNo();
+                        warehouseCode = one1.getWarehouseCode();
                     }
                     LambdaQueryWrapper<BusiStockWv> qwStore = new LambdaQueryWrapper<>();
-                    qwStore.eq(BusiStockWv::getGoodsNo, busiImImport.getGoodsNo());
-                    qwStore.eq(BusiStockWv::getWhNo, whNo);
+                    qwStore.eq(BusiStockWv::getMaterialCode, busiImImport.getMaterialCode());
+                    qwStore.eq(BusiStockWv::getWarehouseCode, warehouseCode);
                     qwStore.eq(BusiStockWv::getStackNo, busiImImport.getBoxNo());
                     qwStore.eq(BusiStockWv::getStorageType, "lp");
                     qwStore.gt(BusiStockWv::getStockNum, 0);
                     List<BusiStockWv> liststock = stockWvService.list(qwStore);
                     if (CollectionUtils.isEmpty(liststock)) {
-                        return com.base.common.api.vo.Result.error(String.format("T007(19):%s;箱码%s:物料查询不到库存",busiImImport.getBoxNo(),busiImImport.getGoodsNo()));
+                        return com.base.common.api.vo.Result.error(String.format("T007(19):%s;箱码%s:物料查询不到库存",busiImImport.getBoxNo(),busiImImport.getMaterialCode()));
                     } else {
                         BigDecimal stockNum = liststock.get(0).getStockNum();
                         if (busiImImport.getPdNum().compareTo(stockNum) > 0) {
@@ -234,8 +234,8 @@ public class WmsBusiboxUtil {
                 if (StringUtil.isNotEmpty(type) && type.toLowerCase().contains("ruku")) {
                     // 入库
                     if (type.equalsIgnoreCase("ruku")) {
-                        if (custWlMap.get(busiImImport.getGoodsNo()) == null) {
-                            List<LwCusWlData> cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, busiImImport.getGoodsNo()).list();
+                        if (custWlMap.get(busiImImport.getMaterialCode()) == null) {
+                            List<LwCusWlData> cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, busiImImport.getMaterialCode()).list();
                             if (cusWls != null && cusWls.size() > 0) {
                                 String kdmat = null;
                                 for (LwCusWlData cusWl : cusWls) {
@@ -247,11 +247,11 @@ public class WmsBusiboxUtil {
                                 if (StringUtil.isEmpty(kdmat)) {
                                     kdmat = "";
                                 }
-                                custWlMap.put(busiImImport.getGoodsNo(), kdmat);
+                                custWlMap.put(busiImImport.getMaterialCode(), kdmat);
                                 busiImImport.setAttr5(kdmat);
                             }
                         } else {
-                            busiImImport.setAttr5(custWlMap.get(busiImImport.getGoodsNo()));
+                            busiImImport.setAttr5(custWlMap.get(busiImImport.getMaterialCode()));
                         }
                         if ("1".equals(checkCustWl)) {
                             // 校验客户物料
@@ -280,7 +280,7 @@ public class WmsBusiboxUtil {
                         if (!isDate) {
                             return com.base.common.api.vo.Result.error(String.format("T007(25):%s:此行类型为'ruku',生产日期格式有误(YYYYMMDD-LGORT)",index));
                         }
-                        String procharg = preProcharg + "-" + busiImImport.getWerks();
+                        String procharg = preProcharg + "-" + busiImImport.getFactory();
                         if (!StringUtil.equals(procharg, busiImImport.getCharg())) {
                             return com.base.common.api.vo.Result.error(String.format("T007(26):%s:此行类型为'ruku',生产日期格式有误(YYYYMMDD-LGORT)",index));
                         }
@@ -315,11 +315,11 @@ public class WmsBusiboxUtil {
                         List<BusiStockWv> list1 = stockWvService.getByStackNo(busiImImport.getBoxNo(), null);
                         if (list1 != null && !list1.isEmpty()){
                             BusiStockWv stockWv = list1.get(0);
-                            if (!StringUtil.equals(busiImImport.getGoodsNo(),stockWv.getGoodsNo())){
-                                return com.base.common.api.vo.Result.error(String.format("T007(30):%s:此行箱码已存在物料不一致:%s",index,busiImImport.getBoxNo(),stockWv.getGoodsNo()));
+                            if (!StringUtil.equals(busiImImport.getMaterialCode(),stockWv.getMaterialCode())){
+                                return com.base.common.api.vo.Result.error(String.format("T007(30):%s:此行箱码已存在物料不一致:%s",index,busiImImport.getBoxNo(),stockWv.getMaterialCode()));
                             }
-                            if (!StringUtil.equals(busiImImport.getSuplyCode(),stockWv.getSuplyCode())){
-                                return com.base.common.api.vo.Result.error(String.format("T007(31):%s:此行箱码已存在供应商不一致:%s",index,busiImImport.getBoxNo(),stockWv.getSuplyCode()));
+                            if (!StringUtil.equals(busiImImport.getSupplierCode(),stockWv.getSupplierCode())){
+                                return com.base.common.api.vo.Result.error(String.format("T007(31):%s:此行箱码已存在供应商不一致:%s",index,busiImImport.getBoxNo(),stockWv.getSupplierCode()));
                             }
                             if (!StringUtil.equals(busiImImport.getCharg(),stockWv.getImBatchNo())){
                                 return com.base.common.api.vo.Result.error(String.format("T007(32):%s:此行箱码已存在批次号不一致:%s",index,busiImImport.getBoxNo(),stockWv.getImBatchNo()));
@@ -327,8 +327,8 @@ public class WmsBusiboxUtil {
                             if (!StringUtil.equals(busiImImport.getProcharg(),stockWv.getProduceBatchNo())){
                                 return com.base.common.api.vo.Result.error(String.format("T007(33):%s:此行箱码已存在生产批次号不一致:%s",index,busiImImport.getBoxNo(),stockWv.getProduceBatchNo()));
                             }
-                            if (!StringUtil.equals(busiImImport.getWhNo(),stockWv.getWhNo())){
-                                return com.base.common.api.vo.Result.error(String.format("T007(34):%s:此行箱码已存在仓库不一致:%s",index,busiImImport.getBoxNo(),stockWv.getWhNo()));
+                            if (!StringUtil.equals(busiImImport.getWarehouseCode(),stockWv.getWarehouseCode())){
+                                return com.base.common.api.vo.Result.error(String.format("T007(34):%s:此行箱码已存在仓库不一致:%s",index,busiImImport.getBoxNo(),stockWv.getWarehouseCode()));
                             }
                             if (!StringUtil.equals(busiImImport.getAttr3(),stockWv.getUseType())){
                                 return com.base.common.api.vo.Result.error(String.format("T007(35):%s:此行箱码已存在库存标识不一致:%s",index,busiImImport.getBoxNo(),stockWv.getUseType()));
@@ -336,11 +336,11 @@ public class WmsBusiboxUtil {
                         }else{
                             BusiImBox ret = this.queryByBoxNoLinkNoType(busiImImport.getBoxNo(), "", busiImImport.getType());
                             if (ret != null) {
-                                if (!StringUtil.equals(busiImImport.getGoodsNo(),ret.getGoodsNo())){
-                                    return com.base.common.api.vo.Result.error(String.format("T007(36):%s:此行箱码已存在物料不一致:%s",index,busiImImport.getBoxNo(),ret.getGoodsNo()));
+                                if (!StringUtil.equals(busiImImport.getMaterialCode(),ret.getMaterialCode())){
+                                    return com.base.common.api.vo.Result.error(String.format("T007(36):%s:此行箱码已存在物料不一致:%s",index,busiImImport.getBoxNo(),ret.getMaterialCode()));
                                 }
-                                if (!StringUtil.equals(busiImImport.getSuplyCode(),ret.getSuplyCode())){
-                                    return com.base.common.api.vo.Result.error(String.format("T007(37):%s:此行箱码已存在供应商不一致:%s",index,busiImImport.getBoxNo(),ret.getSuplyCode()));
+                                if (!StringUtil.equals(busiImImport.getSupplierCode(),ret.getSupplierCode())){
+                                    return com.base.common.api.vo.Result.error(String.format("T007(37):%s:此行箱码已存在供应商不一致:%s",index,busiImImport.getBoxNo(),ret.getSupplierCode()));
                                 }
                                 if (!StringUtil.equals(busiImImport.getCharg(),ret.getCharg())){
                                     return com.base.common.api.vo.Result.error(String.format("T007(38):%s:此行箱码已存在批次号不一致:%s",index,busiImImport.getBoxNo(),ret.getCharg()));
@@ -357,7 +357,7 @@ public class WmsBusiboxUtil {
                     if (StringUtil.isNotEmpty(type) && "ruku".equalsIgnoreCase(type)) {
                         // 类型为ruku时,校验工单号与物料是否存在
                         List<BusiWork> busiWorks = busiWorkService.lambdaQuery().eq(BusiWork::getWorkNo, busiImImport.getProcode())
-                                .eq(BusiWork::getWorkGoodsNo, busiImImport.getGoodsNo())
+                                .eq(BusiWork::getWorkGoodsNo, busiImImport.getMaterialCode())
                                 .list();
                         if (CollectionUtils.isEmpty(busiWorks)) {
                             return com.base.common.api.vo.Result.error(String.format("T007(40):%s:此行类型为'ruku',生产订单与物料件号在加工表中不存在",index));
@@ -515,7 +515,7 @@ public class WmsBusiboxUtil {
                             box.setBoxNo(busiImImport.getBoxNo() + "-" + k);
                             if (StringUtil.isNotEmpty(boxnos)) {
                                 box.setBoxNo(boxnoarray[k - 1]);
-                                box.setBinNo(getBinNo(box.getBoxNo(), box.getWhNo()));
+                                box.setBinNo(getBinNo(box.getBoxNo(), box.getWarehouseCode()));
                             }
                             box.setDrbs(box.getDrbs() + "-" + k);
                             box.setAssboxno(busiImImport.getAssboxno());
@@ -525,7 +525,7 @@ public class WmsBusiboxUtil {
                         if (zxtotalBox == 1 && totalBox == 1) {
                             if (StringUtil.isNotEmpty(boxnos)) {
                                 box.setBoxNo(boxnoarray[0]);
-                                box.setBinNo(getBinNo(box.getBoxNo(), box.getWhNo()));
+                                box.setBinNo(getBinNo(box.getBoxNo(), box.getWarehouseCode()));
                             }
                             box.setAssboxno(busiImImport.getAssboxno());
                             box.setAttr1(busiImImport.getAttr1());
@@ -554,7 +554,7 @@ public class WmsBusiboxUtil {
                         }
                         if (StringUtil.isNotEmpty(boxnos)) {
                             box.setBoxNo(boxnoarray[totalBox - 1]);
-                            box.setBinNo(getBinNo(box.getBoxNo(), box.getWhNo()));
+                            box.setBinNo(getBinNo(box.getBoxNo(), box.getWarehouseCode()));
                         }
                         busiImBoxMapper.insert(box);
                         listsave.add(box);
@@ -595,7 +595,7 @@ public class WmsBusiboxUtil {
                 String[] split = bins.split(",");
                 for (String s : split) {
                     BaseBin bin = binService.getByBinNoOrRfid(s);
-                    if (bin.getWhNo().equals(whNO)) {
+                    if (bin.getWarehouseCode().equals(whNO)) {
                         rets = bin.getBinNo();
                         break;
                     }
@@ -648,20 +648,20 @@ public class WmsBusiboxUtil {
             if (StringUtil.isNotEmpty(box.getLoekz())) {
                 continue;
             }
-            ConfWhPick confWhPick = confWhPickService.getByFactoryNoAndAddrNo(box.getWerks(), box.getLgort());
-            String suplyCode = box.getAttr4();
-            if (StringUtils.isBlank(suplyCode)) {
-                suplyCode = box.getSuplyCode();
+            ConfWhPick confWhPick = confWhPickService.getByFactoryNoAndAddrNo(box.getFactory(), box.getLgort());
+            String supplierCode = box.getAttr4();
+            if (StringUtils.isBlank(supplierCode)) {
+                supplierCode = box.getSupplierCode();
             }
             box.setLinkType(type);
             BaseSupply supply = null;
-            if (StringUtil.isNotEmpty(suplyCode)) {
-                supply = supplyService.getBySuplyCode(suplyCode);
+            if (StringUtil.isNotEmpty(supplierCode)) {
+                supply = supplyService.getBySuplyCode(supplierCode);
             }
             BusiStock stock = new BusiStock();
             stock.setAttr2(box.getAssboxno());
-            stock.setGoodsNo(box.getGoodsNo());
-            stock.setGoodsName(box.getGoodsName());
+            stock.setMaterialCode(box.getMaterialCode());
+            stock.setMaterialName(box.getMaterialName());
             stock.setIsXuni(0);
             stock.setStockNum(box.getBoxNum());
             stock.setUseableNum(box.getBoxNum());
@@ -682,16 +682,16 @@ public class WmsBusiboxUtil {
             stock.setUseType(useType);
             stock.setStackNo(box.getBoxNo());
             if (supply != null) {
-                stock.setSuplyCode(supply.getSupplyNo());
-                stock.setSuplyName(supply.getSupplyZhName());
+                stock.setSupplierCode(supply.getSupplyNo());
+                stock.setSupplierName(supply.getSupplyZhName());
             } else {
-                stock.setSuplyCode(suplyCode);
+                stock.setSupplierCode(supplierCode);
             }
 //            stock.setStorTypeNo("");
 //            stock.setStorTypeName("");
             stock.setImNo(box.getLinkNo());
             if (confWhPick != null) {
-                stock.setWhNo(confWhPick.getWhNo());
+                stock.setWarehouseCode(confWhPick.getWarehouseCode());
             }
             stock.setFxFlag("");
             if(StringUtil.isNotEmpty(box.getRkrq())){
@@ -714,7 +714,7 @@ public class WmsBusiboxUtil {
                     binNo = byBinNoOrRfid.getBinNo();
                     stock.setStorageCode(binNo);
                     stock.setStorTypeNo(byBinNoOrRfid.getGoodsStorTypeNo());
-                    ConfStorType storType = wmsRedisUtil.queryStorType(byBinNoOrRfid.getGoodsStorTypeNo(), byBinNoOrRfid.getWhNo());
+                    ConfStorType storType = wmsRedisUtil.queryStorType(byBinNoOrRfid.getGoodsStorTypeNo(), byBinNoOrRfid.getWarehouseCode());
                     if (storType != null) {
                         stock.setStorTypeName(storType.getStorTypeName());
                     }
@@ -723,14 +723,14 @@ public class WmsBusiboxUtil {
             if ((type.contains("tuiliao") || type.contains("gdzt")) && confWhPick != null && StringUtil.isEmpty(binNo)) {
                 QueryWrapper<BaseBin> qwBin = new QueryWrapper<>();
                 qwBin.select(" TOP 1 * ");
-                qwBin.eq("wh_no", confWhPick.getWhNo());
+                qwBin.eq("warehouse_code", confWhPick.getWarehouseCode());
                 List<BaseBin> listbin = binService.list(qwBin);
                 if (listbin != null && listbin.size() > 0) {
                     BaseBin bin = listbin.get(0);
                     binNo = bin.getBinNo();
                     stock.setStorageCode(binNo);
                     stock.setStorTypeNo(bin.getGoodsStorTypeNo());
-                    ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
+                    ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
                     if (storType != null) {
                         stock.setStorTypeName(storType.getStorTypeName());
                     }
@@ -741,8 +741,8 @@ public class WmsBusiboxUtil {
             if (StringUtils.isNotBlank(box.getTempField1())) {
                 stock.setImDate(box.getRkrq());
                 stock.setUniqueNo(box.getTempField1());
-                stock.setSuplyCode(box.getSuplyCode());
-                stock.setSuplyName(box.getSuplyName());
+                stock.setSupplierCode(box.getSupplierCode());
+                stock.setSupplierName(box.getSupplierName());
             }else {
                 stock.setUniqueNo(stockNo);
             }
@@ -924,22 +924,22 @@ public class WmsBusiboxUtil {
         for (BusiImBox box : list) {
             //扣掉库存  根据箱号，储位，或者工厂库存地点。
             String binNo = box.getBinNo();
-            String whNo = "test";
+            String warehouseCode = "test";
             String boxNo = box.getBoxNo();
-            String goodsNo = box.getGoodsNo();
-            String werks = box.getWerks();
+            String materialCode = box.getMaterialCode();
+            String factory = box.getFactory();
             String lgort = box.getLgort();
             LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-            confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactoryNo, werks);
+            confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactory, factory);
             confWhPickLambdaQueryWrapper.eq(ConfWhPick::getAddrNo, lgort);
             ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
             if (one != null) {
-                whNo = one.getWhNo();
+                warehouseCode = one.getWarehouseCode();
             }
             if (StringUtil.isEmpty(binNo)) {
                 QueryWrapper<BaseBin> qwBin = new QueryWrapper<>();
                 qwBin.select(" TOP 1 * ");
-                qwBin.eq("wh_no", whNo);
+                qwBin.eq("warehouse_code", warehouseCode);
                 List<BaseBin> listbin = binService.list(qwBin);
                 if (!CollectionUtils.isEmpty(listbin)) {
                     BaseBin bin = listbin.get(0);
@@ -947,8 +947,8 @@ public class WmsBusiboxUtil {
                 }
             }
             LambdaQueryWrapper<BusiStockWv> qwStore = new LambdaQueryWrapper<>();
-            qwStore.eq(BusiStockWv::getGoodsNo, goodsNo);
-            qwStore.eq(BusiStockWv::getWhNo, whNo);
+            qwStore.eq(BusiStockWv::getMaterialCode, materialCode);
+            qwStore.eq(BusiStockWv::getWarehouseCode, warehouseCode);
             qwStore.eq(BusiStockWv::getStackNo, boxNo);
             qwStore.eq(BusiStockWv::getStorageType, "lp");
             qwStore.gt(BusiStockWv::getStockNum, 0);
@@ -972,18 +972,18 @@ public class WmsBusiboxUtil {
                 busiTaskImHis.setLinkType(box.getType());
                 busiTaskImHis.setTaskNum(tasknum);
                 busiTaskImHis.setCompleteNum(tasknum);
-                busiTaskImHis.setGoodsNo(box.getGoodsNo());
-                busiTaskImHis.setGoodsName(box.getGoodsName());
+                busiTaskImHis.setMaterialCode(box.getMaterialCode());
+                busiTaskImHis.setMaterialName(box.getMaterialName());
                 busiTaskImHis.setStackNo(box.getBoxNo());
                 busiTaskImHis.setTaskUnit(box.getUnit());
                 busiTaskImHis.setSourceStorage(binNo);
-                busiTaskImHis.setWhNo(whNo);
+                busiTaskImHis.setWarehouseCode(warehouseCode);
                 busiTaskImHis.setTaskStatus(CommonConstant.TASK_STATUS_YWC);
                 busiTaskImHis.setImBatchNo(box.getCharg());
                 busiTaskImHis.setProduceBatchNo(box.getProcharg());
                 busiTaskImHis.setSourceType(box.getType());
-                busiTaskImHis.setSuplyCode(box.getSuplyCode());
-                busiTaskImHis.setSuplyName(box.getSuplyName());
+                busiTaskImHis.setSupplierCode(box.getSupplierCode());
+                busiTaskImHis.setSupplierName(box.getSupplierName());
                 if (StringUtil.isNotEmpty(box.getAttr3())) {
                     busiTaskImHis.setUseType(box.getAttr3());
                     busiTaskImHis.setImGoodsType(box.getAttr3());
@@ -993,7 +993,7 @@ public class WmsBusiboxUtil {
                 }
                 taskImHisService.save(busiTaskImHis);
             } else {
-                throw new JeecgBootException(String.format("T007(47):%s:箱码%s:物料查询不到库存",boxNo,goodsNo));
+                throw new JeecgBootException(String.format("T007(47):%s:箱码%s:物料查询不到库存",boxNo,materialCode));
             }
         }
     }

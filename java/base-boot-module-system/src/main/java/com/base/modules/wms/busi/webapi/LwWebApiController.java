@@ -112,23 +112,23 @@ public class LwWebApiController {
         String isfupan = sysDictService.getTextByCode("busipandianconf", "iskccx");
 
         Page<BusiStockWv> page = new Page<BusiStockWv>(pageNo, pageSize);
-        String werks = busiStockWv.getBarCode();
+        String factory = busiStockWv.getBarCode();
         String lgort = busiStockWv.getZeroBoxNum();
         busiStockWv.setBarCode(null);
         busiStockWv.setZeroBoxNum(null);
         LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactoryNo, werks);
+        confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactory, factory);
         confWhPickLambdaQueryWrapper.eq(ConfWhPick::getAddrNo, lgort);
         ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
-        String whNo = "-1";
+        String warehouseCode = "-1";
         if (one != null) {
-            whNo = one.getWhNo();
+            warehouseCode = one.getWarehouseCode();
         }
-        if (StringUtils.isNotBlank(whNo)) {
-            busiStockWv.setWhNo(whNo);
+        if (StringUtils.isNotBlank(warehouseCode)) {
+            busiStockWv.setWarehouseCode(warehouseCode);
         }
-        if ("KCCX".equals(isfupan) && StringUtils.isEmpty(busiStockWv.getGoodsNo())){
-            return Result.error(busiStockWv.getGoodsNo()+"机种不能为空");
+        if ("KCCX".equals(isfupan) && StringUtils.isEmpty(busiStockWv.getMaterialCode())){
+            return Result.error(busiStockWv.getMaterialCode()+"机种不能为空");
         }
         QueryWrapper<BusiStockWv> qwStockWv = QueryGenerator.initQueryWrapper(busiStockWv, req.getParameterMap());
         qwStockWv.gt("STOCK_NUM", 0);
@@ -143,8 +143,8 @@ public class LwWebApiController {
                     AAA.addAll(records);
                 }
                 LambdaQueryWrapper<BusiTaskIm> busiTaskImLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo,busiStockWv.getGoodsNo());
-                busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getWhNo,busiStockWv.getWhNo());
+                busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode,busiStockWv.getMaterialCode());
+                busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getWarehouseCode,busiStockWv.getWarehouseCode());
                 busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskStatus,"wwc");
                 busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskType,"faliao");
                 List<BusiTaskIm> list = busiTaskImService.list(busiTaskImLambdaQueryWrapper);
@@ -154,7 +154,7 @@ public class LwWebApiController {
                     for (BusiTaskIm busiTaskIm : tempList) {
                         BusiStockWv busiStockWv1 = new BusiStockWv();
                         busiStockWv1.setRemark(busiTaskIm.getLinkNo()); //交货单
-                        busiStockWv1.setGoodsNo(busiTaskIm.getGoodsNo()); //机种
+                        busiStockWv1.setMaterialCode(busiTaskIm.getMaterialCode()); //机种
                         busiStockWv1.setStockNum(busiTaskIm.getTaskNum()); //数量
                         busiStockWv1.setBinv(busiTaskIm.getLinkLineItemNo()); //行项目号
                         busiStockWv1.setUseType(busiTaskIm.getImGoodsType()); //库位属性
@@ -186,18 +186,18 @@ public class LwWebApiController {
     @ApiOperation(value = "库存表视图-列表查询", notes = "库存表视图-列表查询")
     @PostMapping(value = "/getPostStockWvListPage")
     public Result<?> getPostStockWvListPage(@RequestBody BusiStockWv busiStockWv) {
-        String goodsNo = busiStockWv.getGoodsNo();
+        String materialCode = busiStockWv.getMaterialCode();
         String storTypeNo = busiStockWv.getStorTypeNo();
         String stackNo = busiStockWv.getStackNo();
-        String whNo = busiStockWv.getWhNo();
+        String warehouseCode = busiStockWv.getWarehouseCode();
         String storageCode = busiStockWv.getStorageCode();
         String imBatchNo = busiStockWv.getImBatchNo();
         String sumordetail = busiStockWv.getSumOrdetail();
-        busiStockWv.setGoodsNo(null);
+        busiStockWv.setMaterialCode(null);
         busiStockWv.setSumOrdetail(null);
         busiStockWv.setStorTypeNo(null);
         busiStockWv.setStackNo(null);
-        busiStockWv.setWhNo(null);
+        busiStockWv.setWarehouseCode(null);
         busiStockWv.setStorageCode(null);
         busiStockWv.setImBatchNo(null);
         Page<BusiStockWv> page = new Page<BusiStockWv>(1, 999999);
@@ -231,20 +231,20 @@ public class LwWebApiController {
                 qwStockWv.eq("stack_no", stackNo);
             }
         }
-        if (StringUtils.isNotEmpty(whNo)) {
-            if (whNo.contains(",")) {
-                String[] split = whNo.split(",");
-                qwStockWv.in("wh_no", whNo);
+        if (StringUtils.isNotEmpty(warehouseCode)) {
+            if (warehouseCode.contains(",")) {
+                String[] split = warehouseCode.split(",");
+                qwStockWv.in("warehouse_code", warehouseCode);
             } else {
-                qwStockWv.eq("wh_no", whNo);
+                qwStockWv.eq("warehouse_code", warehouseCode);
             }
         }
-        if (StringUtils.isNotEmpty(goodsNo)) {
-            if (goodsNo.contains(",")) {
-                String[] split = goodsNo.split(",");
-                qwStockWv.in("goods_no", split);
+        if (StringUtils.isNotEmpty(materialCode)) {
+            if (materialCode.contains(",")) {
+                String[] split = materialCode.split(",");
+                qwStockWv.in("material_code", split);
             } else {
-                qwStockWv.eq("goods_no", goodsNo);
+                qwStockWv.eq("material_code", materialCode);
             }
         }
 
@@ -262,16 +262,16 @@ public class LwWebApiController {
         } else {
             if ("sum".equals(sumordetail)) {
                 List<BusiStockWv> listsum = new ArrayList<>();
-                Map<String, List<BusiStockWv>> collect = list.stream().collect(Collectors.groupingBy(item -> item.getWhNo() + item.getGoodsNo() + item.getUseType()));
+                Map<String, List<BusiStockWv>> collect = list.stream().collect(Collectors.groupingBy(item -> item.getWarehouseCode() + item.getMaterialCode() + item.getUseType()));
                 for (Map.Entry<String, List<BusiStockWv>> mentry : collect.entrySet()) {
                     List<BusiStockWv> value1 = mentry.getValue();
                     BusiStockWv info = value1.get(0);
                     BigDecimal menge = value1.stream().map(item -> item.getStockNum()).reduce(BigDecimal.ZERO, BigDecimal::add);
                     BusiStockWv busiStockWv1 = new BusiStockWv();
-                    busiStockWv1.setWhNo(info.getWhNo());
+                    busiStockWv1.setWarehouseCode(info.getWarehouseCode());
                     busiStockWv1.setWhName(info.getWhName());
-                    busiStockWv1.setGoodsNo(info.getGoodsNo());
-                    busiStockWv1.setGoodsName(info.getGoodsName());
+                    busiStockWv1.setMaterialCode(info.getMaterialCode());
+                    busiStockWv1.setMaterialName(info.getMaterialName());
                     busiStockWv1.setUseType(info.getUseType());
                     busiStockWv1.setStockNum(menge);
                     listsum.add(busiStockWv1);
@@ -289,30 +289,30 @@ public class LwWebApiController {
     public Result<?> postBusiIm(@RequestBody LwDocument apiPostPage) throws InvocationTargetException, IllegalAccessException {
         List<LwDocumentItem> lwDocumentItems = apiPostPage.getList();
         //合并供应商
-        Map<String, List<LwDocumentItem>> listMap = lwDocumentItems.stream().collect(Collectors.groupingBy(item -> item.getLifnr() + item.getWerks() + item.getLgort()));
+        Map<String, List<LwDocumentItem>> listMap = lwDocumentItems.stream().collect(Collectors.groupingBy(item -> item.getLifnr() + item.getFactory() + item.getLgort()));
         for (Map.Entry<String, List<LwDocumentItem>> entry : listMap.entrySet()) {
             List<LwDocumentItem> value = entry.getValue();
             if (!CollectionUtils.isEmpty(value)) {
                 LwDocumentItem lwDocumentItem1 = value.get(0);
                 String lifnr = lwDocumentItem1.getLifnr();
                 String lifnrname = lwDocumentItem1.getLifnrname();
-                String werks = lwDocumentItem1.getWerks();
+                String factory = lwDocumentItem1.getFactory();
 
                 LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactoryNo, werks);
+                confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactory, factory);
                 confWhPickLambdaQueryWrapper.eq(ConfWhPick::getAddrNo, lwDocumentItem1.getLgort());
                 ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
-                String whNo = null;
+                String warehouseCode = null;
                 if (one != null) {
-                    whNo = one.getWhNo();
+                    warehouseCode = one.getWarehouseCode();
                 }
                 BusiImPage busiImPage = new BusiImPage();
                 List<BusiImInfo> busiImInfoList = new ArrayList<>();
                 String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_IM, "naru");
                 busiImPage.setImNo(code);
                 busiImPage.setOrderType("naru");
-                busiImPage.setSuplyCode(lwDocumentItem1.getLifnr());
-                busiImPage.setSuplyName(lwDocumentItem1.getLifnrname());
+                busiImPage.setSupplierCode(lwDocumentItem1.getLifnr());
+                busiImPage.setSupplierName(lwDocumentItem1.getLifnrname());
                 busiImPage.setCusNo("");
                 busiImPage.setPlatformCode("");
                 busiImPage.setIsYuyue(0);
@@ -329,10 +329,10 @@ public class LwWebApiController {
                 busiImPage.setShPlace(BUSI_IM_SHPLACE_GYS);
                 busiImPage.setLinkNo("");
                 busiImPage.setLinkType("");
-                if (StringUtils.isNotBlank(whNo)) {
-                    busiImPage.setWhNo(whNo);
+                if (StringUtils.isNotBlank(warehouseCode)) {
+                    busiImPage.setWarehouseCode(warehouseCode);
                 } else {
-                    busiImPage.setWhNo(CommonConstantLW.BASE_WH_NO_A001);
+                    busiImPage.setWarehouseCode(CommonConstantLW.BASE_warehouse_code_A001);
                 }
                 //合并通物料
                 Map<String, List<LwDocumentItem>> collect = value.stream().collect(Collectors.groupingBy(item -> item.getMatnr() + item.getEbeln()));
@@ -346,8 +346,8 @@ public class LwWebApiController {
 
 
                     BusiImInfo busiImInfo = new BusiImInfo();
-                    busiImInfo.setGoodsNo(lwDocumentItem.getMatnr());
-                    busiImInfo.setGoodsName(lwDocumentItem.getMaktx());
+                    busiImInfo.setMaterialCode(lwDocumentItem.getMatnr());
+                    busiImInfo.setMaterialName(lwDocumentItem.getMaktx());
                     busiImInfo.setUnit(lwDocumentItem.getMeins());
                     busiImInfo.setPlanNum(sum);
                     busiImInfo.setActNum(new BigDecimal("0"));
@@ -374,8 +374,8 @@ public class LwWebApiController {
 //                    if(StringUtils.isNotBlank(byId.getIsReturn())){
 //                        busiImInfo.setIsReturn(Integer.parseInt(byId.getIsReturn()));
 //                    }
-                    busiImInfo.setSuplyCode(lifnr);
-                    busiImInfo.setSuplyName(lifnrname);
+                    busiImInfo.setSupplierCode(lifnr);
+                    busiImInfo.setSupplierName(lifnrname);
                     busiImInfo.setImGoodsType(lwDocumentItem.getQuery03());
                     busiImInfo.setSupplierMaterialNumber(lwDocumentItem.getSupplierMaterialNumber());
                     busiImInfoList.add(busiImInfo);
@@ -419,12 +419,12 @@ public class LwWebApiController {
         List<BusiImInfo> busiImInfos = new ArrayList<>();
         if (byId != null) {
             String imNo = byId.getImNo();
-            String whNo = byId.getWhNo();
+            String warehouseCode = byId.getWarehouseCode();
             busiImInfos = lBusiImInfoService.selectByMainId(imNo);
             for (BusiImInfo im : busiImInfos) {
-                String goodsNo = im.getGoodsNo();
-                String suplyCode = im.getSuplyCode();
-                BaseGoodsSupply goodsSupply = wmsGoodsUtil.getGoodsSup(whNo, goodsNo, suplyCode);
+                String materialCode = im.getMaterialCode();
+                String supplierCode = im.getSupplierCode();
+                BaseGoodsSupply goodsSupply = wmsGoodsUtil.getGoodsSup(warehouseCode, materialCode, supplierCode);
                 if (goodsSupply == null) {
                     continue;
                 }
@@ -453,7 +453,7 @@ public class LwWebApiController {
             LambdaQueryWrapper<BusiIm> qwIm = new LambdaQueryWrapper<>();
             qwIm.eq(BusiIm::getImNo, imNo);
             BusiIm im = lBusiImService.getOne(qwIm, false);
-            String suplyCode = im.getSuplyCode();
+            String supplierCode = im.getSupplierCode();
 
             // 计划数量
             double planNum = imInfo.getPlanNum().doubleValue();
@@ -482,11 +482,11 @@ public class LwWebApiController {
 //                    box.setStackNum(lastNum);
 //                }
 
-                box.setGoodsNo(imInfo.getGoodsNo());
-                box.setGoodsName(imInfo.getGoodsName());
+                box.setMaterialCode(imInfo.getMaterialCode());
+                box.setMaterialName(imInfo.getMaterialName());
                 box.setUnit(imInfo.getUnit());
-                box.setSuplyCode(imInfo.getSuplyCode());
-                box.setSuplyName(imInfo.getSuplyName());
+                box.setSupplierCode(imInfo.getSupplierCode());
+                box.setSupplierName(imInfo.getSupplierName());
                 box.setLinkNo(imNo);
                 box.setLinkType(im.getOrderType());
                 box.setLineLinkItemNo(lineItemNo);
@@ -507,11 +507,11 @@ public class LwWebApiController {
                 // 开始生成托盘号  生成规则 0000~9999
 //                box.setStackNo(getStrNum(CommonConstant.PREFIX_STACK_AA+dateTime,(totalBox/stackNum)));
 
-                box.setGoodsNo(imInfo.getGoodsNo());
-                box.setGoodsName(imInfo.getGoodsName());
+                box.setMaterialCode(imInfo.getMaterialCode());
+                box.setMaterialName(imInfo.getMaterialName());
                 box.setUnit(imInfo.getUnit());
-                box.setSuplyCode(imInfo.getSuplyCode());
-                box.setSuplyName(imInfo.getSuplyName());
+                box.setSupplierCode(imInfo.getSupplierCode());
+                box.setSupplierName(imInfo.getSupplierName());
 //                box.setStackNum(lastNum);
                 box.setLinkNo(imNo);
                 box.setLinkType(im.getOrderType());
@@ -552,21 +552,21 @@ public class LwWebApiController {
         qwStockWv.lambda().ne(BusiStockWv::getStorageCode, "");
         qwStockWv.lambda().isNotNull(BusiStockWv::getStorageCode);
         qwStockWv.select(" SUM(STOCK_NUM) STOCK_NUM,STACK_NO ");
-        if (StringUtils.isNotEmpty(busiStockWv.getWhNo())) {
-            qwStockWv.lambda().eq(BusiStockWv::getWhNo, busiStockWv.getWhNo());
+        if (StringUtils.isNotEmpty(busiStockWv.getWarehouseCode())) {
+            qwStockWv.lambda().eq(BusiStockWv::getWarehouseCode, busiStockWv.getWarehouseCode());
         }
-        if (StringUtils.isNotEmpty(busiStockWv.getGoodsNo())) {
-            qwStockWv.lambda().eq(BusiStockWv::getGoodsNo, busiStockWv.getGoodsNo());
+        if (StringUtils.isNotEmpty(busiStockWv.getMaterialCode())) {
+            qwStockWv.lambda().eq(BusiStockWv::getMaterialCode, busiStockWv.getMaterialCode());
         }
-        if (StringUtils.isNotEmpty(busiStockWv.getSuplyCode())) {
-            qwStockWv.lambda().eq(BusiStockWv::getSuplyCode, busiStockWv.getSuplyCode());
+        if (StringUtils.isNotEmpty(busiStockWv.getSupplierCode())) {
+            qwStockWv.lambda().eq(BusiStockWv::getSupplierCode, busiStockWv.getSupplierCode());
         }
         if (StringUtils.isNotEmpty(busiStockWv.getStackNo())) {
             qwStockWv.lambda().eq(BusiStockWv::getStackNo, busiStockWv.getStackNo());
         }
-        qwStockWv.lambda().groupBy(BusiStockWv::getWhNo);
-        qwStockWv.lambda().groupBy(BusiStockWv::getGoodsNo);
-        qwStockWv.lambda().groupBy(BusiStockWv::getSuplyCode);
+        qwStockWv.lambda().groupBy(BusiStockWv::getWarehouseCode);
+        qwStockWv.lambda().groupBy(BusiStockWv::getMaterialCode);
+        qwStockWv.lambda().groupBy(BusiStockWv::getSupplierCode);
         qwStockWv.lambda().groupBy(BusiStockWv::getUnit);
         qwStockWv.lambda().groupBy(BusiStockWv::getUseType);
         qwStockWv.lambda().groupBy(BusiStockWv::getStackNo);

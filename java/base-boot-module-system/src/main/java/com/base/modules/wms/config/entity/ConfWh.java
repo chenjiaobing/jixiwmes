@@ -83,7 +83,7 @@ public class ConfWh implements Serializable {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 	/**仓库名称*/
 	@Excel(name = "仓库名称", width = 15)
     @ApiModelProperty(value = "仓库名称")

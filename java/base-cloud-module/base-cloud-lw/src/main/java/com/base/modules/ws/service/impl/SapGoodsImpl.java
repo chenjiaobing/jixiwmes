@@ -86,25 +86,25 @@ public class SapGoodsImpl implements SapGoodsService {
     public List<SapGoodsResponse> sapGoods001(List<SapGoodsItem> sapGoodsItems) {
         List<SapGoodsResponse> ret = new ArrayList<>();
         for (SapGoodsItem sapGoodsItem : sapGoodsItems) {
-            String whNo = "";
+            String warehouseCode = "";
             if ("1".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMZ";
+                warehouseCode = "PMZ";
             } else if ("2".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMC";
+                warehouseCode = "PMC";
             } else if ("3".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMP";
+                warehouseCode = "PMP";
             }
             LambdaQueryWrapper<BaseGoods> queryWrapper = new LambdaQueryWrapper<>();
-            queryWrapper.eq(BaseGoods::getGoodsNo, sapGoodsItem.getMATNR());
-            queryWrapper.eq(BaseGoods::getWhNo, whNo);
+            queryWrapper.eq(BaseGoods::getMaterialCode, sapGoodsItem.getMATNR());
+            queryWrapper.eq(BaseGoods::getWarehouseCode, warehouseCode);
             BaseGoods baseGoods2 = basegoodsService.getOne(queryWrapper, false);
             if (baseGoods2 != null) {
                 baseGoods2.setMsgId(sapGoodsItem.getMSGID());
                 baseGoods2.setAttr1(sapGoodsItem.getITEM());
                 baseGoods2.setAttr2(sapGoodsItem.getINTFID());
                 baseGoods2.setGoodsType("1001");
-                baseGoods2.setGoodsNo(sapGoodsItem.getMATNR());
-                baseGoods2.setGoodsName(sapGoodsItem.getMAKTX());
+                baseGoods2.setMaterialCode(sapGoodsItem.getMATNR());
+                baseGoods2.setMaterialName(sapGoodsItem.getMAKTX());
                 baseGoods2.setBasicUnit(sapGoodsItem.getMEINS());
                 baseGoods2.setKhgw(sapGoodsItem.getBRGEW());
                 baseGoods2.setKhnw(sapGoodsItem.getNTGEW());
@@ -116,19 +116,19 @@ public class SapGoodsImpl implements SapGoodsService {
                 baseGoods2.setGoodsProperty(sapGoodsItem.getELPRO());
 
 
-                baseGoods2.setWhNo(whNo);
+                baseGoods2.setWarehouseCode(warehouseCode);
 
 
                 LambdaQueryWrapper<BaseGoodsSupply> baseGoodsSupplyQueryWrapper = new LambdaQueryWrapper<>();
-                baseGoodsSupplyQueryWrapper.eq(BaseGoodsSupply::getGoodsNo, sapGoodsItem.getMATNR());
+                baseGoodsSupplyQueryWrapper.eq(BaseGoodsSupply::getMaterialCode, sapGoodsItem.getMATNR());
                 BaseGoodsSupply baseGoodsSupply2 = baseGoodsSupplyService.getOne(baseGoodsSupplyQueryWrapper, false);
                 BaseGoodsSupply baseGoodsSupply = new BaseGoodsSupply();
                 baseGoodsSupply.setSupplyNo("SC0000001");
-                baseGoodsSupply.setSupplyName("松下");
+                baseGoodsSupply.setSupplierName("松下");
                 baseGoodsSupply.setSupplyGoodsNo(sapGoodsItem.getMATNR());
-                baseGoodsSupply.setWhNo(whNo);
-                baseGoodsSupply.setGoodsNo(sapGoodsItem.getMATNR());
-                baseGoodsSupply.setGoodsName(sapGoodsItem.getMAKTX());
+                baseGoodsSupply.setWarehouseCode(warehouseCode);
+                baseGoodsSupply.setMaterialCode(sapGoodsItem.getMATNR());
+                baseGoodsSupply.setMaterialName(sapGoodsItem.getMAKTX());
                 boolean basesupply = baseGoodsSupplyService.updateById(baseGoodsSupply);
                 boolean isUpdateSuccess = basegoodsService.updateById(baseGoods2);
                 if (isUpdateSuccess) {
@@ -154,8 +154,8 @@ public class SapGoodsImpl implements SapGoodsService {
                 baseGoods.setAttr1(sapGoodsItem.getITEM());
                 baseGoods.setAttr2(sapGoodsItem.getINTFID());
                 baseGoods.setGoodsType("1001");
-                baseGoods.setGoodsNo(sapGoodsItem.getMATNR());
-                baseGoods.setGoodsName(sapGoodsItem.getMAKTX());
+                baseGoods.setMaterialCode(sapGoodsItem.getMATNR());
+                baseGoods.setMaterialName(sapGoodsItem.getMAKTX());
                 baseGoods.setBasicUnit(sapGoodsItem.getMEINS());
                 baseGoods.setKhgw(sapGoodsItem.getBRGEW());
                 baseGoods.setKhnw(sapGoodsItem.getNTGEW());
@@ -165,15 +165,15 @@ public class SapGoodsImpl implements SapGoodsService {
                 baseGoods.setGroes(sapGoodsItem.getGROES());
                 baseGoods.setBoxQty(sapGoodsItem.getBOX_QTY());
                 baseGoods.setGoodsProperty(sapGoodsItem.getELPRO());
-                baseGoods.setWhNo(whNo);
+                baseGoods.setWarehouseCode(warehouseCode);
 
                 BaseGoodsSupply baseGoodsSupply = new BaseGoodsSupply();
                 baseGoodsSupply.setSupplyNo("SC0000001");
-                baseGoodsSupply.setSupplyName("松下");
+                baseGoodsSupply.setSupplierName("松下");
                 baseGoodsSupply.setSupplyGoodsNo(sapGoodsItem.getMATNR());
-                baseGoodsSupply.setWhNo(whNo);
-                baseGoodsSupply.setGoodsNo(sapGoodsItem.getMATNR());
-                baseGoodsSupply.setGoodsName(sapGoodsItem.getMAKTX());
+                baseGoodsSupply.setWarehouseCode(warehouseCode);
+                baseGoodsSupply.setMaterialCode(sapGoodsItem.getMATNR());
+                baseGoodsSupply.setMaterialName(sapGoodsItem.getMAKTX());
                 boolean basesupply = baseGoodsSupplyService.save(baseGoodsSupply);
                 boolean isSuccess = basegoodsService.save(baseGoods);
                 if (isSuccess) {
@@ -220,7 +220,7 @@ public class SapGoodsImpl implements SapGoodsService {
                     if (CollectionUtil.isNotEmpty(value) && CollectionUtil.isNotEmpty(list)) {
                         for (SapGoodsItem item : value) {
                             for (BusiOmInfo busiOmInfo : list) {
-                                if (busiOmInfo.getGoodsNo().equals(item.getMATNR()) && busiOmInfo.getLineItemNo().equals(item.getZEILE())) {
+                                if (busiOmInfo.getMaterialCode().equals(item.getMATNR()) && busiOmInfo.getLineItemNo().equals(item.getZEILE())) {
                                     if (busiOmInfo.getGenNum() == null ){
                                         busiOmInfo.setGenNum(new BigDecimal(0));
                                     }
@@ -291,8 +291,8 @@ public class SapGoodsImpl implements SapGoodsService {
                     busiOmInfo1.setMgsId(item.getMSGID());
                     busiOmInfo1.setNtfId(item.getINTFID());
                     busiOmInfo1.setLineItemNo(item.getZEILE());
-                    busiOmInfo1.setGoodsNo(item.getMATNR());
-                    busiOmInfo1.setGoodsName(item.getMATNR());
+                    busiOmInfo1.setMaterialCode(item.getMATNR());
+                    busiOmInfo1.setMaterialName(item.getMATNR());
                     busiOmInfo1.setPlanNum(item.getLFIMG());
                     busiOmInfo1.setImGoodsType(item.getLGORT());
 //                        busiOmInfo1.setOmNo(item.getVBELN());
@@ -302,7 +302,7 @@ public class SapGoodsImpl implements SapGoodsService {
                     busiOmInfo1.setStatus("未完成");
                     if (CollectionUtil.isNotEmpty(list)) {
                         for (BusiOmInfo busiOmInfo : list) {
-                            if (busiOmInfo.getGoodsNo().equals(item.getMATNR()) && busiOmInfo.getLineItemNo().equals(item.getZEILE())) {
+                            if (busiOmInfo.getMaterialCode().equals(item.getMATNR()) && busiOmInfo.getLineItemNo().equals(item.getZEILE())) {
                                 if (busiOmInfo.getGenNum() == null ){
                                     busiOmInfo.setGenNum(new BigDecimal(0));
                                 }
@@ -355,7 +355,7 @@ public class SapGoodsImpl implements SapGoodsService {
                 busiOm.setRemark(sapGoodsItem.getXBLNR()); //捆包要求
                 busiOm.setCaseMark(sapGoodsItem.getCASEMARK()); //CaseMark
                 busiOm.setTraId(sapGoodsItem.getTRAID()); //每板限重
-                busiOm.setSuplyCode(sapGoodsItem.getKUNNR()); //售达方
+                busiOm.setSupplierCode(sapGoodsItem.getKUNNR()); //售达方
                 busiOm.setStatus("已完成");
                 String WhNo = "";
                 if ("1".equals(sapGoodsItem.getZDEPT())) {
@@ -365,7 +365,7 @@ public class SapGoodsImpl implements SapGoodsService {
                 } else if ("3".equals(sapGoodsItem.getZDEPT())) {
                     WhNo = "PMP";
                 }
-                busiOm.setWhNo(WhNo);
+                busiOm.setWarehouseCode(WhNo);
                 // 判断子表是否全部已完成  全部已完成的话主表也要是已完成
                 for (BusiOmInfo busiOmInfo : busiOmInfos) {
                     if (busiOmInfo.getStatus().equals("未完成")) {
@@ -472,15 +472,15 @@ public class SapGoodsImpl implements SapGoodsService {
             busiReport.setMatnr(sapGoodsItem.getMATNR());
             busiReport.setSpart(sapGoodsItem.getSPART());
             busiReport.setKwmeng(sapGoodsItem.getKWMENG());
-            String whNo = "";
+            String warehouseCode = "";
             if ("1".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMZ";
+                warehouseCode = "PMZ";
             } else if ("2".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMC";
+                warehouseCode = "PMC";
             } else if ("3".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMP";
+                warehouseCode = "PMP";
             }
-            busiReport.setZdept(whNo);
+            busiReport.setZdept(warehouseCode);
             boolean isSuccess = busiReportService.save(busiReport);
             if (isSuccess) {
                 SapGoodsResponse sapGoodsResponse = new SapGoodsResponse();
@@ -506,7 +506,7 @@ public class SapGoodsImpl implements SapGoodsService {
 
         for (SapGoodsItem sapGoodsItem : sapGoodsItems) {
             BusiStockWv busiStockWv = new BusiStockWv();
-            busiStockWv.setGoodsNo(sapGoodsItem.getMATNR());
+            busiStockWv.setMaterialCode(sapGoodsItem.getMATNR());
             busiStockWv.setStorageCode(sapGoodsItem.getLGORT());
             String usertype = "";
             if ("1".equals(sapGoodsItem.getZDEPT())) {
@@ -516,8 +516,8 @@ public class SapGoodsImpl implements SapGoodsService {
             } else if ("3".equals(sapGoodsItem.getZDEPT())) {
                 usertype = "1002";
             }
-            busiStockWv.setWhNo(usertype);
-            Result<?> result = sysRemoteApi.getStockWvListPage(sapGoodsItem.getMATNR(), null, null, null, "100", busiStockWv.getWhNo(), null, sapGoodsItem.getLGORT(), busiStockWv.getWhNo());
+            busiStockWv.setWarehouseCode(usertype);
+            Result<?> result = sysRemoteApi.getStockWvListPage(sapGoodsItem.getMATNR(), null, null, null, "100", busiStockWv.getWarehouseCode(), null, sapGoodsItem.getLGORT(), busiStockWv.getWarehouseCode());
             log.info("调用传递的数据result:"+JSON.toJSONString(result));
             if (result.getCode() == 200) {
                 Object result1 = result.getResult();
@@ -533,7 +533,7 @@ public class SapGoodsImpl implements SapGoodsService {
 
                 if (!busiStockWvs.isEmpty()) {
                     List<SapGoodsResponse> SapGoodsResponseList = new ArrayList<>();
-                    Map<String, List<BusiStockWv>> listMap = busiStockWvs.stream().collect(Collectors.groupingBy(item -> item.getUseType() + item.getGoodsNo()));
+                    Map<String, List<BusiStockWv>> listMap = busiStockWvs.stream().collect(Collectors.groupingBy(item -> item.getUseType() + item.getMaterialCode()));
                     for (Map.Entry<String, List<BusiStockWv>> entry : listMap.entrySet()) {
                         String key = entry.getKey(); //
                         List<BusiStockWv> value = entry.getValue();
@@ -551,7 +551,7 @@ public class SapGoodsImpl implements SapGoodsService {
                         sapGoodsResponse.setINTFID(sapGoodsItem.getINTFID());
                         sapGoodsResponse.setLGORT(stockWv.getUseType());
                         sapGoodsResponse.setMENGE(stockWv.getStockNum());// 数量
-                        sapGoodsResponse.setMATNR(stockWv.getGoodsNo()); // 物料
+                        sapGoodsResponse.setMATNR(stockWv.getMaterialCode()); // 物料
                         sapGoodsResponse.setZDEPT(sapGoodsResponse.getZDEPT());
                         sapGoodsResponse.setVBELN(stockWv.getRemark()); //交货单
                         sapGoodsResponse.setPOSNR(stockWv.getBinv()); //交货单行项目
@@ -594,23 +594,23 @@ public class SapGoodsImpl implements SapGoodsService {
     public List<SapGoodsResponse> sapFinancial0012(List<SapGoodsItem> sapGoodsItems) {
         List<SapGoodsResponse> ret = new ArrayList<>();
         for (SapGoodsItem sapGoodsItem : sapGoodsItems) {
-            String whNo = "";
+            String warehouseCode = "";
             if ("1".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMZ";
+                warehouseCode = "PMZ";
             } else if ("2".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMC";
+                warehouseCode = "PMC";
             } else if ("3".equals(sapGoodsItem.getZDEPT())) {
-                whNo = "PMP";
+                warehouseCode = "PMP";
             }
             BusiTaskPandian busiTaskPandian = new BusiTaskPandian();
             busiTaskPandian.setTaskNo(sapGoodsItem.getIBLNR());// 盘点凭证号
             busiTaskPandian.setImBatchNo(sapGoodsItem.getGJAHR());// 会计年度
             busiTaskPandian.setLineItemNo(sapGoodsItem.getZEILI());// 盘点凭证行号
             busiTaskPandian.setApproUser(sapGoodsItem.getBLDAT());// 凭证日期
-            busiTaskPandian.setGoodsNo(sapGoodsItem.getMATNR());// 机种号
+            busiTaskPandian.setMaterialCode(sapGoodsItem.getMATNR());// 机种号
             busiTaskPandian.setUseType(sapGoodsItem.getLGORT());// 盘点库位
             busiTaskPandian.setTaskStatus("ywc");// 盘点库位
-            busiTaskPandian.setWhNo(whNo);// 部门
+            busiTaskPandian.setWarehouseCode(warehouseCode);// 部门
             boolean save = iBusiTaskPandianService.save(busiTaskPandian);
             if (save) {
                 SapGoodsResponse sapGoodsResponse = new SapGoodsResponse();
@@ -661,7 +661,7 @@ public class SapGoodsImpl implements SapGoodsService {
                     if (CollectionUtil.isNotEmpty(value) && CollectionUtil.isNotEmpty(list)) {
                         for (SapGoodsItem item : value) {
                             for (BusiOmInfo busiOmInfo : list) {
-                                if (busiOmInfo.getGoodsNo().equals(item.getMATNR()) && busiOmInfo.getLineItemNo().equals(item.getPOSNR())) {
+                                if (busiOmInfo.getMaterialCode().equals(item.getMATNR()) && busiOmInfo.getLineItemNo().equals(item.getPOSNR())) {
                                     if (busiOmInfo.getGenNum() == null ){
                                         busiOmInfo.setGenNum(new BigDecimal(0));
                                     }
@@ -743,8 +743,8 @@ public class SapGoodsImpl implements SapGoodsService {
                     busiOmInfo1.setAttr4(sapGoodsItem.getVGPOS());
                     busiOmInfo1.setNtfId(item.getINTFID());
                     busiOmInfo1.setLineItemNo(item.getPOSNR());
-                    busiOmInfo1.setGoodsNo(item.getMATNR());
-                    busiOmInfo1.setGoodsName(item.getMATNR());
+                    busiOmInfo1.setMaterialCode(item.getMATNR());
+                    busiOmInfo1.setMaterialName(item.getMATNR());
                     busiOmInfo1.setPlanNum(item.getLFIMG());
                     busiOmInfo1.setImGoodsType(item.getLGORT());
 //                        busiOmInfo1.setOmNo(item.getVBELN());
@@ -755,7 +755,7 @@ public class SapGoodsImpl implements SapGoodsService {
 
                     if (CollectionUtil.isNotEmpty(list)) {
                         for (BusiOmInfo busiOmInfo : list) {
-                            if (busiOmInfo.getGoodsNo().equals(item.getMATNR()) && busiOmInfo.getLineItemNo().equals(item.getPOSNR())) {
+                            if (busiOmInfo.getMaterialCode().equals(item.getMATNR()) && busiOmInfo.getLineItemNo().equals(item.getPOSNR())) {
                                 if (busiOmInfo.getGenNum() == null ){
                                     busiOmInfo.setGenNum(new BigDecimal(0));
                                 }
@@ -808,7 +808,7 @@ public class SapGoodsImpl implements SapGoodsService {
                 busiOm.setRemark(sapGoodsItem.getHUREMARK()); //捆包要求
                 busiOm.setCaseMark(sapGoodsItem.getCASEMARK()); //CaseMark
                 busiOm.setTraId(sapGoodsItem.getTRAID()); //每板限重
-                busiOm.setSuplyCode(sapGoodsItem.getKUNNR()); //售达方
+                busiOm.setSupplierCode(sapGoodsItem.getKUNNR()); //售达方
                 busiOm.setStatus("已完成");
                 String WhNo = "";
                 if ("1".equals(sapGoodsItem.getZDEPT())) {
@@ -818,7 +818,7 @@ public class SapGoodsImpl implements SapGoodsService {
                 } else if ("3".equals(sapGoodsItem.getZDEPT())) {
                     WhNo = "PMP";
                 }
-                busiOm.setWhNo(WhNo);
+                busiOm.setWarehouseCode(WhNo);
                 // 判断子表是否全部已完成  全部已完成的话主表也要是已完成
                 for (BusiOmInfo busiOmInfo : busiOmInfos) {
                     if (busiOmInfo.getStatus().equals("未完成")) {
@@ -904,7 +904,7 @@ public class SapGoodsImpl implements SapGoodsService {
                 BusiWorkLogInfo busiWorkLogInfo = new BusiWorkLogInfo();
                 busiWorkLogInfo.setWorkNo(sapGoodsItem.getVBELN()); // 交货单
                 busiWorkLogInfo.setWorkSeq(sapGoodsItem.getEXDIV2()); // CASE NO
-                busiWorkLogInfo.setGoodsName(sapGoodsItem.getMATNR()); // 机种号
+                busiWorkLogInfo.setMaterialName(sapGoodsItem.getMATNR()); // 机种号
                 busiWorkLogInfo.setQuery11(sapGoodsItem.getMATNR1()); // 包材1
                 busiWorkLogInfo.setQuery12(sapGoodsItem.getMATNR2()); // 包材2
                 busiWorkLogInfo.setMacNo(sapGoodsItem.getPOSNR()); // 行项目
@@ -944,15 +944,15 @@ public class SapGoodsImpl implements SapGoodsService {
             } else if ("3".equals(sapGoodsItem2.getZDEPT())) {
                 usertype = "PMP";
             }
-            busiStockWv.setWhNo(usertype);
+            busiStockWv.setWarehouseCode(usertype);
         }
         List<SapGoodsItem> tbitemnew = new ArrayList<>();
-        if (!busiStockWv.getWhNo().equals("PMZ")) {
+        if (!busiStockWv.getWarehouseCode().equals("PMZ")) {
             for (SapGoodsItem sapGoodsItem : tbitem) {
                 //根据传递的参数进行查询如果传过来的数量满足当前库存数量直接插入正负库存
                 LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-                qwStockWv.eq(BusiStockWv::getGoodsNo, sapGoodsItem.getMATNR());
-                qwStockWv.eq(BusiStockWv::getWhNo, busiStockWv.getWhNo());
+                qwStockWv.eq(BusiStockWv::getMaterialCode, sapGoodsItem.getMATNR());
+                qwStockWv.eq(BusiStockWv::getWarehouseCode, busiStockWv.getWarehouseCode());
                 qwStockWv.eq(BusiStockWv::getUseType, sapGoodsItem.getSTGE_LOC());
                 qwStockWv.isNotNull(BusiStockWv::getStorTypeNo);
                 qwStockWv.isNotNull(BusiStockWv::getStorageCode);
@@ -1005,8 +1005,8 @@ public class SapGoodsImpl implements SapGoodsService {
                         }
                     } else {
                         LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
-                        qwStockWv2.eq(BusiStockWv::getWhNo, busiStockWv.getWhNo());
-                        qwStockWv2.eq(BusiStockWv::getGoodsNo, sapGoodsItem.getMATNR());
+                        qwStockWv2.eq(BusiStockWv::getWarehouseCode, busiStockWv.getWarehouseCode());
+                        qwStockWv2.eq(BusiStockWv::getMaterialCode, sapGoodsItem.getMATNR());
                         qwStockWv2.eq(BusiStockWv::getStockNum, planNUm);
                         if (StringUtil.isNotEmpty(stackNoall)) {
                             qwStockWv2.notIn(BusiStockWv::getStackNo, stackNoall.split(","));
@@ -1057,8 +1057,8 @@ public class SapGoodsImpl implements SapGoodsService {
             for (SapGoodsItem sapGoodsItem : tbitemnew) {
                 //根据传递的参数进行查询如果传过来的数量满足当前库存数量直接插入正负库存
                 LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-                qwStockWv.eq(BusiStockWv::getGoodsNo, sapGoodsItem.getMATNR());
-                qwStockWv.eq(BusiStockWv::getWhNo, busiStockWv.getWhNo());
+                qwStockWv.eq(BusiStockWv::getMaterialCode, sapGoodsItem.getMATNR());
+                qwStockWv.eq(BusiStockWv::getWarehouseCode, busiStockWv.getWarehouseCode());
                 qwStockWv.eq(BusiStockWv::getUseType, sapGoodsItem.getSTGE_LOC());
                 qwStockWv.isNotNull(BusiStockWv::getStorTypeNo);
                 qwStockWv.isNotNull(BusiStockWv::getStorageCode);
@@ -1090,18 +1090,18 @@ public class SapGoodsImpl implements SapGoodsService {
                     String listType = "yiku";
                     String useType = sapGoodsItem.getMOVE_STLOG();
                     BigDecimal StockNum = stockWv.getStockNum();
-                    String whNo = stockWv.getWhNo();
+                    String warehouseCode = stockWv.getWarehouseCode();
                     //远程调用
                     if (StockNum.compareTo(planNUm) <= 0) {
-                        sysRemoteApi.addZTyiku(stackNo, binNo, listType, useType, whNo);
+                        sysRemoteApi.addZTyiku(stackNo, binNo, listType, useType, warehouseCode);
                         planNUm = planNUm.subtract(StockNum);
                         if (planNUm.compareTo(BigDecimal.ZERO) <= 0) {
                             continue;
                         }
                     } else {
                         LambdaQueryWrapper<BusiStockWv> qwStockWv2 = new LambdaQueryWrapper<>();
-                        qwStockWv2.eq(BusiStockWv::getWhNo, busiStockWv.getWhNo());
-                        qwStockWv2.eq(BusiStockWv::getGoodsNo, sapGoodsItem.getMATNR());
+                        qwStockWv2.eq(BusiStockWv::getWarehouseCode, busiStockWv.getWarehouseCode());
+                        qwStockWv2.eq(BusiStockWv::getMaterialCode, sapGoodsItem.getMATNR());
                         qwStockWv2.eq(BusiStockWv::getStockNum, planNUm);
                         qwStockWv2.eq(BusiStockWv::getStorageType, "lp");
                         qwStockWv2.ne(BusiStockWv::getStorageCode, "");
@@ -1132,7 +1132,7 @@ public class SapGoodsImpl implements SapGoodsService {
                             binNo = Stockobj2ON.get(0).getStorageCode();
                             listType = "yiku";
                             useType = sapGoodsItem.getMOVE_STLOG();
-                            sysRemoteApi.addZTyiku(stackNo, binNo, listType, useType, whNo);
+                            sysRemoteApi.addZTyiku(stackNo, binNo, listType, useType, warehouseCode);
                             break;
                         }
                     }
@@ -1148,8 +1148,8 @@ public class SapGoodsImpl implements SapGoodsService {
             for (SapGoodsItem sapGoodsItem : tbitem) {
                 List<BusiStock> addUpStock = new ArrayList<>();
                 LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-                qwStockWv.eq(BusiStockWv::getGoodsNo, sapGoodsItem.getMATNR());
-                qwStockWv.eq(BusiStockWv::getWhNo, busiStockWv.getWhNo());
+                qwStockWv.eq(BusiStockWv::getMaterialCode, sapGoodsItem.getMATNR());
+                qwStockWv.eq(BusiStockWv::getWarehouseCode, busiStockWv.getWarehouseCode());
                 qwStockWv.eq(BusiStockWv::getUseType, sapGoodsItem.getSTGE_LOC());
                 qwStockWv.isNotNull(BusiStockWv::getStorTypeNo);
                 qwStockWv.isNotNull(BusiStockWv::getStorageCode);
@@ -1257,7 +1257,7 @@ public class SapGoodsImpl implements SapGoodsService {
                         if (busiStock.getStockNum().compareTo(new BigDecimal(0)) > 0) {
                             BusiStock busiStock1 = new BusiStock();
                             BeanUtils.copyProperties(busiStock, busiStock1); // 新
-                            busiStock1.setSuplyCode(sapGoodsItem.getMOVE_STLOG());
+                            busiStock1.setSupplierCode(sapGoodsItem.getMOVE_STLOG());
                             sysRemoteApi.addBFyiku(busiStock1);
                         }
                     }
@@ -1292,17 +1292,17 @@ public class SapGoodsImpl implements SapGoodsService {
 
 
     public static String getUniqueNo(BusiStock obj) {
-        return getUniqueNo(obj.getWhNo(), obj.getStorTypeNo(), obj.getStorageCode(), obj.getStackNo(), obj.getGoodsNo(), obj.getSuplyCode(), obj.getProduceBatchNo(), obj.getStorageType(), obj.getUseType(), obj.getBinv(), obj.getImBatchNo(), obj.getImDate());
+        return getUniqueNo(obj.getWarehouseCode(), obj.getStorTypeNo(), obj.getStorageCode(), obj.getStackNo(), obj.getMaterialCode(), obj.getSupplierCode(), obj.getProduceBatchNo(), obj.getStorageType(), obj.getUseType(), obj.getBinv(), obj.getImBatchNo(), obj.getImDate());
     }
 
     public static String getUniqueNo(BusiStockWv obj) {
-        return getUniqueNo(obj.getWhNo(), obj.getStorTypeNo(), obj.getStorageCode(), obj.getStackNo(), obj.getGoodsNo(), obj.getSuplyCode(), obj.getProduceBatchNo(), obj.getStorageType(), obj.getUseType(), obj.getBinv(), obj.getImBatchNo(), obj.getImDate());
+        return getUniqueNo(obj.getWarehouseCode(), obj.getStorTypeNo(), obj.getStorageCode(), obj.getStackNo(), obj.getMaterialCode(), obj.getSupplierCode(), obj.getProduceBatchNo(), obj.getStorageType(), obj.getUseType(), obj.getBinv(), obj.getImBatchNo(), obj.getImDate());
     }
 
-    public static String getUniqueNo(String whNo, String storeTypeNo, String binNo, String stackNo, String goodsNo, String suplyCode, String proBatchNo, String storageType, String useType, String binv, String imBatchNo, String imDate) {
+    public static String getUniqueNo(String warehouseCode, String storeTypeNo, String binNo, String stackNo, String materialCode, String supplierCode, String proBatchNo, String storageType, String useType, String binv, String imBatchNo, String imDate) {
         StringBuilder sb = new StringBuilder();
-        if (StringUtils.isNotBlank(whNo)) {
-            sb.append(whNo);
+        if (StringUtils.isNotBlank(warehouseCode)) {
+            sb.append(warehouseCode);
         }
         if (StringUtils.isNotBlank(storeTypeNo)) {
             sb.append(storeTypeNo);
@@ -1313,11 +1313,11 @@ public class SapGoodsImpl implements SapGoodsService {
         if (StringUtils.isNotBlank(stackNo)) {
             sb.append(stackNo);
         }
-        if (StringUtils.isNotBlank(goodsNo)) {
-            sb.append(goodsNo);
+        if (StringUtils.isNotBlank(materialCode)) {
+            sb.append(materialCode);
         }
-        if (StringUtils.isNotBlank(suplyCode)) {
-            sb.append(suplyCode);
+        if (StringUtils.isNotBlank(supplierCode)) {
+            sb.append(supplierCode);
         }
         if (StringUtils.isNotBlank(proBatchNo)) {
             sb.append(proBatchNo);

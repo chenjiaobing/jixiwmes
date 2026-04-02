@@ -1,18 +1,18 @@
 package com.base.modules.wms.busi.webapi.entity;
 
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.base.common.aspect.annotation.Dict;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 import org.jeecgframework.poi.excel.annotation.Excel;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -102,6 +102,57 @@ public class BusiScanLogWv implements Serializable {
     @Excel(name = "关联单号", width = 15)
     @ApiModelProperty(value = "关联单号")
     private java.lang.String linkNo;
+
+    public void setTaskNo(String query01) {
+        this.attr1 = query01;
+    }
+    public void setMaterialCode(String query04) {
+        this.attr2 = query04;
+    }
+
+    public void setSupplierCode(String query02) {
+        this.attr3 = query02;
+    }
+    public void setBinNo(String query09) {
+        this.attr4 = query09;}
+        public void setWarehouseCode(String query08) {
+        this.attr5 = query08;
+        }
+        public void setWarehouseName(String query07) {
+        this.attr1 = query07;
+        }
+
+    public void setBatchNo(String query10) {
+        this.attr2 = query10;
+    }
+
+    public void setStackNo(String query11) {
+        this.attr3 = query11;
+    }
+
+    public void setStorageCode(String query06) {
+        this.attr4 = query06;
+    }
+
+    public void setScanType(String query29) {
+        this.attr5 = query29;
+    }
+
+    public void setSerialNumber(String s) {
+        this.attr1 = s;
+    }
+
+    public void setScanTime(Date date) {
+        this.attr2 = date.toString();
+    }
+
+    public void setCreateTime(Date date) {
+        this.attr3 = date.toString();
+    }
+
+    public void setCreateBy(String userNO) {
+        this.attr4 = userNO;
+    }
 //    /**关联类型*/
 //    @Excel(name = "关联类型", width = 15)
 //    @ApiModelProperty(value = "关联类型")

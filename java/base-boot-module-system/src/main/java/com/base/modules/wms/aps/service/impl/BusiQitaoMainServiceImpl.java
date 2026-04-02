@@ -62,7 +62,7 @@ public class BusiQitaoMainServiceImpl extends ServiceImpl<BusiQitaoMainMapper, B
 		}else{
 			String operResult = busiQitaoMain.getPlannum(); // 数量
 
-			List<BaseBomChildren> bomChildrens = bomChildrenService.selectByMainIdOrGoodsNo(busiQitaoMain.getSeq(),busiQitaoMain.getGoodsNo());
+			List<BaseBomChildren> bomChildrens = bomChildrenService.selectByMainIdOrGoodsNo(busiQitaoMain.getSeq(),busiQitaoMain.getMaterialCode());
 			// 根据当前工位查询需要扣除库存的物料
 			int i = 10;
 			for (BaseBomChildren bomChildren : bomChildrens) {
@@ -74,10 +74,10 @@ public class BusiQitaoMainServiceImpl extends ServiceImpl<BusiQitaoMainMapper, B
 				BigDecimal big3 = new BigDecimal(operResult).multiply(big4);
 				BusiQitaoItem1 busiQitaoItem1 = new BusiQitaoItem1();
 				busiQitaoItem1.setCreateTime(new Date());
-				busiQitaoItem1.setGoodsNo(sonNo1);
-				busiQitaoItem1.setGoodsName(bomChildren.getGoodsZhName());
-				busiQitaoItem1.setSuplyCode(supplyNo);
-				busiQitaoItem1.setSuplyName(bomChildren.getZjSupply());
+				busiQitaoItem1.setMaterialCode(sonNo1);
+				busiQitaoItem1.setMaterialName(bomChildren.getGoodsZhName());
+				busiQitaoItem1.setSupplierCode(supplyNo);
+				busiQitaoItem1.setSupplierName(bomChildren.getZjSupply());
 				busiQitaoItem1.setUnitNum(bomChildren.getBomNum());
 				busiQitaoItem1.setTotalNum(big3.toString());
 				busiQitaoItem1.setUnit(bomChildren.getUnit());

@@ -11,10 +11,10 @@
 				去完成
 			</button> -->
 			<view class="info-box1">
-				物料件号：{{item.goodsNo}}
+				物料件号：{{item.materialCode}}
 			</view>
 			<view class="info-box1">
-				物料名称：{{item.goodsName}}
+				物料名称：{{item.materialName}}
 			</view>
 			<view class="info-box1">
 				源库位：{{item.sourceStorage}}

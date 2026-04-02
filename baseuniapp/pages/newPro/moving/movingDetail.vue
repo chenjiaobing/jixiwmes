@@ -23,11 +23,11 @@
 				data: [],
 				Domlist:[{
 					text:'货品编码',
-					key:'goodsNo',
+					key:'materialCode',
 					type:'text'
 				},{
 					text:'货品名称',
-					key:'goodsName',
+					key:'materialName',
 					type:'text'
 				},{
 					text:'源库位',

@@ -97,7 +97,7 @@
 			
 			// 响应式数据
 			const item = ref({})
-			const whNo = ref('')
+			const warehouseCode = ref('')
 			const cxindex = ref(0)
 			const uSelectList = ref([])
 			const uSelectShow = ref(false)
@@ -136,7 +136,7 @@
 			
 			// 生命周期钩子
 			onMounted(() => {
-				whNo.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+				warehouseCode.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 				if(uni.getStorageSync("SX_DAYIN_JI")){
 					dataobj1.query01 = uni.getStorageSync("SX_DAYIN_JI")
 				}
@@ -214,7 +214,7 @@
 			return {
 				// 响应式数据
 				item,
-				whNo,
+				warehouseCode,
 				cxindex,
 				uSelectList,
 				uSelectShow,

@@ -78,9 +78,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.base.common.constant.CommonConstant.*;
-import static com.base.common.constant.CommonConstant.TASK_TYPE_NARU;
-import static com.base.common.constant.CommonConstant.TASK_TYPE_SHANGJIA;
-import static com.base.common.constant.CommonConstant2022.*;
+import static com.base.common.constant.CommonConstant2022.TALLYTYPE_PCS;
+import static com.base.common.constant.CommonConstant2022.TASK_TALLYTYPE_WWC;
 import static com.base.common.constant.CommonConstantHL.*;
 import static com.base.common.util.lwutil.constant.ReqTypeConstant.REQ_TYPE_DJD;
 import static com.base.common.util.lwutil.constant.ReqTypeConstant.REQ_TYPE_JDD;
@@ -302,7 +301,7 @@ public class EntityConverterUtil {
                 //是否启用入库批
                 baseGoods.setIsBatch(0);
                 //物料编码外部
-                baseGoods.setGoodsNoOut(baseGoods.getGoodsNo());
+                baseGoods.setMaterialCodeOut(baseGoods.getMaterialCode());
                 //库存上限
                 baseGoods.setMaxStock("100");
                 //库存下限
@@ -310,7 +309,7 @@ public class EntityConverterUtil {
                 //物料分类
                 baseGoods.setGoodsType("1001");
                 //仓库
-                baseGoods.setWhNo("A0000001");
+                baseGoods.setWarehouseCode("A0000001");
                 try {
                     baseGoods.setKhheighs(new BigDecimal(Item.getKhheighs()));
                 } catch (Exception e) {
@@ -333,43 +332,43 @@ public class EntityConverterUtil {
                 List<BaseGoodsSupply> baseGoodsSupplyList = new ArrayList<>();
 
                 BaseGoodsSupply baseGoodsSupply1 = new BaseGoodsSupply();
-                baseGoodsSupply1.setSupplyName("重庆市烟草专卖局(公司)");
+                baseGoodsSupply1.setSupplierName("重庆市烟草专卖局(公司)");
                 baseGoodsSupply1.setSupplyNo("O00000000001487");
-                baseGoodsSupply1.setWhNo("A0000001");
-                baseGoodsSupply1.setGoodsNo(Item.getGoodsNo());
-                baseGoodsSupply1.setGoodsName(Item.getGoodsName());
+                baseGoodsSupply1.setWarehouseCode("A0000001");
+                baseGoodsSupply1.setMaterialCode(Item.getMaterialCode());
+                baseGoodsSupply1.setMaterialName(Item.getMaterialName());
                 baseGoodsSupply1.setDmBoxNum("4");
                 baseGoodsSupply1.setDmNum("5");
                 baseGoodsSupply1.setEachDBoxNum(Item.getTrayProp());
                 baseGoodsSupply1.setMianjianType("mianjian");
                 baseGoodsSupply1.setIsSongjian(0);
                 baseGoodsSupply1.setIsStack("0");
-                baseGoodsSupply1.setWhNo(Item.getWhNo());
-                baseGoodsSupply1.setSupplyGoodsNo(Item.getGoodsNo());
+                baseGoodsSupply1.setWarehouseCode(Item.getWarehouseCode());
+                baseGoodsSupply1.setSupplyGoodsNo(Item.getMaterialCode());
                 baseGoodsSupplyList.add(baseGoodsSupply1);
                 Item.setBaseGoodsSupplyList(baseGoodsSupplyList);
 
                 Item.setBaseGoodsSupplyList(baseGoodsSupplyList);
                 // 查询是否存在
                 LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                qw.eq(BaseGoods::getGoodsNo, Item.getGoodsNo());
+                qw.eq(BaseGoods::getMaterialCode, Item.getMaterialCode());
                 List<BaseGoods> list = baseGoodsService.list(qw);
                 if (CollectionUtils.isEmpty(list)) {
                     baseGoodsService.saveMain(baseGoods, null, Item.getBaseGoodsSupplyList(), null, Item.getBaseGoodsTransportStorList());
                     //物料表
                     WmsProduct wmsProduct = new WmsProduct();
                     LambdaQueryWrapper<WmsProduct> wmsProductLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                    List<WmsProduct> list1 = wmsProductService.list(wmsProductLambdaQueryWrapper.eq(WmsProduct::getProductcode, baseGoods.getGoodsNo()));
+                    List<WmsProduct> list1 = wmsProductService.list(wmsProductLambdaQueryWrapper.eq(WmsProduct::getProductcode, baseGoods.getMaterialCode()));
                     if (CollectionUtils.isNotEmpty(list1)) {
                         wmsProduct.setProductid(baseGoods.getId());
                         LambdaUpdateWrapper<WmsProduct> wmsProductLambdaUpdateWrapper = new LambdaUpdateWrapper<>();
-                        wmsProductLambdaUpdateWrapper.eq(WmsProduct::getProductcode, baseGoods.getGoodsNo()).set(WmsProduct::getProductid, baseGoods.getId());
+                        wmsProductLambdaUpdateWrapper.eq(WmsProduct::getProductcode, baseGoods.getMaterialCode()).set(WmsProduct::getProductid, baseGoods.getId());
                         wmsProductService.update(wmsProductLambdaUpdateWrapper);
                     } else {
                         wmsProduct.setProductid(baseGoods.getId());
-                        wmsProduct.setProductcode(baseGoods.getGoodsNo());
-                        wmsProduct.setFullname(baseGoods.getGoodsName());
-                        wmsProduct.setQuickcode(baseGoods.getGoodsName());
+                        wmsProduct.setProductcode(baseGoods.getMaterialCode());
+                        wmsProduct.setFullname(baseGoods.getMaterialName());
+                        wmsProduct.setQuickcode(baseGoods.getMaterialName());
                         wmsProduct.setAbnormityflag(baseGoods.getIsAbnormal());
                         wmsProduct.setCigarflag("0");
                         wmsProduct.setStackmode("0");
@@ -440,7 +439,7 @@ public class EntityConverterUtil {
         } else if ("CKXX".equals(type)) {
             ConfWh Item = (ConfWh) ent;
             LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-            qw.eq(ConfWh::getWhNo, Item.getWhNo());
+            qw.eq(ConfWh::getWarehouseCode, Item.getWarehouseCode());
             List<ConfWh> list = confWhService.list(qw);
             if (CollectionUtils.isNotEmpty(list)) {
                 Item.setId(list.get(0).getId());
@@ -464,7 +463,7 @@ public class EntityConverterUtil {
         } else if ("KQXX".equals(type)) { // 库区信息
             ConfStorType Item = (ConfStorType) ent;
             LambdaQueryWrapper<ConfStorType> qw = new LambdaQueryWrapper<>();
-            qw.eq(ConfStorType::getWhNo, Item.getWhNo());
+            qw.eq(ConfStorType::getWarehouseCode, Item.getWarehouseCode());
             qw.eq(ConfStorType::getStorTypeNo, Item.getStorTypeNo());
             List<ConfStorType> list = confStorTypeService.list(qw);
             if (CollectionUtils.isNotEmpty(list)) {
@@ -566,20 +565,20 @@ public class EntityConverterUtil {
                 BigDecimal b = new BigDecimal("0");
                 for (int i = 0; i < busiOmPage.getBusiOmInfoList().size(); i++) {
                     BusiOmInfo busiOmInfo = busiOmPage.getBusiOmInfoList().get(i);
-                    busiOmInfo.setSuplyCode("O00000000001487");
+                    busiOmInfo.setSupplierCode("O00000000001487");
                     //物料名称
                     LambdaQueryWrapper<BaseGoods> goodsLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                    BaseGoods baseGoods = baseGoodsService.getOne(goodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, busiOmInfo.getGoodsNo()));
+                    BaseGoods baseGoods = baseGoodsService.getOne(goodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, busiOmInfo.getMaterialCode()));
                     if (Objects.isNull(baseGoods)) {
                         //TODO 如果物料不存在 根据仓库和物料编码去拉去物料信息
                         JSONObject jsonObject = new JSONObject();
                         jsonObject.put("WHSE_ID", "A0000001");
-                        jsonObject.put("ITEM_ID", busiOmInfo.getGoodsNo());
+                        jsonObject.put("ITEM_ID", busiOmInfo.getMaterialCode());
                         Result<?> result = cqwzFeign.pushStoreIn(jsonObject);
-                        log.info("入库单" + busiOmInfo.getGoodsNo() + "物料不存在：" + JSON.toJSONString(result));
+                        log.info("入库单" + busiOmInfo.getMaterialCode() + "物料不存在：" + JSON.toJSONString(result));
                     }
-                    BaseGoods one1 = baseGoodsService.getOne(goodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, busiOmInfo.getGoodsNo()));
-                    busiOmInfo.setGoodsName(one1.getGoodsName());
+                    BaseGoods one1 = baseGoodsService.getOne(goodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, busiOmInfo.getMaterialCode()));
+                    busiOmInfo.setMaterialName(one1.getMaterialName());
                     busiOmInfoList1.add(busiOmInfo);
                 }
                 busiOmPage.setBusiOmInfoList(busiOmInfoList1);
@@ -620,15 +619,15 @@ public class EntityConverterUtil {
                 BeanUtil.copyProperties(busiIm, busiImPage);
 
                 //供应商
-                if (StringUtils.isNotEmpty(busiIm.getSuplyCode())) {
+                if (StringUtils.isNotEmpty(busiIm.getSupplierCode())) {
                     LambdaQueryWrapper<BaseSupply> wrapper = new LambdaQueryWrapper<>();
-                    String supplyZhName = baseSupplyService.getOne(wrapper.eq(BaseSupply::getSupplyNo, busiIm.getSuplyCode())).getSupplyZhName();
+                    String supplyZhName = baseSupplyService.getOne(wrapper.eq(BaseSupply::getSupplyNo, busiIm.getSupplierCode())).getSupplyZhName();
                     if (StringUtils.isEmpty(supplyZhName)) {
                         map.put("code", "500");
                         map.put("msg", supplyZhName + "不存在");
                         return map;
                     } else {
-                        busiImPage.setSuplyName(supplyZhName);
+                        busiImPage.setSupplierName(supplyZhName);
                     }
                 }
                 //TODO  订单类型
@@ -675,18 +674,18 @@ public class EntityConverterUtil {
                     BusiImInfo busiImInfo = busiImInfoList.get(i);
                     //物料名称
                     LambdaQueryWrapper<BaseGoods> goodsLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                    BaseGoods one = baseGoodsService.getOne(goodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, busiImInfo.getGoodsNo()));
+                    BaseGoods one = baseGoodsService.getOne(goodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, busiImInfo.getMaterialCode()));
                     if (Objects.isNull(one)) {
                         //TODO 如果物料不存在 根据仓库和物料编码去拉去物料信息
                         JSONObject jsonObject = new JSONObject();
-                        jsonObject.put("WHSE_ID", TASK_WH_NO);
-                        jsonObject.put("ITEM_ID", busiImInfo.getGoodsNo());
+                        jsonObject.put("WHSE_ID", TASK_warehouse_code);
+                        jsonObject.put("ITEM_ID", busiImInfo.getMaterialCode());
                         Result<?> result = cqwzFeign.pushStoreIn2(jsonObject);
-                        log.info("入库单" + busiImInfo.getGoodsNo() + "物料不存在：" + JSON.toJSONString(result));
+                        log.info("入库单" + busiImInfo.getMaterialCode() + "物料不存在：" + JSON.toJSONString(result));
                     }
-                    BaseGoods one1 = baseGoodsService.getOne(goodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, busiImInfo.getGoodsNo()));
+                    BaseGoods one1 = baseGoodsService.getOne(goodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, busiImInfo.getMaterialCode()));
                     BigDecimal bigDecimal = new BigDecimal(0);
-                    busiImInfo.setGoodsName(one1.getGoodsName());
+                    busiImInfo.setMaterialName(one1.getMaterialName());
                     //生产批次 默认当天日期
                     busiImInfo.setBatchNo(LocalDate.now().format(yyyyMMdd));
                     //来料类型
@@ -756,13 +755,13 @@ public class EntityConverterUtil {
                 for (int i = 0; i < busiOmPage.getBusiOmInfoList().size(); i++) {
                     BusiStockWv wv = new BusiStockWv();
                     BusiOmInfo busiOmInfo = busiOmPage.getBusiOmInfoList().get(i);
-                    wv.setGoodsNo(busiOmInfo.getGoodsNo());
+                    wv.setMaterialCode(busiOmInfo.getMaterialCode());
                     wvList.add(wv);
                 }
                 QueryWrapper<BusiStockWv> qwStockWv = QueryGenerator.initQueryWrapper(busiStockWv, null);
                 qwStockWv.gt("STOCK_NUM", 0);
-                List<String> collect = wvList.stream().map(BusiStockWv::getGoodsNo).collect(Collectors.toList());
-                qwStockWv.in("goods_no", collect);
+                List<String> collect = wvList.stream().map(BusiStockWv::getMaterialCode).collect(Collectors.toList());
+                qwStockWv.in("material_code", collect);
                 qwStockWv.in("storage_type", "lp");
                 qwStockWv.isNotNull("stor_type_no");
                 qwStockWv.isNotNull("storage_code");
@@ -773,13 +772,13 @@ public class EntityConverterUtil {
                 for (int i = 0; i < busiOmPage.getBusiOmInfoList().size(); i++) {
                     BusiOmInfo busiOmInfo = busiOmPage.getBusiOmInfoList().get(i);
                     if (CollectionUtil.isNotEmpty(stockWvList)) {
-                        List<BusiStockWv> collect1 = stockWvList.stream().filter(item -> item.getGoodsNo().equals(busiOmInfo.getGoodsNo())).collect(Collectors.toList());
+                        List<BusiStockWv> collect1 = stockWvList.stream().filter(item -> item.getMaterialCode().equals(busiOmInfo.getMaterialCode())).collect(Collectors.toList());
                         BigDecimal bigDecimal = collect1.stream().map(BusiStockWv::getUseableNum).collect(Collectors.toList()).stream().reduce(BigDecimal.ZERO, BigDecimal::add);
                         b = busiOmInfo.getPlanNum();
                         //计划数等于库存数
                         if (busiOmInfo.getPlanNum().compareTo(bigDecimal) == 0) {
                             // 数量相等  直接把库存查出来的循环进出库子表
-                            Map<String, List<BusiStockWv>> groupedData = collect1.stream().collect(Collectors.groupingBy(BusiStockWv::getSuplyCode));
+                            Map<String, List<BusiStockWv>> groupedData = collect1.stream().collect(Collectors.groupingBy(BusiStockWv::getSupplierCode));
                             //同供应商
                             if (groupedData.size() == 1) {
                                 System.out.println("一个供应商");
@@ -790,10 +789,10 @@ public class EntityConverterUtil {
                                     List<BusiStockWv> stockWvList1 = groupedData.get(groupField1Key);
                                     busiOmInfo2.setPlanNum(busiOmInfo.getPlanNum());
                                     busiOmInfo2.setImGoodsType(stockWvList1.get(0).getUseType());
-                                    busiOmInfo2.setGoodsName(stockWvList1.get(0).getGoodsName());
-                                    busiOmInfo2.setGoodsNo(stockWvList1.get(0).getGoodsNo());
+                                    busiOmInfo2.setMaterialName(stockWvList1.get(0).getMaterialName());
+                                    busiOmInfo2.setMaterialCode(stockWvList1.get(0).getMaterialCode());
                                     busiOmInfo2.setUnit(stockWvList1.get(0).getUnit());
-                                    busiOmInfo2.setSuplyCode(stockWvList1.get(0).getSuplyCode());
+                                    busiOmInfo2.setSupplierCode(stockWvList1.get(0).getSupplierCode());
                                     busiOmInfoList1.add(busiOmInfo2);
                                 }
                             } else {
@@ -810,10 +809,10 @@ public class EntityConverterUtil {
                                         iw = iw.add(stockWv.getUseableNum());
                                     }
                                     busiOmInfo2.setImGoodsType(stockWvList1.get(0).getUseType());
-                                    busiOmInfo2.setGoodsName(stockWvList1.get(0).getGoodsName());
-                                    busiOmInfo2.setGoodsNo(stockWvList1.get(0).getGoodsNo());
+                                    busiOmInfo2.setMaterialName(stockWvList1.get(0).getMaterialName());
+                                    busiOmInfo2.setMaterialCode(stockWvList1.get(0).getMaterialCode());
                                     busiOmInfo2.setUnit(stockWvList1.get(0).getUnit());
-                                    busiOmInfo2.setSuplyCode(stockWvList1.get(0).getSuplyCode());
+                                    busiOmInfo2.setSupplierCode(stockWvList1.get(0).getSupplierCode());
                                     //如果计划数大于库存数
                                     if (b.compareTo(iw) > 0) {
                                         busiOmInfo2.setPlanNum(iw);
@@ -834,7 +833,7 @@ public class EntityConverterUtil {
                             //计划数小于库存数
                         } else if (busiOmInfo.getPlanNum().compareTo(bigDecimal) < 0) {
                             //根据供应商编码对库存进行分组
-                            Map<String, List<BusiStockWv>> groupedData = collect1.stream().collect(Collectors.groupingBy(BusiStockWv::getSuplyCode));
+                            Map<String, List<BusiStockWv>> groupedData = collect1.stream().collect(Collectors.groupingBy(BusiStockWv::getSupplierCode));
                             Set<String> groupField1Keys = groupedData.keySet();
                             for (String groupField1Key : groupField1Keys) {
                                 System.out.println(groupField1Key);
@@ -847,10 +846,10 @@ public class EntityConverterUtil {
                                     iw = iw.add(stockWv.getUseableNum());
                                 }
                                 busiOmInfo2.setImGoodsType(stockWvList1.get(0).getUseType());
-                                busiOmInfo2.setGoodsName(stockWvList1.get(0).getGoodsName());
-                                busiOmInfo2.setGoodsNo(stockWvList1.get(0).getGoodsNo());
+                                busiOmInfo2.setMaterialName(stockWvList1.get(0).getMaterialName());
+                                busiOmInfo2.setMaterialCode(stockWvList1.get(0).getMaterialCode());
                                 busiOmInfo2.setUnit(stockWvList1.get(0).getUnit());
-                                busiOmInfo2.setSuplyCode(stockWvList1.get(0).getSuplyCode());
+                                busiOmInfo2.setSupplierCode(stockWvList1.get(0).getSupplierCode());
                                 //如果计划数大于库存数
                                 if (b.compareTo(iw) > 0) {
                                     busiOmInfo2.setPlanNum(iw);
@@ -868,9 +867,9 @@ public class EntityConverterUtil {
                                 }
                             }
                         } else {
-                            System.out.println(busiOmInfo.getGoodsNo() + "库存不足：" + busiOmInfo.getPlanNum() + " ---- " + bigDecimal);
+                            System.out.println(busiOmInfo.getMaterialCode() + "库存不足：" + busiOmInfo.getPlanNum() + " ---- " + bigDecimal);
                             map.put("code", "500");
-                            map.put("msg", busiOmInfo.getGoodsNo() + "库存不足：" + busiOmInfo.getPlanNum() + " ---- " + bigDecimal);
+                            map.put("msg", busiOmInfo.getMaterialCode() + "库存不足：" + busiOmInfo.getPlanNum() + " ---- " + bigDecimal);
                             return map;
                         }
                     }
@@ -901,7 +900,7 @@ public class EntityConverterUtil {
                 //冻结单
                 lwDocumentExt.setType(REQ_TYPE_DJD);
                 //工厂
-                lwDocumentExt.setWerks("1010");
+                lwDocumentExt.setFactory("1010");
 
                 //货主,供应商
                 LambdaQueryWrapper<BaseSupply> supplyLambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -920,15 +919,15 @@ public class EntityConverterUtil {
                     BeanUtil.copyProperties(lwDocumentItem, lwDocumentItemExt);
 
                     LambdaQueryWrapper<BaseGoods> goodsLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                    BaseGoods baseGoods = baseGoodsService.list(goodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, lwDocumentItemExt.getMatnr())).get(0);
+                    BaseGoods baseGoods = baseGoodsService.list(goodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, lwDocumentItemExt.getMatnr())).get(0);
                     if (Objects.isNull(baseGoods)) {
                         map.put("code", "500");
-                        map.put("msg", baseGoods.getGoodsNo() + "物料信息不存在");
+                        map.put("msg", baseGoods.getMaterialCode() + "物料信息不存在");
                         return map;
                     }
 
                     //物料名称
-                    lwDocumentItemExt.setMaktx(baseGoods.getGoodsName());
+                    lwDocumentItemExt.setMaktx(baseGoods.getMaterialName());
                     //供应商编码
                     lwDocumentItemExt.setLifnr(lwDocument.getLifnr());
                     //供应商名称
@@ -966,7 +965,7 @@ public class EntityConverterUtil {
                 //解冻单
                 lwDocumentExt.setType(REQ_TYPE_JDD);
                 //工厂
-                lwDocumentExt.setWerks("1010");
+                lwDocumentExt.setFactory("1010");
 
 
                 //货主,供应商
@@ -987,14 +986,14 @@ public class EntityConverterUtil {
                     LwDocumentItemExt lwDocumentItemExt = new LwDocumentItemExt();
 
                     LambdaQueryWrapper<BaseGoods> goodsLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                    BaseGoods baseGoods = baseGoodsService.list(goodsLambdaQueryWrapper.eq(BaseGoods::getGoodsNo, lwDocumentItem1.getMatnr())).get(0);
+                    BaseGoods baseGoods = baseGoodsService.list(goodsLambdaQueryWrapper.eq(BaseGoods::getMaterialCode, lwDocumentItem1.getMatnr())).get(0);
                     if (Objects.isNull(baseGoods)) {
                         map.put("code", "500");
-                        map.put("msg", baseGoods.getGoodsNo() + "物料信息不存在");
+                        map.put("msg", baseGoods.getMaterialCode() + "物料信息不存在");
                         return map;
                     }
 
-                    lwDocumentItemExt.setMaktx(baseGoods.getGoodsName());
+                    lwDocumentItemExt.setMaktx(baseGoods.getMaterialName());
                     lwDocumentItemExt.setLifnr(lwDocument.getLifnr());
                     lwDocumentItemExt.setLifnrname(baseSupply.getSupplyZhName());
                     lwDocumentItemExt.setLmein(baseGoods.getBasicUnit());
@@ -1028,10 +1027,10 @@ public class EntityConverterUtil {
                 int index = 0;
                 for (PdsSortorderdtl pdsSortorderdtl : ItemInfo) {
                     LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                    qw.eq(BaseGoods::getGoodsNo, pdsSortorderdtl.getItemid());
+                    qw.eq(BaseGoods::getMaterialCode, pdsSortorderdtl.getItemid());
                     BaseGoods one = baseGoodsService.getOne(qw);
                     if (Objects.nonNull(one)) {
-                        pdsSortorderdtl.setItemname(one.getGoodsName());
+                        pdsSortorderdtl.setItemname(one.getMaterialName());
                     } else {
                         //TODO 如果物料不存在 根据仓库和物料编码去拉去物料信息
                         JSONObject jsonObject = new JSONObject();
@@ -1040,10 +1039,10 @@ public class EntityConverterUtil {
                         Result<?> result = cqwzFeign.pushStoreIn(jsonObject);
                         log.info("分拣订单" + pdsSortorderdtl.getItemid() + "物料不存在：" + JSON.toJSONString(result));
                         LambdaQueryWrapper<BaseGoods> qw1 = new LambdaQueryWrapper<>();
-                        qw1.eq(BaseGoods::getGoodsNo, pdsSortorderdtl.getItemid());
+                        qw1.eq(BaseGoods::getMaterialCode, pdsSortorderdtl.getItemid());
                         BaseGoods one1 = baseGoodsService.list(qw1).get(0);
                         if (Objects.nonNull(one1)) {
-                            pdsSortorderdtl.setItemname(one1.getGoodsName());
+                            pdsSortorderdtl.setItemname(one1.getMaterialName());
                         }
                     }
                     pdsSortorderdtl.setLinecode(Item.getLinecode());
@@ -1080,16 +1079,16 @@ public class EntityConverterUtil {
             List<BusiImInfo> busiImInfoList = entInfo.stream().filter(BusiImInfo.class::isInstance).map(BusiImInfo.class::cast).collect(Collectors.toList());
             if (CollectionUtil.isNotEmpty(busiImInfoList)) {
                 for (BusiImInfo info : busiImInfoList) {
-                    if (StringUtil.isNotEmpty(info.getGoodsNo())){
-                        if (!info.getGoodsNo().equals("KTP001")){
+                    if (StringUtil.isNotEmpty(info.getMaterialCode())){
+                        if (!info.getMaterialCode().equals("KTP001")){
                             LambdaQueryWrapper<BusiImInfo> wrapper = new LambdaQueryWrapper<>();
                             wrapper.eq(BusiImInfo::getImNo, busiIm.getImNo());
-                            wrapper.eq(BusiImInfo::getGoodsNo, info.getGoodsNo());
+                            wrapper.eq(BusiImInfo::getMaterialCode, info.getMaterialCode());
                             List<BusiImInfo> infoList = busiImInfoService.list(wrapper);
                             infoList = mergeSupplyPlans(infoList);
                             if (CollectionUtils.isEmpty(infoList)) {
                                 map.put("code", "500");
-                                map.put("msg", "SPRK : " + busiIm.getImNo() + "-" + info.getGoodsNo() + "当前申请订单物料详情不存在！");
+                                map.put("msg", "SPRK : " + busiIm.getImNo() + "-" + info.getMaterialCode() + "当前申请订单物料详情不存在！");
                                 return map;
                             }
                             for (BusiImInfo imInfo : infoList) {
@@ -1108,7 +1107,7 @@ public class EntityConverterUtil {
                 return map;
             }
             if (busiIm.getAreaTo().equals(TASK_BIN_H)) {
-                int count1 = binGoodsStockService.lambdaQuery().isNull(VHlBinGoodsStock::getGoodsNo).count();
+                int count1 = binGoodsStockService.lambdaQuery().isNull(VHlBinGoodsStock::getMaterialCode).count();
                 if (count1 < 50) {
                     String status = "zxz,wwc,dzx";
                     String[] statusSplit = status.split(",");
@@ -1179,7 +1178,7 @@ public class EntityConverterUtil {
                     LambdaQueryWrapper<VHlBinGoodsStock> lamBin = new LambdaQueryWrapper<>();
                     lamBin.eq(VHlBinGoodsStock::getAxisX, "4");
                     lamBin.eq(VHlBinGoodsStock::getAxisZ0, "1");
-                    lamBin.isNotNull(VHlBinGoodsStock::getGoodsNo);
+                    lamBin.isNotNull(VHlBinGoodsStock::getMaterialCode);
                     List<VHlBinGoodsStock> lambinList = binGoodsStockService.list(lamBin);
                     List<VHlBinGoodsStock> filteredList3 = lambinList.stream().filter(im -> im.getBinNo().endsWith("1")).map(im -> {
                         String tarStorage = im.getBinNo();
@@ -1189,7 +1188,7 @@ public class EntityConverterUtil {
                     List<String> collect5 = filteredList3.stream().map(VHlBinGoodsStock::getBinNo).collect(Collectors.toList());
                     collect.addAll(collect5);
 
-                    List<VHlBinGoodsStock> vHlBinGoodsStockList = binGoodsStockService.lambdaQuery().isNotNull(VHlBinGoodsStock::getGoodsNo).list();
+                    List<VHlBinGoodsStock> vHlBinGoodsStockList = binGoodsStockService.lambdaQuery().isNotNull(VHlBinGoodsStock::getMaterialCode).list();
                     List<String> collect6 = vHlBinGoodsStockList.stream().map(VHlBinGoodsStock::getBinNo).collect(Collectors.toList());
                     collect.addAll(collect6);
 
@@ -1223,16 +1222,16 @@ public class EntityConverterUtil {
                     }
                     //供应商
                     busiImPage.setOrderType("KTPRK");
-                    busiImPage.setSuplyCode("O00000000001487");
-                    busiImPage.setSuplyName("重庆市烟草专卖局(公司)");
+                    busiImPage.setSupplierCode("O00000000001487");
+                    busiImPage.setSupplierName("重庆市烟草专卖局(公司)");
                     busiImPage.setExpectTime(new Date());
 
                     busiImPage.setBusiImInfoList(busiImInfoList);
 
                     for (int i = 0; i < busiImInfoList.size(); i++) {
                         BusiImInfo busiImInfo = busiImInfoList.get(i);
-                        busiImInfo.setGoodsName(busiImInfo.getGoodsNo());
-                        busiImInfo.setGoodsName("空托盘");
+                        busiImInfo.setMaterialName(busiImInfo.getMaterialCode());
+                        busiImInfo.setMaterialName("空托盘");
                         //生产批次 默认当天日期
                         busiImInfo.setBatchNo(LocalDate.now().format(yyyyMMdd));
                         //来料类型
@@ -1281,7 +1280,7 @@ public class EntityConverterUtil {
                     //查询是否已到货审核
                     LambdaQueryWrapper<BusiTaskIm> busiTaskImLambdaQueryWrapper = new LambdaQueryWrapper<>();
                     busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getLinkNo, busiIm.getImNo());
-                    busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiImInfoList.get(0).getGoodsNo());
+                    busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiImInfoList.get(0).getMaterialCode());
                     busiTaskImLambdaQueryWrapper.eq(BusiTaskIm::getTarType, "200");
                     List<BusiTaskIm> taskImList = busiTaskImService.list(busiTaskImLambdaQueryWrapper);
                     //如果下一任务是收货则直接走收货，否则走到货审核-收货
@@ -1295,11 +1294,11 @@ public class EntityConverterUtil {
                         //单号
                         apiEntity.setQuery01(busiIm.getImNo());
                         //供应商
-                        apiEntity.setQuery02(taskImList.get(0).getSuplyCode());
-                        apiEntity.setQuery03(taskImList.get(0).getSuplyName());
+                        apiEntity.setQuery02(taskImList.get(0).getSupplierCode());
+                        apiEntity.setQuery03(taskImList.get(0).getSupplierName());
                         //物料
-                        apiEntity.setQuery04(taskImList.get(0).getGoodsNo());
-                        apiEntity.setQuery05(taskImList.get(0).getGoodsName());
+                        apiEntity.setQuery04(taskImList.get(0).getMaterialCode());
+                        apiEntity.setQuery05(taskImList.get(0).getMaterialName());
                         //任务号
                         apiEntity.setQuery09(taskImList.get(0).getTaskNo());
                         //批次
@@ -1322,7 +1321,7 @@ public class EntityConverterUtil {
                             taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
                             //箱号
                             taskImLambdaQueryWrapper.eq(BusiTaskIm::getStackNo, apiEntity.getQuery06());
-                            taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, apiEntity.getQuery04());
+                            taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, apiEntity.getQuery04());
                             List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
                             JSONArray jsonArray = JSONArray.parseArray(JSON.toJSONString(busiImList));
                             map.put("code", "200");
@@ -1366,7 +1365,7 @@ public class EntityConverterUtil {
                                         if (code1 == 200) {
                                             LambdaQueryWrapper<BusiTaskIm> lambdaQueryWrapper = new LambdaQueryWrapper<>();
                                             lambdaQueryWrapper.eq(BusiTaskIm::getLinkNo, busiIm.getImNo());
-                                            lambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiImInfoList.get(0).getGoodsNo());
+                                            lambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiImInfoList.get(0).getMaterialCode());
                                             lambdaQueryWrapper.eq(BusiTaskIm::getTarType, "200");
                                             List<BusiTaskIm> imList = busiTaskImService.list(lambdaQueryWrapper);
                                             if (CollectionUtil.isNotEmpty(imList)) {
@@ -1379,11 +1378,11 @@ public class EntityConverterUtil {
                                                 //单号
                                                 apiEntity1.setQuery01(busiIm.getImNo());
                                                 //供应商
-                                                apiEntity1.setQuery02(imList.get(0).getSuplyCode());
-                                                apiEntity1.setQuery03(imList.get(0).getSuplyName());
+                                                apiEntity1.setQuery02(imList.get(0).getSupplierCode());
+                                                apiEntity1.setQuery03(imList.get(0).getSupplierName());
                                                 //物料
-                                                apiEntity1.setQuery04(imList.get(0).getGoodsNo());
-                                                apiEntity1.setQuery05(imList.get(0).getGoodsName());
+                                                apiEntity1.setQuery04(imList.get(0).getMaterialCode());
+                                                apiEntity1.setQuery05(imList.get(0).getMaterialName());
                                                 //任务号
                                                 apiEntity1.setQuery09(imList.get(0).getTaskNo());
                                                 //批次
@@ -1403,7 +1402,7 @@ public class EntityConverterUtil {
                                                     taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
                                                     //箱号
                                                     taskImLambdaQueryWrapper.eq(BusiTaskIm::getStackNo, apiEntity1.getQuery06());
-                                                    taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, apiEntity1.getQuery04());
+                                                    taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, apiEntity1.getQuery04());
                                                     List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
                                                     JSONArray jsonArray1 = JSONArray.parseArray(JSON.toJSONString(busiImList));
                                                     map.put("code", "200");
@@ -1419,7 +1418,7 @@ public class EntityConverterUtil {
                                                 }
                                             } else {
                                                 map.put("code", "500");
-                                                map.put("msg", "未查询到:" + imList.get(0).getGoodsNo() + "该物料收货任务");
+                                                map.put("msg", "未查询到:" + imList.get(0).getMaterialCode() + "该物料收货任务");
                                                 return map;
                                             }
                                         } else {
@@ -1519,7 +1518,7 @@ public class EntityConverterUtil {
             }
             //高架库特殊标识，指定巷道
             String special = "T";
-            String binNo = wmsGoodsUtil.getFixedBinNogiSup(taskIm.getWhNo(), taskIm.getTarType(), taskIm.getGoodsNo(), taskIm.getSuplyCode(), TASK_BIN_H, roadWay, special);
+            String binNo = wmsGoodsUtil.getFixedBinNogiSup(taskIm.getWarehouseCode(), taskIm.getTarType(), taskIm.getMaterialCode(), taskIm.getSupplierCode(), TASK_BIN_H, roadWay, special);
             if (StringUtils.isEmpty(binNo)) {
                 map.put("msg", busiTaskIm.getStackNo() + "：该任务，重新推荐储位失败！");
                 map.put("code", "500");
@@ -1642,11 +1641,11 @@ public class EntityConverterUtil {
                     busiOmPage.setOmType("KTPCK");
                     for (int i = 0; i < busiOmInfoList.size(); i++) {
                         BusiOmInfo busiOmInfo = busiOmInfoList.get(i);
-                        busiOmInfo.setGoodsName("空托盘");
-                        busiOmInfo.setSuplyCode(TASK_SUPPLY_NO);
-                        if (StringUtils.isNotEmpty(busiOmInfo.getGoodsNo())) {
-                            if (busiOmInfo.getGoodsNo().equals("KTP001")) {
-                                listtemp = busiStockService.getMergeStock1(busiOm.getWhNo(), busiOmInfo.getGoodsNo(), null, "K", TASK_300, null, TASK_SUPPLY_NO, null);
+                        busiOmInfo.setMaterialName("空托盘");
+                        busiOmInfo.setSupplierCode(TASK_SUPPLY_NO);
+                        if (StringUtils.isNotEmpty(busiOmInfo.getMaterialCode())) {
+                            if (busiOmInfo.getMaterialCode().equals("KTP001")) {
+                                listtemp = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), busiOmInfo.getMaterialCode(), null, "K", TASK_300, null, TASK_SUPPLY_NO, null);
                                 if (CollectionUtils.isNotEmpty(listtemp)) {
 //                                    List<BusiStock> collect = listtemp.stream().filter(item -> item.getStorageCode().endsWith("1")).collect(Collectors.toList());
 //                                    if (collect.size() < 1) {
@@ -1656,13 +1655,13 @@ public class EntityConverterUtil {
 //                                        List<BusiStock> mergeStockBinNo = busiStockService.getMergeStockBinNo(joinedString);
 //                                        if (mergeStockBinNo.size() == listtemp.size()) {
 //                                            map.put("code", "500");
-//                                            map.put("msg", busiOmInfo.getGoodsNo() + "：库存都在深位2，暂不可出库！");
+//                                            map.put("msg", busiOmInfo.getMaterialCode() + "：库存都在深位2，暂不可出库！");
 //                                            return map;
 //                                        }
 //                                    }
                                 } else {
                                     map.put("code", "500");
-                                    map.put("msg", busiOmInfo.getGoodsNo() + "：出库库存不够！");
+                                    map.put("msg", busiOmInfo.getMaterialCode() + "：出库库存不够！");
                                     return map;
                                 }
                             }
@@ -1686,7 +1685,7 @@ public class EntityConverterUtil {
                             taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskType, TASK_TYPE_FALIAO);
                             taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskStatus, TASK_TALLYTYPE_WWC);
                             taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
-                            taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiOmInfoList.get(0).getGoodsNo());
+                            taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiOmInfoList.get(0).getMaterialCode());
                             List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
                             JSONArray jsonArray2 = JSONArray.parseArray(JSON.toJSONString(busiImList));
 
@@ -1712,18 +1711,18 @@ public class EntityConverterUtil {
                                         busiOmPage1.setOmType(TASK_OM_DBCK2B);
                                         busiOmPage1.setOutmType("SPCK立库库内移库");
                                         busiOmPage1.setPriority("999");
-                                        busiOmPage1.setWhNo(TASK_WH_NO);
+                                        busiOmPage1.setWarehouseCode(TASK_warehouse_code);
                                         busiOmPage1.setAttr1(TASK_BIN_HH);
                                         busiOmPage1.setOutmType(TASK_BIN_HH);
                                         //巷道
                                         busiOmPage1.setAttr5(TASK_TY_2);
                                         BusiOmInfo info = new BusiOmInfo();
                                         info.setIsGenerate(TASK_TY_0);
-                                        info.setSuplyCode(stockWv.getSuplyCode());
-                                        info.setSuplyName(stockWv.getSuplyName());
+                                        info.setSupplierCode(stockWv.getSupplierCode());
+                                        info.setSupplierName(stockWv.getSupplierName());
                                         info.setPlanNum(stockWv.getStockNum());
-                                        info.setGoodsNo(stockWv.getGoodsNo());
-                                        info.setGoodsName(stockWv.getGoodsName());
+                                        info.setMaterialCode(stockWv.getMaterialCode());
+                                        info.setMaterialName(stockWv.getMaterialName());
                                         info.setImGoodsType(stockWv.getUseType());
                                         //发料储位
                                         busiOmPage1.setAttr3(storageCode);
@@ -1786,7 +1785,7 @@ public class EntityConverterUtil {
                             JSONArray jsonObject2 = JSONArray.parseArray(JSON.toJSONString(jsonArray1));
                             List<ApiEntity> apiEntity2 = jsonObject2.toJavaList(ApiEntity.class);
                             //物料编码
-                            apiEntity2 = apiEntity2.stream().filter(item -> item.getQuery04().equals(taskIm.getGoodsNo())).collect(Collectors.toList());
+                            apiEntity2 = apiEntity2.stream().filter(item -> item.getQuery04().equals(taskIm.getMaterialCode())).collect(Collectors.toList());
                             //库位
                             apiEntity2 = apiEntity2.stream().filter(item -> item.getQuery06().equals(taskIm.getSourceStorage())).collect(Collectors.toList());
                             //生产日期
@@ -1857,10 +1856,10 @@ public class EntityConverterUtil {
                     //执行下架
                     ApiEntity apiEntity = new ApiEntity();
                     apiEntity.setQuery01(busiTaskIm1.getLinkNo());
-                    apiEntity.setQuery02(busiTaskIm1.getSuplyCode());
-                    apiEntity.setQuery03(busiTaskIm1.getSuplyName());
-                    apiEntity.setQuery04(busiTaskIm1.getGoodsNo());
-                    apiEntity.setQuery05(busiTaskIm1.getGoodsName());
+                    apiEntity.setQuery02(busiTaskIm1.getSupplierCode());
+                    apiEntity.setQuery03(busiTaskIm1.getSupplierName());
+                    apiEntity.setQuery04(busiTaskIm1.getMaterialCode());
+                    apiEntity.setQuery05(busiTaskIm1.getMaterialName());
                     apiEntity.setQuery06(busiTaskIm1.getSourceStorage());
                     apiEntity.setQuery07(String.valueOf(busiTaskIm1.getTaskNum()));
                     apiEntity.setQuery08(busiTaskIm1.getTaskUnit());
@@ -1992,20 +1991,20 @@ public class EntityConverterUtil {
                             busiOmPage.setOutmType("小品规移库");
                             for (int i = 0; i < busiOmInfoList.size(); i++) {
                                 BusiOmInfo busiOmInfo = busiOmInfoList.get(i);
-                                BaseGoods one = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, busiOmInfo.getGoodsNo()).one();
+                                BaseGoods one = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, busiOmInfo.getMaterialCode()).one();
                                 busiOmInfo.setImGoodsType("K");
                                 busiOmInfo.setIsGenerate("0");
-                                busiOmInfo.setGoodsName(one.getGoodsName());
-                                busiOmInfo.setSuplyCode("O00000000001487");
-                                busiOmInfo.setSuplyName("重庆市烟草专卖局(公司)");
+                                busiOmInfo.setMaterialName(one.getMaterialName());
+                                busiOmInfo.setSupplierCode("O00000000001487");
+                                busiOmInfo.setSupplierName("重庆市烟草专卖局(公司)");
                                 if (busiOmInfo.getPlanNum().intValue() <= 0) {
-                                    log.info(busiOmInfo.getGoodsNo() + "：小品规申请移库计划数量不能为空");
+                                    log.info(busiOmInfo.getMaterialCode() + "：小品规申请移库计划数量不能为空");
                                     map.put("code", "500");
-                                    map.put("msg", busiOmInfo.getGoodsNo() + "：小品规申请移库计划数量不能为空");
+                                    map.put("msg", busiOmInfo.getMaterialCode() + "：小品规申请移库计划数量不能为空");
                                     return map;
                                 }
                                 //查询当前物料实时库存
-                                listtemp = busiStockService.getMergeStock1(busiOm.getWhNo(), busiOmInfo.getGoodsNo(), null, "K", "500", null, "O00000000001487", null);
+                                listtemp = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), busiOmInfo.getMaterialCode(), null, "K", "500", null, "O00000000001487", null);
                                 BigDecimal bigDecimal = listtemp.stream().map(BusiStock::getStockNum).collect(Collectors.toList()).stream().reduce(BigDecimal.ZERO, BigDecimal::add);
                                 List<String> list1 = listtemp.stream().map(BusiStock::getStackNo).collect(Collectors.toList());
                                 if (list1.size() > 0) {
@@ -2035,9 +2034,9 @@ public class EntityConverterUtil {
                                     log.info("小品规和包结果：" + JSON.toJSONString(updaeTaskType01));
                                     Integer code = updaeTaskType01.getCode();
                                     if (code != 200) {
-                                        log.info(busiOmInfo.getGoodsNo() + "：立库申请移库，小品规和包失败");
+                                        log.info(busiOmInfo.getMaterialCode() + "：立库申请移库，小品规和包失败");
                                         map.put("code", "500");
-                                        map.put("msg", busiOmInfo.getGoodsNo() + "：立库申请移库，小品规和包失败");
+                                        map.put("msg", busiOmInfo.getMaterialCode() + "：立库申请移库，小品规和包失败");
                                         return map;
                                     }
                                 }
@@ -2048,9 +2047,9 @@ public class EntityConverterUtil {
                                     busiOmPage.setContAct("PH0");
                                 } else {
                                     //移库库存不足不生成任务
-                                    log.info(busiOmInfo.getGoodsNo() + "：小品规申请移库，库存不足");
+                                    log.info(busiOmInfo.getMaterialCode() + "：小品规申请移库，库存不足");
                                     map.put("code", "500");
-                                    map.put("msg", busiOmInfo.getGoodsNo() + "：小品规申请移库，库存不足");
+                                    map.put("msg", busiOmInfo.getMaterialCode() + "：小品规申请移库，库存不足");
                                     return map;
                                 }
                             }
@@ -2058,14 +2057,14 @@ public class EntityConverterUtil {
                             busiOmPage.setOmType("DBCK2B");
                             for (int i = 0; i < busiOmInfoList.size(); i++) {
                                 BusiOmInfo busiOmInfo = busiOmInfoList.get(i);
-                                BaseGoods one = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, busiOmInfo.getGoodsNo()).one();
+                                BaseGoods one = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, busiOmInfo.getMaterialCode()).one();
                                 busiOmInfo.setImGoodsType("K");
                                 busiOmInfo.setIsGenerate("0");
-                                busiOmInfo.setGoodsName(one.getGoodsName());
-                                busiOmInfo.setSuplyCode("O00000000001487");
-                                busiOmInfo.setSuplyName("重庆市烟草专卖局(公司)");
+                                busiOmInfo.setMaterialName(one.getMaterialName());
+                                busiOmInfo.setSupplierCode("O00000000001487");
+                                busiOmInfo.setSupplierName("重庆市烟草专卖局(公司)");
                                 //查询当前物料实时库存
-                                listtemp = busiStockService.getMergeStock1(busiOm.getWhNo(), busiOmInfo.getGoodsNo(), null, "K", "300", null, "O00000000001487", null);
+                                listtemp = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), busiOmInfo.getMaterialCode(), null, "K", "300", null, "O00000000001487", null);
                                 //有库存直接移库
                                 if (CollectionUtil.isNotEmpty(listtemp)) {
                                     busiOmInfo.setPlanNum(new BigDecimal(1));
@@ -2073,9 +2072,9 @@ public class EntityConverterUtil {
                                     busiOmPage.setContAct("PH0");
                                 } else {
                                     //移库库存不足不生成任务
-                                    log.info(busiOmInfo.getGoodsNo() + "：立库申请移库，库存不足");
+                                    log.info(busiOmInfo.getMaterialCode() + "：立库申请移库，库存不足");
                                     map.put("code", "500");
-                                    map.put("msg", busiOmInfo.getGoodsNo() + "：立库申请移库，库存不足");
+                                    map.put("msg", busiOmInfo.getMaterialCode() + "：立库申请移库，库存不足");
                                     return map;
                                 }
                             }
@@ -2102,7 +2101,7 @@ public class EntityConverterUtil {
                                 taskImLambdaQueryWrapper.eq(BusiTaskIm::getLinkNo, busiOmPage.getOmNo());
                                 taskImLambdaQueryWrapper.eq(BusiTaskIm::getTaskType, TASK_TYPE_FALIAO);
                                 taskImLambdaQueryWrapper.isNotNull(BusiTaskIm::getTaskNo);
-                                taskImLambdaQueryWrapper.eq(BusiTaskIm::getGoodsNo, busiOmPage.getBusiOmInfoList().get(0).getGoodsNo());
+                                taskImLambdaQueryWrapper.eq(BusiTaskIm::getMaterialCode, busiOmPage.getBusiOmInfoList().get(0).getMaterialCode());
                                 List<BusiTaskIm> busiImList = busiTaskImService.list(taskImLambdaQueryWrapper);
                                 log.info(busiOmPage.getOmNo() + ":申请SPYK查询发料任务结果：" + JSON.toJSONString(busiImList));
                                 if (CollectionUtil.isNotEmpty(busiImList)) {
@@ -2128,18 +2127,18 @@ public class EntityConverterUtil {
                                                 busiOmPage1.setOmType(TASK_OM_DBCK2B);
                                                 busiOmPage1.setOutmType("立库库内移库");
                                                 busiOmPage1.setPriority("999");
-                                                busiOmPage1.setWhNo(TASK_WH_NO);
+                                                busiOmPage1.setWarehouseCode(TASK_warehouse_code);
                                                 busiOmPage1.setAttr1(TASK_BIN_HH);
                                                 busiOmPage1.setOutmType(TASK_BIN_HH);
                                                 //巷道
                                                 busiOmPage1.setAttr5(TASK_TY_2);
                                                 BusiOmInfo info = new BusiOmInfo();
                                                 info.setIsGenerate(TASK_TY_0);
-                                                info.setSuplyCode(stockWv.getSuplyCode());
-                                                info.setSuplyName(stockWv.getSuplyName());
+                                                info.setSupplierCode(stockWv.getSupplierCode());
+                                                info.setSupplierName(stockWv.getSupplierName());
                                                 info.setPlanNum(stockWv.getStockNum());
-                                                info.setGoodsNo(stockWv.getGoodsNo());
-                                                info.setGoodsName(stockWv.getGoodsName());
+                                                info.setMaterialCode(stockWv.getMaterialCode());
+                                                info.setMaterialName(stockWv.getMaterialName());
                                                 info.setImGoodsType(stockWv.getUseType());
                                                 //发料储位
                                                 busiOmPage1.setAttr3(storageCode);
@@ -2440,7 +2439,7 @@ public class EntityConverterUtil {
         Map<String, BusiImInfo> mergedMap = new HashMap<>();
 
         for (BusiImInfo supplyPlan : planList) {
-            String key = supplyPlan.getGoodsNo();
+            String key = supplyPlan.getMaterialCode();
             mergedMap.merge(key, supplyPlan, (existingPlan, newPlan) -> {
                 existingPlan.setPlanNum(existingPlan.getPlanNum() != null ? existingPlan.getPlanNum() : new BigDecimal(0).add(newPlan.getPlanNum() != null ? newPlan.getPlanNum() : new BigDecimal(0)));
                 existingPlan.setWsNum(existingPlan.getWsNum() != null ? existingPlan.getWsNum() : new BigDecimal(0).add(newPlan.getWsNum() != null ? newPlan.getWsNum() : new BigDecimal(0)));

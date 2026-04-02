@@ -51,7 +51,7 @@
 						总成件号：<text>{{item.workGoodsNo}}</text>
 					</view>
 					<view class="info-detail">
-						总成名称：<text>{{item.goodsName}}</text>
+						总成名称：<text>{{item.materialName}}</text>
 					</view>
 					<view class="info-detail">
 						需求日期:<text>{{item.planTime}}</text>
@@ -83,7 +83,7 @@
 						总成件号：<text>{{item.workGoodsNo}}</text>
 					</view>
 					<view class="info-detail">
-						总成名称：<text>{{item.goodsName}}</text>
+						总成名称：<text>{{item.materialName}}</text>
 					</view>
 					<view class="info-detail">
 						需求日期:<text>{{item.planTime}}</text>

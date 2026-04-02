@@ -79,11 +79,11 @@ public class BaseGoodsTransportStor implements Serializable {
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**物料件号*/
     @ApiModelProperty(value = "物料件号")
     @Excel(name = "物料件号", width = 15)
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**存储类型*/
     @Excel(name = "存储类型", width = 15)
     @ApiModelProperty(value = "存储类型")
@@ -196,7 +196,7 @@ public class BaseGoodsTransportStor implements Serializable {
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String supplyName;
+    private java.lang.String supplierName;
     /**供应商物料编码*/
     @Excel(name = "供应商物料编码", width = 15)
     @ApiModelProperty(value = "供应商物料编码")
@@ -213,5 +213,5 @@ public class BaseGoodsTransportStor implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 }

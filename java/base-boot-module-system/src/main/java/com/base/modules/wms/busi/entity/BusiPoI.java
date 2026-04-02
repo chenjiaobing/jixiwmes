@@ -60,11 +60,11 @@ public class BusiPoI implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**订单数量*/
 	@Excel(name = "订单数量", width = 15)
     @ApiModelProperty(value = "订单数量")

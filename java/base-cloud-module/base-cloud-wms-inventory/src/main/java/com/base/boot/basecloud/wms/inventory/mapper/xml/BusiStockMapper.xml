@@ -1,0 +1,1350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiStockMapper">
+
+    <delete id="deleteZW">
+        DELETE
+        FROM busi_stock
+        WHERE material_code = #{materialCode}
+          AND STORAGE_CODE = #{binNo}
+          AND IM_BATCH_NO = #{batchNo}
+          AND STORAGE_TYPE = #{stockStatusZw}
+    </delete>
+    <select id="getSumStockNumByStackNo" resultType="java.math.BigDecimal">
+        SELECT SUM
+        ( STOCK_NUM )
+        FROM
+        busi_stock bs
+        WHERE
+        is_del = 0
+        <if test="tarStorage != null and tarStorage != ''">
+            and STORAGE_CODE = #{tarStorage}
+        </if>
+        <if test="stockType != null and stockType != ''">
+            AND STORAGE_TYPE = #{stockType}
+        </if>
+        AND wh_No != '9999'
+        AND STACK_NO = #{stackNo}
+    </select>
+    <select id="getMergeStock" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT *
+        FROM getmergestock
+        WHERE STOCK_NUM > 0
+          and STORAGE_TYPE = 'lp'
+          and material_code = #{materialCode}
+        ORDER BY cast(STOR_TYPE_NO as DECIMAL(10, 0)) DESC
+    </select>
+    <select id="getStockDetailList" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        WITH CTE AS (SELECT warehouse_code,
+                            PRODUCE_BATCH_NO,
+                            material_code,
+                            DATEDIFF(DAY, PRODUCE_BATCH_NO, GETDATE()) AS dayNum,
+                            STOCK_NUM,
+                            ROW_NUMBER() OVER (PARTITION BY warehouse_code ORDER BY PRODUCE_BATCH_NO ASC) AS RowNum
+                     FROM v_busi_Stock
+                     WHERE warehouse_code IN ('PMP', 'PMC', 'PMZ')
+                       AND PRODUCE_BATCH_NO IS NOT NULL
+                       AND PRODUCE_BATCH_NO != ''
+            AND STORAGE_TYPE IN ('lp', 'zy')
+            AND STOCK_NUM > 0
+            AND STORAGE_CODE IS NOT NULL
+            AND STORAGE_CODE != ''
+            AND STOR_TYPE_NO != '900')
+        SELECT warehouse_code,
+               PRODUCE_BATCH_NO,
+               material_code,
+               dayNum attr2,
+               STOCK_NUM
+        FROM CTE
+        WHERE
+            (warehouse_code = 'PMZ' AND dayNum &gt;= 1825 AND RowNum &lt;= #{stock.attr1} ) OR
+            (warehouse_code = 'PMC' AND dayNum &gt;= 1095 AND RowNum &lt;= #{stock.attr1} ) OR
+            (warehouse_code = 'PMP' AND dayNum &gt;= 365 AND RowNum &lt;= #{stock.attr1} )
+        ORDER BY warehouse_code,
+                 PRODUCE_BATCH_NO ASC;
+    </select>
+    <select id="getViewPage" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        ms.*
+        FROM
+        getmergestock ms
+        LEFT JOIN base_goods bg ON
+        ms.material_code = bg.material_code
+        WHERE
+        STOCK_NUM > 0
+        <if test="stock.storageType != null and stock.storageType != ''">
+            and ms.STORAGE_TYPE = #{stock.storageType}
+        </if>
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and ms.material_code like '%'+#{stock.materialCode}+'%'
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and ms.material_name like '%'+#{stock.materialName}+'%'
+        </if>
+        <if test="stock.storageCode != null and stock.storageCode != ''">
+            and ms.STORAGE_CODE = #{stock.storageCode}
+        </if>
+        <if test="stock.stackNo != null and stock.stackNo != ''">
+            and ms.STACK_NO = #{stock.stackNo}
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and ms.IM_BATCH_NO like '%'+#{stock.imBatchNo}+'%'
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and ms.supplier_code like '%'+#{stock.supplierCode}+'%'
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and ms.supplier_name like '%'+#{stock.supplierName}+'%'
+        </if>
+        <if test="stock.barCode != null and stock.barCode != ''">
+            and (ms.bar_code = #{stock.barCode} or ms.material_code = #{stock.barCode} or ms.material_name = #{stock.barCode})
+        </if>
+    </select>
+    <select id="getStockTotal" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        a.im_batch_no,
+        a.STORAGE_TYPE,
+        SUM ( a.STOCK_NUM ) STOCK_NUM,
+        a.material_name,
+        a.material_code,
+        a.UNIT,
+        a.supplier_name,
+        a.supplier_code,
+        a.USE_TYPE,
+        a.warehouse_code,
+        b.EACH_D_BOX_NUM as USEABLE_NUM
+        FROM
+        getmergestock a
+        LEFT JOIN base_goods_supply b on a.material_code = b.material_code and a.supplier_code = b.SUPPLY_NO
+        WHERE
+        a.STOCK_NUM > 0
+        AND a.STORAGE_TYPE = 'lp'
+        <if test="stock.storageType != null and stock.storageType != ''">
+            and a.STORAGE_TYPE = #{stock.storageType}
+        </if>
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and a.material_code like concat('%',#{stock.materialCode},'%')
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and a.material_name like concat('%',#{stock.materialName},'%')
+        </if>
+        <if test="stock.storageCode != null and stock.storageCode != ''">
+            and a.STORAGE_CODE like concat('%',#{stock.storageCode},'%')
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and a.IM_BATCH_NO like concat('%',#{stock.imBatchNo},'%')
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and a.supplier_code like concat('%',#{stock.supplierCode},'%')
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and a.supplier_name like concat('%',#{stock.supplierName},'%')
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and a.im_batch_no like concat('%',#{stock.imBatchNo},'%')
+        </if>
+        GROUP BY
+        a.im_batch_no,
+        a.STORAGE_TYPE,
+        a.material_name,
+        a.material_code,
+        a.USE_TYPE,
+        a.UNIT,
+        a.supplier_name,
+        a.supplier_code,
+        a.warehouse_code,
+        b.EACH_D_BOX_NUM
+    </select>
+
+    <select id="getViewPage2" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT *
+        FROM getmergestock
+        WHERE USEABLE_NUM > 0
+          and bc_no = #{imNo}
+    </select>
+
+    <select id="getJyStockByImNoAndGoods" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT * FROM getmergestock
+        WHERE
+        STORAGE_TYPE = 'jy'
+        AND STOCK_NUM > 0
+        AND IM_NO = #{ imNo }
+        <if test="materialCode != null and materialCode != ''">
+            AND material_code = #{ materialCode }
+        </if>
+    </select>
+    <select id="getMergeJyStockByImNoGoodsNo" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT *
+        FROM getmergestock
+        WHERE STORAGE_TYPE in ('jy', 'zy')
+          AND STOCK_NUM > 0
+          AND IM_NO = #{ imNo }
+          AND material_code = #{ materialCode }
+    </select>
+    <select id="getBinIsFull" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT storage_code) FROM getmergestock
+        WHERE
+        (cast(STOR_TYPE_NO as DECIMAL (10, 0)) >= 500 and cast(STOR_TYPE_NO as DECIMAL (10, 0)) &lt; 600)
+        AND STOCK_NUM > 0
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND warehouse_code = #{ warehouseCode }
+        </if>
+        <if test="supplierCode != null and supplierCode != ''">
+            AND supplier_code = #{ supplierCode }
+        </if>
+    </select>
+    <select id="getCountByBinNo" resultType="java.lang.Integer">
+        SELECT count(distinct STACK_NO)
+        FROM getmergestock
+        WHERE STOCK_NUM > 0
+          AND STORAGE_CODE = #{ binNo }
+    </select>
+    <select id="getStockByBinNoAndStackNo" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock
+        WHERE
+        stock_num > 0
+        AND STACK_NO = #{stackNo}
+        <if test="sourceStorage != null and sourceStorage != ''">
+            AND STORAGE_CODE = #{sourceStorage}
+        </if>
+        <if test="materialCode != null and materialCode != ''">
+            AND material_code = #{materialCode}
+        </if>
+    </select>
+
+
+    <select id="getgoodsBystock" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        DISTINCT suply_code,suply_name, material_code,material_name,unit
+        FROM
+        getmergestock
+        where
+        STOCK_NUM > 0
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and material_code like '%${stock.materialCode}%'
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and material_name like concat('%',#{stock.materialName},'%')
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and supplier_code like concat('%',#{stock.supplierCode},'%')
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and supplier_name like concat('%',#{stock.supplierName},'%')
+        </if>
+
+    </select>
+    <select id="getStockListPage" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock a
+        WHERE
+        STOCK_NUM > 0
+        and NOT EXISTS(select 1 from BUSI_STOCK_FREEZE b where a.STACK_NO = b.STACK_NO and a.material_code = b.material_code and
+        b.FREEZE_STATUS = '0' and act_status != '驳回')
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and a.material_code like '%'+#{stock.materialCode}+'%'
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and a.material_name like concat('%',#{stock.materialName},'%')
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and a.supplier_code like concat('%',#{stock.supplierCode},'%')
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and a.supplier_name like concat('%',#{stock.supplierName},'%')
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and a.IM_BATCH_NO = #{stock.imBatchNo}
+        </if>
+    </select>
+    <select id="getSXFreezeZero" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        a.*
+        FROM
+        getMergeStock a
+        WHERE
+        a.STOCK_NUM > 0
+        AND a.STORAGE_CODE IS NOT NULL
+        AND a.STORAGE_CODE != ''
+        AND stor_type_no != '900'
+        AND STORAGE_TYPE IN ( 'lp', 'zy' )
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and a.material_code like '%'+#{stock.materialCode}+'%'
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and a.material_name like concat('%',#{stock.materialName},'%')
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and a.supplier_code like concat('%',#{stock.supplierCode},'%')
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and a.supplier_name like concat('%',#{stock.supplierName},'%')
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and a.IM_BATCH_NO = #{stock.imBatchNo}
+        </if>
+    </select>
+    <select id="getZjcBinIsFull" resultType="java.lang.Integer">
+        SELECT COUNT
+        ( DISTINCT storage_code )
+        FROM
+        getmergestock gms,base_sup_bin_item BS
+        WHERE gms.storage_code = bs.bin_no
+        and ((cast(store_type_no as DECIMAL (10, 0)) >= 500 and cast(store_type_no as DECIMAL (10, 0)) &lt; 600) or
+        cast(store_type_no as DECIMAL (10, 0)) = 800)
+        AND gms.STOCK_NUM > 0
+        <if test="zjcNo != null and zjcNo != ''">
+            AND BS.supply_no = #{ zjcNo }
+        </if>
+
+    </select>
+    <select id="getGoodsNum" resultType="java.lang.Integer">
+        SELECT
+        ISNULL(sum( gms.STOCK_NUM ), 0) STOCK_NUM
+        FROM
+        getmergestock gms
+        where
+        gms.STOCK_NUM > 0
+        and gms.STORAGE_TYPE = 'zt'
+        <if test="materialCode != null and materialCode != ''">
+            AND gms.material_code = #{ materialCode }
+        </if>
+        <if test="supplierCode != null and supplierCode != ''">
+            AND gms.supplier_code = #{ supplierCode }
+        </if>
+    </select>
+    <select id="getXbStock" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock gms
+        WHERE
+        STOCK_NUM > 0
+        <if test="storageCode != null and storageCode != ''">
+            AND gms.STORAGE_CODE = #{ storageCode }
+        </if>
+        <if test="materialCode != null and materialCode != ''">
+            AND gms.material_code = #{ materialCode }
+        </if>
+        <if test="storTypeNo != null and storTypeNo != ''">
+            AND gms.STOR_TYPE_NO = #{ storTypeNo }
+        </if>
+    </select>
+    <select id="getStockJxq" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        gms.UNIT,
+        gms.im_batch_no,
+        MAX(gms.unique_no) as unique_no
+        FROM
+        getmergestock gms
+        JOIN base_goods bg ON bG.material_code = gms.material_code
+        WHERE
+        STOCK_NUM > 0
+        AND gms.im_batch_no IS NOT NULL
+        AND DATEDIFF( d, CONVERT ( datetime, gms.im_batch_no, 20 ), GETDATE( ) ) > near_day
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and gms.material_code like concat('%',#{stock.materialCode},'%')
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and gms.material_name like concat('%',#{stock.materialName},'%')
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and gms.supplier_code like concat('%',#{stock.supplierCode},'%')
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and gms.supplier_name like concat('%',#{stock.supplierName},'%')
+        </if>
+        GROUP BY
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        gms.UNIT,
+        gms.im_batch_no
+    </select>
+    <select id="getMergeStockByUnique" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT *
+        FROM getmergestock gms
+        WHERE STOCK_NUM > 0
+          and unique_no = #{uniqueNo}
+    </select>
+    <select id="getStockKwkc" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        SUM ( USEABLE_NUM ) USEABLE_NUM,
+        SUM ( STOCK_NUM ) STOCK_NUM,
+        STORAGE_CODE,
+        STOR_TYPE_NO,
+        STACK_NO,
+        gms.UNIT,
+        gms.PRODUCE_BATCH_NO,
+        <!--        gms.unique_no,-->
+        gms.im_batch_no,
+        gms.warehouse_code,
+        gms.use_type
+        FROM
+        getmergestock gms
+        WHERE
+        STOCK_NUM > 0
+        and gms.storage_code != ''
+        and gms.storage_code is not null
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and gms.material_code like '%'+#{stock.materialCode}+'%'
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and gms.material_name like concat('%',#{stock.materialName},'%')
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and gms.supplier_code like concat('%',#{stock.supplierCode},'%')
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and gms.supplier_name like concat('%',#{stock.supplierName},'%')
+        </if>
+        <if test="stock.storageCode != null and stock.storageCode != ''">
+            and gms.storage_code like concat('%',#{stock.storageCode},'%')
+        </if>
+        <if test="stock.warehouseCode != null and stock.warehouseCode != ''">
+            and gms.warehouse_code = #{stock.warehouseCode}
+        </if>
+        <if test="stock.storTypeNo != null and stock.storTypeNo != ''">
+            and gms.STOR_TYPE_NO = #{stock.storTypeNo}
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and gms.im_batch_no = #{stock.imBatchNo}
+        </if>
+        <if test="stock.attr1 != null and stock.attr1 != ''">
+            and (gms.storage_code = #{stock.attr1} or gms.stack_no = #{stock.attr1})
+        </if>
+        GROUP BY
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        gms.UNIT,
+        STORAGE_CODE,
+        STOR_TYPE_NO,
+        STACK_NO,
+        gms.PRODUCE_BATCH_NO,
+        <!--        gms.unique_no,-->
+        gms.im_batch_no,
+        gms.warehouse_code,
+        gms.use_type
+    </select>
+    <select id="getStockKwkceq" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        SUM ( USEABLE_NUM ) USEABLE_NUM,
+        SUM ( STOCK_NUM ) STOCK_NUM,
+        STORAGE_CODE,
+        STOR_TYPE_NO,
+        STACK_NO,
+        gms.UNIT,
+        gms.PRODUCE_BATCH_NO,
+        <!--        gms.unique_no,-->
+        gms.im_batch_no,
+        gms.warehouse_code,
+        gms.use_type
+        FROM
+        getmergestock gms
+        WHERE
+        STOCK_NUM > 0
+        and gms.storage_code != ''
+        and gms.storage_code is not null
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and gms.material_code = #{stock.materialCode}
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and gms.material_name = #{stock.materialName}
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and gms.supplier_code = #{stock.supplierCode}
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and gms.supplier_name = #{stock.supplierName}
+        </if>
+        <if test="stock.storageCode != null and stock.storageCode != ''">
+            and gms.storage_code = #{stock.storageCode}
+        </if>
+        <if test="stock.warehouseCode != null and stock.warehouseCode != ''">
+            and gms.warehouse_code = #{stock.warehouseCode}
+        </if>
+        <if test="stock.storTypeNo != null and stock.storTypeNo != ''">
+            and gms.STOR_TYPE_NO = #{stock.storTypeNo}
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and gms.im_batch_no = #{stock.imBatchNo}
+        </if>
+        <if test="stock.attr1 != null and stock.attr1 != ''">
+            and gms.storage_code = #{stock.attr1}
+        </if>
+        GROUP BY
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        gms.UNIT,
+        STORAGE_CODE,
+        STOR_TYPE_NO,
+        STACK_NO,
+        gms.PRODUCE_BATCH_NO,
+        <!--        gms.unique_no,-->
+        gms.im_batch_no,
+        gms.warehouse_code,
+        gms.use_type
+    </select>
+
+    <select id="getSXStockKwkc" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        (
+        SELECT
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        SUM ( USEABLE_NUM ) USEABLE_NUM,
+        SUM ( STOCK_NUM ) STOCK_NUM,
+        STORAGE_CODE,
+        STOR_TYPE_NO,
+        STACK_NO,
+        gms.UNIT,
+        gms.PRODUCE_BATCH_NO,
+        gms.im_batch_no,
+        gms.warehouse_code,
+        gms.use_type
+        FROM
+        getmergestock gms
+        WHERE
+        STOCK_NUM > 0
+        AND gms.storage_code != ''
+        AND gms.storage_code IS NOT NULL
+        GROUP BY
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        gms.UNIT,
+        STORAGE_CODE,
+        STOR_TYPE_NO,
+        STACK_NO,
+        gms.PRODUCE_BATCH_NO,
+        gms.im_batch_no,
+        gms.warehouse_code,
+        gms.use_type UNION ALL
+        SELECT
+        QUERY06 material_code,
+        QUERY07 material_name,
+        NULL SUPPLY_NO,
+        NULL supplier_name,
+        QUERY03 USEABLE_NUM,
+        QUERY03 STOCK_NUM,
+        QUERY12 STORAGE_CODE,
+        QUERY04 STOR_TYPE_NO,
+        QUERY10 STACK_NO,
+        QUERY08 UNIT,
+        NULL PRODUCE_BATCH_NO,
+        QUERY02 IM_BATCH_NO,
+        QUERY09 warehouse_code,
+        QUERY11 USE_TYPE
+        FROM
+        (
+        SELECT MAX
+        ( a.LINK_NO ) AS QUERY01,
+        MAX ( a.CHARG ) AS QUERY02,
+        SUM ( a.BOX_num ) AS QUERY03,
+        MAX ( a.attr1 ) AS QUERY04,
+        MAX ( a.rkrq ) AS QUERY05,
+        MAX ( a.material_code ) AS query06,
+        MAX ( a.material_name ) AS query07,
+        MAX ( a.UNIT ) AS query08,
+        MAX ( a.warehouse_code ) AS query09,
+        MAX ( a.BOX_NO ) AS query10,
+        MAX ( a.ATTR3 ) AS query11,
+        MAX ( a.attr1 ) AS query12,
+        ( SELECT TOP 1 attr2 FROM v_busi_scan_log_stock WHERE LINK_NO = MAX ( a.BOX_NO ) ) AS query13
+        FROM
+        BUSI_IM_BOX a
+        WHERE
+        ( a.attr1 = 'SNSaoMiaoBaoCun' OR a.attr1 = 'SXDaiShangJiaQu' )
+        AND a.ATTR2 = 'wwc'
+        GROUP BY
+        a.CHARG,
+        a.warehouse_code,
+        a.material_code,
+        a.BOX_NO UNION ALL
+        SELECT MAX
+        ( b.IM_BATCH_NO ) AS QUERY01,
+        MAX ( b.IM_BATCH_NO ) AS QUERY02,
+        SUM ( b.STOCK_NUM ) AS QUERY03,
+        MAX ( b.STOR_TYPE_NAME ) AS QUERY04,
+        MAX ( b.im_date ) AS QUERY05,
+        MAX ( b.material_code ) AS query06,
+        MAX ( b.material_name ) AS query07,
+        MAX ( b.UNIT ) AS query08,
+        MAX ( b.warehouse_code ) AS query09,
+        MAX ( b.STACK_NO ) AS query10,
+        MAX ( b.USE_TYPE ) AS query11,
+        MAX ( b.STORAGE_CODE ) AS query12,
+        ( SELECT TOP 1 attr2 FROM v_busi_scan_log_stock WHERE LINK_NO = MAX ( b.STACK_NO ) ) AS query13
+        FROM
+        v_busi_Stock b
+        WHERE
+        b.STOCK_NUM > 0
+        GROUP BY
+        b.IM_BATCH_NO,
+        b.warehouse_code,
+        b.material_code,
+        b.STACK_NO
+        ) x
+        WHERE
+        x.QUERY12 = 'SXDaiShangJiaQu'
+        ) resultAll
+
+        WHERE 1=1
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and material_code like '%'+#{stock.materialCode}+'%'
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and material_name like concat('%',#{stock.materialName},'%')
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and supplier_code like concat('%',#{stock.supplierCode},'%')
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and supplier_name like concat('%',#{stock.supplierName},'%')
+        </if>
+        <if test="stock.storageCode != null and stock.storageCode != ''">
+            and storage_code like concat('%',#{stock.storageCode},'%')
+        </if>
+        <if test="stock.warehouseCode != null and stock.warehouseCode != ''">
+            and warehouse_code = #{stock.warehouseCode}
+        </if>
+        <if test="stock.storTypeNo != null and stock.storTypeNo != ''">
+            and STOR_TYPE_NO = #{stock.storTypeNo}
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and im_batch_no = #{stock.imBatchNo}
+        </if>
+        <if test="stock.attr1 != null and stock.attr1 != ''">
+            and (storage_code = #{stock.attr1} or stack_no = #{stock.attr1})
+        </if>
+    </select>
+
+    <!--Oracle：and gms.storage_code != ''-->
+    <select id="getStockKwkcOracle" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        SUM ( USEABLE_NUM ) USEABLE_NUM,
+        SUM ( STOCK_NUM ) STOCK_NUM,
+        STORAGE_CODE,
+        STOR_TYPE_NO,
+        STACK_NO,
+        gms.UNIT,
+        gms.PRODUCE_BATCH_NO,
+        <!--        gms.unique_no,-->
+        gms.im_batch_no,
+        gms.warehouse_code,
+        gms.use_type
+        FROM
+        getmergestock gms
+        WHERE
+        STOCK_NUM > 0
+        -- and gms.storage_code != ''
+        and gms.storage_code is not null
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and gms.material_code like '%'+#{stock.materialCode}+'%'
+        </if>
+        <if test="stock.materialName != null and stock.materialName != ''">
+            and gms.material_name like concat('%',#{stock.materialName},'%')
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and gms.supplier_code like concat('%',#{stock.supplierCode},'%')
+        </if>
+        <if test="stock.supplierName != null and stock.supplierName != ''">
+            and gms.supplier_name like concat('%',#{stock.supplierName},'%')
+        </if>
+        <if test="stock.storageCode != null and stock.storageCode != ''">
+            and gms.storage_code like concat('%',#{stock.storageCode},'%')
+        </if>
+        <if test="stock.warehouseCode != null and stock.warehouseCode != ''">
+            and gms.warehouse_code = #{stock.warehouseCode}
+        </if>
+        <if test="stock.storTypeNo != null and stock.storTypeNo != ''">
+            and gms.STOR_TYPE_NO = #{stock.storTypeNo}
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and gms.im_batch_no = #{stock.imBatchNo}
+        </if>
+        <if test="stock.attr1 != null and stock.attr1 != ''">
+            and (gms.storage_code = #{stock.attr1} or gms.stack_no = #{stock.attr1})
+        </if>
+        GROUP BY
+        gms.material_code,
+        gms.material_name,
+        gms.supplier_code,
+        gms.supplier_name,
+        gms.UNIT,
+        STORAGE_CODE,
+        STOR_TYPE_NO,
+        STACK_NO,
+        gms.PRODUCE_BATCH_NO,
+        <!--        gms.unique_no,-->
+        gms.im_batch_no,
+        gms.warehouse_code,
+        gms.use_type
+    </select>
+    <select id="getMergeStock1" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock
+        WHERE
+        USEABLE_NUM > 0
+        and STORAGE_TYPE = 'lp'
+        AND STOR_TYPE_NO IS NOT NULL
+        and EXISTS(select 1 from base_bin a where storage_code = a.bin_no)
+        <if test="warehouseCode != null and warehouseCode != ''">
+            and warehouse_code = #{warehouseCode}
+        </if>
+        <if test="materialCode != null and materialCode != ''">
+            and material_code = #{materialCode}
+        </if>
+        <if test="supplierCode != null and supplierCode != ''">
+            and supplier_code = #{supplierCode}
+        </if>
+        <if test="useType != null and useType != ''">
+            and use_type = #{useType}
+        </if>
+        <if test="storTypeNos != null and storTypeNos != ''">
+            and STOR_TYPE_NO in
+            <foreach collection="storTypeNos.split(',')" index="index" item="storTypeNo" open="(" separator=","
+                     close=")">
+                #{storTypeNo}
+            </foreach>
+        </if>
+        <if test="batchNo != null and batchNo != ''">
+            and IM_BATCH_NO in
+            <foreach collection="batchNo.split(',')" index="index" item="batch" open="(" separator="," close=")">
+                #{batch}
+            </foreach>
+        </if>
+        ORDER BY cast(STOR_TYPE_NO as DECIMAL (10, 0)) DESC
+    </select>
+
+    <select id="getMergeStock2" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock
+        WHERE
+        USEABLE_NUM > 0
+        <if test="storageType != null and storageType != ''">
+            and STORAGE_TYPE = #{storageType}
+        </if>
+        <if test="warehouseCode != null and warehouseCode != ''">
+            and warehouse_code = #{warehouseCode}
+        </if>
+        <if test="materialCode != null and materialCode != ''">
+            and material_code = #{materialCode}
+        </if>
+        <if test="useType != null and useType != ''">
+            and use_type = #{useType}
+        </if>
+        <if test="storTypeNos != null and storTypeNos != ''">
+            and STOR_TYPE_NO in
+            <foreach collection="storTypeNos.split(',')" index="index" item="storTypeNo" open="(" separator=","
+                     close=")">
+                #{storTypeNo}
+            </foreach>
+        </if>
+        <if test="batchNo != null and batchNo != ''">
+            and IM_BATCH_NO in
+            <foreach collection="batchNo.split(',')" index="index" item="batch" open="(" separator="," close=")">
+                #{batch}
+            </foreach>
+        </if>
+        ORDER BY cast(STOR_TYPE_NO as DECIMAL (10, 0)) DESC
+    </select>
+
+    <select id="getMergeStock3" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock
+        WHERE
+        USEABLE_NUM > 0
+        AND STOR_TYPE_NO IS NOT NULL
+        <if test="warehouseCode != null and warehouseCode != ''">
+            and warehouse_code = #{warehouseCode}
+        </if>
+        <if test="materialCode != null and materialCode != ''">
+            and material_code = #{materialCode}
+        </if>
+        <if test="useType != null and useType != ''">
+            and use_type = #{useType}
+        </if>
+        <if test="uniqueNo != null and uniqueNo != ''">
+            and unique_no = #{uniqueNo}
+        </if>
+        <if test="batchNo != null and batchNo != ''">
+            and IM_BATCH_NO in
+            <foreach collection="batchNo.split(',')" index="index" item="batch" open="(" separator="," close=")">
+                #{batch}
+            </foreach>
+        </if>
+        ORDER BY cast(STOR_TYPE_NO as DECIMAL (10, 0)) DESC
+    </select>
+
+    <select id="getListByStorTypeNo" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        gms.*
+        FROM
+        getmergestock gms
+        LEFT JOIN busi_task_im bti on bti.attr4 = gms.unique_no AND bti.tenant_id = 0
+        WHERE
+        gms.STOCK_NUM > 0
+        and gms.STORAGE_TYPE = 'zy'  <!-- 修复：加 gms. -->
+        <if test="storTypeNo != null and storTypeNo != ''">
+            AND gms.STOR_TYPE_NO in
+            <foreach collection="storTypeNo.split(',')" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        AND bti.ID is null
+        and gms.material_code = #{materialCode}
+        <if test="supplyNo != null and supplyNo != ''">
+            and gms.supplier_code = #{supplyNo}
+        </if>
+        ${orderBy}
+    </select>
+    <select id="getListByStorTypeNo1" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        gms.*
+        FROM
+        getmergestock gms
+        WHERE
+        gms.STOCK_NUM > 0
+        AND STORAGE_TYPE = 'zy'
+        AND gms.stack_no != 'FZ005'
+        AND NOT EXISTS ( SELECT 1 FROM BUSI_TASK_IM bti WHERE bti.STACK_NO = gms.STACK_NO and bti.TASK_STATUS != 'ywc'
+        and bti.task_type = 'shangxian')
+        <if test="storTypeNo != null and storTypeNo != ''">
+            AND gms.STOR_TYPE_NO in
+            <foreach collection="storTypeNo.split(',')" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="list != null">
+            AND gms.unique_no not in
+            <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        and gms.material_code = #{materialCode}
+        <if test="supplyNo != null and supplyNo != ''">
+            and gms.supplier_code = #{supplyNo}
+        </if>
+        ${orderBy}
+    </select>
+    <select id="getListByStorTypeNoStockNum" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT gms.*
+        FROM getmergestock gms
+                 LEFT JOIN busi_task_im bti on bti.attr4 = gms.unique_no
+        WHERE gms.STOCK_NUM = #{intValue}
+          and STORAGE_TYPE = 'zy'
+          AND gms.STOR_TYPE_NO = #{storTypeNo}
+          AND bti.ID is null
+          and gms.material_code = #{materialCode}
+          and gms.supplier_code = #{supplyNo}
+    </select>
+    <select id="getStockYj" resultType="java.util.Map">
+        SELECT Row_Number() OVER (partition by b.IS_DEL ORDER BY b.IS_DEL desc) as seq,
+            A.material_code                                                       as material_code,
+               B.material_name                                                     as material_name,
+               A.STOCK_NUM                                                      as current_stack
+        FROM (SELECT A.material_code,
+                     SUM(A.STOCK_NUM) AS STOCK_NUM
+              FROM getmergestock A
+              GROUP BY A.material_code) a,
+             base_goods B
+        WHERE A.material_code = B.material_code
+          and b.IS_DEL = 0
+          AND A.STOCK_NUM &lt; b.min_stock
+    </select>
+    <select id="getStockDzwl" resultType="java.util.Map">
+        SELECT a.supplier_code       as supplier_name,
+               a.material_code         as material_code,
+               b.material_name       as material_name,
+               a.PRODUCE_BATCH_NO as batch,
+               SUM(a.STOCK_NUM)   as num
+
+        FROM v_busi_stock a,
+             base_goods b
+        where a.material_code = b.material_code
+          and DATEDIFF(dd, a.im_date, GETDATE()) > ISNULL(b.reten_day, 0)
+        GROUP BY a.supplier_code, a.material_code, a.PRODUCE_BATCH_NO, b.material_name
+    </select>
+    <select id="getByXqsx" resultType="java.util.Map">
+        SELECT a.supplier_code       as supplier_name,
+               a.material_code         as material_code,
+               b.material_name       as material_name,
+               a.PRODUCE_BATCH_NO as batch,
+               SUM(a.STOCK_NUM)   as num
+
+        FROM v_busi_stock a,
+             base_goods b
+        where a.material_code = b.material_code
+          and DATEDIFF(dd, a.im_batch_no, GETDATE()) > ISNULL(b.ACT_DAY, 0)
+        GROUP BY a.supplier_code, a.material_code, a.PRODUCE_BATCH_NO, b.material_name
+    </select>
+    <select id="getStockLpByStorTypeNo" resultType="com.base.modules.wms.busi.webapi.entity.BusiStockWv">
+        SELECT
+        SUM(a.STOCK_NUM) STOCK_NUM,
+        a.material_code
+        FROM
+        getmergestock a
+        WHERE
+        a.STOCK_NUM > 0
+        and a.STORAGE_TYPE = 'lp'
+        <if test="list !=null  and list.size() > 0">
+            and a.STOR_TYPE_NO in
+            <foreach collection="list" index="index" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        GROUP BY a.material_code
+    </select>
+    <select id="getStockCountByBinNo" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT TOP 1
+        SUM( STOCK_NUM ) STOCK_NUM,
+        SUM( USEABLE_NUM ) USEABLE_NUM,
+        STACK_NO,
+        STORAGE_CODE,
+        material_code,
+        material_name,
+        supplier_code,
+        supplier_name
+        FROM
+        busi_stock A
+        WHERE
+        STORAGE_CODE = #{binNo}
+        <if test="warehouseCode != null and warehouseCode != ''">
+            and warehouse_code = #{warehouseCode}
+        </if>
+        <if test="stackNo != null and stackNo != ''">
+            and STACK_NO = #{stackNo}
+        </if>
+        GROUP BY
+        STACK_NO,
+        STORAGE_CODE,
+        material_code,
+        material_name,
+        supplier_code,
+        supplier_name
+    </select>
+
+    <select id="getStockSummary" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        a.material_code,
+        b.bar_code,
+        a.material_name,
+        a.suply_code,
+        a.suply_name,
+        SUM(a.stock_num) as stock_num,
+        SUM(if((a.STORAGE_TYPE != 'lp' and a.STORAGE_TYPE != 'blp' and a.STORAGE_TYPE != 'yb') or a.stor_type_no =
+        '200',a.stock_num,0)) as occupy_num,
+        SUM(if((a.STORAGE_TYPE = 'lp' or a.STORAGE_TYPE = 'blp' or a.STORAGE_TYPE = 'yb') and a.stor_type_no != '200'
+        ,a.stock_num,0)) as useable_num,
+        a.produce_batch_no,
+        a.im_batch_no,
+        a.warehouse_code
+        FROM
+        busi_stock a
+        LEFT JOIN base_goods b on b.material_code = a.material_code
+        WHERE
+        a.is_del = 0
+        AND a.tenant_id = 0
+        AND a.STORAGE_TYPE != 'zt'
+        <if test="map.materialName != null and map.materialName != ''">
+            AND a.material_name LIKE '${map.materialName}%'
+        </if>
+        <if test="map.supplierCode != null and map.supplierCode != ''">
+            AND a.suply_code LIKE '${map.supplierCode}%'
+        </if>
+        <if test="map.supplierName != null and map.supplierName != ''">
+            AND a.suply_name LIKE '${map.supplierName}%'
+        </if>
+        <if test="map.materialCode != null and map.materialCode != ''">
+            AND a.material_code LIKE '${map.materialCode}%'
+        </if>
+        <if test="map.barCode != null and map.barCode != ''">
+            AND b.bar_code LIKE '${map.barCode}%'
+        </if>
+        <if test="map.imBatchNo != null and map.imBatchNo != ''">
+            AND a.im_batch_no LIKE '${map.imBatchNo}%'
+        </if>
+        <if test="map.produceBatchNo != null and map.produceBatchNo != ''">
+            AND a.produce_batch_no LIKE '${map.produceBatchNo}%'
+        </if>
+        GROUP BY
+        a.material_code,
+        a.supplier_code,
+        a.im_batch_no,
+        a.PRODUCE_BATCH_NO,
+        a.warehouse_code
+    </select>
+    <select id="getBinIsFull1" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT storage_code) FROM getmergestock
+        WHERE
+        STOCK_NUM > 0
+        <if test="warehouseCode != null and warehouseCode != ''">
+            AND warehouse_code = #{ warehouseCode }
+        </if>
+        <if test="supplierCode != null and supplierCode != ''">
+            AND supplier_code = #{ supplierCode }
+        </if>
+    </select>
+
+    <select id="getMergeStockLw" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock A
+        WHERE
+        STOCK_NUM > 0
+        and STORAGE_TYPE = 'lp'
+        AND STOR_TYPE_NO IS NOT NULL
+        AND STOR_TYPE_NO != ''
+        AND STORAGE_CODE != ''
+        AND STORAGE_CODE IS NOT NULL
+        AND NOT EXISTS(SELECT * FROM BUSI_STOCK_FREEZE B WHERE A.STACK_NO = B.STACK_NO AND B.FREEZE_STATUS = '0' AND
+        B.ACT_STATUS = '审批通过')
+        AND EXISTS(SELECT * FROM BASE_BIN C WHERE A.STORAGE_CODE = C.BIN_NO AND C.STOP_USING = '0')
+        <if test="warehouseCode != null and warehouseCode != ''">
+            and warehouse_code = #{warehouseCode}
+        </if>
+        <if test="materialCode != null and materialCode != ''">
+            and material_code = #{materialCode}
+        </if>
+        <if test="supplierCode != null and supplierCode != ''">
+            and supplier_code = #{supplierCode}
+        </if>
+        <if test="useType != null and useType != ''">
+            and (use_type = #{useType} or use_type = '' or use_type is null)
+        </if>
+        <if test="storTypeNos != null and storTypeNos != ''">
+            and STOR_TYPE_NO in
+            <foreach collection="storTypeNos.split(',')" index="index" item="storTypeNo" open="(" separator=","
+                     close=")">
+                #{storTypeNo}
+            </foreach>
+        </if>
+        <if test="batchNo != null and batchNo != ''">
+            and im_batch_no in
+            <foreach collection="batchNo.split(',')" index="index" item="batch" open="(" separator="," close=")">
+                #{batch}
+            </foreach>
+        </if>
+        <if test="macBin != null and macBin != ''">
+            and STORAGE_CODE in
+            <foreach collection="macBin.split(',')" index="index" item="macBins" open="(" separator="," close=")">
+                #{macBins}
+            </foreach>
+        </if>
+        ORDER BY IM_BATCH_NO,STORAGE_CODE,STOCK_NUM ASC
+    </select>
+
+    <select id="getMergeStockSX" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock A
+        WHERE
+        STOCK_NUM > 0
+        and STORAGE_TYPE = 'lp'
+        AND STOR_TYPE_NO IS NOT NULL
+        AND STOR_TYPE_NO != ''
+        AND STORAGE_CODE != ''
+        AND STORAGE_CODE IS NOT NULL
+        AND EXISTS(SELECT * FROM BASE_BIN C WHERE A.STORAGE_CODE = C.BIN_NO AND C.STOP_USING = '0')
+        <if test="warehouseCode != null and warehouseCode != ''">
+            and warehouse_code = #{warehouseCode}
+        </if>
+        <if test="materialCode != null and materialCode != ''">
+            and material_code = #{materialCode}
+        </if>
+        <if test="supplierCode != null and supplierCode != ''">
+            and supplier_code = #{supplierCode}
+        </if>
+        <if test="useType != null and useType != ''">
+            and (use_type = #{useType} or use_type = '' or use_type is null)
+        </if>
+        <if test="storTypeNos != null and storTypeNos != ''">
+            and STOR_TYPE_NO in
+            <foreach collection="storTypeNos.split(',')" index="index" item="storTypeNo" open="(" separator=","
+                     close=")">
+                #{storTypeNo}
+            </foreach>
+        </if>
+        <if test="batchNo != null and batchNo != ''">
+            and im_batch_no in
+            <foreach collection="batchNo.split(',')" index="index" item="batch" open="(" separator="," close=")">
+                #{batch}
+            </foreach>
+        </if>
+        <if test="macBin != null and macBin != ''">
+            and STORAGE_CODE in
+            <foreach collection="macBin.split(',')" index="index" item="macBins" open="(" separator="," close=")">
+                #{macBins}
+            </foreach>
+        </if>
+        ORDER BY IM_BATCH_NO,STORAGE_CODE,STOCK_NUM ASC
+    </select>
+
+    <select id="getMergeStockLwOracle" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock
+        WHERE
+        STOCK_NUM > 0
+        and STORAGE_TYPE = 'lp'
+        AND STOR_TYPE_NO IS NOT NULL
+        AND STORAGE_CODE IS NOT NULL
+        <if test="warehouseCode != null and warehouseCode != ''">
+            and warehouse_code = #{warehouseCode}
+        </if>
+        <if test="materialCode != null and materialCode != ''">
+            and material_code = #{materialCode}
+        </if>
+        <if test="supplierCode != null and supplierCode != ''">
+            and supplier_code = #{supplierCode}
+        </if>
+        <if test="useType != null and useType != ''">
+            and (use_type = #{useType} or use_type = '' or use_type is null)
+        </if>
+        <if test="storTypeNos != null and storTypeNos != ''">
+            and STOR_TYPE_NO in
+            <foreach collection="storTypeNos.split(',')" index="index" item="storTypeNo" open="(" separator=","
+                     close=")">
+                #{storTypeNo}
+            </foreach>
+        </if>
+        <if test="batchNo != null and batchNo != ''">
+            and im_batch_no in
+            <foreach collection="batchNo.split(',')" index="index" item="batch" open="(" separator="," close=")">
+                #{batch}
+            </foreach>
+        </if>
+        <if test="macBin != null and macBin != ''">
+            and STORAGE_CODE in
+            <foreach collection="macBin.split(',')" index="index" item="macBins" open="(" separator="," close=")">
+                #{macBins}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="getMergeStockBinNo" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        *
+        FROM
+        getmergestock
+        WHERE
+        STOCK_NUM > 0
+        and STORAGE_TYPE = 'lp'
+        AND STOR_TYPE_NO IS NOT NULL
+        <if test="macBin != null and macBin != ''">
+            and STORAGE_CODE in
+            <foreach collection="macBin.split(',')" index="index" item="macBins" open="(" separator="," close=")">
+                #{macBins}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="getListkccx" resultType="com.base.modules.wms.busi.entity.BusiStock">
+        SELECT
+        a.id,
+        a.STACK_NO,
+        a.im_batch_no,
+        a.STORAGE_TYPE,
+        SUM ( a.USEABLE_NUM ) as USEABLE_NUM,
+        SUM ( a.STOCK_NUM ) as STOCK_NUM,
+        a.STORAGE_CODE,
+        a.material_name,
+        a.material_code,
+        a.PRODUCE_BATCH_NO,
+        a.TENANT_ID,
+        a.IS_XUNI,
+        a.FREEZE_STATUS,
+        (CASE WHEN a.USE_TYPE = '' THEN null ELSE a.USE_TYPE END) USE_TYPE,
+        a.UNIT,
+        (CASE WHEN a.supplier_name = '' THEN null ELSE a.supplier_name END) supplier_name,
+        (CASE WHEN a.supplier_code = '' THEN null ELSE a.supplier_code END) supplier_code,
+        a.STOR_TYPE_NO,
+        a.STOR_TYPE_NAME,
+        null as IM_NO,
+        a.unique_no,
+        a.warehouse_code,
+        null as fx_flag,
+        null as binv,
+        b.UPDATE_TIME as UPDATE_TIME,
+        a.im_date
+        FROM
+        busi_stock a LEFT JOIN BUSI_STOCK_SEQ b on a.STACK_NO = b.STACK_NO and a.STORAGE_CODE = b.BIN_NO
+        where 1=1
+        <if test="param.startTime != null and param.startTime != ''">
+            and a.CREATE_TIME &gt; #{param.startTime} and a.CREATE_TIME &lt; #{param.endTime}
+        </if>
+        <if test="param.warehouseCode != null and param.warehouseCode != ''">
+            and a.warehouse_code LIKE #{param.warehouseCode}
+        </if>
+        <if test="param.materialCode != null and param.materialCode != ''">
+            and a.material_code LIKE #{param.materialCode}
+        </if>
+        <if test="param.supplierCode != null and param.supplierCode != ''">
+            and a.supplier_code LIKE #{param.supplierCode}
+        </if>
+        <if test="param.id != null and param.id != ''">
+            and a.id in
+            <foreach collection="param.id.split(',')" index="index" item="batch" open="(" separator="," close=")">
+                #{batch}
+            </foreach>
+        </if>
+        GROUP BY
+        a.STACK_NO,
+        a.im_batch_no,
+        a.STORAGE_TYPE,
+        a.STORAGE_CODE,
+        a.material_name,
+        a.material_code,
+        a.TENANT_ID,
+        a.IS_XUNI,
+        a.FREEZE_STATUS,
+        a.PRODUCE_BATCH_NO,
+        (CASE WHEN a.USE_TYPE = '' THEN null ELSE a.USE_TYPE END),
+        a.UNIT,
+        (CASE WHEN a.supplier_name = '' THEN null ELSE a.supplier_name END),
+        (CASE WHEN a.supplier_code = '' THEN null ELSE a.supplier_code END),
+        a.STOR_TYPE_NO,
+        a.unique_no,
+        a.warehouse_code,
+        a.STOR_TYPE_NAME,
+        a.im_date,
+        b.UPDATE_TIME,
+        a.id
+        having sum(a.STOCK_NUM) > 0
+    </select>
+
+    <select id="getStockList" resultType="com.base.modules.wms.busi.webapi.entity.BusiStockWv">
+        SELECT * FROM (
+        SELECT
+        a.STACK_NO,
+        a.im_batch_no,
+        a.STORAGE_TYPE,
+        SUM ( USEABLE_NUM ) USEABLE_NUM,
+        SUM ( STOCK_NUM ) STOCK_NUM,
+        a.STORAGE_CODE,
+        c.material_name,
+        a.material_code,
+        a.PRODUCE_BATCH_NO,
+        a.TENANT_ID,
+        a.IS_XUNI,
+        a.FREEZE_STATUS,
+        ( CASE WHEN a.USE_TYPE = '' THEN NULL ELSE a.USE_TYPE END ) USE_TYPE,
+        a.UNIT,
+        ( CASE WHEN d.SUPPLY_ZH_NAME = '' THEN NULL ELSE d.SUPPLY_ZH_NAME END ) supplier_name,
+        ( CASE WHEN a.supplier_code = '' THEN NULL ELSE a.supplier_code END ) supplier_code,
+        a.STOR_TYPE_NO,
+        a.STOR_TYPE_NAME,
+        NULL AS IM_NO,
+        a.unique_no,
+        a.warehouse_code,
+        NULL AS fx_flag,
+        a.binv,
+        b.UPDATE_TIME AS UPDATE_TIME,
+        a.im_date,
+        bsb.BIN_GROUP
+        FROM
+        busi_stock a
+        LEFT JOIN BUSI_STOCK_SEQ b ON a.STACK_NO = b.STACK_NO AND a.STORAGE_CODE = b.BIN_NO
+        LEFT JOIN BASE_BIN bsb ON a.STORAGE_CODE = bsb.BIN_NO --where a.STORAGE_TYPE in ('lp','blp','zy')
+        LEFT JOIN BASE_GOODS c on a.material_code=c.material_code
+        LEFT JOIN BASE_SUPPLY d on d.SUPPLY_NO=a.suply_code
+
+        GROUP BY
+        a.STACK_NO,
+        a.im_batch_no,
+        a.STORAGE_TYPE,
+        a.STORAGE_CODE,
+        c.material_name,
+        a.material_code,
+        a.TENANT_ID,
+        a.IS_XUNI,
+        a.FREEZE_STATUS,
+        a.PRODUCE_BATCH_NO,
+        ( CASE WHEN a.USE_TYPE = '' THEN NULL ELSE a.USE_TYPE END ),
+        a.UNIT,
+        ( CASE WHEN d.SUPPLY_ZH_NAME = '' THEN NULL ELSE d.SUPPLY_ZH_NAME END ),
+        ( CASE WHEN a.supplier_code = '' THEN NULL ELSE a.supplier_code END ),
+        a.STOR_TYPE_NO,
+        --IM_NO,
+        a.unique_no,
+        a.warehouse_code,
+        -- fx_flag,
+        a.binv,
+        a.STOR_TYPE_NAME,
+        a.im_date,
+        b.UPDATE_TIME,
+        bsb.BIN_GROUP
+        HAVING SUM(STOCK_NUM) > 0
+        ) A
+        where 1=1
+        <if test="stock.storageType != null and stock.storageType != ''">
+            and a.STORAGE_TYPE = #{stock.storageType}
+        </if>
+        <if test="stock.storTypeNo != null and stock.storTypeNo != ''">
+            and a.STOR_TYPE_NO = #{stock.storTypeNo}
+        </if>
+        <if test="stock.materialCode != null and stock.materialCode != ''">
+            and a.material_code = #{stock.materialCode}
+        </if>
+        <if test="stock.stackNo != null and stock.stackNo != ''">
+            and a.STACK_NO = #{stock.stackNo}
+        </if>
+        <if test="stock.supplierCode != null and stock.supplierCode != ''">
+            and a.suply_code = #{stock.supplierCode}
+        </if>
+        <if test="stock.imBatchNo != null and stock.imBatchNo != ''">
+            and a.im_batch_no = #{stock.imBatchNo}
+        </if>
+        <if test="stock.produceBatchNo != null and stock.produceBatchNo != ''">
+            and a.produce_batch_no = #{stock.produceBatchNo}
+        </if>
+        <if test="stock.uniqueNo != null and stock.uniqueNo != ''">
+            and a.unique_no = #{stock.uniqueNo}
+        </if>
+        <if test="stock.warehouseCode != null and stock.warehouseCode != ''">
+            and a.warehouse_code = #{stock.warehouseCode}
+        </if>
+    </select>
+
+</mapper>

@@ -1,0 +1,69 @@
+================================================================================
+LWWmsCheckUtil.java 重构分析报告
+================================================================================
+
+总方法数：73
+超过 100 行的方法：22
+超过 50 行的方法：33
+
+TOP 20 大方法:
+--------------------------------------------------------------------------------
+ 1. beforeSavecheck                          ( 850行) - public void
+ 2. SXxiajiabaocun                           ( 409行) - private String
+ 3. SXkunbaobaocun                           ( 396行) - private String
+ 4. SXkucunzhuanyi                           ( 354行) - private String
+ 5. SXPBDYmaitou                             ( 294行) - private String
+ 6. om                                       ( 216行) - public String
+ 7. SXliHuoBaoCun                            ( 216行) - private String
+ 8. SXchongxinshangjia                       ( 198行) - private String
+ 9. updateStockSx                            ( 179行) - public void
+10. updateStock                              ( 167行) - public void
+11. SXzhuangchebaocun                        ( 165行) - private String
+12. afterSave                                ( 156行) - public String
+13. snfasaomiaobaocun                        ( 156行) - private String
+14. sxshangjia                               ( 155行) - private String
+15. saomiaobaocun                            ( 142行) - private String
+16. SXkunbaojiekun                           ( 139行) - private String
+17. SXxiajiatuihui                           ( 139行) - private String
+18. SXPBDYchabanbiaoq                        ( 132行) - private String
+19. SXRKjiekun                               ( 122行) - private String
+20. qmsave                                   ( 118行) - public void
+
+
+方法分类统计:
+--------------------------------------------------------------------------------
+
+CHECK 类方法 (3个):
+  - beforeSavecheck (850行)
+  - checkworkno (31行)
+  - checkwhNoauth (45行)
+
+VALIDATE 类方法 (0个):
+
+SAVE 类方法 (2个):
+  - afterSave (156行)
+  - qmsave (118行)
+
+UPDATE 类方法 (2个):
+  - updateStock (167行)
+  - updateStockSx (179行)
+
+QUERY 类方法 (3个):
+  - getBusiScanLogWv (12行)
+  - getBusiScanLogWvs (15行)
+  - getBusiImBox (11行)
+
+UTIL 类方法 (0个):
+
+OTHER 类方法 (63个):
+  - apply (4行)
+  - run (17行)
+  - run (7行)
+  - zonghegongneng1 (83行)
+  - zonghegongneng (76行)
+  - run (40行)
+  - imAct (32行)
+  - run (7行)
+  - im (38行)
+  - om (216行)
+  ... 还有 53 个方法

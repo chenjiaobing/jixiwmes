@@ -49,25 +49,25 @@ public class TaskShangxianManageJob implements Job {
         List<BusiTaskIm> taskIms = taskImService.list(qwTask);
 
         if (taskIms != null && taskIms.size() > 0) {
-            String whNo = taskIms.get(0).getWhNo();
-            ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(BASE_STORETYPE_JIPEI, whNo);
+            String warehouseCode = taskIms.get(0).getWarehouseCode();
+            ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(BASE_STORETYPE_JIPEI, warehouseCode);
             ListUtils.movingType(taskIms,confStockTye1,sortNameArr,isAscArr);
 
             for (BusiTaskIm task : taskIms) {
                 // 查询当前物料最大存储类型的仓位上限
-                BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(task.getWhNo(),
-                        task.getGoodsNo(),task.getSuplyCode(),BASE_STORETYPE_XIANBIAN);
+                BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(task.getWarehouseCode(),
+                        task.getMaterialCode(),task.getSupplierCode(),BASE_STORETYPE_XIANBIAN);
                 if (transportStor == null) {
-                    log.info("上线排序计划定时器==》》vsn 未找到线边运输类型信息， 物料件号：{}",task.getGoodsNo());
+                    log.info("上线排序计划定时器==》》vsn 未找到线边运输类型信息， 物料件号：{}",task.getMaterialCode());
                     continue;
                 }
                 // 当前盛具在固定仓位上可以存放的数量
                 int max = transportStor.getMaxStackNum() != null ? transportStor.getMaxStackNum() : 1; // 仓位上限
-                int count = wmsContainerUtil.getCountUse(task.getTarStorage(),task.getGoodsNo(),task.getWhNo());
+                int count = wmsContainerUtil.getCountUse(task.getTarStorage(),task.getMaterialCode(),task.getWarehouseCode());
                 LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
                 qwTaskIm.eq(BusiTaskIm::getTaskType,TASK_TYPE_SHANGXIAN);
                 qwTaskIm.eq(BusiTaskIm::getTaskStatus,TASK_STATUS_DSX);
-                qwTaskIm.eq(BusiTaskIm::getGoodsNo,task.getGoodsNo());
+                qwTaskIm.eq(BusiTaskIm::getMaterialCode,task.getMaterialCode());
                 qwTaskIm.eq(BusiTaskIm::getTarStorage,task.getTarStorage());
                 int count1 = taskImService.count(qwTaskIm);
                 int maxBin = max - count - count1;

@@ -13,6 +13,6 @@ import com.base.modules.wms.busi.entity.BusiTaskImHis;
  * @Version: V1.0
  */
 public interface IBusiStockHisService extends IService<BusiStockHis> {
-    IPage<BusiTaskImHis> getStockHisNum(Page<BusiTaskImHis> page, String goodsNo);
+    IPage<BusiTaskImHis> getStockHisNum(Page<BusiTaskImHis> page, String materialCode);
 
 }

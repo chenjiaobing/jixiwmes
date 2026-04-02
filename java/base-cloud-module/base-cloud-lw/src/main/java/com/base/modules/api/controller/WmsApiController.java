@@ -82,8 +82,8 @@ public class WmsApiController {
             return Result.error("C208(01):[type]类型不能为空");
         }
         if (type.contains(ReqTypeConstant.REQ_TYPE_FHD)) {
-            if (StringUtil.isEmpty(dou.getWerks())) {
-                return Result.error("C208(02):[werks]工厂不能为空");
+            if (StringUtil.isEmpty(dou.getFactory())) {
+                return Result.error("C208(02):[factory]工厂不能为空");
             }
             if (StringUtil.isEmpty(dou.getLgort())) {
                 return Result.error("C208(03):[lgort]库存地点不能为空");
@@ -105,7 +105,7 @@ public class WmsApiController {
                 && CollectionUtils.isEmpty(list)) {
             return Result.error("C208(05):列表不能为空");
         }
-        HashMap<String, String> werksmap = new HashMap<>();
+        HashMap<String, String> factorymap = new HashMap<>();
         HashMap<String, String> lgortmap = new HashMap<>();
         for (LwDocumentItem info : list) {
             if (StringUtil.isEmpty(info.getLmein())) {
@@ -127,8 +127,8 @@ public class WmsApiController {
                     type.contains(ReqTypeConstant.REQ_TYPE_JHWPLD) ||
                     type.contains(ReqTypeConstant.REQ_TYPE_XSFH) ||
                     type.contains(ReqTypeConstant.REQ_TYPE_XSTH)) {
-                if (StringUtil.isEmpty(info.getWerks())) {
-                    return Result.error("C208(09):[werks]工厂不能为空");
+                if (StringUtil.isEmpty(info.getFactory())) {
+                    return Result.error("C208(09):[factory]工厂不能为空");
                 }
                 if (StringUtil.isEmpty(info.getLgort())) {
                     return Result.error("C208(10):[lgort]库存地点不能为空");
@@ -170,7 +170,7 @@ public class WmsApiController {
                     }
                 }
             }
-            werksmap.put(info.getWerks(), info.getWerks());
+            factorymap.put(info.getFactory(), info.getFactory());
             lgortmap.put(info.getLgort(), info.getLgort());
         }
         if (type.contains(ReqTypeConstant.REQ_TYPE_SGTLD)
@@ -182,7 +182,7 @@ public class WmsApiController {
                 || type.contains(ReqTypeConstant.REQ_TYPE_CGTH)
 
                 || type.contains(ReqTypeConstant.REQ_TYPE_CGFH)) {
-            if (werksmap.size() > 1) {
+            if (factorymap.size() > 1) {
                 return Result.error("C208(15):不允许多工厂在同一单");
             }
             if (lgortmap.size() > 1) {
@@ -229,25 +229,25 @@ public class WmsApiController {
         }
         for (LwDocumentItem info : list) {
             if (type.equals(ReqTypeConstant.REQ_TYPE_XSTH_STO)){
-                String werkstemp = info.getWerks();
+                String factorytemp = info.getFactory();
                 String lgorttemp = info.getLgort();
-                String werkstemp2 = info.getWerks2();
+                String factorytemp2 = info.getFactory2();
                 String lgorttemp2 = info.getLgort2();
-                info.setWerks(werkstemp2);
+                info.setFactory(factorytemp2);
                 info.setLgort(lgorttemp2);
 
-                info.setQuery06(werkstemp);
+                info.setQuery06(factorytemp);
                 info.setQuery07(lgorttemp);
             }
             if (type.equals(ReqTypeConstant.REQ_TYPE_XSFH_STO)){
-                String werkstemp = info.getWerks();
+                String factorytemp = info.getFactory();
                 String lgorttemp = info.getLgort();
-                String werkstemp2 = info.getWerks2();
+                String factorytemp2 = info.getFactory2();
                 String lgorttemp2 = info.getLgort2();
-                info.setWerks(werkstemp);
+                info.setFactory(factorytemp);
                 info.setLgort(lgorttemp);
 
-                info.setQuery06(werkstemp2);
+                info.setQuery06(factorytemp2);
                 info.setQuery07(lgorttemp2);
             }
         }
@@ -259,7 +259,7 @@ public class WmsApiController {
                 || type.contains(ReqTypeConstant.REQ_TYPE_XSTH)
                 || type.contains(ReqTypeConstant.REQ_TYPE_CGTH)
                 || type.contains(ReqTypeConstant.REQ_TYPE_CGFH)) {
-            save.setWerks(list.get(0).getWerks());
+            save.setFactory(list.get(0).getFactory());
             save.setLgort(list.get(0).getLgort());
             save.setEkorg(list.get(0).getEkorg());
         }
@@ -367,7 +367,7 @@ public class WmsApiController {
     @PostMapping(value = "/stockCheck")
     public Result<?> stockCheck(@RequestBody LwDocumentExt dou) {
         List<LwDocumentItem> list = dou.getList();
-        String werks = dou.getWerks();
+        String factory = dou.getFactory();
         String lgort1 = dou.getLgort();
         for (LwDocumentItem ext : list) {
             String matnr = ext.getMatnr();
@@ -378,7 +378,7 @@ public class WmsApiController {
             String whltn = ext.getWhltn();
             String whltn2=null;
             String whltn3=null;
-            Result<?> result = sysRemoteApi.getStockWvListPage(matnr, charg, lifnr, lgort, werks, lgort1, whltn,whltn2,whltn3);
+            Result<?> result = sysRemoteApi.getStockWvListPage(matnr, charg, lifnr, lgort, factory, lgort1, whltn,whltn2,whltn3);
             Result ret = JSONObject.parseObject(JSON.toJSONString(result)).toJavaObject(Result.class);
             Integer code = ret.getCode();
             if (200 == code) {
@@ -419,8 +419,8 @@ public class WmsApiController {
             if (StringUtil.isEmpty(itemExt.getType())) {
                 return Result.error("C208(19):[type]类型不能为空");
             }
-            if (StringUtil.isEmpty(itemExt.getWerks())) {
-                return Result.error("C208(20):[werks]工厂不能为空");
+            if (StringUtil.isEmpty(itemExt.getFactory())) {
+                return Result.error("C208(20):[factory]工厂不能为空");
             }
             if (StringUtil.isEmpty(itemExt.getLgort())) {
                 return Result.error("C208(21):[lgort]库存地点不能为空");
@@ -457,7 +457,7 @@ public class WmsApiController {
             String maktx = itemExt.getMaktx();
             String menge = itemExt.getMenge();
             String lmein = itemExt.getLmein();
-            String werks = itemExt.getWerks();
+            String factory = itemExt.getFactory();
             String lgort = itemExt.getLgort();
             String statusitem = itemExt.getStatusitem();
             String procharg = itemExt.getProcharg();
@@ -467,7 +467,7 @@ public class WmsApiController {
             String binv = itemExt.getBinv();
             String supplierMaterialNumber = itemExt.getSupplierMaterialNumber();
             String knttp = itemExt.getKnttp();
-            String suplyCode = itemExt.getLifnr();
+            String supplierCode = itemExt.getLifnr();
             String asscode = itemExt.getAsscode();
 //            预留
             String query01 = itemExt.getQuery01();
@@ -485,10 +485,10 @@ public class WmsApiController {
             }
             JSONObject jsonObject = new JSONObject();
             jsonObject.put("procode", procode);//生产订单号
-            jsonObject.put("werks", werks);//工厂
+            jsonObject.put("factory", factory);//工厂
             jsonObject.put("lgort", lgort);//库存地点
-            jsonObject.put("goodsNo", matnr);//物料编码
-            jsonObject.put("goodsName", maktx);//物料名称
+            jsonObject.put("materialCode", matnr);//物料编码
+            jsonObject.put("materialName", maktx);//物料名称
             jsonObject.put("boxNum", menge);//数量
             jsonObject.put("unit", lmein);//单位
             jsonObject.put("statusitem", statusitem);//状态
@@ -505,7 +505,7 @@ public class WmsApiController {
             jsonObject.put("attr4", supplierMaterialNumber);//客户编码/供应商编码
             jsonObject.put("rsnum", query01);// 预留
             jsonObject.put("rspos", query02);// 预留行项目
-            jsonObject.put("suplyCode", suplyCode);// 供应商编码
+            jsonObject.put("supplierCode", supplierCode);// 供应商编码
             jsonObject.put("loekz", loekz);// 删除标识
             jsonObject.put("binNo", binNo);// 储位
             jsonObject.put("drbs", drbs);// 导入标识

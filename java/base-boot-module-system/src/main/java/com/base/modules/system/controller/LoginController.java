@@ -573,8 +573,8 @@ public class LoginController {
         List<String> stringListUnnormal = new ArrayList<>();
         if (com.baomidou.mybatisplus.core.toolkit.CollectionUtils.isNotEmpty(baseUserConfList)) {
             baseUserConfList.stream().forEach(item -> {
-                if (StringUtils.isNotEmpty(item.getWhNo())) {
-                    String[] split = item.getWhNo().split(",");
+                if (StringUtils.isNotEmpty(item.getWarehouseCode())) {
+                    String[] split = item.getWarehouseCode().split(",");
                     Collections.addAll(stringListWhNo, split);
                 }
                 if (StringUtils.isNotEmpty(item.getSupplyNo())) {
@@ -589,19 +589,19 @@ public class LoginController {
         }
 
         String s = "";
-        String whNos = "";
+        String warehouseCodes = "";
         String unnormals = "";
         if (CollectionUtil.isNotEmpty(stringListSupplyNo)) {
             s = Joiner.on(",").join(stringListSupplyNo);
         }
         if (CollectionUtil.isNotEmpty(stringListWhNo)) {
-            whNos = Joiner.on(",").join(stringListWhNo);
+            warehouseCodes = Joiner.on(",").join(stringListWhNo);
         }
         if (CollectionUtil.isNotEmpty(stringListUnnormal)) {
             unnormals = Joiner.on(",").join(stringListUnnormal);
         }
-        loginUser.setSuplyCodes(s);
-        loginUser.setWhNos(whNos);
+        loginUser.setSupplierCodes(s);
+        loginUser.setWarehouseCodes(warehouseCodes);
         loginUser.setUnnormals(unnormals);
         Map<String, String> authSql = new HashMap<>();
         if (StringUtil.isNotEmpty(s)) {
@@ -806,8 +806,8 @@ public class LoginController {
         List<String> stringListSupplyNo = new ArrayList<>();
         if (com.baomidou.mybatisplus.core.toolkit.CollectionUtils.isNotEmpty(baseUserConfList)) {
             baseUserConfList.stream().forEach(item -> {
-                if (StringUtils.isNotEmpty(item.getWhNo())) {
-                    String[] split = item.getWhNo().split(",");
+                if (StringUtils.isNotEmpty(item.getWarehouseCode())) {
+                    String[] split = item.getWarehouseCode().split(",");
                     Collections.addAll(stringListWhNo, split);
                 }
                 if (StringUtils.isNotEmpty(item.getSupplyNo())) {
@@ -818,15 +818,15 @@ public class LoginController {
         }
 
         String s = "";
-        String whNos = "";
+        String warehouseCodes = "";
         if (CollectionUtil.isNotEmpty(stringListSupplyNo)) {
             s = Joiner.on(",").join(stringListSupplyNo);
         }
         if (CollectionUtil.isNotEmpty(stringListWhNo)) {
-            whNos = Joiner.on(",").join(stringListWhNo);
+            warehouseCodes = Joiner.on(",").join(stringListWhNo);
         }
-        loginUser.setSuplyCodes(s);
-        loginUser.setWhNos(whNos);
+        loginUser.setSupplierCodes(s);
+        loginUser.setWarehouseCodes(warehouseCodes);
         Map<String, String> authSql = new HashMap<>();
         if (StringUtil.isNotEmpty(s)) {
             String sql = "and supply_no in (";

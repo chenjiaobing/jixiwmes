@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.base.mapper.BaseGoodsMapper">
+    <update id="updateGoodsDel">
+        UPDATE base_goods
+        SET is_del=#{stat}
+        WHERE material_code = #{materialCode}
+    </update>
+
+    <select id="queryOnlineFiveList2" resultType="com.base.modules.wms.busi.entity.SXOnlineFive">
+        SELECT
+        a.material_code query01,
+        a.goods_property query02,
+        (SELECT SUM(BOX_NUM) FROM BUSI_IM_BOX WHERE material_code = a.material_code and ATTR1 = 'SNSaoMiaoBaoCun' and attr2 =
+        'ywc'
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ >= ]]> #{beginTime}
+        </if>
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}) query03,
+        </if>
+        (SELECT SUM(task_num) FROM BUSI_TASK_IM WHERE material_code = a.material_code and ATTR2 = 'SXYiZhuangCheQu' and
+        TASK_STATUS = 'wwc'
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ >= ]]> #{beginTime}
+        </if>
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}) query04,
+        </if>
+        (SELECT SUM(task_num)
+        FROM BUSI_TASK_IM
+        WHERE material_code = a.material_code
+        and ATTR2 = 'SXxiajiatuihui'
+        and TASK_STATUS = 'ywc'
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ >= ]]> #{beginTime}
+        </if>
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}) query05,
+        </if>
+        (SELECT SUM(STOCK_NUM)
+        FROM BUSI_STOCK
+        WHERE material_code = a.material_code
+        and STORAGE_TYPE in ('lp', 'zy')
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}) query06
+        </if>
+        FROM BASE_GOODS a
+        <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
+            <where>
+                a.goods_property in
+                <foreach collection="busiStock.idsStr.split(',')" index="index" item="goodsProperty" open="("
+                         separator="," close=")">
+                    #{goodsProperty}
+                </foreach>
+            </where>
+        </if>
+        GROUP BY a.material_code, a.goods_property
+
+    </select>
+
+
+    <select id="queryOnlineFiveList" resultType="com.base.modules.wms.busi.entity.SXOnlineFive">
+        SELECT ISNULL(SUM
+        ( BOX_NUM ),0) query01
+        FROM
+        BUSI_IM_BOX
+        WHERE
+        material_code IN ( SELECT material_code FROM BASE_GOODS a
+        <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
+            <where>
+                a.goods_property in
+                <foreach collection="busiStock.idsStr.split(',')" index="index" item="goodsProperty" open="("
+                         separator="," close=")">
+                    #{goodsProperty}
+                </foreach>
+            </where>
+        </if>
+        )
+        AND ATTR1 = 'SNSaoMiaoBaoCun'
+        AND attr2 = 'ywc'
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ >= ]]> #{busiStock.beginTime}
+        </if>
+        <if test="busiStock.endTime!=null and busiStock.endTime != ''">
+            and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}
+        </if>
+        UNION ALL
+        SELECT ISNULL(SUM
+        ( task_num ),0) query01
+        FROM
+        BUSI_TASK_IM
+        WHERE
+        material_code IN ( SELECT material_code FROM BASE_GOODS a
+        <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
+            <where>
+                a.goods_property in
+                <foreach collection="busiStock.idsStr.split(',')" index="index" item="goodsProperty" open="("
+                         separator="," close=")">
+                    #{goodsProperty}
+                </foreach>
+            </where>
+        </if>
+        )
+        AND ATTR2 = 'SXYiZhuangCheQu'
+        AND TASK_STATUS = 'wwc'
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ >= ]]> #{busiStock.beginTime}
+        </if>
+        <if test="busiStock.endTime!=null and busiStock.endTime != ''">
+            and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}
+        </if>
+        UNION ALL
+        SELECT ISNULL(SUM
+        ( task_num ),0) query01
+        FROM
+        BUSI_TASK_IM
+        WHERE
+        material_code IN ( SELECT material_code FROM BASE_GOODS a
+        <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
+            <where>
+                a.goods_property in
+                <foreach collection="busiStock.idsStr.split(',')" index="index" item="goodsProperty" open="("
+                         separator="," close=")">
+                    #{goodsProperty}
+                </foreach>
+            </where>
+        </if>
+        )
+        AND ATTR2 = 'SXxiajiatuihui'
+        AND TASK_STATUS = 'ywc'
+        <if test="busiStock.beginTime!=null and busiStock.beginTime != ''">
+            and CREATE_TIME <![CDATA[ >= ]]> #{busiStock.beginTime}
+        </if>
+        <if test="busiStock.endTime!=null and busiStock.endTime != ''">
+            and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}
+        </if>
+        UNION ALL
+        SELECT ISNULL(SUM
+        ( STOCK_NUM ),0) query01
+        FROM
+        BUSI_STOCK
+        WHERE
+        material_code IN ( SELECT material_code FROM BASE_GOODS a
+        <if test="busiStock.idsStr !=null and busiStock.idsStr!=''">
+            <where>
+                a.goods_property in
+                <foreach collection="busiStock.idsStr.split(',')" index="index" item="goodsProperty" open="("
+                         separator="," close=")">
+                    #{goodsProperty}
+                </foreach>
+            </where>
+        </if>
+        )
+        AND STORAGE_TYPE IN ( 'lp', 'zy' )
+        and stor_type_no != '900'
+        <if test="busiStock.endTime!=null and busiStock.endTime != ''">
+            and CREATE_TIME <![CDATA[ < ]]> #{busiStock.endTime}
+        </if>
+    </select>
+
+</mapper>
+        <!--
+        <if test="busiStock.ids !=null and busiStock.ids.size() > 0">
+                    <where>
+                        a.goods_property in
+                        <foreach collection="busiStock.ids" index="index" item="goodsProperty" open="(" separator="," close=")">
+                            #{goodsProperty}
+                        </foreach>
+                    </where>
+                    </if>
+        -->

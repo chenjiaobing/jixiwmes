@@ -27,9 +27,9 @@ public interface IBusiStockWvService extends IService<BusiStockWv> {
     List<BusiStockWv> getListByStackNo(String stackNo);
 
     List<BusiStockWv> getByStackNo(String stackNo, String storageType);
-    List<BusiStockWv> getByStackNo(String whNo,String stackNo, String storageType);
-    List<BusiStockWv> getByStackNo(String whNo,String stackNo, String storageType, String userType);
-    List<BusiStockWv> getByStackNo(String whNo,String stackNo, String storageType, String userType,String goodsNo);
+    List<BusiStockWv> getByStackNo(String warehouseCode,String stackNo, String storageType);
+    List<BusiStockWv> getByStackNo(String warehouseCode,String stackNo, String storageType, String userType);
+    List<BusiStockWv> getByStackNo(String warehouseCode,String stackNo, String storageType, String userType,String materialCode);
     List<BusiStockWv> getByStackNoNotBlank(String stackNo, String storageType);
 
     List<BusiStockWv> getByBinNo(String sourceStorage, String stockStatusLp);

@@ -275,7 +275,7 @@ public class CommonController {
                         }
 
                         System.out.println("件号" + partNumberCount1 + ": " + partNumber);
-                        busiImInfo.setGoodsNo(partNumber);
+                        busiImInfo.setMaterialCode(partNumber);
                         try{
                             System.out.println("件号" + partNumberCount1 + "总数: " + total);
                             busiImInfo.setPlanNum(new BigDecimal(total));
@@ -297,25 +297,25 @@ public class CommonController {
                 }
 
 
-                busiImPage.setSuplyCode(supCode);
+                busiImPage.setSupplierCode(supCode);
                 if(StringUtil.isNotEmpty(supCode)){
                     LambdaQueryWrapper<BaseSupply> qwSup = new LambdaQueryWrapper<>();
                     qwSup.eq(BaseSupply::getSupplyNo, supCode);
                     BaseSupply supply = baseSupplyService.getOne(qwSup, false);
                     if(supply!=null){
-                        busiImPage.setSuplyName(supply.getSupplyZhName());
+                        busiImPage.setSupplierName(supply.getSupplyZhName());
                     }
                 }
 
                 for (BusiImInfo busiImInfo : list) {
-                    if(StringUtil.isNotEmpty(busiImInfo.getGoodsNo())){
-                        BaseGoods goods = wmsGoodsUtil.getGoods(busiImInfo.getGoodsNo());
+                    if(StringUtil.isNotEmpty(busiImInfo.getMaterialCode())){
+                        BaseGoods goods = wmsGoodsUtil.getGoods(busiImInfo.getMaterialCode());
                         if(goods!=null){
-                            busiImInfo.setGoodsName(goods.getGoodsName());
+                            busiImInfo.setMaterialName(goods.getMaterialName());
                             busiImInfo.setUnit(goods.getBasicUnit());
 
                             QueryWrapper<BaseGoodsSupply> qw = new QueryWrapper<BaseGoodsSupply>();
-                            qw.eq("goods_no", busiImInfo.getGoodsNo());
+                            qw.eq("material_code", busiImInfo.getMaterialCode());
                             if(StringUtil.isNotEmpty(supCode)){
                                 qw.eq("supply_no", supCode);
                             }

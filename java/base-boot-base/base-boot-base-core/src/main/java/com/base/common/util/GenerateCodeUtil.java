@@ -24,7 +24,7 @@ import java.util.Map;
  * @author base-boot
  * @date 2021/11/10 5:45 下午
  */
-@Component
+@Component("baseCoreGenerateCodeUtil")
 public class GenerateCodeUtil {
 
     private final JdbcTemplate jdbcTemplate;

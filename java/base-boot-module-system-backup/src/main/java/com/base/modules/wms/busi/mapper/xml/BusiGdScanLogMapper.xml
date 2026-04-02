@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiGdScanLogMapper">
+
+    <select id="getSxcl" resultType="java.util.Map">
+        SELECT
+        COUNT(*) as value
+        FROM
+        busi_gd_scan_log a,busi_plan b
+        where a.AUFNR = b.MES_NO and a.MATNR = b.VSN_CODE
+        and a.DTYPE = #{dtype}
+        and DATEDIFF(${type}, b.PLAN_TIME, GETDATE()) = 0
+    </select>
+    <select id="getWxxcl" resultType="java.util.Map">
+        SELECT
+        SUM(CASE WHEN A.DTYPE = 'D01' THEN 1 ELSE 0 END ) - SUM(CASE WHEN A.DTYPE = 'D02' THEN 1 ELSE 0 END ) as value
+        FROM
+        busi_gd_scan_log a,busi_plan b
+        where a.AUFNR = b.MES_NO and a.MATNR = b.VSN_CODE
+        and DATEDIFF(${type}, b.PLAN_TIME, GETDATE()) = 0
+    </select>
+</mapper>

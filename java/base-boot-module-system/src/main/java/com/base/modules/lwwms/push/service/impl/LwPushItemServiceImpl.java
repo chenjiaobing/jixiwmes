@@ -248,7 +248,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         }
         for (BusiTaskYikuHis his : hisList) {
             try {
-                if (gongdancangku.contains(his.getWhNo()) ||
+                if (gongdancangku.contains(his.getWarehouseCode()) ||
                         (StringUtil.isNotEmpty(his.getAttr1()) && gongdancangku.contains(his.getAttr1()))) {
                     lwPushItemService.postData261or262ByOne(his, "admin");
                 } else {
@@ -281,7 +281,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         }
         redisUtil.set(redisKey, redisKey, 3);
         String listType = his.getLinkType();
-        String werks = "";
+        String factory = "";
         String lgort = "";
         BusiTaskYiku taskYiku = null;
         List<BusiTaskYiku> taskIms = busiTaskYikuService.lambdaQuery().eq(BusiTaskYiku::getTaskNo, his.getTaskNo()).list();
@@ -293,23 +293,23 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
 
         }
         if (taskYiku != null) {
-            ConfWhPick onefrom = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, taskYiku.getWhNo()).one();
+            ConfWhPick onefrom = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, taskYiku.getWarehouseCode()).one();
             if (onefrom != null) {
-                werks = onefrom.getFactoryNo();
+                factory = onefrom.getFactory();
                 lgort = onefrom.getAddrNo();
             }
         }
-        String umwerks = "";
+        String umfactory = "";
         String umlgort = "";
         String bldat = DateUtils.getDate("yyyyMMdd");
-        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, his.getWhNo()).one();
+        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, his.getWarehouseCode()).one();
         if (one != null) {
-            umwerks = one.getFactoryNo();
+            umfactory = one.getFactory();
             umlgort = one.getAddrNo();
         }
         if (CommonConstantLW.TASK_TYPE_YIKU.equals(listType)) {
             // 整托移库
-            if (werks.equals(umwerks) && umlgort.equals(lgort)) {
+            if (factory.equals(umfactory) && umlgort.equals(lgort)) {
                 his.setServiceCode("相同工厂相同地址无需推送");
                 busiTaskYikuHisService.updateById(his);
                 return;
@@ -323,13 +323,13 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         String aufnr = "";
         String rsnum = "";
         String rspos = "";
-        if (gongdancangku.contains(his.getWhNo())) {
+        if (gongdancangku.contains(his.getWarehouseCode())) {
             bwart = "261";
             aufnr = his.getTarStorage();
             if (StringUtil.isNotEmpty(aufnr)) {
                 List<BusiWork> works = busiWorkService.lambdaQuery().eq(BusiWork::getWorkNo, aufnr).list();
                 if (!CollectionUtils.isEmpty(works)) {
-                    List<BusiWorkInfo> list1 = busiWorkInfoService.lambdaQuery().eq(BusiWorkInfo::getWorkNo, aufnr).eq(BusiWorkInfo::getGoodsNo, his.getGoodsNo()).list();
+                    List<BusiWorkInfo> list1 = busiWorkInfoService.lambdaQuery().eq(BusiWorkInfo::getWorkNo, aufnr).eq(BusiWorkInfo::getMaterialCode, his.getMaterialCode()).list();
                     if (!CollectionUtils.isEmpty(list1)) {
                         rsnum = works.get(0).getAttr4();
                         rspos = list1.get(0).getAttr2();
@@ -339,12 +339,12 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         } else {
             bwart = "262";
             aufnr = taskYiku.getSourceStorage();
-            werks = umwerks;
+            factory = umfactory;
             lgort = umlgort;
             {
                 List<BusiWork> works = busiWorkService.lambdaQuery().eq(BusiWork::getWorkNo, aufnr).list();
                 if (!CollectionUtils.isEmpty(works)) {
-                    List<BusiWorkInfo> list1 = busiWorkInfoService.lambdaQuery().eq(BusiWorkInfo::getWorkNo, aufnr).eq(BusiWorkInfo::getGoodsNo, his.getGoodsNo()).list();
+                    List<BusiWorkInfo> list1 = busiWorkInfoService.lambdaQuery().eq(BusiWorkInfo::getWorkNo, aufnr).eq(BusiWorkInfo::getMaterialCode, his.getMaterialCode()).list();
                     if (!CollectionUtils.isEmpty(list1)) {
                         rsnum = works.get(0).getAttr4();
                         rspos = list1.get(0).getAttr2();
@@ -355,7 +355,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         ReqMMI013Item reqMMI013Item = new ReqMMI013Item();
         reqMMI013Item.setZeile(Integer.toString(k));
         reqMMI013Item.setGuid(his.getId());
-        reqMMI013Item.setMatnr(his.getGoodsNo());
+        reqMMI013Item.setMatnr(his.getMaterialCode());
         reqMMI013Item.setSgtxt(his.getStackNo());//箱号传入行项目文本
         reqMMI013Item.setMenge(his.getCompleteNum().toString());
         reqMMI013Item.setMeins(his.getTaskUnit());
@@ -367,7 +367,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
             }
         }
         reqMMI013Item.setBwart(bwart);
-        reqMMI013Item.setWerks(werks);
+        reqMMI013Item.setFactory(factory);
         reqMMI013Item.setLgort(lgort);
         reqMMI013Item.setAufnr(aufnr);
         reqMMI013Item.setRsnum(rsnum);
@@ -410,7 +410,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         }
         redisUtil.set(redisKey, redisKey, 3);
         String listType = his.getLinkType();
-        String werks = "";
+        String factory = "";
         String lgort = "";
         String matnr = "";
         String ummat = "";
@@ -426,33 +426,33 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
 //            }
         }
         if (taskYiku != null) {
-            ConfWhPick onefrom = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, taskYiku.getWhNo()).one();
+            ConfWhPick onefrom = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, taskYiku.getWarehouseCode()).one();
             if (onefrom != null) {
-                werks = onefrom.getFactoryNo();
+                factory = onefrom.getFactory();
                 lgort = onefrom.getAddrNo();
             }
         }
-        String umwerks = "";
+        String umfactory = "";
         String umlgort = "";
         String bldat = DateUtils.getDate("yyyyMMdd");
-        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, his.getWhNo()).one();
+        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, his.getWarehouseCode()).one();
         if (one != null) {
-            umwerks = one.getFactoryNo();
+            umfactory = one.getFactory();
             umlgort = one.getAddrNo();
         }
         if (CommonConstantLW.TASK_TYPE_YIKU.equals(listType)) {
             // 整托移库
-            if (werks.equals(umwerks) && umlgort.equals(lgort)) {
+            if (factory.equals(umfactory) && umlgort.equals(lgort)) {
                 his.setServiceCode("相同工厂相同地址无需移库");
                 busiTaskYikuHisService.updateById(his);
                 return;
             }
             bwart = "311";
-            matnr = his.getGoodsNo();
+            matnr = his.getMaterialCode();
             if (StringUtil.isNotEmpty(taskYiku.getUseType()) &&
                     (taskYiku.getUseType().contains("K") || taskYiku.getUseType().contains("k"))) {
                 sobkz = "K";
-                lifnr = his.getSuplyCode();
+                lifnr = his.getSupplierCode();
             }
 
 
@@ -460,30 +460,30 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
             // 寄售转非限制
             bwart = "411";
             sobkz = "K";
-            matnr = his.getGoodsNo();
-            lifnr = his.getSuplyCode();
+            matnr = his.getMaterialCode();
+            lifnr = his.getSupplierCode();
         } else if (CommonConstantLW.TASK_TYPE_FXZZJS.equals(listType)) {
             // 非限制转寄售
             bwart = "412";
             sobkz = "K";
-            matnr = his.getGoodsNo();
-            lifnr = his.getSuplyCode();
+            matnr = his.getMaterialCode();
+            lifnr = his.getSupplierCode();
         } else if (CommonConstantLW.TASK_TYPE_XTZH.equals(listType)) {
 
-            matnr = taskYiku.getGoodsNo();
+            matnr = taskYiku.getMaterialCode();
             bwart = "309";
-            ummat = his.getGoodsNo();
+            ummat = his.getMaterialCode();
             if (StringUtil.isNotEmpty(taskYiku.getUseType())) {
                 if (taskYiku.getUseType().contains("K") || taskYiku.getUseType().contains("k")) {
                     sobkz = "K";
-                    lifnr = taskYiku.getSuplyCode();
+                    lifnr = taskYiku.getSupplierCode();
                 }
             }
         }
-        String werks411k = sysDictService.queryDictTextByKey("wmsykbwart", "werks411k");
+        String factory411k = sysDictService.queryDictTextByKey("wmsykbwart", "factory411k");
         String lgort411k = sysDictService.queryDictTextByKey("wmsykbwart", "lgort411k");
-        if (StringUtil.isNotEmpty(werks411k)
-                && werks411k.contains(umwerks)
+        if (StringUtil.isNotEmpty(factory411k)
+                && factory411k.contains(umfactory)
                 && StringUtil.isNotEmpty(lgort411k)
                 && lgort411k.contains(umlgort)
                 && bwart.equals("311")
@@ -492,7 +492,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         ) {
             bwart = "411";
             sobkz = "K";
-            lifnr = his.getSuplyCode();
+            lifnr = his.getSupplierCode();
 
         }
 
@@ -506,9 +506,9 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         reqMMI013Item.setMenge(his.getCompleteNum().toString());
         reqMMI013Item.setMeins(his.getTaskUnit());
         reqMMI013Item.setSgtxt(his.getStackNo());//箱号传入行项目文本
-        reqMMI013Item.setWerks(werks);
+        reqMMI013Item.setFactory(factory);
         reqMMI013Item.setLgort(lgort);
-        reqMMI013Item.setUmwrk(umwerks);
+        reqMMI013Item.setUmwrk(umfactory);
         reqMMI013Item.setUmlgo(umlgort);
         reqMMI013Item.setUmmat(ummat);
         reqMMI013Item.setLifnr(lifnr);
@@ -630,7 +630,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
         redisUtil.set(redisKey, redisKey, 3);
         String budat = getsapzhangqi(ruleNo);
         String bldat = DateUtils.getDate("yyyyMMdd");
-        Map<String, ConfWhPick> whNoMap = new HashMap<>();
+        Map<String, ConfWhPick> warehouseCodeMap = new HashMap<>();
         Map<String, List<BusiStockFreeze>> groupMap = new HashMap<>();
         if ("170".equals(ruleNo)) {
             groupMap = sflist.stream().collect(Collectors.groupingBy(item -> item.getAttr1()));
@@ -650,18 +650,18 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                     e.printStackTrace();
                 }
                 k++;
-                String whNo = taskImHis.getWhNo();
-                String werks = "";
+                String warehouseCode = taskImHis.getWarehouseCode();
+                String factory = "";
                 String lgort = "";
-                ConfWhPick whOne = whNoMap.get(whNo);
+                ConfWhPick whOne = warehouseCodeMap.get(warehouseCode);
                 if (whOne == null) {
-                    whOne = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, whNo).one();
+                    whOne = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, warehouseCode).one();
                     if (whOne == null) {
                         whOne = new ConfWhPick();
                     }
-                    whNoMap.put(whNo, whOne);
+                    warehouseCodeMap.put(warehouseCode, whOne);
                 }
-                werks = whOne.getFactoryNo();
+                factory = whOne.getFactory();
                 lgort = whOne.getAddrNo();
                 ReqMMI013Item reqMMI013Item = new ReqMMI013Item();
                 reqMMI013Item.setZeile(Integer.toString(k));
@@ -669,21 +669,21 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                 reqMMI013Item.setSgtxt(taskImHis.getStackNo());//箱号传入行项目文本
                 reqMMI013Item.setGuid(taskImHis.getId() + ruleNo);
 
-                reqMMI013Item.setMatnr(taskImHis.getGoodsNo());
+                reqMMI013Item.setMatnr(taskImHis.getMaterialCode());
                 reqMMI013Item.setMenge(taskImHis.getStockNum().toString());
                 reqMMI013Item.setMeins(taskImHis.getUnit());
                 if ("170".equals(ruleNo)) {
-                    reqMMI013Item.setWerks(werks);
+                    reqMMI013Item.setFactory(factory);
                     reqMMI013Item.setLgort(lgort);
                 } else {
-                    reqMMI013Item.setWerks(werks);
+                    reqMMI013Item.setFactory(factory);
                     reqMMI013Item.setLgort(lgort);
-                    reqMMI013Item.setUmwrk(werks);
+                    reqMMI013Item.setUmwrk(factory);
                     reqMMI013Item.setUmlgo(lgort);
                 }
 //                if ("K".equals(taskImHis.getUseType()) || "k".equals(taskImHis.getUseType())) {
                 if (StringUtil.isNotEmpty(taskImHis.getUseType()) && (taskImHis.getUseType().contains("K") || taskImHis.getUseType().contains("k"))) {
-                    reqMMI013Item.setLifnr(taskImHis.getSuplyCode());
+                    reqMMI013Item.setLifnr(taskImHis.getSupplierCode());
                     reqMMI013Item.setSobkz("K");
                 }
                 if (StringUtil.isNotEmpty(taskImHis.getUseType())) {
@@ -842,24 +842,24 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
             reqMMI013Item.setBwart(bwart);
             reqMMI013Item.setSgtxt(taskImHis.getStackNo());//箱号传入行项目文本
 
-            reqMMI013Item.setMatnr(taskImHis.getGoodsNo());
+            reqMMI013Item.setMatnr(taskImHis.getMaterialCode());
             reqMMI013Item.setMenge(taskImHis.getCompleteNum().toString());
             reqMMI013Item.setMeins(taskImHis.getTaskUnit());
-            String werks = "";
+            String factory = "";
             String lgort = "";
             LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-            confWhPickLambdaQueryWrapper.eq(ConfWhPick::getWhNo, taskImHis.getWhNo());
+            confWhPickLambdaQueryWrapper.eq(ConfWhPick::getWarehouseCode, taskImHis.getWarehouseCode());
             ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
             if (one != null) {
-                werks = one.getFactoryNo();
+                factory = one.getFactory();
                 lgort = one.getAddrNo();
             }
-            reqMMI013Item.setWerks(werks);
+            reqMMI013Item.setFactory(factory);
             reqMMI013Item.setLgort(lgort);
-            reqMMI013Item.setUmwrk(werks);
+            reqMMI013Item.setUmwrk(factory);
             reqMMI013Item.setUmlgo(lgort);
             reqMMI013Item.setSobkz("K");
-            reqMMI013Item.setLifnr(taskImHis.getSuplyCode());
+            reqMMI013Item.setLifnr(taskImHis.getSupplierCode());
             list.add(reqMMI013Item);
         }
         body.setItem(list);
@@ -925,7 +925,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                 mmi015ItemReq.setPosnr(info.getLinkLineItemNo());
                 mmi015ItemReq.setLfimg(menge.toString());
                 try {
-                    mmi015ItemReq.setLgort(info.getWhNo().substring(info.getWhNo().length() - 4));
+                    mmi015ItemReq.setLgort(info.getWarehouseCode().substring(info.getWarehouseCode().length() - 4));
                     mmi015ItemReq.setZwmspc(info.getProduceBatchNo());
                 } catch (Exception e) {
                 }
@@ -1129,7 +1129,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                         reqMMI013Item.setKzbew("F");
                     }
                     reqMMI013Item.setGuid(taskImHis.getId());
-                    reqMMI013Item.setMatnr(taskImHis.getGoodsNo());
+                    reqMMI013Item.setMatnr(taskImHis.getMaterialCode());
                     reqMMI013Item.setSgtxt(taskImHis.getStackNo());//箱号传入行项目文本
                     reqMMI013Item.setMenge(taskImHis.getCompleteNum().toString());
                     reqMMI013Item.setMeins(taskImHis.getTaskUnit());
@@ -1139,7 +1139,7 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                             if (bwart.equals("311")
                                     || bwart.equals("411")
                             ) {
-                                reqMMI013Item.setLifnr(taskImHis.getSuplyCode());
+                                reqMMI013Item.setLifnr(taskImHis.getSupplierCode());
                                 reqMMI013Item.setSobkz("K");
                             }
                         }
@@ -1160,13 +1160,13 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                         hisstr = linkNo + "-" + taskImHis.getLinkLineItemNo();
 
                     } else if (orderType.contains("touliao") || orderType.contains("tuiliao")) {
-                        hisstr = linkNo + "-" + taskImHis.getGoodsNo() + "-" + taskImHis.getStackNo();
+                        hisstr = linkNo + "-" + taskImHis.getMaterialCode() + "-" + taskImHis.getStackNo();
                         if (!StringUtil.isEmpty(taskImHis.getLinkLineItemNo())) {
                             hisstr = hisstr + "-" + taskImHis.getLinkLineItemNo();
                         }
 
                     } else {
-                        hisstr = taskImHis.getGoodsNo();
+                        hisstr = taskImHis.getMaterialCode();
                     }
                     for (docEntity docEntity : listdoctemp) {
                         String docstr = "";
@@ -1185,19 +1185,19 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                             docstr = docEntity.getQuery7();
                         }
                         if (docstr.equals(hisstr)) {
-                            reqMMI013Item.setWerks(docEntity.getQuery3());
+                            reqMMI013Item.setFactory(docEntity.getQuery3());
                             reqMMI013Item.setLgort(docEntity.getQuery4());
                             if (bwart.equals("101") || bwart.equals("261") || bwart.equals("531")) {
-                                String werks = "";
+                                String factory = "";
                                 String lgort = "";
                                 LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                                confWhPickLambdaQueryWrapper.eq(ConfWhPick::getWhNo, taskImHis.getWhNo());
+                                confWhPickLambdaQueryWrapper.eq(ConfWhPick::getWarehouseCode, taskImHis.getWarehouseCode());
                                 ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
                                 if (one != null) {
-                                    werks = one.getFactoryNo();
+                                    factory = one.getFactory();
                                     lgort = one.getAddrNo();
                                 }
-                                reqMMI013Item.setWerks(werks);
+                                reqMMI013Item.setFactory(factory);
                                 reqMMI013Item.setLgort(lgort);
                             }
                             if (bwart.equals("313")
@@ -1208,18 +1208,18 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                                 reqMMI013Item.setUmwrk(docEntity.getQuery5());
                                 reqMMI013Item.setUmlgo(docEntity.getQuery6());
                                 if ("jipei".equals(taskImHis.getTaskType()) || "dbruku".equals(taskImHis.getLinkType())) {
-                                    String werks = "";
+                                    String factory = "";
                                     String lgort = "";
                                     String binNo = taskImHis.getTarStorage();
                                     BaseBin bin = baseBinService.getByBinNoOrRfid(binNo);
                                     LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                                    confWhPickLambdaQueryWrapper.eq(ConfWhPick::getWhNo, bin.getWhNo());
+                                    confWhPickLambdaQueryWrapper.eq(ConfWhPick::getWarehouseCode, bin.getWarehouseCode());
                                     ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
                                     if (one != null) {
-                                        werks = one.getFactoryNo();
+                                        factory = one.getFactory();
                                         lgort = one.getAddrNo();
                                     }
-                                    reqMMI013Item.setUmwrk(werks);
+                                    reqMMI013Item.setUmwrk(factory);
                                     reqMMI013Item.setUmlgo(lgort);
                                 }
 
@@ -1532,10 +1532,10 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                 }
                 SvgmStockEntity entity = new SvgmStockEntity();
                 LocalDate date = LocalDate.now();
-                String whNo = (String) listre.get("query03");//需修改取在线报表
+                String warehouseCode = (String) listre.get("query03");//需修改取在线报表
                 String goods = lwCusWlData3.getMatnr();
                 String formattedDate = date.toString().replace("-", "");
-                String id = formattedDate + whNo + goods;
+                String id = formattedDate + warehouseCode + goods;
                 entity.setId(id);
                 entity.setType((String) listre.get("query04"));//需修改取在线报表
                 String formattedCurrentTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
@@ -1957,23 +1957,23 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                         JSONObject object2 = new JSONObject();
                         if ("TB_HEADER".equals(keyText)) { // 处理 TB_HEADER
                             String WhNo = "";
-                            if ("PMZ".equals(taskIm.getWhNo())) {
+                            if ("PMZ".equals(taskIm.getWarehouseCode())) {
                                 WhNo = "1";
-                            } else if ("PMC".equals(taskIm.getWhNo())) {
+                            } else if ("PMC".equals(taskIm.getWarehouseCode())) {
                                 WhNo = "2";
-                            } else if ("PMP".equals(taskIm.getWhNo())) {
+                            } else if ("PMP".equals(taskIm.getWarehouseCode())) {
                                 WhNo = "3";
                             }
                             object2.put("INTFID", "WMS_0005");
                             object2.put("HEADERTXT", taskIm.getLinkNo());
-                            taskIm.setWhNo(WhNo);
-                            object2.put("ZDEPT", taskIm.getWhNo());
+                            taskIm.setWarehouseCode(WhNo);
+                            object2.put("ZDEPT", taskIm.getWarehouseCode());
                             object2.put("MSGID", uuid.toUpperCase());
                             object2.put("ZLYLNR", taskIm.getLinkNo());
                             jsonArray.add(object2); // 添加到 JSONArray
                         } else if ("TB_ITEM".equals(keyText)) { // 处理 TB_ITEM
                             object2.put("INTFID", "WMS_0005");
-                            object2.put("MATNR", taskIm.getGoodsNo());
+                            object2.put("MATNR", taskIm.getMaterialCode());
                             object2.put("STGE_LOC", taskIm.getImGoodsType());
                             object2.put("MOVE_STLOG", taskIm.getUseType());
                             object2.put("MENGE", taskIm.getTaskNum());
@@ -2100,11 +2100,11 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                     BusiImBox busiImBox = busiimbox.get(0);
                     if ("TB_HEADER".equals(keyText)) {
                         String WhNo = "";
-                        if ("PMZ".equals(busiImBox.getWhNo())) {
+                        if ("PMZ".equals(busiImBox.getWarehouseCode())) {
                             WhNo = "1";
-                        } else if ("PMC".equals(busiImBox.getWhNo())) {
+                        } else if ("PMC".equals(busiImBox.getWarehouseCode())) {
                             WhNo = "2";
-                        } else if ("PMP".equals(busiImBox.getWhNo())) {
+                        } else if ("PMP".equals(busiImBox.getWarehouseCode())) {
                             WhNo = "3";
                         }
                         object22.put("INTFID", "WMS_0005");
@@ -2120,17 +2120,17 @@ public class LwPushItemServiceImpl extends ServiceImpl<LwPushItemMapper, LwPushI
                         JSONObject object2 = new JSONObject();
                         if ("TB_ITEM".equals(keyText)) { // 处理 TB_ITEM
                             String zckw = "";
-                            if ("PMZ".equals(taskIm.getWhNo()) && !taskIm.getAttr3().equals("L900")) {
+                            if ("PMZ".equals(taskIm.getWarehouseCode()) && !taskIm.getAttr3().equals("L900")) {
                                 zckw = "FA01";
-                            } else if ("PMC".equals(taskIm.getWhNo())) {
+                            } else if ("PMC".equals(taskIm.getWarehouseCode())) {
                                 zckw = "DS01";
-                            } else if ("PMP".equals(taskIm.getWhNo())) {
+                            } else if ("PMP".equals(taskIm.getWarehouseCode())) {
                                 zckw = "PW01";
-                            } else if ("PMZ".equals(taskIm.getWhNo()) && taskIm.getAttr3().equals("L900")) {
+                            } else if ("PMZ".equals(taskIm.getWarehouseCode()) && taskIm.getAttr3().equals("L900")) {
                                 zckw = "G900";
                             }
                             object2.put("INTFID", "WMS_0005");
-                            object2.put("MATNR", taskIm.getGoodsNo());
+                            object2.put("MATNR", taskIm.getMaterialCode());
                             object2.put("STGE_LOC", zckw);
                             object2.put("MOVE_STLOG", taskIm.getAttr3());
                             object2.put("MENGE", taskIm.getBoxNum());

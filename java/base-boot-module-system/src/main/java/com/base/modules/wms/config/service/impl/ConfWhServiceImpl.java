@@ -18,9 +18,9 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 public class ConfWhServiceImpl extends ServiceImpl<ConfWhMapper, ConfWh> implements IConfWhService {
 
     @Override
-    public ConfWh getByWhNo(String whNo) {
+    public ConfWh getByWhNo(String warehouseCode) {
         LambdaQueryWrapper<ConfWh> qwWh = new LambdaQueryWrapper<>();
-        qwWh.eq(ConfWh::getWhNo,whNo);
+        qwWh.eq(ConfWh::getWarehouseCode,warehouseCode);
 
         return getOne(qwWh,false);
     }

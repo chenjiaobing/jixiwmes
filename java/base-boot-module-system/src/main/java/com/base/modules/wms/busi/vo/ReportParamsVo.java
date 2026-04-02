@@ -30,7 +30,7 @@ public class ReportParamsVo {
     @ApiModelProperty(value = "员工姓名")
     private java.lang.String userName;
     @ApiModelProperty(value = "仓库编码")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
     @ApiModelProperty(value = "仓库名称")
     private java.lang.String whName;
     @ApiModelProperty(value = "订单类型")

@@ -6,13 +6,13 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('工厂编号')">
-              <!-- <j-search-select-tag :placeholder="$t('请选择工厂编号')" v-model="queryParam.factoryNo" dict="conf_factory,factory_name,factory_no"/> -->
-              <a-input v-model="queryParam.factoryNo" :placeholder="$t('请输入工厂编号')"></a-input>
+              <!-- <j-search-select-tag :placeholder="$t('请选择工厂编号')" v-model="queryParam.factory" dict="conf_factory,factory_name,factory"/> -->
+              <a-input v-model="queryParam.factory" :placeholder="$t('请输入工厂编号')"></a-input>
             </a-form-item>
           </a-col>
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库代码')">
-              <j-search-select-tag :placeholder="$t('请选择仓库代码')" v-model="queryParam.whNo" dict="conf_wh,wh_name,wh_no"/>
+              <j-search-select-tag :placeholder="$t('请选择仓库代码')" v-model="queryParam.warehouseCode" dict="conf_wh,wh_name,warehouse_code"/>
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
@@ -41,8 +41,8 @@
           <template>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('仓库代码')">
-                <!-- <j-search-select-tag :placeholder="$t('请选择仓库代码')" v-model="queryParam.whNo" dict="conf_wh,wh_name,wh_no"/> -->
-                <a-input v-model="queryParam.whNo" :placeholder="$t('请输入仓库代码')"></a-input>
+                <!-- <j-search-select-tag :placeholder="$t('请选择仓库代码')" v-model="queryParam.warehouseCode" dict="conf_wh,wh_name,warehouse_code"/> -->
+                <a-input v-model="queryParam.warehouseCode" :placeholder="$t('请输入仓库代码')"></a-input>
               </a-form-item>
             </a-col>
           </template>
@@ -214,7 +214,7 @@ export default {
         {
           title: this.$t('工厂编号'),
           align: 'center',
-          dataIndex: 'factoryNo_dictText'
+          dataIndex: 'factory_dictText'
         },
         {
           title: this.$t('地点编号'),
@@ -224,7 +224,7 @@ export default {
         {
           title: this.$t('仓库代码'),
           align: 'center',
-          dataIndex: 'whNo_dictText'
+          dataIndex: 'warehouseCode_dictText'
         }
       ],
       url: {
@@ -252,11 +252,11 @@ export default {
       let fieldList = []
       fieldList.push({
         type: 'sel_search',
-        value: 'factoryNo',
+        value: 'factory',
         text: '工厂编号',
         dictTable: 'conf_factory',
         dictText: 'factory_name',
-        dictCode: 'factory_no'
+        dictCode: 'factory'
       })
       fieldList.push({
         type: 'sel_search',
@@ -268,11 +268,11 @@ export default {
       })
       fieldList.push({
         type: 'sel_search',
-        value: 'whNo',
+        value: 'warehouseCode',
         text: '仓库代码',
         dictTable: 'conf_wh',
         dictText: 'wh_name',
-        dictCode: 'wh_no'
+        dictCode: 'warehouse_code'
       })
 
       this.superFieldList = fieldList

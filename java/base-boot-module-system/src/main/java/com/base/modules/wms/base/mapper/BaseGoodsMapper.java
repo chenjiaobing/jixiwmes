@@ -14,7 +14,7 @@ import java.util.List;
  * @Version: V1.0
  */
 public interface BaseGoodsMapper extends BaseMapper<BaseGoods> {
-    int updateGoodsDel(String goodsNo,String stat);
+    int updateGoodsDel(String materialCode,String stat);
     List<SXOnlineFive> queryOnlineFiveList(@Param("busiStock") SXOnlineFive busiStock);
 
 }

@@ -5,13 +5,13 @@ import lombok.Data;
 @Data
 public class GoodsStockList {
 
-    private String goodsName;
+    private String materialName;
     private String batchNo;
     private String planNum;
-    private String suplyCode;
-    private String suplyName;
+    private String supplierCode;
+    private String supplierName;
     private String unit;
-    private String goodsNo;
+    private String materialCode;
     private String remark;
     private String qrcode;
 

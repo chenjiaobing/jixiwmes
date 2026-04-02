@@ -38,7 +38,7 @@
 						</view>
 					</view>
 			</u-form-item>
-			<u-form-item label="" label-width='200' prop="query1" v-if="whNo !== 'PMZ' && query07=='出口GM'">
+			<u-form-item label="" label-width='200' prop="query1" v-if="warehouseCode !== 'PMZ' && query07=='出口GM'">
 			<view class="" style="display: flex;width: 60%;" >
 				<view class="">出口GM打印机</view>
 				<view class="formItemBody3"  :style="{color:value5?'#000':'#bbb'}" @click="uInputClick3('PMPGMDayYin')">
@@ -80,7 +80,7 @@
 				query07:'',
 				uSelectShow:false,
 				uSelectList:[],
-				whNo:"",
+				warehouseCode:"",
 				params: {
 					pageNo: 1,
 					pageSize: 10
@@ -128,7 +128,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			if(uni.getStorageSync("SX_DAYIN_JI")){
 				this.value3 = uni.getStorageSync("SX_DAYIN_JI")
 			}
@@ -217,7 +217,7 @@
 				let arr = []
 				let data = {
 					listType:"SXPBDYmaitou",// 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					query03:e.query01,// 板号
 					query04:e.query05,// 物料
 					query05:e.query06,// 类型
@@ -245,7 +245,7 @@
 				  let data = {
 				  	params:{
 				  		listType:'pda_dayinmaitou',
-				  		query02:this.whNo,
+				  		query02:this.warehouseCode,
 				  		query03:this.value2,
 				  		query04:this.value1,
 				  		query05:this.value,
@@ -286,7 +286,7 @@
 				  		let data = {
 				  			params:{
 				  				listType:'pda_dayinmaitou',
-				  				query02:this.whNo,
+				  				query02:this.warehouseCode,
 				  				query06:item.query01,
 				  			}
 				  		}

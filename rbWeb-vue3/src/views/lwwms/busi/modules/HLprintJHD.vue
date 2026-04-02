@@ -23,7 +23,7 @@
           <div>批次号：{{ mainData.attr4 }}</div>
         </div>
         <div>
-          <div>仓库：{{ mainData.whNo }}</div>
+          <div>仓库：{{ mainData.warehouseCode }}</div>
         </div>
       </div>
       <table class='table'>
@@ -39,8 +39,8 @@
         </tr>
         <tr v-for='(item,v) in infoDatas' :key='v'>
           <td width='60px'>{{ v + 1 }}</td>
-          <td>{{ item.goodsNo }}</td>
-          <td>{{ item.goodsName }}</td>
+          <td>{{ item.materialCode }}</td>
+          <td>{{ item.materialName }}</td>
           <td>{{ item.planNum }}</td>
           <td>{{ item.jstockNum }}</td>
           <td>{{ item.wstockNum }}</td>

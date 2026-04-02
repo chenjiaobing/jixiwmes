@@ -68,7 +68,7 @@ public class Keko implements Serializable {
 	/**工厂*/
 	@Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private String werks;
+    private String factory;
 	/**估价范围*/
 	@Excel(name = "估价范围", width = 15)
     @ApiModelProperty(value = "估价范围")

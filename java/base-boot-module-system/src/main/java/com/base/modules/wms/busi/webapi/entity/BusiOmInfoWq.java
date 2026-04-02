@@ -86,11 +86,11 @@ public class BusiOmInfoWq implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**计划数量*/
 	@Excel(name = "计划数量", width = 15)
     @ApiModelProperty(value = "计划数量")
@@ -138,11 +138,11 @@ public class BusiOmInfoWq implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private String suplyCode;
+    private String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
     /**波次编号*/
     @Excel(name = "波次编号", width = 15)
     @ApiModelProperty(value = "波次编号")
@@ -154,7 +154,7 @@ public class BusiOmInfoWq implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
     /**计划编号*/
     @Excel(name = "计划编号", width = 15)
     @ApiModelProperty(value = "计划编号")

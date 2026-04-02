@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.Hl.mapper.EquipmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.base.modules.Hl.entity.Equipment">
+            <id property="equipmentnumber" column="EQUIPMENTNUMBER" jdbcType="VARCHAR"/>
+            <result property="description" column="DESCRIPTION" jdbcType="VARCHAR"/>
+            <result property="statecode" column="STATECODE" jdbcType="VARCHAR"/>
+            <result property="runcode" column="RUNCODE" jdbcType="VARCHAR"/>
+            <result property="typecode" column="TYPECODE" jdbcType="VARCHAR"/>
+            <result property="wcsposition" column="WCSPOSITION" jdbcType="VARCHAR"/>
+            <result property="updatetime" column="UPDATETIME" jdbcType="TIMESTAMP"/>
+            <result property="field1" column="FIELD1" jdbcType="VARCHAR"/>
+            <result property="field2" column="FIELD2" jdbcType="VARCHAR"/>
+            <result property="field3" column="FIELD3" jdbcType="VARCHAR"/>
+            <result property="errordesc" column="ERRORDESC" jdbcType="VARCHAR"/>
+            <result property="equipmentstatus" column="EQUIPMENTSTATUS" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        EQUIPMENTNUMBER,DESCRIPTION,STATECODE,
+        RUNCODE,TYPECODE,WCSPOSITION,
+        UPDATETIME,FIELD1,FIELD2,
+        FIELD3,ERRORDESC,EQUIPMENTSTATUS
+    </sql>
+</mapper>

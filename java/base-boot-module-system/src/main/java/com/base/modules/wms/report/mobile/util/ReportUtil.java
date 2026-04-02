@@ -22,7 +22,7 @@ public  class ReportUtil {
     @Autowired
     private IBusiTaskImService busiTaskImService;
 
-    public   String getstocksumbytype(String whNo,String stocktype,String goodsNo){
+    public   String getstocksumbytype(String warehouseCode,String stocktype,String materialCode){
         String stocksum = "0";
         // TODO: 2022/4/10
         /** 库存类型*/
@@ -39,9 +39,9 @@ public  class ReportUtil {
             // 查询所有占用库存
             QueryWrapper<BusiStockWv> qwStockWv = new QueryWrapper<>();
             qwStockWv.select(" SUM(STOCK_NUM) stock_num");
-            qwStockWv.eq("GOODS_NO",goodsNo);
-            if(StringUtil.isNotEmpty(whNo)){
-                qwStockWv.eq("wh_NO",whNo);
+            qwStockWv.eq("material_code",materialCode);
+            if(StringUtil.isNotEmpty(warehouseCode)){
+                qwStockWv.eq("wh_NO",warehouseCode);
             }
 
             qwStockWv.eq("STORAGE_TYPE",STOCK_STATUS_ZY);
@@ -57,9 +57,9 @@ public  class ReportUtil {
             qwTaskIm.select(" SUM(task_num) task_num" );
             qwTaskIm.eq("task_type",TASK_TYPE_YUEKU);
             qwTaskIm.eq("task_status",TASK_STATUS_WWC);
-            qwTaskIm.eq("GOODS_NO",goodsNo);
-            if(StringUtil.isNotEmpty(whNo)){
-                qwTaskIm.eq("wh_NO",whNo);
+            qwTaskIm.eq("material_code",materialCode);
+            if(StringUtil.isNotEmpty(warehouseCode)){
+                qwTaskIm.eq("wh_NO",warehouseCode);
             }
 
             BusiTaskIm taskIm = busiTaskImService.getOne(qwTaskIm);
@@ -73,9 +73,9 @@ public  class ReportUtil {
             // 查询所有占用库存
             QueryWrapper<BusiStockWv> qwStockWv = new QueryWrapper<>();
             qwStockWv.select(" SUM(STOCK_NUM) stock_num");
-            qwStockWv.eq("GOODS_NO",goodsNo);
-            if(StringUtil.isNotEmpty(whNo)){
-                qwStockWv.eq("wh_NO",whNo);
+            qwStockWv.eq("material_code",materialCode);
+            if(StringUtil.isNotEmpty(warehouseCode)){
+                qwStockWv.eq("wh_NO",warehouseCode);
             }
 
             qwStockWv.eq("STORAGE_TYPE",STOCK_STATUS_ZT);
@@ -89,9 +89,9 @@ public  class ReportUtil {
             // 查询所有占用库存
             QueryWrapper<BusiStockWv> qwStockWv = new QueryWrapper<>();
             qwStockWv.select(" SUM(STOCK_NUM) stock_num");
-            qwStockWv.eq("GOODS_NO",goodsNo);
-            if(StringUtil.isNotEmpty(whNo)){
-                qwStockWv.eq("wh_NO",whNo);
+            qwStockWv.eq("material_code",materialCode);
+            if(StringUtil.isNotEmpty(warehouseCode)){
+                qwStockWv.eq("wh_NO",warehouseCode);
             }
 
 
@@ -105,9 +105,9 @@ public  class ReportUtil {
             // 查询所有占用库存
             QueryWrapper<BusiStockWv> qwStockWv = new QueryWrapper<>();
             qwStockWv.select(" SUM(STOCK_NUM) stock_num");
-            qwStockWv.eq("GOODS_NO",goodsNo);
-            if(StringUtil.isNotEmpty(whNo)){
-                qwStockWv.eq("wh_NO",whNo);
+            qwStockWv.eq("material_code",materialCode);
+            if(StringUtil.isNotEmpty(warehouseCode)){
+                qwStockWv.eq("wh_NO",warehouseCode);
             }
 
             qwStockWv.eq("STORAGE_TYPE",STOCK_STATUS_LP);

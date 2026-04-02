@@ -71,18 +71,18 @@ public class VLwDhgzController  extends BaseController<VLwDhgz, IVLwDhgzService>
      */
     @RequestMapping(value = "/exportXls")
     public ModelAndView exportXls(HttpServletRequest request, VLwDhgz vLwDhgz) {
-        String goodsNo= vLwDhgz.getGoodsNo();
-        vLwDhgz.setGoodsNo("");
+        String materialCode= vLwDhgz.getMaterialCode();
+        vLwDhgz.setMaterialCode("");
         // Step.1 组装查询条件查询数据
         QueryWrapper<VLwDhgz> queryWrapper = QueryGenerator.initQueryWrapper(vLwDhgz, request.getParameterMap());
         LoginUser sysUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
-        if (StringUtils.isNotEmpty(goodsNo)){
-            goodsNo = goodsNo.replace("*","");
-            if (goodsNo.contains(",")){
-                String[] split = goodsNo.split(",");
-                queryWrapper.in("goods_no",split);
+        if (StringUtils.isNotEmpty(materialCode)){
+            materialCode = materialCode.replace("*","");
+            if (materialCode.contains(",")){
+                String[] split = materialCode.split(",");
+                queryWrapper.in("material_code",split);
             }else {
-                queryWrapper.eq("goods_no",goodsNo);
+                queryWrapper.eq("material_code",materialCode);
             }
         }
         //Step.2 获取导出数据

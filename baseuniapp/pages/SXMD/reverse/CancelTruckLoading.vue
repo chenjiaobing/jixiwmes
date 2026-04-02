@@ -54,7 +54,7 @@
 	export default {
 		data() {
 			return {
-				whNo:"",
+				warehouseCode:"",
 				uSelectShow:false,
 				uSelectList:[],
 				data:[],
@@ -90,7 +90,7 @@
 		onLoad() {
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods: {
 			// 查询总板数
@@ -98,7 +98,7 @@
 				let data = {
 					params:{
 						listType:'SXyigongxuyaozhuanggui',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1,
 					}
 				}
@@ -115,7 +115,7 @@
 				let data = {
 					params:{
 						listType:'SXyizhuangguishuju',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1,
 					}
 				}
@@ -131,7 +131,7 @@
 				let data = {
 					params:{
 						listType:'SXyizhuangguishuju',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1,
 						query04:this.form.query2,
 					}
@@ -152,7 +152,7 @@
 			save(e){
 				let data = {
 				  listType:"SXquxiaozhuangche",// 操作类型
-				  query02:this.whNo,
+				  query02:this.warehouseCode,
 				  query03:this.form.query1,
 				  query04:e.query02,
 				}

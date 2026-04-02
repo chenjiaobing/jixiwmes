@@ -11,10 +11,10 @@ public class Pandiandaoru {
         private   String  pdType;
         @Excel(name = "仓库", width = 15)
         @ApiModelProperty(value = "仓库")
-        private   String  whNo;
+        private   String  warehouseCode;
         @Excel(name = "物料编码", width = 15)
         @ApiModelProperty(value = "物料编码")
-        private   String  goodsNo;
+        private   String  materialCode;
         @Excel(name = "储位", width = 15)
         @ApiModelProperty(value = "储位")
         private   String  storageCode;

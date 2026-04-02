@@ -85,7 +85,7 @@ public interface WmsFeign {
      * @return
      */
     @GetMapping(value = "/wmsConfig/confWh/listConfWh")
-    Result<?> listConfWh(@RequestParam(name="whNo") String whNo);
+    Result<?> listConfWh(@RequestParam(name="warehouseCode") String warehouseCode);
 
 
 }

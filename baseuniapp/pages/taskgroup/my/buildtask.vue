@@ -1,10 +1,10 @@
 <template>
 	<view class="task-wrapper">
 		<view class="goodsCard">
-			<view class="info-detail">供应商编码：{{buildColTask.suplyCode}}</view>
-			<view class="info-detail">供应商名称：{{buildColTask.suplyName}}</view>
-			<view class="info-detail">物料件号：{{buildColTask.goodsNo}}</view>
-			<view class="info-detail">物料名称：{{buildColTask.goodsName}}</view>
+			<view class="info-detail">供应商编码：{{buildColTask.supplierCode}}</view>
+			<view class="info-detail">供应商名称：{{buildColTask.supplierName}}</view>
+			<view class="info-detail">物料件号：{{buildColTask.materialCode}}</view>
+			<view class="info-detail">物料名称：{{buildColTask.materialName}}</view>
 			<view class="info-detail">每箱数量：{{buildColTask.eachDBoxNum}}</view>
 			<view class="goodsCardBut" @tap="chooseMat()">选择物料</view>
 		</view>
@@ -95,15 +95,15 @@
 		setup() {
 			// 响应式数据
 			const buildColTask = reactive({
-				goodsNo: '',
-				goodsName: '',
+				materialCode: '',
+				materialName: '',
 				ngOperDesc:'',
-				suplyCode:'',
-				suplyName:'',
+				supplierCode:'',
+				supplierName:'',
 				eachDBoxNum: 0, // 每箱数量
 				ngNum: 0,
 				attr1: '',
-				whNo:'100',
+				warehouseCode:'100',
 				unit: '个',
 				lyType: '领料',
 				returnSum: '',
@@ -324,7 +324,7 @@
 					tip.error('请填写数量！');
 					return;
 				}
-				if(!buildColTask.goodsNo){
+				if(!buildColTask.materialCode){
 					tip.error('请选择物料！');
 					return;
 				}

@@ -71,7 +71,7 @@ public class BusiImOmLogServiceImpl extends ServiceImpl<BusiImOmLogMapper, BusiI
         String stackNo = busiImOmLog.getStackNo();
         String storTypeNo = busiImOmLog.getStorTypeNo();
         String binNo = busiImOmLog.getBinNo();
-        String goodsNo = busiImOmLog.getGoodsNo();
+        String materialCode = busiImOmLog.getMaterialCode();
 
         BigDecimal planNum = busiImOmLog.getPlanNum();
 
@@ -81,7 +81,7 @@ public class BusiImOmLogServiceImpl extends ServiceImpl<BusiImOmLogMapper, BusiI
         if (bin == null){
             return;
         }
-        ConfStorType confStorType = wmsRedisUtil.queryStorType(CommonConstant.BASE_DEFAULT_WERKS_1000, busiImOmLog.getWhno());
+        ConfStorType confStorType = wmsRedisUtil.queryStorType(CommonConstant.BASE_DEFAULT_factory_1000, busiImOmLog.getWhno());
 
 
         binNo = bin.getBinNo();
@@ -91,7 +91,7 @@ public class BusiImOmLogServiceImpl extends ServiceImpl<BusiImOmLogMapper, BusiI
         qwStockWv.eq(BusiStockWv::getStackNo,stackNo);
         qwStockWv.eq(BusiStockWv::getStorageCode,binNo);
         qwStockWv.eq(BusiStockWv::getStorTypeNo,storTypeNo);
-        qwStockWv.eq(BusiStockWv::getGoodsNo,goodsNo);
+        qwStockWv.eq(BusiStockWv::getMaterialCode,materialCode);
         qwStockWv.eq(BusiStockWv::getStorageType,STOCK_STATUS_ZY);
         qwStockWv.gt(BusiStockWv::getStockNum,0);
         List<BusiStockWv> list = stockWvService.list(qwStockWv);
@@ -122,7 +122,7 @@ public class BusiImOmLogServiceImpl extends ServiceImpl<BusiImOmLogMapper, BusiI
         stockXx.setUseableNum(BigDecimal.ZERO);
         stockXx.setStorageType(STOCK_STATUS_XX);
         stockXx.setStackNo("xx00001");
-        stockXx.setStorTypeNo(CommonConstant.BASE_DEFAULT_WERKS_1000);
+        stockXx.setStorTypeNo(CommonConstant.BASE_DEFAULT_factory_1000);
         if (confStorType != null) {
             stockXx.setStorTypeName(confStorType.getStorTypeName());
         }
@@ -167,8 +167,8 @@ public class BusiImOmLogServiceImpl extends ServiceImpl<BusiImOmLogMapper, BusiI
             goodsTypesFz = "";
         }
         for (BusiStockWv stockWv : list) {
-            String goodsNo = stockWv.getGoodsNo();
-            BaseGoods byGoodsNo = goodsService.getByGoodsNo(goodsNo);
+            String materialCode = stockWv.getMaterialCode();
+            BaseGoods byGoodsNo = goodsService.getByGoodsNo(materialCode);
             String goodsType = byGoodsNo.getGoodsType();
             if ("1".equals(isFz) && !goodsTypesFz.contains(goodsType)){
                 continue;
@@ -183,17 +183,17 @@ public class BusiImOmLogServiceImpl extends ServiceImpl<BusiImOmLogMapper, BusiI
             omLog.setStype("om");
             omLog.setOrderType("出库");
             omLog.setOrderNo(UUID.randomUUID().toString().replaceAll("-",""));
-            omLog.setSuplyCode(stockWv.getSuplyCode());
-            omLog.setSuplyName(stockWv.getSuplyName());
+            omLog.setSupplierCode(stockWv.getSupplierCode());
+            omLog.setSupplierName(stockWv.getSupplierName());
             omLog.setCusNo("");
             omLog.setDateTime(new Date());
             omLog.setCarNo("");
             omLog.setShPlace("");
             omLog.setNeedDept("");
             omLog.setOutmType("出库");
-            omLog.setWhno(stockWv.getWhNo());
-            omLog.setGoodsNo(stockWv.getGoodsNo());
-            omLog.setGoodsName(stockWv.getGoodsName());
+            omLog.setWhno(stockWv.getWarehouseCode());
+            omLog.setMaterialCode(stockWv.getMaterialCode());
+            omLog.setMaterialName(stockWv.getMaterialName());
             omLog.setPlanNum(stockWv.getStockNum());
             omLog.setStorTypeNo(stockWv.getStorTypeNo());
             omLog.setBinNo(stockWv.getStorageCode());
@@ -213,8 +213,8 @@ public class BusiImOmLogServiceImpl extends ServiceImpl<BusiImOmLogMapper, BusiI
             zkc.setStorageCode("GA-D-72");
             zkc.setStackNo("xx00001");
             zkc.setUseableNum(BigDecimal.ZERO);
-            zkc.setStorTypeNo(CommonConstant.BASE_DEFAULT_WERKS_1000);
-            ConfStorType confStorType = wmsRedisUtil.queryStorType(CommonConstant.BASE_DEFAULT_WERKS_1000, zkc.getWhNo());
+            zkc.setStorTypeNo(CommonConstant.BASE_DEFAULT_factory_1000);
+            ConfStorType confStorType = wmsRedisUtil.queryStorType(CommonConstant.BASE_DEFAULT_factory_1000, zkc.getWarehouseCode());
             if (confStorType != null) {
                 zkc.setStorTypeName(confStorType.getStorTypeName());
             }

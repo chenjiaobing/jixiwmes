@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiPoHMapper">
+
+    <select id="getStatusTotal" resultType="java.util.Map">
+        SELECT
+        SUM(CASE WHEN a.status = '未完成' THEN 1 ELSE 0 END) as wwc,
+        SUM(CASE WHEN a.status = '已完成' THEN 1 ELSE 0 END) as ywc,
+        SUM(CASE WHEN a.status = '已取消' THEN 1 ELSE 0 END) as yqx
+        FROM
+        busi_po_h a
+    </select>
+</mapper>

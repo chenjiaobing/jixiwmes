@@ -73,15 +73,15 @@ public class SysRemoteApiFallback implements SysRemoteApi {
         return null;
     }
     @Override
-    public Result<?> getStockWvListPage(String goodsNo,
+    public Result<?> getStockWvListPage(String materialCode,
                                         String imBatchNo,
-                                        String suplyCode,
+                                        String supplierCode,
                                         String storTypeNo,
                                         String barCode,
                                         String zeroBoxNum,
                                         String storageCode,
                                         String useType,
-                                        String whNo) {
+                                        String warehouseCode) {
         return null;
     }
 
@@ -96,7 +96,7 @@ public class SysRemoteApiFallback implements SysRemoteApi {
     }
 
     @Override
-    public Result<?> addZTyiku( String stackNo, String binNo,String type,String useType,String whNo) {
+    public Result<?> addZTyiku( String stackNo, String binNo,String type,String useType,String warehouseCode) {
         return null;
     }
 

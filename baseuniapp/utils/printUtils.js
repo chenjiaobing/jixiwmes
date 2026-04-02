@@ -3,8 +3,8 @@ const generatePalletLabelPrintCommand = (data) => {
 		stackNo,
 		supplierCode,
 		supplierName,
-		goodsNo, 
-		goodsName, 
+		materialCode, 
+		materialName, 
 		batchNo, 
 		imBatchNo, 
 		quantity,
@@ -12,7 +12,7 @@ const generatePalletLabelPrintCommand = (data) => {
 		operator
 	} = data;
 
-	if (!stackNo || !goodsNo || !goodsName) {
+	if (!stackNo || !materialCode || !materialName) {
 		throw new Error('缺少必要字段：托盘码、物料编码或物料名称');
 	}
 
@@ -43,12 +43,12 @@ const generatePalletLabelPrintCommand = (data) => {
 		"SETMAG 0 1\n" +
 		"TEXT 5 0 10 95 物料编码\n" +
 		"SETBOLD 1\n" +
-		"TEXT 7 0 10 110 " + goodsNo + "\n" +
+		"TEXT 7 0 10 110 " + materialCode + "\n" +
 		"SETBOLD 2\n" +
 		"SETMAG 0 1\n" +
 		"TEXT 5 0 10 135 物料名称\n" +
 		"SETBOLD 1\n" +
-		"TEXT 6 0 10 150 " + goodsName + "\n" +
+		"TEXT 6 0 10 150 " + materialName + "\n" +
 		"SETBOLD 2\n" +
 		"SETMAG 0 1\n" +
 		"TEXT 5 0 10 175 原厂批次\n" +

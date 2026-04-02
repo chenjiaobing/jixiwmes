@@ -16,12 +16,12 @@
             </a-col>
             <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('供应商代码')">
-                <a-input placeholder="请输入供应商代码" v-model="queryParam.suplyCode"></a-input>
+                <a-input placeholder="请输入供应商代码" v-model="queryParam.supplierCode"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('供应商名称')">
-                <a-input placeholder="请输入供应商名称" v-model="queryParam.suplyName"></a-input>
+                <a-input placeholder="请输入供应商名称" v-model="queryParam.supplierName"></a-input>
               </a-form-item>
             </a-col> -->
             <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -81,7 +81,7 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('仓库代码')">
-                <a-input placeholder="请输入仓库代码" v-model="queryParam.whNo"></a-input>
+                <a-input placeholder="请输入仓库代码" v-model="queryParam.warehouseCode"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -299,12 +299,12 @@
           {
             title: this.$t('供应商代码'),
             align: 'center',
-            dataIndex: 'suplyCode',
+            dataIndex: 'supplierCode',
           },
           {
             title: this.$t('供应商名称'),
             align: 'center',
-            dataIndex: 'suplyName',
+            dataIndex: 'supplierName',
           },
           // {
           //   title: this.$t('采购订单'),
@@ -461,8 +461,8 @@
          fieldList.push({type:'string',value:'tenantId',text:'租户字段',dictCode:''})
          fieldList.push({type:'string',value:'imNo',text:'收货计划单号',dictCode:''})
          fieldList.push({type:'string',value:'orderType',text:'订单类型',dictCode:''})
-         fieldList.push({type:'string',value:'suplyCode',text:'供应商代码',dictCode:''})
-         fieldList.push({type:'string',value:'suplyName',text:'供应商名称',dictCode:''})
+         fieldList.push({type:'string',value:'supplierCode',text:'供应商代码',dictCode:''})
+         fieldList.push({type:'string',value:'supplierName',text:'供应商名称',dictCode:''})
          fieldList.push({type:'string',value:'cusNo',text:'客户单号',dictCode:''})
          fieldList.push({type:'string',value:'platformCode',text:'月台编码',dictCode:''})
          fieldList.push({type:'int',value:'isYuyue',text:'是否预约',dictCode:''})
@@ -474,7 +474,7 @@
          fieldList.push({type:'Text',value:'remark',text:'备注',dictCode:''})
          fieldList.push({type:'int',value:'isEmptyContainer',text:'是否盛具回空',dictCode:''})
          fieldList.push({type:'string',value:'priority',text:'优先级',dictCode:''})
-         fieldList.push({type:'string',value:'whNo',text:'仓库代码',dictCode:''})
+         fieldList.push({type:'string',value:'warehouseCode',text:'仓库代码',dictCode:''})
          fieldList.push({type:'date',value:'needTime',text:'需求时间'})
          fieldList.push({type:'string',value:'status',text:'存储类型',dictCode:''})
          fieldList.push({type:'string',value:'linkNo',text:'关联单号',dictCode:''})

@@ -225,24 +225,24 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
 
         BigDecimal big = malCancelNum.negate(); // 转正整数
 
-        String goodsNo = plan.getPartCode();
+        String materialCode = plan.getPartCode();
         // 查询是否有加工任务
         LambdaQueryWrapper<BusiWork> qwWork = new LambdaQueryWrapper<>();
         qwWork.eq(BusiWork::getBcNo,plan.getBcNo());
-        qwWork.eq(BusiWork::getWorkGoodsNo,goodsNo);
-        qwWork.eq(BusiWork::getWhNo,plan.getWhCusCode());
+        qwWork.eq(BusiWork::getWorkGoodsNo,materialCode);
+        qwWork.eq(BusiWork::getWarehouseCode,plan.getWhCusCode());
         List<BusiWork> works = busiWorkService.list(qwWork);
 
         BigDecimal big4 = BigDecimal.ZERO;
         String status = "";
         if(!CollectionUtils.isEmpty(works)){ //
             for (BusiWork work : works) {
-                BaseBom bom = wmsGoodsUtil.getBOM("",goodsNo);
+                BaseBom bom = wmsGoodsUtil.getBOM("",materialCode);
                 BigDecimal clearNum1 = work.getClearNum() != null ? work.getClearNum() : BigDecimal.ZERO;
                 LambdaQueryWrapper<BusiOmInfo> qwOmInfo = new LambdaQueryWrapper<>();
                 qwOmInfo.eq(BusiOmInfo::getBcNo,work.getBcNo());
-                qwOmInfo.eq(BusiOmInfo::getGoodsNo,work.getWorkGoodsNo());
-                qwOmInfo.eq(BusiOmInfo::getSuplyCode,work.getSuplyCode());
+                qwOmInfo.eq(BusiOmInfo::getMaterialCode,work.getWorkGoodsNo());
+                qwOmInfo.eq(BusiOmInfo::getSupplierCode,work.getSupplierCode());
                 if (StringUtils.isNotBlank(plan.getNoo())) {
                     qwOmInfo.eq(BusiOmInfo::getBatchNo,plan.getNoo());
                 }
@@ -268,8 +268,8 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
             if (StringUtils.isNotBlank(plan.getBcNo())){
                 LambdaQueryWrapper<BusiOmInfo> qwOmInfo = new LambdaQueryWrapper<>();
                 qwOmInfo.eq(BusiOmInfo::getBcNo,bcNo);
-                qwOmInfo.eq(BusiOmInfo::getGoodsNo,plan.getPartCode());
-                qwOmInfo.eq(BusiOmInfo::getSuplyCode,plan.getSupCusCode());
+                qwOmInfo.eq(BusiOmInfo::getMaterialCode,plan.getPartCode());
+                qwOmInfo.eq(BusiOmInfo::getSupplierCode,plan.getSupCusCode());
                 if (StringUtils.isNotBlank(plan.getNoo())) {
                     qwOmInfo.eq(BusiOmInfo::getBatchNo,plan.getNoo());
                 }
@@ -289,8 +289,8 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                 BusiOm om = oms.get(0);
                 LambdaQueryWrapper<BusiOmInfo> qwOmInfo = new LambdaQueryWrapper<>();
                 qwOmInfo.eq(BusiOmInfo::getOmNo,om.getOmNo());
-                qwOmInfo.eq(BusiOmInfo::getGoodsNo,plan.getPartCode());
-                qwOmInfo.eq(BusiOmInfo::getSuplyCode,plan.getSupCusCode());
+                qwOmInfo.eq(BusiOmInfo::getMaterialCode,plan.getPartCode());
+                qwOmInfo.eq(BusiOmInfo::getSupplierCode,plan.getSupCusCode());
                 if (StringUtils.isNotBlank(plan.getNoo())) {
                     qwOmInfo.eq(BusiOmInfo::getBatchNo,plan.getNoo());
                 }
@@ -315,7 +315,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
         // 可以取消的数量
         BigDecimal min = BigDecimal.ZERO;
         for (BusiWorkInfo workInfo : workInfos) {
-            BaseBomChildren children = wmsGoodsUtil.getBOMChildrenOne(seq,workInfo.getGoodsNo());
+            BaseBomChildren children = wmsGoodsUtil.getBOMChildrenOne(seq,workInfo.getMaterialCode());
             int bomNum = Integer.parseInt(children.getBomNum());
             BigDecimal bigBomNum = new BigDecimal(children.getBomNum());
             // 需要取消的数量
@@ -326,8 +326,8 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
             // 检查子件取消数量
             LambdaQueryWrapper<BusiOmInfo> qwOmInfo = new LambdaQueryWrapper<>();
             qwOmInfo.eq(BusiOmInfo::getOmNo,om.getOmNo());
-            qwOmInfo.eq(BusiOmInfo::getGoodsNo,workInfo.getGoodsNo());
-            qwOmInfo.eq(BusiOmInfo::getSuplyCode,workInfo.getSuplyCode());
+            qwOmInfo.eq(BusiOmInfo::getMaterialCode,workInfo.getMaterialCode());
+            qwOmInfo.eq(BusiOmInfo::getSupplierCode,workInfo.getSupplierCode());
             List<BusiOmInfo> omInfos = busiOmInfoService.list(qwOmInfo);
             // 计算可以取消的数量是否整除子件数
             if (completeNum.compareTo(BigDecimal.ZERO) > 0) {
@@ -369,14 +369,14 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
             }
         }
         for (BusiWorkInfo workInfo : workInfos) {
-            BaseBomChildren children = wmsGoodsUtil.getBOMChildrenOne(seq,workInfo.getGoodsNo());
+            BaseBomChildren children = wmsGoodsUtil.getBOMChildrenOne(seq,workInfo.getMaterialCode());
             BigDecimal bigBomNum = new BigDecimal(children.getBomNum());
             // 需要取消的数量
             BigDecimal big1 = min.multiply(bigBomNum);
             LambdaQueryWrapper<BusiOmInfo> qwOmInfo = new LambdaQueryWrapper<>();
             qwOmInfo.eq(BusiOmInfo::getOmNo,om.getOmNo());
-            qwOmInfo.eq(BusiOmInfo::getGoodsNo,workInfo.getGoodsNo());
-            qwOmInfo.eq(BusiOmInfo::getSuplyCode,workInfo.getSuplyCode());
+            qwOmInfo.eq(BusiOmInfo::getMaterialCode,workInfo.getMaterialCode());
+            qwOmInfo.eq(BusiOmInfo::getSupplierCode,workInfo.getSupplierCode());
             List<BusiOmInfo> omInfos = busiOmInfoService.list(qwOmInfo);
             cancelOmInfo(omInfos,big1,wokNo,plan,BASE_STORETYPE_FZQ);
             BigDecimal clearNum = workInfo.getClearNum() != null ? workInfo.getClearNum() : BigDecimal.ZERO;
@@ -398,7 +398,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
         if (big != null && big.compareTo(BigDecimal.ZERO) == 0) {
             return big;
         }
-        String goodsNo = "";
+        String materialCode = "";
         String supply = "";
         for (BusiOmInfo omInfo : omInfos) {
             if (BUSI_DEFAULT_STATUS_1.equals(omInfo.getIsSync()) || BUSI_DEFAULT_STATUS_1.equals(omInfo.getIsSync1())){
@@ -408,8 +408,8 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
             if (big == null) {
                 big = omInfo.getPlanNum();
             }
-            goodsNo = omInfo.getGoodsNo();
-            supply = omInfo.getSuplyCode();
+            materialCode = omInfo.getMaterialCode();
+            supply = omInfo.getSupplierCode();
             // 没有bom直接通过计划查询任务物料
             String linkNo = omInfo.getOmNo();
             String linkItemNo = omInfo.getLineItemNo();
@@ -417,7 +417,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
             // 检查能否取消对应数量的计划
             LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
             qwTask.eq(BusiTaskIm::getLinkNo,linkNo);
-            qwTask.eq(BusiTaskIm::getGoodsNo,goodsNo);
+            qwTask.eq(BusiTaskIm::getMaterialCode,materialCode);
             qwTask.eq(BusiTaskIm::getLinkLineItemNo,linkItemNo);
             qwTask.ne(BusiTaskIm::getTaskStatus,TASK_STATUS_YWC);
             qwTask.apply("task_num > complete_num");
@@ -433,7 +433,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
             // 任务可取消数量
             int big4 = taskNum - completeNum;
             String orderBy = " ORDER BY  gms.storage_code DESC ";
-            List<BusiStock> stocks = stockService.getListByStorTypeNo(goodsNo,supply,storTypeNo,orderBy);
+            List<BusiStock> stocks = stockService.getListByStorTypeNo(materialCode,supply,storTypeNo,orderBy);
             if (CollectionUtils.isEmpty(stocks)) {
                 stocks = new ArrayList<>();
             }
@@ -447,7 +447,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
         return big;
     }
     public String cancelOmInfo(List<BusiOmInfo> omInfos,BigDecimal big,String workNo,BusiDayPlan plan,String storTypeNo){
-        String goodsNo = "";
+        String materialCode = "";
         String supply = "";
         String status = "";
         for (BusiOmInfo omInfo : omInfos) {
@@ -457,8 +457,8 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
             if (big.compareTo(omInfo.getPlanNum()) > 0){
                 throw new JeecgBootException(String.format("S012(06):取消数量不能大于:%s",omInfo.getPlanNum()));
             }
-            goodsNo = omInfo.getGoodsNo();
-            supply = omInfo.getSuplyCode();
+            materialCode = omInfo.getMaterialCode();
+            supply = omInfo.getSupplierCode();
             // 没有bom直接通过计划查询任务物料
             String linkNo = omInfo.getOmNo();
             String linkItemNo = omInfo.getLineItemNo();
@@ -486,7 +486,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                 // 检查能否取消对应数量的计划
                 LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
                 qwTask.eq(BusiTaskIm::getLinkNo,linkNo);
-                qwTask.eq(BusiTaskIm::getGoodsNo,goodsNo);
+                qwTask.eq(BusiTaskIm::getMaterialCode,materialCode);
                 qwTask.eq(BusiTaskIm::getLinkLineItemNo,linkItemNo);
                 qwTask.ne(BusiTaskIm::getTaskStatus,TASK_STATUS_YWC);
                 qwTask.apply("task_num > complete_num");
@@ -504,7 +504,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                 List<String> list = taskIms.stream().map(BusiTaskIm::getAttr4).collect(Collectors.toList());
                 int big4 = taskNum - completeNum;
                 String orderBy = " ORDER BY  gms.storage_code DESC ";
-                List<BusiStock> stocks = stockService.getListByStorTypeNo(goodsNo,supply,storTypeNo,orderBy);
+                List<BusiStock> stocks = stockService.getListByStorTypeNo(materialCode,supply,storTypeNo,orderBy);
                 if (stocks == null || stocks.size() == 0) {
                     stocks = new ArrayList<>();
                 }
@@ -543,7 +543,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                             String bcNo = omInfo.getBcNo();
                             if (bcNo != null){
                                 LambdaQueryWrapper<BusiDayPlan> qwDayPlan = new LambdaQueryWrapper<>();
-                                qwDayPlan.eq(BusiDayPlan::getPartCode,goodsNo);
+                                qwDayPlan.eq(BusiDayPlan::getPartCode,materialCode);
                                 qwDayPlan.eq(BusiDayPlan::getBcNo,bcNo);
                                 List<BusiDayPlan> dayPlans = dayPlanService.list(qwDayPlan);
                                 for (BusiDayPlan dayPlan : dayPlans) {
@@ -584,10 +584,10 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                             newStock1.setAttr1("计划取消添加数量:"+stock.getStockNum());
                             newStock1.setStorageType(STOCK_STATUS_LP);
                             stockService.save(newStock1);
-                            busiTaskYikuService.generateTaskImByStock(newStock1.getWhNo(),newStock1.getStorTypeNo(),omInfo.getOmNo(),newStock1.getStackNo(),newStock1.getStockNum());
+                            busiTaskYikuService.generateTaskImByStock(newStock1.getWarehouseCode(),newStock1.getStorTypeNo(),omInfo.getOmNo(),newStock1.getStackNo(),newStock1.getStockNum());
                             big = big1;
                         }else{
-                            BusiStock stock1= stockService.getListByStorTypeNoStockNum(goodsNo,supply,storTypeNo,big.intValue());
+                            BusiStock stock1= stockService.getListByStorTypeNoStockNum(materialCode,supply,storTypeNo,big.intValue());
 
                             if (stock1 != null) {
                                 cancelTaskByStock(stock1,workNo,stock1.getStockNum(),"1");
@@ -605,7 +605,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                                 newStock1.setAttr1("计划取消添加数量:"+stock1.getStockNum());
                                 newStock1.setUniqueNo(stockNo);
                                 stockService.save(newStock1);
-                                busiTaskYikuService.generateTaskImByStock(newStock1.getWhNo(),newStock1.getStorTypeNo(),omInfo.getOmNo(),newStock1.getStackNo(),newStock1.getStockNum());
+                                busiTaskYikuService.generateTaskImByStock(newStock1.getWarehouseCode(),newStock1.getStorTypeNo(),omInfo.getOmNo(),newStock1.getStackNo(),newStock1.getStockNum());
                             }else{
                                 cancelTaskByStock(stock,workNo,big,"");
                                 BusiStock newStock = new BusiStock();
@@ -624,7 +624,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                                 newStock1.setAttr1("计划取消添加数量:"+big);
                                 newStock1.setUniqueNo(stockNo);
                                 stockService.save(newStock1);
-                                busiTaskYikuService.generateTaskImByStock(newStock1.getWhNo(),newStock1.getStorTypeNo(),omInfo.getOmNo(),newStock1.getStackNo(),newStock1.getStockNum());
+                                busiTaskYikuService.generateTaskImByStock(newStock1.getWarehouseCode(),newStock1.getStorTypeNo(),omInfo.getOmNo(),newStock1.getStackNo(),newStock1.getStockNum());
                             }
                             big = BigDecimal.ZERO;
                             break;
@@ -771,7 +771,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                     stockService.saveFkc(taskIm.getAttr4(),taskNum,taskIm.getLinkNo());
                     stockService.saveStock(null,taskIm,STOCK_STATUS_LP,taskNum,taskNum);
                 }
-                busiTaskYikuService.generateTaskImByStock(taskIm.getWhNo(),taskIm.getSourceType(),taskIm.getLinkNo(), taskIm.getStackNo(),taskNum);
+                busiTaskYikuService.generateTaskImByStock(taskIm.getWarehouseCode(),taskIm.getSourceType(),taskIm.getLinkNo(), taskIm.getStackNo(),taskNum);
                 big = big.subtract(taskNum);
                 if (big.compareTo(BigDecimal.ZERO) == 0){
                     break;
@@ -820,7 +820,7 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
                         stock.setUniqueNo(stockNo);
                         busiTaskYikuService.generateTaskYikuByStock(stock);
                     }
-                    busiTaskYikuService.generateTaskImByStock(taskIm.getWhNo(),taskIm.getSourceType(),taskIm.getLinkNo(), taskIm.getStackNo(),big);
+                    busiTaskYikuService.generateTaskImByStock(taskIm.getWarehouseCode(),taskIm.getSourceType(),taskIm.getLinkNo(), taskIm.getStackNo(),big);
                 }
                 big = BigDecimal.ZERO;
                 break;
@@ -832,8 +832,8 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
     public void cancelTaskByStock(BusiStock stock,String workNo,BigDecimal big,String type){
         LambdaQueryWrapper<BusiTaskIm> qwTask = new LambdaQueryWrapper<>();
         qwTask.eq(BusiTaskIm::getStackNo,stock.getStackNo());
-        qwTask.eq(BusiTaskIm::getGoodsNo,stock.getGoodsNo());
-        qwTask.eq(BusiTaskIm::getSuplyCode,stock.getSuplyCode());
+        qwTask.eq(BusiTaskIm::getMaterialCode,stock.getMaterialCode());
+        qwTask.eq(BusiTaskIm::getSupplierCode,stock.getSupplierCode());
         qwTask.ne(BusiTaskIm::getTaskStatus,TASK_STATUS_YWC);
         qwTask.apply("task_num > complete_num");
         qwTask.last("ORDER BY cast(source_type as  DECIMAL (10, 0)) ASC");
@@ -874,11 +874,11 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
         if(busiOmInfoList!=null && busiOmInfoList.size()>0) {
             int i2 = 0;
             for(BusiOmInfo entity:busiOmInfoList) {
-                busiDayPlan.setPartName(busiOmInfoList.get(i2).getGoodsName());//物料名称
-                busiDayPlan.setPartCode(busiOmInfoList.get(i2).getGoodsNo());//物料编码
-                busiDayPlan.setXkGoodsNo(busiOmInfoList.get(i2).getGoodsNo());//自编号
-                busiDayPlan.setSupCusCode(busiOmInfoList.get(i2).getSuplyCode());//供应商编码
-                busiDayPlan.setSupCusName(busiOmInfoList.get(i2).getSuplyName());//供应商名称
+                busiDayPlan.setPartName(busiOmInfoList.get(i2).getMaterialName());//物料名称
+                busiDayPlan.setPartCode(busiOmInfoList.get(i2).getMaterialCode());//物料编码
+                busiDayPlan.setXkGoodsNo(busiOmInfoList.get(i2).getMaterialCode());//自编号
+                busiDayPlan.setSupCusCode(busiOmInfoList.get(i2).getSupplierCode());//供应商编码
+                busiDayPlan.setSupCusName(busiOmInfoList.get(i2).getSupplierName());//供应商名称
                 busiDayPlan.setNum(Integer.parseInt(busiOmInfoList.get(i2).getPlanNum().toString()));//计划数量
 //                busiDayPlan.setPlanId("12");//采购计划号
                 busiDayPlan.setIsEndPlan("0");//是否终止计划
@@ -893,10 +893,10 @@ public class BusiDayPlanServiceImpl extends ServiceImpl<BusiDayPlanMapper, BusiD
     }
 
     @Override
-    public List<BusiDayPlan> getByBcNo(String bcNo, String goodsNo) {
+    public List<BusiDayPlan> getByBcNo(String bcNo, String materialCode) {
         LambdaQueryWrapper<BusiDayPlan> qwDay = new LambdaQueryWrapper<>();
         qwDay.eq(BusiDayPlan::getBcNo,bcNo);
-        qwDay.eq(BusiDayPlan::getPartCode,goodsNo);
+        qwDay.eq(BusiDayPlan::getPartCode,materialCode);
         return list(qwDay);
     }
 

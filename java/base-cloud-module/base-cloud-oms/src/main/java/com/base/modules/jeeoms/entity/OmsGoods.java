@@ -125,7 +125,7 @@ public class OmsGoods implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
     /**有效期（天）*/
     @Excel(name = "有效期（天）", width = 15)
     @ApiModelProperty(value = "有效期（天）")

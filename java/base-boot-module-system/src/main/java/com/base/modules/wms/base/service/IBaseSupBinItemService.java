@@ -14,7 +14,7 @@ public interface IBaseSupBinItemService extends IService<BaseSupBinItem> {
 
 	List<BaseSupBinItem> selectByMainId(String mainId);
 
-    List<BaseSupBinItem> selectBinBySuplyCode(String whNo,String suplyCode,String storeType);
+    List<BaseSupBinItem> selectBinBySuplyCode(String warehouseCode,String supplierCode,String storeType);
 
-    List<BaseSupBinItem> selectBinBySuplyCode2(String whNo,String suplyCode,String storeType);
+    List<BaseSupBinItem> selectBinBySuplyCode2(String warehouseCode,String supplierCode,String storeType);
 }

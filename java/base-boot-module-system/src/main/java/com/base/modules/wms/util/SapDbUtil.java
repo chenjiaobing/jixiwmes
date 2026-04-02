@@ -104,7 +104,7 @@ public class SapDbUtil {
         Connection conn = null;
         String sql="SELECT\n" +
                 "\ttop 10\n" +
-                "\twerks,\n" +
+                "\tfactory,\n" +
                 "\tVSNID,\n" +
                 "\tMATNR,\n" +
                 "\tSTLAN,\n" +

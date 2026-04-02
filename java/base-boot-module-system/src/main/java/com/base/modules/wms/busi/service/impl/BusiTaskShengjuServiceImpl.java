@@ -91,7 +91,7 @@ public class BusiTaskShengjuServiceImpl extends ServiceImpl<BusiTaskShengjuMappe
         shengju.setLinkName("");
         shengju.setSourceType(taskIm.getSourceType());
         shengju.setSourceStorage(taskIm.getSourceStorage());
-        shengju.setWhNo(taskIm.getWhNo());
+        shengju.setWarehouseCode(taskIm.getWarehouseCode());
 
         BaseContainerType containerType = wmsContainerUtil.getByStackNo(stackNo);
 
@@ -120,7 +120,7 @@ public class BusiTaskShengjuServiceImpl extends ServiceImpl<BusiTaskShengjuMappe
         shengju.setReqUser(login.getWorkNo());
         shengju.setReqTime(new Date());
 
-        BigDecimal workTime = imService.getWorkTimeSj(stackNo, taskIm.getWhNo(),shengju.getTaskType());
+        BigDecimal workTime = imService.getWorkTimeSj(stackNo, taskIm.getWarehouseCode(),shengju.getTaskType());
 
         shengju.setOperTime(new Date());
 
@@ -142,9 +142,9 @@ public class BusiTaskShengjuServiceImpl extends ServiceImpl<BusiTaskShengjuMappe
         shengju.setLinkLineItemNo(taskIm.getLineItemNo());
         shengju.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
         shengju.setStackNo(stackNo);
-        shengju.setSuplyCode(container.getOwnerNo());
-        shengju.setSuplyName(container.getOwnerName());
-        String userNo = imService.getOperUser(new Date(), taskIm.getWorkClass(), CommonConstant.TASK_TYPE_HUIKONG, code, null,CommonConstant.PRIORITY_0,workTime,shengju.getWhNo(),shengju.getTarStorage(),shengju.getSuplyCode());
+        shengju.setSupplierCode(container.getOwnerNo());
+        shengju.setSupplierName(container.getOwnerName());
+        String userNo = imService.getOperUser(new Date(), taskIm.getWorkClass(), CommonConstant.TASK_TYPE_HUIKONG, code, null,CommonConstant.PRIORITY_0,workTime,shengju.getWarehouseCode(),shengju.getTarStorage(),shengju.getSupplierCode());
         shengju.setOperUser(userNo);
         this.save(shengju);
     }
@@ -188,7 +188,7 @@ public class BusiTaskShengjuServiceImpl extends ServiceImpl<BusiTaskShengjuMappe
         shengju.setLinkName("");
         shengju.setSourceType(stock.getStorTypeNo());
         shengju.setSourceStorage(stock.getStorageCode());
-        shengju.setWhNo(stock.getWhNo());
+        shengju.setWarehouseCode(stock.getWarehouseCode());
 
 
         String containerType1 = containerType.getContainerType();
@@ -204,8 +204,8 @@ public class BusiTaskShengjuServiceImpl extends ServiceImpl<BusiTaskShengjuMappe
             storeType = container.getStoreType();
             shengju.setTarType(storeType);
             shengju.setTarStorage(storageArea);
-            shengju.setSuplyCode(container.getOwnerNo());
-            shengju.setSuplyName(container.getOwnerName());
+            shengju.setSupplierCode(container.getOwnerNo());
+            shengju.setSupplierName(container.getOwnerName());
         }
 
         shengju.setTaskNum(new BigDecimal("1"));
@@ -223,7 +223,7 @@ public class BusiTaskShengjuServiceImpl extends ServiceImpl<BusiTaskShengjuMappe
             shengju.setLinkNo(taskIm.getLinkNo());
             shengju.setLinkType(taskIm.getLinkType());
             shengju.setLinkLineItemNo(taskIm.getLineItemNo());
-            shengju.setAttr1(taskIm.getWhNo());
+            shengju.setAttr1(taskIm.getWarehouseCode());
         }
         BigDecimal workTime = imService.getWorkTimeSj(stackNo, shengju.getAttr1(),shengju.getTaskType());
         shengju.setOperTime(new Date());
@@ -244,7 +244,7 @@ public class BusiTaskShengjuServiceImpl extends ServiceImpl<BusiTaskShengjuMappe
         shengju.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
 //        shengju.setStackNo(stackNo);
 
-        String userNo = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_HUIKONG, code, null,CommonConstant.PRIORITY_0,workTime,shengju.getWhNo(),shengju.getTarStorage(),shengju.getSuplyCode());
+        String userNo = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_HUIKONG, code, null,CommonConstant.PRIORITY_0,workTime,shengju.getWarehouseCode(),shengju.getTarStorage(),shengju.getSupplierCode());
         shengju.setOperUser(userNo);
         this.save(shengju);
         log.info("生成盛具回空任务");

@@ -13,8 +13,8 @@
         TASK_TYPE = 'jianyan'
         AND ( TASK_STATUS = 'wwc')
         AND LINK_NO = #{ linkNo }
-        <if test="goodsNo != null and goodsNo != ''">
-            AND GOODS_NO = #{ goodsNo }
+        <if test="materialCode != null and materialCode != ''">
+            AND material_code = #{ materialCode }
         </if>
     </select>
     <select id="getCountJyTasks" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
@@ -22,13 +22,13 @@
         WHERE
         TASK_TYPE = 'jianyan'
         AND LINK_NO = #{ linkNo }
-        <if test="goodsNo != null and goodsNo != ''">
-            AND GOODS_NO = #{ goodsNo }
+        <if test="materialCode != null and materialCode != ''">
+            AND material_code = #{ materialCode }
         </if>
     </select>
     <select id="treeTaskImMenu" resultType="com.base.modules.wms.busi.vo.BusiTaskImVo">
         SELECT DISTINCT
-        cw.wh_no,
+        cw.warehouse_code,
         cw.wh_name,
         bti.work_class,
         cs.shift_name,
@@ -42,7 +42,7 @@
         as work_class_date
         FROM
         busi_task_im bti
-        JOIN CONF_WH cw ON cw.wh_no = bti.wh_no
+        JOIN CONF_WH cw ON cw.warehouse_code = bti.warehouse_code
         JOIN comconf_shift cs ON cs.shift_code = bti.WORK_CLASS
         WHERE
         ( TASK_STATUS &lt;&gt; 'ywc' OR TASK_STATUS IS NULL )
@@ -60,8 +60,8 @@
         WHERE
         1=1
         and (bti.task_status != 'ywc' or bti.task_status is null)
-        <if test="taskIm.whNo != null and taskIm.whNo != ''">
-            AND bti.wh_no = #{taskIm.whNo}
+        <if test="taskIm.warehouseCode != null and taskIm.warehouseCode != ''">
+            AND bti.warehouse_code = #{taskIm.warehouseCode}
         </if>
         <if test="taskIm.workClass != null and taskIm.workClass != ''">
             AND bti.WORK_CLASS = #{taskIm.workClass}
@@ -75,11 +75,11 @@
         <if test="taskIm.stackNo != null and taskIm.stackNo != ''">
             AND bti.stack_no = #{taskIm.stackNo}
         </if>
-        <if test="taskIm.goodsNo != null and taskIm.goodsNo != ''">
-            AND bti.goods_no = #{taskIm.goodsNo}
+        <if test="taskIm.materialCode != null and taskIm.materialCode != ''">
+            AND bti.material_code = #{taskIm.materialCode}
         </if>
-        <if test="taskIm.suplyCode != null and taskIm.suplyCode != ''">
-            AND bti.suply_code = #{taskIm.suplyCode}
+        <if test="taskIm.supplierCode != null and taskIm.supplierCode != ''">
+            AND bti.suply_code = #{taskIm.supplierCode}
         </if>
         <if test="taskIm.sourceStorage != null">
             AND bti.source_storage = #{taskIm.sourceStorage}
@@ -101,15 +101,15 @@
     <select id="getByByllbl" resultType="java.util.Map">
         SELECT top 5
         *
-        FROM (SELECT a.SUPLY_CODE             as supply_no,
-                     a.SUPLY_NAME             as supply_name,
-                     a.GOODS_NO               as goods_no,
+        FROM (SELECT a.supplier_code             as supply_no,
+                     a.supplier_name             as supplier_name,
+                     a.material_code               as material_code,
                      SUM(ISNULL(a.ng_num, 0)) as defective_quantity
               FROM busi_task_im a
               where datediff(month,a.APPRO_TIME, getdate()) = 0
-              GROUP BY a.SUPLY_CODE,
-                       a.SUPLY_NAME,
-                       a.GOODS_NO) a
+              GROUP BY a.supplier_code,
+                       a.supplier_name,
+                       a.material_code) a
         where a.defective_quantity > 0
         ORDER BY a.defective_quantity desc
     </select>
@@ -165,13 +165,13 @@
         select
         max(a.express_no) as expressNo,
         sum(a.TASK_NUM) as TASKNUM,
-        max(a.goods_no) as goodsNo,
-        max(a.goods_name) as goodsName,
+        max(a.material_code) as materialCode,
+        max(a.material_name) as materialName,
         max(b.bar_code) as barCode
         from
         busi_task_im a
         LEFT JOIN base_goods b
-        on a.goods_no = b.goods_no
+        on a.material_code = b.material_code
         where
         1=1
         <if test="map.expressNo != null and map.expressNo != ''">
@@ -185,14 +185,14 @@
             AND a.link_no = #{map.linkNo}
         </if>
         AND a.task_status = 'wwc'
-        GROUP BY a.express_no,a.goods_no
+        GROUP BY a.express_no,a.material_code
     </select>
 
     <select id="getTaskListecfj" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
         select
         sum(a.TASK_NUM) as TASKNUM,
-        max(a.goods_no) as goodsNo,
-        max(a.goods_name) as goodsName,
+        max(a.material_code) as materialCode,
+        max(a.material_name) as materialName,
         max(a.link_no) as linkNo,
         max(b.bar_code) as barCode
         <!--,
@@ -200,8 +200,8 @@
         <if test="map.linkNo != null and map.linkNo != ''">
         AND  link_no = #{map.linkNo}
         </if>
-        <if test="map.goodsNo != null and map.goodsNo != ''">
-            AND  goods_no = #{map.goodsNo}
+        <if test="map.materialCode != null and map.materialCode != ''">
+            AND  material_code = #{map.materialCode}
         </if>
         <if test="map.taskType != null and map.taskType != ''">
             AND  task_type = #{map.taskType}
@@ -209,20 +209,20 @@
         from
         busi_task_im a
         LEFT JOIN base_goods b
-        on a.goods_no = b.GOODS_NO
+        on a.material_code = b.material_code
         where
         1=1
         <if test="map.linkNo != null and map.linkNo != ''">
             AND a.link_no = #{map.linkNo}
         </if>
-        <if test="map.goodsNo != null and map.goodsNo != ''">
-            AND a.goods_no = #{map.goodsNo}
+        <if test="map.materialCode != null and map.materialCode != ''">
+            AND a.material_code = #{map.materialCode}
         </if>
         <if test="map.taskType != null and map.taskType != ''">
             AND a.task_type = #{map.taskType}
         </if>
         AND a.task_status = 'wwc'
-        GROUP BY a.link_no,a.goods_no
+        GROUP BY a.link_no,a.material_code
     </select>
 
     <select id="getTaskImO" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
@@ -230,7 +230,7 @@
         FROM (SELECT *
               FROM busi_task_im
               WHERE is_del = 0
-                AND (goods_no = #{goods_no} AND wh_no = #{wh_no} AND task_type = #{task_type} AND task_status = #{task_status} AND
+                AND (material_code = #{material_code} AND warehouse_code = #{warehouse_code} AND task_type = #{task_type} AND task_status = #{task_status} AND
                      tar_storage != '')
                 AND tenant_id = 0
               ORDER BY UPDATE_TIME DESC) as [bti*]
@@ -257,8 +257,8 @@
         <if test="map.linkNo != null and map.linkNo != ''">
             AND bc_no = #{map.linkNo}
         </if>
-        <if test="map.goodsNo != null and map.goodsNo != ''">
-            AND part_code = #{map.goodsNo}
+        <if test="map.materialCode != null and map.materialCode != ''">
+            AND part_code = #{map.materialCode}
         </if>
     </select>
 
@@ -282,8 +282,8 @@
         <if test="map.linkNo != null and map.linkNo != ''">
             AND bc_no = #{map.linkNo}
         </if>
-        <if test="map.goodsNo != null and map.goodsNo != ''">
-            AND part_code = #{map.goodsNo}
+        <if test="map.materialCode != null and map.materialCode != ''">
+            AND part_code = #{map.materialCode}
         </if>
         AND order_status is null
         AND(customs_status = '清关完成' or customs_status is null)
@@ -332,8 +332,8 @@
 
 
     <select id="getImNoLiHuo" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
-        SELECT a.goods_no                                         AS goodsNo,
-               a.goods_name                                       As goodsName,
+        SELECT a.material_code                                         AS materialCode,
+               a.material_name                                       As materialName,
                bg.bar_code                                        AS barCode,
                a.PRODUCE_BATCH_NO                                 AS produceBatchNo,
                a.IM_BATCH_NO                                      AS imBatchNo,
@@ -341,7 +341,7 @@
                 FROM busi_task_im b
                 WHERE b.link_no = #{imNo}
                   AND b.TASK_TYPE = 'naru'
-                  AND a.goods_no = b.goods_no
+                  AND a.material_code = b.material_code
                   AND a.PRODUCE_BATCH_NO = b.PRODUCE_BATCH_NO
                   AND a.IM_BATCH_NO = b.IM_BATCH_NO)              AS completeNum,
                SUM(
@@ -351,26 +351,26 @@
                        IF
                            (a.bdt_kctype = 'blp', a.TASK_NUM, 0)) AS ngNum
         FROM busi_task_im a
-                 LEFT JOIN base_goods bg ON a.goods_no = bg.GOODS_NO
+                 LEFT JOIN base_goods bg ON a.material_code = bg.material_code
         WHERE a.link_no = #{imNo}
           AND a.TASK_TYPE = 'shangjia'
           AND a.examine_status = '未确认'
-        GROUP BY a.goods_no,
+        GROUP BY a.material_code,
                  a.PRODUCE_BATCH_NO,
-                 a.IM_BATCH_NO, bg.bar_code, a.goods_name
+                 a.IM_BATCH_NO, bg.bar_code, a.material_name
     </select>
 
 
     <select id="getImNoLiHuo2" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
-        SELECT max(a.goods_no)                                                as goodsNo,
-               max(a.goods_name)                                              as goodsName,
+        SELECT max(a.material_code)                                                as materialCode,
+               max(a.material_name)                                              as materialName,
                max(a.PRODUCE_BATCH_NO)                                        as produceBatchNo,
                max(a.IM_BATCH_NO)                                             as imBatchNo,
                (SELECT b.TASK_NUM
                 FROM busi_task_im b
                 WHERE b.link_no = #{imNo}
                   AND b.TASK_TYPE = 'naru'
-                  and a.goods_no = b.goods_no
+                  and a.material_code = b.material_code
                   and a.PRODUCE_BATCH_NO = b.PRODUCE_BATCH_NO
                   and a.IM_BATCH_NO = b.IM_BATCH_NO)                          AS completeNum,
                SUM(case when a.bdt_kctype is null then a.TASK_NUM else 0 end) as taskNum,
@@ -379,15 +379,15 @@
         WHERE a.link_no = #{imNo}
           and a.TASK_TYPE = 'shangjia'
           and a.examine_status = '未确认'
-        GROUP BY a.goods_no,
+        GROUP BY a.material_code,
                  a.PRODUCE_BATCH_NO,
                  a.IM_BATCH_NO
     </select>
 
 
     <select id="getImNoLiHuo3" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
-        SELECT a.goods_no                                         AS goodsNo,
-               a.goods_name                                       As goodsName,
+        SELECT a.material_code                                         AS materialCode,
+               a.material_name                                       As materialName,
                bg.bar_code                                        AS barCode,
                a.PRODUCE_BATCH_NO                                 AS produceBatchNo,
                a.IM_BATCH_NO                                      AS imBatchNo,
@@ -395,7 +395,7 @@
                 FROM busi_task_im b
                 WHERE b.link_no = #{imNo}
                   AND b.TASK_TYPE = 'naru'
-                  AND a.goods_no = b.goods_no
+                  AND a.material_code = b.material_code
                   AND a.PRODUCE_BATCH_NO = b.PRODUCE_BATCH_NO
                   AND a.IM_BATCH_NO = b.IM_BATCH_NO)              AS completeNum,
                SUM(
@@ -405,26 +405,26 @@
                        IF
                            (a.bdt_kctype = 'blp', a.TASK_NUM, 0)) AS ngNum
         FROM busi_task_im a
-                 LEFT JOIN base_goods bg ON a.goods_no = bg.GOODS_NO
+                 LEFT JOIN base_goods bg ON a.material_code = bg.material_code
         WHERE a.link_no = #{imNo}
           AND a.TASK_TYPE = 'shangjia'
           AND a.examine_status = '理货驳回'
-        GROUP BY a.goods_no,
+        GROUP BY a.material_code,
                  a.PRODUCE_BATCH_NO,
-                 a.IM_BATCH_NO, a.goods_name, bg.bar_code
+                 a.IM_BATCH_NO, a.material_name, bg.bar_code
     </select>
 
 
     <select id="getImNoLiHuo4" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
-        SELECT max(a.goods_no)                                                as goodsNo,
-               max(a.goods_name)                                              as goodsName,
+        SELECT max(a.material_code)                                                as materialCode,
+               max(a.material_name)                                              as materialName,
                max(a.PRODUCE_BATCH_NO)                                        as produceBatchNo,
                max(a.IM_BATCH_NO)                                             as imBatchNo,
                max((SELECT b.TASK_NUM
                     FROM busi_task_im b
                     WHERE b.link_no = #{imNo}
                       AND b.TASK_TYPE = 'naru'
-                      and a.goods_no = b.goods_no
+                      and a.material_code = b.material_code
                       and a.PRODUCE_BATCH_NO = b.PRODUCE_BATCH_NO
                       and a.IM_BATCH_NO = b.IM_BATCH_NO))                     AS completeNum,
                SUM(case when a.bdt_kctype is null then a.TASK_NUM else 0 end) as taskNum,
@@ -433,7 +433,7 @@
         WHERE a.link_no = #{imNo}
           and a.TASK_TYPE = 'shangjia'
           and a.examine_status = '理货驳回'
-        GROUP BY a.goods_no,
+        GROUP BY a.material_code,
                  a.PRODUCE_BATCH_NO,
                  a.IM_BATCH_NO
     </select>
@@ -443,20 +443,20 @@
         SELECT
         max( a.oms_orderid ) as oms_orderid,
         max( a.Goods_NO ) as Goods_NO,
-        max( a.GOODS_NAME ) as GOODS_NAME,
+        max( a.material_name ) as material_name,
         SUM( a.TASK_NUM ) AS task_num,
-        max( a.SUPLY_CODE ) as SUPLY_CODE,
-        max( a.SUPLY_NAME ) as SUPLY_NAME,
+        max( a.supplier_code ) as supplier_code,
+        max( a.supplier_name ) as supplier_name,
         max( g.bar_code ) as bar_code
         FROM
-        busi_task_im a LEFT JOIN base_goods g on a.goods_no=g.GOODS_NO
+        busi_task_im a LEFT JOIN base_goods g on a.material_code=g.material_code
         WHERE
         1=1
-        <if test="map.goodsNo != null and map.goodsNo != ''">
-            AND a.GOODS_NO = #{map.goodsNo}
+        <if test="map.materialCode != null and map.materialCode != ''">
+            AND a.material_code = #{map.materialCode}
         </if>
-        <if test="map.suplyCode != null and map.suplyCode != ''">
-            AND a.SUPLY_CODE = #{map.suplyCode}
+        <if test="map.supplierCode != null and map.supplierCode != ''">
+            AND a.supplier_code = #{map.supplierCode}
         </if>
         <if test="map.imBatchNo != null and map.imBatchNo != ''">
             AND a.im_batch_no = #{map.imBatchNo}
@@ -464,8 +464,8 @@
         <if test="map.produceBatchNo != null and map.produceBatchNo != ''">
             AND a.PRODUCE_BATCH_NO = #{map.produceBatchNo}
         </if>
-        <if test="map.whNo != null and map.whNo != ''">
-            AND a.wh_no = #{map.whNo}
+        <if test="map.warehouseCode != null and map.warehouseCode != ''">
+            AND a.warehouse_code = #{map.warehouseCode}
         </if>
         <if test="map.oms_orderid != null and map.oms_orderid != ''">
             AND a.oms_orderid = #{map.oms_orderid}
@@ -476,8 +476,8 @@
         GROUP BY
         a.LINK_NO,
         a.Goods_NO,
-        a.SUPLY_CODE,
-        a.wh_no,
+        a.supplier_code,
+        a.warehouse_code,
         a.PRODUCE_BATCH_NO,
         a.im_batch_no
     </select>

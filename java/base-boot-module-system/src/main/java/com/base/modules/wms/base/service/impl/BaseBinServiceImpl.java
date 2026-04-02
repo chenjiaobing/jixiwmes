@@ -51,7 +51,7 @@ public class BaseBinServiceImpl extends ServiceImpl<BaseBinMapper, BaseBin> impl
             return null;
         }
         LambdaQueryWrapper<BaseBin> qwBin = new LambdaQueryWrapper<>();
-        qwBin.eq(BaseBin::getWhNo,WhNo);
+        qwBin.eq(BaseBin::getWarehouseCode,WhNo);
         qwBin.and(q -> {
             q.eq(BaseBin::getBinNo,binNo)
                     .or().eq(BaseBin::getRfid,binNo)
@@ -60,8 +60,8 @@ public class BaseBinServiceImpl extends ServiceImpl<BaseBinMapper, BaseBin> impl
         return this.getOne(qwBin,false);
     }
     @Override
-    public String getOverflowBinNumBySupplyNo(String suplyCode) {
-        return binMapper.getOverflowBinNumBySupplyNo(suplyCode);
+    public String getOverflowBinNumBySupplyNo(String supplierCode) {
+        return binMapper.getOverflowBinNumBySupplyNo(supplierCode);
     }
 
     /**
@@ -78,16 +78,16 @@ public class BaseBinServiceImpl extends ServiceImpl<BaseBinMapper, BaseBin> impl
     }
 
     @Override
-    public List<BaseBin> getBinsByStorTypeNo(String storTypeNo,String whNo) {
+    public List<BaseBin> getBinsByStorTypeNo(String storTypeNo,String warehouseCode) {
         LambdaQueryWrapper<BaseBin> qwBin = new LambdaQueryWrapper<>();
         qwBin.eq(BaseBin::getGoodsStorTypeNo,storTypeNo);
-        qwBin.eq(BaseBin::getWhNo,whNo);
+        qwBin.eq(BaseBin::getWarehouseCode,warehouseCode);
         return list(qwBin);
     }
 
     @Override
-    public List<BaseBin> getBlankBinListXYZOrderBy(String whNo, String storeType, List<String> excBinNos, String roadWay, List<String> binArea, String goodsNo, String row) {
-        ConfStrategyGrOrderBy confStrategyGrOrderBy = confStrategyGrOrderByService.getByWhNoStoreType(whNo,storeType);
+    public List<BaseBin> getBlankBinListXYZOrderBy(String warehouseCode, String storeType, List<String> excBinNos, String roadWay, List<String> binArea, String materialCode, String row) {
+        ConfStrategyGrOrderBy confStrategyGrOrderBy = confStrategyGrOrderByService.getByWhNoStoreType(warehouseCode,storeType);
         String orderBy = "";
         if (confStrategyGrOrderBy != null){
             String attr5 = confStrategyGrOrderBy.getAttr5();
@@ -98,7 +98,7 @@ public class BaseBinServiceImpl extends ServiceImpl<BaseBinMapper, BaseBin> impl
         if (StringUtils.isBlank(orderBy)){
             orderBy = "ORDER BY A.BIN_GROUP ASC,A.AXIS_A DESC,A.AXIS_Z ASC,A.AXIS_Z0 DESC,A.AXIS_Y ASC,A.AXIS_X ASC";
         }
-        return binMapper.selectBlankBinListXYZOrderBy(whNo,storeType,excBinNos,roadWay,orderBy,binArea,goodsNo,row);
+        return binMapper.selectBlankBinListXYZOrderBy(warehouseCode,storeType,excBinNos,roadWay,orderBy,binArea,materialCode,row);
     }
     public void updateAttr2ByBinNo(String binNo, String status) {
         if (StringUtils.isNotBlank(binNo)){

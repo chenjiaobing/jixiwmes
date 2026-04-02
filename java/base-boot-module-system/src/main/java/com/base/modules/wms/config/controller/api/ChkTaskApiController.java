@@ -69,7 +69,7 @@ public class ChkTaskApiController {
                 String isMovePlate = confChkUnit.getIsMovePlate();
                 if("Y".equals(isMovePlate)){//生成动碰盘点
 
-                    List<BusiTaskImHis> list = busiTaskImHisService.getTaskImHisByDPP(confChkUnit.getWhNo(),confChkUnit.getStorTypeNo());
+                    List<BusiTaskImHis> list = busiTaskImHisService.getTaskImHisByDPP(confChkUnit.getWarehouseCode(),confChkUnit.getStorTypeNo());
 
                     List<BusiStock> listall = new ArrayList<>();
                     ApiPDPostPage apiPDPostPage = new ApiPDPostPage();
@@ -77,14 +77,14 @@ public class ChkTaskApiController {
                     for (BusiTaskImHis busiTaskImHis : list) {
                         String binnoFrom = "";
                         String binnoTo = "";
-                        String goodsNo = "";
+                        String materialCode = "";
                         binnoFrom = busiTaskImHis.getSourceStorage();
                         binnoTo = busiTaskImHis.getTarStorage();
-                        goodsNo = busiTaskImHis.getGoodsNo();
+                        materialCode = busiTaskImHis.getMaterialCode();
                         QueryWrapper<BusiStockWv> stockWvQueryWrapper = new QueryWrapper<BusiStockWv>();
                         stockWvQueryWrapper.eq("STOR_TYPE_NO",confChkUnit.getStorTypeNo());
                         stockWvQueryWrapper.eq("storage_Code",binnoFrom).or().eq("storage_Code",binnoTo);
-                        stockWvQueryWrapper.eq("goods_No",goodsNo);
+                        stockWvQueryWrapper.eq("goods_No",materialCode);
                         List<BusiStockWv> list1 = busiStockWvService.list(stockWvQueryWrapper);
                         if(!CollectionUtils.isEmpty(list1)){
                             List<BusiStock> temp = new ArrayList<>();

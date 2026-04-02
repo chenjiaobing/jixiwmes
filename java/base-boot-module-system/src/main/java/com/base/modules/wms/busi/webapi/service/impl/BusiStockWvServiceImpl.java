@@ -94,14 +94,14 @@ public class BusiStockWvServiceImpl extends ServiceImpl<BusiStockWvMapper, BusiS
         return list(qwStock);
     }
     @Override
-    public List<BusiStockWv> getByStackNo(String whNo,String stackNo, String storageType) {
-        return getByStackNo(whNo,stackNo,storageType,null);
+    public List<BusiStockWv> getByStackNo(String warehouseCode,String stackNo, String storageType) {
+        return getByStackNo(warehouseCode,stackNo,storageType,null);
     }
     @Override
-    public List<BusiStockWv> getByStackNo(String whNo,String stackNo, String storageType,String userType) {
+    public List<BusiStockWv> getByStackNo(String warehouseCode,String stackNo, String storageType,String userType) {
         LambdaQueryWrapper<BusiStockWv> qwStock = new LambdaQueryWrapper<>();
         qwStock.in(BusiStockWv::getStackNo,stackNo.split(","));
-        qwStock.eq(BusiStockWv::getWhNo,whNo);
+        qwStock.eq(BusiStockWv::getWarehouseCode,warehouseCode);
         qwStock.gt(BusiStockWv::getStockNum,0);
         if (StringUtils.isNotBlank(storageType)) {
             qwStock.in(BusiStockWv::getStorageType,storageType.split(","));
@@ -113,10 +113,10 @@ public class BusiStockWvServiceImpl extends ServiceImpl<BusiStockWvMapper, BusiS
     }
 
     @Override
-    public List<BusiStockWv> getByStackNo(String whNo,String stackNo, String storageType,String userType,String goodsNo) {
+    public List<BusiStockWv> getByStackNo(String warehouseCode,String stackNo, String storageType,String userType,String materialCode) {
         LambdaQueryWrapper<BusiStockWv> qwStock = new LambdaQueryWrapper<>();
         qwStock.in(BusiStockWv::getStackNo,stackNo.split(","));
-        qwStock.eq(BusiStockWv::getWhNo,whNo);
+        qwStock.eq(BusiStockWv::getWarehouseCode,warehouseCode);
         qwStock.gt(BusiStockWv::getStockNum,0);
         if (StringUtils.isNotBlank(storageType)) {
             qwStock.in(BusiStockWv::getStorageType,storageType.split(","));
@@ -124,8 +124,8 @@ public class BusiStockWvServiceImpl extends ServiceImpl<BusiStockWvMapper, BusiS
         if (StringUtils.isNotBlank(userType)) {
             qwStock.eq(BusiStockWv::getUseType,userType);
         }
-        if (StringUtils.isNotBlank(goodsNo)) {
-            qwStock.eq(BusiStockWv::getGoodsNo,goodsNo);
+        if (StringUtils.isNotBlank(materialCode)) {
+            qwStock.eq(BusiStockWv::getMaterialCode,materialCode);
         }
         return list(qwStock);
     }

@@ -115,7 +115,7 @@ public class ShiroRealm extends AuthorizingRealm {
         log.debug("———校验token是否有效————checkUserTokenIsEffect——————— "+ token);
 //        LoginUser loginUser = commonAPI.getUserByName(username);
         //todo redis解析出loginuser
-        LoginUser loginUser = (LoginUser)redisUtil.get(org.jeecg.common.constant.CommonConstant.PREFIX_USER_TOKEN + token);
+        LoginUser loginUser = (LoginUser)redisUtil.get(CommonConstant.PREFIX_USER_TOKEN + token);
         if (loginUser == null) {
             throw new AuthenticationException("用户不存在!");
         }

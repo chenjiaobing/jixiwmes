@@ -37,7 +37,7 @@ import utils from "../../../utils/utils.js"
 		setup() {
 			const { proxy } = getCurrentInstance()
 			const inputIndex = ref(-1)
-			const whNo = ref("")
+			const warehouseCode = ref("")
 			const params = reactive({
 				pageNo: 1,
 				pageSize: 10
@@ -77,7 +77,7 @@ import utils from "../../../utils/utils.js"
 			}]
 			
 			onShow(() => {
-				whNo.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+				warehouseCode.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			})
 			
 			const resetFocus = (e) => {
@@ -105,7 +105,7 @@ import utils from "../../../utils/utils.js"
 				uni.showLoading({title: '请稍后', mask: true});
 				let data = {
 					listType: "SXchengzhong",// 操作类型
-					query02: whNo.value,// 仓库
+					query02: warehouseCode.value,// 仓库
 					query03: e.query01,// 叉板
 					query04: e.query30,// 重量
 				}
@@ -126,7 +126,7 @@ import utils from "../../../utils/utils.js"
 				let data = {
 					params: {
 						listType: 'sxchengzhing',
-						query02: whNo.value,
+						query02: warehouseCode.value,
 						query04: value.value,
 					}
 				}

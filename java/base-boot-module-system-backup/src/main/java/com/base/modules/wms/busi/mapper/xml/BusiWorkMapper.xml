@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiWorkMapper">
+
+    <select id="getStatusTotal" resultType="java.util.Map">
+        SELECT
+        COUNT(CASE WHEN a.status = '未完成' THEN a.id ELSE NULL END) as wwc,
+        COUNT(CASE WHEN a.status = '已完成' THEN a.id ELSE NULL END) as ywc,
+        COUNT(CASE WHEN a.status = '已取消' THEN a.id ELSE NULL END) as yqx
+        FROM
+        busi_work a
+        where a.IS_DEL = 0
+        <if test="auth != null and auth != ''">
+            ${auth}
+        </if>
+    </select>
+</mapper>

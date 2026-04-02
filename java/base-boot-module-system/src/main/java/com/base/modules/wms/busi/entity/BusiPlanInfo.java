@@ -84,11 +84,11 @@ public class BusiPlanInfo implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**车间*/
 	@Excel(name = "车间", width = 15)
     @ApiModelProperty(value = "车间")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**计划数量*/
 	@Excel(name = "计划数量", width = 15)
     @ApiModelProperty(value = "计划数量")

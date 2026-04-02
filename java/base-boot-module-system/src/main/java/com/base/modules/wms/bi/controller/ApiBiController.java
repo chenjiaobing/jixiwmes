@@ -263,9 +263,9 @@ public class ApiBiController {
                 BigDecimal hour = taskIm.getLimitHour() != null ? taskIm.getLimitHour() : BigDecimal.ZERO;
                 Date date = DateUtil.addDays(taskIm.getReqTime(), hour.intValue());
 
-                map.put("supply_name",taskIm.getSuplyCode());
-                map.put("goods_no",taskIm.getGoodsNo());
-                map.put("goods_name",taskIm.getGoodsName());
+                map.put("supplier_name",taskIm.getSupplierCode());
+                map.put("material_code",taskIm.getMaterialCode());
+                map.put("material_name",taskIm.getMaterialName());
                 map.put("request_com_time",DateUtils.date2Str(date,DateUtils.datetimeFormat.get()));
                 map.put("current_area",taskIm.getSourceStorage());
                 maps.add(map);
@@ -442,8 +442,8 @@ public class ApiBiController {
         List<Map<String,String>> maps = new ArrayList<>();
         for (BusiTaskIm taskIm : list) {
             Map<String,String> map = new HashMap<>();
-            map.put("goods_no",taskIm.getGoodsNo());
-            map.put("goods_name",taskIm.getGoodsName());
+            map.put("material_code",taskIm.getMaterialCode());
+            map.put("material_name",taskIm.getMaterialName());
             map.put("plan_need_time",DateUtils.date2Str(taskIm.getWorkClassDate(),DateUtils.datetimeFormat.get()));
             map.put("current_area",taskIm.getSourceStorage());
             maps.add(map);
@@ -567,8 +567,8 @@ public class ApiBiController {
         List<Map<String,String>> maps = new ArrayList<>();
         for (BusiTaskIm taskIm : list) {
             Map<String,String> map = new HashMap<>();
-            map.put("goods_no",taskIm.getGoodsNo());
-            map.put("goods_name",taskIm.getGoodsName());
+            map.put("material_code",taskIm.getMaterialCode());
+            map.put("material_name",taskIm.getMaterialName());
             map.put("plan_need_time",DateUtils.date2Str(taskIm.getWorkClassDate(),DateUtils.datetimeFormat.get()));
             map.put("current_area",taskIm.getSourceStorage());
             maps.add(map);
@@ -654,8 +654,8 @@ public class ApiBiController {
         List<Map<String,String>> maps = new ArrayList<>();
         for (BusiTaskIm taskIm : list) {
             Map<String,String> map = new HashMap<>();
-            map.put("goods_no",taskIm.getGoodsNo());
-            map.put("goods_name",taskIm.getGoodsName());
+            map.put("material_code",taskIm.getMaterialCode());
+            map.put("material_name",taskIm.getMaterialName());
             map.put("plan_need_time",DateUtils.date2Str(taskIm.getWorkClassDate(),DateUtils.datetimeFormat.get()));
             map.put("current_area",taskIm.getSourceStorage());
             maps.add(map);
@@ -740,8 +740,8 @@ public class ApiBiController {
         List<Map<String,String>> maps = new ArrayList<>();
         for (BusiTaskIm taskIm : list) {
             Map<String,String> map = new HashMap<>();
-            map.put("goods_no",taskIm.getGoodsNo());
-            map.put("goods_name",taskIm.getGoodsName());
+            map.put("material_code",taskIm.getMaterialCode());
+            map.put("material_name",taskIm.getMaterialName());
             map.put("plan_need_time",DateUtils.date2Str(taskIm.getWorkClassDate(),DateUtils.datetimeFormat.get()));
             map.put("current_area",taskIm.getSourceStorage());
             maps.add(map);
@@ -826,8 +826,8 @@ public class ApiBiController {
         List<Map<String,String>> maps = new ArrayList<>();
         for (BusiTaskIm taskIm : list) {
             Map<String,String> map = new HashMap<>();
-            map.put("goods_no",taskIm.getGoodsNo());
-            map.put("goods_name",taskIm.getGoodsName());
+            map.put("material_code",taskIm.getMaterialCode());
+            map.put("material_name",taskIm.getMaterialName());
             map.put("plan_need_time",DateUtils.date2Str(taskIm.getWorkClassDate(),DateUtils.datetimeFormat.get()));
             map.put("current_area",taskIm.getSourceStorage());
             maps.add(map);

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.WmsPdaMapper">
+
+    <select id="queryListType01" resultType="com.base.modules.wms.busi.pdaapi.entity.ApiResultEntity">
+        ${querySql}
+    </select>
+    <select id="queryListType02" resultType="com.base.modules.wms.busi.pdaapi.entity.ApiResultEntity">
+        ${querySql}
+    </select>
+
+    <select id="queryListType03" resultType="java.util.HashMap">
+        ${querySql}
+    </select>
+
+    <select id="querydetailListType02" resultType="com.base.modules.wms.busi.pdaapi.entity.ApiEntity">
+        ${querySql}
+    </select>
+
+    <select id="querydetailListType03" resultType="java.util.HashMap">
+        ${querySql}
+    </select>
+
+
+
+</mapper>

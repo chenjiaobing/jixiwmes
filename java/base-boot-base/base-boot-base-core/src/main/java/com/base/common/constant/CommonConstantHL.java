@@ -2,7 +2,7 @@ package com.base.common.constant;
 
 public interface CommonConstantHL {
     //仓库
-    String TASK_WH_NO = "A0000001";
+    String TASK_warehouse_code = "A0000001";
 
     String TASK_TY_0 = "0";
     String TASK_TY_1 = "1";

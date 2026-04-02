@@ -74,9 +74,9 @@ public class WmsCheckUtil {
         if("YGZLTB".equals(datatype)){
             BaseUserPage  baseUserPage =  (BaseUserPage) o;
             //查询仓库是否存在
-            if(StringUtils.isNotEmpty(baseUserPage.getWhNo())){
+            if(StringUtils.isNotEmpty(baseUserPage.getWarehouseCode())){
                 LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-                qw.eq(ConfWh::getWhNo,baseUserPage.getWhNo());
+                qw.eq(ConfWh::getWarehouseCode,baseUserPage.getWarehouseCode());
                 ConfWh confWh = confWhService.getOne(qw,false);
                 if(confWh == null){
                     throw new JeecgBootException("T006(01):仓库不存在");
@@ -135,12 +135,12 @@ public class WmsCheckUtil {
             }
 
             //查询仓库是否存在
-            if(StringUtils.isNotEmpty(baseGoodsPage.getWhNo())){
+            if(StringUtils.isNotEmpty(baseGoodsPage.getWarehouseCode())){
                 LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-                qw.eq(ConfWh::getWhNo,baseGoodsPage.getWhNo());
+                qw.eq(ConfWh::getWarehouseCode,baseGoodsPage.getWarehouseCode());
                 ConfWh confWh = confWhService.getOne(qw,false);
                 if(confWh == null){
-                    throw new JeecgBootException(String.format("T006(08):%s仓库不存在",baseGoodsPage.getWhNo()));
+                    throw new JeecgBootException(String.format("T006(08):%s仓库不存在",baseGoodsPage.getWarehouseCode()));
                 }
             }else {
                 throw new JeecgBootException("T006(09):仓库为空");
@@ -151,12 +151,12 @@ public class WmsCheckUtil {
         }else if("TCDJTB".equals(datatype)){
             BusiDayPlan busiDayPlan =  (BusiDayPlan) o;
              //查询仓库
-            if(StringUtils.isNotEmpty(busiDayPlan.getWhNo())){
+            if(StringUtils.isNotEmpty(busiDayPlan.getWarehouseCode())){
                 LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-                qw.eq(ConfWh::getWhNo,busiDayPlan.getWhNo());
+                qw.eq(ConfWh::getWarehouseCode,busiDayPlan.getWarehouseCode());
                 ConfWh confWh = confWhService.getOne(qw,false);
                 if(confWh == null){
-                    throw new JeecgBootException(String.format("T006(10):%s仓库不存在",busiDayPlan.getWhNo()));
+                    throw new JeecgBootException(String.format("T006(10):%s仓库不存在",busiDayPlan.getWarehouseCode()));
                 }
             }else {
                 throw new JeecgBootException("T006(11):仓库为空");
@@ -180,7 +180,7 @@ public class WmsCheckUtil {
             //查询物料
             if(StringUtils.isNotEmpty(busiDayPlan.getPartCode())){
                 LambdaQueryWrapper<BaseGoods> basegoodsqw = new LambdaQueryWrapper<>();
-                basegoodsqw.eq(BaseGoods::getGoodsNo,busiDayPlan.getPartCode());
+                basegoodsqw.eq(BaseGoods::getMaterialCode,busiDayPlan.getPartCode());
                 //查询物料
                 BaseGoods baseGoods = baseGoodsService.getOne(basegoodsqw,false);
                 if(baseGoods == null){
@@ -195,25 +195,25 @@ public class WmsCheckUtil {
         }else if("TBDJTBRK".equals(datatype)){
             BusiImPage busiImPage =  (BusiImPage) o;
             //查询仓库
-            if(StringUtils.isNotEmpty(busiImPage.getWhNo())){
+            if(StringUtils.isNotEmpty(busiImPage.getWarehouseCode())){
                 LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-                qw.eq(ConfWh::getWhNo,busiImPage.getWhNo());
+                qw.eq(ConfWh::getWarehouseCode,busiImPage.getWarehouseCode());
                 ConfWh confWh = confWhService.getOne(qw,false);
                 if(confWh == null){
-                    throw new JeecgBootException(String.format("T006(16):%s仓库不存在",busiImPage.getWhNo()));
+                    throw new JeecgBootException(String.format("T006(16):%s仓库不存在",busiImPage.getWarehouseCode()));
                 }
             }else {
                 throw new JeecgBootException("T006(17):仓库为空");
             }
 
             //供应商
-            if(StringUtils.isNotEmpty(busiImPage.getSuplyCode())){
+            if(StringUtils.isNotEmpty(busiImPage.getSupplierCode())){
                 LambdaQueryWrapper<BaseSupply> baseSupplyPageQw = new LambdaQueryWrapper<>();
-                baseSupplyPageQw.eq(BaseSupply::getSupplyNo,busiImPage.getSuplyCode());
+                baseSupplyPageQw.eq(BaseSupply::getSupplyNo,busiImPage.getSupplierCode());
                 //查询供应商是否存在
                 BaseSupply baseSupply = baseSupplyService.getOne(baseSupplyPageQw,false);
                 if(baseSupply != null){
-                    throw new JeecgBootException(String.format("T006(18):%s客户不存在",busiImPage.getSuplyCode()));
+                    throw new JeecgBootException(String.format("T006(18):%s客户不存在",busiImPage.getSupplierCode()));
                 }
             }else {
                 throw new JeecgBootException("T006(19):客户为空");
@@ -222,13 +222,13 @@ public class WmsCheckUtil {
             //物料
             List<BusiImInfo> busiImInfoList = busiImPage.getBusiImInfoList();
             for (BusiImInfo busiImInfo : busiImInfoList) {
-                if(StringUtils.isNotEmpty(busiImInfo.getGoodsNo())){
+                if(StringUtils.isNotEmpty(busiImInfo.getMaterialCode())){
                     LambdaQueryWrapper<BaseGoods> basegoodsqw = new LambdaQueryWrapper<>();
-                    basegoodsqw.eq(BaseGoods::getGoodsNo,busiImInfo.getGoodsNo());
+                    basegoodsqw.eq(BaseGoods::getMaterialCode,busiImInfo.getMaterialCode());
                     //查询物料
                     BaseGoods baseGoods = baseGoodsService.getOne(basegoodsqw,false);
                     if(baseGoods != null){
-                        throw new JeecgBootException(String.format("T006(20):%s物料不存在",busiImInfo.getGoodsNo()));
+                        throw new JeecgBootException(String.format("T006(20):%s物料不存在",busiImInfo.getMaterialCode()));
                     }
                 }else {
                     throw new JeecgBootException("T006(21):物料为空");
@@ -296,7 +296,7 @@ public class WmsCheckUtil {
         BusiOm busiOm = busiOmService.getOne(qw2,false);
         List<BusiDayPlan> taskList = new ArrayList<>();
         //查询仓库是否开启了状态审批
-        ConfWhControl confWhControl = (ConfWhControl)wmsRedisUtil.queryConfTableType("conf_wh_control", busiOm.getWhNo(), null, null, null, null, null, null, null, null, null);
+        ConfWhControl confWhControl = (ConfWhControl)wmsRedisUtil.queryConfTableType("conf_wh_control", busiOm.getWarehouseCode(), null, null, null, null, null, null, null, null, null);
         if(confWhControl != null) {
             if (StringUtils.isNotEmpty(confWhControl.getTallyType()) && "1".equals(confWhControl.getTallyType())) {
                 LambdaQueryWrapper<BusiDayPlan> qwBusiDayPlan = new LambdaQueryWrapper<>();

@@ -6,8 +6,8 @@
 <a-form-model ref="form" :model="model" :rules="validatorRules" >
         <a-row>
           <a-col :span="8">
-            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择仓库')" />
+            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+              <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择仓库')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="8" >
@@ -201,7 +201,7 @@
         // 新增时子表默认添加几行空数据
         addDefaultRowNum: 1,
         validatorRules: {
-           whNo: [ { required: true, message: '请选择仓库'}, ],
+           warehouseCode: [ { required: true, message: '请选择仓库'}, ],
            omsGoodsName: [ { required: true, message: '请输入物料名称'}, ],
            omsGoodsCode: [ { required: true, message: '请输入物料件号'}, ],
            actDay: [ { required: true, message: '请输入有效期（天）'}, ],
@@ -225,7 +225,7 @@
             type: FormTypes.popup,
             popupCode: 'oms_goods',
             destFields: 'omsGoodsConfigCode,omsGoodsName',
-            orgFields: 'oms_goods_code,oms_goods_name',
+            orgFields: 'oms_goods_code,oms_material_name',
             width: '200px',
             placeholder: '请输入${title}',
             validateRules: [{ required: true, message: '${title}不能为空' }],

@@ -66,7 +66,7 @@ public class SPSStockManageJob implements Job {
         LambdaQueryWrapper<BaseBin> qwBin = new LambdaQueryWrapper<>();
         qwBin.eq(BaseBin::getGoodsStorTypeNo,BASE_STORETYPE_SPSFJQ);
         if (StringUtils.isNotBlank(parameter)) {
-            qwBin.eq(BaseBin::getWhNo,parameter);
+            qwBin.eq(BaseBin::getWarehouseCode,parameter);
         }
         List<BaseBin> bins = binService.list(qwBin);
 
@@ -75,40 +75,40 @@ public class SPSStockManageJob implements Job {
         for (BaseBin bin : bins) {
             String binNo = bin.getBinNo();
 
-            BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(bin.getWhNo(),
+            BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(bin.getWarehouseCode(),
                     null,null,BASE_STORETYPE_SPSFJQ,binNo);
             if (transportStor == null) {
                 log.info("运输仓位不存在， 仓位：{}",bin.getBinNo());
                 continue;
             }
-            String goodsNo = transportStor.getGoodsNo();
+            String materialCode = transportStor.getMaterialCode();
             String supplyNo = transportStor.getSupplyNo();
 
-            BaseGoods baseGoods = wmsGoodsUtil.getGoods(goodsNo);
+            BaseGoods baseGoods = wmsGoodsUtil.getGoods(materialCode);
             if (baseGoods == null){
-                log.info("SPS补充计划件号不存在:"+goodsNo);
+                log.info("SPS补充计划件号不存在:"+materialCode);
                 continue;
             }
 
             LambdaQueryWrapper<BaseGoodsTransportStor> qwTran = new LambdaQueryWrapper<>();
-            qwTran.eq(BaseGoodsTransportStor::getGoodsNo,goodsNo);
+            qwTran.eq(BaseGoodsTransportStor::getMaterialCode,materialCode);
             qwTran.eq(BaseGoodsTransportStor::getStorTypeNo,BASE_STORETYPE_SPSFJQ);
             int count = transportStorService.count(qwTran);
             if (count > 1){
                 // 有多个供应商的话就跳过，因为已经用日计划补过货了
-                log.info("SPS补充计划有多个供应商的跳过:"+goodsNo);
+                log.info("SPS补充计划有多个供应商的跳过:"+materialCode);
                 continue;
             }
 
             LambdaQueryWrapper<BusiDayPlan> qwDay = new LambdaQueryWrapper<>();
             qwDay.eq(BusiDayPlan::getPlanType,PLAN_TYPE_SPSCK);
-            qwDay.eq(BusiDayPlan::getPartCode,goodsNo);
+            qwDay.eq(BusiDayPlan::getPartCode,materialCode);
             qwDay.eq(BusiDayPlan::getStaCode,binNo);
             qwDay.eq(BusiDayPlan::getOrderStatus,TASK_DAYPLAN_STATUS_WWC);
             int dayCount = dayPlanService.count(qwDay);
             if (dayCount > 0){
                 // 有未完成的补货计划就跳过
-                log.info("SPS有未完成的补货计划:"+goodsNo);
+                log.info("SPS有未完成的补货计划:"+materialCode);
                 continue;
             }
 
@@ -116,7 +116,7 @@ public class SPSStockManageJob implements Job {
             QueryWrapper<BusiStockWv> qwStock = new QueryWrapper<>();
             qwStock.select(" sum(stock_num) stock_num ");
             qwStock.eq("storage_code",binNo);
-            qwStock.eq("goods_no",goodsNo);
+            qwStock.eq("material_code",materialCode);
             qwStock.eq("suply_code",supplyNo);
             BusiStockWv stockWv = stockWvService.getOne(qwStock, false);
             BigDecimal stockNum = stockWv != null ? stockWv.getStockNum() : BigDecimal.ZERO;
@@ -124,15 +124,15 @@ public class SPSStockManageJob implements Job {
             BigDecimal maxBin = new BigDecimal(StringUtils.isNotBlank(transportStor.getMaxBin()) ? transportStor.getMaxBin() : "100");
             BigDecimal minBin = new BigDecimal(StringUtils.isNotBlank(transportStor.getMinBin()) ? transportStor.getMinBin() : "10");
 
-            BaseGoodsSupply goodsSupply = goodsSupplyService.getByWhNoGoods(bin.getWhNo(), goodsNo, supplyNo);
+            BaseGoodsSupply goodsSupply = goodsSupplyService.getByWhNoGoods(bin.getWarehouseCode(), materialCode, supplyNo);
             if (goodsSupply == null) {
-                log.info("SPS供应商物料信息不存在:"+goodsNo+":"+supplyNo);
+                log.info("SPS供应商物料信息不存在:"+materialCode+":"+supplyNo);
                 continue;
             }
             double boxNum = Double.parseDouble(StringUtils.isNotBlank(goodsSupply.getEachDBoxNum()) ? goodsSupply.getEachDBoxNum() : "1");
 
             if (stockNum.compareTo(minBin) > 0){
-                log.info("SPS仓位库存充足"+goodsNo+":"+bin.getBinNo());
+                log.info("SPS仓位库存充足"+materialCode+":"+bin.getBinNo());
                 continue;
             }
             // 应补充箱数
@@ -142,18 +142,18 @@ public class SPSStockManageJob implements Job {
             int bcNum =(int) (bcBoxNum * boxNum);
 
             BusiDayPlan dayPlan = new BusiDayPlan();
-            dayPlan.setWhNo(bin.getWhNo());
+            dayPlan.setWarehouseCode(bin.getWarehouseCode());
             dayPlan.setSysOrgCode("A01");
-            dayPlan.setWhCusCode(bin.getWhNo());
+            dayPlan.setWhCusCode(bin.getWarehouseCode());
             dayPlan.setFacName("1000");
             String planId = generateCodeUtil.generateCode(TABLE_NAME_BUSI_DAY_PLAN, CODE_TYPE_PLANID);
             dayPlan.setPlanId(planId);
             dayPlan.setSupCusCode(supplyNo);
-            dayPlan.setSupCusName(goodsSupply.getSupplyName());
+            dayPlan.setSupCusName(goodsSupply.getSupplierName());
             dayPlan.setXkGoodsNo(goodsSupply.getSupplyGoodsNo());
             dayPlan.setNum(bcNum);
-            dayPlan.setPartName(goodsSupply.getGoodsName());
-            dayPlan.setPartCode(goodsNo);
+            dayPlan.setPartName(goodsSupply.getMaterialName());
+            dayPlan.setPartCode(materialCode);
             dayPlan.setNeedTime(new Date());
             dayPlan.setHyProxy("");
             dayPlan.setHyProxyName("");
@@ -180,7 +180,7 @@ public class SPSStockManageJob implements Job {
             dayPlan.setStaCode(binNo);
             dayPlan.setUnpackNum("0");
 
-            BaseGoods goods = goodsService.getByGoodsNo(goodsNo);
+            BaseGoods goods = goodsService.getByGoodsNo(materialCode);
             if (goods != null){
                 dayPlan.setRefuReas(goods.getGoodsType());
             }

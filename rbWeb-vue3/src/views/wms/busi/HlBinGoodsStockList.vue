@@ -7,12 +7,12 @@
         <a-row :gutter='24'>
           <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('卷烟编码')">
-              <a-input :placeholder="$t('请输入')" v-model='queryParam.goodsNo'></a-input>
+              <a-input :placeholder="$t('请输入')" v-model='queryParam.materialCode'></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl='6' :lg='7' :md='8' :sm='24'>
             <a-form-item :label="$t('卷烟名称')">
-              <a-input :placeholder="$t('请输入')" v-model='queryParam.goodsName'></a-input>
+              <a-input :placeholder="$t('请输入')" v-model='queryParam.materialName'></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl='6' :lg='7' :md='8' :sm='24'>
@@ -259,12 +259,12 @@ export default {
         {
           title: this.$t('卷烟编码'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('卷烟名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('库存数量(条)'),
@@ -348,7 +348,7 @@ export default {
   },
   methods: {
     onYiKuClick(e) {
-      if (e.goodsNo == null || e.goodsNo == '') {
+      if (e.materialCode == null || e.materialCode == '') {
         this.$message.warning(this.$t('该库位暂无物料库存，不可移库！'))
         return
       }
@@ -420,8 +420,8 @@ export default {
     getSuperFieldList() {
       let fieldList = []
       fieldList.push({ type: 'string', value: 'binNo', text: '库位编码', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsNo', text: '卷烟编码', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsName', text: '卷烟名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialCode', text: '卷烟编码', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '卷烟名称', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'stockNum', text: '库存数量(条)', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'jstocknum', text: '库存数量(件)', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'wstocknum', text: '库存数量(万支)', dictCode: '' })

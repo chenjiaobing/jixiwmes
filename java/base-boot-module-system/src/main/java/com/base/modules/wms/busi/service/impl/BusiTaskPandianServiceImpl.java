@@ -139,16 +139,16 @@ public void generatePandian(BusiPandianCmpre pandian, String taskPdType,String t
         pd.setLinkLineItemNo("");
         pd.setStackNo(pandian.getStackno());
         pd.setIsYueku("");
-        pd.setGoodsNo(pandian.getGoodsno());
-        pd.setGoodsName(pandian.getGoodsname());
-        pd.setSuplyCode(pandian.getSuplyCode());
-        pd.setSuplyName(pandian.getSuplyName());
+        pd.setMaterialCode(pandian.getGoodsno());
+        pd.setMaterialName(pandian.getGoodsname());
+        pd.setSupplierCode(pandian.getSupplierCode());
+        pd.setSupplierName(pandian.getSupplierName());
         pd.setConfirmNum(new BigDecimal("0"));
         pd.setRemark(pandian.getRemark());
         pd.setEveryBoxNum(pandian.getEveryBoxNum());
         pd.setChkBoxNum(pandian.getChkBoxNum());
         pd.setZeroBoxNum(pandian.getZeroBoxNum());
-        pd.setWhNo(pandian.getWhNo());
+        pd.setWarehouseCode(pandian.getWarehouseCode());
         pd.setUseType(pandian.getUseType());
         pd.setAttr5(pandian.getRemark());
         this.save(pd);
@@ -191,12 +191,12 @@ public void generatePandian(List<BusiPandianCmpre> pandians, String taskPdType,S
         }catch (Exception e){
         }
         Map<String, List<BusiStock>> stockMap = stocks.stream().collect(Collectors.groupingBy(item -> {
-            String whNo = item.getWhNo();
+            String warehouseCode = item.getWarehouseCode();
             String stackNo = item.getStackNo();
-            String goodsNo = item.getGoodsNo();
-            String key = whNo;
-            if (StringUtils.isNotBlank(goodsNo)) {
-                key = key + goodsNo;
+            String materialCode = item.getMaterialCode();
+            String key = warehouseCode;
+            if (StringUtils.isNotBlank(materialCode)) {
+                key = key + materialCode;
             }
             if (StringUtils.isNotBlank(stackNo)) {
                 key = key + stackNo;
@@ -252,27 +252,27 @@ public void generatePandian(List<BusiPandianCmpre> pandians, String taskPdType,S
             pd.setLinkLineItemNo("");
             pd.setStackNo(pandian.getStackno());
             pd.setIsYueku("");
-            pd.setGoodsNo(pandian.getGoodsno());
-            pd.setGoodsName(pandian.getGoodsname());
-            pd.setSuplyCode(pandian.getSuplyCode());
-            pd.setSuplyName(pandian.getSuplyName());
+            pd.setMaterialCode(pandian.getGoodsno());
+            pd.setMaterialName(pandian.getGoodsname());
+            pd.setSupplierCode(pandian.getSupplierCode());
+            pd.setSupplierName(pandian.getSupplierName());
             pd.setConfirmNum(new BigDecimal("0"));
             pd.setRemark(pandian.getRemark());
             pd.setEveryBoxNum(pandian.getEveryBoxNum());
             pd.setChkBoxNum(pandian.getChkBoxNum());
             pd.setZeroBoxNum(pandian.getZeroBoxNum());
-            pd.setWhNo(pandian.getWhNo());
+            pd.setWarehouseCode(pandian.getWarehouseCode());
             pd.setUseType(pandian.getUseType());
             pd.setAttr5(pandian.getRemark());
             taskPandians.add(pd);
             String pddj = dictService.getTextByCode("busipandianconf", "isdongjie");
             if("Y".equals(pddj)){
-                String whNo = pd.getWhNo();
+                String warehouseCode = pd.getWarehouseCode();
                 String stackNo = pd.getStackNo();
-                String goodsNo = pd.getGoodsNo();
-                String key = whNo;
-                if (StringUtils.isNotBlank(goodsNo)) {
-                    key = key + goodsNo;
+                String materialCode = pd.getMaterialCode();
+                String key = warehouseCode;
+                if (StringUtils.isNotBlank(materialCode)) {
+                    key = key + materialCode;
                 }
                 if (StringUtils.isNotBlank(stackNo)) {
                     key = key + stackNo;
@@ -317,8 +317,8 @@ public void generatePandian(List<BusiPandianCmpre> pandians, String taskPdType,S
         pandianCmpreService.updateById(busiPandianCmpre);
         //更新实时库存
         QueryWrapper<BusiStockWv> qw = new QueryWrapper<>();
-        if(StringUtils.isNotBlank(busiTaskPandian.getWhNo())){//托盘码
-            qw.eq("wh_no",busiTaskPandian.getWhNo());
+        if(StringUtils.isNotBlank(busiTaskPandian.getWarehouseCode())){//托盘码
+            qw.eq("warehouse_code",busiTaskPandian.getWarehouseCode());
         }
         if(StringUtils.isNotBlank(busiTaskPandian.getStackNo())){//托盘码
             qw.eq("stack_no",busiTaskPandian.getStackNo());
@@ -329,8 +329,8 @@ public void generatePandian(List<BusiPandianCmpre> pandians, String taskPdType,S
         if(StringUtils.isNotBlank(busiTaskPandian.getSourceType())){//仓位编码
             qw.eq("stor_type_no",busiTaskPandian.getSourceType());
         }
-        if(StringUtils.isNotBlank(busiTaskPandian.getGoodsNo())){
-            qw.eq("goods_no",busiTaskPandian.getGoodsNo());
+        if(StringUtils.isNotBlank(busiTaskPandian.getMaterialCode())){
+            qw.eq("material_code",busiTaskPandian.getMaterialCode());
         }
 //        if(StringUtils.isNotBlank(busiTaskPandian.getProduceBatchNo())){
 //            qw.eq("produce_batch_no",busiTaskPandian.getProduceBatchNo());
@@ -506,8 +506,8 @@ public void generatePandian(List<BusiPandianCmpre> pandians, String taskPdType,S
 
             // 根据差异生成对应的复盘任务
             QueryWrapper<BusiStockWv> qw1 = new QueryWrapper<>();
-            if(StringUtils.isNotBlank(busiTaskPandian.getWhNo())){//托盘码
-                qw1.eq("wh_no",busiTaskPandian.getWhNo());
+            if(StringUtils.isNotBlank(busiTaskPandian.getWarehouseCode())){//托盘码
+                qw1.eq("warehouse_code",busiTaskPandian.getWarehouseCode());
             }
             if(StringUtils.isNotBlank(busiTaskPandian.getStackNo())){//托盘码
                 qw1.eq("stack_no",busiTaskPandian.getStackNo());
@@ -518,8 +518,8 @@ public void generatePandian(List<BusiPandianCmpre> pandians, String taskPdType,S
             if(StringUtils.isNotBlank(busiTaskPandian.getSourceType())){//仓位编码
                 qw1.eq("stor_type_no",busiTaskPandian.getSourceType());
             }
-            if(StringUtils.isNotBlank(busiTaskPandian.getGoodsNo())){
-                qw1.eq("goods_no",busiTaskPandian.getGoodsNo());
+            if(StringUtils.isNotBlank(busiTaskPandian.getMaterialCode())){
+                qw1.eq("material_code",busiTaskPandian.getMaterialCode());
             }
             list = busiStockWvService.list(qw1);
             BusiStockWv stockWv = null;
@@ -553,10 +553,10 @@ public void generatePandian(List<BusiPandianCmpre> pandians, String taskPdType,S
         pandian.setAttr2(taskPandian.getTaskNo());
         pandian.setStortypeno(busiStock.getStorTypeNo());
         pandian.setStortypename(busiStock.getStorTypeName());
-        pandian.setSuplyCode(busiStock.getSuplyCode());
-        pandian.setSuplyName(busiStock.getSuplyName());
-        pandian.setGoodsno(busiStock.getGoodsNo());
-        pandian.setGoodsname(busiStock.getGoodsName());
+        pandian.setSupplierCode(busiStock.getSupplierCode());
+        pandian.setSupplierName(busiStock.getSupplierName());
+        pandian.setGoodsno(busiStock.getMaterialCode());
+        pandian.setGoodsname(busiStock.getMaterialName());
         pandian.setGoodsbinno(busiStock.getStorageCode());
         pandian.setBatch(busiStock.getImBatchNo());
         pandian.setStocknum(busiStock.getStockNum().toString());

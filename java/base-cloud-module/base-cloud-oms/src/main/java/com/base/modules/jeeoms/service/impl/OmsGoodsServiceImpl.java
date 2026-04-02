@@ -99,7 +99,7 @@ public class OmsGoodsServiceImpl extends ServiceImpl<OmsGoodsMapper, OmsGoods> i
     public Result<?> SyncItems(OmsGoods omsGoods) {
         BaseGoodsPageVo baseGoodsPageVo = new BaseGoodsPageVo();
 		/**仓库编号*/
-        baseGoodsPageVo.setWhNo(omsGoods.getWhNo());
+        baseGoodsPageVo.setWarehouseCode(omsGoods.getWarehouseCode());
         baseGoodsPageVo.setActDay(omsGoods.getActDay());
         //默认值
         baseGoodsPageVo.setIsActDay(0);
@@ -114,8 +114,8 @@ public class OmsGoodsServiceImpl extends ServiceImpl<OmsGoodsMapper, OmsGoods> i
 		/**物料分类*/
         baseGoodsPageVo.setGoodsType(omsGoods.getOmsGoodsType());
 		/**物料编码*/
-        baseGoodsPageVo.setGoodsNo(omsGoods.getOmsGoodsCode());
-        baseGoodsPageVo.setGoodsName(omsGoods.getOmsGoodsName());
+        baseGoodsPageVo.setMaterialCode(omsGoods.getOmsGoodsCode());
+        baseGoodsPageVo.setMaterialName(omsGoods.getOmsGoodsName());
 		/**基本单位*/
         baseGoodsPageVo.setBasicUnit(omsGoods.getOmsGoodsUnit());
         try {
@@ -152,11 +152,11 @@ public class OmsGoodsServiceImpl extends ServiceImpl<OmsGoodsMapper, OmsGoods> i
             if (results.getCode()==200){
                 BaseSupplyVo baseSupplyVo = JSON.parseObject(results.getResult().toString(), BaseSupplyVo.class);
                 if (baseSupplyVo!=null){
-                    supplyVo.setWhNo(omsGoods.getWhNo());
+                    supplyVo.setWarehouseCode(omsGoods.getWarehouseCode());
                     /**供应商编码*/
                     supplyVo.setSupplyNo(baseSupplyVo.getSupplyNo());
                     /**供应商名称*/
-                    supplyVo.setSupplyName(baseSupplyVo.getSupplyZhName());
+                    supplyVo.setSupplierName(baseSupplyVo.getSupplyZhName());
                     /**供应商物料编码*/
                     supplyVo.setSupplyGoodsNo(omsGoods.getOmsGoodsCode());
                     /**堆码每层箱数*/

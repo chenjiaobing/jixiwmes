@@ -71,15 +71,15 @@ public class BaseGoodsPage {
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
 	@ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
 	@ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 	/**物料件号外部*/
 	@Excel(name = "物料件号外部", width = 15)
 	@ApiModelProperty(value = "物料件号外部")
-    private String goodsNoOut;
+    private String materialCodeOut;
 	/**物料层级*/
 	@Excel(name = "物料层级", width = 15)
 	@ApiModelProperty(value = "物料层级")
@@ -136,7 +136,7 @@ public class BaseGoodsPage {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
 	@ApiModelProperty(value = "仓库编号")
-	private String whNo;
+	private String warehouseCode;
 	/**长*/
 	@Excel(name = "长", width = 15)
 	@ApiModelProperty(value = "长")
@@ -226,12 +226,12 @@ public class BaseGoodsPage {
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
 	@ApiModelProperty(value = "供应商名称")
-	private String supplyName;
+	private String supplierName;
 
 	/**物料英文名*/
 	@Excel(name = "英文货品名称", width = 15)
 	@ApiModelProperty(value = "英文货品名称")
-	private String goodsNameEn;
+	private String materialNameEn;
 
 	/**客户长*/
 	@Excel(name = "客户长", width = 15)

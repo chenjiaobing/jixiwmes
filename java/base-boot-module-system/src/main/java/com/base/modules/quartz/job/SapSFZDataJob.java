@@ -81,7 +81,7 @@ public class SapSFZDataJob implements Job {
                     JSONObject object = new JSONObject();
                     object.put("DOCNR", imInfo.getId());
                     object.put("GCODE","01");
-                    object.put("WERKS",BASE_DEFAULT_WERKS_1000);
+                    object.put("factory",BASE_DEFAULT_factory_1000);
                     String orderTypeText = "";
                     String key = "";
                     try {
@@ -106,14 +106,14 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("LGORT",orderTypeText);
-                    object.put("MATNR",imInfo.getGoodsNo());
+                    object.put("MATNR",imInfo.getMaterialCode());
                     BigDecimal actNum = imInfo.getActNum() != null ? imInfo.getActNum() : BigDecimal.ZERO;
                     if (actNum.compareTo(BigDecimal.ZERO) == 0){
                         object.put("BDMNG",imInfo.getYsNum()); // 已收货数量
                     }else{
                         object.put("BDMNG",imInfo.getActNum());  // 审批通过时填写的实际收货数量
                     }
-                    object.put("LIFNR",imInfo.getSuplyCode());
+                    object.put("LIFNR",imInfo.getSupplierCode());
                     object.put("BUDAT",DateUtils.date2Str(imInfo.getCreateTime(),DateUtils.yyyyMMdd.get()));
                     jsonArray.add(object);
                     imInfos1.add(imInfo);
@@ -175,7 +175,7 @@ public class SapSFZDataJob implements Job {
                     JSONObject object = new JSONObject();
                     object.put("DOCNR",omInfo.getId());
                     object.put("GCODE","01");
-                    object.put("WERKS",BASE_DEFAULT_WERKS_1000);
+                    object.put("factory",BASE_DEFAULT_factory_1000);
                     String orderTypeText = "";
                     String key = "";
                     try{
@@ -198,9 +198,9 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("LGORT",orderTypeText);
-                    object.put("MATNR",omInfo.getGoodsNo());
+                    object.put("MATNR",omInfo.getMaterialCode());
                     object.put("BDMNG",omInfo.getPlanNum().subtract(omInfo.getClearNum() != null ? omInfo.getClearNum() : BigDecimal.ZERO).negate().intValue());
-                    object.put("LIFNR",omInfo.getSuplyCode());
+                    object.put("LIFNR",omInfo.getSupplierCode());
                     object.put("BUDAT",DateUtils.date2Str(omInfo.getCreateTime(),DateUtils.yyyyMMdd.get()));
                     jsonArray.add(object);
                     omInfos1.add(omInfo);
@@ -260,7 +260,7 @@ public class SapSFZDataJob implements Job {
                     JSONObject object = new JSONObject();
                     object.put("DOCNR",imInfo.getId());
                     object.put("GCODE","02");
-                    object.put("WERKS",BASE_DEFAULT_WERKS_1000);
+                    object.put("factory",BASE_DEFAULT_factory_1000);
 
                     String orderTypeText = "";
                     String key1 = "";
@@ -282,7 +282,7 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("LGORT",orderTypeText);
-                    object.put("MATNR",imInfo.getGoodsNo());
+                    object.put("MATNR",imInfo.getMaterialCode());
 
                     BigDecimal actNum = imInfo.getActNum() != null ? imInfo.getActNum() : BigDecimal.ZERO;
                     if (actNum.compareTo(BigDecimal.ZERO) == 0){
@@ -309,7 +309,7 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("UMLGO",orderTypeText1); // 目标位置
-                    object.put("LIFNR",imInfo.getSuplyCode());
+                    object.put("LIFNR",imInfo.getSupplierCode());
                     object.put("BUDAT",DateUtils.date2Str(imInfo.getCreateTime(),DateUtils.yyyyMMdd.get()));
                     jsonArray1.add(object);
                     imInfos1.add(imInfo);
@@ -330,7 +330,7 @@ public class SapSFZDataJob implements Job {
                     JSONObject object = new JSONObject();
                     object.put("DOCNR",omInfo.getId());
                     object.put("GCODE","02");
-                    object.put("WERKS",BASE_DEFAULT_WERKS_1000);
+                    object.put("factory",BASE_DEFAULT_factory_1000);
 
                     String orderTypeText = "";
                     String key = "";
@@ -355,7 +355,7 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("LGORT",orderTypeText);
-                    object.put("MATNR",omInfo.getGoodsNo());
+                    object.put("MATNR",omInfo.getMaterialCode());
                     object.put("BDMNG",omInfo.getPlanNum().subtract(omInfo.getClearNum() != null ? omInfo.getClearNum() : BigDecimal.ZERO).intValue());  // 出库数量
                     String orderTypeText1 =  "";
                     try {
@@ -374,7 +374,7 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("UMLGO",orderTypeText1); // 目标位置
-                    object.put("LIFNR",omInfo.getSuplyCode());
+                    object.put("LIFNR",omInfo.getSupplierCode());
                     object.put("BUDAT",DateUtils.date2Str(omInfo.getCreateTime(),DateUtils.yyyyMMdd.get()));
                     jsonArray1.add(object);
                     omInfos1.add(omInfo);
@@ -443,7 +443,7 @@ public class SapSFZDataJob implements Job {
                 Page<BusiTaskYiku> page = new Page<>(1,pageSize);
                 LambdaQueryWrapper<BusiTaskYiku> qwYk = new LambdaQueryWrapper<>();
                 qwYk.eq(BusiTaskYiku::getTaskStatus,TASK_STATUS_YWC);
-                qwYk.eq(BusiTaskYiku::getSourceType,BASE_DEFAULT_WERKS_1000);
+                qwYk.eq(BusiTaskYiku::getSourceType,BASE_DEFAULT_factory_1000);
                 qwYk.eq(BusiTaskYiku::getTaskType, TASK_TYPE_STYIKU);
                 qwYk.eq(BusiTaskYiku::getLinkType, "不良品退库");
                 qwYk.eq(BusiTaskYiku::getIsSync,BUSI_DEFAULT_STATUS_0);
@@ -454,7 +454,7 @@ public class SapSFZDataJob implements Job {
                     JSONObject object = new JSONObject();
                     object.put("DOCNR",yk.getId());
                     object.put("GCODE","02");
-                    object.put("WERKS",BASE_DEFAULT_WERKS_1000);
+                    object.put("factory",BASE_DEFAULT_factory_1000);
 
 
                     String orderTypeText = "";
@@ -471,7 +471,7 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("LGORT",orderTypeText);
-                    object.put("MATNR",yk.getGoodsNo());
+                    object.put("MATNR",yk.getMaterialCode());
                     object.put("BDMNG",yk.getTaskNum());  // 出库数量
                     String orderTypeText1 =  "";
                     String key =  "";
@@ -488,7 +488,7 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("UMLGO",orderTypeText1); // 目标位置
-                    object.put("LIFNR",yk.getSuplyCode());
+                    object.put("LIFNR",yk.getSupplierCode());
                     object.put("BUDAT",DateUtils.date2Str(yk.getCreateTime(),DateUtils.yyyyMMdd.get()));
                     jsonArray6.add(object);
                     yks1.add(yk);
@@ -547,7 +547,7 @@ public class SapSFZDataJob implements Job {
                     JSONObject object = new JSONObject();
                     object.put("DOCNR",omInfo.getId());
                     object.put("GCODE","05");
-                    object.put("WERKS",BASE_DEFAULT_WERKS_1000);
+                    object.put("factory",BASE_DEFAULT_factory_1000);
                     String orderTypeText = "";
                     String key = "";
                     try {
@@ -570,8 +570,8 @@ public class SapSFZDataJob implements Job {
                         continue;
                     }
                     object.put("LGORT",orderTypeText);
-                    object.put("MATNR",omInfo.getGoodsNo());
-                    object.put("LIFNR",omInfo.getSuplyCode());
+                    object.put("MATNR",omInfo.getMaterialCode());
+                    object.put("LIFNR",omInfo.getSupplierCode());
                     BigDecimal clearNum = BigDecimal.ZERO;
                     if (omInfo.getClearNum() != null) {
                         clearNum = omInfo.getClearNum();
@@ -652,7 +652,7 @@ public class SapSFZDataJob implements Job {
                     JSONObject object = new JSONObject();
                     object.put("DOCNR",omInfo.getId());
                     object.put("GCODE","02");
-                    object.put("WERKS",BASE_DEFAULT_WERKS_1000);
+                    object.put("factory",BASE_DEFAULT_factory_1000);
                     String orderTypeText = "";
                     try {
                         orderTypeText = sysDictService.queryDictTextByKey("KCDD_LGORT", omInfo.getAttr2());
@@ -669,7 +669,7 @@ public class SapSFZDataJob implements Job {
                         omInfoService.updateById(omInfo);
                         continue;
                     }
-                    object.put("MATNR",omInfo.getGoodsNo());
+                    object.put("MATNR",omInfo.getMaterialCode());
                     BigDecimal clearNum = BigDecimal.ZERO;
                     if (omInfo.getClearNum() != null) {
                         clearNum = omInfo.getClearNum();
@@ -694,7 +694,7 @@ public class SapSFZDataJob implements Job {
                     }
                     object.put("LGORT",orderTypeText1);
                     object.put("UMLGO",orderTypeText); // 目标位置
-                    object.put("LIFNR",omInfo.getSuplyCode());
+                    object.put("LIFNR",omInfo.getSupplierCode());
                     object.put("BUDAT",DateUtils.date2Str(omInfo.getCreateTime(),DateUtils.yyyyMMdd.get()));
                     jsonArray5.add(object);
                     omInfos1.add(omInfo);

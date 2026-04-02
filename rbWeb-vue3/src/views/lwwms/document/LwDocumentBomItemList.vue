@@ -165,7 +165,7 @@
           {
             title:'工厂',
             align:"center",
-            dataIndex: 'werks'
+            dataIndex: 'factory'
           },
           {
             title:'需求量',
@@ -228,7 +228,7 @@
         let fieldList=[];
         fieldList.push({type:'string',value:'matnr',text:'物料编码',dictCode:''})
         fieldList.push({type:'string',value:'maktx',text:'物料描述',dictCode:''})
-        fieldList.push({type:'string',value:'werks',text:'工厂',dictCode:''})
+        fieldList.push({type:'string',value:'factory',text:'工厂',dictCode:''})
         fieldList.push({type:'string',value:'bdmng',text:'需求量',dictCode:''})
         fieldList.push({type:'string',value:'erfme',text:'条目单位',dictCode:''})
         fieldList.push({type:'string',value:'statusitem',text:'状态',dictCode:''})

@@ -24,7 +24,7 @@ public class BusiStockHisServiceImpl extends ServiceImpl<BusiStockHisMapper, Bus
     private BusiStockHisMapper busiStockHisMapper;
 
     @Override
-    public IPage<BusiTaskImHis> getStockHisNum(Page<BusiTaskImHis> page, String goodsNo) {
-        return busiStockHisMapper.getStockHisNum(page,goodsNo);
+    public IPage<BusiTaskImHis> getStockHisNum(Page<BusiTaskImHis> page, String materialCode) {
+        return busiStockHisMapper.getStockHisNum(page,materialCode);
     }
 }

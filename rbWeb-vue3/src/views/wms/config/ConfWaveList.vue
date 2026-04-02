@@ -8,10 +8,10 @@
             <a-form-item :label="$t('仓库代码')">
               <!-- <j-dict-select-tag
                 :placeholder="$t('请选择仓库代码')"
-                v-model="queryParam.whNo"
-                dictCode="conf_wh,wh_name,wh_no"
+                v-model="queryParam.warehouseCode"
+                dictCode="conf_wh,wh_name,warehouse_code"
               /> -->
-              <a-input v-model="queryParam.whNo" :placeholder="$t('请输入仓库代码')"></a-input>
+              <a-input v-model="queryParam.warehouseCode" :placeholder="$t('请输入仓库代码')"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -186,12 +186,12 @@ export default {
         {
           title: this.$t('仓库代码'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'warehouseCode'
         },
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo_dictText'
+          dataIndex: 'warehouseCode_dictText'
         },
         {
           title: this.$t('波次名称'),
@@ -323,7 +323,7 @@ export default {
     initDictConfig() {},
     getSuperFieldList() {
       let fieldList = []
-      fieldList.push({ type: 'string', value: 'whNo', text: '仓库代码', dictCode: 'conf_wh,wh_name,wh_no' })
+      fieldList.push({ type: 'string', value: 'warehouseCode', text: '仓库代码', dictCode: 'conf_wh,wh_name,warehouse_code' })
       fieldList.push({ type: 'string', value: 'sameCangku', text: '相同仓库', dictCode: 'wave_is_check' })
       fieldList.push({ type: 'string', value: 'sameYouxianji', text: '相同的优先级', dictCode: 'wave_is_check' })
       fieldList.push({ type: 'string', value: 'sameZaiju', text: '相同的载具', dictCode: 'wave_is_check' })

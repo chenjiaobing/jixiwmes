@@ -180,10 +180,10 @@ public class BusiUnnormalController {
             BusiUnnormal busiUnnormal = new BusiUnnormal();
             BeanUtils.copyProperties(busiUnnormalPage, busiUnnormal);
 
-            busiUnnormal.setGoodsNo(taskIm.getGoodsNo());
-            busiUnnormal.setGoodsName(taskIm.getGoodsName());
-            busiUnnormal.setSuplyCode(taskIm.getSuplyCode());
-            busiUnnormal.setSuplyName(taskIm.getSuplyName());
+            busiUnnormal.setMaterialCode(taskIm.getMaterialCode());
+            busiUnnormal.setMaterialName(taskIm.getMaterialName());
+            busiUnnormal.setSupplierCode(taskIm.getSupplierCode());
+            busiUnnormal.setSupplierName(taskIm.getSupplierName());
             busiUnnormal.setStorTypeNo(taskIm.getSourceType());
 
             busiUnnormal.setUnnarmalNo(code);
@@ -207,10 +207,10 @@ public class BusiUnnormalController {
             BusiUnnormal busiUnnormal = new BusiUnnormal();
             BeanUtils.copyProperties(busiUnnormalPage, busiUnnormal);
 
-            busiUnnormal.setGoodsNo(stockWv.getGoodsNo());
-            busiUnnormal.setGoodsName(stockWv.getGoodsName());
-            busiUnnormal.setSuplyCode(stockWv.getSuplyCode());
-            busiUnnormal.setSuplyName(stockWv.getSuplyName());
+            busiUnnormal.setMaterialCode(stockWv.getMaterialCode());
+            busiUnnormal.setMaterialName(stockWv.getMaterialName());
+            busiUnnormal.setSupplierCode(stockWv.getSupplierCode());
+            busiUnnormal.setSupplierName(stockWv.getSupplierName());
             busiUnnormal.setStorTypeNo(stockWv.getStorTypeNo());
 
             busiUnnormal.setUnnarmalNo(code);
@@ -235,9 +235,9 @@ public class BusiUnnormalController {
             BusiUnnormal busiUnnormal = new BusiUnnormal();
             BeanUtils.copyProperties(busiUnnormalPage, busiUnnormal);
 
-            busiUnnormal.setGoodsNo(taskIm.getMacNo());
-            busiUnnormal.setGoodsName(taskIm.getMacName());
-            busiUnnormal.setSuplyCode(taskIm.getSysOrgCode());
+            busiUnnormal.setMaterialCode(taskIm.getMacNo());
+            busiUnnormal.setMaterialName(taskIm.getMacName());
+            busiUnnormal.setSupplierCode(taskIm.getSysOrgCode());
 
             busiUnnormal.setUnnarmalNo(code);
             busiUnnormal.setReportUser(login.getWorkNo());
@@ -259,10 +259,10 @@ public class BusiUnnormalController {
             BusiUnnormal busiUnnormal = new BusiUnnormal();
             BeanUtils.copyProperties(busiUnnormalPage, busiUnnormal);
 
-            busiUnnormal.setGoodsNo(otMacTask.getMacNo());
-            busiUnnormal.setGoodsName(otMacTask.getMacName());
-            busiUnnormal.setSuplyCode(otMacTask.getMacNgNo());
-            busiUnnormal.setSuplyName(otMacTask.getMacNgDesc());
+            busiUnnormal.setMaterialCode(otMacTask.getMacNo());
+            busiUnnormal.setMaterialName(otMacTask.getMacName());
+            busiUnnormal.setSupplierCode(otMacTask.getMacNgNo());
+            busiUnnormal.setSupplierName(otMacTask.getMacNgDesc());
             busiUnnormal.setStorTypeNo(otMacTask.getRpAreaNo());
 
             busiUnnormal.setUnnarmalNo(code);
@@ -287,10 +287,10 @@ public class BusiUnnormalController {
             BeanUtils.copyProperties(busiUnnormalPage, busiUnnormal);
 
             if (taskIm != null) {
-                busiUnnormal.setGoodsNo(taskIm.getGoodsNo());
-                busiUnnormal.setGoodsName(taskIm.getGoodsName());
-                busiUnnormal.setSuplyCode(taskIm.getSuplyCode());
-                busiUnnormal.setSuplyName(taskIm.getSuplyName());
+                busiUnnormal.setMaterialCode(taskIm.getMaterialCode());
+                busiUnnormal.setMaterialName(taskIm.getMaterialName());
+                busiUnnormal.setSupplierCode(taskIm.getSupplierCode());
+                busiUnnormal.setSupplierName(taskIm.getSupplierName());
                 busiUnnormal.setStorTypeNo(taskIm.getSourceType());
             }
 
@@ -332,13 +332,13 @@ public class BusiUnnormalController {
                     }
                     busiUnnormal = new BusiUnnormal();
                     BeanUtils.copyProperties(busiUnnormalPage, busiUnnormal);
-                    busiUnnormal.setGoodsNo(taskIm.getGoodsNo());
-                    busiUnnormal.setGoodsName(taskIm.getGoodsName());
+                    busiUnnormal.setMaterialCode(taskIm.getMaterialCode());
+                    busiUnnormal.setMaterialName(taskIm.getMaterialName());
                     busiUnnormal.setTaskNum(taskIm.getTaskNum().subtract(taskIm.getCompleteNum()));
-                    busiUnnormal.setSuplyCode(taskIm.getSuplyCode());
-                    busiUnnormal.setSuplyName(taskIm.getSuplyName());
+                    busiUnnormal.setSupplierCode(taskIm.getSupplierCode());
+                    busiUnnormal.setSupplierName(taskIm.getSupplierName());
                     busiUnnormal.setStorTypeNo(taskIm.getSourceType());
-                    ConfStorType storType = redisUtil.queryStorType(taskIm.getSourceType(), taskIm.getWhNo());
+                    ConfStorType storType = redisUtil.queryStorType(taskIm.getSourceType(), taskIm.getWarehouseCode());
                     busiUnnormal.setStorTypeName(storType.getStorTypeName());
                     busiUnnormal.setTarStorage(taskIm.getSourceStorage());
 
@@ -390,14 +390,14 @@ public class BusiUnnormalController {
                 busiUnnormal = new BusiUnnormal();
                 BeanUtils.copyProperties(busiUnnormalPage, busiUnnormal);
                 if (StringUtils.isNotBlank(busiUnnormalPage.getLinkLineItemNo())) {
-                    busiUnnormal.setGoodsNo(taskIm.getGoodsNo());
-                    busiUnnormal.setGoodsName(taskIm.getGoodsName());
+                    busiUnnormal.setMaterialCode(taskIm.getMaterialCode());
+                    busiUnnormal.setMaterialName(taskIm.getMaterialName());
                     busiUnnormal.setTaskNum(taskIm.getTaskNum().subtract(taskIm.getCompleteNum()));
                 }
-                busiUnnormal.setSuplyCode(taskIm.getSuplyCode());
-                busiUnnormal.setSuplyName(taskIm.getSuplyName());
+                busiUnnormal.setSupplierCode(taskIm.getSupplierCode());
+                busiUnnormal.setSupplierName(taskIm.getSupplierName());
                 busiUnnormal.setStorTypeNo(taskIm.getSourceType());
-                ConfStorType storType = redisUtil.queryStorType(taskIm.getSourceType(), taskIm.getWhNo());
+                ConfStorType storType = redisUtil.queryStorType(taskIm.getSourceType(), taskIm.getWarehouseCode());
                 busiUnnormal.setStorTypeName(storType.getStorTypeName());
                 busiUnnormal.setTarStorage(taskIm.getSourceStorage());
 
@@ -461,14 +461,14 @@ public class BusiUnnormalController {
             BusiUnnormal busiUnnormal = new BusiUnnormal();
             BeanUtils.copyProperties(busiUnnormalPage, busiUnnormal);
             if (StringUtils.isNotBlank(busiUnnormalPage.getLinkLineItemNo())) {
-                busiUnnormal.setGoodsNo(taskIm.getGoodsNo());
-                busiUnnormal.setGoodsName(taskIm.getGoodsName());
+                busiUnnormal.setMaterialCode(taskIm.getMaterialCode());
+                busiUnnormal.setMaterialName(taskIm.getMaterialName());
                 busiUnnormal.setTaskNum(taskIm.getTaskNum().subtract(taskIm.getCompleteNum()));
             }
-            busiUnnormal.setSuplyCode(taskIm.getSuplyCode());
-            busiUnnormal.setSuplyName(taskIm.getSuplyName());
+            busiUnnormal.setSupplierCode(taskIm.getSupplierCode());
+            busiUnnormal.setSupplierName(taskIm.getSupplierName());
             busiUnnormal.setStorTypeNo(taskIm.getSourceType());
-            ConfStorType storType = redisUtil.queryStorType(taskIm.getSourceType(), taskIm.getWhNo());
+            ConfStorType storType = redisUtil.queryStorType(taskIm.getSourceType(), taskIm.getWarehouseCode());
             busiUnnormal.setStorTypeName(storType.getStorTypeName());
             busiUnnormal.setTarStorage(taskIm.getSourceStorage());
 

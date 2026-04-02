@@ -86,8 +86,8 @@
 					let obj = JSON.stringify(e)
 					let data = {
 						checkNum:e.query05,
-						goodsName:e.query02,
-						goodsNo:e.query03,
+						materialName:e.query02,
+						materialCode:e.query03,
 						linkLineItemNo:e.query08,
 						linkNo:e.query01,
 						linkType: e.query09,

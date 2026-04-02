@@ -6,8 +6,8 @@
 <a-form-model ref="form" :model="model" :rules="validatorRules"  width="1500">
         <a-row>
           <a-col :span="span">
-            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')" />
+            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+              <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -31,12 +31,12 @@
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="span">
-            <a-form-model-item label="供应商" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
+            <a-form-model-item label="供应商" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
               <j-popup
-                v-model="model.suplyCode"
-                field="suplyCode"
+                v-model="model.supplierCode"
+                field="supplierCode"
                 org-fields="supply_no,supply_zh_name"
-                dest-fields="suplyCode,suplyName"
+                dest-fields="supplierCode,supplierName"
                 code="base_supply_by_code"
                 :multi="false"
                 @input="popupCallback"
@@ -47,8 +47,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
+            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
             </a-form-model-item>
           </a-col>-->
           <a-col :span="span">
@@ -184,11 +184,11 @@ export default {
         priority: '0',
       },
       validatorRules: {
-        whNo: [{ required: true, message: '请选择仓库!' }],
+        warehouseCode: [{ required: true, message: '请选择仓库!' }],
         orderType: [{ required: true, message: '请选择订单类型!' }],
         shPlace: [{ required: true, message: '请选择货物来源!' }],
-        suplyCode: [{ required: true, message: '请选择供应商!' }],
-        suplyName: [{ required: true, message: '请输入供应商名称!' }],
+        supplierCode: [{ required: true, message: '请选择供应商!' }],
+        supplierName: [{ required: true, message: '请输入供应商名称!' }],
         //  cusNo: [ { required: true, message: '请输入采购订单!'},],
         //  platformCode: [ { required: true, message: '请选择门区!'},],
         isYuyue: [{ required: true, message: '请选择是否预约!' }],
@@ -228,18 +228,18 @@ export default {
           // },
           {
             title: this.$t('物料编码'),
-            key: 'goodsNo',
+            key: 'materialCode',
             type: FormTypes.popup,
             popupCode: 'oms_goods',
-            destFields: 'goodsNo,goodsName,unit,mianjianType',
-            orgFields: 'oms_goods_code,oms_goods_name,oms_goods_unit,mianjian_type',
+            destFields: 'materialCode,materialName,unit,mianjianType',
+            orgFields: 'oms_goods_code,oms_material_name,oms_goods_unit,mianjian_type',
             width: '150px',
             placeholder: this.$t('请输入') + ' ${title}',
             validateRules: [{ required: true, message: '${title}不能为空' }],
           },
           // {
           //   title: this.$t('供应商代码'),
-          //   key: 'suplyCode',
+          //   key: 'supplierCode',
           //   type: FormTypes.sel_search,
           //   dictCode:"base_supply,supply_zh_name,supply_no",
           //   width:"200px",
@@ -248,7 +248,7 @@ export default {
           // },
           {
             title: this.$t('物料名称'),
-            key: 'goodsName',
+            key: 'materialName',
             type: FormTypes.input,
             width: '180px',
             placeholder: this.$t('请输入') + ' ${title}',
@@ -434,7 +434,7 @@ export default {
       // 加载子表数据
       if (this.model.id) {
         // this.param2 = {
-        //   supply_no1 : " and supply_no = '" + this.model.suplyCode + "' "
+        //   supply_no1 : " and supply_no = '" + this.model.supplierCode + "' "
         // }
         let params = { id: this.model.imNo }
         this.requestSubTableData(this.url.busiImInfo.list, params, this.busiImInfoTable)
@@ -474,17 +474,17 @@ export default {
       this.$emit('close')
       this.$refs.form.clearValidate()
     },
-    goodsNoChange(suplyCode) {
+    materialCodeChange(supplierCode) {
       this.param2 = {
-        supply_no1: " and supply_no = '" + suplyCode + "' ",
+        supply_no1: " and supply_no = '" + supplierCode + "' ",
       }
     },
     goodsChange(item) {
       console.log(item, '我变了')
     },
     popupCallback(value, row) {
-      // if(row.suplyCode) {
-      //   this.goodsNoChange(row.suplyCode)
+      // if(row.supplierCode) {
+      //   this.materialCodeChange(row.supplierCode)
       // }
       this.model = Object.assign(this.model, row)
     },

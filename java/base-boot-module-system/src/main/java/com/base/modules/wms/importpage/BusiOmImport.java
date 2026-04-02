@@ -93,9 +93,9 @@ public class BusiOmImport implements Serializable {
     @Dict(dicCode = "priority_level")
     private String priority;
     /**仓库编号*/
-    @Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_no", dicCode = "wh_no")
-    @Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
-    private String whNo;
+    @Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "warehouse_code", dicCode = "warehouse_code")
+    @Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
+    private String warehouseCode;
     /**出库类型*/
     @Excel(name = "出库类型", width = 15,dicCode = "order_type_fxck")
     @ApiModelProperty(value = "出库类型")
@@ -117,19 +117,19 @@ public class BusiOmImport implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
     /**物料件号*/
     @Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
     /**物料名称*/
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
     /**计划数量*/
     @Excel(name = "计划数量", width = 15)
     @ApiModelProperty(value = "计划数量")

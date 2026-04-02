@@ -76,7 +76,7 @@ public class OmsBusiImimportPage {
 	/**仓库*/
 	@Excel(name = "仓库", width = 15)
 	@ApiModelProperty(value = "仓库")
-	private String whNo;
+	private String warehouseCode;
 	/**订单类型*/
 	@Excel(name = "订单类型", width = 15)
 	@ApiModelProperty(value = "订单类型")
@@ -84,11 +84,11 @@ public class OmsBusiImimportPage {
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
 	@ApiModelProperty(value = "供应商编码")
-    private String suplyCode;
+    private String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
 	@ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
 	/**客户单号*/
 	@Excel(name = "客户单号", width = 15)
 	@ApiModelProperty(value = "客户单号")
@@ -212,11 +212,11 @@ public class OmsBusiImimportPage {
 	/**物料件号*/
 	@Excel(name = "物料编码", width = 15)
 	@ApiModelProperty(value = "物料编码")
-	private String goodsNo;
+	private String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
 	@ApiModelProperty(value = "物料名称")
-	private String goodsName;
+	private String materialName;
 	/**物料单位*/
 //	@Excel(name = "物料单位", width = 15)
 	@ApiModelProperty(value = "物料单位")

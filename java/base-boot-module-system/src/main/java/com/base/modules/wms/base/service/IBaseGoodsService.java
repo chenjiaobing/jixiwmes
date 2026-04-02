@@ -34,14 +34,14 @@ public interface IBaseGoodsService extends IService<BaseGoods> {
 	 * 删除一对多
 	 */
     void delMain(String id);
-	void updateGoodsDel(String goodsNo, String stat);
+	void updateGoodsDel(String materialCode, String stat);
 
 	/**
 	 * 批量删除一对多
 	 */
     void delBatchMain(Collection<? extends Serializable> idList);
 
-    BaseGoods getByGoodsNo(String goodsNo);
+    BaseGoods getByGoodsNo(String materialCode);
 
 
 	BaseContainerType getContainerType (String containerType);

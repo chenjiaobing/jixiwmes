@@ -65,7 +65,7 @@ public class LwDocumentBomItem implements Serializable {
 	/**工厂*/
 	@Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private String werks;
+    private String factory;
 	/**需求量*/
 	@Excel(name = "需求量", width = 15)
     @ApiModelProperty(value = "需求量")

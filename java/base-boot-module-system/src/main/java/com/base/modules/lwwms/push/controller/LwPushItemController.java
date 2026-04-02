@@ -111,7 +111,7 @@ public class LwPushItemController extends BaseController<LwPushItem, ILwPushItem
         List<ApiEntity> list01 = apiPostPage.getList01();
         for (ApiEntity apiEntity : list01) {
             BusiTaskYikuHis byId = busiTaskYikuHisService.getById(apiEntity.getId());
-            if (gongdancangku.contains( byId.getWhNo()) ||
+            if (gongdancangku.contains( byId.getWarehouseCode()) ||
                     (StringUtil.isNotEmpty(byId.getAttr1()) && gongdancangku.contains( byId.getAttr1()))) {
                 lwPushItemService.postData261or262ByOne(byId, userName);
             } else {

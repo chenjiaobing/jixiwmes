@@ -68,8 +68,8 @@ export async function tailStrokePrint(orderCode){
             if(item.goodsList.length){
               // orderBodys: "葡奥奶蓟草胶囊",
               // orderBodysAndQty: "葡奥奶蓟草胶囊 数量:2.00000",
-              params.orderBodys = item.goodsList.map(good => good.goodsName).join(',')
-              params.orderBodysAndQty = item.goodsList.map(good => `${good.goodsName} 数量:${good.goodsNumber || ''}`).join(',')
+              params.orderBodys = item.goodsList.map(good => good.materialName).join(',')
+              params.orderBodysAndQty = item.goodsList.map(good => `${good.materialName} 数量:${good.goodsNumber || ''}`).join(',')
             }
             /**
              * 1.创建连接
@@ -139,15 +139,15 @@ export async function tailStrokePrint(orderCode){
                       item.fourSegmetCode = `${item.firstSectionCode || ''}${item.secondSectionCode ? '-' + item.secondSectionCode : ''}${item.thirdSectionCode ? '-' + item.thirdSectionCode : ''} ${item.fourthSectionCode || ''}`
                     } else if (temKey == '京东') {
                       item.allCode = `[${item.customerCode}][${item.labelChannelCode || ''}]`
-                      item.goodsName = item.labelGoodsItem ? item.labelGoodsItem.map(item => `${item.goodsEName}(${item.goodsCName})*${item.pieceNumber}`).join(';') : ''
+                      item.materialName = item.labelGoodsItem ? item.labelGoodsItem.map(item => `${item.goodsEName}(${item.goodsCName})*${item.pieceNumber}`).join(';') : ''
                     } else if (temKey == '韵达') {
                       item.fourSegmetCode = `${item.firstSectionCode || ''} ${item.secondSectionCode || ''}${item.thirdSectionCode ? '-' + item.thirdSectionCode : ''} ${item.fourthSectionCode || ''}`
-                      item.goodsName = item.labelGoodsItem.length ? item.labelGoodsItem.map(item => `${item.goodsCName}`).join(';') : ''
+                      item.materialName = item.labelGoodsItem.length ? item.labelGoodsItem.map(item => `${item.goodsCName}`).join(';') : ''
                       item.date = filterPrintDate(item.date, '{y}年{m}月{d}日{h}时')
                     } else if (temKey == '八达通') {
                       // receiptTime - 签收时间
                       item.receiptTime = filterPrintDate(item.receiptTime, '{y}年{m}月{d}日')
-                      item.goodsName = item.labelGoodsItem.length ? item.labelGoodsItem.map(item => `${item.goodsCName}`).join(' ') + `*${item.labelGoodsItem.length};` : ''
+                      item.materialName = item.labelGoodsItem.length ? item.labelGoodsItem.map(item => `${item.goodsCName}`).join(' ') + `*${item.labelGoodsItem.length};` : ''
                     }
                     item.printTemplate = result[0]
                     resolve(item)

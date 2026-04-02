@@ -69,22 +69,22 @@ export default {
          {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'supplierCode'
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'supplierName'
         },
         {
           title: this.$t('产品名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
        {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('生产日期'),
@@ -125,10 +125,10 @@ export default {
       // ],
       listData: [
         {
-          goodsNo: '',
-          goodsName: '',
-          suplyCode: '',
-          suplyName: '',
+          materialCode: '',
+          materialName: '',
+          supplierCode: '',
+          supplierName: '',
           produceBatchNo:'',
           stackNo: '',
           sourceStorage: '',

@@ -223,15 +223,15 @@ public class BusiTaskYikuController extends BaseController<BusiTaskYiku, IBusiTa
 					 .isNull("task_status");
 		 });
 		 qwYiku.and(q -> {
-			 q.like("goods_no", stackNo)
+			 q.like("material_code", stackNo)
 					 .or()
 					 .like("stack_no", stackNo)
 					 .or()
 					 .like("source_storage", stackNo);
 		 });
-		 if(!StringUtil.isEmpty(busiTaskYiku.getGoodsNo())||!StringUtil.isEmpty(busiTaskYiku.getSourceStorage())){
+		 if(!StringUtil.isEmpty(busiTaskYiku.getMaterialCode())||!StringUtil.isEmpty(busiTaskYiku.getSourceStorage())){
 			 qwYiku.and(q -> {
-				 q.eq("goods_No",busiTaskYiku.getGoodsNo())
+				 q.eq("goods_No",busiTaskYiku.getMaterialCode())
 						 .or()
 						 .isNull("goods_No");
 			 });
@@ -354,11 +354,11 @@ public class BusiTaskYikuController extends BaseController<BusiTaskYiku, IBusiTa
 	@AutoLog(value = "移库任务-通过id查询")
 	@ApiOperation(value="移库任务-通过id查询", notes="移库任务-通过id查询")
 	@GetMapping(value = "/getTjSj")
-	public Result<?> getTjSj(@RequestParam(name="whNo",required=true) String whNo,
-							 @RequestParam(name="goodsNo",required=true) String goodsNo,
+	public Result<?> getTjSj(@RequestParam(name="warehouseCode",required=true) String warehouseCode,
+							 @RequestParam(name="materialCode",required=true) String materialCode,
 							 @RequestParam(name="stackNo",required=true) String stackNo,
 							 @RequestParam(name="storageType",required=true) String storageType,
-							 @RequestParam(name="suplyCode",required=true) String suplyCode
+							 @RequestParam(name="supplierCode",required=true) String supplierCode
 	) {
 		String storeTypeNo = "200"; // 月台区
 		if (CommonConstant.STOCK_STATUS_BLP.equals(storageType)){
@@ -374,7 +374,7 @@ public class BusiTaskYikuController extends BaseController<BusiTaskYiku, IBusiTa
 			BusiTaskIm taskIm = list.get(0);
 			storeTypeNo = taskIm.getSourceType();
 		}
-		BaseGoodsTransportStor goodsTrans =  wmsGoodsUtil.getGoodsTrans(whNo, goodsNo, suplyCode, storeTypeNo);
+		BaseGoodsTransportStor goodsTrans =  wmsGoodsUtil.getGoodsTrans(warehouseCode, materialCode, supplierCode, storeTypeNo);
 		if (goodsTrans != null){
 			String transportName1 = goodsTrans.getTransportName1();
 			if (StringUtils.isNotBlank(transportName1)){
@@ -405,16 +405,16 @@ public class BusiTaskYikuController extends BaseController<BusiTaskYiku, IBusiTa
 	@AutoLog(value = "移库任务-通过id查询")
 	@ApiOperation(value="移库任务-通过id查询", notes="移库任务-通过id查询")
 	@GetMapping(value = "/getTjkw")
-	public Result<?> getTjkw(@RequestParam(name="whNo",required=true) String whNo,
+	public Result<?> getTjkw(@RequestParam(name="warehouseCode",required=true) String warehouseCode,
 							 @RequestParam(name="stackNo",required=true) String stackNo,
 							 @RequestParam(name="tarStackNo",required=true) String tarStackNo,
-							 @RequestParam(name="goodsNo",required=true) String goodsNo,
+							 @RequestParam(name="materialCode",required=true) String materialCode,
 							 @RequestParam(name="storageType",required=false) String storageType,
 							 @RequestParam(name="operUser",required=true) String operUser,
-							 @RequestParam(name="suplyCode",required=true) String suplyCode) {
+							 @RequestParam(name="supplierCode",required=true) String supplierCode) {
 		LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
 		Result<?> ok = Result.OK();
-		BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+		BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
 		if (goods != null){
 			String storType1 = "";
 			if (StringUtils.isBlank(storageType)){
@@ -425,12 +425,12 @@ public class BusiTaskYikuController extends BaseController<BusiTaskYiku, IBusiTa
 			}else if (CommonConstant.STOCK_STATUS_ZY.equals(storageType)){
 				storType1 = "700";
 			}else{
-				ConfStrategyWh strategyWh = (ConfStrategyWh) wmsRedisUtil.queryConfTableType("conf_strategy_wh",whNo,TASK_TYPE_PEISONG,goods.getGoodsType(),storageType,"0",TASK_TYPE_NARU,null,null,null,null);
+				ConfStrategyWh strategyWh = (ConfStrategyWh) wmsRedisUtil.queryConfTableType("conf_strategy_wh",warehouseCode,TASK_TYPE_PEISONG,goods.getGoodsType(),storageType,"0",TASK_TYPE_NARU,null,null,null,null);
 				if (strategyWh == null) {
-					strategyWh = (ConfStrategyWh) wmsRedisUtil.queryConfTableType("conf_strategy_wh",whNo,TASK_TYPE_SHANGJIA,goods.getGoodsType(),storageType,"0",TASK_TYPE_NARU,null,null,null,null);
+					strategyWh = (ConfStrategyWh) wmsRedisUtil.queryConfTableType("conf_strategy_wh",warehouseCode,TASK_TYPE_SHANGJIA,goods.getGoodsType(),storageType,"0",TASK_TYPE_NARU,null,null,null,null);
 				}
 				if (strategyWh == null) {
-					strategyWh = (ConfStrategyWh) wmsRedisUtil.queryConfTableType("conf_strategy_wh",whNo,TASK_TYPE_NARU,goods.getGoodsType(),storageType,"0",TASK_TYPE_NARU,null,null,null,null);
+					strategyWh = (ConfStrategyWh) wmsRedisUtil.queryConfTableType("conf_strategy_wh",warehouseCode,TASK_TYPE_NARU,goods.getGoodsType(),storageType,"0",TASK_TYPE_NARU,null,null,null,null);
 				}
 				if (strategyWh != null) {
 					storType1 = strategyWh.getStorType1();
@@ -447,7 +447,7 @@ public class BusiTaskYikuController extends BaseController<BusiTaskYiku, IBusiTa
 				}
 			}
 			if (StringUtils.isNotBlank(storType1)) {
-				String binNo1 = wmsGoodsUtil.getFixedBinNoSup(whNo, storType1,goodsNo,suplyCode,null,null,null,null,null);
+				String binNo1 = wmsGoodsUtil.getFixedBinNoSup(warehouseCode, storType1,materialCode,supplierCode,null,null,null,null,null);
 				ok = Result.OK(binNo1);
 			}else{
 				ok = Result.error("");

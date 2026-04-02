@@ -99,8 +99,8 @@ public class BusiCarSeqController extends BaseController<BusiCarSeq, IBusiCarSeq
 
 		//数据隔离 一对多  多供应商-多仓库
 
-		if (StringUtil.isNotEmpty(login.getSuplyCodes()) &&!wmsCheckUtil.getProdLw() ){
-			queryWrapper.in("SUPLY_CODE", login.getSuplyCodes().split(","));
+		if (StringUtil.isNotEmpty(login.getSupplierCodes()) &&!wmsCheckUtil.getProdLw() ){
+			queryWrapper.in("supplier_code", login.getSupplierCodes().split(","));
 		}
 //		queryWrapper.last("ORDER BY cast(priority as  DECIMAL (10, 0)) DESC");
 		if(CommonUtils.getDatabaseTypeEnum().getDb().equals(DataBaseConstant.DB_TYPE_SQLSERVER)||
@@ -279,7 +279,7 @@ public class BusiCarSeqController extends BaseController<BusiCarSeq, IBusiCarSeq
 						 BigDecimal planNum = imInfo.getPlanNum();
 						 // 车辆入场更新越库任务优先级
 						 // 根据当前任务的目标存储类型查找越库任务
-						 List<BusiTaskIm> taskYuekus = taskImService.getYuekuListByGoodsNo(imInfo.getGoodsNo(),imInfo.getSuplyCode(), im.getWhNo());
+						 List<BusiTaskIm> taskYuekus = taskImService.getYuekuListByGoodsNo(imInfo.getMaterialCode(),imInfo.getSupplierCode(), im.getWarehouseCode());
 						 for (BusiTaskIm yueku : taskYuekus) {
 							 BaseYukuConf yukuConf = null;
 							 try{

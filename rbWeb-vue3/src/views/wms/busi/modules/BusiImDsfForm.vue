@@ -13,8 +13,8 @@
             </a-form-model-item>
           </a-col> -->
           <a-col :span="span">
-            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-               <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择仓库')" />
+            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+               <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择仓库')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -29,13 +29,13 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
-              <!--  <j-search-select-tag v-model="model.suplyCode" dict="base_supply,supply_zh_name,supply_no" placeholder="请选择供应商" /> -->
+            <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
+              <!--  <j-search-select-tag v-model="model.supplierCode" dict="base_supply,supply_zh_name,supply_no" placeholder="请选择供应商" /> -->
               <j-popup
-                v-model="model.suplyCode"
-                field="suplyCode"
+                v-model="model.supplierCode"
+                field="supplierCode"
                 org-fields="supply_no,supply_zh_name"
-                dest-fields="suplyCode,suplyName"
+                dest-fields="supplierCode,supplierName"
                 code="base_supply_by_code"
                 :multi="false"
                 @input="popupCallback"
@@ -46,8 +46,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
+            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
             </a-form-model-item>
           </a-col>
 <!--          <a-col :span="span">-->
@@ -198,7 +198,7 @@
         span:'6',
 
         validatorRules: {
-          whNo: [
+          warehouseCode: [
               { required: true, message: '请选择仓库!'},
            ],
            orderType: [
@@ -207,10 +207,10 @@
            shPlace: [
               {initialValue:'dsf', required: true, message: '请选择货物来源!'},
            ],
-           suplyCode: [
+           supplierCode: [
               { required: true, message: '请选择供应商!'},
            ],
-           suplyName: [
+           supplierName: [
               { required: true, message: '请输入供应商名称!'},
            ],
            tallyType: [
@@ -275,18 +275,18 @@
             // },
             {
               title: this.$t('物料件号'),
-              key: 'goodsNo',
+              key: 'materialCode',
               type: FormTypes.popup,
               popupCode:"base_goods_join_yuekuandwm",
-              destFields:"goodsNo,goodsName,unit,mianjianType,planNum,attr1",
-              orgFields:"goods_no,goods_name,basic_unit,mianjian_type,task_num,rep_num",
+              destFields:"materialCode,materialName,unit,mianjianType,planNum,attr1",
+              orgFields:"material_code,material_name,basic_unit,mianjian_type,task_num,rep_num",
               width:"150px",
               placeholder: this.$t('请输入物料件号'),
               defaultValue:'',
             },
             {
               title: this.$t('供应商代码'),
-              key: 'suplyCode',
+              key: 'supplierCode',
               type: FormTypes.sel_search,
               dictCode:"base_supply,supply_zh_name,supply_no",
               width:"180px",
@@ -295,7 +295,7 @@
             },
             {
               title: this.$t('物料名称'),
-              key: 'goodsName',
+              key: 'materialName',
               type: FormTypes.input,
               width:"180px",
               placeholder: this.$t('请输入物料名称'),
@@ -486,7 +486,7 @@
         // 加载子表数据
         if (this.model.id) {
           this.param2 = {
-            supply_no1 : " and bgs.supply_no = '" + this.model.suplyCode + "' "
+            supply_no1 : " and bgs.supply_no = '" + this.model.supplierCode + "' "
           }
           let params = { id: this.model.imNo }
           this.requestSubTableData(this.url.busiImInfo.list, params, this.busiImInfoTable)
@@ -525,17 +525,17 @@
         this.$emit('close')
         this.$refs.form.clearValidate();
       },
-      goodsNoChange(suplyCode) {
+      materialCodeChange(supplierCode) {
         this.param2 = {
-          supply_no1 : " and bgs.supply_no = '" + suplyCode + "' "
+          supply_no1 : " and bgs.supply_no = '" + supplierCode + "' "
         }
       },
       goodsChange(item) {
         console.log(item,'我变了')
       },
       popupCallback(value,row) {
-        if(row.suplyCode) {
-          this.goodsNoChange(row.suplyCode)
+        if(row.supplierCode) {
+          this.materialCodeChange(row.supplierCode)
         }
         this.model = Object.assign(this.model, row);
      },

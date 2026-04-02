@@ -1,30 +1,25 @@
 package com.base.modules.wms.busi.service.impl;
 
-import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.base.common.api.vo.Result;
 import com.base.common.constant.CommonConstant;
 import com.base.modules.lwwms.push.service.ILwPushItemService;
 import com.base.modules.system.service.ISysDictService;
 import com.base.modules.wms.base.entity.BaseBin;
 import com.base.modules.wms.base.service.IBaseBinService;
+import com.base.modules.wms.busi.entity.BusiStock;
+import com.base.modules.wms.busi.entity.BusiStockFreeze;
 import com.base.modules.wms.busi.entity.BusiTaskIm;
+import com.base.modules.wms.busi.mapper.BusiStockFreezeMapper;
 import com.base.modules.wms.busi.pdaapi.entity.ApiEntity;
-import com.base.modules.wms.busi.webapi.entity.BusiScanLogWv;
+import com.base.modules.wms.busi.service.IBusiStockFreezeService;
+import com.base.modules.wms.busi.service.IBusiStockService;
 import com.base.modules.wms.busi.webapi.entity.BusiStockWv;
 import com.base.modules.wms.busi.webapi.service.IBusiStockWvService;
 import com.base.modules.wms.util.GenerateCodeUtil;
 import com.base.modules.wms.util.WmsBuisUtil;
-
-import java.math.BigDecimal;
-import java.util.*;
-
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.base.modules.wms.busi.entity.BusiStock;
-import com.base.modules.wms.busi.entity.BusiStockFreeze;
-import com.base.modules.wms.busi.mapper.BusiStockFreezeMapper;
-import com.base.modules.wms.busi.service.IBusiStockFreezeService;
-import com.base.modules.wms.busi.service.IBusiStockService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.shiro.SecurityUtils;
 import org.jeecg.common.system.vo.LoginUser;
@@ -33,11 +28,10 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import java.util.*;
 
 import static com.base.common.constant.CommonConstant.BUSI_STATUS_ONE;
 import static com.base.common.constant.CommonConstant.IS_ACT_BIN_FREEZE_ACTIVE;
-import static java.util.stream.Collectors.groupingBy;
 
 /**
  * @Description: 冻结库存
@@ -74,6 +68,11 @@ public class BusiStockFreezeServiceImpl extends ServiceImpl<BusiStockFreezeMappe
     }
 
     @Override
+    public boolean checkFreezeByStackNo(String stackNo) {
+        return stockFreezeMapper.checkStockFreeze(stackNo);
+    }
+
+    @Override
     public void addStockFreezelw(BusiStockFreeze stockFreeze) {
         List<BusiStock> stocks = stockFreeze.getStocks();
         if (stocks != null && stocks.size() > 0) {
@@ -83,12 +82,12 @@ public class BusiStockFreezeServiceImpl extends ServiceImpl<BusiStockFreezeMappe
             }
         }else{
             // 这里冻结全部
-            String goodsNo = stockFreeze.getGoodsNo();
-            String suplyCode = stockFreeze.getSuplyCode();
+            String materialCode = stockFreeze.getMaterialCode();
+            String supplierCode = stockFreeze.getSupplierCode();
             Page<BusiStock> page = new Page<>(1,999999);
             BusiStock busiStock = new BusiStock();
-            busiStock.setGoodsNo(goodsNo);
-            busiStock.setSuplyCode(suplyCode);
+            busiStock.setMaterialCode(materialCode);
+            busiStock.setSupplierCode(supplierCode);
             List<BusiStock> list = stockService.getStockListPage(page, busiStock).getRecords();
             for (BusiStock stock : list) {
                 generateStockFreeze("-1",stock,stockFreeze.getFreezeType());
@@ -107,12 +106,12 @@ public class BusiStockFreezeServiceImpl extends ServiceImpl<BusiStockFreezeMappe
             }
         }else{
             // 这里冻结全部
-            String goodsNo = stockFreeze.getGoodsNo();
-            String suplyCode = stockFreeze.getSuplyCode();
+            String materialCode = stockFreeze.getMaterialCode();
+            String supplierCode = stockFreeze.getSupplierCode();
             Page<BusiStock> page = new Page<>(1,999999);
             BusiStock busiStock = new BusiStock();
-            busiStock.setGoodsNo(goodsNo);
-            busiStock.setSuplyCode(suplyCode);
+            busiStock.setMaterialCode(materialCode);
+            busiStock.setSupplierCode(supplierCode);
             List<BusiStock> list = stockService.getStockListPage(page, busiStock).getRecords();
             for (BusiStock stock : list) {
                 generateStockFreeze("0",stock,stockFreeze.getFreezeType());
@@ -128,17 +127,17 @@ public class BusiStockFreezeServiceImpl extends ServiceImpl<BusiStockFreezeMappe
      */
     @Override
     public boolean checkStockFreeze(BusiTaskIm taskIm) {
-        String goodsNo = taskIm.getGoodsNo();
-        String suplyCode = taskIm.getSuplyCode();
+        String materialCode = taskIm.getMaterialCode();
+        String supplierCode = taskIm.getSupplierCode();
         String sourceStorage = taskIm.getSourceStorage();
         String stackNo = taskIm.getStackNo();
         String binv = taskIm.getBinv();
         String produceBatchNo = taskIm.getProduceBatchNo();
 
         LambdaQueryWrapper<BusiStockFreeze> qwFreeze = new LambdaQueryWrapper<>();
-        qwFreeze.eq(BusiStockFreeze::getGoodsNo,goodsNo);
-        if (StringUtils.isNotBlank(suplyCode)) {
-            qwFreeze.eq(BusiStockFreeze::getSuplyCode,suplyCode);
+        qwFreeze.eq(BusiStockFreeze::getMaterialCode,materialCode);
+        if (StringUtils.isNotBlank(supplierCode)) {
+            qwFreeze.eq(BusiStockFreeze::getSupplierCode,supplierCode);
         }
         if (StringUtils.isNotBlank(binv)) {
             qwFreeze.eq(BusiStockFreeze::getStorageCode,binv);
@@ -213,8 +212,8 @@ public class BusiStockFreezeServiceImpl extends ServiceImpl<BusiStockFreezeMappe
                     qwFreeze.eq(BusiStockFreeze::getFreezeStatus,"0");
                     qwFreeze.eq(BusiStockFreeze::getActStatus, CommonConstant.ACT_STATUS_SPTG);
                     if (BUSI_STATUS_ONE.equals(isWhNo)){
-                        if (StringUtils.isNotBlank(stockWv.getWhNo())) {
-                            qwFreeze.eq(BusiStockFreeze::getWhNo, stockWv.getWhNo());
+                        if (StringUtils.isNotBlank(stockWv.getWarehouseCode())) {
+                            qwFreeze.eq(BusiStockFreeze::getWarehouseCode, stockWv.getWarehouseCode());
                         }
                     }
                     if (BUSI_STATUS_ONE.equals(isBinNo)){
@@ -223,13 +222,13 @@ public class BusiStockFreezeServiceImpl extends ServiceImpl<BusiStockFreezeMappe
                         }
                     }
                     if (BUSI_STATUS_ONE.equals(isSup)){
-                        if (StringUtils.isNotBlank(stockWv.getSuplyCode())) {
-                            qwFreeze.eq(BusiStockFreeze::getSuplyCode, stockWv.getSuplyCode());
+                        if (StringUtils.isNotBlank(stockWv.getSupplierCode())) {
+                            qwFreeze.eq(BusiStockFreeze::getSupplierCode, stockWv.getSupplierCode());
                         }
                     }
                     if (BUSI_STATUS_ONE.equals(isGoods)){
-                        if (StringUtils.isNotBlank(stockWv.getGoodsNo())) {
-                            qwFreeze.eq(BusiStockFreeze::getGoodsNo, stockWv.getGoodsNo());
+                        if (StringUtils.isNotBlank(stockWv.getMaterialCode())) {
+                            qwFreeze.eq(BusiStockFreeze::getMaterialCode, stockWv.getMaterialCode());
                         }
                     }
                     if (BUSI_STATUS_ONE.equals(isStackNo)){

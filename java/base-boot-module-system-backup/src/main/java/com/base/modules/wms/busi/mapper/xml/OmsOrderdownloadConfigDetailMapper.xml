@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.OmsOrderdownloadConfigDetailMapper">
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE
+		FROM  orderdownload_config_detail
+		WHERE
+			 oms_config_id = #{mainId} 	</delete>
+
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.wms.busi.entity.OmsOrderdownloadConfigDetail">
+		SELECT *
+		FROM  orderdownload_config_detail
+		WHERE
+			 oms_config_id = #{mainId} 	</select>
+
+	<select id="getGatherGroupBy" resultType="com.base.modules.wms.busi.entity.OmsOrderdownloadConfigDetail">
+		select max(d.gather) as gather,max(d.oms_config_id) as omsConfigId from orderdownload_config_detail d where  d.oms_order_type = '2'
+		and d.gather is not null
+		and d.oms_config_id = #{omsconfigid}
+		GROUP BY d.gather
+	</select>
+</mapper>

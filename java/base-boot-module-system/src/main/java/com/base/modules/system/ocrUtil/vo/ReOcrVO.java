@@ -22,7 +22,7 @@ public class ReOcrVO implements Serializable {
     @ApiModelProperty(value = "ledbin")
     private String ledbin;
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
     @ApiModelProperty(value = "批次规则")
     private String batchRule;
     @ApiModelProperty(value = "打印数量")

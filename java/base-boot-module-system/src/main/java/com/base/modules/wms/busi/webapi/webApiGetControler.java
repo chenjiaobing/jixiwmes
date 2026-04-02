@@ -97,8 +97,8 @@ public class webApiGetControler {
         QueryWrapper<BusiPowq> queryWrapper = QueryGenerator.initQueryWrapper(busiPowq, req.getParameterMap());
         //数据隔离 一对多  多供应商-多仓库
 
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) &&!wmsCheckUtil.getProdLw() ){
-            queryWrapper.in("supply_no", login.getSuplyCodes().split(","));
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) &&!wmsCheckUtil.getProdLw() ){
+            queryWrapper.in("supply_no", login.getSupplierCodes().split(","));
         }
         queryWrapper.gt("wq_num",0);
         Page<BusiPowq> page = new Page<BusiPowq>(pageNo, pageSize);
@@ -116,8 +116,8 @@ public class webApiGetControler {
                                      HttpServletRequest req) {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         QueryWrapper<BusiTaskIm> queryWrapper = QueryGenerator.initQueryWrapper(busiTaskIm, req.getParameterMap());
-         if (StringUtil.isNotEmpty(login.getSuplyCodes()) &&!wmsCheckUtil.getProdLw() ){
-            queryWrapper.in("supply_code", login.getSuplyCodes().split(","));
+         if (StringUtil.isNotEmpty(login.getSupplierCodes()) &&!wmsCheckUtil.getProdLw() ){
+            queryWrapper.in("supplier_code", login.getSupplierCodes().split(","));
         }
         queryWrapper.eq("task_type",CommonConstant.TASK_TYPE_YUEKU);
         queryWrapper.eq("task_status",CommonConstant.TASK_STATUS_WWC);
@@ -372,7 +372,7 @@ public class webApiGetControler {
             return Result.error("C143(03):未查询到对应的库存信息，请确认！");
         }
         List<BusiStock> list1 = new ArrayList<>();
-        Map<String, List<BusiStock>> listMap = list.stream().collect(Collectors.groupingBy(item -> item.getGoodsNo() + item.getSuplyCode() + item.getStorageCode() + item.getStackNo(), Collectors.toList()));
+        Map<String, List<BusiStock>> listMap = list.stream().collect(Collectors.groupingBy(item -> item.getMaterialCode() + item.getSupplierCode() + item.getStorageCode() + item.getStackNo(), Collectors.toList()));
         for (Map.Entry<String, List<BusiStock>> entry : listMap.entrySet()) {
             List<BusiStock> value = entry.getValue();
             BusiStock stock1 = value.get(0);

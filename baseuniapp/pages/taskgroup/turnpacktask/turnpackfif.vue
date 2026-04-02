@@ -9,7 +9,7 @@
 			</view>
 			<view>
 				<picker mode="selector" @change="changeOperUser($event)" :range-key="'text'" :range="range">
-					<input type="text" placeholder="请选择" style="text-align: center;" v-model="goodsNo" />
+					<input type="text" placeholder="请选择" style="text-align: center;" v-model="materialCode" />
 				</picker>
 			</view>
 		</view>
@@ -87,7 +87,7 @@
 				status: 0,
 				rfidType: 'TP',
 				range: [],
-				goodsNo: '',
+				materialCode: '',
 				binNeedNum: 0,
 				proBathNo: '',
 				imBathNo: '',
@@ -170,7 +170,7 @@
 				}
 			},
 			changeOperUser(e) {
-				this.goodsNo = this.range[e.detail.value].value;
+				this.materialCode = this.range[e.detail.value].value;
 				this.getTaskList()
 			},
 			getGroupBy() {
@@ -244,7 +244,7 @@
 					params: {
 						listType: this.taskIm.listType + '_list',
 						query02: this.taskIm.omNo,
-						query04: this.goodsNo,
+						query04: this.materialCode,
 						query03: this.stackNo
 					}
 				}
@@ -259,7 +259,7 @@
 								if((this.taskList[0].query10 == this.proBathNo1) && (this.taskList[0].query11 == this.imBathNo1)){
 									this.proBathNo1 = ''
 									this.imBathNo1 = ''
-									this.goodsNo = ''
+									this.materialCode = ''
 									uni.navigateTo({
 										url: '/pages/taskgroup/turnpacktask/turnpacksix?task=' + JSON
 											.stringify(this.taskIm) + '&stackNo=' + this.stackNo
@@ -269,7 +269,7 @@
 									tip.error('此盛具批次与任务批次不同！')
 								}
 							}else{
-								this.goodsNo = ''
+								this.materialCode = ''
 								uni.navigateTo({
 									url: '/pages/taskgroup/turnpacktask/turnpacksix?task=' + JSON
 										.stringify(this.taskIm) + '&stackNo=' + this.stackNo
@@ -298,7 +298,7 @@
 							this.imBathNo = this.taskList[0].query02
 							this.proBathNo1 = this.taskList[0].query01
 							this.imBathNo1 = this.taskList[0].query02
-							this.goodsNo = this.taskList[0].query03
+							this.materialCode = this.taskList[0].query03
 						}
 					}
 					that.getTaskList(1)
@@ -310,7 +310,7 @@
 					params: {
 						listType: this.taskIm.listType + '_list',
 						query02: this.taskIm.omNo,
-						query04: this.goodsNo,
+						query04: this.materialCode,
 						query05: this.stackNo1,
 					}
 				}

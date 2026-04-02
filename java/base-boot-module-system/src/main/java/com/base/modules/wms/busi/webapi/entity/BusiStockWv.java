@@ -64,11 +64,11 @@ public class BusiStockWv implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**是否虚拟件*/
 	@Excel(name = "是否虚拟件", width = 15)
     @ApiModelProperty(value = "是否虚拟件")
@@ -117,11 +117,11 @@ public class BusiStockWv implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private String suplyCode;
+    private String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
     /**存储类型编号*/
     @Excel(name = "存储类型编号", width = 15)
     @ApiModelProperty(value = "存储类型编号")
@@ -148,7 +148,7 @@ public class BusiStockWv implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
     /**返修标志*/
 //    @Excel(name = "返修标志", width = 15)
 //    @ApiModelProperty(value = "返修标志")
@@ -185,4 +185,10 @@ public class BusiStockWv implements Serializable {
     @Excel(name = "仓库名称", width = 15)
     @ApiModelProperty(value = "仓库名称")
     private java.lang.String whName;
+    private String maxTray;
+
+    public String getBatchNo() {
+        return this.produceBatchNo;
+    }
+
 }

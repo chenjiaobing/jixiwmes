@@ -76,7 +76,7 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
     @Override
     public void generateSpsFJTask(String omNo) {
         List<BaseGoods> goodsList = goodsService.list();
-        Map<String, List<BaseGoods>> listMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getGoodsNo, Collectors.toList()));
+        Map<String, List<BaseGoods>> listMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getMaterialCode, Collectors.toList()));
         BusiOm om = omService.getByOmNo(omNo);
         List<BusiOmInfo> omInfos = omInfoService.selectByMainId(omNo);
         List<BusiTaskFanbao> fjs = new ArrayList<>();
@@ -84,12 +84,12 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
             if ("1".equals(omInfo.getIsGenerate())){
                 continue;
             }
-            String goodsNo = omInfo.getGoodsNo();
+            String materialCode = omInfo.getMaterialCode();
             BigDecimal planNum = omInfo.getPlanNum();
 
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-            qwStockWv.eq(BusiStockWv::getWhNo,om.getWhNo());
-            qwStockWv.eq(BusiStockWv::getGoodsNo,goodsNo);
+            qwStockWv.eq(BusiStockWv::getWarehouseCode,om.getWarehouseCode());
+            qwStockWv.eq(BusiStockWv::getMaterialCode,materialCode);
             qwStockWv.eq(BusiStockWv::getStorTypeNo,CommonConstant.BASE_STORETYPE_SPSFJQ);
             qwStockWv.gt(BusiStockWv::getStockNum,0);
             List<BusiStockWv> stockWvs = stockWvService.list(qwStockWv);
@@ -123,17 +123,17 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
             fj.setSourceStorage(stockWv.getStorageCode());
             BaseBin bin = binService.getByBinNoOrRfid(stockWv.getStorageCode());
             fj.setBelongLine(bin.getBinGroup());
-            List<BaseGoods> goodss = listMap.get(goodsNo);
+            List<BaseGoods> goodss = listMap.get(materialCode);
             BaseGoods goods = goodss.get(0);
-//            String storeType = imService.getWhStrategy(stockWv.getWhNo(), CommonConstant.TASK_TYPE_SPSFJ, goods.getGoodsType(), stockWv.getStorageType(),"0",om.getOmType());
-            BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(stockWv.getWhNo(), stockWv.getGoodsNo(), stockWv.getSuplyCode(), "1310");
+//            String storeType = imService.getWhStrategy(stockWv.getWarehouseCode(), CommonConstant.TASK_TYPE_SPSFJ, goods.getGoodsType(), stockWv.getStorageType(),"0",om.getOmType());
+            BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(stockWv.getWarehouseCode(), stockWv.getMaterialCode(), stockWv.getSupplierCode(), "1310");
 
             fj.setTarType("1310");
             fj.setTarStorage(trans.getFixedBin());
 
             fj.setTaskNum(planNum);
-            fj.setGoodsNo(goodsNo);
-            fj.setGoodsName(omInfo.getGoodsName());
+            fj.setMaterialCode(materialCode);
+            fj.setMaterialName(omInfo.getMaterialName());
             fj.setTaskUnit(CommonConstant.DEFAULT_GOODS_UNIT);
             fj.setCompleteNum(new BigDecimal("0"));
             fj.setIsChange(0);
@@ -146,7 +146,7 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
             fj.setOperTime(new Date());
             fj.setStandardHour(BigDecimal.ZERO);
             // 根据计划数量计算工时数量
-//            BigDecimal divide = imService.getWorkTime(planNum, goodsNo, om.getWhNo(),CommonConstant.TASK_TYPE_SPSFJ);
+//            BigDecimal divide = imService.getWorkTime(planNum, materialCode, om.getWarehouseCode(),CommonConstant.TASK_TYPE_SPSFJ);
             fj.setLimitHour(BigDecimal.ZERO);
             fj.setPriority("0");
 
@@ -156,12 +156,12 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
             String lineItemNo = generateTaskLineItemNo(omNo);
             fj.setLineItemNo(lineItemNo);
 
-            fj.setSuplyCode(stockWv.getSuplyCode());
-            fj.setSuplyName(stockWv.getSuplyName());
+            fj.setSupplierCode(stockWv.getSupplierCode());
+            fj.setSupplierName(stockWv.getSupplierName());
             fj.setImGoodsType(stockWv.getUseType());
             fj.setImBatchNo(stockWv.getImBatchNo());
             fj.setProduceBatchNo(stockWv.getProduceBatchNo());
-            fj.setWhNo(stockWv.getWhNo());
+            fj.setWarehouseCode(stockWv.getWarehouseCode());
 
             String stockNo = stockService.saveStock(stockWv,planNum,planNum,STOCK_STATUS_ZY);
             fj.setAttr4(stockNo);
@@ -179,12 +179,12 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
         if ("1".equals(omInfo.getIsGenerate())){
             return null;
         }
-        String goodsNo = omInfo.getGoodsNo();
+        String materialCode = omInfo.getMaterialCode();
         BigDecimal planNum = omInfo.getPlanNum();
 
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-        qwStockWv.eq(BusiStockWv::getWhNo,om.getWhNo());
-        qwStockWv.eq(BusiStockWv::getGoodsNo,goodsNo);
+        qwStockWv.eq(BusiStockWv::getWarehouseCode,om.getWarehouseCode());
+        qwStockWv.eq(BusiStockWv::getMaterialCode,materialCode);
         qwStockWv.eq(BusiStockWv::getStorTypeNo,CommonConstant.BASE_STORETYPE_SPSFJQ);
         qwStockWv.eq(BusiStockWv::getStorageType,CommonConstant.STOCK_STATUS_DFJ);
         qwStockWv.gt(BusiStockWv::getStockNum,0);
@@ -193,11 +193,11 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
         BigDecimal tempPlanNum = omInfo.getPlanNum();
 
         if (CollectionUtils.isEmpty(stockWvs)) {
-            log.info("SPS生成未找到库存，查询条件：{},{},{},{}",om.getWhNo(),goodsNo,CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
+            log.info("SPS生成未找到库存，查询条件：{},{},{},{}",om.getWarehouseCode(),materialCode,CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
             JSONArray jsonArray = new JSONArray();
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("whNo",om.getWhNo());
-            jsonObject.put("goodsNo",goodsNo);
+            jsonObject.put("warehouseCode",om.getWarehouseCode());
+            jsonObject.put("materialCode",materialCode);
             jsonObject.put("storTypeNo",CommonConstant.BASE_STORETYPE_SPSFJQ);
             jsonObject.put("storageType",CommonConstant.STOCK_STATUS_DFJ);
             jsonArray.add(jsonObject);
@@ -206,11 +206,11 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
         }
         BigDecimal sum = stockWvs.stream().map(BusiStockWv::getStockNum).reduce(BigDecimal.ZERO, BigDecimal::add);
         if (planNum.doubleValue() > sum.doubleValue()){
-            log.info("SPS生成库存不足，查询条件：{},{},{},{}",om.getWhNo(),goodsNo,CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
+            log.info("SPS生成库存不足，查询条件：{},{},{},{}",om.getWarehouseCode(),materialCode,CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
             JSONArray jsonArray = new JSONArray();
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("whNo",om.getWhNo());
-            jsonObject.put("goodsNo",goodsNo);
+            jsonObject.put("warehouseCode",om.getWarehouseCode());
+            jsonObject.put("materialCode",materialCode);
             jsonObject.put("storTypeNo",CommonConstant.BASE_STORETYPE_SPSFJQ);
             jsonObject.put("storageType",CommonConstant.STOCK_STATUS_DFJ);
             jsonArray.add(jsonObject);
@@ -241,13 +241,13 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
         fj.setSourceStorage(stockWv.getStorageCode());
         BaseBin bin = binService.getByBinNoOrRfid(stockWv.getStorageCode());
         fj.setBelongLine(bin.getBinGroup());
-        BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(stockWv.getWhNo(), stockWv.getGoodsNo(), stockWv.getSuplyCode(), "1310");
+        BaseGoodsTransportStor trans = wmsGoodsUtil.getGoodsTrans(stockWv.getWarehouseCode(), stockWv.getMaterialCode(), stockWv.getSupplierCode(), "1310");
         fj.setTarType("1310");
         fj.setTarStorage(trans.getFixedBin());
 
         fj.setTaskNum(planNum);
-        fj.setGoodsNo(goodsNo);
-        fj.setGoodsName(omInfo.getGoodsName());
+        fj.setMaterialCode(materialCode);
+        fj.setMaterialName(omInfo.getMaterialName());
         fj.setTaskUnit(CommonConstant.DEFAULT_GOODS_UNIT);
         fj.setCompleteNum(new BigDecimal("0"));
         fj.setIsChange(0);
@@ -269,12 +269,12 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
         String lineItemNo = generateTaskLineItemNo(omNo);
         fj.setLineItemNo(lineItemNo);
 
-        fj.setSuplyCode(stockWv.getSuplyCode());
-        fj.setSuplyName(stockWv.getSuplyName());
+        fj.setSupplierCode(stockWv.getSupplierCode());
+        fj.setSupplierName(stockWv.getSupplierName());
         fj.setImGoodsType(stockWv.getUseType());
         fj.setImBatchNo(stockWv.getImBatchNo());
         fj.setProduceBatchNo(stockWv.getProduceBatchNo());
-        fj.setWhNo(stockWv.getWhNo());
+        fj.setWarehouseCode(stockWv.getWarehouseCode());
 
         String stockNo = stockService.saveStock(stockWv,planNum,planNum,STOCK_STATUS_ZY);
         fj.setAttr4(stockNo);
@@ -289,31 +289,31 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
             return new ArrayList<>();
         }
         long start = System.currentTimeMillis();
-        List<String> goodsList = omInfos.stream().map(BusiOmInfo::getGoodsNo).collect(Collectors.toList());
+        List<String> goodsList = omInfos.stream().map(BusiOmInfo::getMaterialCode).collect(Collectors.toList());
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-        qwStockWv.eq(BusiStockWv::getWhNo,om.getWhNo());
-        qwStockWv.in(BusiStockWv::getGoodsNo,goodsList);
+        qwStockWv.eq(BusiStockWv::getWarehouseCode,om.getWarehouseCode());
+        qwStockWv.in(BusiStockWv::getMaterialCode,goodsList);
         qwStockWv.eq(BusiStockWv::getStorTypeNo,CommonConstant.BASE_STORETYPE_SPSFJQ);
         qwStockWv.eq(BusiStockWv::getStorageType,CommonConstant.STOCK_STATUS_DFJ);
         qwStockWv.gt(BusiStockWv::getStockNum,0);
         List<BusiStockWv> stockWvsAll = stockWvService.list(qwStockWv);
         if (stockWvsAll == null || stockWvsAll.isEmpty()){
-            log.info("SPS生成未找到库存，查询条件：{},{},{}",om.getWhNo(),CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
+            log.info("SPS生成未找到库存，查询条件：{},{},{}",om.getWarehouseCode(),CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
             return new ArrayList<>();
         }
         List<String> binNoList = stockWvsAll.stream().map(BusiStockWv::getStorageCode).collect(Collectors.toList());
         LambdaQueryWrapper<BaseBin> qwBin = new LambdaQueryWrapper<>();
         qwBin.in(BaseBin::getBinNo,binNoList);
-        qwBin.eq(BaseBin::getWhNo,om.getWhNo());
+        qwBin.eq(BaseBin::getWarehouseCode,om.getWarehouseCode());
         List<BaseBin> binList = binService.list(qwBin);
         Map<String, List<BaseBin>> binMap = binList.stream().collect(Collectors.groupingBy(BaseBin::getBinNo, Collectors.toList()));
-        Map<String, List<BusiStockWv>> stockMap = stockWvsAll.stream().collect(Collectors.groupingBy(BusiStockWv::getGoodsNo, Collectors.toList()));
+        Map<String, List<BusiStockWv>> stockMap = stockWvsAll.stream().collect(Collectors.groupingBy(BusiStockWv::getMaterialCode, Collectors.toList()));
         LambdaQueryWrapper<BaseGoodsTransportStor> qwTran = new LambdaQueryWrapper<>();
-        qwTran.eq(BaseGoodsTransportStor::getWhNo,om.getWhNo());
-        qwTran.in(BaseGoodsTransportStor::getGoodsNo,goodsList);
+        qwTran.eq(BaseGoodsTransportStor::getWarehouseCode,om.getWarehouseCode());
+        qwTran.in(BaseGoodsTransportStor::getMaterialCode,goodsList);
         qwTran.eq(BaseGoodsTransportStor::getStorTypeNo,"1310");
         List<BaseGoodsTransportStor> tranList = baseGoodsTransportStorService.list(qwTran);
-        Map<String, List<BaseGoodsTransportStor>> tranMap = tranList.stream().collect(Collectors.groupingBy(BaseGoodsTransportStor::getGoodsNo, Collectors.toList()));
+        Map<String, List<BaseGoodsTransportStor>> tranMap = tranList.stream().collect(Collectors.groupingBy(BaseGoodsTransportStor::getMaterialCode, Collectors.toList()));
         List<ComconfShift> shifts = comconfShiftService.list();
         long end = System.currentTimeMillis();
         log.info("分拣任务前置查询耗时:"+ (end-start));
@@ -331,17 +331,17 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
             if ("1".equals(omInfo.getIsGenerate())){
                 return null;
             }
-            String goodsNo = omInfo.getGoodsNo();
+            String materialCode = omInfo.getMaterialCode();
             BigDecimal planNum = omInfo.getPlanNum();
             BigDecimal tempPlanNum = omInfo.getPlanNum();
-            List<BusiStockWv> stockWvs = stockMap.get(omInfo.getGoodsNo());
+            List<BusiStockWv> stockWvs = stockMap.get(omInfo.getMaterialCode());
             if (CollectionUtils.isEmpty(stockWvs)) {
-                log.info("SPS生成未找到库存，查询条件：{},{},{},{}",om.getWhNo(),goodsNo,CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
+                log.info("SPS生成未找到库存，查询条件：{},{},{},{}",om.getWarehouseCode(),materialCode,CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
                 continue;
             }
             BigDecimal sum = stockWvs.stream().map(BusiStockWv::getStockNum).reduce(BigDecimal.ZERO, BigDecimal::add);
             if (planNum.doubleValue() > sum.doubleValue()){
-                log.info("SPS生成库存不足，查询条件：{},{},{},{}",om.getWhNo(),goodsNo,CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
+                log.info("SPS生成库存不足，查询条件：{},{},{},{}",om.getWarehouseCode(),materialCode,CommonConstant.BASE_STORETYPE_SPSFJQ,CommonConstant.STOCK_STATUS_DFJ);
                 continue;
             }
 
@@ -392,7 +392,7 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
                     BaseBin bin = bins.get(0);
                     fj.setBelongLine(bin.getBinGroup());
                 }
-                List<BaseGoodsTransportStor> tarns = tranMap.get(omInfo.getGoodsNo());
+                List<BaseGoodsTransportStor> tarns = tranMap.get(omInfo.getMaterialCode());
                 if (tarns != null && !tarns.isEmpty()) {
                     BaseGoodsTransportStor trans = tarns.get(0);
                     fj.setTarStorage(trans.getFixedBin());
@@ -400,8 +400,8 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
                 fj.setTarType("1310");
 
                 fj.setTaskNum(big);
-                fj.setGoodsNo(goodsNo);
-                fj.setGoodsName(omInfo.getGoodsName());
+                fj.setMaterialCode(materialCode);
+                fj.setMaterialName(omInfo.getMaterialName());
                 fj.setTaskUnit(CommonConstant.DEFAULT_GOODS_UNIT);
                 fj.setCompleteNum(new BigDecimal("0"));
                 fj.setIsChange(0);
@@ -427,12 +427,12 @@ public class BusiTaskFanbaoServiceImpl extends ServiceImpl<BusiTaskFanbaoMapper,
                     j1 += 10;
                     fj.setLineItemNo(j1+"");
                 }
-                fj.setSuplyCode(stockWv1.getSuplyCode());
-                fj.setSuplyName(stockWv1.getSuplyName());
+                fj.setSupplierCode(stockWv1.getSupplierCode());
+                fj.setSupplierName(stockWv1.getSupplierName());
                 fj.setImGoodsType(stockWv1.getUseType());
                 fj.setImBatchNo(stockWv1.getImBatchNo());
                 fj.setProduceBatchNo(stockWv1.getProduceBatchNo());
-                fj.setWhNo(stockWv1.getWhNo());
+                fj.setWarehouseCode(stockWv1.getWarehouseCode());
                 fj.setLinkType(omInfo.getAttr4());
 
                 BusiStock stockz = new BusiStock();

@@ -54,7 +54,7 @@ public class SAPGetDoc {
 
 
     //获取SAP员工信息
-    public static List<wmientity>    getUserInfo(String werks) {
+    public static List<wmientity>    getUserInfo(String factory) {
         Map<String, Object> result = new HashMap<String, Object>();
         List<wmientity> reslit = new ArrayList<wmientity>();
         try {
@@ -68,7 +68,7 @@ public class SAPGetDoc {
             //function.getImportParameterList().setValue("NO_MESSAGING", "");
             //结构
             JCoStructure tablein = function.getImportParameterList().getStructure("IS_INPUT").getStructure("RDATA");
-            tablein.setValue("WERKS", werks);
+            tablein.setValue("factory", factory);
             //执行函数
             JCoContext.begin(destination);
             function.execute(destination);
@@ -154,7 +154,7 @@ public class SAPGetDoc {
             function.getImportParameterList().setValue("VKORG",VKORG);
             function.getImportParameterList().setValue("ERDAT",ERDAT);
 
-//            tablein.setValue("WERKS", "3130");
+//            tablein.setValue("factory", "3130");
 
             //执行函数
             JCoContext.begin(destination);
@@ -192,7 +192,7 @@ public class SAPGetDoc {
             function.getImportParameterList().setValue("KUNNR",KUNNR);
             function.getImportParameterList().setValue("CRDAT",CRDAT);
 
-//            tablein.setValue("WERKS", "3130");
+//            tablein.setValue("factory", "3130");
 
             //执行函数
             JCoContext.begin(destination);
@@ -230,7 +230,7 @@ public class SAPGetDoc {
             function.getImportParameterList().setValue("LIFNR",LIFNR);
             function.getImportParameterList().setValue("CRDAT",CRDAT);
 
-//            tablein.setValue("WERKS", "3130");
+//            tablein.setValue("factory", "3130");
 
             //执行函数
             JCoContext.begin(destination);
@@ -253,7 +253,7 @@ public class SAPGetDoc {
     }
 
     //获取SAP生产订单
-    public static HashMap<String,List<wmientity>>  getProductionOrder(String werks) {
+    public static HashMap<String,List<wmientity>>  getProductionOrder(String factory) {
         Map<String, Object> result = new HashMap<String, Object>();
         HashMap<String,List<wmientity>> hashMap = new HashMap<>();
         try {
@@ -269,7 +269,7 @@ public class SAPGetDoc {
 //            function.getImportParameterList().setValue("CPUDT","20210102");
             JCoStructure Structin = function.getImportParameterList().getStructure("IS_INPUT");
 
-            Structin.setValue("WERKS", werks);
+            Structin.setValue("factory", factory);
 //            JCoTable tablein = function.getImportParameterList().getStructure("IT_BWART");
 //            tablein.appendRow();
 //            tablein.appendRows(0);
@@ -309,7 +309,7 @@ public class SAPGetDoc {
     }
 
     //获取SAP实时库存
-    public static List<wmientity>    getSAPStock(String werks,String lgort) {
+    public static List<wmientity>    getSAPStock(String factory,String lgort) {
         Map<String, Object> result = new HashMap<String, Object>();
         List<wmientity> reslit = new ArrayList<wmientity>();
         try {
@@ -324,10 +324,10 @@ public class SAPGetDoc {
             //结构
             JCoTable tablein = function.getTableParameterList().getTable("IT_TABLE");
             tablein.insertRow(0);
-            System.out.println("ZZKMES_FM_PP102werks"+werks);
+            System.out.println("ZZKMES_FM_PP102factory"+factory);
             System.out.println("ZZKMES_FM_PP102lgort"+lgort);
 
-            tablein.setValue("WERKS", werks);
+            tablein.setValue("factory", factory);
             tablein.setValue("LGORT", lgort);
 
             //执行函数
@@ -390,7 +390,7 @@ public class SAPGetDoc {
     }
 
     //获取物料基本信息
-    public static List<wmientity>    getMaterial(String werks) {
+    public static List<wmientity>    getMaterial(String factory) {
         Map<String, Object> result = new HashMap<String, Object>();
         List<wmientity> reslit = new ArrayList<wmientity>();
         try {
@@ -403,7 +403,7 @@ public class SAPGetDoc {
             //function.getImportParameterList().setValue("NO_MESSAGING", "");
             //结构
             JCoStructure poHeaderStructure = function.getImportParameterList().getStructure("IS_INPUT");
-            poHeaderStructure.setValue("WERKS", werks); //工厂
+            poHeaderStructure.setValue("factory", factory); //工厂
             //执行函数
             JCoContext.begin(destination);
             function.execute(destination);

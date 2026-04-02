@@ -375,23 +375,23 @@
 				// this.goodsLsit.busiImInfoList.map((item,index)=>{
 				// 	if(!item.vdo){
 				// 		vdo = index
-				// 		str = item.goodsName + "，请上传视频"
+				// 		str = item.materialName + "，请上传视频"
 				// 	}
 				// 	if(!item.img){
 				// 		img = index
-				// 		str = item.goodsName + "，请上传照片"
+				// 		str = item.materialName + "，请上传照片"
 				// 	}
 				// 	if(!item.tallyNum2){
 				// 		tallyNum2 = index
-				// 		str = item.goodsName + "，不良品数量不能为空"
+				// 		str = item.materialName + "，不良品数量不能为空"
 				// 	}
 				// 	if(!item.tallyNum1){
 				// 		tallyNum1 = index
-				// 		str = item.goodsName + "，良品数量不能为空"
+				// 		str = item.materialName + "，良品数量不能为空"
 				// 	}
 				// 	if(!item.tallyNum){
 				// 		tallyNum = index
-				// 		str = item.goodsName + "，确认数量不能为空"
+				// 		str = item.materialName + "，确认数量不能为空"
 				// 	}
 				// })
 				// if(tallyNum != -1){return uni.showToast({title: str,icon: 'none'})}
@@ -410,10 +410,10 @@
 						quantity:item.taskNum + item.ngNum, // 理货数量
 						quantityGood:item.taskNum, // 良品数量
 						quantityDefective:item.ngNum, // 不良品数量
-						goodsName:item.goodsName, // 商品名称
+						materialName:item.materialName, // 商品名称
 						productionTime:item.imBatchNo,
 						batchNo:item.produceBatchNo,
-						goodsNo:item.goodsNo, // 物料件号
+						materialCode:item.materialCode, // 物料件号
 					})
 				})
 				let data2 = {

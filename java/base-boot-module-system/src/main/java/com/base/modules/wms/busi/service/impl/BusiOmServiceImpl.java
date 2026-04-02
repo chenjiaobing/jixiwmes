@@ -36,7 +36,7 @@ import java.io.Serializable;
 
 import static cn.hutool.core.date.DateTime.now;
 import static com.base.common.constant.CommonConstant.*;
-import static com.base.common.constant.CommonConstantLW.BASE_WH_NO_A001;
+import static com.base.common.constant.CommonConstantLW.BASE_warehouse_code_A001;
 
 /**
  * @Description: 出库主表
@@ -96,7 +96,7 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
                 if (CollectionUtils.isEmpty(list)) {
                     //宁波新增储位
                     BaseBin bin = new BaseBin();
-                    bin.setWhNo(busiOm.getWhNo());
+                    bin.setWarehouseCode(busiOm.getWarehouseCode());
                     bin.setGoodsStorTypeNo("10014001");
                     bin.setBinNo(busiOm.getExpressNo());
                     bin.setBinBarCode(busiOm.getExpressNo());
@@ -134,9 +134,9 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
                 if (!"Y".equals(checkPLD)){
                     entity.setStatus(CommonConstant.TASK_DAYPLAN_STATUS_WWC);
                 }
-                if (StringUtils.isNotEmpty(entity.getGoodsNo())) {
-                    BaseGoods goods = wmsGoodsUtil.getGoods(entity.getGoodsNo());
-                    entity.setGoodsName(goods.getGoodsName());
+                if (StringUtils.isNotEmpty(entity.getMaterialCode())) {
+                    BaseGoods goods = wmsGoodsUtil.getGoods(entity.getMaterialCode());
+                    entity.setMaterialName(goods.getMaterialName());
                     entity.setUnit(goods.getBasicUnit());
                 }
                 busiOmInfoMapper.insert(entity);
@@ -165,9 +165,9 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
         if (busiOmInfoList != null && busiOmInfoList.size() > 0) {
             for (BusiOmInfo entity : busiOmInfoList) {
                 //外键设置
-                if (StringUtils.isNotEmpty(entity.getGoodsNo())) {
-                    BaseGoods goods = wmsGoodsUtil.getGoods(entity.getGoodsNo());
-                    entity.setGoodsName(goods.getGoodsName());
+                if (StringUtils.isNotEmpty(entity.getMaterialCode())) {
+                    BaseGoods goods = wmsGoodsUtil.getGoods(entity.getMaterialCode());
+                    entity.setMaterialName(goods.getMaterialName());
                     entity.setUnit(goods.getBasicUnit());
                 }
                 entity.setOmNo(busiOm.getOmNo());
@@ -240,11 +240,11 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
 
     @Override
     public void dsfOm(BusiOm om, List<BusiOmInfo> omInfos) {
-        String whNo = BASE_WH_NO_A001;
+        String warehouseCode = BASE_warehouse_code_A001;
         for (BusiOmInfo omInfo : omInfos) {
             QueryWrapper<BaseBin> qwBin = new QueryWrapper<>();
             qwBin.select(" TOP 1 * ");
-            qwBin.eq("wh_no", whNo);
+            qwBin.eq("warehouse_code", warehouseCode);
             List<BaseBin> list = baseBinService.list(qwBin);
             String binNo = BASE_BIN_DSFA001;
             if (list != null && list.size() > 0) {
@@ -253,7 +253,7 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
             }
             QueryWrapper<ConfStorType> qwStorType = new QueryWrapper<>();
             qwStorType.select(" TOP 1 * ");
-            qwStorType.eq("wh_no", whNo);
+            qwStorType.eq("warehouse_code", warehouseCode);
             List<ConfStorType> list1 = confStorTypeService.list(qwStorType);
             String storTypeNo = CONF_STORE_TYPE_500;
             String storTypeName = CONF_STORE_TYPE_DSFC;
@@ -263,8 +263,8 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
                 storTypeName = storType.getStorTypeName();
             }
             BusiStock stock = new BusiStock();
-            stock.setGoodsNo(omInfo.getGoodsNo());
-            stock.setGoodsName(omInfo.getGoodsName());
+            stock.setMaterialCode(omInfo.getMaterialCode());
+            stock.setMaterialName(omInfo.getMaterialName());
             stock.setIsXuni(0);
             stock.setStorageCode(binNo);
             stock.setStockNum(omInfo.getPlanNum().negate());
@@ -272,12 +272,12 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
             stock.setUseType(omInfo.getImGoodsType());
             stock.setProduceBatchNo("1");
             stock.setImBatchNo("1");
-            stock.setSuplyCode(omInfo.getSuplyCode());
-            stock.setSuplyName(omInfo.getSuplyName());
+            stock.setSupplierCode(omInfo.getSupplierCode());
+            stock.setSupplierName(omInfo.getSupplierName());
             stock.setStorTypeNo(storTypeNo);
             stock.setStorTypeName(storTypeName);
             stock.setImNo(omInfo.getOmNo());
-            stock.setWhNo(whNo);
+            stock.setWarehouseCode(warehouseCode);
             stock.setImDate(DateUtils.date2Str(now(), DateUtils.date_sdf.get()));
             stock.setUnit(omInfo.getUnit());
             stock.setStorageType(STOCK_STATUS_LP);
@@ -304,7 +304,7 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
         busiOm.setStatus(CommonConstant.TASK_DAYPLAN_STATUS_YWC);
         busiOm.setOmType(ReqTypeConstant.REQ_TYPE_DSFCK);
         busiOm.setPriority("0");
-        busiOm.setWhNo(im.getShPlace());
+        busiOm.setWarehouseCode(im.getShPlace());
         busiOm.setLinkNo(im.getImNo());
         busiOm.setLinkType("");
         busiOm.setFileId("");
@@ -312,15 +312,15 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
         busiOm.setIsGenerate("");
         busiOm.setOutmType("");
         busiOm.setIsGenerate("1");
-        busiOm.setSuplyCode(im.getSuplyCode());
-        busiOm.setSuplyName(im.getSuplyName());
+        busiOm.setSupplierCode(im.getSupplierCode());
+        busiOm.setSupplierName(im.getSupplierName());
         this.save(busiOm);
         List<BusiOmInfo> listOmInfo = new ArrayList<>();
         for (BusiImInfo imInfo : imInfos) {
             BusiOmInfo omInfo = new BusiOmInfo();
             omInfo.setOmNo(imInfo.getImNo());
-            omInfo.setGoodsNo(imInfo.getGoodsNo());
-            omInfo.setGoodsName(imInfo.getGoodsName());
+            omInfo.setMaterialCode(imInfo.getMaterialCode());
+            omInfo.setMaterialName(imInfo.getMaterialName());
             omInfo.setPlanNum(imInfo.getPlanNum());
             omInfo.setGenNum(new BigDecimal("0"));
             omInfo.setUnit(imInfo.getUnit());
@@ -333,8 +333,8 @@ public class BusiOmServiceImpl extends ServiceImpl<BusiOmMapper, BusiOm> impleme
             omInfo.setSpecs(imInfo.getSpecs());
             omInfo.setBoxNum(imInfo.getBoxNum());
             omInfo.setBoxNo(imInfo.getBoxNo());
-            omInfo.setSuplyCode(imInfo.getSuplyCode());
-            omInfo.setSuplyName(imInfo.getSuplyName());
+            omInfo.setSupplierCode(imInfo.getSupplierCode());
+            omInfo.setSupplierName(imInfo.getSupplierName());
             omInfo.setBcNo("");
             omInfo.setBatchNo("");
             omInfo.setUniqueNo("");

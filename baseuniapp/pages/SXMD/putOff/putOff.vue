@@ -50,7 +50,7 @@
 		data() {
 			return {
 				form:{},
-				whNo:"",
+				warehouseCode:"",
 				uSelectList:[],
 				uSelectShow:false,
 				params: {
@@ -92,7 +92,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			if(this.value){
 				this.resetFocus("Focus1")
 				this.loadData(1)
@@ -108,7 +108,7 @@
 			},
 			generateFlTask(){
 				let data = {
-					query02:this.whNo,
+					query02:this.warehouseCode,
 					query03:this.value
 				}
 				uni.showLoading({title: '请稍后',mask: true});
@@ -131,7 +131,7 @@
 					params:{
 						listType:'guihao_xiajia',
 						query02:"jipei",
-						query03:this.whNo,
+						query03:this.warehouseCode,
 					}
 				}
 				this.$http.get('/base/lwpdaGapi/getList',data).then(res => {
@@ -170,7 +170,7 @@
 					params:{
 						listType:'SX_xiajia',
 						query02:this.value,
-						query05:this.whNo,
+						query05:this.warehouseCode,
 						query07:uni.getStorageSync('login_user_info').username,
 						...this.params
 					}
@@ -178,7 +178,7 @@
 				if(this.form.query1){
 					data.params.query06 = this.form.query1
 				}
-				if(this.whNo == 'PMZ') {
+				if(this.warehouseCode == 'PMZ') {
 					data.params.listType = 'sx_pmz_xiajiaxiangqing'
 					this.Domlist = [{
 							text:'叉板铭板',
@@ -231,7 +231,7 @@
 				}
 				this.$http.get('/base/lwpdaGapi/getList',data).then(res => {
 					if(res.data.success){
-						if(this.whNo != 'PMZ'){
+						if(this.warehouseCode != 'PMZ'){
 							res.data.result.records.map((item)=>{
 								item.query020 = utils.BoardNumberAnalysis(item.query02)
 								item.query14 = item.query14?item.query14:""
@@ -299,7 +299,7 @@
 			  query10:e.query08,// 批次
 			  query11:e.query02,// 叉板
 			  query12:e.query05,// 数量
-			  query13:this.whNo,// 仓库
+			  query13:this.warehouseCode,// 仓库
 			  query14:e.query11,// 柜号
 			  query30:'确认'
 			}

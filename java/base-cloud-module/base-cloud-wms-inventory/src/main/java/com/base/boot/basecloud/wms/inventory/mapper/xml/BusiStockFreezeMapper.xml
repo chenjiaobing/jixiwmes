@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiStockFreezeMapper">
+
+    <select id="getStatusTotal" resultType="java.util.Map">
+        SELECT SUM(CASE WHEN a.FREEZE_STATUS = '1' THEN 1 ELSE 0 END)  as yjd,
+               SUM(CASE WHEN a.FREEZE_STATUS = '0' THEN 1 ELSE 0 END)  as ydj,
+               SUM(CASE WHEN a.FREEZE_STATUS = '1' THEN 1 ELSE 0 END) +
+               SUM(CASE WHEN a.FREEZE_STATUS = '0' THEN 1 ELSE 0 END) +
+               SUM(CASE WHEN a.FREEZE_STATUS = '-1' THEN 1 ELSE 0 END) as djjdtotal,
+               SUM(CASE WHEN a.FREEZE_STATUS = '-1' THEN 1 ELSE 0 END) as sqz
+        FROM busi_stock_freeze a
+    </select>
+
+    <select id="querySumNum" resultType="com.base.modules.wms.busi.entity.BusiStockFreeze">
+        SELECT
+        ISNULL( SUM ( bsfa.STOCK_NUM ), 0 ) STOCK_NUM ,
+        STRING_AGG(''+bsfa.attr1+'',',') attr1
+        FROM
+        (SELECT
+        ISNULL( SUM ( bsf.STOCK_NUM ), 0 ) STOCK_NUM,
+        bsf.attr1 AS attr1
+        FROM
+        BUSI_STOCK_FREEZE bsf
+        WHERE
+        bsf.FREEZE_STATUS = '0'
+        AND bsf.attr1 != ''
+        AND bsf.attr1 IS NOT NULL
+        AND bsf.material_code IN (SELECT material_code FROM BASE_GOODS
+        <if test="busiStock.query31 !=null and busiStock.query31!=''">
+            <where>
+                goods_property in
+                <foreach collection="busiStock.query31.split(',')" index="index" item="goodsProperty" open="(" separator="," close=")">
+                    #{goodsProperty}
+                </foreach>
+            </where>
+        </if>
+        )
+        GROUP BY
+        bsf.attr1) bsfa
+
+
+
+
+    </select>
+</mapper>

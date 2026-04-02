@@ -98,11 +98,11 @@ public class BaseCheckitem implements Serializable {
 	/**物料件号*/
 //	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料名称*/
 //	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**是否通用*/
 	@Excel(name = "是否通用", width = 15, dicCode = "is_select")
     @Dict(dicCode = "is_select")

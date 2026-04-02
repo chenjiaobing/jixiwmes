@@ -458,10 +458,10 @@
 						quantity:item.taskNum + item.ngNum, // 理货数量
 						quantityGood:item.taskNum, // 良品数量
 						quantityDefective:item.ngNum, // 不良品数量
-						goodsName:item.goodsName, // 商品名称
+						materialName:item.materialName, // 商品名称
 						productionTime:item.imBatchNo,
 						batchNo:item.produceBatchNo,
-						goodsNo:item.goodsNo, // 物料件号
+						materialCode:item.materialCode, // 物料件号
 					})
 				})
 				let data2 = {

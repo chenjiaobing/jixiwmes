@@ -218,15 +218,15 @@ public class BusiOmController {
             String imgPath = uploadpath;
             String templateFile = null;
 
-            //根据goodsNo和expressNo分组合并planNum,genNum
+            //根据materialCode和expressNo分组合并planNum,genNum
             busiOmInfoList = mergeSupplyPlans(busiOmInfoList);
 
             List<Map<String, Object>> dataList = new ArrayList<>();
             for (int i = 0; i < busiOmInfoList.size(); i++) {
                 BusiOmInfo omInfo = busiOmInfoList.get(i);
                 Map map = new HashMap<>();
-                map.put("goodsno", omInfo.getGoodsNo());
-                map.put("goodsname", omInfo.getGoodsName());
+                map.put("goodsno", omInfo.getMaterialCode());
+                map.put("goodsname", omInfo.getMaterialName());
                 map.put("planNum", omInfo.getPlanNum().subtract(omInfo.getGenNum()));
                 dataList.add(map);
             }
@@ -237,7 +237,7 @@ public class BusiOmController {
                 //模板 xls
                 templateFile = uploadpath + "/" + "补货出库单模版.xls";
                 Map<String, Object> map = new HashMap<>();
-                map.put("whNo", "这里填仓库(必填)");
+                map.put("warehouseCode", "这里填仓库(必填)");
                 map.put("orderType", "DBCK2B/DBCK1B");
 
                 ExcelWriter excelWriter = EasyExcel.write(TemplateExcelUtils.getOutputStream(resultFile, response)).withTemplate(templateFile).excelType(ExcelTypeEnum.XLS).build();
@@ -282,7 +282,7 @@ public class BusiOmController {
                 infoList = infoList.stream().filter(item -> item.getPlanNum().intValue() > item.getGenNum().intValue()).collect(Collectors.toList());
                 busiOmInfoList.addAll(infoList);
             }
-            //根据goodsNo和expressNo分组合并planNum,genNum
+            //根据materialCode和expressNo分组合并planNum,genNum
             busiOmInfoList = mergeSupplyPlans(busiOmInfoList);
             //生成二维码 注意参数不支持中文
             //生成二维码根目录
@@ -299,7 +299,7 @@ public class BusiOmController {
                 Map map = new HashMap<>();
 
                 //源储位
-                List<BusiStock> listtemp = busiStockService.getMergeStock1(busiOm.getWhNo(), omInfo.getGoodsNo(), null, null, "10011003", null, null, null);
+                List<BusiStock> listtemp = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), omInfo.getMaterialCode(), null, null, "10011003", null, null, null);
                 String sourceStorage = "";
                 // 使用Comparator.comparing()
                 if (CollectionUtil.isNotEmpty(listtemp)) {
@@ -321,14 +321,14 @@ public class BusiOmController {
                     map.put("attr4", "");
                 }
                 map.put("serialNumber", i + 1);
-                map.put("goodsno", omInfo.getGoodsNo());
-                map.put("goodsname", omInfo.getGoodsName());
+                map.put("goodsno", omInfo.getMaterialCode());
+                map.put("goodsname", omInfo.getMaterialName());
                 map.put("unit", omInfo.getUnit());
                 map.put("planNum", omInfo.getPlanNum().subtract(omInfo.getGenNum()));
                 map.put("batchNo", omInfo.getBatchNo());
                 //目标储位
                 LambdaQueryWrapper<BusiTaskIm> queryWrapper = new LambdaQueryWrapper<>();
-                queryWrapper.eq(BusiTaskIm::getGoodsNo, omInfo.getGoodsNo());
+                queryWrapper.eq(BusiTaskIm::getMaterialCode, omInfo.getMaterialCode());
                 queryWrapper.isNotNull(BusiTaskIm::getSourceStorage);
                 queryWrapper.orderByDesc(BusiTaskIm::getCreateTime);
                 List<BusiTaskIm> taskImList = busiTaskImService.list(queryWrapper);
@@ -434,12 +434,12 @@ public class BusiOmController {
         List<BusiOmInfo> omInfoList = busiOmInfoService.list(queryWrapper);
         omInfoList = mergeSupplyPlans2(omInfoList);
         for (BusiOmInfo info : omInfoList) {
-            List<BusiStock> listtemp = busiStockService.getMergeStock1(busiOm.getWhNo(), info.getGoodsNo(), null, null, "10011010,10011009,10012001,10011004", null, null, null);
+            List<BusiStock> listtemp = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), info.getMaterialCode(), null, null, "10011010,10011009,10012001,10011004", null, null, null);
             BigDecimal bigDecimal = listtemp.stream().map(BusiStock::getStockNum).collect(Collectors.toList()).stream().reduce(BigDecimal.ZERO, BigDecimal::add);
             System.out.println(info.getPlanNum());
             System.out.println(bigDecimal);
             if (info.getPlanNum().intValue() > bigDecimal.intValue()) {
-                return Result.error("C097(06):出库主表-合并波次,[goodsNo:%s]该物料库存不足，暂不可合成波次！",info.getGoodsNo());
+                return Result.error("C097(06):出库主表-合并波次,[materialCode:%s]该物料库存不足，暂不可合成波次！",info.getMaterialCode());
             }
         }
 
@@ -502,16 +502,16 @@ public class BusiOmController {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         if (StringUtils.isNotBlank(attr1)) {
             attr1 = attr1.replace("*", "%");
-            String sql = "select 1 from busi_om_info a where a.om_no = busi_om.om_no and a.goods_no like '" + attr1 + "'";
+            String sql = "select 1 from busi_om_info a where a.om_no = busi_om.om_no and a.material_code like '" + attr1 + "'";
             queryWrapper.exists(sql);
         }
         //数据隔离 一对多  多供应商-多仓库
-        if (StringUtil.isNotEmpty(login.getWhNos())) {
-            queryWrapper.in("wh_no", login.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(login.getWarehouseCodes())) {
+            queryWrapper.in("warehouse_code", login.getWarehouseCodes().split(","));
         }
         String supplyNo = "";
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            supplyNo = login.getSuplyCodes();
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            supplyNo = login.getSupplierCodes();
         }
 
         if (!StringUtils.isBlank(supplyNo) && !wmsCheckUtil.getProdLw()) {
@@ -581,16 +581,16 @@ public class BusiOmController {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         if (StringUtils.isNotBlank(attr1)) {
             attr1 = attr1.replace("*", "%");
-            String sql = "select 1 from busi_om_info a where a.om_no = busi_om.om_no and a.goods_no like '" + attr1 + "'";
+            String sql = "select 1 from busi_om_info a where a.om_no = busi_om.om_no and a.material_code like '" + attr1 + "'";
             queryWrapper.exists(sql);
         }
         //数据隔离 一对多  多供应商-多仓库
-        if (StringUtil.isNotEmpty(login.getWhNos())) {
-            queryWrapper.in("wh_no", login.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(login.getWarehouseCodes())) {
+            queryWrapper.in("warehouse_code", login.getWarehouseCodes().split(","));
         }
         String supplyNo = "";
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            supplyNo = login.getSuplyCodes();
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            supplyNo = login.getSupplierCodes();
         }
 
         if (!StringUtils.isBlank(supplyNo) && !wmsCheckUtil.getProdLw()) {
@@ -706,11 +706,11 @@ public class BusiOmController {
 
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         //数据隔离 一对多  多供应商-多仓库
-        if (StringUtil.isNotEmpty(login.getWhNos())) {
-            queryWrapper.in("wh_no", login.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(login.getWarehouseCodes())) {
+            queryWrapper.in("warehouse_code", login.getWarehouseCodes().split(","));
         }
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            queryWrapper.in("SUPLY_CODE", login.getSuplyCodes().split(","));
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            queryWrapper.in("supplier_code", login.getSupplierCodes().split(","));
         }
         if (!omTypes.isEmpty() && !wmsCheckUtil.getProdLw()) {
             queryWrapper.in("OM_TYPE", omTypes);
@@ -793,9 +793,9 @@ public class BusiOmController {
                 //根据储位添加物料详情
                 List<BusiOmInfo> omInfoList = new ArrayList<>();
                 BusiOmInfo info = new BusiOmInfo();
-                info.setGoodsNo(stockStorageCode.getGoodsNo());
-                info.setGoodsName(stockStorageCode.getGoodsName());
-                info.setSuplyCode(stockStorageCode.getSuplyCode());
+                info.setMaterialCode(stockStorageCode.getMaterialCode());
+                info.setMaterialName(stockStorageCode.getMaterialName());
+                info.setSupplierCode(stockStorageCode.getSupplierCode());
                 info.setPlanNum(stockStorageCode.getStockNum());
                 omInfoList.add(info);
                 busiOmPage.setBusiOmInfoList(omInfoList);
@@ -837,13 +837,13 @@ public class BusiOmController {
         Integer lineItemNo = 0;
         List<BusiOmInfo> busiOmInfoList = busiOmPage.getBusiOmInfoList();
         for (BusiOmInfo info : busiOmInfoList) {
-            if (StringUtil.isEmpty(info.getGoodsNo())) {
+            if (StringUtil.isEmpty(info.getMaterialCode())) {
                 return Result.error("C097(26):出库主表-添加,物料件号不能为空");
             } else {
                 if (wmsCheckUtil.getProdHL()) {
-                    List<BaseGoods> goodsList = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, info.getGoodsNo()).list();
+                    List<BaseGoods> goodsList = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, info.getMaterialCode()).list();
                     if (CollectionUtil.isEmpty(goodsList)) {
-                        return Result.error("C097(27):出库主表-添加,[goodsNo:%s]该卷烟编码不存在WMS物料主数据中，请先维护物料主数据！",info.getGoodsNo());
+                        return Result.error("C097(27):出库主表-添加,[materialCode:%s]该卷烟编码不存在WMS物料主数据中，请先维护物料主数据！",info.getMaterialCode());
                     }
                 }
             }
@@ -858,23 +858,23 @@ public class BusiOmController {
 
             String orderTypeDict = dictService.getTextByCode("is_om_check_stock", "Y");
             if (orderTypeDict.equals(BUSI_OM_TYPE_CHECK_STOCK)) {
-                List<BusiStock> listtemp = busiStockService.getMergeStock1(busiOm.getWhNo(), info.getGoodsNo(), null, null, "10011010,10011009,10012001,10011004", null, null, null);
+                List<BusiStock> listtemp = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), info.getMaterialCode(), null, null, "10011010,10011009,10012001,10011004", null, null, null);
                 BigDecimal bigDecimal = listtemp.stream().map(BusiStock::getStockNum).collect(Collectors.toList()).stream().reduce(BigDecimal.ZERO, BigDecimal::add);
                 System.out.println(info.getPlanNum());
                 System.out.println(bigDecimal);
                 if (info.getPlanNum().intValue() > bigDecimal.intValue()) {
-                    return Result.error("C097(28):[omsOrderId:%s,goodsNo:%s]该物料库存不足!",busiOmPage.getOmsOrderid(), info.getGoodsNo());
+                    return Result.error("C097(28):[omsOrderId:%s,materialCode:%s]该物料库存不足!",busiOmPage.getOmsOrderid(), info.getMaterialCode());
                 }
             }
 
             if (wmsCheckUtil.getProdHL()) {
-                if (StringUtil.isEmpty(info.getSuplyCode())) {
-                    info.setSuplyCode(TASK_SUPPLY_NO);
+                if (StringUtil.isEmpty(info.getSupplierCode())) {
+                    info.setSupplierCode(TASK_SUPPLY_NO);
                 }
                 if (busiOm.getOmType().equals(TASK_OM_DBCK2B)) {
-                    List<BusiStock> listtemp = busiStockService.getMergeStock1(busiOm.getWhNo(), info.getGoodsNo(), null, "K", TASK_300, null, TASK_SUPPLY_NO, null);
+                    List<BusiStock> listtemp = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), info.getMaterialCode(), null, "K", TASK_300, null, TASK_SUPPLY_NO, null);
                     if (CollectionUtil.isEmpty(listtemp)) {
-                        return Result.error("C097(29):[goodsNo:%s]立库出移库数量不足，生成移库单失败",info.getGoodsNo());
+                        return Result.error("C097(29):[materialCode:%s]立库出移库数量不足，生成移库单失败",info.getMaterialCode());
                     } else {
                         //TODO 这里没有考虑深度2的 库存数
                         Integer reduce = listtemp.stream().map(item -> item.getStockNum().intValue()).reduce(0, Integer::sum);
@@ -882,11 +882,11 @@ public class BusiOmController {
                             info.setAttr3("0");
                             busiOmPage.setContAct("PH0");
                         } else {
-                            return Result.error("C097(30):[goodsNo:%s]立库出移库数量不足，生成移库单失败",info.getGoodsNo());
+                            return Result.error("C097(30):[materialCode:%s]立库出移库数量不足，生成移库单失败",info.getMaterialCode());
                         }
                     }
                 } else if (busiOm.getOmType().equals(TASK_OM_DBCKYK)) {
-                    List<BusiStock> listtempL = busiStockService.getMergeStock1(busiOm.getWhNo(), info.getGoodsNo(), null, "K", TASK_500, null, TASK_SUPPLY_NO, null);
+                    List<BusiStock> listtempL = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), info.getMaterialCode(), null, "K", TASK_500, null, TASK_SUPPLY_NO, null);
                     if (CollectionUtil.isNotEmpty(listtempL)) {
                         //库存数
                         Integer reduce = listtempL.stream().map(item -> item.getStockNum().intValue()).reduce(0, Integer::sum);
@@ -894,13 +894,13 @@ public class BusiOmController {
                             info.setAttr3("0");
                             busiOmPage.setContAct("PH0");
                         } else {
-                            return Result.error("C097(31):[goodsNo:%s]小品规出移库数量不足，生成移库单失败",info.getGoodsNo());
+                            return Result.error("C097(31):[materialCode:%s]小品规出移库数量不足，生成移库单失败",info.getMaterialCode());
                         }
                     } else {
-                        return Result.error("C097(32):[goodsNo:%s]小品规出移库数量不足，生成移库单失败",info.getGoodsNo());
+                        return Result.error("C097(32):[materialCode:%s]小品规出移库数量不足，生成移库单失败",info.getMaterialCode());
                     }
                 } else if (busiOm.getOmType().equals(TASK_OM_ZYK)) {
-                    List<BusiStock> listtempZ = busiStockService.getMergeStock1(busiOm.getWhNo(), info.getGoodsNo(), null, "K", TASK_700, null, TASK_SUPPLY_NO, null);
+                    List<BusiStock> listtempZ = busiStockService.getMergeStock1(busiOm.getWarehouseCode(), info.getMaterialCode(), null, "K", TASK_700, null, TASK_SUPPLY_NO, null);
                     if (CollectionUtil.isNotEmpty(listtempZ)) {
                         //库存数
                         Integer reduce = listtempZ.stream().map(item -> item.getStockNum().intValue()).reduce(0, Integer::sum);
@@ -908,10 +908,10 @@ public class BusiOmController {
                             info.setAttr3("0");
                             busiOmPage.setContAct("PH0");
                         } else {
-                            return Result.error("C097(33):[goodsNo:%s]皱烟库出移库数量不足，暂不可生成移库单",info.getGoodsNo());
+                            return Result.error("C097(33):[materialCode:%s]皱烟库出移库数量不足，暂不可生成移库单",info.getMaterialCode());
                         }
                     } else {
-                        return Result.error("C097(34):[goodsNo:%s]皱烟库出移库数量不足，暂不可生成移库单",info.getGoodsNo());
+                        return Result.error("C097(34):[materialCode:%s]皱烟库出移库数量不足，暂不可生成移库单",info.getMaterialCode());
                     }
                 }
             }
@@ -987,11 +987,11 @@ public class BusiOmController {
 
         List<BusiOmInfo> collect = busiOmInfoList.stream()
                 .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                        new TreeSet<>(Comparator.comparing(o -> o.getGoodsNo()))), ArrayList::new));
+                        new TreeSet<>(Comparator.comparing(o -> o.getMaterialCode()))), ArrayList::new));
 
         List<BusiOmInfo> collect1 = busiOmInfos.stream()
                 .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                        new TreeSet<>(Comparator.comparing(o -> o.getGoodsNo()))), ArrayList::new));
+                        new TreeSet<>(Comparator.comparing(o -> o.getMaterialCode()))), ArrayList::new));
 
         System.out.println("合并去重后的数据" + collect);
         if (collect1.size() != collect.size()) {
@@ -999,7 +999,7 @@ public class BusiOmController {
         }
         for (BusiOmInfo info : busiOmInfoList) {
 
-            if (StringUtil.isEmpty(info.getGoodsNo())) {
+            if (StringUtil.isEmpty(info.getMaterialCode())) {
                 return Result.error("C097(40):出库主表-编辑,物料件号不能为空");
             }
             /*if (info.getPlanNum() == null) {
@@ -1012,9 +1012,9 @@ public class BusiOmController {
                 lineItemNo += 10;
                 info.setLineItemNo(lineItemNo + "");
             }
-            if (StringUtil.isEmpty(info.getGoodsName())) {
-                BaseGoods goods = wmsGoodsUtil.getGoods(info.getGoodsNo());
-                info.setGoodsName(goods.getGoodsName());
+            if (StringUtil.isEmpty(info.getMaterialName())) {
+                BaseGoods goods = wmsGoodsUtil.getGoods(info.getMaterialCode());
+                info.setMaterialName(goods.getMaterialName());
                 info.setUnit(goods.getBasicUnit());
             }
             if (StringUtil.isNotEmpty(busiOmPage.getExpressNo())) {
@@ -1070,7 +1070,7 @@ public class BusiOmController {
                     return Result.OK("出库已取消");
                 }
 
-                Map<String, List<BusiOmInfo>> map = omInfos1.stream().collect(Collectors.groupingBy(BusiOmInfo::getGoodsNo, Collectors.toList()));
+                Map<String, List<BusiOmInfo>> map = omInfos1.stream().collect(Collectors.groupingBy(BusiOmInfo::getMaterialCode, Collectors.toList()));
                 for (Map.Entry<String, List<BusiOmInfo>> entry : map.entrySet()) {
                     List<BusiOmInfo> value = entry.getValue();
                     BusiOmInfo info = value.get(0);
@@ -1253,7 +1253,7 @@ public class BusiOmController {
                 if (StringUtil.isEmpty(taskIm.getLinkLineItemNo())) {
                     taskIm.setLinkLineItemNo("");
                 }
-                String key = taskIm.getGoodsNo() + "_" + taskIm.getLinkLineItemNo();
+                String key = taskIm.getMaterialCode() + "_" + taskIm.getLinkLineItemNo();
                 BigDecimal genNum = genNumMap.get(key);
                 if (genNum == null) {
                     genNum = BigDecimal.ZERO;
@@ -1287,7 +1287,7 @@ public class BusiOmController {
                 if (StringUtil.isEmpty(taskImHis.getLinkLineItemNo())) {
                     taskImHis.setLinkLineItemNo("");
                 }
-                String key = taskImHis.getGoodsNo() + "_" + taskImHis.getLinkLineItemNo();
+                String key = taskImHis.getMaterialCode() + "_" + taskImHis.getLinkLineItemNo();
                 BigDecimal comNum = comNumMap.get(key);
                 if (comNum == null) {
                     comNum = BigDecimal.ZERO;
@@ -1300,7 +1300,7 @@ public class BusiOmController {
             if (StringUtil.isEmpty(busiOmInfo.getLineItemNo())) {
                 busiOmInfo.setLineItemNo("");
             }
-            String key = busiOmInfo.getGoodsNo() + "_" + busiOmInfo.getLineItemNo();
+            String key = busiOmInfo.getMaterialCode() + "_" + busiOmInfo.getLineItemNo();
             BigDecimal genNum = genNumMap.get(key);
             if (genNum != null) {
                 busiOmInfo.setGenNum(genNum);
@@ -1334,7 +1334,7 @@ public class BusiOmController {
         BeanUtils.copyProperties(main, printInfo);
         List<BusiOmInfo> infos = busiOmInfoService.selectByMainId(omNo);
         for (BusiOmInfo info : infos) {
-            BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, info.getGoodsNo()).one();
+            BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, info.getMaterialCode()).one();
             if (printInfo.getOmType().equals(("DBCK")) || printInfo.getOmType().contains("XSFH")  || printInfo.getOmType().contains("XSTH")) {
                 //标准箱体积
                 BigDecimal volume = BigDecimal.ZERO;
@@ -1369,7 +1369,7 @@ public class BusiOmController {
             }
 
             if (StringUtil.isEmpty(printInfo.getAttr5()) || printInfo.getAttr5().equals("补货")) {
-                List<LwCusWlData> cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, info.getGoodsNo()).list();
+                List<LwCusWlData> cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, info.getMaterialCode()).list();
                 if (!org.springframework.util.CollectionUtils.isEmpty(cusWls)) {
                     info.setAttr5(cusWls.get(0).getKdmat());
                 }
@@ -1402,7 +1402,7 @@ public class BusiOmController {
 //            }
             if (wmsCheckUtil.getProdHL()) {
                 try {
-                    if (baseGoods.getGoodsNo().equals("KTP001")) {
+                    if (baseGoods.getMaterialCode().equals("KTP001")) {
                         continue;
                     }
                     //条数(STOCK_NUM)*条支比例(T_SIZE)/件支比例(J_SIZE)=件数
@@ -1476,13 +1476,13 @@ public class BusiOmController {
         BeanUtils.copyProperties(main, printInfo);
         List<BusiOmInfo> infos = busiOmInfoService.selectByMainId(omNo);
         for (BusiOmInfo info : infos) {
-            BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, info.getGoodsNo()).one();
+            BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, info.getMaterialCode()).one();
             if (baseGoods != null) {
                 info.setSpecs(baseGoods.getGroes());
             }
 
             if (StringUtil.isEmpty(printInfo.getAttr5())) {
-                List<LwCusWlData> cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, info.getGoodsNo()).list();
+                List<LwCusWlData> cusWls = cusWlDataService.lambdaQuery().eq(LwCusWlData::getMatnr, info.getMaterialCode()).list();
                 if (!org.springframework.util.CollectionUtils.isEmpty(cusWls)) {
                     info.setAttr5(cusWls.get(0).getKdmat());
                 }
@@ -1517,9 +1517,9 @@ public class BusiOmController {
         printInfo.setInfos(infos);
         //TODO long 2023-7-28
         //供应商  货主
-        if (StringUtils.isNotEmpty(printInfo.getWhNo())) {
+        if (StringUtils.isNotEmpty(printInfo.getWarehouseCode())) {
             LambdaQueryWrapper<BaseSupply> wrapper = new LambdaQueryWrapper<>();
-            BaseSupply one = supplyService.getOne(wrapper.eq(BaseSupply::getSupplyNo, printInfo.getInfos().get(0).getSuplyCode()));
+            BaseSupply one = supplyService.getOne(wrapper.eq(BaseSupply::getSupplyNo, printInfo.getInfos().get(0).getSupplierCode()));
             printInfo.setBaseSupplyOne(one);
         }
         //需求方   needDept
@@ -1528,10 +1528,10 @@ public class BusiOmController {
             BaseSupply two = supplyService.getOne(wrapper.eq(BaseSupply::getSupplyNo, printInfo.getNeedDept()));
             printInfo.setBaseSupplyTwo(two);
         }
-        if (StringUtil.isNotEmpty(printInfo.getWhNo())) {
+        if (StringUtil.isNotEmpty(printInfo.getWarehouseCode())) {
             LambdaQueryWrapper<ConfWh> confWhLambdaQueryWrapper = new LambdaQueryWrapper<>();
-            ConfWh one = confWhService.getOne(confWhLambdaQueryWrapper.eq(ConfWh::getWhNo, printInfo.getWhNo()));
-            printInfo.setWhNo(one.getWhName());
+            ConfWh one = confWhService.getOne(confWhLambdaQueryWrapper.eq(ConfWh::getWarehouseCode, printInfo.getWarehouseCode()));
+            printInfo.setWarehouseCode(one.getWhName());
         }
         String createTime = new SimpleDateFormat("yyyy年MM月dd日").format(printInfo.getCreateTime());
         printInfo.setUpdateBy(createTime);
@@ -1729,10 +1729,10 @@ public class BusiOmController {
         BusiOmPrintInfo printInfo = new BusiOmPrintInfo();
         BusiOm byId = busiOmService.getById(id);
         BeanUtils.copyProperties(byId, printInfo);
-        //供应商  whNo
-        if (StringUtils.isNotEmpty(byId.getWhNo())) {
+        //供应商  warehouseCode
+        if (StringUtils.isNotEmpty(byId.getWarehouseCode())) {
             LambdaQueryWrapper<BaseSupply> wrapper = new LambdaQueryWrapper<>();
-            BaseSupply one = supplyService.getOne(wrapper.eq(BaseSupply::getSupplyNo, printInfo.getWhNo()));
+            BaseSupply one = supplyService.getOne(wrapper.eq(BaseSupply::getSupplyNo, printInfo.getWarehouseCode()));
             printInfo.setBaseSupplyOne(one);
         }
         //需求方   needDept
@@ -1888,7 +1888,7 @@ public class BusiOmController {
                 } else {
                     List<BusiOmImportRbPage> list = ExcelImportUtil.importExcel(file.getInputStream(), BusiOmImportRbPage.class, params);
                     for (BusiOmImportRbPage page : list) {
-                        if (StringUtil.isEmpty(page.getWhNo())) {
+                        if (StringUtil.isEmpty(page.getWarehouseCode())) {
                             return Result.error("C097(60):仓库编号不能为空");
                         }
                         if (StringUtil.isEmpty(page.getOmType())) {
@@ -1898,7 +1898,7 @@ public class BusiOmController {
                             return Result.error("C097(62):出库详细不能为空");
                         }
                         for (BusiOmImportInfoRb info : page.getBusiOmInfoList()) {
-                            if (StringUtil.isEmpty(info.getGoodsNo())) {
+                            if (StringUtil.isEmpty(info.getMaterialCode())) {
                                 return Result.error("C097(63):物料件号不能为空");
                             }
                             if (info.getPlanNum() == null) {
@@ -1934,16 +1934,16 @@ public class BusiOmController {
                         for (BusiOmImportInfoRb info : page.getBusiOmInfoList()) {
                             BusiOmInfo busiOmInfo = new BusiOmInfo();
                             BeanUtils.copyProperties(info, busiOmInfo);
-                            BaseGoodsSupply goodsSup = goodsUtil.getGoodsSup(po.getWhNo(), busiOmInfo.getGoodsNo(), busiOmInfo.getSuplyCode());
+                            BaseGoodsSupply goodsSup = goodsUtil.getGoodsSup(po.getWarehouseCode(), busiOmInfo.getMaterialCode(), busiOmInfo.getSupplierCode());
                             if (goodsSup != null) {
-                                busiOmInfo.setGoodsName(goodsSup.getGoodsName());
-                                busiOmInfo.setSuplyName(goodsSup.getSupplyName());
+                                busiOmInfo.setMaterialName(goodsSup.getMaterialName());
+                                busiOmInfo.setSupplierName(goodsSup.getSupplierName());
                             }
-                            BaseGoods goodsNo = baseGoodsService.getByGoodsNo(info.getGoodsNo());
-                            if (goodsNo == null) {
-                                return Result.error("C097(68):[goodsNo:%s]物料信息不存在" , info.getGoodsNo());
+                            BaseGoods materialCode = baseGoodsService.getByGoodsNo(info.getMaterialCode());
+                            if (materialCode == null) {
+                                return Result.error("C097(68):[materialCode:%s]物料信息不存在" , info.getMaterialCode());
                             } else {
-                                busiOmInfo.setUnit(goodsNo.getBasicUnit());
+                                busiOmInfo.setUnit(materialCode.getBasicUnit());
                             }
                             busiOmInfoList.add(busiOmInfo);
                         }
@@ -1991,7 +1991,7 @@ public class BusiOmController {
         //面单总体积
         BigDecimal sumvolume = BigDecimal.ZERO;
         for (BusiTaskIm busiTaskIm : busiTaskImlist) {
-            BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, busiTaskIm.getGoodsNo()).one();
+            BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, busiTaskIm.getMaterialCode()).one();
             //物料净重
             BigDecimal nw = null;
             if (StringUtils.isEmpty(baseGoods.getNw())) {
@@ -2079,7 +2079,7 @@ public class BusiOmController {
             //面单总体积
             BigDecimal sumvolume = BigDecimal.ZERO;
             for (BusiTaskIm busiTaskIm : busiTaskImlist) {
-                BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, busiTaskIm.getGoodsNo()).one();
+                BaseGoods baseGoods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, busiTaskIm.getMaterialCode()).one();
                 //物料净重
                 if (baseGoods != null) {
                     BigDecimal nw = new BigDecimal("0");
@@ -2152,7 +2152,7 @@ public class BusiOmController {
      *
      * @param linkNo   单号
      * @param taskType 任务类型
-     * @param goodsNo  物料编码
+     * @param materialCode  物料编码
      * @return
      */
     @AutoLog(value = "根据单号查询出二次分拣")
@@ -2160,12 +2160,12 @@ public class BusiOmController {
     @GetMapping(value = "/getTaskListecfj")
     public Result<?> getTaskListecfj(@RequestParam(name = "linkNo", required = true) String linkNo,
                                      @RequestParam(name = "taskType", required = false) String taskType,
-                                     @RequestParam(name = "goodsNo", required = false) String goodsNo) {
+                                     @RequestParam(name = "materialCode", required = false) String materialCode) {
 
         HashMap map = new HashMap();
         map.put("linkNo", linkNo);
         map.put("taskType", taskType);
-        map.put("goodsNo", goodsNo);
+        map.put("materialCode", materialCode);
         List<BusiTaskIm> taskList = busiTaskImService.getTaskListecfj(map);
 
         return Result.ok(String.valueOf(taskList));
@@ -2176,7 +2176,7 @@ public class BusiOmController {
      *
      * @param linkNo   单号
      * @param taskType 任务类型
-     * @param goodsNo  物料编码	public Result<?> getTaskListecfjxq(@RequestParam(name="linkNo",required=true) String linkNo,
+     * @param materialCode  物料编码	public Result<?> getTaskListecfjxq(@RequestParam(name="linkNo",required=true) String linkNo,
      * @return
      */
     @AutoLog(value = "根据单号查询出二次分拣详情")
@@ -2184,7 +2184,7 @@ public class BusiOmController {
     @GetMapping(value = "/getTaskListecfjxq")
     public Result<?> getTaskListecfjxq(@RequestParam(name = "linkNo", required = true) String linkNo,
                                        @RequestParam(name = "taskType", required = false) String taskType,
-                                       @RequestParam(name = "goodsNo", required = false) String goodsNo) {
+                                       @RequestParam(name = "materialCode", required = false) String materialCode) {
         List<BusiDayPlan> result = new ArrayList<>();
         //查询出库主表
         LambdaQueryWrapper<BusiOm> qw2 = new LambdaQueryWrapper<>();
@@ -2213,8 +2213,8 @@ public class BusiOmController {
                     BigDecimal sum2 = planNums.divide(sums, 6, RoundingMode.UP);
                     BusiDayPlan busiDayPlan = new BusiDayPlan();
                     busiDayPlan.setBcNo(linkNo);
-                    busiDayPlan.setPartCode(busiOmInfo.getGoodsNo());
-                    busiDayPlan.setPartName(busiOmInfo.getGoodsName());
+                    busiDayPlan.setPartCode(busiOmInfo.getMaterialCode());
+                    busiDayPlan.setPartName(busiOmInfo.getMaterialName());
                     busiDayPlan.setStaCode(stackno);
                     busiDayPlan.setOmsOrderid(busiOmInfo.getOmsOrderid());
                     busiDayPlan.setExpressNo(stackno2);
@@ -2228,10 +2228,10 @@ public class BusiOmController {
             HashMap<String, String> mapquery = new HashMap();
             mapquery.put("linkNo", linkNo);
             //map.put("taskType",taskType);
-            mapquery.put("goodsNo", goodsNo);
+            mapquery.put("materialCode", materialCode);
             List<BusiDayPlan> taskList = new ArrayList<>();
             //查询仓库是否开启了状态审批
-            ConfWhControl confWhControl = (ConfWhControl) wmsRedisUtil.queryConfTableType("conf_wh_control", busiOm.getWhNo(), null, null, null, null, null, null, null, null, null);
+            ConfWhControl confWhControl = (ConfWhControl) wmsRedisUtil.queryConfTableType("conf_wh_control", busiOm.getWarehouseCode(), null, null, null, null, null, null, null, null, null);
             if (confWhControl != null) {
                 if (StringUtils.isNotEmpty(confWhControl.getTallyType()) && BUSI_STATUS_ONE.equals(confWhControl.getTallyType())) {
                     taskList = busiTaskImService.getTaskListecfjxq2(mapquery);
@@ -2400,14 +2400,14 @@ public class BusiOmController {
         BusiDayPlan busiPlan = new BusiDayPlan();
         busiOmPage.setStatus(TASK_DAYPLAN_STATUS_WSC);
         busiOmPage.setIsGenerate(BUSI_DEFAULT_STATUS_0);
-        busiPlan.setWhCusCode(busiOmPage.getWhNo());//仓库编码
+        busiPlan.setWhCusCode(busiOmPage.getWarehouseCode());//仓库编码
         BeanUtils.copyProperties(busiOmPage, busiPlan);
         busiPlan.setSysOrgCode(busiOmPage.getSysOrgCode());//所属部门
         busiPlan.setFaliaoDate(busiOmPage.getPlanTime());//发料时间
         busiPlan.setFacAddr(busiOmPage.getOmsReceiverAddr());//收获人详细地址
         busiPlan.setExpressNo(busiOmPage.getOmsShipmentsTrackingNumber());//物流单号
         busiPlan.setRemark(busiOmPage.getRemark());//备注
-        busiPlan.setWhNo(busiOmPage.getWhNo());//仓库编号
+        busiPlan.setWarehouseCode(busiOmPage.getWarehouseCode());//仓库编号
         busiPlan.setPlanType(busiOmPage.getOmType());//出库类型
         busiPlan.setOmsOrderid(busiOmPage.getPlanUser());//oms订单号
         busiPlan.setPlanId(busiOmPage.getPlanUser());//采购计划号
@@ -2569,18 +2569,18 @@ public class BusiOmController {
         Font font = new Font(abf, 8);
 
         String omNo = busiOmPrintInfo.getOmNo();
-        String whNo = busiOmPrintInfo.getWhNo();
+        String warehouseCode = busiOmPrintInfo.getWarehouseCode();
         String chuzhiren = busiOmPrintInfo.getBaseSupplyOne().getSupplyZhName();
         String zhiquanren = busiOmPrintInfo.getBaseSupplyTwo().getSupplyZhName();
         String planNum = busiOmPrintInfo.getInfos().get(0).getPlanNum().toString();
-        String goodsNo = busiOmPrintInfo.getInfos().get(0).getGoodsNo();
-        String goodsName = busiOmPrintInfo.getInfos().get(0).getGoodsName();
+        String materialCode = busiOmPrintInfo.getInfos().get(0).getMaterialCode();
+        String materialName = busiOmPrintInfo.getInfos().get(0).getMaterialName();
         String unit = busiOmPrintInfo.getInfos().get(0).getUnit();
         if (omNo.isEmpty()) {
             omNo = "-";
         }
-        if (whNo.isEmpty()) {
-            whNo = "-";
+        if (warehouseCode.isEmpty()) {
+            warehouseCode = "-";
         }
         String createTime = new SimpleDateFormat("yyyy年MM月dd日").format(busiOmPrintInfo.getCreateTime());
         if (Objects.isNull(busiOmPrintInfo.getBaseSupplyOne())) {
@@ -2591,8 +2591,8 @@ public class BusiOmController {
         }
         if (CollectionUtils.isEmpty(busiOmPrintInfo.getInfos())) {
             planNum = "-";
-            goodsNo = "-";
-            goodsName = "-";
+            materialCode = "-";
+            materialName = "-";
             unit = "-";
         }
 
@@ -2638,7 +2638,7 @@ public class BusiOmController {
         //end 单号
 
         //start 仓储方
-        cell = new PdfPCell(new Phrase("致：" + whNo + "（仓储方）", font));
+        cell = new PdfPCell(new Phrase("致：" + warehouseCode + "（仓储方）", font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         //边框全去
         cell.disableBorderSide(15);
@@ -2671,7 +2671,7 @@ public class BusiOmController {
         cell = new PdfPCell(new Phrase("物料名称：", font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
-        cell = new PdfPCell(new Phrase(goodsName, font));
+        cell = new PdfPCell(new Phrase(materialName, font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
 
@@ -2728,7 +2728,7 @@ public class BusiOmController {
         cell = new PdfPCell(new Phrase("仓库：", font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
-        cell = new PdfPCell(new Phrase(whNo, font));
+        cell = new PdfPCell(new Phrase(warehouseCode, font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
 
@@ -2967,7 +2967,7 @@ public class BusiOmController {
                 BeanUtils.copyProperties(one, busiImPage);
                 if (StringUtils.isNotEmpty(one.getNeedDept())) {
                     BaseSupply supply = supplyService.lambdaQuery().eq(BaseSupply::getSupplyNo, one.getNeedDept()).list().get(0);
-                    busiImPage.setSuplyName(supply.getSupplyZhName());
+                    busiImPage.setSupplierName(supply.getSupplyZhName());
                 } else {
                     return Result.error("C097(80):调入货主不能为空");
                 }
@@ -2977,10 +2977,10 @@ public class BusiOmController {
                     busiImPage.setBusiOmInfoList(infoList);
                     BaseSupply baseSupply = new BaseSupply();
                     //仓库
-                    if (StringUtil.isNotEmpty(one.getWhNo())) {
-                        ConfWh confWh = confWhService.lambdaQuery().eq(ConfWh::getWhNo, one.getWhNo()).one();
+                    if (StringUtil.isNotEmpty(one.getWarehouseCode())) {
+                        ConfWh confWh = confWhService.lambdaQuery().eq(ConfWh::getWarehouseCode, one.getWarehouseCode()).one();
                         if (Objects.nonNull(confWh)) {
-                            busiImPage.setWhNo(confWh.getWhName());
+                            busiImPage.setWarehouseCode(confWh.getWhName());
                             //仓储方
                             BaseSupply supply = supplyService.lambdaQuery().eq(BaseSupply::getPhoneNum1, confWh.getPhoneNumber()).list().get(0);
                             BeanUtils.copyProperties(supply, baseSupply);
@@ -2990,13 +2990,13 @@ public class BusiOmController {
                                 busiImPage.setRemark("");
                             }
                         } else {
-                            busiImPage.setWhNo("-");
+                            busiImPage.setWarehouseCode("-");
                         }
                     }
 
                     BusiOmInfo busiOmInfo = busiImPage.getBusiOmInfoList().get(0);
                     if (Objects.nonNull(busiOmInfo)) {
-                        busiImPage.setAttr5(busiOmInfo.getSuplyName());
+                        busiImPage.setAttr5(busiOmInfo.getSupplierName());
                     } else {
                         return Result.error("C097(81):用户为绑定货主");
                     }
@@ -3115,7 +3115,7 @@ public class BusiOmController {
         cell = new PdfPCell(new Phrase("数字仓单（货权）持有人：", font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
-        cell = new PdfPCell(new Phrase(busiOm.getSuplyName(), font));
+        cell = new PdfPCell(new Phrase(busiOm.getSupplierName(), font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
 
@@ -3134,7 +3134,7 @@ public class BusiOmController {
             cell = new PdfPCell(new Phrase("物料名称：", font));
             cell.setHorizontalAlignment(Element.ALIGN_LEFT);
             table.addCell(cell);
-            cell = new PdfPCell(new Phrase(busiImInfo.getGoodsName(), font));
+            cell = new PdfPCell(new Phrase(busiImInfo.getMaterialName(), font));
             cell.setHorizontalAlignment(Element.ALIGN_LEFT);
             table.addCell(cell);
 
@@ -3202,7 +3202,7 @@ public class BusiOmController {
         cell = new PdfPCell(new Phrase("仓库：", font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
-        cell = new PdfPCell(new Phrase(busiOm.getWhNo(), font));
+        cell = new PdfPCell(new Phrase(busiOm.getWarehouseCode(), font));
         cell.setHorizontalAlignment(Element.ALIGN_LEFT);
         table.addCell(cell);
 
@@ -3371,16 +3371,16 @@ public class BusiOmController {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         if (StringUtils.isNotBlank(attr1)) {
             attr1 = attr1.replace("*", "%");
-            String sql = "select 1 from busi_om_info a where a.om_no = busi_om.om_no and a.goods_no like '" + attr1 + "'";
+            String sql = "select 1 from busi_om_info a where a.om_no = busi_om.om_no and a.material_code like '" + attr1 + "'";
             queryWrapper.exists(sql);
         }
         //数据隔离 一对多  多供应商-多仓库
-        if (StringUtil.isNotEmpty(login.getWhNos())) {
-            queryWrapper.in("wh_no", login.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(login.getWarehouseCodes())) {
+            queryWrapper.in("warehouse_code", login.getWarehouseCodes().split(","));
         }
         String supplyNo = "";
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            supplyNo = login.getSuplyCodes();
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            supplyNo = login.getSupplierCodes();
         }
 
         if (!StringUtils.isBlank(supplyNo) && !wmsCheckUtil.getProdLw()) {
@@ -3416,10 +3416,10 @@ public class BusiOmController {
             LambdaQueryWrapper<BusiOmInfo> wrapper = new LambdaQueryWrapper<>();
             wrapper.eq(BusiOmInfo::getOmNo, record.getOmNo());
             List<BusiOmInfo> list = busiOmInfoService.list(wrapper);
-            List<String> collect1 = list.stream().map(BusiOmInfo::getGoodsNo).collect(Collectors.toList());
-            record.setGoodsNoStr(String.join(",", collect1));
-            List<String> collect2 = list.stream().map(BusiOmInfo::getGoodsName).collect(Collectors.toList());
-            record.setGoodsNameStr(String.join(",", collect2));
+            List<String> collect1 = list.stream().map(BusiOmInfo::getMaterialCode).collect(Collectors.toList());
+            record.setMaterialCodeStr(String.join(",", collect1));
+            List<String> collect2 = list.stream().map(BusiOmInfo::getMaterialName).collect(Collectors.toList());
+            record.setMaterialNameStr(String.join(",", collect2));
             BigDecimal sumPlanNum = list.stream().map(BusiOmInfo::getPlanNum).collect(Collectors.toList()).stream().reduce(BigDecimal.ZERO, BigDecimal::add);
             record.setSumPlanNum(sumPlanNum);
             BigDecimal ywcSumPlanNum = list.stream().map(BusiOmInfo::getCompleteNum).collect(Collectors.toList()).stream().reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -3700,7 +3700,7 @@ public class BusiOmController {
         Map<String, BusiOmInfo> mergedMap = new HashMap<>();
 
         for (BusiOmInfo busiOmInfo : busiOmInfoList) {
-            String key = busiOmInfo.getGoodsNo() + "-" + busiOmInfo.getExpressNo();
+            String key = busiOmInfo.getMaterialCode() + "-" + busiOmInfo.getExpressNo();
             mergedMap.merge(key, busiOmInfo, (existingPlan, newPlan) -> {
                 existingPlan.setPlanNum(existingPlan.getPlanNum().add(newPlan.getPlanNum()));
                 existingPlan.setGenNum(existingPlan.getGenNum().add(newPlan.getGenNum()));
@@ -3714,7 +3714,7 @@ public class BusiOmController {
         Map<String, BusiOmInfo> mergedMap = new HashMap<>();
 
         for (BusiOmInfo busiOmInfo : busiOmInfoList) {
-            String key = busiOmInfo.getGoodsNo();
+            String key = busiOmInfo.getMaterialCode();
             mergedMap.merge(key, busiOmInfo, (existingPlan, newPlan) -> {
                 existingPlan.setPlanNum(existingPlan.getPlanNum().add(newPlan.getPlanNum()));
                 return existingPlan;

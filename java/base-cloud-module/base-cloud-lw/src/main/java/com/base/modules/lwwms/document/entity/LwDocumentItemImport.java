@@ -88,7 +88,7 @@ public class LwDocumentItemImport implements Serializable {
 	/**工厂*/
 	@Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private String werks;
+    private String factory;
 	/**库存地点*/
 	@Excel(name = "库存地点", width = 15)
     @ApiModelProperty(value = "库存地点")

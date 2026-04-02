@@ -131,14 +131,14 @@ public class BusiXxScanLogController extends BaseController<BusiXxScanLog, IBusi
 
 			 if (!CollectionUtils.isEmpty(list)){
 				 // 根据物料件号区分
-				 Map<String, List<BusiStockWv>> stockMap = list.stream().collect(Collectors.groupingBy(item -> item.getGoodsNo()+"-"+item.getSuplyCode(), Collectors.toList()));
+				 Map<String, List<BusiStockWv>> stockMap = list.stream().collect(Collectors.groupingBy(item -> item.getMaterialCode()+"-"+item.getSupplierCode(), Collectors.toList()));
 				 for (Map.Entry<String, List<BusiStockWv>> entry : stockMap.entrySet()) {
-					 String goodsNo = entry.getKey();
+					 String materialCode = entry.getKey();
 					 for (BusiWorkInfo workInfo : workInfos) {
 						 if ("1".equals(workInfo.getAttr5())){
 							 continue;
 						 }
-						 if (goodsNo.equals(workInfo.getGoodsNo()+"-"+workInfo.getSuplyCode())){
+						 if (materialCode.equals(workInfo.getMaterialCode()+"-"+workInfo.getSupplierCode())){
 							 workInfo.setAttr5("1");
 							 workInfoService.updateById(workInfo);
 						 }
@@ -154,7 +154,7 @@ public class BusiXxScanLogController extends BaseController<BusiXxScanLog, IBusi
 					 if ("1".equals(workInfo.getAttr5())){
 						 continue;
 					 }
-					 if (stackNo.equals(workInfo.getGoodsNo())){
+					 if (stackNo.equals(workInfo.getMaterialCode())){
 						 workInfo.setAttr5("1");
 						 workInfoService.updateById(workInfo);
 					 }

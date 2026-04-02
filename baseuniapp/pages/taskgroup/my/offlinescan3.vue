@@ -36,9 +36,9 @@
 						已上线数
 					</view>
 				</view>
-				<view :class="item.attr7 ? 'footer1' : 'footer2'" v-for="(item,index) in workSonList" :key="item.goodsNo">
+				<view :class="item.attr7 ? 'footer1' : 'footer2'" v-for="(item,index) in workSonList" :key="item.materialCode">
 					<view class="footer-b9">
-						{{item.goodsNo}}
+						{{item.materialCode}}
 					</view>
 					<view class="footer-b9">
 						{{item.attr1}}
@@ -70,7 +70,7 @@
 			</view>
 			<view class="footer" v-for="(item,index) in showList" :key="index">
 				<view class="footer-b8">
-					{{item.goodsNo}}
+					{{item.materialCode}}
 				</view>
 				<view class="footer-b8">
 					{{item.stackNo.substring((item.stackNo.length >= 6 ? item.stackNo.length-6 : 0))}}
@@ -95,7 +95,7 @@
 				<view class="check-text">
 					当前托盘有良品库存请勿使用！
 					<view  v-for="(item,index) in lpStockList" :key="index">
-						{{item.goodsNo}}:{{item.useableNum}}({{item.unit}})
+						{{item.materialCode}}:{{item.useableNum}}({{item.unit}})
 					</view>
 				</view>
 				<view class="btn-container">

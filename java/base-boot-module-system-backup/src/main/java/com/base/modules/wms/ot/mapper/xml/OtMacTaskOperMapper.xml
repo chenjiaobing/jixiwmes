@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.ot.mapper.OtMacTaskOperMapper">
+
+    <select id="selectByMainId" resultType="com.base.modules.wms.ot.entity.OtMacTaskOper">
+        SELECT *
+        FROM  ot_mac_task_oper
+        WHERE
+        TASK_NO = #{mainId}
+    </select>
+</mapper>

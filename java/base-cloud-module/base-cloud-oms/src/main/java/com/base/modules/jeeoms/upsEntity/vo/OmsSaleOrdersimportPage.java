@@ -226,7 +226,7 @@ public class OmsSaleOrdersimportPage {
 	private Date expectTime;
 	@Excel(name = "仓库", width = 15)
 	@ApiModelProperty(value = "仓库")
-	private String whNo;
+	private String warehouseCode;
 
 	/**物料编码*/
 	@Excel(name = "物料编码", width = 15)

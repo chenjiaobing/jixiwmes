@@ -4,19 +4,19 @@
 
 	<delete id="deleteByMainId" parameterType="java.lang.String">
 		DELETE bgs from  base_goods_transport_stor bgs
-		inner join base_goods bg on bgs.goods_no = bg.goods_no
+		inner join base_goods bg on bgs.material_code = bg.material_code
 		where bg.id = #{mainId}
 	</delete>
 
 	<!--Oracle : DELETE inner join -->
 	<delete id="deleteByMainIdOracle" parameterType="java.lang.String">
 		DELETE from base_goods_transport_stor bgs
-		where exists (select 1 from base_goods bg WHERE bgs.goods_no = bg.goods_no and bg.id = #{mainId});
+		where exists (select 1 from base_goods bg WHERE bgs.material_code = bg.material_code and bg.id = #{mainId});
 	</delete>
 	
 	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.wms.base.entity.BaseGoodsTransportStor">
 		SELECT * 
 		FROM  base_goods_transport_stor
 		WHERE
-			 goods_no = #{mainId} 	</select>
+			 material_code = #{mainId} 	</select>
 </mapper>

@@ -18,9 +18,9 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 public class ConfStrategyGrOrderByServiceImpl extends ServiceImpl<ConfStrategyGrOrderByMapper, ConfStrategyGrOrderBy> implements IConfStrategyGrOrderByService {
 
     @Override
-    public ConfStrategyGrOrderBy getByWhNoStoreType(String whNo, String storeType) {
+    public ConfStrategyGrOrderBy getByWhNoStoreType(String warehouseCode, String storeType) {
         LambdaQueryWrapper<ConfStrategyGrOrderBy> qwConf = new LambdaQueryWrapper<>();
-        qwConf.eq(ConfStrategyGrOrderBy::getWhNo,whNo);
+        qwConf.eq(ConfStrategyGrOrderBy::getWarehouseCode,warehouseCode);
         qwConf.eq(ConfStrategyGrOrderBy::getStorTypeNo,storeType);
         return getOne(qwConf);
     }

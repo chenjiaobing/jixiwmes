@@ -135,7 +135,7 @@
           {
             title: this.$t('供应商名称'),
             align:"center",
-            dataIndex: 'supplyName'
+            dataIndex: 'supplierName'
           },
           {
             title: this.$t('供应商附件模板'),

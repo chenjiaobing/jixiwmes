@@ -1,0 +1,42 @@
+# Phase 5: 智能预测与决策支持系统 - Python AI 算法服务
+# 作者：AI Assistant
+# 创建日期：2026-04-11
+
+# 核心依赖
+numpy==1.24.3
+pandas==2.0.0
+scipy==1.10.1
+
+# 机器学习库
+scikit-learn==1.2.2
+statsmodels==0.13.5  # ARIMA 模型
+
+# Prophet 时间序列预测
+prophet==1.1.2
+
+# 深度学习框架
+tensorflow==2.12.0
+keras==2.12.0
+
+# Web 服务框架
+flask==2.3.2
+flask-cors==3.0.10
+
+# 数据处理
+matplotlib==3.7.1
+seaborn==0.12.2
+
+# 数据库连接
+pymysql==1.0.3
+sqlalchemy==2.0.15
+
+# 工具库
+python-dateutil==2.8.2
+pytz==2023.3
+joblib==1.2.0  # 模型持久化
+
+# 日志
+loguru==0.7.0
+
+# 配置管理
+python-dotenv==1.0.0

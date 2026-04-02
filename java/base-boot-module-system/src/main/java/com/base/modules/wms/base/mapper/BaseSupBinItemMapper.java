@@ -17,10 +17,10 @@ public interface BaseSupBinItemMapper extends BaseMapper<BaseSupBinItem> {
 
 	List<BaseSupBinItem> selectByMainId(@Param("mainId") String mainId);
 
-    List<BaseSupBinItem> selectBinBySuplyCode(@Param("whNo") String whNo, @Param("suplyCode") String suplyCode, @Param("storeType") String storeType);
+    List<BaseSupBinItem> selectBinBySuplyCode(@Param("warehouseCode") String warehouseCode, @Param("supplierCode") String supplierCode, @Param("storeType") String storeType);
 
-	List<BaseSupBinItem> selectBinBySuplyCode2(@Param("whNo") String whNo, @Param("suplyCode") String suplyCode, @Param("storeType") String storeType);
-	List<BaseSupBinItem> selectBinBySuplyCode2Oracle(@Param("whNo") String whNo, @Param("suplyCode") String suplyCode, @Param("storeType") String storeType);
+	List<BaseSupBinItem> selectBinBySuplyCode2(@Param("warehouseCode") String warehouseCode, @Param("supplierCode") String supplierCode, @Param("storeType") String storeType);
+	List<BaseSupBinItem> selectBinBySuplyCode2Oracle(@Param("warehouseCode") String warehouseCode, @Param("supplierCode") String supplierCode, @Param("storeType") String storeType);
 
 
 }

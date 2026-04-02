@@ -32,7 +32,7 @@ public class BaseScheduleInfoServiceImpl extends ServiceImpl<BaseScheduleInfoMap
     @Override
     public BaseScheduleInfo generatePb(SysUserDepVo user,String target) {
         BaseScheduleInfo info = new BaseScheduleInfo();
-        info.setWhNo(user.getWhNo());
+        info.setWarehouseCode(user.getWarehouseCode());
         info.setUserNo(user.getUserNo());
         info.setUserName(user.getRealname());
         info.setUserSkill(user.getConfItem());
@@ -41,7 +41,7 @@ public class BaseScheduleInfoServiceImpl extends ServiceImpl<BaseScheduleInfoMap
         info.setPriority(user.getPriority());
         info.setGroupType(user.getGoodsGroup());
         info.setBinGroup(user.getBinGroup());
-        info.setSuplyCode(user.getSuplyCode());
+        info.setSupplierCode(user.getSupplierCode());
 
         if (StringUtils.isBlank(target)) {
             Date date = DateUtil.addMonths(new Date(), 1);

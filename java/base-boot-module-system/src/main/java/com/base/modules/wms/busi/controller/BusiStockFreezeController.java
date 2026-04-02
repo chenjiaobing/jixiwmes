@@ -109,11 +109,11 @@ public class BusiStockFreezeController extends BaseController<BusiStockFreeze, I
 		QueryWrapper<BusiStockFreeze> queryWrapper = QueryGenerator.initQueryWrapper(busiStockFreeze, req.getParameterMap());
 		LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
 		//数据隔离 一对多  多供应商-多仓库
-		if (StringUtil.isNotEmpty(login.getWhNos())){
-			queryWrapper.in("wh_no",login.getWhNos().split(","));
+		if (StringUtil.isNotEmpty(login.getWarehouseCodes())){
+			queryWrapper.in("warehouse_code",login.getWarehouseCodes().split(","));
 		}
-		if (StringUtil.isNotEmpty(login.getSuplyCodes()) &&!wmsCheckUtil.getProdLw() ){
-			queryWrapper.in("SUPLY_CODE", login.getSuplyCodes().split(","));
+		if (StringUtil.isNotEmpty(login.getSupplierCodes()) &&!wmsCheckUtil.getProdLw() ){
+			queryWrapper.in("supplier_code", login.getSupplierCodes().split(","));
 		}
 		Page<BusiStockFreeze> page = new Page<BusiStockFreeze>(pageNo, pageSize);
 		IPage<BusiStockFreeze> pageList = busiStockFreezeService.page(page, queryWrapper);
@@ -194,7 +194,7 @@ public class BusiStockFreezeController extends BaseController<BusiStockFreeze, I
 			 freeze.setActStatus(CommonConstant.ACT_STATUS_SPTG);
 			 freeze.setFreezeTime(new Date());
 			 if(StringUtil.isNotEmpty(freeze.getFreezeUser())){
-				 freeze.setFreezeUser("质权人："+freeze.getFreezeUser()+",冻结人："+login.getWorkNo()+",出质人："+freeze.getSuplyName());
+				 freeze.setFreezeUser("质权人："+freeze.getFreezeUser()+",冻结人："+login.getWorkNo()+",出质人："+freeze.getSupplierName());
 			 }else{
 				 freeze.setFreezeUser("冻结人："+login.getWorkNo());
 			 }
@@ -405,10 +405,10 @@ public class BusiStockFreezeController extends BaseController<BusiStockFreeze, I
 				 }
 				 for (BusiScanLogTwoImport work : list) {
 					 index++;
-					 if (StringUtil.isEmpty(work.getWhNo())) {
+					 if (StringUtil.isEmpty(work.getWarehouseCode())) {
 						 return Result.error("C108(03):[index:%s]此行仓库为空",index);
 					 }
-					 if (StringUtil.isEmpty(work.getGoodsNoStackNo())) {
+					 if (StringUtil.isEmpty(work.getMaterialCodeStackNo())) {
 						 return Result.error("C108(04):[index:%s]此行机种/叉板为空",index);
 					 }
 					 if (StringUtil.isEmpty(work.getFreezeType())) {
@@ -431,9 +431,9 @@ public class BusiStockFreezeController extends BaseController<BusiStockFreeze, I
 						 // 库存
 						 LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
 						 qwStockWv.gt(BusiStockWv::getStockNum, 0);
-						 qwStockWv.eq(BusiStockWv::getWhNo, work.getWhNo());
+						 qwStockWv.eq(BusiStockWv::getWarehouseCode, work.getWarehouseCode());
 						 qwStockWv.ne(BusiStockWv::getStorTypeNo,"900");
-						 qwStockWv.eq(BusiStockWv::getGoodsNo, work.getGoodsNoStackNo());
+						 qwStockWv.eq(BusiStockWv::getMaterialCode, work.getMaterialCodeStackNo());
 						 List<BusiStockWv> busiStockWvList = busiStockWvService.list(qwStockWv);
 						 busiStockWvList = busiStockWvList.stream().filter(item->item.getStockNum().intValue() > 0).collect(Collectors.toList());
 						 StockList.addAll(busiStockWvList);
@@ -545,7 +545,7 @@ public class BusiStockFreezeController extends BaseController<BusiStockFreeze, I
 							CGvoi++;
 							// 库存
 							LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-							qwStockWv.eq(BusiStockWv::getWhNo, one.getAttr3());
+							qwStockWv.eq(BusiStockWv::getWarehouseCode, one.getAttr3());
 							qwStockWv.eq(BusiStockWv::getStackNo, one.getLinkNo());
 							qwStockWv.gt(BusiStockWv::getStockNum, 0);
 							BusiStockWv Stockobj = busiStockWvService.getOne(qwStockWv);

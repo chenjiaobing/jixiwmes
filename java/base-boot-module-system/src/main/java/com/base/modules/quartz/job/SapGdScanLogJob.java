@@ -119,11 +119,11 @@ public class SapGdScanLogJob implements Job {
 			}
 
             LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-            qwGoods.isNotNull(BaseGoods::getGoodsNo);
+            qwGoods.isNotNull(BaseGoods::getMaterialCode);
             qwGoods.isNotNull(BaseGoods::getGoodsType);
             List<BaseGoods> goodsList = goodsService.list();
 
-            Map<String, List<BaseGoods>> goodsNoMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getGoodsNo, Collectors.toList()));
+            Map<String, List<BaseGoods>> materialCodeMap = goodsList.stream().collect(Collectors.groupingBy(BaseGoods::getMaterialCode, Collectors.toList()));
 
 			for (BusiXxScanLog busiXxScanLog : list) {
                 try {
@@ -134,7 +134,7 @@ public class SapGdScanLogJob implements Job {
 					if (bin == null) {
 						continue;
 					}
-                    ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(bin.getWhNo());
+                    ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(bin.getWarehouseCode());
 
                     // SPS物料随车移动
                     spsTaskService.transferStock(bin.getBinNo(), busiXxScanLog.getVin());
@@ -143,7 +143,7 @@ public class SapGdScanLogJob implements Job {
                     binNo = StringUtil.replaceLR(binNo);
 
                     // 执行下线扫描
-                    stockService.updateXbStock(busiXxScanLog.getAttr4(), binNo, macNo,goodsNoMap,whControl.getIsActSps());
+                    stockService.updateXbStock(busiXxScanLog.getAttr4(), binNo, macNo,materialCodeMap,whControl.getIsActSps());
 
                     String lastBinNo = sysDictService.queryDictTextByKey(DICT_XIANBIAN_BIN,BUSI_XIANBIAN_LAST_BIN);
                     if (StringUtils.isBlank(lastBinNo)){

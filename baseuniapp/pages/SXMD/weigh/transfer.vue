@@ -9,16 +9,16 @@
 			<u-form-item label="叉板" label-width='200' prop="query2">
 				<u-input v-model="form.query2" :placeholder="$t('请扫描叉板')" :focus="FocusObj.Focus2" @confirm="ScanConfirm(2)"/>
 			</u-form-item>
-			<u-form-item label="物料" label-width='200' prop="query3" v-if="whNo == 'PMZ'">
+			<u-form-item label="物料" label-width='200' prop="query3" v-if="warehouseCode == 'PMZ'">
 				<u-input v-model="form.query3" :placeholder="$t('请扫描机种序列号')" :focus="FocusObj.Focus3" @confirm="ScanConfirm(3)"/>
 			</u-form-item>
-			<u-form-item label="源库位" label-width='200' prop="query6" v-if="whNo == 'PMZ'">
+			<u-form-item label="源库位" label-width='200' prop="query6" v-if="warehouseCode == 'PMZ'">
 				<view class="body"  :style="{color:form.query8?'#000':'#bbb'}" @click="uInputClick2('SX_KUWEI_SHUXING','query8')">
 					{{form.query8?form.query8:$t('请选择')}}
 				</view>
 				<!-- <u-input v-model="form.query6" :placeholder="$t('请输入源库位')" :focus="FocusObj.Focus4" @confirm="ScanConfirm(4)"/> -->
 			</u-form-item>
-			<u-form-item label="转移数量" label-width='200' prop="query7" v-if="whNo == 'PMZ'">
+			<u-form-item label="转移数量" label-width='200' prop="query7" v-if="warehouseCode == 'PMZ'">
 				<u-input v-model="form.query7" :placeholder="$t('请输入转移数量')" :focus="FocusObj.Focus5" @confirm="ScanConfirm(5)"/>
 			</u-form-item>
 			
@@ -92,7 +92,7 @@
 				radioGroupObj:{},
 				radioGroupValue:'库位属性转移',
 				radioGrouplist:[{query01:'实物转移',query02:'SWZY'},{query01:'库位属性转移',query02:'KWSXZY'},],
-				whNo:"",
+				warehouseCode:"",
 				form:{
 					query1:"",
 					query2:"",
@@ -115,7 +115,7 @@
 			}
 		},
 		onShow(){
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			this.success({query01:'库位属性转移',query02:'KWSXZY'})
 		},
 		methods:{
@@ -165,7 +165,7 @@
 				this.form.query4 = this.form.query1
 				let data = {
 					listType:"SXkucunzhuanyi",// 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					// query03:arr.join(","),// SN_-SKU_-数量_-单位
 					query04:this.form.query1,// 源仓位
 					query05:this.form.query2,// 叉板
@@ -175,7 +175,7 @@
 					query09:'KWZY' // 转移类型
 				}
 				
-				if(this.whNo == 'PMZ'){
+				if(this.warehouseCode == 'PMZ'){
 					data.query10 = this.form.query7
 					let obj = utils.decode(this.form.query3)
 					data.query11 = obj.query01
@@ -203,7 +203,7 @@
 					if (res.data.result.length > 0) {
 						let arr = []
 						res.data.result.map(item=>{
-							if(item.text == this.whNo){
+							if(item.text == this.warehouseCode){
 								arr.push({value: item.value, label: item.value })
 							}
 						})
@@ -240,7 +240,7 @@
 				let data = {
 					params:{
 						listType:'SXlpkucun',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1,
 						query04:this.form.query2,
 						query07:this.form.query8,
@@ -260,7 +260,7 @@
 						this.data = res.data.result.records
 					}else{
 						this.$refs.uToast.show({title: res.data.message,type: 'error'}) 
-						if(this.whNo != 'PMZ'){
+						if(this.warehouseCode != 'PMZ'){
 							this.form.query2 = ""
 							this.resetFocus("Focus2");
 						}else{

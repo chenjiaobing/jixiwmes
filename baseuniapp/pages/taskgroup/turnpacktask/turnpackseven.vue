@@ -334,7 +334,7 @@
 					let nowPage = pages[pages.length - 1]; //当前页页面实例
 					let prevPage = pages[pages.length - 2]; //上页页面实例
 					prevPage.$vm.containerNo1 = this.containerNo1
-					prevPage.$vm.goodsNo = this.taskIm.query08
+					prevPage.$vm.materialCode = this.taskIm.query08
 					// prevPage.$vm.tiems = this.taskIm.query11 // add wu jun yang 如果需要继续装载，则往回传一个批次字段
 					//uni.navigateTo跳转的返回，默认1为返回上一级
 					uni.navigateBack({

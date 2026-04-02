@@ -104,11 +104,11 @@ public class GmPushInterface {
         Map map2 = new LinkedHashMap();
         //查询仓库
         LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-        qw.eq(ConfWh::getWhNo, busiStock.getWhNo());
+        qw.eq(ConfWh::getWarehouseCode, busiStock.getWarehouseCode());
         ConfWh confWh = confWhService.getOne(qw);
         //查询物料
         LambdaQueryWrapper<BaseGoods> qw2 = new LambdaQueryWrapper<>();
-        qw2.eq(BaseGoods::getGoodsNo, busiStock.getGoodsNo());
+        qw2.eq(BaseGoods::getMaterialCode, busiStock.getMaterialCode());
         BaseGoods baseGoods = baseGoodsService.getOne(qw2);
         //库存类型
         List<SysDictItem> list = new ArrayList<>();
@@ -175,17 +175,17 @@ public class GmPushInterface {
         //创建人
         map2.put("createMan", busiStock.getCreateBy());
         //客户编码
-        map2.put("customerCode", busiStock.getSuplyCode());
+        map2.put("customerCode", busiStock.getSupplierCode());
         //客户名
-        map2.put("customerName", busiStock.getSuplyName());
+        map2.put("customerName", busiStock.getSupplierName());
         //操作类型
         map2.put("dataType", 0);
         //货品编码
-        map2.put("goodsCode", busiStock.getGoodsNo());
+        map2.put("goodsCode", busiStock.getMaterialCode());
         //货品名
-        map2.put("goodsName", busiStock.getGoodsName());
+        map2.put("materialName", busiStock.getMaterialName());
         //货品id
-        map2.put("goodsId", busiStock.getGoodsNo());
+        map2.put("goodsId", busiStock.getMaterialCode());
         //托盘码
         map2.put("palletCode", busiStock.getStackNo());
         //生产批次
@@ -193,7 +193,7 @@ public class GmPushInterface {
         //失效期
         map2.put("goodsValidity", busiStock.getImBatchNo());
         //仓库编码
-        map2.put("siteCode", busiStock.getWhNo());
+        map2.put("siteCode", busiStock.getWarehouseCode());
         //仓库名
         map2.put("siteName", confWh.getWhName());
         //库位编码

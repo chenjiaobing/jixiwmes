@@ -246,23 +246,23 @@ public class BusiTaskIm implements Serializable {
     /**物料件号*/
     @Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
     /**托盘码*/
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
     /**仓库编码*/
     @Excel(name = "仓库编码", width = 15)
     @ApiModelProperty(value = "仓库编码")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
     /**复核数量*/
     @Excel(name = "复核数量", width = 15)
     @ApiModelProperty(value = "复核数量")
@@ -398,12 +398,6 @@ public class BusiTaskIm implements Serializable {
     @TableField(exist = false)
     private java.lang.String typeoforder;
 
-
-    /**仓库单号*/
-    @ApiModelProperty(value = "仓库单号")
-//    @TableField(exist = false)
-    @Excel(name = "仓库单号", width = 15)
-    private java.lang.String warehouseCode;
     /**仓库单号*/
     @ApiModelProperty(value = "产品链路")
     @TableField(exist = false)
@@ -446,6 +440,18 @@ public class BusiTaskIm implements Serializable {
     @Excel(name = "attr10", width = 15)
     @ApiModelProperty(value = "attr10")
     private java.lang.String attr10;
+
+    public String getImMaterialType() {
+        if ("1".equals(imGoodsType)) {
+            return "成品";
+        } else if ("2".equals(imGoodsType)) {
+            return "半成品";
+        } else if ("3".equals(imGoodsType)) {
+            return "原材料";
+        } else {
+            return "其他";
+        }
+    }
 
     //end
 

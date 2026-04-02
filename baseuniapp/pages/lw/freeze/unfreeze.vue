@@ -48,19 +48,19 @@
 					type:'text',
 				},{
 					text:'供应商编码',
-					key:'suplyCode',
+					key:'supplierCode',
 					type:'text',
 				},{
 					text:'供应商名称',
-					key:'suplyName',
+					key:'supplierName',
 					type:'text',
 				},{
 					text:'物料件号',
-					key:'goodsNo',
+					key:'materialCode',
 					type:'text',
 				},{
 					text:'商品名称',
-					key:'goodsName',
+					key:'materialName',
 					type:'text',
 				},{
 					text:'生产批次',

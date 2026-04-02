@@ -192,9 +192,9 @@ public class SXBusiStockController extends BaseController<SXBusiStock, ISXBusiSt
     @GetMapping(value = "/queryDataOne")
     public Result<?> queryDataOne(ApiEntity busiStock, HttpServletRequest req) {
         //仓库
-        String whNo = StringUtil.isNotEmpty(busiStock.getQuery03()) ? busiStock.getQuery03() : "PMC";
+        String warehouseCode = StringUtil.isNotEmpty(busiStock.getQuery03()) ? busiStock.getQuery03() : "PMC";
         ApiEntity api2 = new ApiEntity();
-        api2.setQuery01(whNo);
+        api2.setQuery01(warehouseCode);
         LocalDate currentDate = LocalDate.now();
         String endTime = currentDate + "";
         LocalDate localDate = currentDate.minusDays(29);
@@ -709,18 +709,18 @@ public class SXBusiStockController extends BaseController<SXBusiStock, ISXBusiSt
 
     @RequestMapping(value = "/exportXls")
     public ModelAndView exportXls(HttpServletRequest request, SXBusiStock sxBusiStock) {
-        String goodsNo = sxBusiStock.getQuery06();
+        String materialCode = sxBusiStock.getQuery06();
         sxBusiStock.setQuery06("");
         // Step.1 组装查询条件查询数据
         QueryWrapper<SXBusiStock> queryWrapper = QueryGenerator.initQueryWrapper(sxBusiStock, request.getParameterMap());
         LoginUser sysUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
-        if (StringUtils.isNotEmpty(goodsNo)) {
-            goodsNo = goodsNo.replace("*", "");
-            if (goodsNo.contains(",")) {
-                String[] split = goodsNo.split(",");
-                queryWrapper.in("goods_no", split);
+        if (StringUtils.isNotEmpty(materialCode)) {
+            materialCode = materialCode.replace("*", "");
+            if (materialCode.contains(",")) {
+                String[] split = materialCode.split(",");
+                queryWrapper.in("material_code", split);
             } else {
-                queryWrapper.eq("goods_no", goodsNo);
+                queryWrapper.eq("material_code", materialCode);
             }
         }
         //Step.2 获取导出数据

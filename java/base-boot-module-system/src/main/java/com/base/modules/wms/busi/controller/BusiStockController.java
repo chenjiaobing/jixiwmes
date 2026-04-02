@@ -153,19 +153,19 @@ public class BusiStockController extends BaseController<BusiStock, IBusiStockSer
     public Result<?> getBusiStockSummary(BusiStock busiStock,
                                          @RequestParam(name = "pageNo", defaultValue = "1") Integer pageNo,
                                          @RequestParam(name = "pageSize", defaultValue = "10") Integer pageSize,
-                                         @RequestParam(name = "goodsName", required = false) String goodsName,
-                                         @RequestParam(name = "suplyCode", required = false) String suplyCode,
-                                         @RequestParam(name = "suplyName", required = false) String suplyName,
-                                         @RequestParam(name = "goodsNo", required = false) String goodsNo,
+                                         @RequestParam(name = "materialName", required = false) String materialName,
+                                         @RequestParam(name = "supplierCode", required = false) String supplierCode,
+                                         @RequestParam(name = "supplierName", required = false) String supplierName,
+                                         @RequestParam(name = "materialCode", required = false) String materialCode,
                                          @RequestParam(name = "barCode", required = false) String barCode,
                                          @RequestParam(name = "imBatchNo", required = false) String imBatchNo,
                                          @RequestParam(name = "produceBatchNo", required = false) String produceBatchNo,
                                          HttpServletRequest req) {
         HashMap<String, String> map = new HashMap<>();
-        map.put("goodsName", goodsName);
-        map.put("suplyCode", suplyCode);
-        map.put("suplyName", suplyName);
-        map.put("goodsNo", goodsNo);
+        map.put("materialName", materialName);
+        map.put("supplierCode", supplierCode);
+        map.put("supplierName", supplierName);
+        map.put("materialCode", materialCode);
         map.put("barCode", barCode);
         map.put("imBatchNo", imBatchNo);
         map.put("produceBatchNo", produceBatchNo);
@@ -176,7 +176,7 @@ public class BusiStockController extends BaseController<BusiStock, IBusiStockSer
 
         for (BusiStock record : records) {
             LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-            qw.eq(BaseGoods::getGoodsNo, record.getGoodsNo());
+            qw.eq(BaseGoods::getMaterialCode, record.getMaterialCode());
             BaseGoods baseGoods = baseGoodsService.getOne(qw);
             record.setBarCode(baseGoods.getBarCode());
             record.setOccupyNum(record.getStockNum().subtract(record.getUseableNum()));
@@ -270,11 +270,11 @@ public class BusiStockController extends BaseController<BusiStock, IBusiStockSer
         Page<BaseGoodsSupply> page = new Page<BaseGoodsSupply>(pageNo, pageSize);
 
         LambdaQueryWrapper<BaseGoodsSupply> qwGoodsSup = new LambdaQueryWrapper<>();
-        if (StringUtils.isNotBlank(busiStock.getGoodsNo())) {
-            qwGoodsSup.like(BaseGoodsSupply::getGoodsNo, busiStock.getGoodsNo());
+        if (StringUtils.isNotBlank(busiStock.getMaterialCode())) {
+            qwGoodsSup.like(BaseGoodsSupply::getMaterialCode, busiStock.getMaterialCode());
         }
-        if (StringUtils.isNotBlank(busiStock.getGoodsName())) {
-            qwGoodsSup.like(BaseGoodsSupply::getGoodsName, busiStock.getGoodsName());
+        if (StringUtils.isNotBlank(busiStock.getMaterialName())) {
+            qwGoodsSup.like(BaseGoodsSupply::getMaterialName, busiStock.getMaterialName());
         }
         page = baseGoodsSupplyService.page(page, qwGoodsSup);
         return Result.OK(page);
@@ -399,11 +399,11 @@ public class BusiStockController extends BaseController<BusiStock, IBusiStockSer
         }
 
 
-        if (StringUtil.isNotEmpty(login.getWhNos())) {
-            qwStockWv.in("wh_no", login.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(login.getWarehouseCodes())) {
+            qwStockWv.in("warehouse_code", login.getWarehouseCodes().split(","));
         }
-        if (StringUtil.isNotEmpty(login.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            qwStockWv.in("SUPLY_CODE", login.getSuplyCodes().split(","));
+        if (StringUtil.isNotEmpty(login.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            qwStockWv.in("supplier_code", login.getSupplierCodes().split(","));
         }
 
         Page<BusiStockWv> pageList = stockWvService.page(page, qwStockWv);
@@ -648,11 +648,11 @@ public class BusiStockController extends BaseController<BusiStock, IBusiStockSer
             queryWrapper.ne("stor_Type_Name","装车区");
             queryWrapper.ne("stor_Type_Name","捆包区");
         }
-        if (StringUtil.isNotEmpty(sysUser.getWhNos())) {
-            queryWrapper.in("wh_no", sysUser.getWhNos().split(","));
+        if (StringUtil.isNotEmpty(sysUser.getWarehouseCodes())) {
+            queryWrapper.in("warehouse_code", sysUser.getWarehouseCodes().split(","));
         }
-        if (StringUtil.isNotEmpty(sysUser.getSuplyCodes()) && !wmsCheckUtil.getProdLw()) {
-            queryWrapper.in("SUPLY_CODE", sysUser.getSuplyCodes().split(","));
+        if (StringUtil.isNotEmpty(sysUser.getSupplierCodes()) && !wmsCheckUtil.getProdLw()) {
+            queryWrapper.in("supplier_code", sysUser.getSupplierCodes().split(","));
         }
         //Step.2 获取导出数据
         List<BusiStockWv> queryList = stockWvService.list(queryWrapper);
@@ -778,23 +778,23 @@ public class BusiStockController extends BaseController<BusiStock, IBusiStockSer
     public void exportOmExcel(BusiStock busiStock, HttpServletRequest req, HttpServletResponse response) throws IOException, WriterException {
         log.info("导出excel条件：" + JSON.toJSONString(busiStock));
         LambdaQueryWrapper<BaseGoodsTransportStor> storLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        if (StringUtil.isNotEmpty(busiStock.getWhNo())) {
-            storLambdaQueryWrapper.eq(BaseGoodsTransportStor::getWhNo, busiStock.getWhNo());
+        if (StringUtil.isNotEmpty(busiStock.getWarehouseCode())) {
+            storLambdaQueryWrapper.eq(BaseGoodsTransportStor::getWarehouseCode, busiStock.getWarehouseCode());
         }
         if (StringUtil.isNotEmpty(busiStock.getStorTypeNo())) {
             storLambdaQueryWrapper.eq(BaseGoodsTransportStor::getStorTypeNo, busiStock.getStorTypeNo());
         }
-        if (StringUtil.isNotEmpty(busiStock.getGoodsNo())) {
-            storLambdaQueryWrapper.eq(BaseGoodsTransportStor::getGoodsNo, busiStock.getGoodsNo());
+        if (StringUtil.isNotEmpty(busiStock.getMaterialCode())) {
+            storLambdaQueryWrapper.eq(BaseGoodsTransportStor::getMaterialCode, busiStock.getMaterialCode());
         }
         List<BaseGoodsTransportStor> transportStorList = baseGoodsTransportStorService.list(storLambdaQueryWrapper);
         BaseGoodsTransportStor transportStor = new BaseGoodsTransportStor();
         if (CollectionUtil.isNotEmpty(transportStorList)) {
             BeanUtils.copyProperties(transportStorList.get(0), transportStor);
         } else {
-            throw new JeecgBootException(busiStock.getWhNo() + ":" + busiStock.getStorTypeNo() + ":" + busiStock.getGoodsNo() + "实时库存导出补货出库单异常-BaseGoodsTransportStor-查询为空！");
+            throw new JeecgBootException(busiStock.getWarehouseCode() + ":" + busiStock.getStorTypeNo() + ":" + busiStock.getMaterialCode() + "实时库存导出补货出库单异常-BaseGoodsTransportStor-查询为空！");
         }
-        List<BusiStock> listtemp = busiStockService.getMergeStock1(transportStor.getWhNo(), transportStor.getGoodsNo(), null, null, transportStor.getStorTypeNo(), null, null, null);
+        List<BusiStock> listtemp = busiStockService.getMergeStock1(transportStor.getWarehouseCode(), transportStor.getMaterialCode(), null, null, transportStor.getStorTypeNo(), null, null, null);
         if (CollectionUtil.isNotEmpty(listtemp)) {
             //根据物料编码进行合并库存数
             listtemp = mergeBusiStocks(listtemp);
@@ -806,11 +806,11 @@ public class BusiStockController extends BaseController<BusiStock, IBusiStockSer
                 BusiStock busiStock1 = listtemp.get(i);
                 Map map = new HashMap<>();
                 map.put("serialNumber", i + 1);
-                map.put("whNo", transportStor.getWhNo());
+                map.put("warehouseCode", transportStor.getWarehouseCode());
                 map.put("storTypeNo", transportStor.getStorTypeNo());
                 map.put("storTypeName", transportStor.getStorTypeName());
-                map.put("goodsno", busiStock1.getGoodsNo());
-                map.put("goodsname", busiStock1.getGoodsName());
+                map.put("goodsno", busiStock1.getMaterialCode());
+                map.put("goodsname", busiStock1.getMaterialName());
                 map.put("maxBin", transportStor.getMaxBin());
                 map.put("minBin", transportStor.getMinBin());
                 map.put("repNum", transportStor.getRepNum());
@@ -854,7 +854,7 @@ public class BusiStockController extends BaseController<BusiStock, IBusiStockSer
         Map<String, BusiStock> mergedMap = new HashMap<>();
 
         for (BusiStock busiOmInfo : busiStockList) {
-            String key = busiOmInfo.getGoodsNo();
+            String key = busiOmInfo.getMaterialCode();
             mergedMap.merge(key, busiOmInfo, (existingPlan, newPlan) -> {
                 existingPlan.setStockNum(existingPlan.getStockNum().add(newPlan.getStockNum()));
                 return existingPlan;

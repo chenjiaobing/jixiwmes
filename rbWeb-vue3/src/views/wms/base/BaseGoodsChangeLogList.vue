@@ -6,12 +6,12 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="物料件号">
-              <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
+              <a-input placeholder="请输入物料件号" v-model="queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="物料名称">
-              <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
+              <a-input placeholder="请输入物料名称" v-model="queryParam.materialName"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -170,12 +170,12 @@
           {
             title:'物料件号',
             align:"center",
-            dataIndex: 'goodsNo'
+            dataIndex: 'materialCode'
           },
           {
             title:'物料名称',
             align:"center",
-            dataIndex: 'goodsName'
+            dataIndex: 'materialName'
           },
           {
             title:'备注',
@@ -224,8 +224,8 @@
         fieldList.push({type:'string',value:'createBy',text:'创建人',dictCode:''})
         fieldList.push({type:'datetime',value:'createTime',text:'创建日期'})
         fieldList.push({type:'string',value:'goodsId',text:'物料ID',dictCode:''})
-        fieldList.push({type:'string',value:'goodsNo',text:'物料件号',dictCode:''})
-        fieldList.push({type:'string',value:'goodsName',text:'物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'materialCode',text:'物料件号',dictCode:''})
+        fieldList.push({type:'string',value:'materialName',text:'物料名称',dictCode:''})
         fieldList.push({type:'string',value:'remark',text:'备注',dictCode:''})
         fieldList.push({type:'string',value:'fileId',text:'文件ID',dictCode:''})
         this.superFieldList = fieldList

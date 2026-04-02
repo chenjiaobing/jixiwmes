@@ -134,7 +134,7 @@ public class BusiPandianCmpreController extends BaseController<BusiPandianCmpre,
             BeanUtils.copyProperties(pd, print);
             BaseGoods goods = goodsMap.get(print.getGoodsno());
             if (goods == null) {
-                goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, print.getGoodsno()).one();
+                goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, print.getGoodsno()).one();
                 if (goods == null) {
                     goods = new BaseGoods();
                 }
@@ -147,7 +147,7 @@ public class BusiPandianCmpreController extends BaseController<BusiPandianCmpre,
             BusiTaskPandian pandian = null;
             if (!"wwc".equals(print.getStatus())) {
                 pandian = busiTaskPandianService.lambdaQuery().eq(BusiTaskPandian::getTaskNo, print.getTaskNo()).
-                        eq(BusiTaskPandian::getStackNo, print.getStackno()).eq(BusiTaskPandian::getGoodsNo, print.getGoodsno()).one();
+                        eq(BusiTaskPandian::getStackNo, print.getStackno()).eq(BusiTaskPandian::getMaterialCode, print.getGoodsno()).one();
                 if (pandian != null) {
                     print.setCompleteNum(pandian.getCompleteNum());
                 }
@@ -268,7 +268,7 @@ public class BusiPandianCmpreController extends BaseController<BusiPandianCmpre,
         for (ApiEntity entity : apiEntity) {
             LambdaQueryWrapper<BusiTaskPandianHis> wrapper = new LambdaQueryWrapper<>();
             if (StringUtil.isNotEmpty(entity.getQuery21())) {
-                wrapper.eq(BusiTaskPandianHis::getWhNo, entity.getQuery21());
+                wrapper.eq(BusiTaskPandianHis::getWarehouseCode, entity.getQuery21());
             }
             wrapper.like(BusiTaskPandianHis::getCreateTime, LocalDate.now());
             if (StringUtil.isNotEmpty(entity.getQuery02())) {
@@ -320,12 +320,12 @@ public class BusiPandianCmpreController extends BaseController<BusiPandianCmpre,
             pandian.setLinkLineItemNo("");
             pandian.setStackNo(entity.getQuery01());
             pandian.setIsYueku("");
-            pandian.setGoodsNo(entity.getQuery08());
-            pandian.setGoodsName(entity.getQuery07());
-            pandian.setSuplyCode(entity.getQuery14());
-            pandian.setSuplyName(entity.getQuery15());
+            pandian.setMaterialCode(entity.getQuery08());
+            pandian.setMaterialName(entity.getQuery07());
+            pandian.setSupplierCode(entity.getQuery14());
+            pandian.setSupplierName(entity.getQuery15());
             pandian.setConfirmNum(new BigDecimal("0"));
-            pandian.setWhNo(entity.getQuery21());
+            pandian.setWarehouseCode(entity.getQuery21());
             pandian.setUseType(entity.getQuery12());
             BigDecimal query05 = new BigDecimal(entity.getQuery05());
             BigDecimal query26 = new BigDecimal(entity.getQuery26());
@@ -436,7 +436,7 @@ public class BusiPandianCmpreController extends BaseController<BusiPandianCmpre,
             print.setSerialNumber(i + 1);
             BaseGoods goods = goodsMap.get(print.getGoodsno());
             if (goods == null) {
-                goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, print.getGoodsno()).one();
+                goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, print.getGoodsno()).one();
                 if (goods == null) {
                     goods = new BaseGoods();
                 }
@@ -449,7 +449,7 @@ public class BusiPandianCmpreController extends BaseController<BusiPandianCmpre,
             BusiTaskPandian pandian = null;
             if (!"wwc".equals(print.getStatus())) {
                 pandian = busiTaskPandianService.lambdaQuery().eq(BusiTaskPandian::getTaskNo, print.getTaskNo()).
-                        eq(BusiTaskPandian::getStackNo, print.getStackno()).eq(BusiTaskPandian::getGoodsNo, print.getGoodsno()).one();
+                        eq(BusiTaskPandian::getStackNo, print.getStackno()).eq(BusiTaskPandian::getMaterialCode, print.getGoodsno()).one();
                 if (pandian != null) {
                     print.setCompleteNum(pandian.getCompleteNum());
                 }

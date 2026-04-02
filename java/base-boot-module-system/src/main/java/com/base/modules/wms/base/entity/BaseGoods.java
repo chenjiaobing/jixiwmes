@@ -81,15 +81,15 @@ public class BaseGoods implements Serializable {
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**物料件号外部*/
 	@Excel(name = "物料件号外部", width = 15)
     @ApiModelProperty(value = "物料件号外部")
-    private java.lang.String goodsNoOut;
+    private java.lang.String materialCodeOut;
 	/**物料层次*/
 	@Excel(name = "物料层次", width = 15)
     @ApiModelProperty(value = "物料层次")
@@ -151,7 +151,7 @@ public class BaseGoods implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
     @Excel(name = "长", width = 15)
     @ApiModelProperty(value = "长")
     private java.math.BigDecimal longs;
@@ -253,7 +253,7 @@ public class BaseGoods implements Serializable {
     /**物料英文名*/
     @Excel(name = "英文货品名称", width = 15)
     @ApiModelProperty(value = "英文货品名称")
-    private java.lang.String goodsNameEn;
+    private java.lang.String materialNameEn;
     /**料车位置*/
     @Excel(name = "料车位置", width = 15)
     @ApiModelProperty(value = "料车位置")

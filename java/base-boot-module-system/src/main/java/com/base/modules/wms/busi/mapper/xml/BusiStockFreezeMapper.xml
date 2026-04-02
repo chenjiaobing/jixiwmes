@@ -26,7 +26,7 @@
         bsf.FREEZE_STATUS = '0'
         AND bsf.attr1 != ''
         AND bsf.attr1 IS NOT NULL
-        AND bsf.GOODS_NO IN (SELECT GOODS_NO FROM BASE_GOODS
+        AND bsf.material_code IN (SELECT material_code FROM BASE_GOODS
         <if test="busiStock.query31 !=null and busiStock.query31!=''">
             <where>
                 goods_property in

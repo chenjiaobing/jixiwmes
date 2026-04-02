@@ -6,10 +6,10 @@
 					<u-radio-group v-model="value" @change="radioGroupChange" :wrap="true" size="50" active-color="#42b983">
 								<u-radio 
 									v-for="(item, index) in list" :key="index" 
-									:name="item.whNo_dictText"
+									:name="item.warehouseCode_dictText"
 									label-size="40"
 								>
-									{{item.whNo_dictText}}
+									{{item.warehouseCode_dictText}}
 								</u-radio>
 							</u-radio-group>
 				</view>
@@ -43,7 +43,7 @@
 			
 			// 方法
 			const getlist = () => {
-				globalProperties.$http.get('/wmsConfig/confWhPick/list',{params:{column: 'whNo',order:'desc'}}).then(res => {
+				globalProperties.$http.get('/wmsConfig/confWhPick/list',{params:{column: 'warehouseCode',order:'desc'}}).then(res => {
 					list.value = res.data.result.records
 				})
 			}
@@ -53,7 +53,7 @@
 				show.value = true
 				getlist()
 				if(uni.getStorageSync("SelectWhNo" + userName.value)){
-					value.value = JSON.parse(uni.getStorageSync("SelectWhNo" + userName.value)).whNo_dictText
+					value.value = JSON.parse(uni.getStorageSync("SelectWhNo" + userName.value)).warehouseCode_dictText
 				}
 			}
 			
@@ -69,7 +69,7 @@
 			const success = () => {
 				let obj = null
 				list.value.map(item => {
-					if(item.whNo_dictText == value.value) {
+					if(item.warehouseCode_dictText == value.value) {
 						obj = item
 					}
 				})

@@ -62,7 +62,7 @@ public interface CommonConstant2022 {
     String  TALLYTYPE_PCS  = "条";
     String  TALLYTYPE_BOX  = "箱";
     String  TALLYTYPE_TORR  = "托";
-    String  WHNO_BAOSHUI  = "保税";
+    String  warehouseCode_BAOSHUI  = "保税";
     String  CUSTOMS_WQR  = "清关未确认";
     String  ZZFW_LIHUO  = "理货";
     String  ZZFW_YIKU  = "移库";

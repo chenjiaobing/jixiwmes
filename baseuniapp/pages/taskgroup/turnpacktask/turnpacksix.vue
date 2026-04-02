@@ -61,7 +61,7 @@
 				stackNo: '',
 				containerNo: '',
 				containerNo1: '',
-				goodsNo: '',
+				materialCode: '',
 				binNo: '',
 				rssi: '',
 				taskInfo: {},
@@ -106,7 +106,7 @@
 			// uni.$on('scan', function(data) {
 			// 	that.getScanId2(data.code)
 			// })
-			console.log(this.goodsNo,"传递")
+			console.log(this.materialCode,"传递")
 			console.log(this.containerNo1,"传递1")
 			this.getTaskList()
 		},
@@ -117,7 +117,7 @@
 						listType: this.taskIm.listType + '_list',
 						query02: this.taskIm.omNo,
 						query03: this.stackNo,
-						query04: this.goodsNo
+						query04: this.materialCode
 					}
 				}
 				api.getAction(param).then(res => {
@@ -144,8 +144,8 @@
 							})
 							console.log(this.taskList,'我是添加的数组')
 						} else {
-							if(this.goodsNo){
-								this.goodsNo = ''
+							if(this.materialCode){
+								this.materialCode = ''
 								let pages = getCurrentPages(); //获取所有页面栈实例列表
 								let prevPage = pages[pages.length - 2]; //上页页面实例
 								prevPage.$vm.stackNo1 = this.containerNo1
@@ -159,8 +159,8 @@
 							}
 						}
 					}
-					this.goodsNo = ''
-					console.log(this.goodsNo,'物料编码')
+					this.materialCode = ''
+					console.log(this.materialCode,'物料编码')
 				})
 			},
 			queryByGoodsNo(val,type){

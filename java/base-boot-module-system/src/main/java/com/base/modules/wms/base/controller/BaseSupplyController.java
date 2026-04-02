@@ -350,7 +350,7 @@ public class BaseSupplyController extends BaseController<BaseSupply, IBaseSupply
         BaseSupply supply = baseSupplyService.getOne(Wrappers.<BaseSupply>lambdaQuery()
                 .eq(BaseSupply::getSupplyNo, supplyNo));
 
-        baseSupplyFile.setSupplyName(supply.getSupplyZhName());
+        baseSupplyFile.setSupplierName(supply.getSupplyZhName());
 
         baseSupplyFileService.save(baseSupplyFile);
 

@@ -22,7 +22,7 @@ public interface BusiImMapper extends BaseMapper<BusiIm> {
                                        @Param("auth") String auth,
                                        @Param("orderType") String orderType);
 
-    List<String> getUserName(@Param("whNo") String whNo);
+    List<String> getUserName(@Param("warehouseCode") String warehouseCode);
 
     List<BusiImInfo> getImInfoList(@Param("pageSize") Integer pageSize,@Param("shPlace") String shPlace,@Param("isSync") String isSync,@Param("isSync1") String isSync1);
 }

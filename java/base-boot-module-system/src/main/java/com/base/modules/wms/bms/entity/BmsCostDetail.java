@@ -191,7 +191,7 @@ public class BmsCostDetail implements Serializable {
     /**仓库*/
     @Excel(name = "仓库", width = 15)
     @ApiModelProperty(value = "仓库")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 
     /**关联单号*/
     @Excel(name = "关联单号", width = 15)

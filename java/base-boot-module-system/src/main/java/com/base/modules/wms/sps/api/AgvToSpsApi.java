@@ -107,7 +107,7 @@ public class AgvToSpsApi {
                         // 站点区域不为空，判断区域内分拣任务是否全部完成，调用放行接口
                         LambdaQueryWrapper<BusiTaskFanbao> qwFj = new LambdaQueryWrapper<>();
                         qwFj.in(BusiTaskFanbao::getLinkNo,omNos);
-                        qwFj.in(BusiTaskFanbao::getWhNo,device.getAttr1());
+                        qwFj.in(BusiTaskFanbao::getWarehouseCode,device.getAttr1());
                         qwFj.in(BusiTaskFanbao::getSourceStorage, Arrays.asList(stationArea.split(",")));
                         qwFj.eq(BusiTaskFanbao::getTaskStatus,CommonConstant.TASK_STATUS_WWC);
                         int count = taskFanbaoService.count(qwFj);
@@ -248,7 +248,7 @@ public class AgvToSpsApi {
                 // 站点区域不为空，判断区域内分拣任务是否全部完成，调用放行接口
                 LambdaQueryWrapper<BusiTaskFanbao> qwFj = new LambdaQueryWrapper<>();
                 qwFj.in(BusiTaskFanbao::getLinkNo,omNos);
-                qwFj.in(BusiTaskFanbao::getWhNo,agv.getAttr1());
+                qwFj.in(BusiTaskFanbao::getWarehouseCode,agv.getAttr1());
                 qwFj.in(BusiTaskFanbao::getSourceStorage, Arrays.asList(stationArea.split(",")));
                 qwFj.eq(BusiTaskFanbao::getTaskStatus,CommonConstant.TASK_STATUS_WWC);
                 int count = taskFanbaoService.count(qwFj);

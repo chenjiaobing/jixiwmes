@@ -77,7 +77,7 @@ import utils from "../../../utils/utils.js"
 				ominfolist:[],
 				iszhengban:"",
 				show:false,
-				whNo:"",
+				warehouseCode:"",
 				popupshow:false,
 				uSelectShow:false,
 				uSelectList:[],
@@ -127,7 +127,7 @@ import utils from "../../../utils/utils.js"
 			}
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		onUnload(){
 			if(this.data[0].query09){
@@ -161,7 +161,7 @@ import utils from "../../../utils/utils.js"
 					}
 					let data = {
 					  listType:"SXkunbaojiekun",// 操作类型
-					  query02:this.whNo,
+					  query02:this.warehouseCode,
 					  query04:this.data[0].query02,
 					}
 					let that = this
@@ -267,7 +267,7 @@ import utils from "../../../utils/utils.js"
 				let data = {
 					params:{
 						listType:'SXyiquxiaozhuangche',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1, // 板号
 						query04:this.form.query2, // 交货单号
 						query05:this.form.query3, // 板数
@@ -313,7 +313,7 @@ import utils from "../../../utils/utils.js"
 				let data = {
 					params:{
 						listType:'SXquxiaozhuangchexulieh',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:e, // 板号
 					}
 				}

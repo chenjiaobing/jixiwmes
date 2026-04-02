@@ -26,7 +26,7 @@ public interface IBusiTaskYikuService extends IService<BusiTaskYiku> {
     List<BusiTaskYiku> generateTaskYikuByUniqueNo1(List<BusiImBox> boxes, String type,String stackNo,String binNo );
 
     void generateTaskYikuByStock(BusiStock busiStock);
-    void generateTaskImByStock(String whNo,String storTypeNo,String linkNo,String stackNo,BigDecimal taskNum);
+    void generateTaskImByStock(String warehouseCode,String storTypeNo,String linkNo,String stackNo,BigDecimal taskNum);
     void generateTaskYikuByStock(BusiStockWv stockWv);
     void generateTaskYikuByStockWv(BusiStockWv busiStock, BigDecimal big, Integer i, BusiTaskIm taskIm,String yikuType);
 
@@ -34,7 +34,7 @@ public interface IBusiTaskYikuService extends IService<BusiTaskYiku> {
 
     void addZTyiku(String stackNo, String binNo);
     void addZTyiku(String stackNo, String binNo,String type,String useType);
-    void addZTyiku3(String stackNo, String binNo,String type,String useType,String whNo);
+    void addZTyiku3(String stackNo, String binNo,String type,String useType,String warehouseCode);
     void addZTyiku2(String stackNo, String binNo,String type,String useType,String stockNum, String uniqueno, String newBoxNo,String linkno);
     void addZTyiku(String stackNo, String binNo,String type,String useType,String newGoodsNo);
 

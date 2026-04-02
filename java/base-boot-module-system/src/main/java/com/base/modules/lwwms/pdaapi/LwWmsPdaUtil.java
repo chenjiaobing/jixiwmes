@@ -96,7 +96,7 @@ public class LwWmsPdaUtil {
             imInfo.setProductionTime(prodDate);
             imInfoService.updateById(imInfo);
 
-            if (wmsStockUtil.isExist(stackNo,taskIm.getWhNo())){
+            if (wmsStockUtil.isExist(stackNo,taskIm.getWarehouseCode())){
                 throw new JeecgBootException("T002(003):请勿重复使用盛具");
             }
             taskIm.setImBatchNo(prodDate);
@@ -151,7 +151,7 @@ public class LwWmsPdaUtil {
             stockService.saveFkc(taskIm.getAttr4(),storNum,taskIm.getLinkNo());
             String stockNo = stockService.saveStock(imInfo,taskIm,tarStockType,storNum, storNum);
             long endq1 = System.currentTimeMillis();
-            log.info(taskNo+stackNo+"收货完成耗时10:"+(endq1-startq1));
+            log.info("{}{}收货完成耗时10:{}", taskNo, stackNo, endq1 - startq1);
 
             // 判断当前物料的任务是否全部完成
             if (TASK_STATUS_YWC.equals(taskIm.getTaskStatus())){
@@ -176,17 +176,17 @@ public class LwWmsPdaUtil {
             imInfo.setWsNum(taskIm.getTaskNum().subtract(taskIm.getCompleteNum()));
             imInfoService.updateById(imInfo);
 
-            BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getGoodsNo());
+            BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getMaterialCode());
 
             // 获取下一存储类型
-            String storeType = imService.getWhStrategy(taskIm.getWhNo(), taskIm.getTaskType(), goods.getGoodsType(),tarStockType,taskIm.getPriority(),taskIm.getLinkType());
+            String storeType = imService.getWhStrategy(taskIm.getWarehouseCode(), taskIm.getTaskType(), goods.getGoodsType(),tarStockType,taskIm.getPriority(),taskIm.getLinkType());
             if (StringUtils.isBlank(storeType)){
                 storeType = "300";
             }
             String taskType1 = TASK_TYPE_SHANGJIA;
-            ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(storeType, taskIm.getWhNo());
+            ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(storeType, taskIm.getWarehouseCode());
             if (confStockTye1 == null){
-                log.info(taskIm.getWhNo()+":"+taskIm.getTaskType()+":"+goods.getGoodsType()+":"+tarStockType+":"+taskIm.getPriority()+":"+taskIm.getLinkType()+":未找到目标存储类型");
+                log.info("{}:{}:{}:{}:{}:{}:未找到目标存储类型", taskIm.getWarehouseCode(), taskIm.getTaskType(), goods.getGoodsType(), tarStockType, taskIm.getPriority(), taskIm.getLinkType());
             }else{
                 taskType1 = confStockTye1.getImTaskType();
             }
@@ -199,13 +199,13 @@ public class LwWmsPdaUtil {
 
             long endq5 = System.currentTimeMillis();
             // 生成下一任务
-            log.info("开始生成上架任务==》箱号："+taskIm4.getStackNo()+"单号："+taskIm4.getLinkNo());
-            if(!REQ_TYPE_WBCG_MATNR.equals(taskIm4.getGoodsNo())){
+            log.info("开始生成上架任务==》箱号：{}单号：{}", taskIm4.getStackNo(), taskIm4.getLinkNo());
+            if(!REQ_TYPE_WBCG_MATNR.equals(taskIm4.getMaterialCode())){
                 taskImService.generateTaskImLw(goods,im,taskIm4, taskType1, tarStockType);
             }
             long endq6 = System.currentTimeMillis();
-            log.info(taskNo+stackNo+"收货完成耗时15:"+(endq6-endq5));
-            log.info("生成上架任务结束==》箱号："+taskIm4.getStackNo()+"单号："+taskIm4.getLinkNo()+"耗时"+(endq6-endq5));
+            log.info("{}{}收货完成耗时15:{}", taskNo, stackNo, endq6 - endq5);
+            log.info("生成上架任务结束==》箱号：{}单号：{}耗时{}", taskIm4.getStackNo(), taskIm4.getLinkNo(), endq6 - endq5);
         }else if (CommonConstant.TASK_TYPE_SHANGJIA.equals(listType)){ // 上架任务完成
             String userNO = apiEntity.getUserNO();
             String imNo = apiEntity.getQuery01();
@@ -241,7 +241,7 @@ public class LwWmsPdaUtil {
             String storTypeNo = bin.getGoodsStorTypeNo();
             stockService.stockYD(stackNo,taskIms.get(0).getLinkNo(),binNo,WhNo);
             for (BusiTaskIm taskIm : taskIms) {
-                taskIm.setWhNo(bin.getWhNo());
+                taskIm.setWarehouseCode(bin.getWarehouseCode());
                 taskIm.setTarType(storTypeNo);
                 taskIm.setTarStorage(binNo);
                 // 更新任务完成数量

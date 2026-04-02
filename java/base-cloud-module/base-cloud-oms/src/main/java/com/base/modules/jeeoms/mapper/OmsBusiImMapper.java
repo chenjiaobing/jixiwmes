@@ -16,11 +16,11 @@ import java.util.List;
 public interface OmsBusiImMapper extends BaseMapper<OmsBusiIm> {
     List<OmsBusiIm> listOrderNum(@Param("datetoday") String datetoday);
 
-    String selectGoodsNo(String goodsNo);
+    String selectGoodsNo(String materialCode);
 
     List<BaseBomChildren> selectBomb(String seq);
 
-    String selectBaseBom(String goodsNo,String wholeSupplyNo);
+    String selectBaseBom(String materialCode,String wholeSupplyNo);
 
     int insetTest();
 }

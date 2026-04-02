@@ -106,7 +106,7 @@ import {
 			// Reactive data
 			const disabledFlag = ref(false)
 			const numArray = ref([])
-			const goodsNo = ref('')
+			const materialCode = ref('')
 			const stackNo = ref('')
 			const item = reactive({})
 			const taskIm = reactive({
@@ -130,7 +130,7 @@ import {
 			const disableFlag = ref('')
 			const wuliaoshuju = ref('') //获取点击按钮的物料信息
 			const firstInput = ref(false)
-			const goodsNoInput = ref(true)
+			const materialCodeInput = ref(true)
 			const activeShow = ref(true)
 			const recordFlowList = ref([]) // 记录flowlist
 			const placeholders = ref('')
@@ -250,12 +250,12 @@ import {
 			const destroyBroa = (type) => {
 				if (!wuliaoshuju.value) {
 					tip.success('请先选择物料件号！')
-					goodsNo.value = ''
+					materialCode.value = ''
 					return
 				}
 				if (!stackNo.value) {
 					tip.success('请扫描载具码！')
-					goodsNo.value = ''
+					materialCode.value = ''
 					return
 				}
 				let param;
@@ -266,7 +266,7 @@ import {
 						query02: wuliaoshuju.value.taskNo
 					}
 				} else {
-					if (!goodsNo.value) {
+					if (!materialCode.value) {
 						console.log("点击事件")
 						tip.alert('物料号不能为空', 'error')
 						return
@@ -275,7 +275,7 @@ import {
 						listType: taskIm.listType + '_infoBygoods',
 						// 任务单号
 						query02: taskIm.imNo,
-						query03: goodsNo.value
+						query03: materialCode.value
 					}
 				}
 				getNumCheck(param);
@@ -283,17 +283,17 @@ import {
 			
 			const destroyBroa1 = () => {
 				console.log(numArray.value, 'numArray')
-				console.log(goodsNo.value, '---goodsNo')
-				if (goodsNo.value == '') {
+				console.log(materialCode.value, '---materialCode')
+				if (materialCode.value == '') {
 					tip.success('请输入物料件号！')
 					return
 				}
 				let found = false
 				let newArray = []
-				const goodsNoLowerCase = goodsNo.value.toLowerCase();
+				const materialCodeLowerCase = materialCode.value.toLowerCase();
 				numArray.value.forEach((item, index) => {
 					const itemNameLowerCase = item.name.toLowerCase();
-					if (itemNameLowerCase === goodsNoLowerCase) {
+					if (itemNameLowerCase === materialCodeLowerCase) {
 						newArray.push(item)
 						numArray.value = newArray
 						goCheck('click', item, 0)
@@ -303,7 +303,7 @@ import {
 				if (!found) {
 					tip.success('此任务没有该物料件号！')
 				}
-				goodsNo.value = ''
+				materialCode.value = ''
 			}
 			
 			const getScanId = (id, newRssi) => {
@@ -341,7 +341,7 @@ import {
 					}
 				}
 				if (flag) {
-					goodsNo.value = id
+					materialCode.value = id
 					console.log(id, '商品码')
 				}
 			}
@@ -350,7 +350,7 @@ import {
 				flowList.value[index].status = 1
 				flowList.value[index + 1].status = 2
 
-				flowList.value[index].desc = index == 0 ? stackNo.value : index == 1 ? goodsNo.value : flowList.value[index].desc
+				flowList.value[index].desc = index == 0 ? stackNo.value : index == 1 ? materialCode.value : flowList.value[index].desc
 			}, 1000)
 			
 			const checkByStackNo = debounce(function() {
@@ -389,7 +389,7 @@ import {
 				flowList.value[index].status = 1
 				flowList.value[index + 1].status = 2
 
-				flowList.value[index].desc = index == 0 ? stackNo.value : index == 1 ? goodsNo.value : flowList.value[index].desc
+				flowList.value[index].desc = index == 0 ? stackNo.value : index == 1 ? materialCode.value : flowList.value[index].desc
 			}
 			
 			const getScanId1 = (id, newRssi) => {
@@ -399,7 +399,7 @@ import {
 						return
 					}
 					console.log(id, '监听事件')
-					goodsNo.value = id
+					materialCode.value = id
 					clearTimeout(clearSetTimeOut.value);
 					clearSetTimeOut.value = setTimeout(goCheck, 1000)
 				}
@@ -437,9 +437,9 @@ import {
 									// num: info.query03,
 									unit: info.query04,
 									isYueku: info.query12,
-									goodsName: info.query05,
+									materialName: info.query05,
 									batchNo: info.query06,
-									// goodsNo: info.query07,
+									// materialCode: info.query07,
 									name: info.query07,
 									isSongjian: info.query08,
 									songjianNum: info.query09,
@@ -465,7 +465,7 @@ import {
 					params: {
 						listType: taskIm.listType + '_list',
 						query02: taskIm.imNo,
-						query03: goodsNo.value
+						query03: materialCode.value
 					},
 				}
 				api.getAction(param).then(res => {
@@ -486,9 +486,9 @@ import {
 									// num: info.query03,
 									unit: info.query04,
 									isYueku: info.query12,
-									goodsName: info.query05,
+									materialName: info.query05,
 									batchNo: info.query06,
-									// goodsNo: info.query07,
+									// materialCode: info.query07,
 									name: info.query07,
 									isSongjian: info.query08,
 									songjianNum: info.query09,
@@ -504,7 +504,7 @@ import {
 			
 			const goCheck = (type, item, index) => {
 				console.log(item)
-				if (!goodsNo.value && type != 'click') {
+				if (!materialCode.value && type != 'click') {
 					return
 				}
 				
@@ -537,7 +537,7 @@ import {
 							taskItem.taskNum = array[0].query05
 							taskItem.batchNo = array[0].query06
 							taskItem.name = array[0].query07
-							taskItem.goodsNo = array[0].query08
+							taskItem.materialCode = array[0].query08
 							taskItem.num = array[0].query09
 							taskItem.shNum = array[0].query10
 							taskItem.isSongjian = array[0].query11
@@ -680,7 +680,7 @@ import {
 			return {
 				disabledFlag,
 				numArray,
-				goodsNo,
+				materialCode,
 				stackNo,
 				item,
 				taskIm,
@@ -695,7 +695,7 @@ import {
 				disableFlag,
 				wuliaoshuju,
 				firstInput,
-				goodsNoInput,
+				materialCodeInput,
 				activeShow,
 				recordFlowList,
 				placeholders,

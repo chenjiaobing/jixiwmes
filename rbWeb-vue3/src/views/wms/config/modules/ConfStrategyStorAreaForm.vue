@@ -6,8 +6,8 @@
         <a-row>
 
           <a-col :span="span">
-            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')"  />
+            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+              <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择')"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -115,7 +115,7 @@
         span:'12',
         confirmLoading: false,
         validatorRules: {
-           whNo: [
+           warehouseCode: [
               { required: true, message: '请输入仓库代码!'},
            ],
            storTypeNo: [

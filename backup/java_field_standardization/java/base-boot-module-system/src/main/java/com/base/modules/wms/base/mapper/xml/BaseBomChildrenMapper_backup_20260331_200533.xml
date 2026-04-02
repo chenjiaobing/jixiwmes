@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.base.mapper.BaseBomChildrenMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE bgs from  base_bom_children bgs
+		inner join base_bom bg on bgs.seq = bg.seq
+		where bg.id = #{mainId}
+	</delete>
+
+	<delete id="deleteByMainIdOracle" parameterType="java.lang.String">
+		DELETE FROM base_bom_children bgs
+		WHERE EXISTS (
+					  SELECT 1
+					  FROM base_bom bg
+					  WHERE bgs.seq = bg.seq AND bg.id = #{mainId}
+				  );
+
+	</delete>
+
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.wms.base.entity.BaseBomChildren">
+		SELECT *
+		FROM  base_bom_children
+		WHERE
+			 seq = #{mainId} 	</select>
+    <select id="getChildrenBySeqBinNo" resultType="com.base.modules.wms.base.entity.BaseBomChildren">
+		SELECT
+		*
+		FROM
+		base_bom_children bbc
+		JOIN base_goods_transport_stor bgts ON bbc.SON_NO1 = bgts.GOODS_NO
+		AND bgts.SUPPLY_NO = bbc.ZJ_SUPPLY_NO
+		WHERE
+		bbc.seq = #{seq}
+		AND bgts.FIXED_BIN like concat('%',#{binNo},'%')
+	</select>
+	<select id="checkNeedGoods" resultType="java.lang.Integer">
+		SELECT COUNT
+		( * )
+		FROM
+		base_bom_children a
+		JOIN BUSI_PLAN b ON A.SEQ = B.MES_NO
+		WHERE
+		B.STATUS = '未上线'
+		AND b.need_date = #{needDate}
+		AND a.vspvb = #{binNo}
+		AND a.SON_NO1 = #{goodsNo}
+	</select>
+	<select id="listGroup" resultType="com.base.modules.wms.base.entity.BaseBomChildren">
+		SELECT
+		a.SEQ
+		,a.MOTHER_NO1
+		,a.SON_NO1
+		,a.GOODS_ZH_NAME
+		,SUM(CAST(a.BOM_NUM as DECIMAL(10,0))) as BOM_NUM
+		,a.version
+		,a.unit
+		,a.vspvb
+		,aufnr
+		FROM
+		base_bom_children a
+		where a.SEQ = #{mesNo}
+		and a.vspvb = #{binNo}
+		GROUP BY
+		a.SEQ
+		,a.MOTHER_NO1
+		,a.SON_NO1
+		,a.GOODS_ZH_NAME
+		,a.version
+		,a.unit
+		,a.vspvb
+		,aufnr
+	</select>
+</mapper>

@@ -5,8 +5,8 @@
 <a-form-model ref="form" :model="model" :rules="validatorRules" >
         <a-row>
           <a-col :span="12">
-            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-               <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择仓库')" />
+            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+               <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择仓库')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -16,7 +16,7 @@
                 v-model="model.supplyNo"
                 field="supplyNo"
                 org-fields="supply_no,supply_zh_name"
-                dest-fields="supplyNo,supplyName"
+                dest-fields="supplyNo,supplierName"
                 code="base_supply"
                 :multi="false"
                 :param="param1"
@@ -26,17 +26,17 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
-            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplyName">
-              <a-input v-model="model.supplyName" :placeholder="$t('请输入供应商名称')" disabled ></a-input>
+            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')" disabled ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
-            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
+            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
-                org-fields="goods_no,goods_name,goods_type,mat_stor_type_desc"
-                dest-fields="goodsNo,goodsName,goodsType,goodsTypeDesc"
+                v-model="model.materialCode"
+                field="materialCode"
+                org-fields="material_code,material_name,goods_type,mat_stor_type_desc"
+                dest-fields="materialCode,materialName,goodsType,goodsTypeDesc"
                 code="base_goods"
                 :multi="false"
                 :placeholder="$t('请选择')"
@@ -46,8 +46,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
-            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')" :disabled="flag" disabled></a-input>
+            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" :placeholder="$t('请输入物料名称')" :disabled="flag" disabled></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -173,8 +173,8 @@ dictCode="is_select"
           },
         confirmLoading: false,
         validatorRules: {
-          whNo: [ { required: true, message: '${title}不能为空'}, ],
-          goodsNo: [ { required: true, message: '${title}不能为空'}, ],
+          warehouseCode: [ { required: true, message: '${title}不能为空'}, ],
+          materialCode: [ { required: true, message: '${title}不能为空'}, ],
           supplyNo: [ { required: true, message: '${title}不能为空'}, ],
           dmNum: [ { required: true, message: '${title}不能为空'}, ],
           dmBoxNum: [ { required: true, message: '${title}不能为空'}, ],

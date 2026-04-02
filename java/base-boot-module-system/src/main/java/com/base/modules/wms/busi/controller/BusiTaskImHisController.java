@@ -117,11 +117,11 @@ public class BusiTaskImHisController extends BaseController<BusiTaskImHis, IBusi
 			queryWrapper.in("task_type", tasktype);
 		}
 		//数据隔离 一对多  多供应商-多仓库
-		if (StringUtil.isNotEmpty(login.getWhNos())){
-			queryWrapper.in("wh_no",login.getWhNos().split(","));
+		if (StringUtil.isNotEmpty(login.getWarehouseCodes())){
+			queryWrapper.in("warehouse_code",login.getWarehouseCodes().split(","));
 		}
-		if (StringUtil.isNotEmpty(login.getSuplyCodes()) &&!wmsCheckUtil.getProdLw() ){
-			queryWrapper.in("SUPLY_CODE", login.getSuplyCodes().split(","));
+		if (StringUtil.isNotEmpty(login.getSupplierCodes()) &&!wmsCheckUtil.getProdLw() ){
+			queryWrapper.in("supplier_code", login.getSupplierCodes().split(","));
 		}
 //		IPage<BusiTaskImHis> pageList = busiTaskImHisService.page(page, queryWrapper);
 		IPage<BusiTaskImHis> pageList = busiTaskImHisService.pageNolock(page, queryWrapper);
@@ -278,8 +278,8 @@ public class BusiTaskImHisController extends BaseController<BusiTaskImHis, IBusi
 		 IPage<BusiTaskImHis> pageList = busiTaskImHisService.page(page, queryWrapper);
 		 if (wmsCheckUtil.getProdHL()){
 			 for (BusiTaskImHis record : pageList.getRecords()) {
-				 BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, record.getGoodsNo()).one();
-				 if (goods.getGoodsNo().equals("KTP001")) {
+				 BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, record.getMaterialCode()).one();
+				 if (goods.getMaterialCode().equals("KTP001")) {
 					 continue;
 				 }
 				 //条数(STOCK_NUM)*条支比例(T_SIZE)/件支比例(J_SIZE)=件数

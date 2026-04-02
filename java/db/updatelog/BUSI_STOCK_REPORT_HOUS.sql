@@ -38,10 +38,10 @@ CREATE TABLE [dbo].[BUSI_STOCK_REPORT_HOUS] (
   [ATTR5] nvarchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
   [TENANT_ID] nvarchar(255) COLLATE Chinese_PRC_CI_AS DEFAULT 0 NULL,
   [HIS_DATE] varchar(10) COLLATE Chinese_PRC_CI_AS  NULL,
-  [SUPLY_CODE] varchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
-  [SUPLY_NAME] varchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
-  [GOODS_NO] varchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
-  [GOODS_NAME] varchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
+  [supplier_code] varchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
+  [supplier_name] varchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
+  [material_code] varchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
+  [material_name] varchar(255) COLLATE Chinese_PRC_CI_AS  NULL,
   [LPKC] numeric(20,3)  NULL,
   [ZYKC] numeric(20,3)  NULL,
   [ZTKC] numeric(20,3)  NULL,
@@ -49,7 +49,7 @@ CREATE TABLE [dbo].[BUSI_STOCK_REPORT_HOUS] (
   [JYKC] numeric(20,3)  NULL,
   [XXKC] numeric(20,3)  NULL,
   [DFJKC] numeric(20,3)  NULL,
-  [WH_NO] varchar(64) COLLATE Chinese_PRC_CI_AS  NULL,
+  [warehouse_code] varchar(64) COLLATE Chinese_PRC_CI_AS  NULL,
   [CKS] numeric(20,3)  NULL,
   [RKS] numeric(20,3)  NULL,
   [KYKC] numeric(20,3)  NULL,
@@ -163,28 +163,28 @@ EXEC sp_addextendedproperty
 'MS_Description', N'供应商编号',
 'SCHEMA', N'dbo',
 'TABLE', N'BUSI_STOCK_REPORT_HOUS',
-'COLUMN', N'SUPLY_CODE'
+'COLUMN', N'supplier_code'
 GO
 
 EXEC sp_addextendedproperty
 'MS_Description', N'供应商名称',
 'SCHEMA', N'dbo',
 'TABLE', N'BUSI_STOCK_REPORT_HOUS',
-'COLUMN', N'SUPLY_NAME'
+'COLUMN', N'supplier_name'
 GO
 
 EXEC sp_addextendedproperty
 'MS_Description', N'商品编号',
 'SCHEMA', N'dbo',
 'TABLE', N'BUSI_STOCK_REPORT_HOUS',
-'COLUMN', N'GOODS_NO'
+'COLUMN', N'material_code'
 GO
 
 EXEC sp_addextendedproperty
 'MS_Description', N'商品名称',
 'SCHEMA', N'dbo',
 'TABLE', N'BUSI_STOCK_REPORT_HOUS',
-'COLUMN', N'GOODS_NAME'
+'COLUMN', N'material_name'
 GO
 
 EXEC sp_addextendedproperty
@@ -240,7 +240,7 @@ EXEC sp_addextendedproperty
 'MS_Description', N'仓库',
 'SCHEMA', N'dbo',
 'TABLE', N'BUSI_STOCK_REPORT_HOUS',
-'COLUMN', N'WH_NO'
+'COLUMN', N'warehouse_code'
 GO
 
 EXEC sp_addextendedproperty
@@ -290,9 +290,9 @@ GO
 -- ----------------------------
 CREATE NONCLUSTERED INDEX [zh_index_copy1]
 ON [dbo].[BUSI_STOCK_REPORT_HOUS] (
-  [WH_NO] ASC,
-  [GOODS_NO] ASC,
-  [SUPLY_CODE] ASC
+  [warehouse_code] ASC,
+  [material_code] ASC,
+  [supplier_code] ASC
 )
 GO
 

@@ -22,10 +22,10 @@ import java.util.List;
 public class BusiOmImportRbPage {
 
 	/**仓库编号*/
-//	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_no", dicCode = "wh_no")
+//	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "warehouse_code", dicCode = "warehouse_code")
 	@Excel(name = "仓库编号")
-	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
-	private java.lang.String whNo;
+	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
+	private java.lang.String warehouseCode;
 	@Excel(name = "出库单号", width = 15)
 	@ApiModelProperty(value = "出库单号")
 	private String omNo;

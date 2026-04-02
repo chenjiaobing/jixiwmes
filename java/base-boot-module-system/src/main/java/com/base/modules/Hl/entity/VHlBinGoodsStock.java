@@ -32,11 +32,11 @@ public class VHlBinGoodsStock implements Serializable {
 	/**卷烟编码*/
 	@Excel(name = "卷烟编码", width = 15)
     @ApiModelProperty(value = "卷烟编码")
-    private String goodsNo;
+    private String materialCode;
 	/**卷烟名称*/
 	@Excel(name = "卷烟名称", width = 15)
     @ApiModelProperty(value = "卷烟名称")
-    private String goodsName;
+    private String materialName;
 	/**库存数量(条)*/
 	@Excel(name = "库存数量(条)", width = 15)
     @ApiModelProperty(value = "库存数量(条)")

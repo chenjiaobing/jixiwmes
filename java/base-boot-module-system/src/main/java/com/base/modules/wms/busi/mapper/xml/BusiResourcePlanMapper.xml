@@ -91,13 +91,13 @@
     </select>
     <select id="getPlanByLinkNo" resultType="com.base.modules.wms.busi.entity.BusiResourcePlan">
         SELECT
-        a.goods_no attr2
+        a.material_code attr2
         ,a.TRANSPORT_NAME1 resourceType
         ,SUM(a.PLAN_NUM) PLAN_NUM
         FROM
         (
         SELECT
-        a.goods_no
+        a.material_code
         ,a.IM_BATCH_NO
         ,a.PRODUCE_BATCH_NO
         ,b.TRANSPORT_NAME1
@@ -105,9 +105,9 @@
         ,CEILING( SUM ( TASK_NUM ) / b.TRANSPORT_NUM1 ) PLAN_NUM
         FROM
         busi_task_im a
-        LEFT JOIN base_goods_transport_stor b ON a.wh_no = b.wh_no
-        AND a.goods_no = b.GOODS_NO
-        AND a.SUPLY_CODE = b.SUPPLY_NO
+        LEFT JOIN base_goods_transport_stor b ON a.warehouse_code = b.warehouse_code
+        AND a.material_code = b.material_code
+        AND a.supplier_code = b.SUPPLY_NO
         AND b.STOR_TYPE_NO = '600'
         WHERE
         1=1
@@ -120,7 +120,7 @@
 
         AND a.LINK_NO = #{linkNo}
         GROUP BY
-        a.goods_no
+        a.material_code
         ,b.TRANSPORT_NUM1
         ,b.TRANSPORT_NAME1
         ,a.IM_BATCH_NO
@@ -130,27 +130,27 @@
             <if test="resType != null and resType != ''">
                 and a.TRANSPORT_NAME1 = #{resType}
             </if>
-            <if test="goodsNo != null and goodsNo != ''">
-                and a.goods_no = #{goodsNo}
+            <if test="materialCode != null and materialCode != ''">
+                and a.material_code = #{materialCode}
             </if>
         </where>
         GROUP BY
-        a.goods_no
+        a.material_code
         ,a.TRANSPORT_NAME1
     </select>
     <select id="getPlanByLinkNo1" resultType="com.base.modules.wms.busi.entity.BusiTaskIm">
         SELECT
-        a.goods_no
+        a.material_code
         ,a.IM_BATCH_NO
         ,a.PRODUCE_BATCH_NO
-        ,b.TRANSPORT_NAME1 AS GOODS_NAME
+        ,b.TRANSPORT_NAME1 AS material_name
         ,SUM ( TASK_NUM - COMPLETE_NUM ) AS TASK_NUM
         ,b.TRANSPORT_NUM1 AS COMPLETE_NUM
         FROM
         busi_task_im a
-        LEFT JOIN base_goods_TRANSPORT_STOR b ON a.wh_no = b.wh_no
-        AND a.goods_no = b.GOODS_NO
-        AND a.SUPLY_CODE = b.SUPPLY_NO
+        LEFT JOIN base_goods_TRANSPORT_STOR b ON a.warehouse_code = b.warehouse_code
+        AND a.material_code = b.material_code
+        AND a.supplier_code = b.SUPPLY_NO
         AND b.STOR_TYPE_NO = a.TAR_TYPE
         WHERE
         a.task_type = #{taskType}
@@ -162,7 +162,7 @@
             AND a.task_status = #{taskStatus}
         </if>
         GROUP BY
-        a.goods_no
+        a.material_code
         ,b.TRANSPORT_NUM1
         ,b.TRANSPORT_NAME1
         ,a.IM_BATCH_NO

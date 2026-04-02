@@ -150,9 +150,9 @@ public class BaseGoodsController {
 	 public Result<?> addGoods(@RequestBody LwBaseGoods lwBaseGoods) {
 		 List<BaseGoods> list = lwBaseGoods.getList();
 		 for (BaseGoods good:list){
-			 String goodsNo = good.getGoodsNo();
+			 String materialCode = good.getMaterialCode();
 			 QueryWrapper<BaseGoods> queryWrapper = new QueryWrapper<>();
-			 queryWrapper.eq("goods_no",goodsNo);
+			 queryWrapper.eq("material_code",materialCode);
 			 List<BaseGoods> list1 = baseGoodsService.list(queryWrapper);
 			 if (!CollectionUtils.isEmpty(list1)){
 				 String id = list1.get(0).getId();
@@ -426,7 +426,7 @@ public class BaseGoodsController {
 		 List<BaseGoods> pageList = baseGoodsList;
 		 List<BaseGoodsSupplyImportPage> baseGoodssupList = new ArrayList<BaseGoodsSupplyImportPage>();
 		 for (BaseGoods goods : pageList) {
-			 List<BaseGoodsSupply> baseGoodsSupplyList = baseGoodsSupplyService.selectByMainId(goods.getGoodsNo());
+			 List<BaseGoodsSupply> baseGoodsSupplyList = baseGoodsSupplyService.selectByMainId(goods.getMaterialCode());
 			 for (BaseGoodsSupply baseGoodsSupply : baseGoodsSupplyList) {
 				 BaseGoodsSupplyImportPage baseGoodsSupplyImportPage = new BaseGoodsSupplyImportPage();
 				 MyBeanUtils.copyBeanNotNull2Bean(baseGoodsSupply,baseGoodsSupplyImportPage);
@@ -509,11 +509,11 @@ public class BaseGoodsController {
           BeanUtils.copyProperties(main, vo);
 //          List<BaseGoodsStor> baseGoodsStorList = baseGoodsStorService.selectByMainId(main.getId());
 //          vo.setBaseGoodsStorList(baseGoodsStorList);
-          List<BaseGoodsSupply> baseGoodsSupplyList = baseGoodsSupplyService.selectByMainId(main.getGoodsNo());
+          List<BaseGoodsSupply> baseGoodsSupplyList = baseGoodsSupplyService.selectByMainId(main.getMaterialCode());
           vo.setBaseGoodsSupplyList(baseGoodsSupplyList);
 //          List<BaseGoodsChangeUnit> baseGoodsChangeUnitList = baseGoodsChangeUnitService.selectByMainId(main.getId());
 //          vo.setBaseGoodsChangeUnitList(baseGoodsChangeUnitList);
-          List<BaseGoodsTransportStor> baseGoodsTransportStorList = baseGoodsTransportStorService.selectByMainId(main.getGoodsNo());
+          List<BaseGoodsTransportStor> baseGoodsTransportStorList = baseGoodsTransportStorService.selectByMainId(main.getMaterialCode());
           vo.setBaseGoodsTransportStorList(baseGoodsTransportStorList);
           pageList.add(vo);
       }
@@ -588,12 +588,12 @@ public class BaseGoodsController {
                  List<BaseGoods> newGoodsList = new ArrayList<>();
 				 Map<String,String> map = new HashMap<>();
                  for (BaseGoodsImportPage page : list) {
-					 String key = page.getGoodsNo();
+					 String key = page.getMaterialCode();
 					 if (map.containsKey(key)){
 						 continue;
 					 }
 					 map.put(key,key);
-		 			 BaseGoods one = wmsGoodsUtil.getGoods(page.getGoodsNo());
+		 			 BaseGoods one = wmsGoodsUtil.getGoods(page.getMaterialCode());
 					 if(one!=null){
 						 MyBeanUtils.copyBeanNotNull2Bean(page, one);
 						 baseGoodsService.updateById(one);
@@ -641,12 +641,12 @@ public class BaseGoodsController {
 				 List<BaseGoodsSupply> list1 = new ArrayList<>();
 				 Map<String,String> map = new HashMap<>();
 				 for (BaseGoodsSupplyImportPage page : list) {
-					 String key = page.getWhNo()+page.getGoodsNo()+page.getSupplyNo();
+					 String key = page.getWarehouseCode()+page.getMaterialCode()+page.getSupplyNo();
 					 if (map.containsKey(key)){
 						 continue;
 					 }
 					 map.put(key,key);
-					 BaseGoodsSupply one = wmsGoodsUtil.getGoodsSup(page.getWhNo(),page.getGoodsNo(),page.getSupplyNo());
+					 BaseGoodsSupply one = wmsGoodsUtil.getGoodsSup(page.getWarehouseCode(),page.getMaterialCode(),page.getSupplyNo());
 					 if (one!=null){
 	 					 MyBeanUtils.copyBeanNotNull2Bean(page, one);
 						 baseGoodsSupplyService.updateById(one);
@@ -694,13 +694,13 @@ public class BaseGoodsController {
 				 List<BaseGoodsTransportStor> list1 = new ArrayList<>();
 				 Map<String,String> map = new HashMap<>();
 				 for (BaseGoodsTransportStorImportPage page : list) {
-					 String key = page.getWhNo()+page.getGoodsNo()+page.getSupplyNo()+ page.getStorTypeNo();
+					 String key = page.getWarehouseCode()+page.getMaterialCode()+page.getSupplyNo()+ page.getStorTypeNo();
 					 if (map.containsKey(key)){
 						 continue;
 					 }
 					 map.put(key,key);
-					 BaseGoodsTransportStor one  =   wmsGoodsUtil.getGoodsTrans(page.getWhNo(),
-							 page.getGoodsNo(),
+					 BaseGoodsTransportStor one  =   wmsGoodsUtil.getGoodsTrans(page.getWarehouseCode(),
+							 page.getMaterialCode(),
 							 page.getSupplyNo(),
 							 page.getStorTypeNo()) ;
 					 if (one!=null){

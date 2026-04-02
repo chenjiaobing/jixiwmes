@@ -30,12 +30,12 @@ public class VLwDhgz {
     /**物料编码*/
     @Excel(name = "物料编码", width = 15)
     @ApiModelProperty(value = "物料编码")
-    private String goodsNo;
+    private String materialCode;
 
     /**物料名称*/
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 
     /**到货单数量*/
     @Excel(name = "到货单数量", width = 15)

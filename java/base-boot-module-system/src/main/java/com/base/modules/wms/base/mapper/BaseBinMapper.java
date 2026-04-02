@@ -15,15 +15,15 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  */
 public interface BaseBinMapper extends BaseMapper<BaseBin> {
 
-    List<BaseBin> selectBlankBinList(@Param("whNo") String whNo,@Param("storType") String storType,@Param("excBinNos")List<String> excBinNos);
-    List<BaseBin> selectBlankBinListOracle(@Param("whNo") String whNo,@Param("storType") String storType,@Param("excBinNos")List<String> excBinNos,@Param("binType")String binType,@Param("roadWay") List<String> roadWay);
-    List<BaseBin> selectBlankBinListmysql(@Param("whNo") String whNo,@Param("storType") String storType);
+    List<BaseBin> selectBlankBinList(@Param("warehouseCode") String warehouseCode,@Param("storType") String storType,@Param("excBinNos")List<String> excBinNos);
+    List<BaseBin> selectBlankBinListOracle(@Param("warehouseCode") String warehouseCode,@Param("storType") String storType,@Param("excBinNos")List<String> excBinNos,@Param("binType")String binType,@Param("roadWay") List<String> roadWay);
+    List<BaseBin> selectBlankBinListmysql(@Param("warehouseCode") String warehouseCode,@Param("storType") String storType);
 
-    String getOverflowBinNumBySupplyNo(@Param("suplyCode") String suplyCode);
+    String getOverflowBinNumBySupplyNo(@Param("supplierCode") String supplierCode);
 
-    List<BaseBin> selectBlankBinListXYZOrderBy(@Param("whNo") String whNo,@Param("storeType") String storeType,@Param("excBinNos") List<String> excBinNos,@Param("roadWay") String roadWay,@Param("orderBy") String orderBy,@Param("binArea") List<String> binArea,@Param("goodsNo") String goodsNo,@Param("row") String row);
+    List<BaseBin> selectBlankBinListXYZOrderBy(@Param("warehouseCode") String warehouseCode,@Param("storeType") String storeType,@Param("excBinNos") List<String> excBinNos,@Param("roadWay") String roadWay,@Param("orderBy") String orderBy,@Param("binArea") List<String> binArea,@Param("materialCode") String materialCode,@Param("row") String row);
 
-    List<Map<String,String>> getRecommendRow(@Param("goodsNo") String goodsNo);
+    List<Map<String,String>> getRecommendRow(@Param("materialCode") String materialCode);
 
-    List<Map<String,String>> getRecommendRows(@Param("roadWay") String roadWay,@Param("goodsNo") String goodsNo);
+    List<Map<String,String>> getRecommendRows(@Param("roadWay") String roadWay,@Param("materialCode") String materialCode);
 }

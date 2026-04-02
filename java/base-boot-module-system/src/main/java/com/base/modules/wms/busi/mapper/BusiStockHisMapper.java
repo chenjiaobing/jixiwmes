@@ -14,6 +14,6 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @Version: V1.0
  */
 public interface BusiStockHisMapper extends BaseMapper<BusiStockHis> {
-    IPage<BusiTaskImHis> getStockHisNum(Page<BusiTaskImHis> page, @Param("goodsNo") String goodsNo);
+    IPage<BusiTaskImHis> getStockHisNum(Page<BusiTaskImHis> page, @Param("materialCode") String materialCode);
 
 }

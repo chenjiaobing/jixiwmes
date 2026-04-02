@@ -125,7 +125,7 @@ export default {
       this.loading = true;
       this.queryParam = {
         ...this.queryParam,
-        query02:this.dataObj.whNo,
+        query02:this.dataObj.warehouseCode,
         query04:this.dataObj.stackNo,
         listType:"sxxlhkucun"
       }

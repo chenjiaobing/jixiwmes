@@ -58,9 +58,9 @@
 						可用
 					</view>
 				</view>
-				<view :class="item.attr7 ? 'footer1' : 'footer2'" v-for="(item,index) in workSonList" :key="item.goodsNo">
+				<view :class="item.attr7 ? 'footer1' : 'footer2'" v-for="(item,index) in workSonList" :key="item.materialCode">
 					<view class="footer-b8">
-						{{item.goodsNo}}
+						{{item.materialCode}}
 					</view>
 					<view class="footer-b8">
 						{{item.attr1}}
@@ -338,7 +338,7 @@
 					let flag = true
 					for(let i = 0; i < this.workSonList.length;i++ ){
 						for(let j = 0; j < stocks.length; j++){
-							if(this.workSonList[i].goodsNo === stocks[j].goodsNo){
+							if(this.workSonList[i].materialCode === stocks[j].materialCode){
 								if(this.stackNoList.indexOf(stocks[j].stackNo) === -1){
 									this.workSonList[i].attr3 = (this.workSonList[i].attr3 || 0) + (stocks[j].stockNum || 0)
 									this.workSonList[i].attr6 = (this.workSonList[i].attr6 || 0) + (stocks[j].useableNum || 0)

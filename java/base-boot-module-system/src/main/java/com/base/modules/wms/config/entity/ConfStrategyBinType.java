@@ -81,10 +81,10 @@ public class ConfStrategyBinType implements Serializable {
     //	 @ApiModelProperty(value = "租户字段")
     private java.lang.String tenantId;
 	/**仓库编号*/
-	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
-	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
+	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
+	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 	/**存储单元标识编号*/
 	@Excel(name = "存储单元标识编号", width = 15, dictTable = "conf_mat_stor_unit_marked", dicText = "bin_unit_type_desc", dicCode = "bin_unit_type_no")
 	@Dict(dictTable = "conf_mat_stor_unit_marked", dicText = "bin_unit_type_desc", dicCode = "bin_unit_type_no")

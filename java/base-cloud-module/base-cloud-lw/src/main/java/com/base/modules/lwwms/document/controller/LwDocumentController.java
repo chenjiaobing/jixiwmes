@@ -317,8 +317,8 @@ public class LwDocumentController extends BaseController<LwDocument, ILwDocument
                     if (StringUtil.isEmpty(ordercode)) {
                         return Result.error("C210(03):[ordercode]单号不能为空");
                     }
-                    if (StringUtil.isEmpty(po.getWerks())) {
-                        return Result.error("C210(04):[werks]工厂不能为空");
+                    if (StringUtil.isEmpty(po.getFactory())) {
+                        return Result.error("C210(04):[factory]工厂不能为空");
                     }
                     if (StringUtil.isEmpty(po.getLgort())) {
                         return Result.error("C210(05):[lgort]库存地点不能为空");
@@ -615,11 +615,11 @@ public class LwDocumentController extends BaseController<LwDocument, ILwDocument
                     lwDocumentItem.setPstyp("Z");
                     lwDocumentItem.setMeins(goodsStockList.getUnit());
                     lwDocumentItem.setPosnr("");
-                    lwDocumentItem.setMatnr(goodsStockList.getGoodsNo());
-                    lwDocumentItem.setMaktx(goodsStockList.getGoodsName());
+                    lwDocumentItem.setMatnr(goodsStockList.getMaterialCode());
+                    lwDocumentItem.setMaktx(goodsStockList.getMaterialName());
                     lwDocumentItem.setCharg(goodsStockList.getBatchNo());
-                    lwDocumentItem.setLifnrname(goodsStockList.getSuplyName());
-                    lwDocumentItem.setLifnr(goodsStockList.getSuplyCode());
+                    lwDocumentItem.setLifnrname(goodsStockList.getSupplierName());
+                    lwDocumentItem.setLifnr(goodsStockList.getSupplierCode());
                     lwDocumentItem.setWhltn("A1-01");
                     lwDocumentItem.setMenge(goodsStockList.getPlanNum());
                     lwDocumentItem.setLmein(goodsStockList.getUnit());
@@ -649,7 +649,7 @@ public class LwDocumentController extends BaseController<LwDocument, ILwDocument
                     }
                     itemList.add(lwDocumentItem);
                 }
-                String werks = lwDocument.getWerks();
+                String factory = lwDocument.getFactory();
                 String lgort1 = lwDocument.getLgort();
                 for (LwDocumentItem ext : itemList) {
                     String matnr = ext.getMatnr();
@@ -661,10 +661,10 @@ public class LwDocumentController extends BaseController<LwDocument, ILwDocument
                     String whltn = ext.getWhltn();
 
                     BusiStockWv stockWv = new BusiStockWv();
-                    stockWv.setSuplyCode(lifnr);
-                    stockWv.setWhNo(lgort1);
+                    stockWv.setSupplierCode(lifnr);
+                    stockWv.setWarehouseCode(lgort1);
                     stockWv.setStackNo(qrcode);
-                    stockWv.setGoodsNo(matnr);
+                    stockWv.setMaterialCode(matnr);
                     Result<?> result = sysRemoteApi.getStockWvList(stockWv);
                     Result ret = JSONObject.parseObject(JSON.toJSONString(result)).toJavaObject(Result.class);
                     Integer code = ret.getCode();
@@ -688,7 +688,7 @@ public class LwDocumentController extends BaseController<LwDocument, ILwDocument
             if (StringUtil.isEmpty(lwDocument.getType())) {
                 return Result.error("C210(31):类型不能为空");
             }
-            if (StringUtil.isEmpty(lwDocument.getWerks())) {
+            if (StringUtil.isEmpty(lwDocument.getFactory())) {
                 return Result.error("C210(32):工厂不能为空");
             }
             if (StringUtil.isEmpty(lwDocument.getLgort())) {
@@ -729,11 +729,11 @@ public class LwDocumentController extends BaseController<LwDocument, ILwDocument
                         lwDocumentItem.setPstyp("Z");
                         lwDocumentItem.setMeins(goodsStockList.getUnit());
                         lwDocumentItem.setPosnr("");
-                        lwDocumentItem.setMatnr(goodsStockList.getGoodsNo());
-                        lwDocumentItem.setMaktx(goodsStockList.getGoodsName());
+                        lwDocumentItem.setMatnr(goodsStockList.getMaterialCode());
+                        lwDocumentItem.setMaktx(goodsStockList.getMaterialName());
                         lwDocumentItem.setCharg(goodsStockList.getBatchNo());
-                        lwDocumentItem.setLifnrname(goodsStockList.getSuplyName());
-                        lwDocumentItem.setLifnr(goodsStockList.getSuplyCode());
+                        lwDocumentItem.setLifnrname(goodsStockList.getSupplierName());
+                        lwDocumentItem.setLifnr(goodsStockList.getSupplierCode());
                         lwDocumentItem.setWhltn("A1-01");
                         lwDocumentItem.setMenge(goodsStockList.getPlanNum());
                         lwDocumentItem.setLmein(goodsStockList.getUnit());

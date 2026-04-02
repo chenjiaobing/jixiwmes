@@ -232,7 +232,7 @@ public class KekoController extends BaseController<Keko, IKekoService> {
 					 keko.setKalnr(wmientity.getQuery01());
 					 keko.setKadky(wmientity.getQuery02());
 					 keko.setMatnr(wmientity.getQuery03());
-					 keko.setWerks(wmientity.getQuery04());
+					 keko.setFactory(wmientity.getQuery04());
 					 keko.setBwkey(wmientity.getQuery05());
 					 keko.setBwtar(wmientity.getQuery06());
 					 keko.setKokrs(wmientity.getQuery07());
@@ -301,7 +301,7 @@ public class KekoController extends BaseController<Keko, IKekoService> {
 					 ckis.setKalnr(wmientity.getQuery01());
 					 ckis.setKstar(wmientity.getQuery02());
 					 ckis.setBukrs(wmientity.getQuery03());
-					 ckis.setWerks(wmientity.getQuery04());
+					 ckis.setFactory(wmientity.getQuery04());
 					 ckis.setMatnr(wmientity.getQuery05());
 					 ckis.setGpreis(wmientity.getQuery06());
 					 ckis.setFwaer(wmientity.getQuery07());

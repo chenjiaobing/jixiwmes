@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.bms.mapper.BmsReconciliationMapper">
+
+    <!-- 查询未处理差异记录 -->
+    <select id="selectUnhandleDifferences" resultType="com.base.modules.wms.bms.entity.BmsReconciliation">
+        SELECT * FROM bms_reconciliation
+        WHERE recon_status = 'DIFFERENCE'
+        <if test="reconType != null and reconType != ''">
+            AND recon_type = #{reconType}
+        </if>
+        <if test="startDate != null">
+            AND recon_date >= #{startDate}
+        </if>
+        <if test="endDate != null">
+            AND recon_date &lt;= #{endDate}
+        </if>
+        ORDER BY recon_date DESC
+    </select>
+
+    <!-- 统计对账差异金额 -->
+    <select id="selectTotalVarianceAmount" resultType="java.math.BigDecimal">
+        SELECT SUM(ABS(amount_variance)) AS total_variance
+        FROM bms_reconciliation
+        WHERE recon_status = 'DIFFERENCE'
+        <if test="reconType != null and reconType != ''">
+            AND recon_type = #{reconType}
+        </if>
+        <if test="startDate != null">
+            AND recon_date >= #{startDate}
+        </if>
+        <if test="endDate != null">
+            AND recon_date &lt;= #{endDate}
+        </if>
+    </select>
+
+    <!-- 查询对账匹配率 -->
+    <select id="selectMatchRate" resultType="java.math.BigDecimal">
+        SELECT 
+            CAST(SUM(CASE WHEN recon_status = 'MATCHED' THEN 1 ELSE 0 END) AS FLOAT) * 100 / COUNT(*) AS match_rate
+        FROM bms_reconciliation
+        WHERE recon_type = #{reconType}
+        AND recon_date BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+</mapper>

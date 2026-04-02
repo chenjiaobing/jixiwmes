@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.report.mapper.InventoryOptimizationMapper">
+
+    <!-- 查询库存优化策略列表 -->
+    <select id="selectOptimizationStrategyList" resultType="java.util.Map">
+        SELECT 
+            id,
+            strategy_name as strategyName,
+            strategy_type as strategyType,
+            material_code as materialCode,
+            warehouse_code as warehouseCode,
+            annual_demand as annualDemand,
+            ordering_cost as orderingCost,
+            holding_cost as holdingCost,
+            eoq_quantity as eoqQuantity,
+            safety_stock as safetyStock,
+            reorder_point as reorderPoint,
+            lead_time_days as leadTimeDays,
+            service_level as serviceLevel,
+            is_active as isActive,
+            priority,
+            remark,
+            create_time as createTime
+        FROM cfg_inventory_optimization_strategy
+        <where>
+            <if test="params.strategyType != null and params.strategyType != ''">
+                AND strategy_type = #{params.strategyType}
+            </if>
+            <if test="params.materialCode != null and params.materialCode != ''">
+                AND material_code = #{params.materialCode}
+            </if>
+            <if test="params.warehouseCode != null and params.warehouseCode != ''">
+                AND warehouse_code = #{params.warehouseCode}
+            </if>
+            <if test="params.isActive != null">
+                AND is_active = #{params.isActive}
+            </if>
+        </where>
+        ORDER BY priority ASC, create_time DESC
+    </select>
+
+    <!-- 计算经济订货批量 (EOQ) -->
+    <select id="calculateEOQ" resultType="java.math.BigDecimal">
+        SELECT 
+            SQRT(2 * #{annualDemand} * #{orderingCost} / #{holdingCost}) as eoq
+        FROM DUAL
+    </select>
+
+    <!-- 计算安全库存 -->
+    <select id="calculateSafetyStock" resultType="java.math.BigDecimal">
+        SELECT 
+            #{zScore} * (#{avgDailyDemand} * 0.2) * SQRT(#{leadTimeDays}) as safetyStock
+        FROM DUAL
+    </select>
+
+    <!-- 计算再订货点 -->
+    <select id="calculateReorderPoint" resultType="java.math.BigDecimal">
+        SELECT 
+            #{avgDailyDemand} * #{leadTimeDays} + #{safetyStock} as reorderPoint
+        FROM DUAL
+    </select>
+
+    <!-- 查询库存周转分析数据 -->
+    <select id="selectInventoryTurnoverAnalysis" resultType="java.util.Map">
+        SELECT 
+            analysis_date as analysisDate,
+            material_code as materialCode,
+            warehouse_code as warehouseCode,
+            beginning_inventory as beginningInventory,
+            ending_inventory as endingInventory,
+            average_inventory as averageInventory,
+            cost_of_goods_sold as costOfGoodsSold,
+            sales_quantity as salesQuantity,
+            turnover_ratio as turnoverRatio,
+            turnover_days as turnoverDays,
+            health_status as healthStatus,
+            improvement_suggestion as improvementSuggestion
+        FROM rpt_inventory_turnover_analysis
+        <where>
+            <if test="startDate != null and startDate != ''">
+                AND analysis_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND analysis_date &lt;= #{endDate}
+            </if>
+            <if test="materialCode != null and materialCode != ''">
+                AND material_code = #{materialCode}
+            </if>
+        </where>
+        ORDER BY analysis_date DESC, material_code ASC
+    </select>
+
+    <!-- 生成智能补货建议 -->
+    <select id="generateReplenishmentRecommendation" resultType="java.util.Map">
+        SELECT 
+            UUID() as id,
+            CONCAT('REC', DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')) as recommendationNo,
+            NOW() as generateDate,
+            i.material_code as materialCode,
+            i.material_name as materialName,
+            i.warehouse_code as warehouseCode,
+            i.warehouse_name as warehouseName,
+            i.current_stock as currentStock,
+            i.available_stock as availableStock,
+            s.safety_stock as safetyStock,
+            s.reorder_point as reorderPoint,
+            CASE 
+                WHEN i.current_stock &lt; s.safety_stock THEN 'URGENT'
+                WHEN i.current_stock &lt; s.reorder_point THEN 'HIGH'
+                WHEN i.current_stock &lt; s.reorder_point * 1.5 THEN 'NORMAL'
+                ELSE 'LOW'
+            END as priorityLevel,
+            CASE 
+                WHEN i.current_stock &lt; s.safety_stock THEN s.reorder_point - i.current_stock
+                WHEN i.current_stock &lt; s.reorder_point THEN s.eoq_quantity
+                ELSE 0
+            END as suggestedOrderQty,
+            DATE_ADD(NOW(), INTERVAL s.lead_time_days DAY) as expectedArrivalDate,
+            'AUTO_GENERATE' as algorithmType,
+            90.00 as confidenceLevel,
+            'PENDING' as status
+        FROM wms_inventory i
+        LEFT JOIN cfg_inventory_optimization_strategy s 
+            ON i.material_code = s.material_code AND i.warehouse_code = s.warehouse_code
+        <where>
+            <if test="params.materialCode != null and params.materialCode != ''">
+                AND i.material_code = #{params.materialCode}
+            </if>
+            <if test="params.warehouseCode != null and params.warehouseCode != ''">
+                AND i.warehouse_code = #{params.warehouseCode}
+            </if>
+            AND s.id IS NOT NULL
+            AND i.current_stock &lt; s.reorder_point * 1.5
+        </where>
+        ORDER BY 
+            CASE 
+                WHEN i.current_stock &lt; s.safety_stock THEN 1
+                WHEN i.current_stock &lt; s.reorder_point THEN 2
+                ELSE 3
+            END ASC
+    </select>
+
+    <!-- 查询库存预警数据 -->
+    <select id="selectInventoryWarning" resultType="java.util.Map">
+        SELECT 
+            UUID() as id,
+            CONCAT('WARN', DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')) as warningNo,
+            'SHORTAGE' as warningType,
+            CASE 
+                WHEN i.current_stock &lt; s.safety_stock * 0.5 THEN 'CRITICAL'
+                WHEN i.current_stock &lt; s.safety_stock THEN 'HIGH'
+                WHEN i.current_stock &lt; s.reorder_point THEN 'MEDIUM'
+                ELSE 'LOW'
+            END as warningLevel,
+            i.material_code as materialCode,
+            i.material_name as materialName,
+            i.warehouse_code as warehouseCode,
+            i.warehouse_name as warehouseName,
+            i.current_stock as currentStock,
+            s.safety_stock as thresholdValue,
+            s.safety_stock - i.current_stock as shortageQty,
+            0 as affectedOrders,
+            0 as estimatedLoss,
+            'UNHANDLED' as status,
+            NOW() as createTime
+        FROM wms_inventory i
+        LEFT JOIN cfg_inventory_optimization_strategy s 
+            ON i.material_code = s.material_code AND i.warehouse_code = s.warehouse_code
+        <where>
+            <if test="warningType != null and warningType != ''">
+                AND 
+                <choose>
+                    <when test="warningType == 'SHORTAGE'">
+                        i.current_stock &lt; s.safety_stock
+                    </when>
+                    <when test="warningType == 'OVERSTOCK'">
+                        i.current_stock &gt; s.max_order_qty * 2
+                    </when>
+                    <when test="warningType == 'SLOW_MOVING'">
+                        i.turnover_days &gt; 90
+                    </when>
+                </choose>
+            </if>
+            <if test="warehouseCode != null and warehouseCode != ''">
+                AND i.warehouse_code = #{warehouseCode}
+            </if>
+        </where>
+        ORDER BY warningLevel DESC, create_time DESC
+    </select>
+
+</mapper>

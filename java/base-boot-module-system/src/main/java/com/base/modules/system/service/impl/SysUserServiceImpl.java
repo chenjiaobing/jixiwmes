@@ -626,8 +626,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             String confItem = null;
             String goodsGroup = null;
             String priority = null;
-            String whNo = null;
-            String suplyCode = null;
+            String warehouseCode = null;
+            String supplierCode = null;
             String binGroup = null;
             for (SysUserDepVo sysUserDepVo : value) {
                 if (StringUtils.isNotBlank(sysUserDepVo.getConfItem())){
@@ -648,21 +648,21 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
                         }
                     }
                 }
-                if (StringUtils.isNotBlank(sysUserDepVo.getWhNo())){
-                    if (StringUtils.isBlank(whNo)){
-                        whNo = sysUserDepVo.getWhNo();
+                if (StringUtils.isNotBlank(sysUserDepVo.getWarehouseCode())){
+                    if (StringUtils.isBlank(warehouseCode)){
+                        warehouseCode = sysUserDepVo.getWarehouseCode();
                     }else{
-                        if (!whNo.contains(sysUserDepVo.getWhNo())){
-                            whNo = whNo+","+sysUserDepVo.getWhNo();
+                        if (!warehouseCode.contains(sysUserDepVo.getWarehouseCode())){
+                            warehouseCode = warehouseCode+","+sysUserDepVo.getWarehouseCode();
                         }
                     }
                 }
-                if (StringUtils.isNotBlank(sysUserDepVo.getSuplyCode())){
-                    if (StringUtils.isBlank(suplyCode)){
-                        suplyCode = sysUserDepVo.getSuplyCode();
+                if (StringUtils.isNotBlank(sysUserDepVo.getSupplierCode())){
+                    if (StringUtils.isBlank(supplierCode)){
+                        supplierCode = sysUserDepVo.getSupplierCode();
                     }else{
-                        if (!suplyCode.contains(sysUserDepVo.getSuplyCode())){
-                            suplyCode = suplyCode+","+sysUserDepVo.getSuplyCode();
+                        if (!supplierCode.contains(sysUserDepVo.getSupplierCode())){
+                            supplierCode = supplierCode+","+sysUserDepVo.getSupplierCode();
                         }
                     }
                 }
@@ -703,7 +703,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             depVo.setConfItem(confItem);
             depVo.setPriority(priority);
             depVo.setGoodsGroup(goodsGroup);
-            depVo.setWhNo(whNo);
+            depVo.setWarehouseCode(warehouseCode);
             list1.add(depVo);
         }
         return list1;

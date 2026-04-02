@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiImInfoMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE bii from  busi_im_info bii
+		inner join busi_im bi on bii.im_no = bi.im_no
+		where bi.id = #{mainId}
+	</delete>
+
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.wms.busi.entity.BusiImInfo">
+		SELECT *
+		FROM  busi_im_info
+		WHERE
+			 im_no = #{mainId} 	</select>
+    <select id="getListJoinIm" resultType="com.base.modules.wms.busi.entity.BusiImInfo">
+		select a.* from busi_im_info a,busi_im b where a.im_no = b.im_no and b.is_sync = '0' and b.status = '已完成'
+	</select>
+	<update id="updateImSta" parameterType="string">
+		update busi_im_info set im_sta=#{im_sta} where im_no=#{imNo}
+	</update><update id="updateState" parameterType="string">
+		update oms_busi_im set oms_shipments_status='已入厂' where im_no=#{imNos}
+	</update>
+	<update id="saveState">
+		UPDATE oms_busi_im SET link_no=#{linkNo} WHERE im_no=#{imNos}
+	</update>
+	<update id="updateStates">
+		UPDATE oms_busi_im SET oms_shipments_status='已理货',file_id=#{fileUrl} WHERE link_no=#{imNo}
+
+	</update><update id="updateStatePda">
+		UPDATE oms_busi_im SET oms_shipments_status=#{stat} WHERE link_no=#{imNo}
+	</update>
+
+	<update id="updateStatePdaXiajia">
+		UPDATE oms_order_deal SET oms_order_status=#{stat} WHERE wms_orderid=#{query10}
+	</update>
+
+	<select id="perform" resultType="com.base.modules.wms.busi.entity.BusiImInfo">
+		select * from busi_im_info where PLAN_NUM != ys_num and IM_NO = #{linkNo}
+	</select>
+    <select id="getImInfoJoinImList" resultType="com.base.modules.wms.busi.entity.BusiImInfo">
+		SELECT
+		a.*
+		FROM
+		busi_im_info a,busi_im b
+		where a.IM_NO = b.IM_NO and a.ys_num > 0 and b.rc_time is not null
+		<if test="param.materialCode != null and param.materialCode != ''">
+			AND A.material_code = #{param.materialCode}
+		</if>
+		<if test="param.supplierCode != null and param.supplierCode != ''">
+			AND b.suply_code = #{param.supplierCode}
+		</if>
+		<if test="param.attr1 != null and param.attr1 != ''">
+			AND b.sh_place in (${param.attr1})
+		</if>
+		<if test="param.attr2 != null and param.attr2 != ''">
+			AND b.order_type in (${param.attr2})
+		</if>
+		<if test="param.attr3 != null and param.attr3 != ''">
+			AND CONVERT ( VARCHAR ( 100 ), b.act_time, 23 ) >= #{param.attr3}
+		</if>
+		<if test="param.attr4 != null and param.attr4 != ''">
+			AND CONVERT ( VARCHAR ( 100 ), b.act_time, 23 ) &lt;= #{param.attr4}
+		</if>
+	</select>
+</mapper>

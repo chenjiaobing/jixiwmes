@@ -44,11 +44,11 @@
 		FROM
 		busi_im_info a,busi_im b
 		where a.IM_NO = b.IM_NO and a.ys_num > 0 and b.rc_time is not null
-		<if test="param.goodsNo != null and param.goodsNo != ''">
-			AND A.goods_no = #{param.goodsNo}
+		<if test="param.materialCode != null and param.materialCode != ''">
+			AND A.material_code = #{param.materialCode}
 		</if>
-		<if test="param.suplyCode != null and param.suplyCode != ''">
-			AND b.suply_code = #{param.suplyCode}
+		<if test="param.supplierCode != null and param.supplierCode != ''">
+			AND b.suply_code = #{param.supplierCode}
 		</if>
 		<if test="param.attr1 != null and param.attr1 != ''">
 			AND b.sh_place in (${param.attr1})

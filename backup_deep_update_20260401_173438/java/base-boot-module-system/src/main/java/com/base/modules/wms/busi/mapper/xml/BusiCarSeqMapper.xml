@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiCarSeqMapper">
+
+    <delete id="deleteByImNo">
+        delete from busi_car_seq where LINK_NO = #{imNo}
+    </delete>
+
+    <select id="getBusiCarSeqInfoByStatus" parameterType="java.lang.String" resultType="java.util.Map">
+        select CONVERT(varchar(10), datediff(HOUR,t.ACT_TIME,getdate()))+'小时' as waitHour,t.* from  busi_car_seq t where t.ORDER_STATUS = '排队中'
+
+    </select>
+    <select id="getBusiImInfo" parameterType="java.lang.String" resultType="java.util.Map">
+        SELECT
+        t3.LIMIT_HOUR,
+        t.STATUS,
+        t1.ORDER_STATUS,
+        t.act_status,
+        CONVERT ( VARCHAR ( 12 ), t.ACT_TIME, 108 ) ACT_TIME,
+        CONVERT ( VARCHAR ( 12 ), dateadd ( mi,+ t3.LIMIT_HOUR, t.ACT_TIME ), 108 ) AS ACT_TIME_NEED,
+        t2.item_text,
+        t.*
+        FROM
+        busi_im t
+        LEFT JOIN ( SELECT b.* FROM sys_dict a, sys_dict_item b WHERE a.id = b.dict_id AND a.dict_code = 'order_type' ) t2 ON t.ORDER_TYPE = t2.item_value
+        LEFT JOIN busi_task_im t3 ON t.IM_NO = t3.SOURCE_STORAGE,
+        busi_car_seq t1
+        WHERE
+        t.IM_NO = t1.LINK_NO
+        AND t1.ORDER_STATUS IN ( '已入厂', '卸货中','已离厂' )
+        AND t.STATUS &lt;&gt; '已取消'
+        AND ( t.act_status IS NULL OR t.act_status &lt;&gt; '审批通过' )
+    </select>
+
+
+    <select id="getWhtotalinfo"  parameterType="java.lang.String" resultType="java.util.Map">
+        SELECT
+            tt.*,
+            tt.total_num - tt.used_num AS useable_num,
+            cast( ( tt.total_num - tt.used_num ) * 100 / tt.total_num AS DECIMAL ( 18, 2 ) ) wh_rate
+        FROM
+            (
+        SELECT
+            t.wh_no,
+            t1.WH_NAME,
+            COUNT( 1 ) total_num,
+            count( t2.ID ) AS used_num
+        FROM
+            base_bin t
+            LEFT JOIN conf_wh t1 ON t.warehouse_code = t1.warehouse_code
+            LEFT JOIN busi_stock t2 ON t.bin_No = t2.STORAGE_CODE
+        WHERE
+            t.IS_DEL = '0'
+        GROUP BY
+            t.wh_no,
+            t1.WH_NAME
+            ) tt
+    </select>
+    <select id="getUnShangjiaInfo" parameterType="java.lang.String" resultType="java.util.Map">
+
+        SELECT CONVERT
+            ( VARCHAR ( 12 ), dateadd ( mi,+ t.LIMIT_HOUR, t.OPER_TIME ), 108 ) AS ACT_TIME_NEED,
+            t.*
+        FROM
+            busi_task_im t
+        WHERE
+            t.TASK_TYPE = #{taskType}
+    </select>
+    <select id="getSupUseInfo" parameterType="java.lang.String" resultType="java.util.Map">
+
+        SELECT
+            ISNULL( t2.use_num, 0 ),
+            t.bin_sum - ISNULL( t2.use_num, 0 ) useable_num,
+            t.*
+        FROM
+            base_sup_bin t
+            LEFT JOIN (
+        SELECT
+            tt.supplier_code,
+            count( 1 ) AS use_num
+        FROM
+            ( SELECT supplier_code, STORAGE_CODE FROM busi_stock GROUP BY supplier_code, STORAGE_CODE ) tt
+        GROUP BY
+            tt.supplier_code
+            ) t2 ON t.supply_no = t2.supplier_code
+    </select>
+
+    <select id="getImBaoCheck"  parameterType="java.lang.String" resultType="java.util.Map">
+
+        SELECT
+            t.*
+        FROM
+            busi_check_log t,
+            busi_im_info t1
+        WHERE
+            t.LINK_NO = t1.IM_NO
+            AND t1.IS_SONGJIAN = '1'
+            AND t.STATUS = '未完成'
+
+    </select>
+    <select id="getImSongCheck"  parameterType="java.lang.String" resultType="java.util.Map">
+
+        SELECT
+            t.*
+        FROM
+            busi_check_log t,
+            busi_im_info t1
+        WHERE
+            t.LINK_NO = t1.IM_NO
+            AND t1.IS_SONGJIAN = '0'
+            AND t.STATUS = '未完成'
+
+
+    </select>
+    <select id="getImUnCheck"  parameterType="java.lang.String" resultType="java.util.Map">
+
+        SELECT
+            t.*
+        FROM
+            busi_check_log t
+        WHERE t.STATUS = '未完成'
+            AND t.PRIORITY &lt;&gt; '正常'
+    </select>
+    <select id="getStatusTotal" resultType="java.util.Map">
+        SELECT
+        SUM(CASE WHEN a.ORDER_STATUS = '在途' THEN 1 ELSE 0 END)  as zts,
+         SUM(CASE WHEN a.ORDER_STATUS = '排队中' THEN 1 ELSE 0 END)  as pdz,
+         SUM(CASE WHEN a.ORDER_STATUS = '已入厂' THEN 1 ELSE 0 END)  as yrc,
+         SUM(CASE WHEN a.ORDER_STATUS = '卸货中' THEN 1 ELSE 0 END)  as xhz,
+         SUM(CASE WHEN a.ORDER_STATUS = '已离厂' THEN 1 ELSE 0 END)  as ylc
+        FROM
+        busi_car_seq a
+    </select>
+</mapper>

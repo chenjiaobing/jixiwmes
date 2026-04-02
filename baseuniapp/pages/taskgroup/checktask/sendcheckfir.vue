@@ -91,8 +91,8 @@
 			},
 			
 			initCheckItem() {
-				this.checkItem.goodsNo = this.taskItem.goodsNo
-				this.checkItem.goodsName = this.taskItem.name
+				this.checkItem.materialCode = this.taskItem.materialCode
+				this.checkItem.materialName = this.taskItem.name
 				this.checkItem.checkType = this.taskItem.checkType
 				this.checkItem.checkNum = this.taskItem.taskNum
 				// this.checkItem.checkCode = this.taskItem.checkCode
@@ -132,7 +132,7 @@
 							}else{
 								let pages = getCurrentPages();
 								let prevPage = pages[pages.length - 2]; //上一个页面
-								prevPage.$vm.goodsNo = '',
+								prevPage.$vm.materialCode = '',
 								prevPage.$vm.stackNo = '',
 								uni.navigateBack(1)
 								tip.success("操作成功")
@@ -152,7 +152,7 @@
 					params: {
 						listType: this.taskItem.listType + '_ngItemList',
 						query02: this.taskItem.imNo,
-						query03: this.taskItem.goodsNo,
+						query03: this.taskItem.materialCode,
 						query04: this.taskItem.lineItemNo
 					},
 				}

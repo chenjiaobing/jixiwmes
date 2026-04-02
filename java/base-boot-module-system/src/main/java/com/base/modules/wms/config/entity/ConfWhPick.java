@@ -79,15 +79,15 @@ public class ConfWhPick implements Serializable {
     //	 @ApiModelProperty(value = "租户字段")
     private java.lang.String tenantId;
 	/**工厂编号*/
-	@Excel(name = "工厂编号", width = 15, dictTable = "conf_factory", dicText = "factory_name", dicCode = "factory_no")
-	@Dict(dictTable = "conf_factory", dicText = "factory_name", dicCode = "factory_no")
+	@Excel(name = "工厂编号", width = 15, dictTable = "conf_factory", dicText = "factory_name", dicCode = "factory")
+	@Dict(dictTable = "conf_factory", dicText = "factory_name", dicCode = "factory")
     @ApiModelProperty(value = "工厂编号")
-    private java.lang.String factoryNo;
+    private java.lang.String factory;
 	/**仓库编号*/
-	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
-	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
+	@Excel(name = "仓库编号", width = 15, dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
+	@Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 	/**地址编号*/
 	@Excel(name = "地址编号", width = 15, dictTable = "conf_wh_addr", dicText = "address", dicCode = "addr_no")
 	@Dict(dictTable = "conf_wh_addr", dicText = "address", dicCode = "addr_no")

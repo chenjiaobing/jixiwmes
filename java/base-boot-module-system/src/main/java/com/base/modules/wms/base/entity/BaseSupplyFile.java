@@ -82,7 +82,7 @@ public class BaseSupplyFile implements Serializable {
     private java.lang.String supplyNo;
     /**供应商名称*/
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String supplyName;
+    private java.lang.String supplierName;
 	/**供应商附件模板*/
 	@Excel(name = "供应商附件模板", width = 15)
     @ApiModelProperty(value = "供应商附件模板")

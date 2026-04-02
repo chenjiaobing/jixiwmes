@@ -11,8 +11,8 @@
             </a-form-model-item>
           </a-col>-->
           <a-col :span="8">
-            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-               <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')" />
+            <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+               <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
@@ -404,7 +404,7 @@ export default {
       // 新增时子表默认添加几行空数据
       addDefaultRowNum: 1,
       validatorRules: {
-        whNo:[ { required: true, message: '请选择仓库'}, ],
+        warehouseCode:[ { required: true, message: '请选择仓库'}, ],
         omsDocumentType:[ { required: true, message: '请选择单据类型'}, ],
         omsCommercePlatform:[ { required: true, message: '请选择电商平台'}, ],
         omsDocumentType:[ { required: true, message: '请选择单据类型'}, ],
@@ -431,7 +431,7 @@ export default {
             type: FormTypes.popup,
             popupCode: 'oms_goods',
             destFields: 'omsGoodsCode,omsGoodsName,omsGoodsUnit,mianjianType',
-            orgFields: 'oms_goods_code,oms_goods_name,oms_goods_unit,mianjian_type',
+            orgFields: 'oms_goods_code,oms_material_name,oms_goods_unit,mianjian_type',
             width: '200px',
             placeholder: '请输入${title}',
             validateRules: [{ required: true, message: '${title}不能为空' }],

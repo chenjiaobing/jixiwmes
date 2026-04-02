@@ -46,7 +46,7 @@ public class SysRemoteApiFallback implements SysRemoteApi {
         return null;
     }
     @Override
-    public Result<?> getStockWvListPage(String goodsNo, String imBatchNo, String suplyCode, String storTypeNo, String barCode, String zeroBoxNum, String storageCode) {
+    public Result<?> getStockWvListPage(String materialCode, String imBatchNo, String supplierCode, String storTypeNo, String barCode, String zeroBoxNum, String storageCode) {
         return null;
     }
 }

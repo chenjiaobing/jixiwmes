@@ -68,11 +68,11 @@ public class BusiQitaoItem2 implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**存储类型*/
 //	@Excel(name = "存储类型", width = 15)
     @ApiModelProperty(value = "存储类型")
@@ -96,15 +96,15 @@ public class BusiQitaoItem2 implements Serializable {
 	/**供应商*/
 	@Excel(name = "供应商", width = 15)
     @ApiModelProperty(value = "供应商")
-    private String suplyCode;
+    private String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
 	/**库存数量*/
 	@Excel(name = "库存数量", width = 15)
     @ApiModelProperty(value = "库存数量")

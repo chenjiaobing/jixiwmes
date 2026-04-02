@@ -115,9 +115,9 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
 
 
         LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-        qwGoods.eq(BaseGoods::getGoodsNo,ly.getGoodsNo());
+        qwGoods.eq(BaseGoods::getMaterialCode,ly.getMaterialCode());
         BaseGoods goods = goodsService.getOne(qwGoods);
-        String whNo = goods.getWhNo();
+        String warehouseCode = goods.getWarehouseCode();
 
         BaseBin baseBin =  binService.getByBinNoOrRfid(ly.getReturnBinNo());
 
@@ -144,7 +144,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
 
         yiku.setStandardHour(new BigDecimal("0"));
 
-        BigDecimal workTime = imService.getWorkTime(ly.getNgNum(), ly.getGoodsNo(), whNo,yiku.getTaskType());
+        BigDecimal workTime = imService.getWorkTime(ly.getNgNum(), ly.getMaterialCode(), warehouseCode,yiku.getTaskType());
 
         yiku.setLimitHour(workTime);
         yiku.setPriority("0");
@@ -158,15 +158,15 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         yiku.setLinkLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
         yiku.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
 
-        yiku.setGoodsNo(ly.getGoodsNo());
-        yiku.setGoodsName(ly.getGoodsName());
+        yiku.setMaterialCode(ly.getMaterialCode());
+        yiku.setMaterialName(ly.getMaterialName());
 
 
-        yiku.setWhNo(whNo);
+        yiku.setWarehouseCode(warehouseCode);
         yiku.setUseType(ly.getAttr1());
-        yiku.setSuplyCode(ly.getSuplyCode());
-        yiku.setSuplyName(ly.getSuplyName());
-        yiku.setOperUser(imService.getOperUser(new Date(),bc,yiku.getTaskType(),ly.getTaskNo(),goods.getGoodsNo(),CommonConstant.PRIORITY_0,workTime,yiku.getWhNo(),yiku.getTarStorage(),yiku.getSuplyCode()));
+        yiku.setSupplierCode(ly.getSupplierCode());
+        yiku.setSupplierName(ly.getSupplierName());
+        yiku.setOperUser(imService.getOperUser(new Date(),bc,yiku.getTaskType(),ly.getTaskNo(),goods.getMaterialCode(),CommonConstant.PRIORITY_0,workTime,yiku.getWarehouseCode(),yiku.getTarStorage(),yiku.getSupplierCode()));
 
           this.save(yiku);
 
@@ -211,12 +211,12 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             yiku.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
             yiku.setStackNo(stockWv.getStackNo());
             yiku.setTarStackNo(box.getBoxNo());
-            yiku.setGoodsNo(stockWv.getGoodsNo());
-            yiku.setGoodsName(stockWv.getGoodsName());
-            yiku.setWhNo(stockWv.getWhNo());
-            yiku.setTarWhNo(bin.getWhNo());
-            yiku.setSuplyCode(stockWv.getSuplyCode());
-            yiku.setSuplyName(stockWv.getSuplyName());
+            yiku.setMaterialCode(stockWv.getMaterialCode());
+            yiku.setMaterialName(stockWv.getMaterialName());
+            yiku.setWarehouseCode(stockWv.getWarehouseCode());
+            yiku.setTarWhNo(bin.getWarehouseCode());
+            yiku.setSupplierCode(stockWv.getSupplierCode());
+            yiku.setSupplierName(stockWv.getSupplierName());
             yiku.setUseType(stockWv.getUseType());
             list.add(yiku);
         }
@@ -235,8 +235,8 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         for (BusiImBox box : boxs) {
             LambdaQueryWrapper<BusiStockWv> qwstock = new LambdaQueryWrapper<>();
             qwstock.eq(BusiStockWv::getStackNo,stackNo);
-            qwstock.eq(BusiStockWv::getGoodsNo,box.getGoodsNo());
-            qwstock.eq(BusiStockWv::getSuplyCode,box.getSuplyCode());
+            qwstock.eq(BusiStockWv::getMaterialCode,box.getMaterialCode());
+            qwstock.eq(BusiStockWv::getSupplierCode,box.getSupplierCode());
             qwstock.eq(BusiStockWv::getStorageType,"zy");
             qwstock.gt(BusiStockWv::getStockNum,0);
             qwstock.isNotNull(BusiStockWv::getStorageCode);
@@ -271,12 +271,12 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             yiku.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
             yiku.setStackNo(stockWv.getStackNo());
             yiku.setTarStackNo(box.getBoxNo());
-            yiku.setGoodsNo(box.getGoodsNo());
-            yiku.setGoodsName(box.getGoodsName());
-            yiku.setWhNo(box.getWhNo());
-            yiku.setTarWhNo(bin.getWhNo());
-            yiku.setSuplyCode(box.getSuplyCode());
-            yiku.setSuplyName(box.getSuplyName());
+            yiku.setMaterialCode(box.getMaterialCode());
+            yiku.setMaterialName(box.getMaterialName());
+            yiku.setWarehouseCode(box.getWarehouseCode());
+            yiku.setTarWhNo(bin.getWarehouseCode());
+            yiku.setSupplierCode(box.getSupplierCode());
+            yiku.setSupplierName(box.getSupplierName());
             yiku.setUseType(box.getAttr3());
             list.add(yiku);
         }
@@ -305,7 +305,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         yiku.setTaskType(CommonConstant.TASK_TYPE_STYIKU);
         yiku.setLinkName("");
         yiku.setTaskStatus(CommonConstant.TASK_STATUS_WWC);
-        String whNo = stockWv.getWhNo();
+        String warehouseCode = stockWv.getWarehouseCode();
         yiku.setSourceStorage(stockWv.getStorageCode());
         yiku.setSourceType(stockWv.getStorTypeNo());
         yiku.setTarType(BASE_STORETYPE_JIPEI);
@@ -317,7 +317,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         yiku.setReqUser(login.getWorkNo());
         yiku.setReqTime(new Date());
         yiku.setStandardHour(new BigDecimal("0"));
-        BigDecimal workTime = imService.getWorkTime(stockWv.getStockNum(), stockWv.getGoodsNo(), whNo,yiku.getTaskType());
+        BigDecimal workTime = imService.getWorkTime(stockWv.getStockNum(), stockWv.getMaterialCode(), warehouseCode,yiku.getTaskType());
         yiku.setLimitHour(workTime);
         yiku.setAttr2("");
         yiku.setAttr5("");
@@ -331,13 +331,13 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         yiku.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
 //        yiku.setStackNo(stockWv.getStackNo());
 //        yiku.setTarStackNo(stockWv.getStackNo());
-        yiku.setGoodsNo(stockWv.getGoodsNo());
-        yiku.setGoodsName(stockWv.getGoodsName());
-        yiku.setWhNo(whNo);
+        yiku.setMaterialCode(stockWv.getMaterialCode());
+        yiku.setMaterialName(stockWv.getMaterialName());
+        yiku.setWarehouseCode(warehouseCode);
         yiku.setUseType(stockWv.getUseType());
-//        yiku.setSuplyCode(stockWv.getSuplyCode());
-//        yiku.setSuplyName(stockWv.getSuplyName());
-        yiku.setOperUser(imService.getOperUser(new Date(),bc,yiku.getTaskType(),yiku.getTaskNo(),stockWv.getGoodsNo(),CommonConstant.PRIORITY_0,workTime,yiku.getWhNo(),yiku.getTarStorage(),yiku.getSuplyCode()));
+//        yiku.setSupplierCode(stockWv.getSupplierCode());
+//        yiku.setSupplierName(stockWv.getSupplierName());
+        yiku.setOperUser(imService.getOperUser(new Date(),bc,yiku.getTaskType(),yiku.getTaskNo(),stockWv.getMaterialCode(),CommonConstant.PRIORITY_0,workTime,yiku.getWarehouseCode(),yiku.getTarStorage(),yiku.getSupplierCode()));
 
         this.save(yiku);
     }
@@ -403,15 +403,15 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         busiTaskYiku.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
         busiTaskYiku.setStackNo(busiStock.getStackNo());
 
-        busiTaskYiku.setGoodsNo(busiStock.getGoodsNo());
-        busiTaskYiku.setGoodsName(busiStock.getGoodsName());
+        busiTaskYiku.setMaterialCode(busiStock.getMaterialCode());
+        busiTaskYiku.setMaterialName(busiStock.getMaterialName());
 
-        BaseGoods goods = goodsService.getOne(Wrappers.<BaseGoods>lambdaQuery().eq(BaseGoods::getGoodsNo, busiStock.getGoodsNo()));
-        String whNo = goods.getWhNo();
+        BaseGoods goods = goodsService.getOne(Wrappers.<BaseGoods>lambdaQuery().eq(BaseGoods::getMaterialCode, busiStock.getMaterialCode()));
+        String warehouseCode = goods.getWarehouseCode();
 
-        busiTaskYiku.setWhNo(whNo);
-        busiTaskYiku.setSuplyCode(busiStock.getSuplyCode());
-        busiTaskYiku.setSuplyName(busiStock.getSuplyName());
+        busiTaskYiku.setWarehouseCode(warehouseCode);
+        busiTaskYiku.setSupplierCode(busiStock.getSupplierCode());
+        busiTaskYiku.setSupplierName(busiStock.getSupplierName());
         busiTaskYiku.setDjqx(busiStock.getDjqx());
         this.save(busiTaskYiku);
 
@@ -421,9 +421,9 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
      * 移库任务添加
      */
     @Override
-    public void generateTaskImByStock(String whNo,String storTypeNo,String linkNo,String stackNo,BigDecimal taskNum) {
+    public void generateTaskImByStock(String warehouseCode,String storTypeNo,String linkNo,String stackNo,BigDecimal taskNum) {
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
-        ConfStorType confStorType = wmsRedisUtil.queryStorType(storTypeNo, whNo);
+        ConfStorType confStorType = wmsRedisUtil.queryStorType(storTypeNo, warehouseCode);
         if (confStorType == null || STOCK_STATUS_LP.equals(confStorType.getStockType())) {
             log.info("取消计划单号："+linkNo+" 托盘:"+stackNo+" 数量:"+taskNum+" 当前库存在良品区不需要生成移库");
             return;
@@ -469,11 +469,11 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             busiTaskYiku.setImBatchNo(busiStock.getImBatchNo());
             busiTaskYiku.setLineItemNo(BASE_DEFAULT_LINE_ITEM_START_10);
             busiTaskYiku.setStackNo(busiStock.getStackNo());
-            busiTaskYiku.setGoodsNo(busiStock.getGoodsNo());
-            busiTaskYiku.setGoodsName(busiStock.getGoodsName());
-            busiTaskYiku.setWhNo(busiStock.getWhNo());
-            busiTaskYiku.setSuplyCode(busiStock.getSuplyCode());
-            busiTaskYiku.setSuplyName(busiStock.getSuplyName());
+            busiTaskYiku.setMaterialCode(busiStock.getMaterialCode());
+            busiTaskYiku.setMaterialName(busiStock.getMaterialName());
+            busiTaskYiku.setWarehouseCode(busiStock.getWarehouseCode());
+            busiTaskYiku.setSupplierCode(busiStock.getSupplierCode());
+            busiTaskYiku.setSupplierName(busiStock.getSupplierName());
             busiTaskYiku.setUseType(busiStock.getUseType());
             busiTaskYiku.setLinkNo(linkNo);
             busiTaskYiku.setLinkType(CommonConstant.TASK_TYPE_JHQXFK);
@@ -525,16 +525,16 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             busiTaskYiku.setStackNo(null);
         }
 
-        busiTaskYiku.setGoodsNo(busiStock.getGoodsNo());
-        busiTaskYiku.setGoodsName(busiStock.getGoodsName());
+        busiTaskYiku.setMaterialCode(busiStock.getMaterialCode());
+        busiTaskYiku.setMaterialName(busiStock.getMaterialName());
 
-        BaseGoods goods = goodsService.getOne(Wrappers.<BaseGoods>lambdaQuery().eq(BaseGoods::getGoodsNo, busiStock.getGoodsNo()));
-        String whNo = goods.getWhNo();
+        BaseGoods goods = goodsService.getOne(Wrappers.<BaseGoods>lambdaQuery().eq(BaseGoods::getMaterialCode, busiStock.getMaterialCode()));
+        String warehouseCode = goods.getWarehouseCode();
 
-        busiTaskYiku.setWhNo(whNo);
+        busiTaskYiku.setWarehouseCode(warehouseCode);
         busiTaskYiku.setUseType(busiStock.getUseType());
-        busiTaskYiku.setSuplyCode(busiStock.getSuplyCode());
-        busiTaskYiku.setSuplyName(busiStock.getSuplyName());
+        busiTaskYiku.setSupplierCode(busiStock.getSupplierCode());
+        busiTaskYiku.setSupplierName(busiStock.getSupplierName());
         busiTaskYiku.setLinkNo(taskIm.getLinkNo());
         busiTaskYiku.setLinkLineItemNo(taskIm.getLineItemNo());
 
@@ -546,14 +546,14 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
     @Override
     public void generateTaskYikuByImNo(String linkNo) {
         BusiIm im = imService.getByImNo(linkNo);
-        String suplyCode = im.getSuplyCode();
+        String supplierCode = im.getSupplierCode();
         // 查询供应商储位是否已满，满了就生成理货任务
 
         // 供应商已用库位
-        int supBinFullNum = stockService.getBinIsFull(im.getWhNo(),suplyCode);
+        int supBinFullNum = stockService.getBinIsFull(im.getWarehouseCode(),supplierCode);
 
         LambdaQueryWrapper<BaseSupBin> qwSupBin = new LambdaQueryWrapper<>();
-        qwSupBin.eq(BaseSupBin::getSupplyNo,suplyCode);
+        qwSupBin.eq(BaseSupBin::getSupplyNo,supplierCode);
         BaseSupBin supBin = supBinService.getOne(qwSupBin, false);
 
         if (supBin == null){
@@ -564,25 +564,25 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         BigDecimal binSum = supBin.getBinSum();
         if (supBinFullNum < binSum.intValue()){
             // 查询供应商签约库位是否被占
-//            List<BaseSupBinItem> supBinItems = supBinItemService.selectByMainId(suplyCode);
+//            List<BaseSupBinItem> supBinItems = supBinItemService.selectByMainId(supplierCode);
 //            List<String> bins = supBinItems.stream().map(BaseSupBinItem::getBinNo).collect(Collectors.toList());
 
             // 查询被占用的储位
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-            qwStockWv.inSql(BusiStockWv::getStorageCode,"select bin_no from base_sup_bin_item where supply_no = '" + suplyCode + "'");
-            qwStockWv.ne(BusiStockWv::getSuplyCode,suplyCode);
+            qwStockWv.inSql(BusiStockWv::getStorageCode,"select bin_no from base_sup_bin_item where supply_no = '" + supplierCode + "'");
+            qwStockWv.ne(BusiStockWv::getSupplierCode,supplierCode);
             qwStockWv.gt(BusiStockWv::getStockNum,0);
-            qwStockWv.eq(BusiStockWv::getWhNo,im.getWhNo());
+            qwStockWv.eq(BusiStockWv::getWarehouseCode,im.getWarehouseCode());
             qwStockWv.apply("cast(stor_type_no as  DECIMAL (10, 0)) >= 500 and cast(stor_type_no as  DECIMAL (10, 0)) < 600");
             List<BusiStockWv> stockWvs = stockWvService.list(qwStockWv);
 
-            Map<String, List<BusiStockWv>> listMap = stockWvs.stream().collect(Collectors.groupingBy(BusiStockWv::getSuplyCode, Collectors.toList()));
+            Map<String, List<BusiStockWv>> listMap = stockWvs.stream().collect(Collectors.groupingBy(BusiStockWv::getSupplierCode, Collectors.toList()));
 
             for (Map.Entry<String, List<BusiStockWv>> entry : listMap.entrySet()) {
-                String suplyCode1 = entry.getKey();
-                int supBinFullNum1 = stockService.getBinIsFull(im.getWhNo(),suplyCode1);
+                String supplierCode1 = entry.getKey();
+                int supBinFullNum1 = stockService.getBinIsFull(im.getWarehouseCode(),supplierCode1);
                 LambdaQueryWrapper<BaseSupBinItem> qwSupBin1 = new LambdaQueryWrapper<>();
-                qwSupBin1.eq(BaseSupBinItem::getSupplyNo,suplyCode1);
+                qwSupBin1.eq(BaseSupBinItem::getSupplyNo,supplierCode1);
                 int supBin1 = supBinItemService.count(qwSupBin1);
                 // 供应商签约库位
                 int blank = supBin1 - supBinFullNum1;
@@ -624,7 +624,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
     }
 
     @Override
-    public void addZTyiku3(String stackNo, String binNo,String type,String useType,String whNo) {
+    public void addZTyiku3(String stackNo, String binNo,String type,String useType,String warehouseCode) {
         //移库，寄售转非限制，非限制转寄售，直投，直退，盛具9999换箱码
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         if (StringUtils.isBlank(stackNo)){
@@ -642,7 +642,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         String GoodsStorTypeNo = "";
         String StorTypeName = "";
         String binNOnew = "";
-        String whNo1 = "";
+        String warehouseCode1 = "";
         String tarStackNo = "";
         String stockSum="";
         String useableNum="";
@@ -651,7 +651,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         }else{
             tarStackNo = stackNo;
 
-            BaseBin bintemp = binService.getByBinNoOrRfid(binNo,whNo);
+            BaseBin bintemp = binService.getByBinNoOrRfid(binNo,warehouseCode);
 
             if (bintemp == null){
                 log.info("整托移库:{} 仓位不存在:{}",stackNo,binNo);
@@ -659,9 +659,9 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             }else{
                 binNo = bintemp.getBinNo();
                 binNOnew = bintemp.getBinNo();
-                whNo1 = bintemp.getWhNo();
+                warehouseCode1 = bintemp.getWarehouseCode();
             }
-            ConfStorType storType = wmsRedisUtil.queryStorType(bintemp.getGoodsStorTypeNo(), bintemp.getWhNo());
+            ConfStorType storType = wmsRedisUtil.queryStorType(bintemp.getGoodsStorTypeNo(), bintemp.getWarehouseCode());
             if (storType == null){
                 log.info("整托移库:{} 存储类型不存在:{}",stackNo,bintemp.getGoodsStorTypeNo());
                 String content = "";
@@ -691,7 +691,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
 //            BusiStock stock = new BusiStock();
 //            stock.setStackNo(stackNo);
 //            if("chaibaozt".equals(type)){
-//                stock.setWhNo("9999");
+//                stock.setWarehouseCode("9999");
 //            }
 //            stock.setStorageType(STOCK_STATUS_LP);
 //            List<BusiStockWv> list = stockService.getStockList(stock);
@@ -710,7 +710,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                     GoodsStorTypeNo = busiStock.getStorTypeNo();
                     StorTypeName = busiStock.getStorTypeName();
                     binNOnew = busiStock.getStorageCode();
-                    whNo1 = busiStock.getWhNo();
+                    warehouseCode1 = busiStock.getWarehouseCode();
                 }
                 BusiTaskYiku busiTaskYiku = new BusiTaskYiku();
                 busiTaskYiku.setTaskNo(no);
@@ -741,14 +741,14 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 busiTaskYiku.setStackNo(busiStock.getStackNo());
                 busiTaskYiku.setTarStackNo(tarStackNo);
 
-                busiTaskYiku.setGoodsNo(busiStock.getGoodsNo());
-                busiTaskYiku.setGoodsName(busiStock.getGoodsName());
-                busiTaskYiku.setWhNo(busiStock.getWhNo());
-                busiTaskYiku.setTarWhNo(whNo1);
+                busiTaskYiku.setMaterialCode(busiStock.getMaterialCode());
+                busiTaskYiku.setMaterialName(busiStock.getMaterialName());
+                busiTaskYiku.setWarehouseCode(busiStock.getWarehouseCode());
+                busiTaskYiku.setTarWhNo(warehouseCode1);
                 busiTaskYiku.setTarType(GoodsStorTypeNo);
                 busiTaskYiku.setTarStorage(binNOnew);
-                busiTaskYiku.setSuplyCode(busiStock.getSuplyCode());
-                busiTaskYiku.setSuplyName(busiStock.getSuplyName());
+                busiTaskYiku.setSupplierCode(busiStock.getSupplierCode());
+                busiTaskYiku.setSupplierName(busiStock.getSupplierName());
                 busiTaskYiku.setOperTime(new Date());
                 // 找到对应库存   添加负库存
 
@@ -778,7 +778,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                         ||CommonConstantLW.TASK_TYPE_YIKU.equals(type)) {
                     newStock1.setUseType(useType);
                 }
-                newStock1.setWhNo(whNo1);
+                newStock1.setWarehouseCode(warehouseCode1);
                 String stockNo = WmsStockUtil.getUniqueNo(newStock1);
                 newStock1.setUniqueNo(stockNo);
 
@@ -807,8 +807,8 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                     taskImService.updateById(fl);
                 }
                 //设置目标仓库
-                yikuHis.setWhNo(whNo1);
-                yikuHis.setAttr1(busiTaskYiku.getWhNo());//原始仓库
+                yikuHis.setWarehouseCode(warehouseCode1);
+                yikuHis.setAttr1(busiTaskYiku.getWarehouseCode());//原始仓库
                 yikuHis.setUseType(newStock1.getUseType());
 
                 taskYikuHisService.save(yikuHis);
@@ -850,7 +850,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 newStock1.setStorTypeNo(GoodsStorTypeNo);
                 newStock1.setStorTypeName(StorTypeName);
                 newStock1.setStorageCode(binNOnew);
-                newStock1.setWhNo(whNo1);
+                newStock1.setWarehouseCode(warehouseCode1);
                 if (CommonConstantLW.TASK_TYPE_JSZFXZ.equals(type)
                         ||CommonConstantLW.TASK_TYPE_FXZZJS.equals(type)
                         ||CommonConstantLW.TASK_TYPE_YIKU.equals(type)) {
@@ -885,7 +885,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 BeanUtils.copyProperties(yiku,yikuHis);
                 this.updateById(yiku);
                 //设置目标仓库
-                yikuHis.setWhNo(whNo1);
+                yikuHis.setWarehouseCode(warehouseCode1);
                 yikuHis.setUseType(newStock1.getUseType());
 
                 taskYikuHisService.save(yikuHis);
@@ -914,7 +914,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         String GoodsStorTypeNo = "";
         String StorTypeName = "";
         String binNOnew = "";
-        String whNo = "";
+        String warehouseCode = "";
         String tarStackNo = "";
         String stockSum="";
         String useableNum="";
@@ -931,9 +931,9 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             }else{
                 binNo = bintemp.getBinNo();
                 binNOnew = bintemp.getBinNo();
-                whNo = bintemp.getWhNo();
+                warehouseCode = bintemp.getWarehouseCode();
             }
-            ConfStorType storType = wmsRedisUtil.queryStorType(bintemp.getGoodsStorTypeNo(), bintemp.getWhNo());
+            ConfStorType storType = wmsRedisUtil.queryStorType(bintemp.getGoodsStorTypeNo(), bintemp.getWarehouseCode());
             if (storType == null){
                 log.info("整托移库:{} 存储类型不存在:{}",stackNo,bintemp.getGoodsStorTypeNo());
                 String content = "";
@@ -963,7 +963,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
             qwStockWv.eq(BusiStockWv::getStackNo,stackNo);
             if("chaibaozt".equals(type)){
-                qwStockWv.eq(BusiStockWv::getWhNo,"9999");
+                qwStockWv.eq(BusiStockWv::getWarehouseCode,"9999");
             }
             qwStockWv.gt(BusiStockWv::getStockNum,0);
             List<BusiStockWv> list = stockWvService.list(qwStockWv);
@@ -975,7 +975,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                      GoodsStorTypeNo = busiStock.getStorTypeNo();
                      StorTypeName = busiStock.getStorTypeName();
                      binNOnew = busiStock.getStorageCode();
-                     whNo = busiStock.getWhNo();
+                     warehouseCode = busiStock.getWarehouseCode();
                 }
                 BusiTaskYiku busiTaskYiku = new BusiTaskYiku();
                 busiTaskYiku.setTaskNo(no);
@@ -1006,14 +1006,14 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 busiTaskYiku.setStackNo(busiStock.getStackNo());
                 busiTaskYiku.setTarStackNo(tarStackNo);
 
-                busiTaskYiku.setGoodsNo(busiStock.getGoodsNo());
-                busiTaskYiku.setGoodsName(busiStock.getGoodsName());
-                busiTaskYiku.setWhNo(busiStock.getWhNo());
-                busiTaskYiku.setTarWhNo(whNo);
+                busiTaskYiku.setMaterialCode(busiStock.getMaterialCode());
+                busiTaskYiku.setMaterialName(busiStock.getMaterialName());
+                busiTaskYiku.setWarehouseCode(busiStock.getWarehouseCode());
+                busiTaskYiku.setTarWhNo(warehouseCode);
                 busiTaskYiku.setTarType(GoodsStorTypeNo);
                 busiTaskYiku.setTarStorage(binNOnew);
-                busiTaskYiku.setSuplyCode(busiStock.getSuplyCode());
-                busiTaskYiku.setSuplyName(busiStock.getSuplyName());
+                busiTaskYiku.setSupplierCode(busiStock.getSupplierCode());
+                busiTaskYiku.setSupplierName(busiStock.getSupplierName());
                 busiTaskYiku.setOperTime(new Date());
                 // 找到对应库存   添加负库存
 
@@ -1043,7 +1043,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                         ||CommonConstantLW.TASK_TYPE_YIKU.equals(type)) {
                     newStock1.setUseType(useType);
                 }
-                newStock1.setWhNo(whNo);
+                newStock1.setWarehouseCode(warehouseCode);
                 String stockNo = WmsStockUtil.getUniqueNo(newStock1);
                 newStock1.setUniqueNo(stockNo);
 
@@ -1072,8 +1072,8 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                     taskImService.updateById(fl);
                 }
                 //设置目标仓库
-                yikuHis.setWhNo(whNo);
-                yikuHis.setAttr1(busiTaskYiku.getWhNo());//原始仓库
+                yikuHis.setWarehouseCode(warehouseCode);
+                yikuHis.setAttr1(busiTaskYiku.getWarehouseCode());//原始仓库
                 yikuHis.setUseType(newStock1.getUseType());
 
                 taskYikuHisService.save(yikuHis);
@@ -1115,7 +1115,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 newStock1.setStorTypeNo(GoodsStorTypeNo);
                 newStock1.setStorTypeName(StorTypeName);
                 newStock1.setStorageCode(binNOnew);
-                newStock1.setWhNo(whNo);
+                newStock1.setWarehouseCode(warehouseCode);
                 if (CommonConstantLW.TASK_TYPE_JSZFXZ.equals(type)
                         ||CommonConstantLW.TASK_TYPE_FXZZJS.equals(type)
                         ||CommonConstantLW.TASK_TYPE_YIKU.equals(type)) {
@@ -1150,7 +1150,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 BeanUtils.copyProperties(yiku,yikuHis);
                 this.updateById(yiku);
                 //设置目标仓库
-                yikuHis.setWhNo(whNo);
+                yikuHis.setWarehouseCode(warehouseCode);
                 yikuHis.setUseType(newStock1.getUseType());
 
                 taskYikuHisService.save(yikuHis);
@@ -1174,19 +1174,19 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         String GoodsStorTypeNo = "";
         String StorTypeName = "";
         String binNOnew = "";
-        String whNo = "";
-        String werks = "";
+        String warehouseCode = "";
+        String factory = "";
         String lgort = "";
         String tarStackNo = "";
         String stockNumStr = stockNums;
         BigDecimal stockNum = new BigDecimal(stockNumStr);
         BaseBin bin = binService.getByBinNoOrRfid(binNo);
         if (bin != null) {
-            whNo = bin.getWhNo();
+            warehouseCode = bin.getWarehouseCode();
         }
-        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, whNo).one();
+        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, warehouseCode).one();
         if (one != null) {
-            werks = one.getFactoryNo();
+            factory = one.getFactory();
             lgort = one.getAddrNo();
         }
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
@@ -1223,13 +1223,13 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             busiTaskYiku.setLineItemNo(i + "");
             i += 10;
             busiTaskYiku.setStackNo(busiStock.getStackNo());
-            busiTaskYiku.setGoodsNo(busiStock.getGoodsNo());
-            busiTaskYiku.setGoodsName(busiStock.getGoodsName());
-            busiTaskYiku.setWhNo(busiStock.getWhNo());
+            busiTaskYiku.setMaterialCode(busiStock.getMaterialCode());
+            busiTaskYiku.setMaterialName(busiStock.getMaterialName());
+            busiTaskYiku.setWarehouseCode(busiStock.getWarehouseCode());
             busiTaskYiku.setTarType(GoodsStorTypeNo);
             busiTaskYiku.setTarStorage(binNOnew);
-            busiTaskYiku.setSuplyCode(busiStock.getSuplyCode());
-            busiTaskYiku.setSuplyName(busiStock.getSuplyName());
+            busiTaskYiku.setSupplierCode(busiStock.getSupplierCode());
+            busiTaskYiku.setSupplierName(busiStock.getSupplierName());
             busiTaskYiku.setOperTime(new Date());
 
             // 找到对应库存   添加负库存
@@ -1252,8 +1252,8 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             BeanUtils.copyProperties(busiTaskYiku, yikuHis);
             this.save(busiTaskYiku);
             //设置目标仓库
-            yikuHis.setWhNo(whNo);
-            yikuHis.setAttr1(busiTaskYiku.getWhNo());//原始仓库
+            yikuHis.setWarehouseCode(warehouseCode);
+            yikuHis.setAttr1(busiTaskYiku.getWarehouseCode());//原始仓库
             yikuHis.setUseType(busiStock.getUseType());
             taskYikuHisService.save(yikuHis);
         }
@@ -1276,7 +1276,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             log.info("整托移库:{} 仓位不存在:{}",stackNo,binNo);
             return;
         }
-        ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWhNo());
+        ConfStorType storType = wmsRedisUtil.queryStorType(bin.getGoodsStorTypeNo(), bin.getWarehouseCode());
         if (storType == null){
             log.info("整托移库:{} 存储类型不存在:{}",stackNo,bin.getGoodsStorTypeNo());
             return;
@@ -1287,7 +1287,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
         if (StringUtil.isNotEmpty(newGoodsNo)) {
                goods = wmsGoodsUtil.getGoods(newGoodsNo);
             if (goods != null) {
-                goodsname = goods.getGoodsName();
+                goodsname = goods.getMaterialName();
             }
         }
         LambdaQueryWrapper<BusiTaskYiku> qwYiku = new LambdaQueryWrapper<>();
@@ -1338,13 +1338,13 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                     busiTaskYiku.setTarStackNo(stackNo);
                 }
 
-                busiTaskYiku.setGoodsNo(busiStock.getGoodsNo());
-                busiTaskYiku.setGoodsName(busiStock.getGoodsName());
-                busiTaskYiku.setWhNo(busiStock.getWhNo());
+                busiTaskYiku.setMaterialCode(busiStock.getMaterialCode());
+                busiTaskYiku.setMaterialName(busiStock.getMaterialName());
+                busiTaskYiku.setWarehouseCode(busiStock.getWarehouseCode());
                 busiTaskYiku.setTarType(bin.getGoodsStorTypeNo());
                 busiTaskYiku.setTarStorage(binNo);
-                busiTaskYiku.setSuplyCode(busiStock.getSuplyCode());
-                busiTaskYiku.setSuplyName(busiStock.getSuplyName());
+                busiTaskYiku.setSupplierCode(busiStock.getSupplierCode());
+                busiTaskYiku.setSupplierName(busiStock.getSupplierName());
                 busiTaskYiku.setOperTime(new Date());
                 // 找到对应库存   添加负库存
 
@@ -1374,10 +1374,10 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                         ||CommonConstantLW.TASK_TYPE_FXZZJS.equals(type)) {
                     newStock1.setUseType(useType);
                 }
-                newStock1.setWhNo(bin.getWhNo());
+                newStock1.setWarehouseCode(bin.getWarehouseCode());
                 if(StringUtil.isNotEmpty(newGoodsNo)){
-                    newStock1.setGoodsNo(newGoodsNo);
-                    newStock1.setGoodsName(goodsname);
+                    newStock1.setMaterialCode(newGoodsNo);
+                    newStock1.setMaterialName(goodsname);
                     newStock1.setStackNo(busiTaskYiku.getTarStackNo());
                 }
                 String stockNo = WmsStockUtil.getUniqueNo(newStock1);
@@ -1408,12 +1408,12 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 BeanUtils.copyProperties(busiTaskYiku,yikuHis);
                 this.save(busiTaskYiku);
                 //设置目标仓库
-                yikuHis.setWhNo(bin.getWhNo());
+                yikuHis.setWarehouseCode(bin.getWarehouseCode());
 
                 yikuHis.setUseType(newStock1.getUseType());
                 if(StringUtil.isNotEmpty(newGoodsNo)){
-                    yikuHis.setGoodsNo(newGoodsNo);
-                    yikuHis.setGoodsName(goodsname);
+                    yikuHis.setMaterialCode(newGoodsNo);
+                    yikuHis.setMaterialName(goodsname);
                     yikuHis.setStackNo(busiTaskYiku.getTarStackNo());
                     // 开始生成箱标实体
                     BusiImBox box = new BusiImBox();
@@ -1422,11 +1422,11 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                     box.setBoxNum(busiTaskYiku.getTaskNum());
                     // 开始生成托盘号  生成规则 0000~9999
 //                    box.setStackNo(getStrNum(CommonConstant.PREFIX_STACK_AA+dateTime,(i/stackNum)));
-                    box.setGoodsNo(newGoodsNo);
-                    box.setGoodsName(goodsname);
+                    box.setMaterialCode(newGoodsNo);
+                    box.setMaterialName(goodsname);
                     box.setUnit(goods.getBasicUnit());
-                    box.setSuplyCode(busiTaskYiku.getSuplyCode());
-                    box.setSuplyName(busiTaskYiku.getSuplyName());
+                    box.setSupplierCode(busiTaskYiku.getSupplierCode());
+                    box.setSupplierName(busiTaskYiku.getSupplierName());
                     box.setLinkNo(busiTaskYiku.getTaskNo());
                     box.setLinkType(type);
                     box.setLineLinkItemNo("10");
@@ -1483,14 +1483,14 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 newStock1.setStorTypeNo(bin.getGoodsStorTypeNo());
                 newStock1.setStorTypeName(storType.getStorTypeName());
                 newStock1.setStorageCode(bin.getBinNo());
-                newStock1.setWhNo(bin.getWhNo());
+                newStock1.setWarehouseCode(bin.getWarehouseCode());
                 if (CommonConstantLW.TASK_TYPE_JSZFXZ.equals(type)
                         ||CommonConstantLW.TASK_TYPE_FXZZJS.equals(type)) {
                     newStock1.setUseType(useType);
                 }
                 if(StringUtil.isNotEmpty(newGoodsNo)){
-                    newStock1.setGoodsNo(newGoodsNo);
-                    newStock1.setGoodsName(goodsname);
+                    newStock1.setMaterialCode(newGoodsNo);
+                    newStock1.setMaterialName(goodsname);
                     newStock1.setStackNo(yiku.getTarStackNo()+"-1");
                 }
                 String stockNo = WmsStockUtil.getUniqueNo(newStock1);
@@ -1521,11 +1521,11 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                 BeanUtils.copyProperties(yiku,yikuHis);
                 this.updateById(yiku);
                 //设置目标仓库
-                yikuHis.setWhNo(bin.getWhNo());
+                yikuHis.setWarehouseCode(bin.getWarehouseCode());
                 yikuHis.setUseType(newStock1.getUseType());
                 if(StringUtil.isNotEmpty(newGoodsNo)){
-                    yikuHis.setGoodsNo(newGoodsNo);
-                    yikuHis.setGoodsName(goodsname);
+                    yikuHis.setMaterialCode(newGoodsNo);
+                    yikuHis.setMaterialName(goodsname);
                     yikuHis.setStackNo(yikuHis.getTarStackNo()+"-1");
                 }
                 taskYikuHisService.save(yikuHis);
@@ -1580,7 +1580,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             }
             return;
         }
-        ConfStorType storType = wmsRedisUtil.queryStorType(bintemp.getGoodsStorTypeNo(), bintemp.getWhNo());
+        ConfStorType storType = wmsRedisUtil.queryStorType(bintemp.getGoodsStorTypeNo(), bintemp.getWarehouseCode());
         if (storType == null){
             log.info("整托移库:{} 存储类型不存在:{}",list.get(0).getStackNo(),bintemp.getGoodsStorTypeNo());
             String content = "";
@@ -1594,23 +1594,23 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             }
             return;
         }
-        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWhNo, bintemp.getWhNo()).one();
-        String werks = "";
+        ConfWhPick one = confWhPickService.lambdaQuery().eq(ConfWhPick::getWarehouseCode, bintemp.getWarehouseCode()).one();
+        String factory = "";
         String lgort = "";
         if (one != null) {
-            werks = one.getFactoryNo();
+            factory = one.getFactory();
             lgort = one.getAddrNo();
         }
         List<BusiTaskYiku> saveYikus = new ArrayList<>();
         List<BusiStock> saveStocks = new ArrayList<>();
         List<BusiTaskYikuHis> saveYikuHiss = new ArrayList<>();
-        String werks411k = dictService.queryDictTextByKey("wmsykbwart", "werks411k");
+        String factory411k = dictService.queryDictTextByKey("wmsykbwart", "factory411k");
         String lgort411k = dictService.queryDictTextByKey("wmsykbwart", "lgort411k");
         int i = 10;
         for (BusiStockWv busiStock : list) {
             String useType = busiStock.getUseType();
-            if (StringUtil.isNotEmpty(werks411k)
-                    && werks411k.contains(werks)
+            if (StringUtil.isNotEmpty(factory411k)
+                    && factory411k.contains(factory)
                     && StringUtil.isNotEmpty(lgort411k)
                     && lgort411k.contains(lgort)
                     && StringUtil.isNotEmpty(busiStock.getUseType()) &&
@@ -1623,12 +1623,12 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             String GoodsStorTypeNo = "";
             String StorTypeName = "";
             String binNOnew = "";
-            String whNo = "";
+            String warehouseCode = "";
             String tarStackNo = "";
 
             tarStackNo = stackNo;
             binNOnew = bintemp.getBinNo();
-            whNo = bintemp.getWhNo();
+            warehouseCode = bintemp.getWarehouseCode();
             GoodsStorTypeNo = storType.getStorTypeNo();
             StorTypeName = storType.getStorTypeName();
 
@@ -1662,14 +1662,14 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             busiTaskYiku.setStackNo(busiStock.getStackNo());
             busiTaskYiku.setTarStackNo(tarStackNo);
 
-            busiTaskYiku.setGoodsNo(busiStock.getGoodsNo());
-            busiTaskYiku.setGoodsName(busiStock.getGoodsName());
-            busiTaskYiku.setWhNo(busiStock.getWhNo());
-            busiTaskYiku.setTarWhNo(whNo);
+            busiTaskYiku.setMaterialCode(busiStock.getMaterialCode());
+            busiTaskYiku.setMaterialName(busiStock.getMaterialName());
+            busiTaskYiku.setWarehouseCode(busiStock.getWarehouseCode());
+            busiTaskYiku.setTarWhNo(warehouseCode);
             busiTaskYiku.setTarType(GoodsStorTypeNo);
             busiTaskYiku.setTarStorage(binNOnew);
-            busiTaskYiku.setSuplyCode(busiStock.getSuplyCode());
-            busiTaskYiku.setSuplyName(busiStock.getSuplyName());
+            busiTaskYiku.setSupplierCode(busiStock.getSupplierCode());
+            busiTaskYiku.setSupplierName(busiStock.getSupplierName());
             busiTaskYiku.setOperTime(new Date());
             // 找到对应库存   添加负库存
 
@@ -1698,7 +1698,7 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
                     ||CommonConstantLW.TASK_TYPE_YIKU.equals(type)) {
                 newStock1.setUseType(useType);
             }
-            newStock1.setWhNo(whNo);
+            newStock1.setWarehouseCode(warehouseCode);
             String stockNo = WmsStockUtil.getUniqueNo(newStock1);
             newStock1.setUniqueNo(stockNo);
 
@@ -1710,8 +1710,8 @@ public class BusiTaskYikuServiceImpl extends ServiceImpl<BusiTaskYikuMapper, Bus
             saveStocks.add(newStock1);
 
             //设置目标仓库
-            yikuHis.setWhNo(whNo);
-            yikuHis.setAttr1(busiStock.getWhNo());//原始仓库
+            yikuHis.setWarehouseCode(warehouseCode);
+            yikuHis.setAttr1(busiStock.getWarehouseCode());//原始仓库
             saveYikuHiss.add(yikuHis);
         }
         this.saveBatch(saveYikus);

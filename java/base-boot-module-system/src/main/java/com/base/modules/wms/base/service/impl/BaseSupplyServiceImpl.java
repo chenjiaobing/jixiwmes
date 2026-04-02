@@ -77,9 +77,9 @@ public class BaseSupplyServiceImpl extends ServiceImpl<BaseSupplyMapper, BaseSup
 	}
 
 	@Override
-	public BaseSupply getBySuplyCode(String suplyCode) {
+	public BaseSupply getBySuplyCode(String supplierCode) {
 		LambdaQueryWrapper<BaseSupply> qwSup = new LambdaQueryWrapper<>();
-		qwSup.eq(BaseSupply::getSupplyNo,suplyCode);
+		qwSup.eq(BaseSupply::getSupplyNo,supplierCode);
 
 		return this.getOne(qwSup,false);
 	}

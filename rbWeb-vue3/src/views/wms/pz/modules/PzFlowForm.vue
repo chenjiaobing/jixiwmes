@@ -31,13 +31,13 @@
             </a-form-model-item>
           </a-col> -->
           <!-- <a-col :xs="24" :sm="12">
-            <a-form-model-item label="物料件号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
-              <j-search-select-tag v-model="model.goodsNo" dict="base_goods,goods_name,goods_no" placeholder="请选择物料件号" />
+            <a-form-model-item label="物料件号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
+              <j-search-select-tag v-model="model.materialCode" dict="base_goods,material_name,material_code" placeholder="请选择物料件号" />
             </a-form-model-item>
           </a-col> -->
           <!-- <a-col :xs="24" :sm="12">
             <a-form-model-item label="仓库代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="wareCode">
-              <j-search-select-tag v-model="model.wareCode" dict="conf_wh,wh_name,wh_no" placeholder="请选择仓库代码"/>
+              <j-search-select-tag v-model="model.wareCode" dict="conf_wh,wh_name,warehouse_code" placeholder="请选择仓库代码"/>
             </a-form-model-item>
           </a-col> -->
           <!-- <a-col :xs="24" :sm="12">
@@ -51,8 +51,8 @@
             </a-form-model-item>
           </a-col> -->
           <!-- <a-col :xs="24" :sm="12">
-            <a-form-model-item label="供应商代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
-              <j-search-select-tag v-model="model.suplyCode" dict="base_supply,supply_zh_name,supply_no" placeholder="请选择供应商代码"/>
+            <a-form-model-item label="供应商代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
+              <j-search-select-tag v-model="model.supplierCode" dict="base_supply,supply_zh_name,supply_no" placeholder="请选择供应商代码"/>
             </a-form-model-item>
           </a-col> -->
         </a-row>

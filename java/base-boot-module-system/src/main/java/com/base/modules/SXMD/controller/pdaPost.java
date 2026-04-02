@@ -178,7 +178,7 @@ public class pdaPost {
 //                busiLwPda.setQuery30(query02); // 板号
 //                busiLwPda.setQuery03(lwDocumentItem.getLifnrname()); // SKU
 //                BaseGoods goods2 = wmsGoodsUtil.getGoods(lwDocumentItem.getLifnrname());
-//                busiLwPda.setQuery04(goods2.getGoodsName()); // 物料名称
+//                busiLwPda.setQuery04(goods2.getMaterialName()); // 物料名称
 //                busiLwPda.setQuery05(lwDocumentItem.getLifnr()); // 序列号
 //                busiLwPda.setQuery06(goods2.getBasicUnit()); // 单位
 //                BusiLwPda01List.add(busiLwPda);
@@ -201,7 +201,7 @@ public class pdaPost {
 //                    busiLwPda.setQuery30(query02);// 板号
 //                    busiLwPda.setQuery03(lwDocumentItem.getLifnrname()); // SKU
 //                    BaseGoods goods2 = wmsGoodsUtil.getGoods(lwDocumentItem.getLifnrname());
-//                    busiLwPda.setQuery04(goods2.getGoodsName()); // 物料名称
+//                    busiLwPda.setQuery04(goods2.getMaterialName()); // 物料名称
 //                    busiLwPda.setQuery05(lwDocumentItem.getLifnr()); // 序列号
 //                    busiLwPda.setQuery06(goods2.getBasicUnit()); // 单位
 //                    BusiLwPda01List.add(busiLwPda);
@@ -248,7 +248,7 @@ public class pdaPost {
                     if(goods2 == null){
                         return Result.error("查询不到物料"+fCode);
                     }
-                    busiLwPda.setQuery04(goods2.getGoodsName()); // 物料名称
+                    busiLwPda.setQuery04(goods2.getMaterialName()); // 物料名称
                     busiLwPda.setQuery05(productSno); // 序列号
                     busiLwPda.setQuery06(goods2.getBasicUnit()); // 单位
                     BusiLwPda01List.add(busiLwPda);
@@ -311,7 +311,7 @@ public class pdaPost {
 
         LambdaQueryWrapper<BusiOm> busiOmWrapper = new LambdaQueryWrapper<>();
         busiOmWrapper.eq(BusiOm::getPlanNo, query03);
-        busiOmWrapper.eq(BusiOm::getWhNo, query02);
+        busiOmWrapper.eq(BusiOm::getWarehouseCode, query02);
         List<BusiOm> list1 = busiOmService.list(busiOmWrapper);
         List<ApiEntity> list = new ArrayList<>();
         if (CollectionUtil.isNotEmpty(list1)) {
@@ -584,13 +584,13 @@ public class pdaPost {
                 for (BusiScanLog plan : plans) {
                     LambdaQueryWrapper<BaseBin> wrapper1 = new LambdaQueryWrapper<>();
                     wrapper1.eq(BaseBin::getBinNo, plan.getRemark());
-                    wrapper1.eq(BaseBin::getWhNo, plan.getAttr3());
+                    wrapper1.eq(BaseBin::getWarehouseCode, plan.getAttr3());
                     BaseBin baseBin = baseBinService.getOne(wrapper1, false);
                     if (Objects.isNull(baseBin)) {
                         return Result.error("C010(10):库位错误！");
                     }
                     LambdaQueryWrapper<BaseGoods> wrapper = new LambdaQueryWrapper<>();
-                    wrapper.eq(BaseGoods::getGoodsNo, plan.getAttr4());
+                    wrapper.eq(BaseGoods::getMaterialCode, plan.getAttr4());
                     BaseGoods baseGoods = baseGoodsService.getOne(wrapper, false);
                     if (Objects.isNull(baseGoods)) {
                         return Result.error("C010(11):物料错误！");
@@ -605,8 +605,8 @@ public class pdaPost {
 
                     BusiStock stock = new BusiStock();
                     stock.setCreateBy(login.getUsername());
-                    stock.setWhNo(plan.getAttr3());
-                    stock.setGoodsNo(plan.getAttr4());
+                    stock.setWarehouseCode(plan.getAttr3());
+                    stock.setMaterialCode(plan.getAttr4());
                     stock.setStorageCode(plan.getRemark());
                     stock.setUseType(plan.getLinkType());
                     stock.setProduceBatchNo(LocalDate.now().toString());
@@ -617,7 +617,7 @@ public class pdaPost {
                     stock.setImDate(LocalDateTime.now().toString());
                     stock.setStorTypeNo(confStorType.getStorTypeNo());
                     stock.setStorTypeName(confStorType.getStorTypeName());
-                    stock.setGoodsName(baseGoods.getGoodsName());
+                    stock.setMaterialName(baseGoods.getMaterialName());
                     String stockNo = WmsStockUtil.getUniqueNo(stock);
                     stock.setUniqueNo(stockNo);
                     stock.setStockNum(new BigDecimal(plan.getAttr5()));
@@ -627,7 +627,7 @@ public class pdaPost {
 
 
                     BusiImBox tuiliaobox = new BusiImBox();
-                    tuiliaobox.setWhNo(busiScanLogList.get(0).getAttr3()); // 仓库
+                    tuiliaobox.setWarehouseCode(busiScanLogList.get(0).getAttr3()); // 仓库
                     // 获取当前时间
                     LocalDate today2 = LocalDate.now();
                     DateTimeFormatter formatter2 = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -637,8 +637,8 @@ public class pdaPost {
                     tuiliaobox.setAttr2(CommonConstantLW.TASK_STATUS_YWC); // 任务状态
                     tuiliaobox.setAttr3(busiScanLogList.get(0).getLinkType()); // 库位属性
                     tuiliaobox.setBoxNum(new BigDecimal(plan.getAttr5())); // 数量
-                    tuiliaobox.setGoodsNo(baseGoods.getGoodsNo()); // SKU
-                    tuiliaobox.setGoodsName(baseGoods.getGoodsName()); // 物料名称
+                    tuiliaobox.setMaterialCode(baseGoods.getMaterialCode()); // SKU
+                    tuiliaobox.setMaterialName(baseGoods.getMaterialName()); // 物料名称
                     tuiliaobox.setUnit(baseGoods.getBasicUnit()); // 单位
                     tuiliaobox.setType(CommonConstantLW.TASK_TYPE_NARU); // 任务类型
                     tuiliaobox.setType(CommonConstantLW.TASK_TYPE_NARU); // 任务类型
@@ -722,7 +722,7 @@ public class pdaPost {
                 BusiScanLog busiScanLog1 = busiScanLogList.get(0);
                 LambdaQueryWrapper<BaseBin> wrapper1 = new LambdaQueryWrapper<>();
                 wrapper1.eq(BaseBin::getBinNo, busiScanLog1.getRemark());
-                wrapper1.eq(BaseBin::getWhNo, busiScanLog1.getAttr3());
+                wrapper1.eq(BaseBin::getWarehouseCode, busiScanLog1.getAttr3());
                 BaseBin baseBin = baseBinService.getOne(wrapper1, false);
                 if (Objects.isNull(baseBin)) {
                     return Result.error("C010(18):仓位错误!");
@@ -738,7 +738,7 @@ public class pdaPost {
                 for (Map.Entry<String, List<BusiScanLog>> mentry : collect.entrySet()) {
                     List<BusiScanLog> value = mentry.getValue();
                     LambdaQueryWrapper<BaseGoods> wrapper = new LambdaQueryWrapper<>();
-                    wrapper.eq(BaseGoods::getGoodsNo, mentry.getKey());
+                    wrapper.eq(BaseGoods::getMaterialCode, mentry.getKey());
                     BaseGoods baseGoods = baseGoodsService.getOne(wrapper, false);
                     if (Objects.isNull(baseGoods)) {
                         return Result.error("C010(20):物料错误!");
@@ -776,8 +776,8 @@ public class pdaPost {
                         }
                         BusiStock stock = new BusiStock();
                         stock.setCreateBy(login.getUsername());
-                        stock.setWhNo(plan.getAttr3());
-                        stock.setGoodsNo(plan.getAttr4());
+                        stock.setWarehouseCode(plan.getAttr3());
+                        stock.setMaterialCode(plan.getAttr4());
                         stock.setStorageCode(plan.getRemark());
                         stock.setUseType(contType.getAttr3());
                         stock.setProduceBatchNo(contType.getAttr4());
@@ -788,7 +788,7 @@ public class pdaPost {
                         stock.setImDate(contType.getAttr4());
                         stock.setStorTypeNo(confStorType.getStorTypeNo());
                         stock.setStorTypeName(confStorType.getStorTypeName());
-                        stock.setGoodsName(baseGoods.getGoodsName());
+                        stock.setMaterialName(baseGoods.getMaterialName());
                         String stockNo = WmsStockUtil.getUniqueNo(stock);
                         stock.setUniqueNo(stockNo);
                         stock.setStockNum(new BigDecimal(contType.getAttr5()));
@@ -797,7 +797,7 @@ public class pdaPost {
                         stockList.add(stock);
 
                         BusiImBox tuiliaobox = new BusiImBox();
-                        tuiliaobox.setWhNo(busiScanLogList.get(0).getAttr3()); // 仓库
+                        tuiliaobox.setWarehouseCode(busiScanLogList.get(0).getAttr3()); // 仓库
 
                         LocalDate today = LocalDate.now();
                         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -807,8 +807,8 @@ public class pdaPost {
                         tuiliaobox.setAttr2(CommonConstantLW.TASK_STATUS_YWC_EN); // 任务状态
                         tuiliaobox.setAttr3(contType.getAttr3()); // 库位属性
                         tuiliaobox.setBoxNum(new BigDecimal(contType.getAttr5())); // 数量
-                        tuiliaobox.setGoodsNo(baseGoods.getGoodsNo()); // SKU
-                        tuiliaobox.setGoodsName(baseGoods.getGoodsName()); // 物料名称
+                        tuiliaobox.setMaterialCode(baseGoods.getMaterialCode()); // SKU
+                        tuiliaobox.setMaterialName(baseGoods.getMaterialName()); // 物料名称
                         tuiliaobox.setUnit(baseGoods.getBasicUnit()); // 单位
                         tuiliaobox.setType(CommonConstantLW.TASK_TYPE_NARU); // 任务类型
                         tuiliaobox.setLinkNo(null); // 传票号
@@ -902,7 +902,7 @@ public class pdaPost {
         LambdaQueryWrapper<BusiTaskPandianHis> objectLambdaQueryWrapper = new LambdaQueryWrapper<>();
         objectLambdaQueryWrapper.like(BusiTaskPandianHis::getCreateTime, LocalDate.now());
 //        objectLambdaQueryWrapper.ge(BusiTaskPandianHis::getCreateTime, today);
-        objectLambdaQueryWrapper.eq(BusiTaskPandianHis::getWhNo,busiTaskPandianHis.getWhNo());
+        objectLambdaQueryWrapper.eq(BusiTaskPandianHis::getWarehouseCode,busiTaskPandianHis.getWarehouseCode());
         objectLambdaQueryWrapper.eq(BusiTaskPandianHis::getUseType, busiTaskPandian.getUseType());
         List<BusiTaskPandianHis> list = taskPandianHisService.list(objectLambdaQueryWrapper);
         if(CollectionUtil.isEmpty(list)){
@@ -910,7 +910,7 @@ public class pdaPost {
         }
         List<BusiTaskPandianHis> resultList = list.stream()
                 .collect(Collectors.toMap(
-                        busitaskpandianhis -> busitaskpandianhis.getImBatchNo() + "-" + busitaskpandianhis.getGoodsNo(),
+                        busitaskpandianhis -> busitaskpandianhis.getImBatchNo() + "-" + busitaskpandianhis.getMaterialCode(),
                         busitaskpandianhis -> busitaskpandianhis,
                         (existing, replacement) -> {
                             // 根据 CreateTime 比较，选择最新的数据
@@ -960,7 +960,7 @@ public class pdaPost {
         LambdaQueryWrapper<BusiTaskIm> busitaskimquerywrapper2 = new LambdaQueryWrapper<>();
         busitaskimquerywrapper2.eq(BusiTaskIm::getLinkNo, busiTaskIm2.getLinkNo());
         busitaskimquerywrapper2.eq(BusiTaskIm::getTaskStatus, CommonConstantLW.TASK_STATUS_WWC_EN);
-        busitaskimquerywrapper2.eq(BusiTaskIm::getWhNo, busiTaskIm2.getWhNo());
+        busitaskimquerywrapper2.eq(BusiTaskIm::getWarehouseCode, busiTaskIm2.getWarehouseCode());
         busitaskimquerywrapper2.eq(BusiTaskIm::getTaskType, CommonConstantLW.TASK_TYPE_JIPEI);
         busitaskimquerywrapper2.eq(BusiTaskIm::getAttr2, CommonConstantLW.SX_DAI_ZHUANG_CHE_QU);
         busitaskimquerywrapper2.ne(BusiTaskIm::getImBatchNo,busiTaskIm2.getImBatchNo());
@@ -1013,7 +1013,7 @@ public class pdaPost {
         LambdaQueryWrapper<BusiStockFreeze> busiStockFreezeLambdaQueryWrapper = new LambdaQueryWrapper<>();
         busiStockFreezeLambdaQueryWrapper.eq(BusiStockFreeze::getStackNo,apiEntity.getQuery01());
         busiStockFreezeLambdaQueryWrapper.eq(BusiStockFreeze::getFreezeStatus,"0");
-        busiStockFreezeLambdaQueryWrapper.eq(BusiStockFreeze::getGoodsNo,apiEntity.getQuery02());
+        busiStockFreezeLambdaQueryWrapper.eq(BusiStockFreeze::getMaterialCode,apiEntity.getQuery02());
         List<BusiStockFreeze> list = busiStockFreezeService.list(busiStockFreezeLambdaQueryWrapper);
         if (CollectionUtil.isNotEmpty(list)){
             List<BusiStockFreeze> utisjsd = new ArrayList<>();

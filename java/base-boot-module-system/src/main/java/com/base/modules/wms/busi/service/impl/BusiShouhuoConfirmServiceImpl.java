@@ -61,13 +61,13 @@ public class BusiShouhuoConfirmServiceImpl extends ServiceImpl<BusiShouhuoConfir
         if (StringUtil.isNotEmpty(tarTypein)) {
             tarType = tarTypein;
         }
-        ConfStorType confStorType = wmsRedisUtil.queryStorType(tarType, taskIm1.getWhNo());
+        ConfStorType confStorType = wmsRedisUtil.queryStorType(tarType, taskIm1.getWarehouseCode());
         if (confStorType == null) {
             return;
         }
         String stockType = confStorType.getStockType();
         int logicStorTypeIs = confStorType.getLogicStorTypeIs() != null ? confStorType.getLogicStorTypeIs() : 0;
-        BaseGoodsTransportStor tar = wmsGoodsUtil.getGoodsTrans(taskIm1.getWhNo(), taskIm1.getGoodsNo(), taskIm1.getSuplyCode(), tarType);
+        BaseGoodsTransportStor tar = wmsGoodsUtil.getGoodsTrans(taskIm1.getWarehouseCode(), taskIm1.getMaterialCode(), taskIm1.getSupplierCode(), tarType);
 
         // 通过存储类型的库存类型来区分不同的确认交接单是否操作库存下线
         if (STOCK_STATUS_XX.equals(stockType)
@@ -86,10 +86,10 @@ public class BusiShouhuoConfirmServiceImpl extends ServiceImpl<BusiShouhuoConfir
                         shouhuoConfirm.setTaskNo(omInfo.getOmNo());
                         shouhuoConfirm.setTaskNum(omInfo.getPlanNum());
                         shouhuoConfirm.setShNum(new BigDecimal("0"));
-                        shouhuoConfirm.setGoodsNo(omInfo.getGoodsNo());
-                        shouhuoConfirm.setGoodsName(omInfo.getGoodsName());
-                        shouhuoConfirm.setSupplyNo(omInfo.getSuplyCode());
-                        shouhuoConfirm.setSupplyName(omInfo.getSuplyName());
+                        shouhuoConfirm.setMaterialCode(omInfo.getMaterialCode());
+                        shouhuoConfirm.setMaterialName(omInfo.getMaterialName());
+                        shouhuoConfirm.setSupplyNo(omInfo.getSupplierCode());
+                        shouhuoConfirm.setSupplierName(omInfo.getSupplierName());
                         shouhuoConfirm.setSourceStorage(taskIm1.getSourceStorage());
                         shouhuoConfirm.setTarStorage(taskIm1.getTarStorage());
                         shouhuoConfirm.setWorkClass(taskIm1.getWorkClass());
@@ -99,7 +99,7 @@ public class BusiShouhuoConfirmServiceImpl extends ServiceImpl<BusiShouhuoConfir
                         shouhuoConfirm.setLinkLineItemNo(omInfo.getLineItemNo());
 
                         String bc = WmsUtil.getBc(new Date());
-                        String operuser = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_JJDRW, taskIm1.getLinkNo(), taskIm1.getGoodsNo(), CommonConstant.PRIORITY_0, null, taskIm1.getWhNo(), taskIm1.getTarStorage(), taskIm1.getSuplyCode());
+                        String operuser = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_JJDRW, taskIm1.getLinkNo(), taskIm1.getMaterialCode(), CommonConstant.PRIORITY_0, null, taskIm1.getWarehouseCode(), taskIm1.getTarStorage(), taskIm1.getSupplierCode());
 
                         shouhuoConfirm.setOperUser(operuser);
                         shouhuoConfirm.setStatus("未确认");
@@ -112,7 +112,7 @@ public class BusiShouhuoConfirmServiceImpl extends ServiceImpl<BusiShouhuoConfir
                 LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
                 qwStockWv.gt(BusiStockWv::getStockNum,0);
                 qwStockWv.eq(BusiStockWv::getStackNo,taskIm1.getStackNo());
-                qwStockWv.eq(BusiStockWv::getGoodsNo,taskIm1.getGoodsNo());
+                qwStockWv.eq(BusiStockWv::getMaterialCode,taskIm1.getMaterialCode());
                 List<BusiStockWv> stockWvs = busiStockWvService.list(qwStockWv);
                 for (BusiStockWv stockWv : stockWvs) {
                     // 抵消库存
@@ -144,10 +144,10 @@ public class BusiShouhuoConfirmServiceImpl extends ServiceImpl<BusiShouhuoConfir
                 shouhuoConfirm.setTaskNo(taskIm1.getLinkNo());
                 shouhuoConfirm.setTaskNum(taskIm1.getCompleteNum());
                 shouhuoConfirm.setShNum(new BigDecimal("0"));
-                shouhuoConfirm.setGoodsNo(taskIm1.getGoodsNo());
-                shouhuoConfirm.setGoodsName(taskIm1.getGoodsName());
-                shouhuoConfirm.setSupplyNo(taskIm1.getSuplyCode());
-                shouhuoConfirm.setSupplyName(taskIm1.getSuplyName());
+                shouhuoConfirm.setMaterialCode(taskIm1.getMaterialCode());
+                shouhuoConfirm.setMaterialName(taskIm1.getMaterialName());
+                shouhuoConfirm.setSupplyNo(taskIm1.getSupplierCode());
+                shouhuoConfirm.setSupplierName(taskIm1.getSupplierName());
                 shouhuoConfirm.setSourceStorage(taskIm1.getSourceStorage());
                 shouhuoConfirm.setTarStorage(taskIm1.getTarStorage());
                 shouhuoConfirm.setWorkClass(taskIm1.getWorkClass());
@@ -157,7 +157,7 @@ public class BusiShouhuoConfirmServiceImpl extends ServiceImpl<BusiShouhuoConfir
                 shouhuoConfirm.setLinkLineItemNo(taskIm1.getLineItemNo());
 
                 String bc = WmsUtil.getBc(new Date());
-                String operuser = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_JJDRW, taskIm1.getLinkNo(), taskIm1.getGoodsNo(), CommonConstant.PRIORITY_0, null, taskIm1.getWhNo(), taskIm1.getTarStorage(), taskIm1.getSuplyCode());
+                String operuser = imService.getOperUser(new Date(), bc, CommonConstant.TASK_TYPE_JJDRW, taskIm1.getLinkNo(), taskIm1.getMaterialCode(), CommonConstant.PRIORITY_0, null, taskIm1.getWarehouseCode(), taskIm1.getTarStorage(), taskIm1.getSupplierCode());
                 shouhuoConfirm.setOperUser(operuser);
                 shouhuoConfirm.setStatus("未确认");
                 shouhuoConfirm.setStackNo(taskIm1.getStackNo());

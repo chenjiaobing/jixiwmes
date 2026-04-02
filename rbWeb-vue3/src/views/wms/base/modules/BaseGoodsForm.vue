@@ -7,10 +7,10 @@
 <a-form-model ref="form" :model="model" :rules="validatorRules" >
             <a-row>
               <a-col :span="span">
-                <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
+                <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
                   <j-search-select-tag
-                    v-model="model.whNo"
-                    dict="conf_wh,wh_name,wh_no"
+                    v-model="model.warehouseCode"
+                    dict="conf_wh,wh_name,warehouse_code"
                     :placeholder="$t('请选择仓库')"
                   />
                 </a-form-model-item>
@@ -20,21 +20,21 @@
                   :label="$t('物料名称')"
                   :labelCol="labelCol"
                   :wrapperCol="wrapperCol"
-                  prop="goodsName"
+                  prop="materialName"
                 >
-                  <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')"></a-input>
+                  <a-input v-model="model.materialName" :placeholder="$t('请输入物料名称')"></a-input>
                 </a-form-model-item>
               </a-col>
             </a-row>
             <a-row>
               <a-col :span="span">
-                <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
-                  <a-input v-model="model.goodsNo" :placeholder="$t('请输入物料件号')"></a-input>
+                <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
+                  <a-input v-model="model.materialCode" :placeholder="$t('请输入物料件号')"></a-input>
                 </a-form-model-item>
               </a-col>
               <!--              <a-col :span="span">-->
-              <!--                <a-form-model-item :label="$t('物料件号外部')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNoOut" >-->
-              <!--                  <a-input v-model="model.goodsNoOut" :placeholder="$t('请输入物料件号外部')"></a-input>-->
+              <!--                <a-form-model-item :label="$t('物料件号外部')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCodeOut" >-->
+              <!--                  <a-input v-model="model.materialCodeOut" :placeholder="$t('请输入物料件号外部')"></a-input>-->
               <!--                </a-form-model-item>-->
               <!--              </a-col>-->
               <!--              <a-col :span="span">-->
@@ -358,8 +358,8 @@
                   <j-popup
                     v-model="model.hcType"
                     field="hcType"
-                    org-fields="goods_no,goods_name,basic_unit"
-                    dest-fields="hcType,goodsName,taskUnit"
+                    org-fields="material_code,material_name,basic_unit"
+                    dest-fields="hcType,materialName,taskUnit"
                     code="base_goods"
                     :multi="true"
                     @input="popupCallback"
@@ -488,16 +488,16 @@ export default {
         isSourceBatch: 0,
       },
       validatorRules: {
-        whNo: [{ required: true, message: '请选择仓库!' }],
-        goodsName: [{ required: true, message: '请输入物料名称!' }],
-        goodsNo: [
+        warehouseCode: [{ required: true, message: '请选择仓库!' }],
+        materialName: [{ required: true, message: '请输入物料名称!' }],
+        materialCode: [
           { required: true, message: '请输入物料件号!' },
           {
             validator: (rule, value, callback) =>
               validateDuplicateValue('base_goods', 'goods_No', value, this.model.id, callback),
           },
         ],
-        goodsNoOut: [{ required: true, message: '请输入物料件号外部!' }],
+        materialCodeOut: [{ required: true, message: '请输入物料件号外部!' }],
         goodsFold: [{ required: true, message: '请输入物料层次!' }],
         basicUnit: [{ required: true, message: '请选择基本单位!' }],
         actDay: [{ required: true, message: '请输入有效期（天）!' }],
@@ -526,9 +526,9 @@ export default {
         columns: [
           {
             title: this.$t('仓库代码'),
-            key: 'whNo',
+            key: 'warehouseCode',
             type: FormTypes.select,
-            dictCode: 'conf_wh,wh_name,wh_no',
+            dictCode: 'conf_wh,wh_name,warehouse_code',
             width: '100px',
             placeholder: this.$t('请输入仓库代码'),
             defaultValue: '',
@@ -539,7 +539,7 @@ export default {
             key: 'supplyNo',
             type: FormTypes.popup,
             popupCode: 'base_supply',
-            destFields: 'supplyNo,supplyName',
+            destFields: 'supplyNo,supplierName',
             orgFields: 'supply_no,supply_zh_name',
             width: '150px',
             placeholder: this.$t('请输入供应商代码'),
@@ -549,7 +549,7 @@ export default {
           },
           {
             title: this.$t('供应商名称'),
-            key: 'supplyName',
+            key: 'supplierName',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入供应商名称'),
@@ -706,9 +706,9 @@ export default {
         columns: [
           {
             title: this.$t('仓库代码'),
-            key: 'whNo',
+            key: 'warehouseCode',
             type: FormTypes.select,
-            dictCode: 'conf_wh,wh_name,wh_no',
+            dictCode: 'conf_wh,wh_name,warehouse_code',
             width: '100px',
             placeholder: this.$t('请输入'),
             defaultValue: '',
@@ -750,7 +750,7 @@ export default {
             key: 'supplyNo',
             type: FormTypes.popup,
             popupCode: 'base_supply',
-            destFields: 'supplyNo,supplyName',
+            destFields: 'supplyNo,supplierName',
             orgFields: 'supply_no,supply_zh_name',
             width: '150px',
             placeholder: this.$t('请输入'),
@@ -760,7 +760,7 @@ export default {
           },
           {
             title: this.$t('供应商名称'),
-            key: 'supplyName',
+            key: 'supplierName',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -967,7 +967,7 @@ export default {
         this.model.widths = changeUnit(this.model.widths, 'CM', lengthUnit)
         this.model.heighs = changeUnit(this.model.heighs, 'CM', lengthUnit)
         this.model.nw = changeUnit(this.model.nw, 'CM', weightUnit)
-        let params = { id: this.model.goodsNo }
+        let params = { id: this.model.materialCode }
         // this.requestSubTableData(this.url.baseGoodsStor.list, params, this.baseGoodsStorTable)
         this.requestSubTableData(this.url.baseGoodsSupply.list, params, this.baseGoodsSupplyTable)
         // this.requestSubTableData(this.url.baseGoodsChangeUnit.list, params, this.baseGoodsChangeUnitTable)
@@ -1024,15 +1024,15 @@ export default {
     valueChange(pop) {
       let row = pop.row
       if (row.supplyNo) {
-        this.goodsNoChange(row.supplyNo, row.storTypeNo)
+        this.materialCodeChange(row.supplyNo, row.storTypeNo)
       }
       if (row.storTypeNo) {
         this.storTypeNoChange(row.storTypeNo)
       }
     },
-    goodsNoChange(suplyCode, storTypeNo) {
+    materialCodeChange(supplierCode, storTypeNo) {
       this.param2 = {
-        supply_no_sup: " and supply_no = '" + suplyCode + "'  and goods_stor_type_No = '" + storTypeNo + "' ",
+        supply_no_sup: " and supply_no = '" + supplierCode + "'  and goods_stor_type_No = '" + storTypeNo + "' ",
       }
     },
     storTypeNoChange(storTypeNo) {

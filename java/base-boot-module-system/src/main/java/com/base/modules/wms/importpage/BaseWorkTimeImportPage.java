@@ -44,11 +44,11 @@ public class BaseWorkTimeImportPage implements Serializable {
 	/**物料件号*/
 	@Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**物料分类*/
 	@Excel(name = "物料分类", width = 15)
     @ApiModelProperty(value = "物料分类")

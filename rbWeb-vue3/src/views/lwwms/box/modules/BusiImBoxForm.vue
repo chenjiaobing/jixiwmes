@@ -80,13 +80,13 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
-            <a-form-model-item label="物料件号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
-              <a-input v-model="model.goodsNo" placeholder="请输入物料件号"  ></a-input>
+            <a-form-model-item label="物料件号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
+              <a-input v-model="model.materialCode" placeholder="请输入物料件号"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
-            <a-form-model-item label="物料名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" placeholder="请输入物料名称"  ></a-input>
+            <a-form-model-item label="物料名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" placeholder="请输入物料名称"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
@@ -95,13 +95,13 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
-            <a-form-model-item label="供应商代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
-              <a-input v-model="model.suplyCode" placeholder="请输入供应商代码"  ></a-input>
+            <a-form-model-item label="供应商代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
+              <a-input v-model="model.supplierCode" placeholder="请输入供应商代码"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
-            <a-form-model-item label="供应商名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" placeholder="请输入供应商名称"  ></a-input>
+            <a-form-model-item label="供应商名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" placeholder="请输入供应商名称"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
@@ -160,8 +160,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="24">
-            <a-form-model-item label=" 工厂" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="werks">
-              <a-input v-model="model.werks" placeholder="请输入 工厂"  ></a-input>
+            <a-form-model-item label=" 工厂" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="factory">
+              <a-input v-model="model.factory" placeholder="请输入 工厂"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="24">

@@ -36,7 +36,7 @@
 	export default {
 		data() {
 			return {
-				whNo:"",
+				warehouseCode:"",
 				dataobj:{},
 				uSelectList:[],
 				uSelectShow:false,
@@ -58,7 +58,7 @@
 			}
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		methods:{
 			postData(imBatchNo){
@@ -69,7 +69,7 @@
 				})
 				let data = {
 				  listType:"SXchongxinshangjia",// 操作类型
-				  query02:that.whNo,
+				  query02:that.warehouseCode,
 				  query03:arr.join(','),
 				  query04:that.form.query2,
 				}
@@ -107,7 +107,7 @@
 							let data = {
 								params:{
 									listType:'SXlpkucun2',
-									query02:that.whNo,
+									query02:that.warehouseCode,
 									query03:that.form.query2,
 								}
 							}
@@ -115,7 +115,7 @@
 								if(!res1.data.success){
 									that.postData()
 								}else{
-									if(!that.whNo == 'PMZ'){
+									if(!that.warehouseCode == 'PMZ'){
 										that.$refs.uniModel.open({
 											title:'提示',
 											content:"当前仓位已存放货物，请确认是否合板?",
@@ -155,7 +155,7 @@
 				let data = {
 					params:{
 						listType:'SXchongxinshangjia',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.form.query1, // 叉板号
 					}
 				}

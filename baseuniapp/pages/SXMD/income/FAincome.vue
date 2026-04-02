@@ -60,7 +60,7 @@
 		data() {
 			return {
 				value222:"",
-				whNo:"",
+				warehouseCode:"",
 				data:[],
 				data2:[],
 				value:'',
@@ -94,7 +94,7 @@
 			this.form.query1 = 'L100'
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		onReady() {
 		},
@@ -122,7 +122,7 @@
 						if(e == 'SX_KUWEI_SHUXING'){
 							let arr = []
 							res.data.result.map(item=>{
-								if(item.text == this.whNo){
+								if(item.text == this.warehouseCode){
 									arr.push({value: item.value, label: item.value })
 								}
 							})
@@ -155,7 +155,7 @@
 				let data = {
 					params:{
 						query02:this.setVALUE(),
-						query03:this.whNo,
+						query03:this.warehouseCode,
 					},
 				}
 				this.$http.get('/pda/pdaPost/sxCyMesXuLieHao',data).then(res => {
@@ -210,7 +210,7 @@
 				})
 				let data = {
 					listType:"SNFASaoMiaoBaoCun",// 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					query03:arr.join(","),// SN
 					query08:this.setVALUE(),// 板号
 					query09:this.form.query1,// 库位属性

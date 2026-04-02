@@ -65,7 +65,7 @@ public class BslchannelController {
             if (StringUtil.isEmpty(record.getProductcode())){
                 continue;
             }
-            BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, record.getProductcode()).one();
+            BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, record.getProductcode()).one();
             //件数
             BigDecimal bigDecimal = new BigDecimal(StringUtil.isNotEmpty(record.getQuantity()) ? record.getQuantity() : 0);
             //自然件条数
@@ -176,7 +176,7 @@ public class BslchannelController {
             if (StringUtil.isEmpty(record.getProductcode())){
                 continue;
             }
-            BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getGoodsNo, record.getProductcode()).one();
+            BaseGoods goods = baseGoodsService.lambdaQuery().eq(BaseGoods::getMaterialCode, record.getProductcode()).one();
             //件数
             BigDecimal bigDecimal = new BigDecimal(StringUtil.isNotEmpty(record.getQuantity()) ? record.getQuantity() : 0);
             //自然件条数

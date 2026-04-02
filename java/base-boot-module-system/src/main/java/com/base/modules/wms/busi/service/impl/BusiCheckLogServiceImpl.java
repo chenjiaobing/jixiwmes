@@ -62,18 +62,18 @@ public class BusiCheckLogServiceImpl extends ServiceImpl<BusiCheckLogMapper, Bus
 		qw.eq(BusiImInfo::getImNo,taskJianyan.getLinkNo());
 		qw.eq(BusiImInfo::getLineItemNo,linkLineItemNo);
 		BusiImInfo imInfo = imInfoService.getOne(qw);
-		String goodsNo = imInfo.getGoodsNo();
+		String materialCode = imInfo.getMaterialCode();
 
 		// 获取纳入主表
-		String suplyCode = imInfo.getSuplyCode();
+		String supplierCode = imInfo.getSupplierCode();
 
 		// 检验类型需要通过基础物料供应商子表获取
-		BaseGoodsSupply goodsSupply = wmsGoodsUtil.getGoodsSup(taskJianyan.getWhNo(),goodsNo,suplyCode);
+		BaseGoodsSupply goodsSupply = wmsGoodsUtil.getGoodsSup(taskJianyan.getWarehouseCode(),materialCode,supplierCode);
 		String mianjianType = goodsSupply.getMianjianType();
 
 
-		checkLog.setGoodsNo(goodsNo);  // 物料件号	goods_no
-		checkLog.setGoodsName(imInfo.getGoodsName());  // 物料名称	goods_name
+		checkLog.setMaterialCode(materialCode);  // 物料件号	material_code
+		checkLog.setMaterialName(imInfo.getMaterialName());  // 物料名称	material_name
 //		checkLog.setCheckResult(); // 检验结果	check_result
 		checkLog.setCheckType(mianjianType);  // 检验类型	check_type
 //		checkLog.setCheckNum();  // 检验数量	check_num
@@ -94,11 +94,11 @@ public class BusiCheckLogServiceImpl extends ServiceImpl<BusiCheckLogMapper, Bus
 		busiCheckLogMapper.insert(checkLog);
 
 		// 通过物料件号，物料分类查询检验配置
-		BaseGoods goods = wmsGoodsUtil.getGoods(goodsNo);
+		BaseGoods goods = wmsGoodsUtil.getGoods(materialCode);
 		String goodsType = goods.getGoodsType();
 
 		LambdaQueryWrapper<BaseCheckitem> qw4 = new LambdaQueryWrapper<>();
-		qw4.eq(BaseCheckitem::getGoodsNo,goodsNo).or().eq(BaseCheckitem::getGtypeName,goodsType);
+		qw4.eq(BaseCheckitem::getMaterialCode,materialCode).or().eq(BaseCheckitem::getGtypeName,goodsType);
 		List<BaseCheckitem> checkitems = checkitemService.list(qw4);
 
 		if (checkitems == null || checkitems.size() == 0){

@@ -84,11 +84,11 @@ public class BusiImPage extends BusiIm {
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
 	@ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
 	@ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
 	/**客户单号*/
 	@Excel(name = "客户单号", width = 15)
 	@ApiModelProperty(value = "客户单号")
@@ -146,7 +146,7 @@ public class BusiImPage extends BusiIm {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
 	@ApiModelProperty(value = "仓库编号")
-	private java.lang.String whNo;
+	private java.lang.String warehouseCode;
 	/**状态*/
 	@Excel(name = "状态", width = 15)
 	@ApiModelProperty(value = "状态")

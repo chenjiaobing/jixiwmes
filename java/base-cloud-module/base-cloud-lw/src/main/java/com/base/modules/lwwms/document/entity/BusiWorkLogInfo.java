@@ -64,7 +64,7 @@ public class BusiWorkLogInfo implements Serializable {
 
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 
     @Excel(name = "工序名称", width = 15)
     @ApiModelProperty(value = "工序名称")

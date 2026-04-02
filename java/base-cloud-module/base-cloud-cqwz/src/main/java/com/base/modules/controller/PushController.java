@@ -296,7 +296,7 @@ public class PushController {
                                 return respMap;
                             }
                             map1.put("WMSTASK_NUM", jsonObject2.getString("taskNo"));
-                            map1.put("ITEM_ID", jsonObject2.getString("goodsNo"));
+                            map1.put("ITEM_ID", jsonObject2.getString("materialCode"));
                             map1.put("POSITION_TO", jsonObject2.getString("tarStorage"));
                             map1.put("AREA_TO", jsonObject2.getString("attr8"));
 
@@ -355,7 +355,7 @@ public class PushController {
                                 return respMap;
                             }
                             map1.put("WMSTASK_NUM", jsonObject2.getString("taskNo"));
-                            map1.put("ITEM_ID", jsonObject2.getString("goodsNo"));
+                            map1.put("ITEM_ID", jsonObject2.getString("materialCode"));
                             map1.put("POSITION_TO", jsonObject2.getString("tarStorage"));
                             map1.put("AREA_TO", jsonObject2.getString("attr8"));
                             if (StringUtil.isEmpty(jsonObject2.getString("tarStorage")) || StringUtil.isEmpty(jsonObject2.getString("taskNo"))){

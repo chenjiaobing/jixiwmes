@@ -81,9 +81,9 @@ public class BaseSupBinServiceImpl extends ServiceImpl<BaseSupBinMapper, BaseSup
 	}
 
 	@Override
-	public BaseSupBin getBySupLyCode(String suplyCode) {
+	public BaseSupBin getBySupLyCode(String supplierCode) {
 		LambdaQueryWrapper<BaseSupBin> qwBin = new LambdaQueryWrapper<>();
-		qwBin.eq(BaseSupBin::getSupplyNo,suplyCode);
+		qwBin.eq(BaseSupBin::getSupplyNo,supplierCode);
 		return this.getOne(qwBin,false);
 	}
 

@@ -11,5 +11,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IConfWhPickService extends IService<ConfWhPick> {
 
-    ConfWhPick getByFactoryNoAndAddrNo(String werks, String lgort);
+    ConfWhPick getByFactoryNoAndAddrNo(String factory, String lgort);
 }

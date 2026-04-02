@@ -34,10 +34,10 @@
 			<view class="detail-info-boxs" v-for="(item,index) in pdTaskList" :key="index">
 				<view class="top-detail">
 					<view class="task-types">
-						{{item.goodsNo}}
+						{{item.materialCode}}
 					</view>
 					<view class="pandian-task">
-						{{item.goodsName}}
+						{{item.materialName}}
 					</view>
 					<!-- <view class="right-reporto1" @tap="abnormalReport(item)" v-if="taskStatus == 'wwc'">
 						异常上报
@@ -51,10 +51,10 @@
 						托盘号：<text>{{item.stackNo}}</text>
 					</view>
 					<view class="info-detail">
-						物料件号:<text>{{item.goodsNo}}</text>
+						物料件号:<text>{{item.materialCode}}</text>
 					</view>
 					<view class="info-detail">
-						物料名称：<text>{{item.goodsName}}</text>
+						物料名称：<text>{{item.materialName}}</text>
 					</view>
 					<view  v-if="taskStatus == '未确认'">
 						<view class="text-input-box">

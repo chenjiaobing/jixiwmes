@@ -14,6 +14,8 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 
+import static org.bouncycastle.asn1.x500.style.RFC4519Style.serialNumber;
+
 /**
  * @Description: 入库箱标
  * @Author: base-boot
@@ -116,19 +118,19 @@ public class BusiImBox implements Serializable {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private java.lang.String suplyName;
+    private java.lang.String supplierName;
     /**物料件号*/
     @Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String MaterialCode;
     /**物料名称*/
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String MaterialName;
     /**物料单位*/
     @Excel(name = "物料单位", width = 15)
     @ApiModelProperty(value = "物料单位")
@@ -176,14 +178,14 @@ public class BusiImBox implements Serializable {
     private String binv;
     @Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private String werks;
+    private String factory;
     @Excel(name = "库存地点", width = 15)
     @ApiModelProperty(value = "库存地点")
     private String lgort;
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String WarehouseCode;
 //    @Excel(name = "箱号", width = 15)
     @ApiModelProperty(value = "箱号")
     private String qrCode;
@@ -217,4 +219,8 @@ public class BusiImBox implements Serializable {
     @ApiModelProperty(value = "临时字段")
     @TableField(exist = false)
     private java.lang.String tempField1;
+
+    public Object getSerialNumber() {
+        return serialNumber;
+    }
 }

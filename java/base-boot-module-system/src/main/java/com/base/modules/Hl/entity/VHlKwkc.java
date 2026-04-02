@@ -36,11 +36,11 @@ public class VHlKwkc implements Serializable {
 	/**物料编码*/
 	@Excel(name = "物料编码", width = 15)
     @ApiModelProperty(value = "物料编码")
-    private String goodsNo;
+    private String materialCode;
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**存储类型编号*/
 	@Excel(name = "存储类型编号", width = 15)
     @ApiModelProperty(value = "存储类型编号")
@@ -52,15 +52,15 @@ public class VHlKwkc implements Serializable {
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private String suplyCode;
+    private String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
 	/**仓库*/
 	@Excel(name = "仓库", width = 15)
     @ApiModelProperty(value = "仓库")
-    private String whNo;
+    private String warehouseCode;
 	/**库存数量(条)*/
 	@Excel(name = "库存数量(条)", width = 15)
     @ApiModelProperty(value = "库存数量(条)")

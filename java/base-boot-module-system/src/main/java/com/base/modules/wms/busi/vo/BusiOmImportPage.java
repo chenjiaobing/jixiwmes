@@ -71,7 +71,7 @@ public class BusiOmImportPage {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
 	@ApiModelProperty(value = "仓库编号")
-	private String whNo;
+	private String warehouseCode;
 	/**出库类型*/
 	@Excel(name = "出库类型", width = 15, dicCode = "order_type_all")
 	@ApiModelProperty(value = "出库类型")
@@ -163,11 +163,11 @@ public class BusiOmImportPage {
 	/**供应商编码*/
 //	@Excel(name = "供应商编码", width = 15)
 	@ApiModelProperty(value = "供应商编码")
-	private String suplyCode;
+	private String supplierCode;
 	/**供应商名称*/
 //	@Excel(name = "供应商名称", width = 15)
 	@ApiModelProperty(value = "供应商名称")
-	private String suplyName;
+	private String supplierName;
 	/**授权人*/
 //	@Excel(name = "授权人", width = 15)
 	@ApiModelProperty(value = "授权人")

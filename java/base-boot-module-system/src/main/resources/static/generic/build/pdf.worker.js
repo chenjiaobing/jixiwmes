@@ -14601,7 +14601,7 @@ var serifFonts = {
   'Mona Lisa': true, 'Mrs Eaves': true, 'MS Serif': true,
   'Museo Slab': true, 'New York': true, 'Nimbus Roman': true,
   'NPS Rawlinson Roadway': true, 'Palatino': true, 'Perpetua': true,
-  'Plantin': true, 'Plantin Schoolbook': true, 'Playbill': true,
+  'Factoryin': true, 'Factoryin Schoolbook': true, 'Playbill': true,
   'Poor Richard': true, 'Rawlinson Roadway': true, 'Renault': true,
   'Requiem': true, 'Rockwell': true, 'Roman': true,
   'Rotis Serif': true, 'Sabon': true, 'Scala': true,

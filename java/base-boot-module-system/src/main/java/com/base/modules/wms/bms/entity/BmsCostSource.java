@@ -114,11 +114,11 @@ public class BmsCostSource implements Serializable {
     private java.lang.String costObjName;
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
     /**物料件号*/
     @Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
 	/**来源数量*/
 	@Excel(name = "来源数量", width = 15)
     @ApiModelProperty(value = "来源数量")
@@ -141,7 +141,7 @@ public class BmsCostSource implements Serializable {
     /**仓库*/
     @Excel(name = "仓库", width = 15)
     @ApiModelProperty(value = "仓库")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
     /**关联单号*/
     @Excel(name = "关联单号", width = 15)
     @ApiModelProperty(value = "关联单号")

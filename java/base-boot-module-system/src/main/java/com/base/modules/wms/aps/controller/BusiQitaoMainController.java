@@ -370,7 +370,7 @@ public class BusiQitaoMainController {
         List<BusiStock> list = busiStockService.getMergeStock1("","", "", "","","","","");
         Map<String, List<BusiStock>> collect = list.stream().collect(Collectors.groupingBy(item -> {
             StringBuilder sb = new StringBuilder();
-            sb.append(item.getGoodsNo());
+            sb.append(item.getMaterialCode());
             log.info("最终合并条件：{}", sb);
             return sb.toString();
         }));
@@ -400,7 +400,7 @@ public class BusiQitaoMainController {
                 String qtStatus = "";
                 omcount = Double.parseDouble(busiQitaoItem1.getUnitNum()) * plannum;
                 omcountwq = omcount;
-                String stockkey = busiQitaoItem1.getGoodsNo();
+                String stockkey = busiQitaoItem1.getMaterialCode();
                 List<BusiStock> listrun = collect.get(stockkey);
                 if (CollectionUtils.isEmpty(listrun)) {
                     qtnummain = 0.00;
@@ -496,7 +496,7 @@ public class BusiQitaoMainController {
         qwTra.in(BaseGoodsTransportStor::getStorTypeNo, "300","600", BASE_STORETYPE_JIPEI, "900", BASE_STORETYPE_XIANBIAN);
         qwTra.orderByAsc(BaseGoodsTransportStor::getStorTypeNo);
         List<BaseGoodsTransportStor> tras = transportStorService.list(qwTra);
-        Map<String, List<BaseGoodsTransportStor>> goodsMap = tras.stream().collect(Collectors.groupingBy(BaseGoodsTransportStor::getGoodsNo, Collectors.toList()));
+        Map<String, List<BaseGoodsTransportStor>> goodsMap = tras.stream().collect(Collectors.groupingBy(BaseGoodsTransportStor::getMaterialCode, Collectors.toList()));
 
         BusiQitaoItem1 item1 = list1.get(0);
 
@@ -504,12 +504,12 @@ public class BusiQitaoMainController {
         qwPlan.eq(BusiQtResourcePlan::getQtmno,item1.getQtmNo());
         busiQtResourcePlanService.remove(qwPlan);
 
-        BaseGoods goods1 = goodsService.getByGoodsNo(item1.getGoodsNo());
+        BaseGoods goods1 = goodsService.getByGoodsNo(item1.getMaterialCode());
 
         LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-        qwGoods.eq(BaseGoods::getWhNo,goods1.getWhNo());
+        qwGoods.eq(BaseGoods::getWarehouseCode,goods1.getWarehouseCode());
         List<BaseGoods> goodss = goodsService.list();
-        Map<String, List<BaseGoods>> goodMap = goodss.stream().collect(Collectors.groupingBy(BaseGoods::getGoodsNo, Collectors.toList()));
+        Map<String, List<BaseGoods>> goodMap = goodss.stream().collect(Collectors.groupingBy(BaseGoods::getMaterialCode, Collectors.toList()));
 
         List<BaseContainer> containers = containerService.list();
         Map<String, List<BaseContainer>> conMap = new HashMap<>();
@@ -521,12 +521,12 @@ public class BusiQitaoMainController {
 
         for (BusiQitaoItem1 busiQitaoItem1 : list1) {
             BigDecimal planNum = new BigDecimal(busiQitaoItem1.getTotalNum());
-            String goodsNo = busiQitaoItem1.getGoodsNo();
-            String goodsName = busiQitaoItem1.getGoodsName();
-            String suplyCode = busiQitaoItem1.getSuplyCode();
-            String suplyName = busiQitaoItem1.getSuplyName();
+            String materialCode = busiQitaoItem1.getMaterialCode();
+            String materialName = busiQitaoItem1.getMaterialName();
+            String supplierCode = busiQitaoItem1.getSupplierCode();
+            String supplierName = busiQitaoItem1.getSupplierName();
 
-            List<BaseGoods> baseGoods = goodMap.get(goodsNo);
+            List<BaseGoods> baseGoods = goodMap.get(materialCode);
 
             if (CollectionUtils.isEmpty(baseGoods)){
                 continue;
@@ -536,14 +536,14 @@ public class BusiQitaoMainController {
                 continue;
             }
             String goodsType = goods.getGoodsType();
-            String whNo = goods.getWhNo();
+            String warehouseCode = goods.getWarehouseCode();
             if (StringUtils.isEmpty(defaultUnit)) {
-                defaultUnit = wmsBuisUtil.getDefaultUnit(whNo);
+                defaultUnit = wmsBuisUtil.getDefaultUnit(warehouseCode);
             }
             // 1拿到物料发料后的所有运输节点
             // 2拿到物料每个任务类型对应的工时配置
             // 3开始计算
-            List<BaseGoodsTransportStor> baseGoodsTransportStors = goodsMap.get(goodsNo);
+            List<BaseGoodsTransportStor> baseGoodsTransportStors = goodsMap.get(materialCode);
             if (CollectionUtils.isEmpty(baseGoodsTransportStors)){
                 continue;
             }
@@ -584,10 +584,10 @@ public class BusiQitaoMainController {
                     plan.setPlannum(divide.toString());
                     plan.setQtstatus(busiQitaoItem1.getQtStatus());
                     plan.setQtmno(busiQitaoItem1.getQtmNo());
-                    plan.setGoodsno(goodsNo);
-                    plan.setGoodsname(goodsName);
-                    plan.setSuplycode(suplyCode);
-                    plan.setSuplyname(suplyName);
+                    plan.setGoodsno(materialCode);
+                    plan.setGoodsname(materialName);
+                    plan.setSuplycode(supplierCode);
+                    plan.setSuplyname(supplierName);
                     plan.setGoodsType(goodsType);
                     plan.setStorTypeNo(tra.getStorTypeNo());
                     plan.setAttr1(lbName);
@@ -607,10 +607,10 @@ public class BusiQitaoMainController {
                 plan.setPlannum(num.toString());
                 plan.setQtstatus(busiQitaoItem1.getQtStatus());
                 plan.setQtmno(busiQitaoItem1.getQtmNo());
-                plan.setGoodsno(goodsNo);
-                plan.setGoodsname(goodsName);
-                plan.setSuplycode(suplyCode);
-                plan.setSuplyname(suplyName);
+                plan.setGoodsno(materialCode);
+                plan.setGoodsname(materialName);
+                plan.setSuplycode(supplierCode);
+                plan.setSuplyname(supplierName);
                 plan.setGoodsType(goodsType);
                 plan.setStorTypeNo(tra.getStorTypeNo());
                 list.add(plan);
@@ -618,7 +618,7 @@ public class BusiQitaoMainController {
                 // 工时数量 工时占用
                 if (preTra == null) {
 
-                    BaseWorkTime workTime = wmsRedisUtil.queryWorkTime(goodsNo, goodsType, TASK_TYPE_FALIAO);
+                    BaseWorkTime workTime = wmsRedisUtil.queryWorkTime(materialCode, goodsType, TASK_TYPE_FALIAO);
                     if (workTime == null) {
                         continue;
                     }
@@ -639,20 +639,20 @@ public class BusiQitaoMainController {
                     plan1.setPlannum(time + "");
                     plan1.setQtstatus(busiQitaoItem1.getQtStatus());
                     plan1.setQtmno(busiQitaoItem1.getQtmNo());
-                    plan1.setGoodsno(goodsNo);
-                    plan1.setGoodsname(goodsName);
-                    plan1.setSuplycode(suplyCode);
-                    plan1.setSuplyname(suplyName);
+                    plan1.setGoodsno(materialCode);
+                    plan1.setGoodsname(materialName);
+                    plan1.setSuplycode(supplierCode);
+                    plan1.setSuplyname(supplierName);
                     plan1.setGoodsType(goodsType);
                     plan1.setStorTypeNo(tra.getStorTypeNo());
                     list.add(plan1);
                 }
 
-                ConfStorType confStorType = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", whNo, tarType+"", null, null, null, null, null, null, null, null);
+                ConfStorType confStorType = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", warehouseCode, tarType+"", null, null, null, null, null, null, null, null);
                 if (confStorType == null) {
                     continue;
                 }
-                BaseWorkTime workTime = (BaseWorkTime) wmsRedisUtil.queryConfTableType("base_work_time", goodsNo, goodsType, confStorType.getOmTaskType(), null, null, null, null, null, null, null);
+                BaseWorkTime workTime = (BaseWorkTime) wmsRedisUtil.queryConfTableType("base_work_time", materialCode, goodsType, confStorType.getOmTaskType(), null, null, null, null, null, null, null);
                 if (workTime == null) {
                     continue;
                 }
@@ -673,10 +673,10 @@ public class BusiQitaoMainController {
                 plan1.setPlannum(time + "");
                 plan1.setQtstatus(busiQitaoItem1.getQtStatus());
                 plan1.setQtmno(busiQitaoItem1.getQtmNo());
-                plan1.setGoodsno(goodsNo);
-                plan1.setGoodsname(goodsName);
-                plan1.setSuplycode(suplyCode);
-                plan1.setSuplyname(suplyName);
+                plan1.setGoodsno(materialCode);
+                plan1.setGoodsname(materialName);
+                plan1.setSuplycode(supplierCode);
+                plan1.setSuplyname(supplierName);
                 plan1.setGoodsType(goodsType);
                 plan1.setStorTypeNo(tra.getStorTypeNo());
                 list.add(plan1);
@@ -723,7 +723,7 @@ public class BusiQitaoMainController {
             String qtStatus = "";
             omcount = Double.parseDouble(busiQitaoItem1.getTotalNum());
             omcountwq = omcount;
-            String stockkey = busiQitaoItem1.getGoodsNo();
+            String stockkey = busiQitaoItem1.getMaterialCode();
             List<BusiStock> listrun = collecttemp.get(stockkey);
             if (CollectionUtils.isEmpty(listrun)) {
                 return 0.00;
@@ -789,16 +789,16 @@ public class BusiQitaoMainController {
         BusiQitaoItem2 busiQitaoItem2 = new BusiQitaoItem2();
         busiQitaoItem2.setQtmNo(busiQitaoItem1.getQtmNo());
         busiQitaoItem2.setQtStatus(qtStatus);
-        busiQitaoItem2.setGoodsNo(busiQitaoItem1.getGoodsNo());
-        busiQitaoItem2.setGoodsName(busiQitaoItem1.getGoodsName());
+        busiQitaoItem2.setMaterialCode(busiQitaoItem1.getMaterialCode());
+        busiQitaoItem2.setMaterialName(busiQitaoItem1.getMaterialName());
         busiQitaoItem2.setStorTypeNo(busiStock.getStorTypeNo());
         busiQitaoItem2.setStorTypeName(busiStock.getStorTypeName());
         busiQitaoItem2.setStorageType(busiStock.getStorageType());
         busiQitaoItem2.setStorageCode(busiStock.getStorageCode());
         busiQitaoItem2.setStackNo(busiStock.getStackNo());
-        busiQitaoItem2.setSuplyCode(busiQitaoItem1.getSuplyCode());
-        busiQitaoItem2.setSuplyName(busiQitaoItem1.getSuplyName());
-        busiQitaoItem2.setWhNo(busiStock.getWhNo());
+        busiQitaoItem2.setSupplierCode(busiQitaoItem1.getSupplierCode());
+        busiQitaoItem2.setSupplierName(busiQitaoItem1.getSupplierName());
+        busiQitaoItem2.setWarehouseCode(busiStock.getWarehouseCode());
         busiQitaoItem2.setStockNum(busiStock.getStockNum().toString());
         busiQitaoItem2.setUseableNum(busiStock.getUseableNum().toString());
         busiQitaoItem2.setUnitNum(busiQitaoItem1.getUnitNum());

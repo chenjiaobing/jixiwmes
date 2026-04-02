@@ -79,7 +79,7 @@ public class BaseBinController extends BaseController<BaseBin, IBaseBinService> 
 	 public Result<?> getKwPicData(KwPicDataDTO param) {
 		 QueryWrapper<BaseBin> queryWrapper = new QueryWrapper<>();
 		 if(!StringUtils.isEmpty(param.getStoreCode())){
-			 queryWrapper.eq("wh_no",param.getStoreCode());
+			 queryWrapper.eq("warehouse_code",param.getStoreCode());
 		 }
 		 if(!StringUtils.isEmpty(param.getKwCode())){
 			 queryWrapper.like("bin_No",param.getKwCode());
@@ -88,9 +88,9 @@ public class BaseBinController extends BaseController<BaseBin, IBaseBinService> 
 		 JSONArray jsonArray = new JSONArray();
 			 for (BaseBin datum : list) {
 				 JSONObject jsonObject = new JSONObject();
-				 jsonObject.put("bin_store", datum.getWhNo());
+				 jsonObject.put("bin_store", datum.getWarehouseCode());
 				 jsonObject.put("binid", datum.getBinNo());
-				 List<BusiStockWv> stock = wmsStockUtil.getStock(datum.getWhNo(), datum.getBinNo());
+				 List<BusiStockWv> stock = wmsStockUtil.getStock(datum.getWarehouseCode(), datum.getBinNo());
 				String desc = "";
 				 // TODO: 2022/4/15 需读取库存数据
 
@@ -98,9 +98,9 @@ public class BaseBinController extends BaseController<BaseBin, IBaseBinService> 
 					 jsonObject.put("tincount", stock.size());
 					 for (BusiStockWv busiStockWv : stock) {
 						 if(StringUtils.isEmpty(desc)){
-							 desc =  busiStockWv.getGoodsNo()+","+busiStockWv.getGoodsName()+","+busiStockWv.getStockNum();
+							 desc =  busiStockWv.getMaterialCode()+","+busiStockWv.getMaterialName()+","+busiStockWv.getStockNum();
 						 }else {
-							 desc = desc+";"+ busiStockWv.getGoodsNo()+","+busiStockWv.getGoodsName()+","+busiStockWv.getStockNum();
+							 desc = desc+";"+ busiStockWv.getMaterialCode()+","+busiStockWv.getMaterialName()+","+busiStockWv.getStockNum();
 
 						 }
 					 }
@@ -248,7 +248,7 @@ public class BaseBinController extends BaseController<BaseBin, IBaseBinService> 
 					}
 					LambdaQueryWrapper<BaseBin> queryWrapper = new LambdaQueryWrapper<>();
 					queryWrapper.eq(BaseBin::getBinNo,baseBin.getBinNo());
-					queryWrapper.eq(BaseBin::getWhNo,baseBin.getWhNo());
+					queryWrapper.eq(BaseBin::getWarehouseCode,baseBin.getWarehouseCode());
 					BaseBin one = baseBinService.getOne(queryWrapper,false);
 					if(one!=null){
 						i++;

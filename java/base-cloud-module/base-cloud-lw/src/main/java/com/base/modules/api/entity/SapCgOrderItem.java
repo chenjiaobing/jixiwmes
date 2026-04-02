@@ -19,7 +19,7 @@ public class SapCgOrderItem {
     private String LMEIN;
     private String MEINS;
     private String NETWR;
-    private String WERKS;
+    private String factory;
     private String LGORT;
     private String EINDT;
     private String WAERS;
@@ -31,7 +31,7 @@ public class SapCgOrderItem {
     private String SAKTO;
     private String MATNRS;
     private String MAKTX;
-    private String WERKSS;
+    private String factoryS;
     private String CHARG;
     private String BDMNG;
     private String ERFME;

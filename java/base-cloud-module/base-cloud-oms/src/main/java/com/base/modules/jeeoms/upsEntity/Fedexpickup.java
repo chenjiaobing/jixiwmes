@@ -182,7 +182,7 @@ public class Fedexpickup {
         }
         placeAnOrder.setPackagingType("YOUR_PACKAGING"); // 包装类型 可选值 FEDEX_BOX, FEDEX_PAK, FEDEX_TUBE, YOUR_PACKAGING
         // 查询仓库
-        Result<?> result = wmsFeign.listConfWh(omsOrderDeals.getWhNo());
+        Result<?> result = wmsFeign.listConfWh(omsOrderDeals.getWarehouseCode());
         if(result.getCode() != 200){
             return null;
         }
@@ -254,7 +254,7 @@ public class Fedexpickup {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             String formattedDate = currentDate1.format(formatter);
             omsOrderDeliverLog.setOmsDeliverTime(formattedDate); // 下单时间
-            Result<?> result = wmsFeign.listConfWh(omsOrderDeals.getWhNo());
+            Result<?> result = wmsFeign.listConfWh(omsOrderDeals.getWarehouseCode());
             if(result.getCode() != 200){
                 boo = false;
             }

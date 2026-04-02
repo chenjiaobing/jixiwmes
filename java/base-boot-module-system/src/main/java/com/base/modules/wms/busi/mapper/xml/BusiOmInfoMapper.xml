@@ -5,8 +5,8 @@
     <select id="getBusiOmInfoBcNo" resultType="com.base.modules.wms.busi.entity.BusiOmInfo">
         SELECT
         b.BC_NO,
-        ti.GOODS_NO,
-        ti.GOODS_NAME,
+        ti.material_code,
+        ti.material_name,
         ti.SOURCE_STORAGE ATTR5,
         ti.PRODUCE_BATCH_NO BATCH_NO,
         SUM( ti.TASK_NUM ) PLAN_NUM
@@ -22,8 +22,8 @@
         </if>
         GROUP BY
         b.BC_NO,
-        ti.GOODS_NO,
-        ti.GOODS_NAME,
+        ti.material_code,
+        ti.material_name,
         ti.SOURCE_STORAGE,
         ti.PRODUCE_BATCH_NO
     </select>
@@ -58,8 +58,8 @@
         FROM busi_om_info a,
              busi_om b
         WHERE a.om_no = b.om_no
-          AND a.GOODS_NO = #{busiOm.goodsNo}
-          AND a.suply_code = #{busiOm.suplyCode}
+          AND a.material_code = #{busiOm.materialCode}
+          AND a.suply_code = #{busiOm.supplierCode}
           AND b.om_type = #{busiOm.attr1}
           AND DATEDIFF(dd, b.END_TIME, #{busiOm.attr2}) = 0
           AND b.work_class = #{busiOm.attr3}
@@ -70,7 +70,7 @@
              busi_om_info B
         WHERE A.OM_NO = B.OM_NO
           AND A.OM_TYPE = #{param.query15}
-          AND B.GOODS_NO = #{param.query04}
+          AND B.material_code = #{param.query04}
           AND B.suply_code = #{param.query03}
           AND A.work_class = #{param.query21}
           AND DATEDIFF(dd, A.END_TIME, #{param.query22}) = 0
@@ -87,11 +87,11 @@
         FROM
         busi_om_info a,busi_om b
         where a.OM_NO = b.OM_NO
-        <if test="param.goodsNo != null and param.goodsNo != ''">
-            AND A.goods_no = #{param.goodsNo}
+        <if test="param.materialCode != null and param.materialCode != ''">
+            AND A.material_code = #{param.materialCode}
         </if>
-        <if test="param.suplyCode != null and param.suplyCode != ''">
-            AND a.suply_code = #{param.suplyCode}
+        <if test="param.supplierCode != null and param.supplierCode != ''">
+            AND a.suply_code = #{param.supplierCode}
         </if>
         <if test="param.attr1 != null and param.attr1 != ''">
             AND b.need_dept in (${param.attr1})

@@ -238,23 +238,23 @@ public class BusiTaskTp implements Serializable {
     /**物料件号*/
     @Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
     /**托盘码*/
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
     /**仓库编码*/
     @Excel(name = "仓库编码", width = 15)
     @ApiModelProperty(value = "仓库编码")
-    private String whNo;
+    private String warehouseCode;
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private String suplyCode;
+    private String supplierCode;
     /**供应商名称*/
     @Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
     /**复核数量*/
     @Excel(name = "复核数量", width = 15)
     @ApiModelProperty(value = "复核数量")

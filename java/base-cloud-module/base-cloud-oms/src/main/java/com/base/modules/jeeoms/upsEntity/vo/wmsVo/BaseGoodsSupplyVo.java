@@ -83,11 +83,11 @@ public class BaseGoodsSupplyVo implements Serializable {
 	/**物料名称*/
 	@Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private String goodsName;
+    private String materialName;
 	/**物料件号*/
     @Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private String goodsNo;
+    private String materialCode;
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
@@ -95,7 +95,7 @@ public class BaseGoodsSupplyVo implements Serializable {
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String supplyName;
+    private String supplierName;
 	/**供应商物料编码*/
 	@Excel(name = "供应商物料编码", width = 15)
     @ApiModelProperty(value = "供应商物料编码")
@@ -170,5 +170,5 @@ public class BaseGoodsSupplyVo implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
 }

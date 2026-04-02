@@ -19,7 +19,7 @@
         :label="$t('供应商名称')"
 :labelCol="labelCol"
 :wrapperCol="wrapperCol">
-        <a-input :disabled="disabled" v-decorator="['supplyName']" name="supplyName" />
+        <a-input :disabled="disabled" v-decorator="['supplierName']" name="supplierName" />
       </a-form-item>
         </a-col>
         <a-col :span="span">
@@ -116,7 +116,7 @@
             this.data = formData;
             console.log("表单回显数据",this.data)
             this.$nextTick(() => {
-              this.form.setFieldsValue(pick(this.data,'supplyNo','supplyName','fileTem',
+              this.form.setFieldsValue(pick(this.data,'supplyNo','supplierName','fileTem',
               'fileUrl'))
             });
             this.btndisabled = false;

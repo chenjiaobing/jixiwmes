@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiOmMapper">
+
+    <select id="getStatusTotal" resultType="java.util.Map">
+        SELECT
+        SUM(CASE WHEN busi_om.STATUS = '未完成' THEN 1 ELSE 0 END) as wwc,
+        SUM(CASE WHEN busi_om.STATUS = '已完成' THEN 1 ELSE 0 END) as ywc,
+        SUM(CASE WHEN busi_om.STATUS = '已取消' THEN 1 ELSE 0 END) as yqx,
+        SUM(CASE WHEN busi_om.STATUS = '部分取消' THEN 1 ELSE 0 END) as bfqx,
+        SUM(CASE WHEN busi_om.STATUS = '已关闭' THEN 1 ELSE 0 END) as ygb
+        FROM
+        busi_om
+        <where>
+            <if test="omType != null  and omType.size() > 0">
+                and busi_om.om_type in
+                <foreach collection="omType" index="index" item="id" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="auth != null  and auth != '' ">
+                ${auth}
+            </if>
+            <if test="sql != null  and sql != '' ">
+                and exists(${sql})
+            </if>
+        </where>
+    </select>
+    <select id="getOmInfoList" resultType="com.base.modules.wms.busi.entity.BusiOmInfo">
+        SELECT
+        TOP ${pageSize}
+        A.ID,
+        F.USER_NAME,
+        ISNULL(B.END_TIME, GETDATE()) AS CREATE_TIME,
+        B.OM_TYPE AS ATTR2,
+        B.outm_type AS ATTR3,
+        B.need_dept AS ATTR4,
+        A.ATTR5,
+        A.TENANT_ID,
+        A.OM_NO,
+        A.material_code,
+        A.material_name,
+        A.PLAN_NUM,
+        A.UNIT,
+        A.COMPLETE_NUM,
+        A.STATUS,
+        A.REMARK,
+        A.LINE_ITEM_NO,
+        A.is_reverse,
+        A.box_num,
+        A.box_no,
+        A.suply_code,
+        A.suply_name,
+        A.bc_no,
+        A.clear_num,
+        A.specs,
+        A.batch_no,
+        A.unique_no,
+        A.link_no,
+        A.is_xuni,
+        A.im_goods_type,
+        A.is_generate,
+        A.express_no,
+        A.om_Stutas,
+        A.oms_orderid,
+        A.kclx
+        FROM
+        BUSI_OM_INFO A
+        LEFT JOIN BUSI_OM B on a.OM_NO=b.OM_NO
+        LEFT JOIN BASE_USER F ON A.CREATE_BY = F.USER_NO
+        WHERE A.OM_NO = B.OM_NO
+        AND B.STATUS = '已完成'
+        <if test="isSync != null and isSync != ''">
+            AND (A.is_sync = '0' OR A.is_sync IS NULL)
+        </if>
+        <if test="isSync1 != null and isSync1 != ''">
+            AND (A.is_sync1 = '0' OR A.is_sync1 IS NULL)
+        </if>
+        <if test="omType != null and omType != ''">
+            AND B.OM_TYPE IN
+            <foreach collection="omType.split(',')" index="index" item="type" open="(" separator="," close=")">
+                #{type}
+            </foreach>
+        </if>
+    </select>
+</mapper>

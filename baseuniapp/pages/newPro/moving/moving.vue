@@ -46,11 +46,11 @@
 				data:[],
 				Domlist:[{
 					text:this.$t('货品编码'),
-					key:'goodsNo',
+					key:'materialCode',
 					type:'text'
 				},{
 					text:this.$t('货品名称'),
-					key:'goodsName',
+					key:'materialName',
 					type:'text'
 				},{
 					text:this.$t('源库位'),

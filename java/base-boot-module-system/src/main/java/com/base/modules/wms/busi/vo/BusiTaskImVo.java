@@ -16,7 +16,7 @@ public class BusiTaskImVo {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
     /**仓库名称*/
     @Excel(name = "仓库名称", width = 15)
     @ApiModelProperty(value = "仓库名称")
@@ -40,11 +40,11 @@ public class BusiTaskImVo {
     /**供应商编码*/
     @Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
     /**物料件号*/
     @Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
     /**托盘码*/
     @Excel(name = "托盘码", width = 15)
     @ApiModelProperty(value = "托盘码")

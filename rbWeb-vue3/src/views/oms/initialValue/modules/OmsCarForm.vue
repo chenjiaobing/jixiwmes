@@ -15,8 +15,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
-            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplyName">
-               <a-input v-model="model.supplyName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
+            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+               <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
             </a-form-model-item>
           </a-col> -->
           <a-col :span="12">
@@ -116,7 +116,7 @@
            supplyNo: [
               { required: true, message: '请选择供应商代码!'},
            ],
-           supplyName: [
+           supplierName: [
               { required: true, message: '请输入供应商名称!'},
            ],
            driver: [
@@ -163,7 +163,7 @@
     methods: {
       getSupplierName() {
         getAction('/base/baseSupply/list',{supplyNo:this.model.supplyNo}).then(res=> {
-            this.modelDefault.supplyName = res.result.records[0].supplyZhName
+            this.modelDefault.supplierName = res.result.records[0].supplyZhName
             this.edit(this.modelDefault);
         })
       },

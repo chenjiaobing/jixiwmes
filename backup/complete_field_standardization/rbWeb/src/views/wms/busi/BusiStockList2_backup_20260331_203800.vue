@@ -1,0 +1,304 @@
+﻿<template>
+  <a-card :bordered="false">
+    <OperateGuidance :wfUrl="imgUrl"></OperateGuidance>
+    <!-- 查询区域 -->
+    <div class="table-page-search-wrapper">
+      <a-form layout="inline" @keyup.enter.native="searchQuery">
+        <a-row :gutter="24">
+           <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('载具码')">
+              <a-input :placeholder="$t('请输入载具码')" v-model="queryParam.stackNo"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('物料件号')">
+              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.materialCode"></a-input>
+            </a-form-item>
+          </a-col>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('物料名称')">
+              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.materialName"></a-input>
+            </a-form-item>
+          </a-col>
+          <template v-if="toggleSearchStatus">
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('供应商代码')">
+              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.supplierCode"></a-input>
+            </a-form-item>
+          </a-col>
+
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('供应商名称')">
+                <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplierName"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('库位编码')">
+                <a-input :placeholder="$t('请输入库位编码')" v-model="queryParam.storageCode"></a-input>
+              </a-form-item>
+            </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <a-form-item :label="$t('物料条码')">
+              <a-input :placeholder="$t('请输入物料条码')" v-model="queryParam.barCode"></a-input>
+            </a-form-item>
+          </a-col>
+            <a-col :xl="6" :lg="7" :md="8" :sm="24">
+              <a-form-item :label="$t('存储名称')">
+                <j-popup v-model="queryParam.storTypeNo" field="stor_type_no" org-fields="stor_type_no,stor_type_name"
+                  dest-fields="stor_type_no,stor_type_name" code="get_conf_stor_type" :multi="false"
+                  :placeholder="$t('请选择')" />
+                <!-- <a-input :placeholder="$t('请输入存储名称')" v-model="queryParam.storTypeName"></a-input> -->
+              </a-form-item>
+            </a-col>
+          </template>
+          <a-col :xl="6" :lg="7" :md="8" :sm="24">
+            <span style="float: left;overflow: hidden;" class="table-page-search-submitButtons">
+              <a-button type="primary" @click="searchQuery" icon="search">{{ $t('查询') }}</a-button>
+              <a-button type="primary" @click="searchReset" icon="reload" style="margin-left: 8px">{{ $t('重置') }}</a-button>
+              <a @click="handleToggleSearch" style="margin-left: 8px">
+                {{ toggleSearchStatus ? $t('收起') : $t('展开') }}
+                <a-icon :type="toggleSearchStatus ? 'up' : 'down'" />
+              </a>
+            </span>
+          </a-col>
+        </a-row>
+      </a-form>
+    </div>
+    <!-- 查询区域-END -->
+
+    <!-- 操作按钮区域 -->
+    <div class="table-operator">
+      <a-button @click="handleAdd" v-has="'admin:kcxxInit'" type="primary" icon="plus">{{ $t('库存初始化') }}</a-button>
+      <a-button type="primary" icon="download" v-has="'admin:kcxxExp'"
+        @click="handleExportXls('库存表')">{{ $t('导出') }}</a-button>
+      <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importExcelUrl"
+        @change="handleImportExcel">
+        <a-button type="primary" icon="import" v-has="'admin:kcxxImpQcKc'">{{ $t('导入期初库存') }}</a-button>
+      </a-upload>
+      <!-- 高级查询区域 -->
+      <j-super-query :fieldList="superFieldList" ref="superQueryModal"
+        @handleSuperQuery="handleSuperQuery"></j-super-query>
+      <!-- <a-dropdown v-if="selectedRowKeys.length > 0">
+        <a-menu slot="overlay">
+          <a-menu-item key="1" @click="batchDel"><a-icon type="delete"/>{{$t('删除')}}</a-menu-item>
+        </a-menu>
+        <a-button style="margin-left: 8px"> 批量操作 <a-icon type="down" /></a-button>
+      </a-dropdown>-->
+    </div>
+
+    <!-- table区域-begin -->
+    <div>
+      <div class="ant-alert ant-alert-info" style="margin-bottom: 16px;">
+        <i class="anticon anticon-info-circle ant-alert-icon"></i> {{ $t('已选择') }}
+        <a style="font-weight: 600">{{ selectedRowKeys.length }}</a>{{ $t('项') }}
+        <a style="margin-left: 24px" @click="onClearSelected" v-has="'admin:kcxxClear'">{{ $t('清空') }}</a>
+      </div>
+
+      <e-table headingCode="BusiStockList2" ref="table" size="middle"  bordered rowKey="produceBatchNo" :columns="columns"
+        :dataSource="dataSource" :pagination="ipagination" :loading="loading"
+        :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" class="j-table-force-nowrap"
+        @change="handleTableChange">
+        <template slot="htmlSlot" slot-scope="text">
+          <div v-html="text"></div>
+        </template>
+        <template slot="imgSlot" slot-scope="text">
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <img v-else :src="getImgView(text)" height="25px" alt
+            style="max-width:80px;font-size: 12px;font-style: italic;" />
+        </template>
+        <template slot="imgSlot" slot-scope="text">
+          <span v-if="!text" style="font-size: 12px;font-style: italic;">{{ $t('无图片') }}</span>
+          <img v-else :src="getImgView(text)" height="25px" alt
+            style="max-width:80px;font-size: 12px;font-style: italic;" />
+        </template>
+        <span  slot="OccupiedNum" slot-scope="text, record" >
+          <a style="color: #5D5FEF;" @click="BusiStockModal3(record)">{{text}}</a>
+        </span>
+        <span  slot="OccupiedSKU" slot-scope="text, record" >
+          <a style="color: #5D5FEF;" @click="BusiStockModal2(record)">{{text}}</a>
+        </span>
+        <span slot="action" slot-scope="text, record">
+          <a @click="handleDetail2(record)">{{ $t('详情') }}</a>
+        </span>
+      </e-table>
+    </div>
+
+    <BusiStockModal2 ref="BusiStockModal2" @ok="modalFormOk"></BusiStockModal2>
+    <BusiStockModal3 ref="BusiStockModal3" @ok="modalFormOk"></BusiStockModal3>
+  </a-card>
+</template>
+
+<script>
+import '@/assets/less/TableExpand.less'
+import { mixinDevice } from '@/utils/mixin'
+import { JeecgListMixin } from '@/mixins/JeecgListMixin'
+import BusiStockModal2 from './modules/BusiStockModal2'
+import BusiStockModal3 from './modules/BusiStockModal3'
+import { getAction, postAction, getOperateList } from '@/api/manage'
+import OperateGuidance from '@/components/OperateGuidance'
+import { loadGuidanceConfig } from '@/config/operateGuidance'
+import OperateGuidance from '@/views/wms/lc/OperateGuidance'
+
+export default {
+  name: 'BusiStockList2',
+  mixins: [JeecgListMixin, mixinDevice],
+  components: {
+    BusiStockModal2,
+    
+      OperateGuidance,3,
+    OperateGuidance
+  },
+  data() {
+    return {
+      // Operation guidance config (initially empty, loaded from backend)
+      guidanceConfig: {},
+      imgUrl: '',
+      description: '库存表管理页面',
+      imgUrl: '',
+      // 表头
+      columns: [
+        // {
+        //   title: '#',
+        //   dataIndex: '',
+        //   key:'rowIndex',
+        //   width:60,
+        //   align:"center",
+        //   customRender:function (t,r,index) {
+        //     return parseInt(index)+1;
+        //   }
+        // },
+        // {
+        //   title: this.$t('操作'),
+        //   dataIndex: 'action',
+        //   align: 'center',
+        //
+        //
+        //   scopedSlots: { customRender: 'action' }
+        // },
+        {
+          title: this.$t('SKU'),
+          align: "center",
+          dataIndex: 'materialCode',
+          scopedSlots: { customRender: 'OccupiedSKU' }
+        },
+        {
+          title: this.$t('物料条码'),
+          align: "center",
+          dataIndex: 'barCode'
+        },
+        {
+          title: this.$t('物料名称'),
+          align: 'center',
+          dataIndex: 'materialName'
+        },
+        {
+          title: this.$t('供应商代码'),
+          align: 'center',
+          dataIndex: 'supplierCode'
+        },
+        {
+          title: this.$t('供应商名称'),
+          align: 'center',
+          dataIndex: 'supplierName'
+        },
+        {
+          title: this.$t('总库存'),
+          align: 'center',
+          dataIndex: 'stockNum'
+        },
+        {
+          title: this.$t('占用库存'),
+          align: 'center',
+          dataIndex: 'occupyNum',
+          scopedSlots: { customRender: 'OccupiedNum' }
+        },
+        {
+          title: this.$t('可用库存'),
+          align: 'center',
+          dataIndex: 'useableNum'
+        },
+        {
+          title: this.$t('生产日期'),
+          align: 'center',
+          dataIndex: 'produceBatchNo'
+        },
+        {
+          title: this.$t('入库日期'),
+          align: 'center',
+          dataIndex: 'imBatchNo'
+        },
+        {
+          title: this.$t('仓库'),
+          align: 'center',
+          dataIndex: 'whNo'
+        },
+      ],
+      url: {
+        list: '/busi/busiStock/getBusiStockSummary',
+        delete: '/busi/busiStock/delete',
+        deleteBatch: '/busi/busiStock/deleteBatch',
+        exportXlsUrl: '/busi/busiStock/exportXls',
+        importExcelUrl: 'busi/busiStock/importExcel'
+      },
+      dictOptions: {},
+      superFieldList: [],
+      isAddPoint:false
+    }
+  }  },
+  async mounted() {
+    // Dynamically load operation guidance config
+    this.guidanceConfig = await loadGuidanceConfig('WMS_STOCK_LIST_2')
+    
+    // Keep original image loading logic
+    getOperateList('wms/busi/BusiStockList2.vue').then((res) => {
+      this.imgUrl = res
+    })
+  },
+  created() {
+    this.getSuperFieldList()
+    getOperateList('wms/busi/BusiStockList').then(res => {
+      console.log(res, 'aoaoaoaoao')
+      this.imgUrl = res
+    })
+  },
+  computed: {
+    importExcelUrl: function () {
+      return `${window._CONFIG['domianURL']}/${this.url.importExcelUrl}`
+    }
+  },
+  methods: {
+    BusiStockModal2(e){
+      this.$refs.BusiStockModal2.open(e)
+    },
+    BusiStockModal3(e){
+      this.$refs.BusiStockModal3.open(e)
+    },
+    initDictConfig() { },
+    getSuperFieldList() {
+      let fieldList = []
+      fieldList.push({ type: 'string', value: 'materialCode', text: '物料件号', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'int', value: 'isXuni', text: '是否虚拟件', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'storageType', text: '库存类型', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'storageCode', text: '库位编码', dictCode: '' })
+      fieldList.push({ type: 'BigDecimal', value: 'stockNum', text: '库存数量', dictCode: '' })
+      fieldList.push({ type: 'BigDecimal', value: 'useableNum', text: '可用数量', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'unit', text: '单位', dictCode: '' })
+      // fieldList.push({type:'string',value:'freezeStatus',text:'冻结状态',dictCode:''})
+      // fieldList.push({type:'string',value:'useType',text:'可用类型',dictCode:''})
+      fieldList.push({ type: 'string', value: 'produceBatchNo', text: '生产批次', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'stackNo', text: '载具码', dictCode: '' })
+      this.superFieldList = fieldList
+    },
+    handleDetail: function (record) {
+      this.$refs.modalForm.edit(record);
+      this.$refs.modalForm.title = this.$t('详情');
+      this.$refs.modalForm.disableSubmit = true;
+      this.$refs.modalForm.status = 2;
+    }
+  }
+}
+</script>
+<style scoped>
+@import '~@assets/less/common.less';
+</style>

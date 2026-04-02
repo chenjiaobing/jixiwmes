@@ -29,16 +29,16 @@ public class BaseSupBinItemServiceImpl extends ServiceImpl<BaseSupBinItemMapper,
 	}
 
 	@Override
-	public List<BaseSupBinItem> selectBinBySuplyCode(String whNo,String suplyCode,String storeType) {
-		return baseSupBinItemMapper.selectBinBySuplyCode(whNo,suplyCode,storeType);
+	public List<BaseSupBinItem> selectBinBySuplyCode(String warehouseCode,String supplierCode,String storeType) {
+		return baseSupBinItemMapper.selectBinBySuplyCode(warehouseCode,supplierCode,storeType);
 	}
 
 	@Override
-	public List<BaseSupBinItem> selectBinBySuplyCode2(String whNo, String suplyCode, String storeType) {
+	public List<BaseSupBinItem> selectBinBySuplyCode2(String warehouseCode, String supplierCode, String storeType) {
 		if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)){
-			return baseSupBinItemMapper.selectBinBySuplyCode2Oracle(whNo,suplyCode,storeType);
+			return baseSupBinItemMapper.selectBinBySuplyCode2Oracle(warehouseCode,supplierCode,storeType);
 		}else {
-			return baseSupBinItemMapper.selectBinBySuplyCode2(whNo,suplyCode,storeType);
+			return baseSupBinItemMapper.selectBinBySuplyCode2(warehouseCode,supplierCode,storeType);
 		}
 	}
 }

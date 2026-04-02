@@ -154,7 +154,7 @@ public class BusiWorkwq implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
     /**关联单号*/
     @Excel(name = "关联单号", width = 15)
     @ApiModelProperty(value = "关联单号")

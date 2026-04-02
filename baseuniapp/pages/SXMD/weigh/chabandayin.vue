@@ -54,7 +54,7 @@
 				uSelectList:[],
 				item:{},
 				inputIndex:-1,
-				whNo:"",
+				warehouseCode:"",
 				params: {
 					pageNo: 1,
 					pageSize: 10
@@ -85,7 +85,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			if(uni.getStorageSync("SX_DAYIN_JI")){
 				this.value2 = uni.getStorageSync("SX_DAYIN_JI")
 			}
@@ -107,7 +107,7 @@
 						if(e == 'SX_KUWEI_SHUXING'){
 							let arr = []
 							res.data.result.map(item=>{
-								if(item.text == this.whNo){
+								if(item.text == this.warehouseCode){
 									arr.push({value: item.value, label: item.value })
 								}
 							})
@@ -146,7 +146,7 @@
 				if(!this.value2.value) return uni.showToast({title: "请选择打印机" ,icon: 'none'})
 				let data = {
 					listType:"SXPBDYchabanbiaoq", // 操作类型
-					query02:this.whNo,
+					query02:this.warehouseCode,
 					query03:this.item.query01,
 					query05:this.value2.value,
 					query06:"qita",
@@ -192,7 +192,7 @@
 					let data = {
 						params:{
 							listType:'sxchengzhing',
-							query02:this.whNo,
+							query02:this.warehouseCode,
 							query04:hb2,
 						}
 					}

@@ -20,11 +20,11 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  */
 public interface BusiStockMapper extends BaseMapper<BusiStock> {
 
-    void deleteZW(@Param("goodsNo") String goodsNo, @Param("binNo") String binNo, @Param("batchNo") String batchNo, @Param("stockStatusZw") String stockStatusZw);
+    void deleteZW(@Param("materialCode") String materialCode, @Param("binNo") String binNo, @Param("batchNo") String batchNo, @Param("stockStatusZw") String stockStatusZw);
 
     BigDecimal getSumStockNumByStackNo(@Param("tarStorage") String tarStorage, @Param("stockType") String stockType, @Param("stackNo") String stackNo);
 
-    List<BusiStock> getMergeStock(@Param("goodsNo") String goodsNo);
+    List<BusiStock> getMergeStock(@Param("materialCode") String materialCode);
     List<BusiStock> getStockDetailList(@Param("stock") BusiStock busiStock);
 
     IPage<BusiStock> getViewPage(Page<BusiStock> page, @Param("stock") BusiStock busiStock);
@@ -33,16 +33,16 @@ public interface BusiStockMapper extends BaseMapper<BusiStock> {
 
     BusiStock getViewPage2(@Param("imNo") String imNo);
 
-    List<BusiStock> getJyStockByImNoAndGoods(@Param("imNo") String imNo, @Param("goodsNo") String goodsNo);
+    List<BusiStock> getJyStockByImNoAndGoods(@Param("imNo") String imNo, @Param("materialCode") String materialCode);
 
-    List<BusiStock> getMergeJyStockByImNoGoodsNo(@Param("imNo") String imNo, @Param("goodsNo") String goodsNo);
+    List<BusiStock> getMergeJyStockByImNoGoodsNo(@Param("imNo") String imNo, @Param("materialCode") String materialCode);
 
-    Integer getBinIsFull(@Param("whNo") String whNo, @Param("suplyCode") String suplyCode);
-    Integer getBinIsFull1(@Param("whNo") String whNo, @Param("suplyCode") String suplyCode);
+    Integer getBinIsFull(@Param("warehouseCode") String warehouseCode, @Param("supplierCode") String supplierCode);
+    Integer getBinIsFull1(@Param("warehouseCode") String warehouseCode, @Param("supplierCode") String supplierCode);
 
     Integer getCountByBinNo(@Param("binNo") String binNo);
 
-    List<BusiStock> getStockByBinNoAndStackNo(@Param("sourceStorage") String sourceStorage, @Param("stackNo") String stackNo, @Param("goodsNo") String goodsNo);
+    List<BusiStock> getStockByBinNoAndStackNo(@Param("sourceStorage") String sourceStorage, @Param("stackNo") String stackNo, @Param("materialCode") String materialCode);
 
     IPage<BusiStock> getStockListPage(Page<BusiStock> page, @Param("stock") BusiStock stock);
     IPage<BusiStock> getSXFreezeZero(Page<BusiStock> page,@Param("stock") BusiStock stock);
@@ -51,9 +51,9 @@ public interface BusiStockMapper extends BaseMapper<BusiStock> {
 
     Integer getZjcBinIsFull(@Param("zjcNo") String zjcNo);
 
-    Integer getGoodsNum(@Param("goodsNo") String goodsNo, @Param("suplyCode") String suplyCode);
+    Integer getGoodsNum(@Param("materialCode") String materialCode, @Param("supplierCode") String supplierCode);
 
-    List<BusiStock> getXbStock(@Param("storageCode") String storageCode, @Param("goodsNo") String goodsNo, @Param("storTypeNo") String storTypeNo);
+    List<BusiStock> getXbStock(@Param("storageCode") String storageCode, @Param("materialCode") String materialCode, @Param("storTypeNo") String storTypeNo);
 
     IPage<BusiStock> getStockJxq(Page<BusiStock> page, @Param("stock") BusiStock stock);
 
@@ -63,14 +63,14 @@ public interface BusiStockMapper extends BaseMapper<BusiStock> {
     IPage<BusiStock> getSXStockKwkc(Page<BusiStock> page, @Param("stock") BusiStock stock);
     IPage<BusiStock> getStockKwkcOracle(Page<BusiStock> page, @Param("stock") BusiStock stock);
 
-    List<BusiStock> getMergeStock1(@Param("whNo") String whNo, @Param("goodsNo") String goodsNo, @Param("batchNo") String batchNo, @Param("useType") String useType, @Param("storTypeNos") String storTypeNos, @Param("binv") String binv, @Param("suplyCode") String suplyCode);
+    List<BusiStock> getMergeStock1(@Param("warehouseCode") String warehouseCode, @Param("materialCode") String materialCode, @Param("batchNo") String batchNo, @Param("useType") String useType, @Param("storTypeNos") String storTypeNos, @Param("binv") String binv, @Param("supplierCode") String supplierCode);
 
-    List<BusiStock> getMergeStock2(@Param("whNo") String whNo, @Param("goodsNo") String goodsNo, @Param("batchNo") String batchNo, @Param("useType") String useType, @Param("storageType") String storageType, @Param("storTypeNos") String storTypeNos);
+    List<BusiStock> getMergeStock2(@Param("warehouseCode") String warehouseCode, @Param("materialCode") String materialCode, @Param("batchNo") String batchNo, @Param("useType") String useType, @Param("storageType") String storageType, @Param("storTypeNos") String storTypeNos);
 
-    List<BusiStock> getListByStorTypeNo(@Param("goodsNo") String goodsNo, @Param("supplyNo") String supplyNo, @Param("storTypeNo") String storTypeNo, @Param("orderBy") String orderBy);
-    List<BusiStock> getListByStorTypeNo1(@Param("goodsNo") String goodsNo, @Param("supplyNo") String supplyNo, @Param("storTypeNo") String storTypeNo, @Param("orderBy") String orderBy, @Param("list") List<String> list);
+    List<BusiStock> getListByStorTypeNo(@Param("materialCode") String materialCode, @Param("supplyNo") String supplyNo, @Param("storTypeNo") String storTypeNo, @Param("orderBy") String orderBy);
+    List<BusiStock> getListByStorTypeNo1(@Param("materialCode") String materialCode, @Param("supplyNo") String supplyNo, @Param("storTypeNo") String storTypeNo, @Param("orderBy") String orderBy, @Param("list") List<String> list);
 
-    BusiStock getListByStorTypeNoStockNum(@Param("goodsNo") String goodsNo, @Param("supplyNo") String supplyNo, @Param("storTypeNo") String storTypeNo, int intValue);
+    BusiStock getListByStorTypeNoStockNum(@Param("materialCode") String materialCode, @Param("supplyNo") String supplyNo, @Param("storTypeNo") String storTypeNo, int intValue);
 
     List<Map<String, String>> getStockYj();
 
@@ -80,40 +80,40 @@ public interface BusiStockMapper extends BaseMapper<BusiStock> {
 
     List<BusiStockWv> getStockLpByStorTypeNo(@Param("list") List<String> list);
 
-    BusiStock getStockCountByBinNo(@Param("whNo") String whNo, @Param("binNo") String binNo, @Param("stackNo") String stackNo);
+    BusiStock getStockCountByBinNo(@Param("warehouseCode") String warehouseCode, @Param("binNo") String binNo, @Param("stackNo") String stackNo);
 
-    List<BusiStock> getMergeStock3(@Param("whNo") String whNo, @Param("goodsNo") String goodsNo, @Param("batchNo") String batchNo, @Param("useType") String useType, @Param("uniqueNo") String uniqueNo);
+    List<BusiStock> getMergeStock3(@Param("warehouseCode") String warehouseCode, @Param("materialCode") String materialCode, @Param("batchNo") String batchNo, @Param("useType") String useType, @Param("uniqueNo") String uniqueNo);
 
     IPage<BusiStock> getStockSummary(Page<BusiStock> page, @Param("map") HashMap<String, String> map);
 
     List<BusiStock> getListkccx(Page<BusiStock> page, @Param("param") Map<String, Object> params);
 
 
-    List<BusiStock> getMergeStockLw(@Param("whNo") String whNo,
-                                    @Param("goodsNo") String goodsNo,
+    List<BusiStock> getMergeStockLw(@Param("warehouseCode") String warehouseCode,
+                                    @Param("materialCode") String materialCode,
                                     @Param("batchNo") String batchNo,
                                     @Param("useType") String useType,
                                     @Param("storTypeNos") String storTypeNos,
                                     @Param("binv") String binv,
-                                    @Param("suplyCode") String suplyCode,
+                                    @Param("supplierCode") String supplierCode,
                                     @Param("macBin") String macBin);
 
-    List<BusiStock> getMergeStockSX(@Param("whNo") String whNo,
-                                    @Param("goodsNo") String goodsNo,
+    List<BusiStock> getMergeStockSX(@Param("warehouseCode") String warehouseCode,
+                                    @Param("materialCode") String materialCode,
                                     @Param("batchNo") String batchNo,
                                     @Param("useType") String useType,
                                     @Param("storTypeNos") String storTypeNos,
                                     @Param("binv") String binv,
-                                    @Param("suplyCode") String suplyCode,
+                                    @Param("supplierCode") String supplierCode,
                                     @Param("macBin") String macBin);
 
-    List<BusiStock> getMergeStockLwOracle(@Param("whNo") String whNo,
-                                    @Param("goodsNo") String goodsNo,
+    List<BusiStock> getMergeStockLwOracle(@Param("warehouseCode") String warehouseCode,
+                                    @Param("materialCode") String materialCode,
                                     @Param("batchNo") String batchNo,
                                     @Param("useType") String useType,
                                     @Param("storTypeNos") String storTypeNos,
                                     @Param("binv") String binv,
-                                    @Param("suplyCode") String suplyCode,
+                                    @Param("supplierCode") String supplierCode,
                                     @Param("macBin") String macBin);
 
     List<BusiStock> getMergeStockBinNo(@Param("macBin") String macBin);

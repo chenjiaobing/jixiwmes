@@ -90,11 +90,11 @@ public class BdtDatapushController {
         for (BusiStockWv stockWv : BusiStockWvlist) {
             //查询仓库
             LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-            qw.eq(ConfWh::getWhNo,stockWv.getWhNo());
+            qw.eq(ConfWh::getWarehouseCode,stockWv.getWarehouseCode());
             ConfWh confWh = confWhService.getOne(qw);
             //查询物料
             LambdaQueryWrapper<BaseGoods> qw2 = new LambdaQueryWrapper<>();
-            qw2.eq(BaseGoods::getGoodsNo,stockWv.getGoodsNo());
+            qw2.eq(BaseGoods::getMaterialCode,stockWv.getMaterialCode());
             BaseGoods baseGoods = baseGoodsService.getOne(qw2);
             //可用数量
             map2.put("availableQuantity",stockWv.getUseableNum());
@@ -105,23 +105,23 @@ public class BdtDatapushController {
             //创建人
             map2.put("createMan",stockWv.getCreateBy());
             //客户编码
-            map2.put("customerCode",stockWv.getSuplyCode());
+            map2.put("customerCode",stockWv.getSupplierCode());
             //客户名
-            map2.put("customerName",stockWv.getSuplyName());
+            map2.put("customerName",stockWv.getSupplierName());
             //操作类型
             map2.put("dataType",0);
             //货品编码
-            map2.put("goodsCode",stockWv.getGoodsNo());
+            map2.put("goodsCode",stockWv.getMaterialCode());
             //货品名
-            map2.put("goodsName",stockWv.getGoodsName());
+            map2.put("materialName",stockWv.getMaterialName());
             //货品id
-            map2.put("goodsId",stockWv.getGoodsNo());
+            map2.put("goodsId",stockWv.getMaterialCode());
             //托盘码
             map2.put("palletCode",stockWv.getStackNo());
             //生产批次
             map2.put("productionBatch",stockWv.getProduceBatchNo());
             //仓库编码
-            map2.put("siteCode", stockWv.getWhNo());
+            map2.put("siteCode", stockWv.getWarehouseCode());
             //仓库名
             map2.put("siteName", confWh.getWhName());
             //物料组

@@ -54,7 +54,7 @@ public class BaseScheduleInfo implements Serializable {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 	/**员工编号*/
 	@Excel(name = "员工编号", width = 15)
     @ApiModelProperty(value = "员工编号")
@@ -150,5 +150,5 @@ public class BaseScheduleInfo implements Serializable {
 	/**供应商*/
 	@Excel(name = "供应商", width = 15)
     @ApiModelProperty(value = "供应商")
-    private java.lang.String suplyCode;
+    private java.lang.String supplierCode;
 }

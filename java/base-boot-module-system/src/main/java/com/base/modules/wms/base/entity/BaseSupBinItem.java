@@ -56,7 +56,7 @@ public class BaseSupBinItem implements Serializable {
 	/**仓库编码*/
 	@Excel(name = "仓库编码", width = 15)
     @ApiModelProperty(value = "仓库编码")
-    private String whNo;
+    private String warehouseCode;
 	/**库位编码*/
 	@Excel(name = "库位编码", width = 15)
     @ApiModelProperty(value = "库位编码")

@@ -5,21 +5,21 @@
 <a-form-model ref="form" :model="model" :rules="validatorRules" >
         <a-row>
           <a-col :span="span">
-            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
-              <!-- <a-input v-model="model.goodsNo" :placeholder="$t('请输入物料件号')"  ></a-input> -->
+            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
+              <!-- <a-input v-model="model.materialCode" :placeholder="$t('请输入物料件号')"  ></a-input> -->
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
-                org-fields="goods_no,goods_name"
-                dest-fields="goodsNo,goodsName"
+                v-model="model.materialCode"
+                field="materialCode"
+                org-fields="material_code,material_name"
+                dest-fields="materialCode,materialName"
                 code="base_goods"
                 :multi="false"
                 @input="popupCallback"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')"  ></a-input>
+            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" :placeholder="$t('请输入物料名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -93,13 +93,13 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
-              <!-- <a-input v-model="model.suplyCode" :placeholder="$t('请输入供应商代码')"  ></a-input> -->
+            <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
+              <!-- <a-input v-model="model.supplierCode" :placeholder="$t('请输入供应商代码')"  ></a-input> -->
               <j-popup
-                v-model="model.suplyCode"
-                field="suplyCode"
+                v-model="model.supplierCode"
+                field="supplierCode"
                 org-fields="supply_no,supply_zh_name"
-                dest-fields="suplyCode,suplyName"
+                dest-fields="supplierCode,supplierName"
                 code="base_supply_by_code"
                 :multi="false"
                 @input="popupCallback"
@@ -107,8 +107,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')"  ></a-input>
+            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -116,7 +116,7 @@
               <!-- <a-input v-model="model.storTypeNo" :placeholder="$t('请输入存储类型代码')"  ></a-input> -->
               <j-popup
                 v-model="model.storTypeNo"
-                field="suplyCode"
+                field="supplierCode"
                 org-fields="stor_type_no,stor_type_name"
                 dest-fields="storeTypeNo,storTypeName"
                 code="conf_stor_type"

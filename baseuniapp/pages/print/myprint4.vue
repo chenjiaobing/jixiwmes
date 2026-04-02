@@ -266,15 +266,15 @@
 					
 				//     "SETMAG 0 2\r\n" +
 				// 	"SETBOLD 2\r\n" +
-				//     "TEXT 8 0 10 30 件号：" + item.goodsNo + "\r\n" +
+				//     "TEXT 8 0 10 30 件号：" + item.materialCode + "\r\n" +
 				//     "TEXT 8 0 10 90 需求数量：" + item.needNum + "\r\n" +
-				//     "TEXT 8 0 10 150 名称：" + item.goodsName + "\r\n" +
+				//     "TEXT 8 0 10 150 名称：" + item.materialName + "\r\n" +
 				// 	"SETBOLD 2\r\n" +
 				// 	"SETMAG 0 2\r\n" +
 				
 				//     "SETMAG 0 1\r\n" +
 				// 	"SETBOLD 2\r\n" +
-				//     "TEXT 8 0 10 205 供应商：" + item.supplyCode + "\r\n" +
+				//     "TEXT 8 0 10 205 供应商：" + item.supplierCode + "\r\n" +
 				//     "TEXT 8 0 260 205 盛具：" + item.containerType + "\r\n" +
 				//     "TEXT 8 0 10 240 计划要求：" + item.planNeed + "\r\n" +
 				//     "TEXT 8 0 10 280 拆包地址：" + item.fbAddr + "\r\n" +

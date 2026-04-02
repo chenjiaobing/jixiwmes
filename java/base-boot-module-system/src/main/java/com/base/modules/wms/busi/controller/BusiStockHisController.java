@@ -203,7 +203,7 @@ public class BusiStockHisController extends BaseController<BusiStockHis, IBusiSt
 									 @RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
 									 HttpServletRequest req) {
 		 Page<BusiTaskImHis> page = new Page<BusiTaskImHis>(pageNo, pageSize);
-		 IPage<BusiTaskImHis> taskHisNum = busiStockHisService.getStockHisNum(page, busiTaskImHis.getGoodsNo());
+		 IPage<BusiTaskImHis> taskHisNum = busiStockHisService.getStockHisNum(page, busiTaskImHis.getMaterialCode());
 		 return Result.OK(taskHisNum);
 	 }
 }

@@ -74,7 +74,7 @@
 		data() {
 			return {
 				ominfolist:[],
-				whNo:"",
+				warehouseCode:"",
 				dataobj:{},
 				uSelectList:[],
 				uSelectShow:false,
@@ -103,7 +103,7 @@
 			}
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			if(uni.getStorageSync("SX_DAYIN_JI")){
 				this.form.query7 = uni.getStorageSync("SX_DAYIN_JI")
 			}
@@ -200,7 +200,7 @@
 				let	data = {
 					params:{
 						listType:"SXdaikunbaorenw",
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:e,
 					}
 				}
@@ -223,7 +223,7 @@
 						params:{
 							listType:"guihao_jipei_kunbao",
 							query02:"jipei",
-							query03:this.whNo,
+							query03:this.warehouseCode,
 						}
 					}
 				}else if(e == 3){
@@ -232,7 +232,7 @@
 						params:{
 							listType:"kunbao_jiaohuodan",
 							query02:this.form.query2,
-							query03:this.whNo,
+							query03:this.warehouseCode,
 						}
 					}
 				}
@@ -283,7 +283,7 @@
 				
 				let data = {
 				  listType:"SXxiajiatuihui",// 操作类型
-				  query02:this.whNo,
+				  query02:this.warehouseCode,
 				  query03:arr.join(','),
 				  query05:arr2.join(','),
 				  query07:this.form.query7.value,
@@ -359,7 +359,7 @@
 						if(e == 'SX_KUWEI_SHUXING'){
 							let arr = []
 							res.data.result.map(item=>{
-								if(item.text == this.whNo){
+								if(item.text == this.warehouseCode){
 									arr.push({value: item.value, label: item.value })
 								}
 							})
@@ -410,7 +410,7 @@
 				let data = {
 					params: {
 						listType: 'SX_XIAJIA_XLH2',
-						query02: this.whNo,
+						query02: this.warehouseCode,
 						// query03: ar1.join(","),
 						query04: this.form.query2,
 					}
@@ -425,7 +425,7 @@
 				let data = {
 					params:{
 						listType:'SXkunbaojiechuxlh',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:e.query01, // sku
 						query04:e.query02, // 序列号
 					}

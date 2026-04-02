@@ -23,8 +23,8 @@
 			</view>
 			<view class="item">
 				<view class="mine" v-for="(item,index) in item_list" :key="index">
-					<ArrangeText type="text"  title="货品名称"  v-model="item.goodsName" ></ArrangeText>
-					<ArrangeText type="text"  title="货品编码"  v-model="item.goodsNo" ></ArrangeText>
+					<ArrangeText type="text"  title="货品名称"  v-model="item.materialName" ></ArrangeText>
+					<ArrangeText type="text"  title="货品编码"  v-model="item.materialCode" ></ArrangeText>
 					<ArrangeText type="text"  title="数量"  v-model="item.planNum" ></ArrangeText>
 				</view>
 			</view>
@@ -54,11 +54,11 @@
 					color:'#0793ff'
 				},{
 					text:'货主编码',
-					key:'suplyCode',
+					key:'supplierCode',
 					type:'text'
 				},{
 					text:'货主名称',
-					key:'suplyName',
+					key:'supplierName',
 					type:'text'
 				}],
 			}

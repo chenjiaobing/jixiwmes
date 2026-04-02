@@ -143,10 +143,10 @@ public class BusiUnnormalServiceImpl extends ServiceImpl<BusiUnnormalMapper, Bus
 		busiUnnormal.setLinkNo(taskIm.getLinkNo());
 		busiUnnormal.setLinkType(taskIm.getLinkType());
 		busiUnnormal.setLinkLineItemNo(taskIm.getLineItemNo());
-		busiUnnormal.setGoodsNo(taskIm.getGoodsNo());
-		busiUnnormal.setGoodsName(taskIm.getGoodsName());
-		busiUnnormal.setSuplyCode(taskIm.getSuplyCode());
-		busiUnnormal.setSuplyName(taskIm.getSuplyName());
+		busiUnnormal.setMaterialCode(taskIm.getMaterialCode());
+		busiUnnormal.setMaterialName(taskIm.getMaterialName());
+		busiUnnormal.setSupplierCode(taskIm.getSupplierCode());
+		busiUnnormal.setSupplierName(taskIm.getSupplierName());
 		busiUnnormal.setStorTypeNo(taskIm.getTarType());
 		busiUnnormal.setTarStorage(taskIm.getTarStorage());
 
@@ -171,16 +171,16 @@ public class BusiUnnormalServiceImpl extends ServiceImpl<BusiUnnormalMapper, Bus
 		busiUnnormal.setLinkNo(taskIm.getLinkNo());
 		busiUnnormal.setLinkType(taskIm.getLinkType());
 		busiUnnormal.setLinkLineItemNo(taskIm.getLineItemNo());
-		busiUnnormal.setGoodsNo(taskIm.getGoodsNo());
-		busiUnnormal.setGoodsName(taskIm.getGoodsName());
-		busiUnnormal.setSuplyCode(taskIm.getSuplyCode());
-		busiUnnormal.setSuplyName(taskIm.getSuplyName());
+		busiUnnormal.setMaterialCode(taskIm.getMaterialCode());
+		busiUnnormal.setMaterialName(taskIm.getMaterialName());
+		busiUnnormal.setSupplierCode(taskIm.getSupplierCode());
+		busiUnnormal.setSupplierName(taskIm.getSupplierName());
 		busiUnnormal.setStorTypeNo(taskIm.getTarType());
 		busiUnnormal.setTarStorage(taskIm.getTarStorage());
 		busiUnnormal.setTaskNum(taskIm.getTaskNum());
 		busiUnnormal.setUnnormalNum(taskIm.getCompleteNum());
 		busiUnnormal.setProdDate(taskIm.getImBatchNo());
-		BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getGoodsNo());
+		BaseGoods goods = wmsGoodsUtil.getGoods(taskIm.getMaterialCode());
 		if (goods != null) {
 			busiUnnormal.setValidityDate(goods.getActDay());
 		}
@@ -218,10 +218,10 @@ public class BusiUnnormalServiceImpl extends ServiceImpl<BusiUnnormalMapper, Bus
 		busiUnnormal.setAttr1(taskIm.getLinkLineItemNo());
 		busiUnnormal.setTaskNum(taskIm.getTaskNum());
 		busiUnnormal.setUnnormalNum(taskIm.getShNum());
-		busiUnnormal.setGoodsNo(taskIm.getGoodsNo());
-		busiUnnormal.setGoodsName(taskIm.getGoodsName());
-		busiUnnormal.setSuplyCode(taskIm.getSupplyNo());
-		busiUnnormal.setSuplyName(taskIm.getSupplyName());
+		busiUnnormal.setMaterialCode(taskIm.getMaterialCode());
+		busiUnnormal.setMaterialName(taskIm.getMaterialName());
+		busiUnnormal.setSupplierCode(taskIm.getSupplyNo());
+		busiUnnormal.setSupplierName(taskIm.getSupplierName());
 		BaseBin bin = binService.getByBinNoOrRfid(taskIm.getTarStorage());
 		if (bin != null) {
 			busiUnnormal.setStorTypeNo(bin.getGoodsStorTypeNo());

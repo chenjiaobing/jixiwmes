@@ -1,17 +1,18 @@
 package com.base.modules.wms.base.entity;
 
-import java.io.Serializable;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.Data;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.jeecgframework.poi.excel.annotation.Excel;
 import com.base.common.aspect.annotation.Dict;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.jeecgframework.poi.excel.annotation.Excel;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.io.Serializable;
 
 /**
  * @Description: 仓位定义
@@ -81,10 +82,10 @@ public class BaseBin implements Serializable {
     private java.lang.String attr5;
 
 	/**仓库编码*/
-	@Excel(name = "仓库编码", width = 15, dictTable = "conf_wh", dicText = "wh_no", dicCode = "wh_no")
-	@Dict(dictTable = "conf_wh", dicText = "wh_no", dicCode = "wh_no")
+	@Excel(name = "仓库编码", width = 15, dictTable = "conf_wh", dicText = "warehouse_code", dicCode = "warehouse_code")
+	@Dict(dictTable = "conf_wh", dicText = "warehouse_code", dicCode = "warehouse_code")
     @ApiModelProperty(value = "仓库编码")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
 	/**存储类型*/
 	@Excel(name = "存储类型", width = 15, dictTable = "conf_stor_type", dicText = "stor_type_no", dicCode = "stor_type_no")
     @Dict(dictTable = "conf_stor_type", dicText = "stor_type_name", dicCode = "stor_type_no")
@@ -210,4 +211,12 @@ public class BaseBin implements Serializable {
     @Excel(name = "Z1坐标", width = 15)
     @ApiModelProperty(value = "Z1坐标")
     private String axisZ1;
+
+    public Object getBinStatus() {
+        if (this.stopUsing != null && this.stopUsing == 1) {
+            return "停用";
+        } else {
+            return "启用";
+        }
+    }
 }

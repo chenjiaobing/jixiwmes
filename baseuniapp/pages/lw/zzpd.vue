@@ -29,16 +29,16 @@
 				</view>
 				<view class="mid-info">
 					<view class="info-detail">
-						储位：<text>{{item.whNo}}/{{item.storageCode}}</text>
+						储位：<text>{{item.warehouseCode}}/{{item.storageCode}}</text>
 					</view>
 					<view class="info-detail">
 						箱码：<text>{{item.stackNo}}</text>
 					</view>
 					<view class="info-detail">
-						物料编码:<text>{{item.goodsName}}</text>
+						物料编码:<text>{{item.materialName}}</text>
 					</view>
 					<view class="info-detail">
-						物料名称：<text>{{item.goodsNo}}</text>
+						物料名称：<text>{{item.materialCode}}</text>
 					</view>
 					<view class="info-detail">
 						批次：<text>{{item.produceBatchNo}}/{{item.imBatchNo}}</text>

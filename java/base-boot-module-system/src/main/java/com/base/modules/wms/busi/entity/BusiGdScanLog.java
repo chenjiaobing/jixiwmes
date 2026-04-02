@@ -96,7 +96,7 @@ public class BusiGdScanLog implements Serializable {
 	/**工厂*/
 	@Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")
-    private java.lang.String werks;
+    private java.lang.String factory;
 	/**发出库位*/
 	@Excel(name = "发出库位", width = 15)
     @ApiModelProperty(value = "发出库位")

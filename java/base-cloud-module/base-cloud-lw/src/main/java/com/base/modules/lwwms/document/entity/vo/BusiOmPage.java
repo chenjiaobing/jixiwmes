@@ -120,7 +120,7 @@ public class BusiOmPage {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
 	@ApiModelProperty(value = "仓库编号")
-	private String whNo;
+	private String warehouseCode;
 	/**关联单号*/
 	@Excel(name = "关联单号", width = 15)
 	@ApiModelProperty(value = "关联单号")
@@ -150,11 +150,11 @@ public class BusiOmPage {
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
 	@ApiModelProperty(value = "供应商编码")
-	private String suplyCode;
+	private String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
 	@ApiModelProperty(value = "供应商名称")
-	private String suplyName;
+	private String supplierName;
 	/**授权人*/
 	@Excel(name = "授权人", width = 15)
 	@ApiModelProperty(value = "授权人")

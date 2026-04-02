@@ -136,8 +136,8 @@ public class WmsPrintUtil {
         }
     }
 
-    public BigDecimal countTpsum(String whno, String tarType, String goodsNo, String supplyNo, BigDecimal planNum) {
-        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(whno, goodsNo, supplyNo, tarType);
+    public BigDecimal countTpsum(String whno, String tarType, String materialCode, String supplyNo, BigDecimal planNum) {
+        BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(whno, materialCode, supplyNo, tarType);
         BigDecimal transportNum1 = new BigDecimal(transportStor.getTransportNum1());
         log.info("生成盛具计划数据开始==>>物料对应装运信息：{}", transportStor);
 

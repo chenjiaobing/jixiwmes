@@ -50,11 +50,11 @@ public class BusiImImportPage implements Serializable {
 	/**供应商编码*/
 	@Excel(name = "供应商编码", width = 15)
     @ApiModelProperty(value = "供应商编码")
-    private String suplyCode;
+    private String supplierCode;
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String suplyName;
+    private String supplierName;
 	/**客户单号*/
 	@Excel(name = "客户单号", width = 15)
     @ApiModelProperty(value = "客户单号")
@@ -102,7 +102,7 @@ public class BusiImImportPage implements Serializable {
 	/**仓库编号*/
 	@Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
     /**需求时间*/
     @JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
@@ -120,11 +120,11 @@ public class BusiImImportPage implements Serializable {
     /**物料件号*/
     @Excel(name = "物料件号", width = 15)
     @ApiModelProperty(value = "物料件号")
-    private java.lang.String goodsNo;
+    private java.lang.String materialCode;
     /**物料名称*/
     @Excel(name = "物料名称", width = 15)
     @ApiModelProperty(value = "物料名称")
-    private java.lang.String goodsName;
+    private java.lang.String materialName;
     /**物料单位*/
     @Excel(name = "物料单位", width = 15)
     @ApiModelProperty(value = "物料单位")

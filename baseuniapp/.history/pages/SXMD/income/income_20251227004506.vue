@@ -134,7 +134,7 @@
 			const SN = ref('')
 			const GMASn = ref('')
 			const bcOBJ = ref({})
-			const whNo = ref('')
+			const warehouseCode = ref('')
 			const modalShow = ref(false)
 			const uSelectShow = ref(false)
 			const popupshow = ref(false)
@@ -192,12 +192,12 @@
 		})
 
 		onShow(() => {
-			whNo.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			warehouseCode.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			loadData2(1)
-			if(whNo.value == 'PMC'){
+			if(warehouseCode.value == 'PMC'){
 				// isSaoMiaoA4.value = true
 				form.query6 = 'DL10'
-			}else if(whNo.value == 'PMP'){
+			}else if(warehouseCode.value == 'PMP'){
 				// globalProperties.$http.get('/sys/dict/getDictItems/A5JIAOYAN').then(res => {
 				// 	if(res.data.success) {
 				// 		isSaoMiaoA4.value = res.data.result[0].value == 1?true:false
@@ -345,7 +345,7 @@
 				SN,
 				GMASn,
 				bcOBJ,
-				whNo,
+				warehouseCode,
 				modalShow,
 				uSelectShow,
 				popupshow,

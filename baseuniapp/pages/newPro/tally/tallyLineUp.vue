@@ -34,11 +34,11 @@
 					color:'#0793ff'
 				},{
 					text:'货主编码',
-					key:'suplyCode',
+					key:'supplierCode',
 					type:'text',
 				},{
 					text:'货主',
-					key:'suplyName',
+					key:'supplierName',
 					type:'text',
 				},]
 				

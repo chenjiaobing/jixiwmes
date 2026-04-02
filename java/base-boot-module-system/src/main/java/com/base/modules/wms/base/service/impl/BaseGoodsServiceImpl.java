@@ -104,18 +104,18 @@ public class BaseGoodsServiceImpl extends ServiceImpl<BaseGoodsMapper, BaseGoods
 		if(baseGoodsStorList!=null && baseGoodsStorList.size()>0) {
 			for(BaseGoodsStor entity:baseGoodsStorList) {
 				//外键设置
-				entity.setGoodsNo(baseGoods.getGoodsNo());
-				entity.setGoodsName(baseGoods.getGoodsName());
+				entity.setMaterialCode(baseGoods.getMaterialCode());
+				entity.setMaterialName(baseGoods.getMaterialName());
 				baseGoodsStorMapper.insert(entity);
 			}
 		}
 		if(baseGoodsSupplyList!=null && baseGoodsSupplyList.size()>0) {
 			for(BaseGoodsSupply entity:baseGoodsSupplyList) {
 				//外键设置
-				entity.setGoodsNo(baseGoods.getGoodsNo());
-				entity.setGoodsName(baseGoods.getGoodsName());
+				entity.setMaterialCode(baseGoods.getMaterialCode());
+				entity.setMaterialName(baseGoods.getMaterialName());
 				if (wmsCheckUtil.getProdHL()){
-					entity.setWhNo("A0000001");
+					entity.setWarehouseCode("A0000001");
 				}
 				baseGoodsSupplyMapper.insert(entity);
 			}
@@ -123,16 +123,16 @@ public class BaseGoodsServiceImpl extends ServiceImpl<BaseGoodsMapper, BaseGoods
 		if(baseGoodsChangeUnitList!=null && baseGoodsChangeUnitList.size()>0) {
 			for(BaseGoodsChangeUnit entity:baseGoodsChangeUnitList) {
 				//外键设置
-				entity.setGoodsNo(baseGoods.getGoodsNo());
-				entity.setGoodsName(baseGoods.getGoodsName());
+				entity.setMaterialCode(baseGoods.getMaterialCode());
+				entity.setMaterialName(baseGoods.getMaterialName());
 				baseGoodsChangeUnitMapper.insert(entity);
 			}
 		}
 		if(baseGoodsTransportStorList!=null && baseGoodsTransportStorList.size()>0) {
 			for(BaseGoodsTransportStor entity:baseGoodsTransportStorList) {
 				//外键设置
-				entity.setGoodsNo(baseGoods.getGoodsNo());
-				entity.setGoodsName(baseGoods.getGoodsName());
+				entity.setMaterialCode(baseGoods.getMaterialCode());
+				entity.setMaterialName(baseGoods.getMaterialName());
 				baseGoodsTransportStorMapper.insert(entity);
 			}
 		}else {
@@ -174,40 +174,40 @@ public class BaseGoodsServiceImpl extends ServiceImpl<BaseGoodsMapper, BaseGoods
 		if(baseGoodsStorList!=null && baseGoodsStorList.size()>0) {
 			for(BaseGoodsStor entity:baseGoodsStorList) {
 				//外键设置
-				entity.setGoodsNo(baseGoods.getGoodsNo());
-				entity.setGoodsName(baseGoods.getGoodsName());
+				entity.setMaterialCode(baseGoods.getMaterialCode());
+				entity.setMaterialName(baseGoods.getMaterialName());
 				baseGoodsStorMapper.insert(entity);
 			}
 		}
 		if(baseGoodsSupplyList!=null && baseGoodsSupplyList.size()>0) {
 			for(BaseGoodsSupply entity:baseGoodsSupplyList) {
 				//外键设置
-				entity.setGoodsNo(baseGoods.getGoodsNo());
-				entity.setGoodsName(baseGoods.getGoodsName());
+				entity.setMaterialCode(baseGoods.getMaterialCode());
+				entity.setMaterialName(baseGoods.getMaterialName());
 				baseGoodsSupplyMapper.insert(entity);
 			}
 		}
 		if(baseGoodsChangeUnitList!=null && baseGoodsChangeUnitList.size()>0) {
 			for(BaseGoodsChangeUnit entity:baseGoodsChangeUnitList) {
 				//外键设置
-				entity.setGoodsNo(baseGoods.getGoodsNo());
-				entity.setGoodsName(baseGoods.getGoodsName());
+				entity.setMaterialCode(baseGoods.getMaterialCode());
+				entity.setMaterialName(baseGoods.getMaterialName());
 				baseGoodsChangeUnitMapper.insert(entity);
 			}
 		}
 		if(baseGoodsTransportStorList!=null && baseGoodsTransportStorList.size()>0) {
 			for(BaseGoodsTransportStor entity:baseGoodsTransportStorList) {
 				//外键设置
-				entity.setGoodsNo(baseGoods.getGoodsNo());
-				entity.setGoodsName(baseGoods.getGoodsName());
+				entity.setMaterialCode(baseGoods.getMaterialCode());
+				entity.setMaterialName(baseGoods.getMaterialName());
 				baseGoodsTransportStorMapper.insert(entity);
 			}
 		}
 	}
 	@Override
 	@Transactional
-	public void updateGoodsDel (String goodsNo,String stat){
-		baseGoodsMapper.updateGoodsDel(goodsNo,stat);
+	public void updateGoodsDel (String materialCode,String stat){
+		baseGoodsMapper.updateGoodsDel(materialCode,stat);
 
 	}
 
@@ -248,9 +248,9 @@ public class BaseGoodsServiceImpl extends ServiceImpl<BaseGoodsMapper, BaseGoods
 	}
 
 	@Override
-	public BaseGoods getByGoodsNo(String goodsNo) {
+	public BaseGoods getByGoodsNo(String materialCode) {
 		LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-		qwGoods.eq(BaseGoods::getGoodsNo,goodsNo);
+		qwGoods.eq(BaseGoods::getMaterialCode,materialCode);
 		return this.getOne(qwGoods,false);
 	}
 

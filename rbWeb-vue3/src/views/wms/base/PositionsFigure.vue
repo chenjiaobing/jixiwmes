@@ -3,7 +3,7 @@
     <!-- <div style="padding:0px;border:0px">
       <div name="searchColums" style="float: left; padding-left: 0px;padding-top: 5px;padding-bottom: 20px">
          <span style="vertical-align:middle;display:-moz-inline-box;display:inline-block;width: 90px;text-align:right;" title="仓库">{{$t('仓库')}}: </span>
-          <j-search-select-tag v-model="cangku" dict="conf_wh,wh_name,wh_no" style="width: 100px; height: 30px;" class="selectware"/>
+          <j-search-select-tag v-model="cangku" dict="conf_wh,wh_name,warehouse_code" style="width: 100px; height: 30px;" class="selectware"/>
         <span disabled="true" style="vertical-align:middle;display:-moz-inline-box;display:inline-block;width: 90px;text-align:right;"
               title="仓位">{{$t('仓位')}}: </span>
         <input type="text" name="chuwei" style="width: 100px; height: 30px;">
@@ -23,7 +23,7 @@
     </div> -->
     <a-form layout="inline">
       <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol"  :label="$t('仓库')">
-        <j-search-select-tag v-model="queryParam.cangku" dict="conf_wh,wh_name,wh_no" style="width: 120px; height: 30px;" />
+        <j-search-select-tag v-model="queryParam.cangku" dict="conf_wh,wh_name,warehouse_code" style="width: 120px; height: 30px;" />
       </a-form-item>
       <a-form-item :labelCol="labelCol" :wrapperCol="wrapperCol" :label="$t('仓位')">
         <a-input v-model="queryParam.chuwei"/>
@@ -188,11 +188,11 @@ export default {
       let fieldList = []
       fieldList.push({
         type: 'sel_search',
-        value: 'whNo',
+        value: 'warehouseCode',
         text: '仓库代码',
         dictTable: 'conf_wh',
         dictText: 'wh_name',
-        dictCode: 'wh_no'
+        dictCode: 'warehouse_code'
       })
 
       this.superFieldList = fieldList

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.base.mapper.BaseUserConfMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE buc from  base_user_conf buc
+		inner join base_user bu on buc.user_no = bu.user_no
+		where bu.id = #{mainId}
+	</delete>
+
+	<delete id="deleteByMainIdOracle" parameterType="java.lang.String">
+		DELETE FROM base_user_conf
+		WHERE user_no IN (
+			SELECT buc.user_no
+			FROM base_user_conf buc
+					 INNER JOIN base_user bu ON buc.user_no = bu.user_no
+			WHERE bu.id = #{mainId}
+		);
+	</delete>
+	
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.wms.base.entity.BaseUserConf">
+		SELECT * 
+		FROM  base_user_conf
+		WHERE
+			 user_no = #{mainId}
+	</select>
+</mapper>

@@ -16,7 +16,7 @@
 			<view v-for="(item,index) in numArray" class="table-info-box1">
 				<scroll-view scroll-x="true" >
 				 	<view class="material-info">
-				 		{{item.tar}}:{{item.goodsNo}}({{item.mianjianType}})
+				 		{{item.tar}}:{{item.materialCode}}({{item.mianjianType}})
 				 	</view>
 				</scroll-view>
 				<view class="right-triangle1">
@@ -30,7 +30,7 @@
 			<input type="text" @focus="registerBroa" @blur="destroyBroa" placeholder="扫描/输入托盘码"
 				style="text-align: center; " v-model="stackNo" />
 			<input type="text" @focus="registerBroa1" @blur="destroyBroa1" placeholder="扫描/输入商品码"
-				style="text-align: center;margin-left: 30rpx; " v-model="goodsNo" />
+				style="text-align: center;margin-left: 30rpx; " v-model="materialCode" />
 		</view>
 		<view class="border-process">
 			<taskmodule :scanProcess="flowList"></taskmodule>
@@ -65,14 +65,14 @@
 				taskItem: {},
 				flowList: [],
 				stackNo: '',
-				// goodsNo:'',
+				// materialCode:'',
 				status: true,
 				binNo: '',
 				rssi: '',
 				taskInfo: {},
 				numArray: [],
 				index: 0,
-				goodsNo: ''
+				materialCode: ''
 			}
 		},
 		onLoad(option) {
@@ -105,7 +105,7 @@
 				},
 
 			},
-			goodsNo: {
+			materialCode: {
 				handler(val) {
 					!val || this.changeFlowStatus(0)
 				},
@@ -160,7 +160,7 @@
 					}
 				} 
 				if(flag){
-					this.goodsNo = id
+					this.materialCode = id
 					console.log(id,'商品码')
 				}
 			},
@@ -168,7 +168,7 @@
 				console.log('改变')
 				this.flowList[index].status = 1
 				this.flowList[index + 1].status = 2
-				this.flowList[index].desc = index == 0 ? this.stackNo : index == 1 ? this.goodsNo : this.flowList[
+				this.flowList[index].desc = index == 0 ? this.stackNo : index == 1 ? this.materialCode : this.flowList[
 					index].desc
 				this.goCheck()
 			}, 1000),
@@ -234,9 +234,9 @@
 								taskNum: info.query02,
 								num: info.query03,
 								unit: info.query04,
-								goodsName: info.query05,
+								materialName: info.query05,
 								batchNo: info.query06,
-								goodsNo: info.query07,
+								materialCode: info.query07,
 								isSongjian: info.query08,
 								songjianNum: info.query09,
 								songjianBl: info.query10,
@@ -282,7 +282,7 @@
 						// 任务单号
 						query02: this.taskIm.imNo,
 						query03: this.stackNo,
-						query04: this.goodsNo
+						query04: this.materialCode
 					}
 				}
 				this.getNumCheck(param);
@@ -301,7 +301,7 @@
 							this.taskItem.taskNum = array[0].query05
 							this.taskItem.batchNo = array[0].query06
 							this.taskItem.name = array[0].query07
-							this.taskItem.goodsNo = array[0].query08
+							this.taskItem.materialCode = array[0].query08
 							this.taskItem.num = array[0].query09
 							this.taskItem.shNum = array[0].query10
 							this.taskItem.isSongjian = array[0].query11

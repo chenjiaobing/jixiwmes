@@ -207,7 +207,7 @@
           {
             title:'工厂',
             align:"center",
-            dataIndex: 'werks'
+            dataIndex: 'factory'
           },
           {
             title:'存储地点',
@@ -356,7 +356,7 @@
         fieldList.push({type:'string',value:'bwart',text:'移动类型',dictCode:''})
         fieldList.push({type:'string',value:'kzbew',text:'移动标识',dictCode:''})
         fieldList.push({type:'string',value:'matnr',text:'物料编号',dictCode:''})
-        fieldList.push({type:'string',value:'werks',text:'工厂',dictCode:''})
+        fieldList.push({type:'string',value:'factory',text:'工厂',dictCode:''})
         fieldList.push({type:'string',value:'lgort',text:'存储地点',dictCode:''})
         fieldList.push({type:'string',value:'menge',text:'基本数量',dictCode:''})
         fieldList.push({type:'string',value:'meins',text:'单位',dictCode:''})

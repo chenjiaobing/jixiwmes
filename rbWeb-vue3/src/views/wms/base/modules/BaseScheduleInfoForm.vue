@@ -5,8 +5,8 @@
 <a-form-model ref="form" :model="model" :rules="validatorRules" >
         <a-row>
           <a-col :span="6">
-            <a-form-model-item label="仓库代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <a-input v-model="model.whNo" placeholder="请输入仓库代码"  ></a-input>
+            <a-form-model-item label="仓库代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+              <a-input v-model="model.warehouseCode" placeholder="请输入仓库代码"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="6">

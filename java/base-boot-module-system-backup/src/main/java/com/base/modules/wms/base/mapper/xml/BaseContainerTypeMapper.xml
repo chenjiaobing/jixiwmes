@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.base.mapper.BaseContainerTypeMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE bgs from  base_container_type bgs
+		inner join base_container bg on bgs.container_type = bg.container_type
+		where bg.id = #{mainId}
+	</delete>
+
+	<delete id="deleteByMainIdOracle" parameterType="java.lang.String">
+		DELETE FROM base_container_type bgs
+		WHERE EXISTS (
+					  SELECT 1
+					  FROM base_container bg
+					  WHERE bgs.container_type = bg.container_type
+						AND bg.id = #{mainId}
+				  );
+	</delete>
+	
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.wms.base.entity.BaseContainerType">
+		SELECT * 
+		FROM  base_container_type
+		WHERE
+			 container_type = #{mainId} 	</select>
+</mapper>

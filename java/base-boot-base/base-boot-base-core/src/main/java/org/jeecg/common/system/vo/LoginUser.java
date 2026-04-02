@@ -129,9 +129,9 @@ public class LoginUser {
 
 	private String workNo;
 
-	private String suplyCodes;
+	private String supplierCodes;
 
-	private String whNos;
+	private String warehouseCodes;
 
 	private String usecom;
 	private String unnormals;

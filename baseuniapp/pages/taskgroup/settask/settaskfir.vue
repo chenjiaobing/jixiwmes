@@ -13,7 +13,7 @@
 				</view>
 				<view>
 					<picker mode="selector" @change="changeOperUser($event)" :range-key="'text'" :range="range">
-						<input type="text" placeholder="请选择" style="text-align: center;" v-model="goodsNo" />
+						<input type="text" placeholder="请选择" style="text-align: center;" v-model="materialCode" />
 					</picker>
 				</view>
 			</view>
@@ -90,7 +90,7 @@
 				flag: false,
 				binRFID: '',
 				range: [],
-				goodsNo: '',
+				materialCode: '',
 				taskAllNum: 0,
 				objectNo: {},
 				rfidType: 'TP,SJ',
@@ -179,7 +179,7 @@
 				})
 			},
 			changeOperUser(e) {
-				this.goodsNo = this.range[e.detail.value].value;
+				this.materialCode = this.range[e.detail.value].value;
 				this.getInfoList()
 			},
 			changeAct(type, index) {
@@ -227,7 +227,7 @@
 					params: {
 						listType: this.taskIm.listType + '_infoList',
 						// query02: this.taskIm.omNo,
-						query03: this.goodsNo
+						query03: this.materialCode
 					}
 				}
 				api.getAction(param).then(res => {

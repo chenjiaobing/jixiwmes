@@ -59,7 +59,7 @@
 					type: 'text'
 				}, {
 					text: '物料描述',
-					key: 'goodsName',
+					key: 'materialName',
 					type: 'text'
 				}, {
 					text: '工单号',
@@ -79,7 +79,7 @@
 					type: 'input'
 				}, {
 					text: '工厂',
-					key: 'werks',
+					key: 'factory',
 					type: 'input'
 				}, {
 					text: '库存地点',
@@ -194,7 +194,7 @@
 					title: "请输入每箱数量",
 					icon:"none"
 				})
-				if (!e.werks) return uni.showToast({
+				if (!e.factory) return uni.showToast({
 					title: "请输入工厂",
 					icon:"none"
 				})

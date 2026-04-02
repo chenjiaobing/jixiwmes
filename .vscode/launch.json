@@ -1,0 +1,308 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "BarcodeUtil",
+            "request": "launch",
+            "mainClass": "com.base.common.util.BarcodeUtil",
+            "projectName": "base-boot-base-core"
+        },
+        {
+            "type": "java",
+            "name": "PathMatcherUtil",
+            "request": "launch",
+            "mainClass": "com.base.common.util.PathMatcherUtil",
+            "projectName": "base-boot-base-core"
+        },
+        {
+            "type": "java",
+            "name": "QRcodeUtil",
+            "request": "launch",
+            "mainClass": "com.base.common.util.QRcodeUtil",
+            "projectName": "base-boot-base-core"
+        },
+        {
+            "type": "java",
+            "name": "CallOutUtils",
+            "request": "launch",
+            "mainClass": "com.base.common.util.lwutil.CallOutUtils",
+            "projectName": "base-boot-base-core"
+        },
+        {
+            "type": "java",
+            "name": "test",
+            "request": "launch",
+            "mainClass": "com.base.common.util.test",
+            "projectName": "base-boot-base-core"
+        },
+        {
+            "type": "java",
+            "name": "BaseDemoCloudApplication",
+            "request": "launch",
+            "mainClass": "com.base.BaseDemoCloudApplication",
+            "projectName": "base-boot-module-demo"
+        },
+        {
+            "type": "java",
+            "name": "BaseOneGUI",
+            "request": "launch",
+            "mainClass": "com.base.BaseOneGUI",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "BaseOneToMainUtil",
+            "request": "launch",
+            "mainClass": "com.base.BaseOneToMainUtil",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "BaseSystemApplication",
+            "request": "launch",
+            "mainClass": "com.base.BaseSystemApplication",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "DBTableTest",
+            "request": "launch",
+            "mainClass": "com.base.DBTableTest",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "SecurityToolsTest",
+            "request": "launch",
+            "mainClass": "com.base.SecurityToolsTest",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "MD5Encryption",
+            "request": "launch",
+            "mainClass": "com.base.modules.Hl.utils.MD5Encryption",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "CASServiceUtil",
+            "request": "launch",
+            "mainClass": "com.base.modules.cas.util.CASServiceUtil",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "XmlUtils",
+            "request": "launch",
+            "mainClass": "com.base.modules.cas.util.XmlUtils",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "SecurityUtil",
+            "request": "launch",
+            "mainClass": "com.base.modules.system.util.SecurityUtil",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "XSSUtils",
+            "request": "launch",
+            "mainClass": "com.base.modules.system.util.XSSUtils",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "webReportSqlUtil",
+            "request": "launch",
+            "mainClass": "com.base.modules.wms.report.utils.webReportSqlUtil",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "LaneAllocation",
+            "request": "launch",
+            "mainClass": "com.base.modules.wms.util.LaneAllocation",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "ListUtils",
+            "request": "launch",
+            "mainClass": "com.base.modules.wms.util.ListUtils",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "PushSapRestUtil",
+            "request": "launch",
+            "mainClass": "com.base.modules.wms.util.PushSapRestUtil",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "SapDbUtil",
+            "request": "launch",
+            "mainClass": "com.base.modules.wms.util.SapDbUtil",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "SqlserverBuilder",
+            "request": "launch",
+            "mainClass": "com.base.sqlbuild.SqlserverBuilder",
+            "projectName": "base-boot-module-system"
+        },
+        {
+            "type": "java",
+            "name": "LockTestApplication",
+            "request": "launch",
+            "mainClass": "com.base.boot.starter.lock.test.LockTestApplication",
+            "projectName": "base-boot-starter-lock"
+        },
+        {
+            "type": "java",
+            "name": "BaseCusApplication",
+            "request": "launch",
+            "mainClass": "com.base.module.BaseCusApplication",
+            "projectName": "base-cloud-cus"
+        },
+        {
+            "type": "java",
+            "name": "BaseGatewayApplication",
+            "request": "launch",
+            "mainClass": "com.base.BaseGatewayApplication",
+            "projectName": "base-cloud-gateway"
+        },
+        {
+            "type": "java",
+            "name": "BaseLwApplication",
+            "request": "launch",
+            "mainClass": "com.base.modules.BaseLwApplication",
+            "projectName": "base-cloud-lw"
+        },
+        {
+            "type": "java",
+            "name": "BaseNacosApplication",
+            "request": "launch",
+            "mainClass": "com.alibaba.nacos.BaseNacosApplication",
+            "projectName": "base-cloud-nacos"
+        },
+        {
+            "type": "java",
+            "name": "BaseSupplierApplication",
+            "request": "launch",
+            "mainClass": "com.base.module.BaseSupplierApplication",
+            "projectName": "base-cloud-supplier"
+        },
+        {
+            "type": "java",
+            "name": "BaseSystemCloudApplication",
+            "request": "launch",
+            "mainClass": "com.base.BaseSystemCloudApplication",
+            "projectName": "base-cloud-system-start"
+        },
+        {
+            "type": "java",
+            "name": "WmsAgvServiceApplication",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.agv.WmsAgvServiceApplication",
+            "projectName": "base-cloud-wms-agv"
+        },
+        {
+            "type": "java",
+            "name": "WmsBasicServiceApplication",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.basic.WmsBasicServiceApplication",
+            "projectName": "base-cloud-wms-basic"
+        },
+        {
+            "type": "java",
+            "name": "LaneAllocation(1)",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.basic.util.LaneAllocation",
+            "projectName": "base-cloud-wms-basic"
+        },
+        {
+            "type": "java",
+            "name": "ListUtils(1)",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.basic.util.ListUtils",
+            "projectName": "base-cloud-wms-basic"
+        },
+        {
+            "type": "java",
+            "name": "PushSapRestUtil(1)",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.basic.util.PushSapRestUtil",
+            "projectName": "base-cloud-wms-basic"
+        },
+        {
+            "type": "java",
+            "name": "SapDbUtil(1)",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.basic.util.SapDbUtil",
+            "projectName": "base-cloud-wms-basic"
+        },
+        {
+            "type": "java",
+            "name": "WmsInboundServiceApplication",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.inbound.WmsInboundServiceApplication",
+            "projectName": "base-cloud-wms-inbound"
+        },
+        {
+            "type": "java",
+            "name": "WmsInventoryServiceApplication",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.inventory.WmsInventoryServiceApplication",
+            "projectName": "base-cloud-wms-inventory"
+        },
+        {
+            "type": "java",
+            "name": "WmsOutboundServiceApplication",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.outbound.WmsOutboundServiceApplication",
+            "projectName": "base-cloud-wms-outbound"
+        },
+        {
+            "type": "java",
+            "name": "WmsPdaServiceApplication",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.pda.WmsPdaServiceApplication",
+            "projectName": "base-cloud-wms-pda"
+        },
+        {
+            "type": "java",
+            "name": "WmsPrintServiceApplication",
+            "request": "launch",
+            "mainClass": "com.base.boot.basecloud.wms.print.WmsPrintServiceApplication",
+            "projectName": "base-cloud-wms-print"
+        },
+        {
+            "type": "java",
+            "name": "BarcodeUtil(1)",
+            "request": "launch",
+            "mainClass": "com.base.common.utils.barcode.BarcodeUtil",
+            "projectName": "base-common"
+        },
+        {
+            "type": "java",
+            "name": "EscapeUtil",
+            "request": "launch",
+            "mainClass": "com.base.common.utils.html.EscapeUtil",
+            "projectName": "base-common"
+        }
+    ]
+}

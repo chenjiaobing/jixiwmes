@@ -534,12 +534,12 @@ export default {
         {
           title: this.$t('供应商编号'),
           align: 'center',
-          dataIndex: 'suplyCode',
+          dataIndex: 'supplierCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName',
+          dataIndex: 'supplierName',
         },
         {
           title: this.$t('司机电话'),

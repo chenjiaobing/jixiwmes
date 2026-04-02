@@ -1,0 +1,80 @@
+package com.base.modules.wms.busi.vo;
+
+import io.swagger.annotations.ApiModel;
+import lombok.Data;
+
+@Data
+@ApiModel(value="数据报表对象", description="数据报表对象")
+public class SfcReportVo {
+    private java.lang.String query01;
+    private java.lang.String query02;
+    private java.lang.String query03;
+    private java.lang.String query04;
+    private java.lang.String query05;
+    private java.lang.String query06;
+    private java.lang.String query07;
+    private java.lang.String query08;
+    private java.lang.String query09;
+    private java.lang.String query10;
+    private java.lang.String query11;
+    private java.lang.String query12;
+    private java.lang.String query13;
+    private java.lang.String query14;
+    private java.lang.String query15;
+    private java.lang.String query16;
+    private java.lang.String query17;
+    private java.lang.String query18;
+    private java.lang.String query19;
+    private java.lang.String query20;
+    private java.lang.String query21;
+    private java.lang.String query22;
+    private java.lang.String query23;
+    private java.lang.String query24;
+    private java.lang.String query25;
+    private java.lang.String query26;
+    private java.lang.String query27;
+    private java.lang.String query28;
+    private java.lang.String query29;
+    private java.lang.String query30;
+    private java.lang.String query31;
+    private java.lang.String query32;
+    private java.lang.String query33;
+    private java.lang.String query34;
+    private java.lang.String query35;
+    private java.lang.String query36;
+    private java.lang.String query37;
+    private java.lang.String query38;
+    private java.lang.String query39;
+    private java.lang.String query40;
+    private java.lang.String query41;
+    private java.lang.String query42;
+    private java.lang.String query43;
+    private java.lang.String query44;
+    private java.lang.String query45;
+    private java.lang.String query46;
+    private java.lang.String query47;
+    private java.lang.String query48;
+    private java.lang.String query49;
+    private java.lang.String query50;
+    private java.lang.String query51;
+    private java.lang.String query52;
+    private java.lang.String query53;
+    private java.lang.String query54;
+    private java.lang.String query55;
+    private java.lang.String query56;
+    private java.lang.String query57;
+    private java.lang.String query58;
+    private java.lang.String query59;
+    private java.lang.String query60;
+    private java.lang.String query61;
+    private java.lang.String query62;
+    private java.lang.String query63;
+    private java.lang.String query64;
+    private java.lang.String query65;
+    private java.lang.String query66;
+    private java.lang.String query67;
+    private java.lang.String query68;
+    private java.lang.String query69;
+    private java.lang.String query70;
+
+}

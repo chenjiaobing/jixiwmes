@@ -173,27 +173,27 @@ public class ConfWhController extends BaseController<ConfWh, IConfWhService> {
 
 	 /**
 	  * 3D仓库数据
-	  * @param whNo
+	  * @param warehouseCode
 	  * @return
 	  */
 	 @AutoLog(value = "3D仓库数据")
 	 @ApiOperation(value="3D仓库数据", notes="3D仓库数据")
 	 @GetMapping(value = "/list3D")
-	 public Result<?> list3D(@RequestParam(name="whNo",required=true) String whNo) {
+	 public Result<?> list3D(@RequestParam(name="warehouseCode",required=true) String warehouseCode) {
 
 	 	 HashMap<String, Object> map = new HashMap<>();
-		 List<ConfWh> confWhs = confWhService.lambdaQuery().eq(ConfWh::getWhNo, whNo).list();
+		 List<ConfWh> confWhs = confWhService.lambdaQuery().eq(ConfWh::getWarehouseCode, warehouseCode).list();
 		 Assert.notEmpty(confWhs,"仓库不存在");
 		 ConfWh confWh = confWhs.get(0);
 		 map.put("confwh",confWh);
 
-		 List<ConfStorType> storTypes = confStorTypeService.lambdaQuery().eq(ConfStorType::getWhNo, whNo).list();
+		 List<ConfStorType> storTypes = confStorTypeService.lambdaQuery().eq(ConfStorType::getWarehouseCode, warehouseCode).list();
 		 map.put("storTypes",storTypes);
 
-		 List<BaseBin> baseBins = baseBinService.lambdaQuery().eq(BaseBin::getWhNo, whNo).list();
+		 List<BaseBin> baseBins = baseBinService.lambdaQuery().eq(BaseBin::getWarehouseCode, warehouseCode).list();
 		 map.put("baseBins",baseBins);
 
-		 List<BusiStock> busiStocks = busiStockService.lambdaQuery().eq(BusiStock::getWhNo, whNo).list();
+		 List<BusiStock> busiStocks = busiStockService.lambdaQuery().eq(BusiStock::getWarehouseCode, warehouseCode).list();
 		 map.put("busiStocks",busiStocks);
 
 		 return Result.OK(map);
@@ -202,13 +202,13 @@ public class ConfWhController extends BaseController<ConfWh, IConfWhService> {
 
 	/**
 	 * oms根据编号查找仓库
-	 * @param whNo
+	 * @param warehouseCode
 	 * @return
 	 */
 	@GetMapping(value = "/listConfWh")
-	public Result<?> listBaseSupply(@RequestParam(name="whNo", defaultValue="1") String whNo) {
+	public Result<?> listBaseSupply(@RequestParam(name="warehouseCode", defaultValue="1") String warehouseCode) {
 		LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-		qw.eq(ConfWh::getWhNo,whNo);
+		qw.eq(ConfWh::getWarehouseCode,warehouseCode);
 		List<ConfWh> list = confWhService.list(qw);
 		Assert.notEmpty(list,"查无此仓库");
 		return Result.OK(list.get(0));

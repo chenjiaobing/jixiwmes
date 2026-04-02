@@ -20,12 +20,12 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
-            <a-form-model-item label="供应商代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
+            <a-form-model-item label="供应商代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
               <j-popup
-                v-model="model.suplyCode"
-                field="suplyCode"
+                v-model="model.supplierCode"
+                field="supplierCode"
                 org-fields="supply_no,supply_zh_name"
-                dest-fields="suplyCode,suplyName"
+                dest-fields="supplierCode,supplierName"
                 code="base_supply_by_code"
                 :multi="true"
                 @input="popupCallback"
@@ -33,8 +33,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
-            <a-form-model-item label="供应商名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" placeholder="请输入供应商名称"  ></a-input>
+            <a-form-model-item label="供应商名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" placeholder="请输入供应商名称"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
@@ -69,16 +69,16 @@
           </a-col>
           <a-col :span="8">
             <a-form-model-item label="仓库代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whno">
-              <j-dict-select-tag type="list" v-model="model.whno" dictCode="conf_wh,wh_name,wh_no" placeholder="请选择仓库代码" />
+              <j-dict-select-tag type="list" v-model="model.whno" dictCode="conf_wh,wh_name,warehouse_code" placeholder="请选择仓库代码" />
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
-            <a-form-model-item label="物料件号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
+            <a-form-model-item label="物料件号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
-                org-fields="goods_no,goods_name,basic_unit,mianjian_type"
-                dest-fields="goodsNo,goodsName,unit,mianjianType"
+                v-model="model.materialCode"
+                field="materialCode"
+                org-fields="material_code,material_name,basic_unit,mianjian_type"
+                dest-fields="materialCode,materialName,unit,mianjianType"
                 code="base_goods_join_supply"
                 :multi="true"
                 @input="popupCallback"
@@ -86,8 +86,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
-            <a-form-model-item label="物料名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" placeholder="请输入物料名称"  ></a-input>
+            <a-form-model-item label="物料名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" placeholder="请输入物料名称"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">

@@ -1,19 +1,20 @@
 package com.base.modules.wms.busi.entity;
 
-import java.io.Serializable;
-import java.util.Date;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.Data;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.jeecgframework.poi.excel.annotation.Excel;
 import com.base.common.aspect.annotation.Dict;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.jeecgframework.poi.excel.annotation.Excel;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.io.Serializable;
+import java.util.Date;
 
 
 /**
@@ -55,18 +56,18 @@ public class BusiDayPlan implements Serializable {
     @ApiModelProperty(value = "所属部门")
     private String sysOrgCode;
     /**仓库编码*/
-    @Excel(name = "仓库编码", width = 15,dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
+    @Excel(name = "仓库编码", width = 15,dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
     @ApiModelProperty(value = "仓库编码")
-    @Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "wh_no")
+    @Dict(dictTable = "conf_wh", dicText = "wh_name", dicCode = "warehouse_code")
     private String whCusCode;
     /**仓库编码*/
 //    @Excel(name = "仓库编码", width = 15)
 //    @ApiModelProperty(value = "仓库编码")
-    private String whNo;
+    private String warehouseCode;
     /**工厂*/
-    @Excel(name = "工厂", width = 15,dictTable = "conf_factory",dicText = "factory_name",dicCode = "factory_no")
+    @Excel(name = "工厂", width = 15,dictTable = "conf_factory",dicText = "factory_name",dicCode = "factory")
     @ApiModelProperty(value = "工厂")
-    @Dict(dictTable = "conf_factory",dicText = "factory_name",dicCode = "factory_no")
+    @Dict(dictTable = "conf_factory",dicText = "factory_name",dicCode = "factory")
     private String facName;
     /**采购计划号*/
     @Excel(name = "采购计划号", width = 15)
@@ -401,10 +402,6 @@ public class BusiDayPlan implements Serializable {
     @ApiModelProperty(value = "快递json")
     private java.lang.String expressageJson;
 
-
-    /**仓储单号*/
-    @ApiModelProperty(value = "仓储单号")
-    private java.lang.String warehouseCode;
 
 
 

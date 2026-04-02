@@ -123,13 +123,13 @@ public class OmsBusiImServiceImpl extends ServiceImpl<OmsBusiImMapper, OmsBusiIm
 		/**优先级*/
 		busiImPageVo.setPriority("0");
 		/**仓库编号*/
-		busiImPageVo.setWhNo(omsBusiIm.getWhNo());
+		busiImPageVo.setWarehouseCode(omsBusiIm.getWarehouseCode());
 		/**订单类型*/
 		busiImPageVo.setOrderType(omsBusiIm.getOrderType());
 		/**货物来源*/
 		busiImPageVo.setShPlace(omsBusiIm.getShPlace());
 		/**供应商编码*/
-		busiImPageVo.setSuplyCode(omsBusiIm.getOmsSuplyCode());
+		busiImPageVo.setSupplierCode(omsBusiIm.getOmsSuplyCode());
 		/**理货维度*/
 		busiImPageVo.setTallyType(omsBusiIm.getTallyType());
 		/**司机*/
@@ -144,23 +144,23 @@ public class OmsBusiImServiceImpl extends ServiceImpl<OmsBusiImMapper, OmsBusiIm
 			BaseSupplyVo baseSupplyVo = JSON.parseObject(result.getResult().toString(), BaseSupplyVo.class);
 			if (baseSupplyVo!=null){
 				/**供应商编码*/
-				busiImPageVo.setSuplyCode(baseSupplyVo.getSupplyNo());
+				busiImPageVo.setSupplierCode(baseSupplyVo.getSupplyNo());
 				/**供应商名称*/
-				busiImPageVo.setSuplyName(baseSupplyVo.getSupplyZhName());
+				busiImPageVo.setSupplierName(baseSupplyVo.getSupplyZhName());
 			}
 		}
 		List<BusiImInfoVo> busiImInfoVos = new ArrayList<>();
 		for (OmsBusiImInfo omsBusiImInfo1 : omsBusiImInfo) {
-//			String seq=omsBusiImMapper.selectBaseBom(omsBusiImInfo1.getGoodsNo(),"system2022");
-			List<BaseBomChildren> baseBomChildren = omsBusiImMapper.selectBomb(omsBusiImInfo1.getGoodsNo());
+//			String seq=omsBusiImMapper.selectBaseBom(omsBusiImInfo1.getMaterialCode(),"system2022");
+			List<BaseBomChildren> baseBomChildren = omsBusiImMapper.selectBomb(omsBusiImInfo1.getMaterialCode());
 			if(CollectionUtil.isNotEmpty(baseBomChildren)){
 				for (BaseBomChildren baseBomChild : baseBomChildren) {
 					BusiImInfoVo busiImInfoVo = new BusiImInfoVo();
-					String goodsNo = omsBusiImMapper.selectGoodsNo(omsBusiImInfo1.getGoodsNo());
+					String materialCode = omsBusiImMapper.selectGoodsNo(omsBusiImInfo1.getMaterialCode());
 					/**物料件号*/
-					busiImInfoVo.setGoodsNo(baseBomChild.getSonNo1());
+					busiImInfoVo.setMaterialCode(baseBomChild.getSonNo1());
 					/**物料名称*/
-					busiImInfoVo.setGoodsName(baseBomChild.getGoodsZhName());
+					busiImInfoVo.setMaterialName(baseBomChild.getGoodsZhName());
 					/**计划数量*/
 					BigDecimal bigDecimal = new BigDecimal(baseBomChild.getBomNum());
 					BigDecimal multiply = bigDecimal.multiply(omsBusiImInfo1.getPlanNum());
@@ -191,9 +191,9 @@ public class OmsBusiImServiceImpl extends ServiceImpl<OmsBusiImMapper, OmsBusiIm
 			}else {
 				BusiImInfoVo busiImInfoVo = new BusiImInfoVo();
 				/**物料件号*/
-				busiImInfoVo.setGoodsNo(omsBusiImInfo1.getGoodsNo());
+				busiImInfoVo.setMaterialCode(omsBusiImInfo1.getMaterialCode());
 				/**物料名称*/
-				busiImInfoVo.setGoodsName(omsBusiImInfo1.getGoodsName());
+				busiImInfoVo.setMaterialName(omsBusiImInfo1.getMaterialName());
 				/**计划数量*/
 				busiImInfoVo.setPlanNum(NumberUtil.toBigDecimal(omsBusiImInfo1.getPlanNum()));
 				/**物料单位*/

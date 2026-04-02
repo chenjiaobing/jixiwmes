@@ -37,7 +37,7 @@ public interface IBusiTaskImHisService extends IService<BusiTaskImHis> {
 
     IPage<ShujuReportVo> shujuzongbiaolist(Page<ShujuReportVo> page, Map<String, Object> params,String auth);
 
-    List<BusiTaskImHis> getTaskImHisByDPP(String whNo,String storTypeNo);
+    List<BusiTaskImHis> getTaskImHisByDPP(String warehouseCode,String storTypeNo);
 
     IPage<ShujuReportVo> shujuzongbiaolistDesc(Page<ShujuReportVo> page, Map<String, Object> params);
 

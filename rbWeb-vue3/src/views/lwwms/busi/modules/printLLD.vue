@@ -20,7 +20,7 @@
         </div>
         <div>
           <div>单号：{{ mainData.omNo }}</div>
-          <div>库存地点：{{ mainData.whNo }}</div>
+          <div>库存地点：{{ mainData.warehouseCode }}</div>
         </div>
         <div>
           <vue-qr
@@ -45,8 +45,8 @@
         </tr>
         <tr v-for="(item, v) in infoDatas" :key="v">
           <td width="60px">{{ v }}</td>
-          <td>{{ item.goodsNo }}</td>
-          <td>{{ item.goodsName }}</td>
+          <td>{{ item.materialCode }}</td>
+          <td>{{ item.materialName }}</td>
           <td>{{ item.attr5 }}</td>
           <td>{{ item.batchNo }}</td>
           <td>{{ item.unit }}</td>

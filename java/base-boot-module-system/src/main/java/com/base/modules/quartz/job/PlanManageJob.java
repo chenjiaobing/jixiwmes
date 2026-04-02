@@ -130,7 +130,7 @@ public class PlanManageJob implements Job {
                         om.setStatus(TASK_DAYPLAN_STATUS_WWC);
                         om.setOmType("sxck");
                         om.setPriority("0");
-                        om.setWhNo(plan.getWhNo());
+                        om.setWarehouseCode(plan.getWarehouseCode());
                         om.setLinkNo(plan.getMesNo());
                         om.setLinkType("sxck");
                         om.setFileId("");
@@ -155,16 +155,16 @@ public class PlanManageJob implements Job {
 
                             BusiOmInfo omInfo = new BusiOmInfo();
                             omInfo.setOmNo(code);
-                            omInfo.setGoodsNo(children.getSonNo1());
-                            omInfo.setGoodsName(children.getGoodsZhName());
+                            omInfo.setMaterialCode(children.getSonNo1());
+                            omInfo.setMaterialName(children.getGoodsZhName());
                             omInfo.setPlanNum(big);
                             omInfo.setUnit(children.getUnit());
                             omInfo.setCompleteNum(BigDecimal.ZERO);
                             omInfo.setClearNum(new BigDecimal("0"));
                             omInfo.setStatus(TASK_DAYPLAN_STATUS_WWC);
                             omInfo.setRemark("上线出库");
-                            omInfo.setSuplyCode(children.getZjSupplyNo());
-                            omInfo.setSuplyName(children.getZjSupply());
+                            omInfo.setSupplierCode(children.getZjSupplyNo());
+                            omInfo.setSupplierName(children.getZjSupply());
                             omInfo.setAttr2(children.getVspvb());
                             omInfo.setAttr3(bomNum);
                             omInfo.setIsGenerate(BUSI_DEFAULT_STATUS_1);
@@ -225,10 +225,10 @@ public class PlanManageJob implements Job {
             synchronized (this) {
                 // 查询到没有生成上线任务的集配区库存开始生成上线任务
                 String orderBy = " ORDER BY  gms.storage_code ASC ";
-                List<BusiStock> stocks = stockService.getListByStorTypeNo(omInfo.getGoodsNo(),omInfo.getSuplyCode(),BASE_STORETYPE_JIPEI,orderBy);
+                List<BusiStock> stocks = stockService.getListByStorTypeNo(omInfo.getMaterialCode(),omInfo.getSupplierCode(),BASE_STORETYPE_JIPEI,orderBy);
                 // 进行排序
                 if (stocks != null && stocks.size() > 0) {
-                    ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(BASE_STORETYPE_JIPEI, om.getWhNo());
+                    ConfStorType confStockTye1 = wmsRedisUtil.queryStorType(BASE_STORETYPE_JIPEI, om.getWarehouseCode());
                     ListUtils.movingType(stocks,confStockTye1,sortNameArr,isAscArr);
                     for (BusiStock stock : stocks) {
                         BusiTaskIm taskIm = wmsGenerateTaskUtil.generateShangxian(stock,binNo,plan.getMesNo(),omInfo,binMap);

@@ -18,12 +18,12 @@ public class BBusiImInfo {
     /**
      * 货主
      */
-    private String supplyName;
+    private String supplierName;
 
     /**
      * 物料名称
      */
-    private String goodsName;
+    private String materialName;
 
     /**
      * 来料数

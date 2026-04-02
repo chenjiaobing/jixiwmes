@@ -120,8 +120,8 @@ public class ApiGantController {
             Map<String, List<BusiTaskIm>> collect = listson.stream().collect(Collectors.groupingBy(item -> {
                 StringBuilder sb = new StringBuilder(DateUtils.date2Str(item.getOperTime(),DateUtils.short_time_sdf.get()) );
                     sb.append("_").append(item.getPriority());
-                    sb.append("_").append(item.getGoodsNo());
-                    sb.append("_").append(item.getGoodsName());
+                    sb.append("_").append(item.getMaterialCode());
+                    sb.append("_").append(item.getMaterialName());
                 log.info("最终合并条件：{}",sb);
                 return sb.toString();
             }));

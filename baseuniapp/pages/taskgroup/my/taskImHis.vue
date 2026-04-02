@@ -153,8 +153,8 @@
 				let obj = {
 					dataType: 'print_'+ item.query07,
 					dataId: dataId,
-					goodsNo: item.query01,
-					goodsName: item.query02,
+					materialCode: item.query01,
+					materialName: item.query02,
 					containerType: '',
 					returnPage:'',
 				}

@@ -249,25 +249,25 @@ public class ListUtils {
         String str1 = value1.toString();
         String str2 = value2.toString();
         if ("storageCode".equals(sortname)){
-            String whNo = ListUtils.forceGetFieldValue(a, "whNo").toString(); // 仓库编号
+            String warehouseCode = ListUtils.forceGetFieldValue(a, "warehouseCode").toString(); // 仓库编号
             String str3 = ListUtils.forceGetFieldValue(a, "storTypeNo").toString(); // 源类型
             String str4 = ListUtils.forceGetFieldValue(b, "storTypeNo").toString(); // 源类型
-            str1 = WmsUtil.strOrder(whNo, str3,str1,true);
-            str2 = WmsUtil.strOrder(whNo, str4,str2,true);
+            str1 = WmsUtil.strOrder(warehouseCode, str3,str1,true);
+            str2 = WmsUtil.strOrder(warehouseCode, str4,str2,true);
         }
         if ("sourceStorage".equals(sortname)){
-            String whNo = ListUtils.forceGetFieldValue(a, "whNo").toString(); // 仓库编号
+            String warehouseCode = ListUtils.forceGetFieldValue(a, "warehouseCode").toString(); // 仓库编号
             String str3 = ListUtils.forceGetFieldValue(a, "sourceType").toString(); // 源类型
             String str4 = ListUtils.forceGetFieldValue(b, "sourceType").toString(); // 源类型
-            str1 = WmsUtil.strOrder(whNo, str3,str1,true);
-            str2 = WmsUtil.strOrder(whNo, str4,str2,true);
+            str1 = WmsUtil.strOrder(warehouseCode, str3,str1,true);
+            str2 = WmsUtil.strOrder(warehouseCode, str4,str2,true);
         }
         if ("tarStorage".equals(sortname)){
-            String whNo = ListUtils.forceGetFieldValue(a, "whNo").toString(); // 仓库编号
+            String warehouseCode = ListUtils.forceGetFieldValue(a, "warehouseCode").toString(); // 仓库编号
             String str3 = ListUtils.forceGetFieldValue(a, "tarType").toString(); // 源类型
             String str4 = ListUtils.forceGetFieldValue(b, "tarType").toString(); // 源类型
-            str1 = WmsUtil.strOrder(whNo, str3,str1,true);
-            str2 = WmsUtil.strOrder(whNo, str4,str2,true);
+            str1 = WmsUtil.strOrder(warehouseCode, str3,str1,true);
+            str2 = WmsUtil.strOrder(warehouseCode, str4,str2,true);
         }
         if (value1 instanceof Number && value2 instanceof Number) {
             int maxlen = Math.max(str1.length(), str2.length());
@@ -431,17 +431,17 @@ public class ListUtils {
         String str1 = value1.toString();
         String str2 = value2.toString();
         if ("query27".equals(sortname)){
-            String whNo = ListUtils.forceGetFieldValue(a, "query30").toString(); // 仓库编号
+            String warehouseCode = ListUtils.forceGetFieldValue(a, "query30").toString(); // 仓库编号
             String str3 = ListUtils.forceGetFieldValue(a, "query26").toString(); // 源类型
             String str4 = ListUtils.forceGetFieldValue(b, "query26").toString(); // 源类型
-            str1 = WmsUtil.strOrder(whNo, str3,str1,true);
-            str2 = WmsUtil.strOrder(whNo, str4,str2,true);
+            str1 = WmsUtil.strOrder(warehouseCode, str3,str1,true);
+            str2 = WmsUtil.strOrder(warehouseCode, str4,str2,true);
         }else if ("query25".equals(sortname)){
-            String whNo = ListUtils.forceGetFieldValue(a, "query30").toString(); // 仓库编号
+            String warehouseCode = ListUtils.forceGetFieldValue(a, "query30").toString(); // 仓库编号
             String str3 = ListUtils.forceGetFieldValue(a, "query24").toString(); // 目标类型
             String str4 = ListUtils.forceGetFieldValue(b, "query24").toString(); // 目标类型
-            str1 = WmsUtil.strOrder(whNo, str3,str1,false);
-            str2 = WmsUtil.strOrder(whNo, str4,str2,false);
+            str1 = WmsUtil.strOrder(warehouseCode, str3,str1,false);
+            str2 = WmsUtil.strOrder(warehouseCode, str4,str2,false);
         }
         if (value1 instanceof Number && value2 instanceof Number) {
             int maxlen = Math.max(str1.length(), str2.length());
@@ -512,7 +512,7 @@ public class ListUtils {
             public int compare(String a, String b) {
                 int ret = 0;
                 try {
-                    ret = ListUtils.compareObjectStr(a, b,confStockTye1.getWhNo(),confStockTye1.getStorTypeNo());
+                    ret = ListUtils.compareObjectStr(a, b,confStockTye1.getWarehouseCode(),confStockTye1.getStorTypeNo());
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -529,13 +529,13 @@ public class ListUtils {
      * @return
      * @throws Exception
      */
-    private static int compareObjectStr(String a,String b,String whNo,String storTypeNo) throws Exception {
+    private static int compareObjectStr(String a,String b,String warehouseCode,String storTypeNo) throws Exception {
         int ret;
         String str1 = a;
         String str2 = b;
 
-        str1 = WmsUtil.strOrder(whNo, storTypeNo,str1,true);
-        str2 = WmsUtil.strOrder(whNo, storTypeNo,str2,true);
+        str1 = WmsUtil.strOrder(warehouseCode, storTypeNo,str1,true);
+        str2 = WmsUtil.strOrder(warehouseCode, storTypeNo,str2,true);
 
         ret = str1.compareTo(str2);
         return ret;

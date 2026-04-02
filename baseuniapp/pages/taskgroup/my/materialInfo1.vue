@@ -10,16 +10,16 @@
 		</view>
 			<view class="materialInfo-box" v-for="(item,index) in materialList" :key="index" @tap="backFirst(item)">
 				<view class="material-detail">
-					物料件号：<text>{{item.goodsNo}}</text>
+					物料件号：<text>{{item.materialCode}}</text>
 				</view>
 				<view class="material-detail">
-					物料名称：<text>{{item.goodsName}}</text>
+					物料名称：<text>{{item.materialName}}</text>
 				</view>
 				<view class="material-detail">
 					供应商编码：<text>{{item.supplyNo}}</text>
 				</view>
 				<view class="material-detail">
-					供应商名称：<text>{{item.supplyName}}</text>
+					供应商名称：<text>{{item.supplierName}}</text>
 				</view>
 				<view class="material-detail">
 					每箱数量：<text>{{item.eachDBoxNum}}</text>
@@ -181,8 +181,8 @@
 				
 				this.$http.get(url,{
 					params:{
-						goodsNo:this.goodsNum,
-						goodsName:this.goodsNa,
+						materialCode:this.goodsNum,
+						materialName:this.goodsNa,
 						pageSize:this.pageSize,
 						pageNo:this.pageNo
 					}
@@ -202,13 +202,13 @@
 					let pages = getCurrentPages();
 					let prevPage = pages[pages.length - 2]; //上一个页面
 					console.log(prevPage.$vm.buildColTask,'执行了')
-					prevPage.$vm.buildColTask.goodsNo = item.goodsNo
-					prevPage.$vm.buildColTask.goodsNo = item.goodsNo
-					prevPage.$vm.buildColTask.goodsName = item.goodsName
-					prevPage.$vm.buildColTask.suplyCode = item.supplyNo
-					prevPage.$vm.buildColTask.suplyName = item.supplyName
+					prevPage.$vm.buildColTask.materialCode = item.materialCode
+					prevPage.$vm.buildColTask.materialCode = item.materialCode
+					prevPage.$vm.buildColTask.materialName = item.materialName
+					prevPage.$vm.buildColTask.supplierCode = item.supplyNo
+					prevPage.$vm.buildColTask.supplierName = item.supplierName
 					prevPage.$vm.buildColTask.eachDBoxNum = item.eachDBoxNum
-					prevPage.$vm.buildColTask.whNo = item.whNo
+					prevPage.$vm.buildColTask.warehouseCode = item.warehouseCode
 					uni.navigateBack(1)
 				}else{
 					uni.showModal({

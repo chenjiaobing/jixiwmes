@@ -305,7 +305,7 @@ public class CallingInterfaceControler {
             int dataType = data.getInt("dataType");
             if (baseGoodsPage != null) {
                 LambdaQueryWrapper<BaseGoods> qw = new LambdaQueryWrapper<>();
-                qw.eq(BaseGoods::getGoodsNo, baseGoodsPage.getGoodsNo());
+                qw.eq(BaseGoods::getMaterialCode, baseGoodsPage.getMaterialCode());
                 BaseGoods baseGoods1 = baseGoodsService.getOne(qw);
 
                 BeanUtils.copyProperties(baseGoodsPage, baseGoods);
@@ -327,7 +327,7 @@ public class CallingInterfaceControler {
                 //是否启用入库批
                 baseGoods.setIsBatch(0);
                 //物料编码外部
-                baseGoods.setGoodsNoOut(baseGoods.getGoodsNo());
+                baseGoods.setMaterialCodeOut(baseGoods.getMaterialCode());
                 //库存上限
                 baseGoods.setMaxStock("100");
                 //库存下限
@@ -348,25 +348,25 @@ public class CallingInterfaceControler {
                 if (dataType == CommonConstant2022.DATATYPE_ZERO) {
                     List<BaseGoodsSupply> baseGoodsSupplyList = new ArrayList<>();
                     BaseGoodsSupply baseGoodsSupply = new BaseGoodsSupply();
-                    baseGoodsSupply.setSupplyName(baseGoodsPage.getSupplyName());
+                    baseGoodsSupply.setSupplierName(baseGoodsPage.getSupplierName());
                     baseGoodsSupply.setSupplyNo(baseGoodsPage.getSupplyNo());
-                    baseGoodsSupply.setGoodsNo(baseGoodsPage.getGoodsNo());
-                    baseGoodsSupply.setGoodsName(baseGoodsPage.getGoodsName());
+                    baseGoodsSupply.setMaterialCode(baseGoodsPage.getMaterialCode());
+                    baseGoodsSupply.setMaterialName(baseGoodsPage.getMaterialName());
                     baseGoodsSupply.setDmBoxNum("4");
                     baseGoodsSupply.setDmNum("5");
                     baseGoodsSupply.setEachDBoxNum("20");
                     baseGoodsSupply.setMianjianType("mianjian");
                     baseGoodsSupply.setIsSongjian(0);
                     baseGoodsSupply.setIsStack("0");
-                    baseGoodsSupply.setWhNo(baseGoodsPage.getWhNo());
-                    baseGoodsSupply.setSupplyGoodsNo(baseGoodsPage.getGoodsNo());
+                    baseGoodsSupply.setWarehouseCode(baseGoodsPage.getWarehouseCode());
+                    baseGoodsSupply.setSupplyGoodsNo(baseGoodsPage.getMaterialCode());
                     baseGoodsSupplyList.add(baseGoodsSupply);
                     baseGoodsPage.setBaseGoodsSupplyList(baseGoodsSupplyList);
                     if (baseGoods1 != null) {
                         //查询物料供应商子数据
                         LambdaQueryWrapper<BaseGoodsSupply> qw2 = new LambdaQueryWrapper<>();
-                        qw2.eq(BaseGoodsSupply::getWhNo, baseGoodsPage.getWhNo());
-                        qw2.eq(BaseGoodsSupply::getGoodsNo, baseGoodsPage.getGoodsNo());
+                        qw2.eq(BaseGoodsSupply::getWarehouseCode, baseGoodsPage.getWarehouseCode());
+                        qw2.eq(BaseGoodsSupply::getMaterialCode, baseGoodsPage.getMaterialCode());
                         BaseGoodsSupply baseGoodsSupplycx = baseGoodsSupplyService.getOne(qw2, false);
                         if (baseGoodsSupplycx != null) {
                             //仓库 TODO 单表修改
@@ -375,18 +375,18 @@ public class CallingInterfaceControler {
                             List<BaseGoodsSupply> baseGoodsSupplieslist1 = new ArrayList<>();
                             //物料供应商子数据
                             BaseGoodsSupply baseGoodsSupply1 = new BaseGoodsSupply();
-                            baseGoodsSupply1.setSupplyName(baseGoodsPage.getSupplyName());
+                            baseGoodsSupply1.setSupplierName(baseGoodsPage.getSupplierName());
                             baseGoodsSupply1.setSupplyNo(baseGoodsPage.getSupplyNo());
-                            baseGoodsSupply1.setGoodsNo(baseGoodsPage.getGoodsNo());
-                            baseGoodsSupply1.setGoodsName(baseGoodsPage.getGoodsName());
+                            baseGoodsSupply1.setMaterialCode(baseGoodsPage.getMaterialCode());
+                            baseGoodsSupply1.setMaterialName(baseGoodsPage.getMaterialName());
                             baseGoodsSupply1.setDmBoxNum("4");
                             baseGoodsSupply1.setDmNum("5");
                             baseGoodsSupply1.setEachDBoxNum("20");
                             baseGoodsSupply1.setMianjianType("mianjian");
                             baseGoodsSupply1.setIsSongjian(0);
                             baseGoodsSupply1.setIsStack("0");
-                            baseGoodsSupply1.setSupplyGoodsNo(baseGoodsPage.getGoodsNo());
-                            baseGoodsSupply1.setWhNo(baseGoodsPage.getWhNo());
+                            baseGoodsSupply1.setSupplyGoodsNo(baseGoodsPage.getMaterialCode());
+                            baseGoodsSupply1.setWarehouseCode(baseGoodsPage.getWarehouseCode());
                             baseGoodsSupplieslist1.add(baseGoodsSupply1);
                             baseGoodsSupplyService.save(baseGoodsSupply1);
                             //物料运输子仓位
@@ -441,7 +441,7 @@ public class CallingInterfaceControler {
                 List<BusiDayPlan> BusiDayPlanlist = new ArrayList<>();
                 //查询仓库
                 LambdaQueryWrapper<ConfWh> confWhqw = new LambdaQueryWrapper<>();
-                confWhqw.eq(ConfWh::getWhNo, BusiDayPlanlists.get(0).getWhNo());
+                confWhqw.eq(ConfWh::getWarehouseCode, BusiDayPlanlists.get(0).getWarehouseCode());
                 ConfWh confWh = confWhService.getOne(confWhqw);
                 for (BusiDayPlan busiDayPlan : BusiDayPlanlists) {
                     //校验字段
@@ -449,7 +449,7 @@ public class CallingInterfaceControler {
                     busiDayPlan.setNum(Integer.parseInt(busiDayPlan.getNums()));
                     busiDayPlan.setSysOrgCode(CommonConstant2022.DEFAULT_SYSORGCODE);
                     LambdaQueryWrapper<BaseGoods> basegoodsqw = new LambdaQueryWrapper<>();
-                    basegoodsqw.eq(BaseGoods::getGoodsNo, busiDayPlan.getPartCode());
+                    basegoodsqw.eq(BaseGoods::getMaterialCode, busiDayPlan.getPartCode());
                     //查询物料
                     BaseGoods baseGoods = baseGoodsService.getOne(basegoodsqw);
                     //订单类别(0-TO_C订单，1-TO_B订单)
@@ -468,7 +468,7 @@ public class CallingInterfaceControler {
                     busiDayPlan.setPlanType("1");
                     busiDayPlan.setFaliaoDate(new Date());
                     busiDayPlan.setJsonBdt(data.toString());
-                    if (confWh.getWhName().contains(CommonConstant2022.WHNO_BAOSHUI)) {
+                    if (confWh.getWhName().contains(CommonConstant2022.warehouseCode_BAOSHUI)) {
                         busiDayPlan.setCustomsStatus(CommonConstant2022.CUSTOMS_WQR);
                     }
                     BusiDayPlanlist.add(busiDayPlan);
@@ -478,7 +478,7 @@ public class CallingInterfaceControler {
                 wq.eq(BusiDayPlan::getOmsOrderid, BusiDayPlanlist.get(0).getOmsOrderid());
                 BusiDayPlan busiDayPlanxy = busiDayPlanService.getOne(wq, false);
 //                    for (BusiDayPlan busiDayPlan : BusiDayPlanlist) {
-//                        Boolean stockbdt = this.getStockbdt(busiDayPlan.getWhNo(), busiDayPlan.getNum(), null, busiDayPlan.getPartCode(), busiDayPlan.getSupCusCode(), busiDayPlan.getImGoodsType(), busiDayPlan.getImGoodsTypes(),busiDayPlan.getNoo());
+//                        Boolean stockbdt = this.getStockbdt(busiDayPlan.getWarehouseCode(), busiDayPlan.getNum(), null, busiDayPlan.getPartCode(), busiDayPlan.getSupCusCode(), busiDayPlan.getImGoodsType(), busiDayPlan.getImGoodsTypes(),busiDayPlan.getNoo());
 //                        if (stockbdt) {
 //                        } else {
 //                            listString.add(busiDayPlan.getPartCode() + ",");
@@ -533,7 +533,7 @@ public class CallingInterfaceControler {
                     for (BusiOmInfo busiOmInfo : busiOmPage.getBusiOmInfoList()) {
                         //查询物料
                         LambdaQueryWrapper<BaseGoods> basegoodsqw = new LambdaQueryWrapper<>();
-                        basegoodsqw.eq(BaseGoods::getGoodsNo, busiOmInfo.getGoodsNo());
+                        basegoodsqw.eq(BaseGoods::getMaterialCode, busiOmInfo.getMaterialCode());
                         //查询物料
                         BaseGoods baseGoods = baseGoodsService.getOne(basegoodsqw, false);
                         busiOmInfo.setUnit(baseGoods.getBasicUnit());
@@ -541,10 +541,10 @@ public class CallingInterfaceControler {
                         busiOmInfo.setPlanNum(new BigDecimal(busiOmInfo.getPlanNum2()));
                         busiOmInfo.setKclx("yb");
                         busiOmInfoList.add(busiOmInfo);
-//                            Boolean stockbdt = this.getStockbdt(busiOmPage.getWhNo(), Integer.parseInt(busiOmInfo.getPlanNum().toString()), null, busiOmInfo.getGoodsNo(), busiOmPage.getSuplyCode(), "yb", busiOmInfo.getImGoodsType(),null);
+//                            Boolean stockbdt = this.getStockbdt(busiOmPage.getWarehouseCode(), Integer.parseInt(busiOmInfo.getPlanNum().toString()), null, busiOmInfo.getMaterialCode(), busiOmPage.getSupplierCode(), "yb", busiOmInfo.getImGoodsType(),null);
 //                            if (stockbdt) {
 //                            } else {
-//                                listString.add(busiOmInfo.getGoodsNo() + ",");
+//                                listString.add(busiOmInfo.getMaterialCode() + ",");
 //                            }
                     }
                 }
@@ -564,7 +564,7 @@ public class CallingInterfaceControler {
                 List<BusiDayPlan> BusiDayPlanlist = new ArrayList<>();
                 //查询仓库
                 LambdaQueryWrapper<ConfWh> confWhqw = new LambdaQueryWrapper<>();
-                confWhqw.eq(ConfWh::getWhNo, BusiDayPlanlists.get(0).getWhNo());
+                confWhqw.eq(ConfWh::getWarehouseCode, BusiDayPlanlists.get(0).getWarehouseCode());
                 ConfWh confWh = confWhService.getOne(confWhqw);
                 for (BusiDayPlan busiDayPlan : BusiDayPlanlists) {
                     //校验字段
@@ -572,7 +572,7 @@ public class CallingInterfaceControler {
                     busiDayPlan.setNum(Integer.parseInt(busiDayPlan.getNums()));
                     busiDayPlan.setSysOrgCode(CommonConstant2022.DEFAULT_SYSORGCODE);
                     LambdaQueryWrapper<BaseGoods> basegoodsqw = new LambdaQueryWrapper<>();
-                    basegoodsqw.eq(BaseGoods::getGoodsNo, busiDayPlan.getPartCode());
+                    basegoodsqw.eq(BaseGoods::getMaterialCode, busiDayPlan.getPartCode());
                     //查询物料
                     BaseGoods baseGoods = baseGoodsService.getOne(basegoodsqw);
                     //订单类别(0-TO_C订单，1-TO_B订单)
@@ -591,7 +591,7 @@ public class CallingInterfaceControler {
                     busiDayPlan.setPlanType("1");
                     busiDayPlan.setFaliaoDate(new Date());
                     busiDayPlan.setJsonBdt(data.toString());
-                    if (confWh.getWhName().contains(CommonConstant2022.WHNO_BAOSHUI)) {
+                    if (confWh.getWhName().contains(CommonConstant2022.warehouseCode_BAOSHUI)) {
                         busiDayPlan.setCustomsStatus(CommonConstant2022.CUSTOMS_WQR);
                     }
                     BusiDayPlanlist.add(busiDayPlan);
@@ -612,7 +612,7 @@ public class CallingInterfaceControler {
                         busiIm.setState(CommonConstant2022.LIHUO_ZT);
                         busiImService.updateById(busiIm);
                         BusiIm busiIm1 = new BusiIm();
-                        List<String> userName = busiImService.getUserName(busiIm1.getWhNo());
+                        List<String> userName = busiImService.getUserName(busiIm1.getWarehouseCode());
                         StringBuilder str = new StringBuilder("admin");
 
                         for (String s : userName) {
@@ -631,7 +631,7 @@ public class CallingInterfaceControler {
                         qw2.eq(BusiImInfo::getImNo, busiIm.getImNo());
                         List<BusiImInfo> list = busiImInfoService.list(qw2);
                         for (BusiImInfo busiImInfo : list) {
-                            baseGoodsService.updateGoodsDel(busiImInfo.getGoodsNo(),"0");
+                            baseGoodsService.updateGoodsDel(busiImInfo.getMaterialCode(),"0");
                         }
                     } else if (bdtState.getOrderStatusCn().equals(CommonConstant2022.LIHUO_BH)) {
                         LambdaQueryWrapper<BusiIm> qw = new LambdaQueryWrapper<>();
@@ -651,7 +651,7 @@ public class CallingInterfaceControler {
                         }
                         busiTaskImService.updateBatchById(busiTaskImlist2);
                         BusiIm busiIm1 = new BusiIm();
-                        List<String> userName = busiImService.getUserName(busiIm1.getWhNo());
+                        List<String> userName = busiImService.getUserName(busiIm1.getWarehouseCode());
                         StringBuilder str = new StringBuilder("admin");
                         for (String s : userName) {
                             str.append(',').append(s);
@@ -796,7 +796,7 @@ public class CallingInterfaceControler {
         } else if ("WDZLTB".equals(type)) {
             ConfWh confWh = (ConfWh) this.dataTreating(result, type);
             LambdaQueryWrapper<ConfWh> qw = new LambdaQueryWrapper<>();
-            qw.eq(ConfWh::getWhNo, confWh.getWhNo());
+            qw.eq(ConfWh::getWarehouseCode, confWh.getWarehouseCode());
             int dataType = data.getInt("dataType");
             ConfWh confWh1 = confWhService.getOne(qw);
             if (confWh != null) {
@@ -1021,13 +1021,13 @@ public class CallingInterfaceControler {
             List<BusiDayPlan> BusiDayPlanlist = new ArrayList<>();
             //查询仓库
             LambdaQueryWrapper<ConfWh> confWhqw = new LambdaQueryWrapper<>();
-            confWhqw.eq(ConfWh::getWhNo, BusiDayPlanlists.get(0).getWhNo());
+            confWhqw.eq(ConfWh::getWarehouseCode, BusiDayPlanlists.get(0).getWarehouseCode());
             ConfWh confWh = confWhService.getOne(confWhqw);
             for (BusiDayPlan busiDayPlan : BusiDayPlanlists) {
                 busiDayPlan.setNum(Integer.parseInt(busiDayPlan.getNums()));
                 busiDayPlan.setSysOrgCode(CommonConstant2022.DEFAULT_SYSORGCODE);
                 LambdaQueryWrapper<BaseGoods> basegoodsqw = new LambdaQueryWrapper<>();
-                basegoodsqw.eq(BaseGoods::getGoodsNo, busiDayPlan.getPartCode());
+                basegoodsqw.eq(BaseGoods::getMaterialCode, busiDayPlan.getPartCode());
                 //查询物料
                 BaseGoods baseGoods = baseGoodsService.getOne(basegoodsqw);
 
@@ -1046,7 +1046,7 @@ public class CallingInterfaceControler {
                 busiDayPlan.setSysOrgCode("A01");
                 busiDayPlan.setPlanType("1");
                 busiDayPlan.setFaliaoDate(new Date());
-                if (confWh.getWhName().contains(CommonConstant2022.WHNO_BAOSHUI)) {
+                if (confWh.getWhName().contains(CommonConstant2022.warehouseCode_BAOSHUI)) {
                     busiDayPlan.setCustomsStatus(CommonConstant2022.CUSTOMS_WQR);
                 }
                 BusiDayPlanlist.add(busiDayPlan);
@@ -1056,7 +1056,7 @@ public class CallingInterfaceControler {
             wq.eq(BusiDayPlan::getOmsOrderid, BusiDayPlanlist.get(0).getOmsOrderid());
             BusiDayPlan busiDayPlanxy = busiDayPlanService.getOne(wq, false);
 //            for (BusiDayPlan busiDayPlan : BusiDayPlanlist) {
-//                Boolean stockbdt = this.getStockbdt(busiDayPlan.getWhNo(), busiDayPlan.getNum(), null, busiDayPlan.getPartCode(), busiDayPlan.getSupCusCode(),busiDayPlan.getImGoodsType(),busiDayPlan.getImGoodsTypes(),busiDayPlan.getNoo());
+//                Boolean stockbdt = this.getStockbdt(busiDayPlan.getWarehouseCode(), busiDayPlan.getNum(), null, busiDayPlan.getPartCode(), busiDayPlan.getSupCusCode(),busiDayPlan.getImGoodsType(),busiDayPlan.getImGoodsTypes(),busiDayPlan.getNoo());
 //                if(stockbdt){
 //                }else {
 //                    listString.add(busiDayPlan.getPartCode()+",");
@@ -1112,13 +1112,13 @@ public class CallingInterfaceControler {
             List<BusiDayPlan> BusiDayPlanlist = new ArrayList<>();
             //查询仓库
             LambdaQueryWrapper<ConfWh> confWhqw = new LambdaQueryWrapper<>();
-            confWhqw.eq(ConfWh::getWhNo, BusiDayPlanlists.get(0).getWhNo());
+            confWhqw.eq(ConfWh::getWarehouseCode, BusiDayPlanlists.get(0).getWarehouseCode());
             ConfWh confWh = confWhService.getOne(confWhqw);
             for (BusiDayPlan busiDayPlan : BusiDayPlanlists) {
                 busiDayPlan.setNum(Integer.parseInt(busiDayPlan.getNums()));
                 busiDayPlan.setSysOrgCode(CommonConstant2022.DEFAULT_SYSORGCODE);
                 LambdaQueryWrapper<BaseGoods> basegoodsqw = new LambdaQueryWrapper<>();
-                basegoodsqw.eq(BaseGoods::getGoodsNo, busiDayPlan.getPartCode());
+                basegoodsqw.eq(BaseGoods::getMaterialCode, busiDayPlan.getPartCode());
                 //查询物料
                 BaseGoods baseGoods = baseGoodsService.getOne(basegoodsqw);
                 LambdaQueryWrapper<BusiDayPlan> qw = new LambdaQueryWrapper<>();
@@ -1140,7 +1140,7 @@ public class CallingInterfaceControler {
                 busiDayPlan.setSysOrgCode("A01");
                 busiDayPlan.setPlanType("1");
                 busiDayPlan.setFaliaoDate(new Date());
-                if (confWh.getWhName().contains(CommonConstant2022.WHNO_BAOSHUI)) {
+                if (confWh.getWhName().contains(CommonConstant2022.warehouseCode_BAOSHUI)) {
                     busiDayPlan.setCustomsStatus(CommonConstant2022.CUSTOMS_WQR);
                 }
                 BusiDayPlanlist.add(busiDayPlan);
@@ -1150,7 +1150,7 @@ public class CallingInterfaceControler {
             wq.eq(BusiDayPlan::getOmsOrderid, BusiDayPlanlist.get(0).getOmsOrderid());
             BusiDayPlan busiDayPlanxy = busiDayPlanService.getOne(wq, false);
 //            for (BusiDayPlan busiDayPlan : BusiDayPlanlist) {
-//                Boolean stockbdt = this.getStockbdt(busiDayPlan.getWhNo(), busiDayPlan.getNum(), null, busiDayPlan.getPartCode(), busiDayPlan.getSupCusCode(),busiDayPlan.getImGoodsType(),busiDayPlan.getImGoodsTypes(),busiDayPlan.getNoo());
+//                Boolean stockbdt = this.getStockbdt(busiDayPlan.getWarehouseCode(), busiDayPlan.getNum(), null, busiDayPlan.getPartCode(), busiDayPlan.getSupCusCode(),busiDayPlan.getImGoodsType(),busiDayPlan.getImGoodsTypes(),busiDayPlan.getNoo());
 //                if(stockbdt){
 //                }else {
 //                    listString.add(busiDayPlan.getPartCode()+",");
@@ -1723,13 +1723,13 @@ public class CallingInterfaceControler {
                                Integer num,
                                String outmType,
                                String goodNo,
-                               String suplyCode,
+                               String supplierCode,
                                String kctype,
                                String useType,
                                String goodsBatch) {
         Boolean fla = false;
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-        qwStockWv.eq(BusiStockWv::getWhNo, whon);
+        qwStockWv.eq(BusiStockWv::getWarehouseCode, whon);
         qwStockWv.gt(BusiStockWv::getStockNum, 0);
         qwStockWv.gt(BusiStockWv::getUseableNum, 0);
         if (StringUtils.isNotEmpty(outmType)) {
@@ -1737,8 +1737,8 @@ public class CallingInterfaceControler {
         }
         qwStockWv.eq(BusiStockWv::getStorageType, kctype);
 
-        qwStockWv.eq(BusiStockWv::getGoodsNo, goodNo);
-        qwStockWv.eq(BusiStockWv::getSuplyCode, suplyCode);
+        qwStockWv.eq(BusiStockWv::getMaterialCode, goodNo);
+        qwStockWv.eq(BusiStockWv::getSupplierCode, supplierCode);
         if (StringUtils.isNotEmpty(goodsBatch)) {
             qwStockWv.eq(BusiStockWv::getImBatchNo, goodsBatch);
         }
@@ -1792,23 +1792,23 @@ public class CallingInterfaceControler {
         qw.eq(BusiStockWv::getStorageType, "lp").or().eq(BusiStockWv::getStorageType, "blp");
         if ("0".equals(qryType)) {
             if (StringUtils.isNotEmpty(customerCode)) {
-                qw.in(BusiStockWv::getSuplyCode, customerCode);
+                qw.in(BusiStockWv::getSupplierCode, customerCode);
             }
             if (StringUtils.isNotEmpty(goodsId)) {
-                qw.in(BusiStockWv::getGoodsNo, goodsId);
+                qw.in(BusiStockWv::getMaterialCode, goodsId);
             }
             if (StringUtils.isNotEmpty(siteCode)) {
-                qw.in(BusiStockWv::getWhNo, siteCode);
+                qw.in(BusiStockWv::getWarehouseCode, siteCode);
             }
             list = stockService.list(qw);
         } else if ("1".equals(qryType)) {
             if (StringUtils.isNotEmpty(siteCode)) {
-                qw.in(BusiStockWv::getWhNo, siteCode);
+                qw.in(BusiStockWv::getWarehouseCode, siteCode);
             }
             list = stockService.list(qw);
         } else if ("2".equals(qryType)) {
             if (StringUtils.isNotEmpty(customerCode)) {
-                qw.in(BusiStockWv::getSuplyCode, customerCode);
+                qw.in(BusiStockWv::getSupplierCode, customerCode);
             }
             list = stockService.list(qw);
         }
@@ -1898,11 +1898,11 @@ public class CallingInterfaceControler {
             if ("盘点".equals(data.getString("serviceType"))) {
                 if ("按库位".equals(data.getString("opType"))) {
                     LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-                    //qwStockWv.eq(BusiStockWv::getWhNo,siteCode);
+                    //qwStockWv.eq(BusiStockWv::getWarehouseCode,siteCode);
                     qwStockWv.gt(BusiStockWv::getStockNum, 0);
                     qwStockWv.gt(BusiStockWv::getUseableNum, 0);
                     qwStockWv.eq(BusiStockWv::getStorageType, "lp").or().eq(BusiStockWv::getStorageType, "blp");
-                    qwStockWv.eq(BusiStockWv::getSuplyCode, data.getString("customerCode"));
+                    qwStockWv.eq(BusiStockWv::getSupplierCode, data.getString("customerCode"));
                     qwStockWv.eq(BusiStockWv::getStorageCode, data.getString("currentLocationCode"));
                     List<BusiStockWv> busiStockWvlist = stockService.list(qwStockWv);
                     if (CollectionUtils.isEmpty(busiStockWvlist)) {
@@ -1919,12 +1919,12 @@ public class CallingInterfaceControler {
                     }
                 } else if ("按物料编码".equals(data.getString("opType"))) {
                     LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-                    //qwStockWv.eq(BusiStockWv::getWhNo,siteCode);
+                    //qwStockWv.eq(BusiStockWv::getWarehouseCode,siteCode);
                     qwStockWv.gt(BusiStockWv::getStockNum, 0);
                     qwStockWv.gt(BusiStockWv::getUseableNum, 0);
                     qwStockWv.eq(BusiStockWv::getStorageType, "lp").or().eq(BusiStockWv::getStorageType, "blp");
-                    qwStockWv.eq(BusiStockWv::getGoodsNo, data.getString("goodsSku"));
-                    qwStockWv.eq(BusiStockWv::getSuplyCode, data.getString("customerCode"));
+                    qwStockWv.eq(BusiStockWv::getMaterialCode, data.getString("goodsSku"));
+                    qwStockWv.eq(BusiStockWv::getSupplierCode, data.getString("customerCode"));
                     List<BusiStockWv> busiStockWvlist = stockService.list(qwStockWv);
                     if (CollectionUtils.isEmpty(busiStockWvlist)) {
                         throw new JeecgBootException("无需盘点");
@@ -1941,11 +1941,11 @@ public class CallingInterfaceControler {
 
                 } else if ("静盘".equals(data.getString("opType"))) {
                     LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-                    //qwStockWv.eq(BusiStockWv::getWhNo,siteCode);
+                    //qwStockWv.eq(BusiStockWv::getWarehouseCode,siteCode);
                     qwStockWv.gt(BusiStockWv::getStockNum, 0);
                     qwStockWv.gt(BusiStockWv::getUseableNum, 0);
                     qwStockWv.eq(BusiStockWv::getStorageType, "lp").or().eq(BusiStockWv::getStorageType, "blp");
-                    qwStockWv.eq(BusiStockWv::getSuplyCode, data.getString("customerCode"));
+                    qwStockWv.eq(BusiStockWv::getSupplierCode, data.getString("customerCode"));
                     List<BusiStockWv> busiStockWvlist = stockService.list(qwStockWv);
                     if (CollectionUtils.isEmpty(busiStockWvlist)) {
                         throw new JeecgBootException("无需盘点");
@@ -1974,23 +1974,23 @@ public class CallingInterfaceControler {
                         confChkUnit.setCurExecResult("成功");
                         String isMovePlate = confChkUnit.getIsMovePlate();
                         if ("Y".equals(isMovePlate)) {//生成动碰盘点
-                            List<BusiTaskImHis> list = busiTaskImHisService.getTaskImHisByDPP(confChkUnit.getWhNo(),confChkUnit.getStorTypeNo());
+                            List<BusiTaskImHis> list = busiTaskImHisService.getTaskImHisByDPP(confChkUnit.getWarehouseCode(),confChkUnit.getStorTypeNo());
                             List<BusiStockWv> listall = new ArrayList<>();
                             ApiZZPDPostPage apiPDPostPage = new ApiZZPDPostPage();
                             apiPDPostPage.setPdType(CommonConstant.TASK_TYPE_MINGPAN);
                             for (BusiTaskImHis busiTaskImHis : list) {
                                 String binnoFrom = "";
                                 String binnoTo = "";
-                                String goodsNo = "";
+                                String materialCode = "";
                                 binnoFrom = busiTaskImHis.getSourceStorage();
                                 binnoTo = busiTaskImHis.getTarStorage();
-                                goodsNo = busiTaskImHis.getGoodsNo();
+                                materialCode = busiTaskImHis.getMaterialCode();
                                 busiTaskImHis.setDealStatus("已生成盘点任务");
                                 busiTaskImHisService.updateById(busiTaskImHis);
                                 QueryWrapper<BusiStockWv> stockWvQueryWrapper = new QueryWrapper<BusiStockWv>();
                                 stockWvQueryWrapper.eq("STOR_TYPE_NO", confChkUnit.getStorTypeNo());
                                 stockWvQueryWrapper.eq("storage_Code", binnoFrom).or().eq("storage_Code", binnoTo);
-                                stockWvQueryWrapper.eq("goods_No", goodsNo);
+                                stockWvQueryWrapper.eq("goods_No", materialCode);
                                 List<BusiStockWv> list1 = busiStockWvService.list(stockWvQueryWrapper);
                                 listall.addAll(list1);
                             }
@@ -2016,12 +2016,12 @@ public class CallingInterfaceControler {
                 }
             } else if ("移库".equals(data.getString("serviceType"))) {
                 LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
-                qwStockWv.eq(BusiStockWv::getWhNo, siteCode);
+                qwStockWv.eq(BusiStockWv::getWarehouseCode, siteCode);
                 qwStockWv.gt(BusiStockWv::getStockNum, 0);
                 qwStockWv.gt(BusiStockWv::getUseableNum, 0);
                 qwStockWv.eq(BusiStockWv::getStorageCode, data.getString("currentLocationCode"));
-                qwStockWv.eq(BusiStockWv::getGoodsNo, data.getString("goodsSku"));
-                qwStockWv.eq(BusiStockWv::getSuplyCode, data.getString("customerCode"));
+                qwStockWv.eq(BusiStockWv::getMaterialCode, data.getString("goodsSku"));
+                qwStockWv.eq(BusiStockWv::getSupplierCode, data.getString("customerCode"));
                 qwStockWv.eq(BusiStockWv::getStorageCode, data.getString("currentLocationCode"));
                 List<BusiStockWv> busiStockWvlist = stockService.list(qwStockWv);
                 //本次
@@ -2077,7 +2077,7 @@ public class CallingInterfaceControler {
                 busiOmPage.setSysOrgCode("A01");
                 busiOmPage.setStatus("未完成");
                 busiOmPage.setPriority("0");
-                busiOmPage.setWhNo(siteCode);
+                busiOmPage.setWarehouseCode(siteCode);
                 busiOmPage.setIsGenerate("0");
                 busiOmPage.setOmType("ybjh");
                 busiOmPage.setNeedDept("总装");
@@ -2086,8 +2086,8 @@ public class CallingInterfaceControler {
                 busiOmPage.setPlanTime(new Date());
                 busiOmPage.setEndTime(new Date());
                 busiOmPage.setNumberOfPrepackages(data.getString("quantity"));
-                busiOmPage.setSuplyCode(data.getString("customerCode"));
-                busiOmPage.setSuplyName(data.getString("customerName"));
+                busiOmPage.setSupplierCode(data.getString("customerCode"));
+                busiOmPage.setSupplierName(data.getString("customerName"));
                 busiOmPage.setRemark(data.getString("serviceCode"));
                 //物料明细
                 JSONArray details = data.getJSONArray("details");
@@ -2100,18 +2100,18 @@ public class CallingInterfaceControler {
                     //物料总数量
                     BigDecimal sum = goodsquantity.multiply(quantitys);
                     BusiOmInfo busiOmInfo = new BusiOmInfo();
-                    busiOmInfo.setGoodsNo(jsonObject.getString("goodsSku"));
-                    busiOmInfo.setGoodsName(jsonObject.getString("goodsName"));
+                    busiOmInfo.setMaterialCode(jsonObject.getString("goodsSku"));
+                    busiOmInfo.setMaterialName(jsonObject.getString("materialName"));
                     busiOmInfo.setPlanNum(sum);
                     //查询物料主数据
                     LambdaQueryWrapper<BaseGoods> basegoodsqw = new LambdaQueryWrapper<>();
-                    basegoodsqw.eq(BaseGoods::getGoodsNo, jsonObject.getString("goodsSku"));
+                    basegoodsqw.eq(BaseGoods::getMaterialCode, jsonObject.getString("goodsSku"));
                     //查询物料
                     BaseGoods baseGoods = baseGoodsService.getOne(basegoodsqw);
                     busiOmInfo.setUnit(baseGoods.getBasicUnit());
                     busiOmInfo.setImGoodsType(data.getString("groupCode"));
-                    busiOmInfo.setSuplyCode(data.getString("customerCode"));
-                    busiOmInfo.setSuplyName(data.getString("customerName"));
+                    busiOmInfo.setSupplierCode(data.getString("customerCode"));
+                    busiOmInfo.setSupplierName(data.getString("customerName"));
                     busiOmInfoList.add(busiOmInfo);
 
                     busiOmPage.setBusiOmInfoList(busiOmInfoList);
@@ -2154,7 +2154,7 @@ public class CallingInterfaceControler {
                     bmsCostSource.setCostSoNo(code);
                     bmsCostSource.setCostSoSum(null);
                     bmsCostSource.setServiceCode(data.getString("serviceCode"));
-                    bmsCostSource.setWhNo(data.getString("siteCode"));
+                    bmsCostSource.setWarehouseCode(data.getString("siteCode"));
                     bmsCostSource.setCostSoUnit(data.getString("unit"));
                     bmsCostSource.setStatus("未完成");
                     bmsCostSourceService.save(bmsCostSource);
@@ -2171,7 +2171,7 @@ public class CallingInterfaceControler {
                     String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BMS_COST_SOURCE, "JFLY");
                     bmsCostSource.setCostSoNo(code);
                     bmsCostSource.setServiceCode(data.getString("serviceCode"));
-                    bmsCostSource.setWhNo(data.getString("siteCode"));
+                    bmsCostSource.setWarehouseCode(data.getString("siteCode"));
                     bmsCostSource.setCostSoSum(null);
                     bmsCostSource.setCostSoUnit(data.getString("unit"));
                     bmsCostSource.setStatus("未完成");
@@ -2189,7 +2189,7 @@ public class CallingInterfaceControler {
                     String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BMS_COST_SOURCE, "JFLY");
                     bmsCostSource.setCostSoNo(code);
                     bmsCostSource.setServiceCode(data.getString("serviceCode"));
-                    bmsCostSource.setWhNo(data.getString("siteCode"));
+                    bmsCostSource.setWarehouseCode(data.getString("siteCode"));
                     bmsCostSource.setCostSoSum(null);
                     bmsCostSource.setCostSoUnit(data.getString("unit"));
                     bmsCostSource.setStatus("未完成");
@@ -2208,7 +2208,7 @@ public class CallingInterfaceControler {
                 String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BMS_COST_SOURCE, "JFLY");
                 bmsCostSource.setCostSoNo(code);
                 bmsCostSource.setServiceCode(data.getString("serviceCode"));
-                bmsCostSource.setWhNo(data.getString("siteCode"));
+                bmsCostSource.setWarehouseCode(data.getString("siteCode"));
                 bmsCostSource.setCostSoSum(null);
                 bmsCostSource.setCostSoUnit(data.getString("unit"));
                 bmsCostSource.setStatus("未完成");
@@ -2226,7 +2226,7 @@ public class CallingInterfaceControler {
                 String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BMS_COST_SOURCE, "JFLY");
                 bmsCostSource.setCostSoNo(code);
                 bmsCostSource.setServiceCode(data.getString("serviceCode"));
-                bmsCostSource.setWhNo(data.getString("siteCode"));
+                bmsCostSource.setWarehouseCode(data.getString("siteCode"));
                 bmsCostSource.setCostSoSum(null);
                 bmsCostSource.setCostSoUnit(data.getString("unit"));
                 bmsCostSource.setStatus("未完成");

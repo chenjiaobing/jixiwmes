@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.busi.mapper.BusiOmInfoMapper">
+
+    <select id="getBusiOmInfoBcNo" resultType="com.base.modules.wms.busi.entity.BusiOmInfo">
+        SELECT
+        b.BC_NO,
+        ti.material_code,
+        ti.material_name,
+        ti.SOURCE_STORAGE ATTR5,
+        ti.PRODUCE_BATCH_NO BATCH_NO,
+        SUM( ti.TASK_NUM ) PLAN_NUM
+        FROM
+        BUSI_OM b
+        LEFT JOIN BUSI_TASK_IM ti ON ti.LINK_NO = b.OM_NO
+        WHERE ti.TAR_STORAGE IS NOT NULL AND ti.TASK_TYPE = 'faliao'
+        <if test="ids !=null and ids.size() > 0">
+            and b.ID IN
+            <foreach collection="ids" index="index" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        GROUP BY
+        b.BC_NO,
+        ti.material_code,
+        ti.material_name,
+        ti.SOURCE_STORAGE,
+        ti.PRODUCE_BATCH_NO
+    </select>
+
+    <delete id="deleteByMainId" parameterType="java.lang.String">
+        DELETE bgs
+        from busi_om_info bgs
+                 inner join busi_om bg on bgs.om_no = bg.om_no
+        where bg.id = #{mainId}
+    </delete>
+
+    <delete id="deleteByMainIdOracle" parameterType="java.lang.String">
+        DELETE
+        FROM busi_om_info bgs
+        WHERE EXISTS(
+                      SELECT 1
+                      FROM busi_om bg
+                      WHERE bgs.om_no = bg.om_no
+                        AND bg.id = #{mainId}
+                  );
+    </delete>
+
+    <select id="selectByMainId" parameterType="java.lang.String"
+            resultType="com.base.modules.wms.busi.entity.BusiOmInfo">
+        SELECT *
+        FROM busi_om_info
+        WHERE om_no = #{mainId}
+        ORDER BY LINE_ITEM_NO DESC
+    </select>
+    <select id="getBusiOmInfoPage" resultType="com.base.modules.wms.busi.entity.BusiOmInfo">
+        SELECT a.*
+        FROM busi_om_info a,
+             busi_om b
+        WHERE a.om_no = b.om_no
+          AND a.material_code = #{busiOm.materialCode}
+          AND a.suply_code = #{busiOm.supplierCode}
+          AND b.om_type = #{busiOm.attr1}
+          AND DATEDIFF(dd, b.END_TIME, #{busiOm.attr2}) = 0
+          AND b.work_class = #{busiOm.attr3}
+    </select>
+    <select id="getPlanNumAll" resultType="java.lang.Integer">
+        SELECT SUM(B.PLAN_NUM)
+        FROM busi_om A,
+             busi_om_info B
+        WHERE A.OM_NO = B.OM_NO
+          AND A.OM_TYPE = #{param.query15}
+          AND B.material_code = #{param.query04}
+          AND B.suply_code = #{param.query03}
+          AND A.work_class = #{param.query21}
+          AND DATEDIFF(dd, A.END_TIME, #{param.query22}) = 0
+    </select>
+
+    <select id="getExpressNoGroupBy" resultType="java.lang.Integer">
+        SELECT COUNT
+                   (*)
+        FROM (SELECT info.express_no FROM busi_om_info info WHERE info.OM_NO = #{omNo} GROUP BY info.express_no) temp
+    </select>
+    <select id="getOmInfoJoinOmList" resultType="com.base.modules.wms.busi.entity.BusiOmInfo">
+        SELECT
+        a.*
+        FROM
+        busi_om_info a,busi_om b
+        where a.OM_NO = b.OM_NO
+        <if test="param.materialCode != null and param.materialCode != ''">
+            AND A.material_code = #{param.materialCode}
+        </if>
+        <if test="param.supplierCode != null and param.supplierCode != ''">
+            AND a.suply_code = #{param.supplierCode}
+        </if>
+        <if test="param.attr1 != null and param.attr1 != ''">
+            AND b.need_dept in (${param.attr1})
+        </if>
+        <if test="param.attr2 != null and param.attr2 != ''">
+            AND b.om_type in (${param.attr2})
+        </if>
+        <if test="param.attr3 != null and param.attr3 != ''">
+            AND b.outm_type in (${param.attr3})
+        </if>
+        <if test="param.unit != null and param.unit != ''">
+            AND b.work_class = #{param.unit}
+        </if>
+        <if test="param.remark != null and param.remark != ''">
+            AND DATEDIFF(dd, b.PLAN_TIME, #{param.remark}) = 0
+        </if>
+        <choose>
+            <when test="param.sqlType != null and param.sqlType != '' and param.sqlType == 'Oracle'">
+                <if test="param.attr4 != null and param.attr3 != ''">
+                    AND TO_CHAR(b.plan_time, 'YYYY-MM-DD') &gt;= #{param.attr4}
+                </if>
+                <if test="param.attr5 != null and param.attr4 != ''">
+                    AND TO_CHAR(b.plan_time, 'YYYY-MM-DD') &lt;= #{param.attr5}
+                </if>
+            </when>
+            <otherwise>
+                <if test="param.attr4 != null and param.attr3 != ''">
+                    AND CONVERT ( VARCHAR ( 100 ), b.plan_time, 23 ) &gt;= #{param.attr4}
+                </if>
+                <if test="param.attr5 != null and param.attr4 != ''">
+                    AND CONVERT ( VARCHAR ( 100 ), b.plan_time, 23 ) &lt;= #{param.attr5}
+                </if>
+            </otherwise>
+        </choose>
+    </select>
+
+
+    <update id="saveState">
+        UPDATE oms_order_deal
+        SET wms_orderid=#{omNo}
+        WHERE oms_order_code = #{omsOrderid}
+    </update>
+</mapper>

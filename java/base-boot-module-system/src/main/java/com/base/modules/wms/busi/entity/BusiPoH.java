@@ -68,7 +68,7 @@ public class BusiPoH implements Serializable {
 	/**供应商名称*/
 	@Excel(name = "供应商名称", width = 15)
     @ApiModelProperty(value = "供应商名称")
-    private String supplyName;
+    private String supplierName;
 	/**联系人*/
 	@Excel(name = "联系人", width = 15)
     @ApiModelProperty(value = "联系人")
@@ -118,7 +118,7 @@ public class BusiPoH implements Serializable {
     /**仓库编号*/
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
     /**工厂*/
     @Excel(name = "工厂", width = 15)
     @ApiModelProperty(value = "工厂")

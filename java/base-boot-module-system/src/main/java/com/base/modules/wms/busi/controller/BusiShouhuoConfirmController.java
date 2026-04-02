@@ -109,7 +109,7 @@ public class BusiShouhuoConfirmController extends BaseController<BusiShouhuoConf
 		 QueryWrapper<BusiShouhuoConfirm> queryWrapper = QueryGenerator.initQueryWrapper(busiShouhuoConfirm, req.getParameterMap());
 		 if (StringUtils.isNotBlank(attr1)) {
 			 queryWrapper.like("tar_storage",attr1).or().like("stack_no",attr1)
-					 .or().like("goods_no",attr1);
+					 .or().like("material_code",attr1);
 		 }
 		 queryWrapper.lambda().eq(BusiShouhuoConfirm::getOperUser,sysUser.getWorkNo());
 		 Page<BusiShouhuoConfirm> page = new Page<BusiShouhuoConfirm>(pageNo, pageSize);

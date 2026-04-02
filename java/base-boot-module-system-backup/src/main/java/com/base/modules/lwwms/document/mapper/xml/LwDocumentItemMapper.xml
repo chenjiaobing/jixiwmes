@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.lwwms.document.mapper.LwDocumentItemMapper">
+
+	<delete id="deleteByMainId" parameterType="java.lang.String">
+		DELETE 
+		FROM  lw_document_item 
+		WHERE
+			 otid = #{mainId} 
+	</delete>
+	
+	<select id="selectByMainId" parameterType="java.lang.String" resultType="com.base.modules.lwwms.document.entity.LwDocumentItem">
+		SELECT * 
+		FROM  lw_document_item
+		WHERE
+			 otid = #{mainId} 
+	</select>
+</mapper>

@@ -11,5 +11,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IConfStrategyGrOrderByService extends IService<ConfStrategyGrOrderBy> {
 
-    ConfStrategyGrOrderBy getByWhNoStoreType(String whNo, String storeType);
+    ConfStrategyGrOrderBy getByWhNoStoreType(String warehouseCode, String storeType);
 }

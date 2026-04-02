@@ -80,7 +80,7 @@
 	export default {
 		data() {
 			return {
-				whNo:"",
+				warehouseCode:"",
 				data:[],
 				data2:[],
 				value:'',
@@ -131,7 +131,7 @@
 			this.form.query04 = 'L100'
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 		},
 		onReady() {
 		},
@@ -268,7 +268,7 @@
 				})
 				let data = {
 					listType:"SNFASaoMiaoBaoCun",// 操作类型
-					query02:this.whNo,// 仓库
+					query02:this.warehouseCode,// 仓库
 					query03:arr.join(","),// SN
 					// query08:this.form.query02,// 板号
 					query09:this.form.query04,// 库位属性
@@ -311,7 +311,7 @@
 							if(e == 'SX_KUWEI_SHUXING'){
 								let arr = []
 								res.data.result.map(item=>{
-									if(item.text == this.whNo){
+									if(item.text == this.warehouseCode){
 										arr.push({value: item.value, label: item.value })
 									}
 								})

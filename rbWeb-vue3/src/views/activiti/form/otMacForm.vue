@@ -285,7 +285,7 @@
             },
             // {
             //   title: this.$t('供应商代码'),
-            //   key: 'suplyCode',
+            //   key: 'supplierCode',
             //   type: FormTypes.sel_search,
             //   dictCode:"base_supply,supply_zh_name,supply_no",
             //   width:"200px",

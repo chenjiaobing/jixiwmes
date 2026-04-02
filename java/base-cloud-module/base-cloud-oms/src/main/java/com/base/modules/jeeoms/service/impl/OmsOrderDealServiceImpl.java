@@ -287,7 +287,7 @@ public class OmsOrderDealServiceImpl extends ServiceImpl<OmsOrderDealMapper, Oms
 		BusiOmPageVo busiOmPageVo = new BusiOmPageVo();
 		busiOmPageVo.setPlanTime(new Date());
 		busiOmPageVo.setPlanUser(omsOrderDeal.getOmsOrderCode());
-		busiOmPageVo.setWhNo(omsOrderDeal.getWhNo());//仓库编号
+		busiOmPageVo.setWarehouseCode(omsOrderDeal.getWarehouseCode());//仓库编号
 		busiOmPageVo.setOmsReceiverAddr(omsOrderDeal.getOmsReceiverAddr());//收货人详细地址
 		busiOmPageVo.setOmsShipmentsTrackingNumber(omsOrderDeal.getOmsShipmentsTrackingNumber());//发货快递单号
 		busiOmPageVo.setRemark(omsOrderDeal.getOmsExpressRemark());//快递备注
@@ -309,8 +309,8 @@ public class OmsOrderDealServiceImpl extends ServiceImpl<OmsOrderDealMapper, Oms
 				}
 			}
 			if (dataisolation != null && CollectionUtil.isNotEmpty(dataisolation.getSupplyNos())){
-				busiOmInfoVo.setSuplyCode(dataisolation.getSupplyNo()); // 供应商编码
-				busiOmInfoVo.setSuplyName(dataisolation.getSupplyNo()); // 供应商名称
+				busiOmInfoVo.setSupplierCode(dataisolation.getSupplyNo()); // 供应商编码
+				busiOmInfoVo.setSupplierName(dataisolation.getSupplyNo()); // 供应商名称
 			}
 
 			// 查询BOM
@@ -322,8 +322,8 @@ public class OmsOrderDealServiceImpl extends ServiceImpl<OmsOrderDealMapper, Oms
 					BusiOmInfoVo busiOmInfoVo2 = new BusiOmInfoVo();
 					BeanUtils.copyProperties(busiOmInfoVo, busiOmInfoVo2);
 
-					busiOmInfoVo.setGoodsNo(baseBomChild.getSonNo1()); // 物料编码
-					busiOmInfoVo.setGoodsName(baseBomChild.getGoodsZhName()); // 物料名称
+					busiOmInfoVo.setMaterialCode(baseBomChild.getSonNo1()); // 物料编码
+					busiOmInfoVo.setMaterialName(baseBomChild.getGoodsZhName()); // 物料名称
 					BigDecimal bomNum = NumberUtil.toBigDecimal(baseBomChild.getBomNum());
 
 					BigDecimal bigDecimal = NumberUtil.toBigDecimal(omsOrderDealDetail.getOmsBuyorderNumber());
@@ -332,8 +332,8 @@ public class OmsOrderDealServiceImpl extends ServiceImpl<OmsOrderDealMapper, Oms
 					busiOmInfoVos.add(busiOmInfoVo2);
 				}
 			}else {
-				busiOmInfoVo.setGoodsNo(omsOrderDealDetail.getOmsGoodsCode()); // 物料编码
-				busiOmInfoVo.setGoodsName(""); // 物料名称
+				busiOmInfoVo.setMaterialCode(omsOrderDealDetail.getOmsGoodsCode()); // 物料编码
+				busiOmInfoVo.setMaterialName(""); // 物料名称
 				busiOmInfoVo.setPlanNum(NumberUtil.toBigDecimal(omsOrderDealDetail.getOmsBuyorderNumber()));   // 数量
 				busiOmInfoVos.add(busiOmInfoVo);
 			}

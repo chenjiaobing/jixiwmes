@@ -37,8 +37,8 @@ public class BaseBomChildrenServiceImpl extends ServiceImpl<BaseBomChildrenMappe
 	}
 
 	@Override
-	public int checkNeedGoods(String needDate, String goodsNo, String binNo) {
-		return baseBomChildrenMapper.checkNeedGoods(needDate,goodsNo,binNo);
+	public int checkNeedGoods(String needDate, String materialCode, String binNo) {
+		return baseBomChildrenMapper.checkNeedGoods(needDate,materialCode,binNo);
 	}
 
 	@Override
@@ -47,13 +47,13 @@ public class BaseBomChildrenServiceImpl extends ServiceImpl<BaseBomChildrenMappe
 	}
 
 	@Override
-	public List<BaseBomChildren> selectByMainIdOrGoodsNo(String seq,String goodsNo) {
+	public List<BaseBomChildren> selectByMainIdOrGoodsNo(String seq,String materialCode) {
 		if(StringUtil.isNotEmpty(seq)){
 			return baseBomChildrenMapper.selectByMainId(seq);
 		}else{
 //			1,根据物料号获取SEQ
 			LambdaQueryWrapper<BaseBom> qwBom1 = new LambdaQueryWrapper<>();
-			qwBom1.eq(BaseBom::getMotherNo1,goodsNo);
+			qwBom1.eq(BaseBom::getMotherNo1,materialCode);
 			List<BaseBom> baseBoms = baseBomMapper.selectList(qwBom1);
 			 if(!CollectionUtils.isEmpty(baseBoms)){
 				 String seqtemp = baseBoms.get(0).getSeq();

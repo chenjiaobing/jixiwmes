@@ -20,5 +20,5 @@ public interface IBaseUserConfService extends IService<BaseUserConf> {
 
     void getSupplyAuth(QueryWrapper queryWrapper,String column);
     List<String> getSupplyAuth();
-    List<String> getWhNoAuth();
+    List<String> getWarehouseCodeAuth();
 }

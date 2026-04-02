@@ -121,7 +121,7 @@ public class OmsGoodsPage {
 	private String omsSuplyCode;
 	@Excel(name = "仓库编号", width = 15)
 	@ApiModelProperty(value = "仓库编号")
-	private String whNo;
+	private String warehouseCode;
 	@Excel(name = "有效期（天）", width = 15)
 	@ApiModelProperty(value = "有效期（天）")
 	private String actDay;

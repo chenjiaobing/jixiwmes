@@ -114,7 +114,7 @@ public class BaseUserConf implements Serializable {
     /**关联仓库*/
     @Excel(name = "关联仓库", width = 15)
     @ApiModelProperty(value = "关联仓库")
-    private java.lang.String whNo;
+    private java.lang.String warehouseCode;
     /**优先级*/
     @Excel(name = "优先级", width = 15)
     @ApiModelProperty(value = "优先级")

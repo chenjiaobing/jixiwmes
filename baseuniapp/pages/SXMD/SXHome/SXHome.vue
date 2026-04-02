@@ -1,6 +1,6 @@
 <template>
 	<view :style="$store.state.skin">
-		<titleBar :title="'WMS' + '-' + whNo_dictText" :showRight="false" :backIcon="false"></titleBar>
+		<titleBar :title="'WMS' + '-' + warehouseCode_dictText" :showRight="false" :backIcon="false"></titleBar>
 		<view class="content" v-for="(item,index) in swiperList" :key="index" @click="goPage(item)">
 			<view class="left">
 				<view class="bgc">
@@ -29,8 +29,8 @@
 			const globalProperties = appContext.config.globalProperties
 			
 			// 响应式数据
-			const whNo_dictText = ref("")
-			const whNo = ref("")
+			const warehouseCode_dictText = ref("")
+			const warehouseCode = ref("")
 			const swiperList = ref([])
 			const swiperList2 = ref([])
 			
@@ -47,14 +47,14 @@
 			})
 			
 			onShow(() => {
-				whNo_dictText.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo_dictText
-				whNo.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+				warehouseCode_dictText.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode_dictText
+				warehouseCode.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 				getDetails()
 			})
 			
 			onMounted(() => {
-				whNo_dictText.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo_dictText
-				whNo.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+				warehouseCode_dictText.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode_dictText
+				warehouseCode.value = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 				getDetails()
 				uInputClick2()
 			})
@@ -146,8 +146,8 @@
 			
 			return {
 				// 响应式数据
-				whNo_dictText,
-				whNo,
+				warehouseCode_dictText,
+				warehouseCode,
 				swiperList,
 				swiperList2,
 				

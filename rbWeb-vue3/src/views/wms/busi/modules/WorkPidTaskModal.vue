@@ -57,7 +57,7 @@
           {
             title: this.$t('件号名称'),
             align: 'center',
-            dataIndex: 'goodsName',
+            dataIndex: 'materialName',
           },
           {
             title: this.$t('加工数量'),

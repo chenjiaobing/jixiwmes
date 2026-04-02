@@ -58,6 +58,8 @@ import java.util.stream.Collectors;
 
 import static com.base.common.constant.CommonConstant.TASK_TYPE_CHUKU;
 import static com.base.common.constant.CommonConstant.*;
+import static com.base.common.constant.CommonConstant.TASK_TYPE_LIHUO;
+import static com.base.common.constant.CommonConstant.TASK_TYPE_XIAJIA;
 import static com.base.common.constant.CommonConstant2022.TASK_TYPE_NARU;
 import static com.base.common.constant.CommonConstant2022.TASK_TYPE_SHANGJIA;
 import static com.base.common.constant.CommonConstant2022.*;
@@ -267,7 +269,7 @@ public class ApiPostControler {
             BusiImInfo busiImInfo = busiImInfoService.lambdaQuery().
                     eq(BusiImInfo::getImNo, apiEntity.getQuery12()).
                     eq(BusiImInfo::getLineItemNo, busiTaskIm2.getLinkLineItemNo()).
-                    eq(BusiImInfo::getGoodsNo, apiEntity.getQuery14()).one();
+                    eq(BusiImInfo::getMaterialCode, apiEntity.getQuery14()).one();
             BusiTaskIm busiTaskIm = busiTaskImService.lambdaQuery()
                     .eq(BusiTaskIm::getId, apiEntity.getId()).one();
 
@@ -306,7 +308,7 @@ public class ApiPostControler {
             wmsPdaService.updaeTaskType01(apiEntity);
             try {
                 //修改物料长宽高重量
-                BaseGoods baseGoods = wmsGoodsUtil.getGoods(busiTaskIm.getGoodsNo());
+                BaseGoods baseGoods = wmsGoodsUtil.getGoods(busiTaskIm.getMaterialCode());
                 BaseGoods baseGoods1 = new BaseGoods();
                 BeanUtils.copyProperties(baseGoods,baseGoods1);
                 if (baseGoods != null) {
@@ -318,7 +320,7 @@ public class ApiPostControler {
                             !baseGoods1.getWidths().toString().equals(baseGoods.getLongs()) ||
                             !baseGoods1.getHeighs().toString().equals(baseGoods.getLongs());
                     if (fieldsChanged) {
-                        bdtPushInterface.acceptCommodityModification(baseGoods, apiEntity.getQuery29(), busiTaskIm.getWhNo());
+                        bdtPushInterface.acceptCommodityModification(baseGoods, apiEntity.getQuery29(), busiTaskIm.getWarehouseCode());
                     }
                 }
             } catch (Exception e) {
@@ -475,14 +477,14 @@ public class ApiPostControler {
                         .eq(BusiTaskIm::getLinkNo, query03).list();
                 for (BusiTaskIm busiTaskIm : busiTaskImlist) {
                     LambdaQueryWrapper<BaseGoods> qw3 = new LambdaQueryWrapper<>();
-                    qw3.eq(BaseGoods::getGoodsNo, busiTaskIm.getGoodsNo());
+                    qw3.eq(BaseGoods::getMaterialCode, busiTaskIm.getMaterialCode());
                     qw3.eq(BaseGoods::getIsDel, 1);
                     List<BaseGoods> list = baseGoodsService.list(qw3);
                     if (CollectionUtil.isNotEmpty(list)) {
-                        return Result.error(String.format("C234(04):%s物料未确认",busiTaskIm.getGoodsNo()));
+                        return Result.error(String.format("C234(04):%s物料未确认",busiTaskIm.getMaterialCode()));
                     }
                     //查询仓库配置参数表
-                    ConfWhControl confWhControl = (ConfWhControl) wmsRedisUtil.queryConfTableType("conf_wh_control", busiTaskIm.getWhNo(), null, null, null, null, null, null, null, null, null);
+                    ConfWhControl confWhControl = (ConfWhControl) wmsRedisUtil.queryConfTableType("conf_wh_control", busiTaskIm.getWarehouseCode(), null, null, null, null, null, null, null, null, null);
                     if (confWhControl != null) {
                         if (StringUtils.isNotEmpty(confWhControl.getTallyType()) && "1".equals(confWhControl.getTallyType())) {
                             //需要理货确认
@@ -680,13 +682,13 @@ public class ApiPostControler {
                     busiResourcePlan.setPlanNum(new BigDecimal("1"));
                     //仓库
                     if (CollectionUtil.isNotEmpty(list3)) {
-                        busiResourcePlan.setWhNo(list3.get(i).getWhNo());
+                        busiResourcePlan.setWarehouseCode(list3.get(i).getWarehouseCode());
                         //关联单号
                         busiResourcePlan.setLinkNo(list3.get(i).getExpressNo());
                         //供应商
-                        busiResourcePlan.setAttr1(list3.get(i).getSuplyCode());
+                        busiResourcePlan.setAttr1(list3.get(i).getSupplierCode());
                         //供应商名称
-                        busiResourcePlan.setAttr2(list3.get(i).getSuplyName());
+                        busiResourcePlan.setAttr2(list3.get(i).getSupplierName());
                     }
                     //包材
                     busiResourcePlan.setRemark(BAOCAI);
@@ -705,13 +707,13 @@ public class ApiPostControler {
                         //计划使用数量
                         busiResourcePlan2.setPlanNum(new BigDecimal("1"));
                         //仓库
-                        busiResourcePlan2.setWhNo(list3.get(i).getWhNo());
+                        busiResourcePlan2.setWarehouseCode(list3.get(i).getWarehouseCode());
                         //关联单号
                         busiResourcePlan2.setLinkNo(list3.get(i).getExpressNo());
                         //供应商
-                        busiResourcePlan2.setAttr1(list3.get(i).getSuplyCode());
+                        busiResourcePlan2.setAttr1(list3.get(i).getSupplierCode());
                         //供应商名称
-                        busiResourcePlan2.setAttr2(list3.get(i).getSuplyName());
+                        busiResourcePlan2.setAttr2(list3.get(i).getSupplierName());
                         busiResourcePlans.add(busiResourcePlan2);
                     }
                 }
@@ -768,13 +770,13 @@ public class ApiPostControler {
                         //计划使用数量
                         busiResourcePlan.setPlanNum(new BigDecimal("1"));
                         //仓库
-                        busiResourcePlan.setWhNo(list.get(0).getWhNo());
+                        busiResourcePlan.setWarehouseCode(list.get(0).getWarehouseCode());
                         //关联单号
                         busiResourcePlan.setLinkNo(list.get(0).getExpressNo());
                         //供应商
-                        busiResourcePlan.setAttr1(list.get(0).getSuplyCode());
+                        busiResourcePlan.setAttr1(list.get(0).getSupplierCode());
                         //供应商名称
-                        busiResourcePlan.setAttr2(list.get(0).getSuplyName());
+                        busiResourcePlan.setAttr2(list.get(0).getSupplierName());
                         //包材
                         busiResourcePlan.setRemark(BAOCAI);
                         busiResourcePlanService.save(busiResourcePlan);
@@ -925,7 +927,7 @@ public class ApiPostControler {
 //                        taskIm.setAttr4(stockNo);
                         busiTaskImService.updateById(busiTaskIm);
                         //优化，不用传任务进去
-                        resourseUseService.generateResourse(busiTaskIm.getWhNo(), busiTaskIm.getTaskNo(), busiTaskIm.getOperUser());
+                        resourseUseService.generateResourse(busiTaskIm.getWarehouseCode(), busiTaskIm.getTaskNo(), busiTaskIm.getOperUser());
                         linknolist.add(busiTaskIm.getOmsOrderid());
 
                         linkNo = list.get(0).getLinkNo();
@@ -1190,7 +1192,7 @@ public class ApiPostControler {
             qwTaskIm.eq(BusiTaskIm::getLinkNo, apiEntity.getQuery19());
             qwTaskIm.eq(BusiTaskIm::getTaskType, CommonConstant.TASK_TYPE_ECFJ);
             if (StringUtils.isNotEmpty(apiEntity.getQuery18())) {
-                qwTaskIm.eq(BusiTaskIm::getGoodsNo, apiEntity.getQuery18());
+                qwTaskIm.eq(BusiTaskIm::getMaterialCode, apiEntity.getQuery18());
             }
             qwTaskIm.eq(BusiTaskIm::getTaskStatus, CommonConstant2022.TASK_TALLYTYPE_WWC);
             List<BusiTaskIm> list = busiTaskImService.list(qwTaskIm);
@@ -1203,11 +1205,11 @@ public class ApiPostControler {
                 for (BusiTaskIm busiTaskIm : list) {
                     if (CollectionUtil.isNotEmpty(busiDayPlan1)) {
                         for (int i = 0; i < busiDayPlan1.size(); i++) {
-                            BusiDayPlan busiDayPlantemp = busiDayPlan1.get(i);
-                            if (StringUtils.isEmpty(busiDayPlantemp.getExpressNo())) {
+                            BusiDayPlan busiDayFactoryemp = busiDayPlan1.get(i);
+                            if (StringUtils.isEmpty(busiDayFactoryemp.getExpressNo())) {
                                 throw new JeecgBootException("C234(10):该波次中有面单为空不能二次分拣");
                             }
-                            if (busiDayPlantemp.getPartCode().equals(busiTaskIm.getGoodsNo())) {
+                            if (busiDayFactoryemp.getPartCode().equals(busiTaskIm.getMaterialCode())) {
 
                                 //操作
                                 apiEntity2.setUserNO("");
@@ -1315,7 +1317,7 @@ public class ApiPostControler {
             LambdaQueryWrapper<BusiTaskIm> qws = new LambdaQueryWrapper<>();
             qws.eq(BusiTaskIm::getLinkNo, apiEntity.getQuery03());
             qws.eq(BusiTaskIm::getTaskType, CommonConstant.TASK_TYPE_FANBAO);
-            qws.eq(BusiTaskIm::getGoodsNo, apiEntity.getQuery12());
+            qws.eq(BusiTaskIm::getMaterialCode, apiEntity.getQuery12());
             List<BusiTaskIm> BusiTaskImlist = busiTaskImService.list(qws);
             for (BusiTaskIm busiTaskIm : BusiTaskImlist) {
                 //操作人
@@ -1420,10 +1422,10 @@ public class ApiPostControler {
             busiTaskPandianHis.setImBatchNo(apiEntity.getQuery05());
         }
         if (StringUtil.isEmpty(apiEntity.getQuery06())) {
-            busiTaskPandianHis.setGoodsNo(apiEntity.getQuery06());
+            busiTaskPandianHis.setMaterialCode(apiEntity.getQuery06());
             if (TASK_TYPE_ANPAN.equals(apiEntity.getQuery07())) {
                 BaseGoods goods = wmsGoodsUtil.getGoods(apiEntity.getQuery06());
-                busiTaskPandianHis.setGoodsName(goods.getGoodsName());
+                busiTaskPandianHis.setMaterialName(goods.getMaterialName());
                 busiTaskPandianHis.setTaskUnit(goods.getBasicUnit());
             }
         }
@@ -1453,7 +1455,7 @@ public class ApiPostControler {
         BusiTaskIm one = busiTaskImService.getOne(queryWrapper);
         one.setReqTime(new Date());
         busiTaskImService.updateById(one);
-        BaseGoodsSupply goodsSupply = wmsGoodsUtil.getGoodsSup(one.getWhNo(), one.getGoodsNo(), one.getSuplyCode());
+        BaseGoodsSupply goodsSupply = wmsGoodsUtil.getGoodsSup(one.getWarehouseCode(), one.getMaterialCode(), one.getSupplierCode());
         String boxNum = goodsSupply.getEachDBoxNum() != null ? goodsSupply.getEachDBoxNum() : "0";
         if (boxNum.equals(apiEntity.getQuery02()) && Integer.parseInt(boxNum) != 0) {
             QueryWrapper<BusiImInfo> busiImInfoQueryWrapper = new QueryWrapper<>();
@@ -1475,8 +1477,8 @@ public class ApiPostControler {
             LambdaQueryWrapper<BusiUnnormal> qwUnor = new LambdaQueryWrapper<>();
             qwUnor.eq(BusiUnnormal::getLinkNo, one.getLinkNo());
             qwUnor.eq(BusiUnnormal::getLinkLineItemNo, one.getLineItemNo());
-            qwUnor.eq(BusiUnnormal::getGoodsNo, one.getGoodsNo());
-            qwUnor.eq(BusiUnnormal::getSuplyCode, one.getSuplyCode());
+            qwUnor.eq(BusiUnnormal::getMaterialCode, one.getMaterialCode());
+            qwUnor.eq(BusiUnnormal::getSupplierCode, one.getSupplierCode());
             qwUnor.eq(BusiUnnormal::getUnnarmalDesc, CommonConstant.UNNORMAL_TYPE_MXSLBF);
             BusiUnnormal unnormal = unnormalService.getOne(qwUnor);
             if (unnormal == null) {
@@ -1492,10 +1494,10 @@ public class ApiPostControler {
                 busiUnnormal.setLinkNo(one.getLinkNo());
                 busiUnnormal.setLinkType(one.getLinkType());
                 busiUnnormal.setLinkLineItemNo(one.getLineItemNo());
-                busiUnnormal.setGoodsNo(one.getGoodsNo());
-                busiUnnormal.setGoodsName(one.getGoodsName());
-                busiUnnormal.setSuplyCode(one.getSuplyCode());
-                busiUnnormal.setSuplyName(one.getSuplyName());
+                busiUnnormal.setMaterialCode(one.getMaterialCode());
+                busiUnnormal.setMaterialName(one.getMaterialName());
+                busiUnnormal.setSupplierCode(one.getSupplierCode());
+                busiUnnormal.setSupplierName(one.getSupplierName());
                 busiUnnormal.setStorTypeNo(one.getTarType());
                 busiUnnormal.setUnnormalNum(one.getTaskNum());
                 unnormalService.save(busiUnnormal);
@@ -1518,7 +1520,7 @@ public class ApiPostControler {
     @ApiOperation(value = "PDA移库任务-更新库存", notes = "PDA移库任务-更新库存")
     @PostMapping(value = "/updateStore")
     public Result<?> updateStore(@RequestBody BusiTaskYiku busiTaskYiku) {
-        List<BusiStock> stock = stockService.getStockByBinNoAndStackNo(busiTaskYiku.getSourceStorage(), busiTaskYiku.getStackNo(), busiTaskYiku.getGoodsNo());
+        List<BusiStock> stock = stockService.getStockByBinNoAndStackNo(busiTaskYiku.getSourceStorage(), busiTaskYiku.getStackNo(), busiTaskYiku.getMaterialCode());
         return Result.OK();
     }
 
@@ -1557,7 +1559,7 @@ public class ApiPostControler {
         LambdaQueryWrapper<BusiStockWv> qwStockWv = new LambdaQueryWrapper<>();
         qwStockWv.eq(BusiStockWv::getStackNo, stackNo);
         qwStockWv.gt(BusiStockWv::getStockNum, 0);
-        qwStockWv.ne(BusiStockWv::getGoodsNo, taskIm.getGoodsNo());
+        qwStockWv.ne(BusiStockWv::getMaterialCode, taskIm.getMaterialCode());
         qwStockWv.and(q -> {
             q.ne(BusiStockWv::getImBatchNo, imBatchNo)
                     .or().ne(BusiStockWv::getProduceBatchNo, taskIm.getProduceBatchNo());

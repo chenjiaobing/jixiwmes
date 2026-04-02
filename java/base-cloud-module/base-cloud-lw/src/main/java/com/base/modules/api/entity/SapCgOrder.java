@@ -10,7 +10,7 @@ public class SapCgOrder {
 
     private String EBELP;
     /**
-     * 【BSART=ZD08时  供应商编码（LIFNR）供应商名称（NAME1）不需传输】改为传输供货工厂（WERK）取EKPO(WERKS)
+     * 【BSART=ZD08时  供应商编码（LIFNR）供应商名称（NAME1）不需传输】改为传输供货工厂（WERK）取EKPO(factory)
      */
     private String BSART;
 

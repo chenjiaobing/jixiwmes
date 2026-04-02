@@ -292,18 +292,18 @@ public class LWWmsUtil {
 
     /**
      * 根据仓库编号存储类型找到对应的出库排序策略
-     * @param whNo
+     * @param warehouseCode
      * @param storType
      */
-    public static TreeMap<Integer, Integer> getOmBinStrategy(String whNo, String storType){
+    public static TreeMap<Integer, Integer> getOmBinStrategy(String warehouseCode, String storType){
         WmsRedisUtil wmsRedisUtil = SpringContextUtils.getBean(WmsRedisUtil.class);
         RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
-        String redisKey = CommonConstant.PREFIX_REDIS_CONF + CommonConstant.PREFIX_REDIS_GI + whNo + storType;
+        String redisKey = CommonConstant.PREFIX_REDIS_CONF + CommonConstant.PREFIX_REDIS_GI + warehouseCode + storType;
         TreeMap<Integer, Integer> orderMap = new TreeMap<>();
         if (redisUtil.hasKey(redisKey)){
             orderMap = (TreeMap<Integer, Integer>) redisUtil.get(redisKey);
         }else{
-            ConfStrategyGiOrderBy giOrderBy = (ConfStrategyGiOrderBy) wmsRedisUtil.queryConfTableType("conf_strategy_gi_order_by",whNo,storType,null,null,null,null,null,null,null,null);
+            ConfStrategyGiOrderBy giOrderBy = (ConfStrategyGiOrderBy) wmsRedisUtil.queryConfTableType("conf_strategy_gi_order_by",warehouseCode,storType,null,null,null,null,null,null,null,null);
             if (giOrderBy == null){
 
                 throw new JeecgBootException(String.format("T003(001):%s,未找到对应出库排序策略！",storType));
@@ -323,15 +323,15 @@ public class LWWmsUtil {
 
     /**
      * 根据仓库编号存储类型找到对应的出库排序策略
-     * @param whNo
+     * @param warehouseCode
      * @param storType
      */
-    public static String strOrder(String whNo, String storType,String binNo,boolean isGi){
+    public static String strOrder(String warehouseCode, String storType,String binNo,boolean isGi){
         TreeMap<Integer, Integer> orderMap = null;
         if (isGi) { // 出库
-            orderMap = LWWmsUtil.getOmBinStrategy(whNo, storType);
+            orderMap = LWWmsUtil.getOmBinStrategy(warehouseCode, storType);
         }else{ // 入库
-            orderMap = LWWmsUtil.getBinStrategy(whNo, storType);
+            orderMap = LWWmsUtil.getBinStrategy(warehouseCode, storType);
         }
         StringBuilder sb = new StringBuilder();
         for (Map.Entry<Integer, Integer> next : orderMap.entrySet()) {
@@ -379,19 +379,19 @@ public class LWWmsUtil {
 
     /**
      * 根据仓库编号存储类型找到对应的入库排序策略
-     * @param whNo
+     * @param warehouseCode
      * @param storType
      */
-    public static TreeMap<Integer, Integer> getBinStrategy(String whNo, String storType){
+    public static TreeMap<Integer, Integer> getBinStrategy(String warehouseCode, String storType){
         WmsRedisUtil wmsRedisUtil = SpringContextUtils.getBean(WmsRedisUtil.class);
 
         RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
-        String redisKey = CommonConstant.PREFIX_REDIS_CONF + CommonConstant.PREFIX_REDIS_GR + whNo + storType;
+        String redisKey = CommonConstant.PREFIX_REDIS_CONF + CommonConstant.PREFIX_REDIS_GR + warehouseCode + storType;
         TreeMap<Integer, Integer> orderMap = new TreeMap<>();
         if (redisUtil.hasKey(redisKey)){
             orderMap = (TreeMap<Integer, Integer>) redisUtil.get(redisKey);
         }else{
-            ConfStrategyGrOrderBy grOrderBy = (ConfStrategyGrOrderBy) wmsRedisUtil.queryConfTableType("conf_strategy_gr_order_by",whNo,storType,null,null,null,null,null,null,null,null);
+            ConfStrategyGrOrderBy grOrderBy = (ConfStrategyGrOrderBy) wmsRedisUtil.queryConfTableType("conf_strategy_gr_order_by",warehouseCode,storType,null,null,null,null,null,null,null,null);
             if (grOrderBy == null){
                 throw new JeecgBootException(String.format("T003(002):%s,未找到对应入库排序策略！",storType));
             }

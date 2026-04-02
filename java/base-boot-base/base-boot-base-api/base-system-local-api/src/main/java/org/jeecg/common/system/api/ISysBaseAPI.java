@@ -3,7 +3,7 @@ package org.jeecg.common.system.api;
 import com.alibaba.fastjson.JSONObject;
 import com.base.common.api.CommonAPI;
 import com.base.common.api.dto.message.*;
-import com.base.common.system.vo.*;
+import com.base.common.system.vo.ComboModel;
 import org.jeecg.common.api.dto.OnlineAuthDTO;
 import org.jeecg.common.system.vo.DictModel;
 import org.jeecg.common.system.vo.LoginUser;

@@ -82,7 +82,7 @@
 					Focus2:false,
 					Focus3:false,
 				},
-				whNo:'',
+				warehouseCode:'',
 				dataTotality:0,
 				inputIndex:-1,
 				focus1: true,
@@ -105,7 +105,7 @@
 			}
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			this.getWhConf()
 		},
 		methods:{
@@ -116,7 +116,7 @@
 				let data = {
 					params:{
 						binNo: this.value1,
-						whNo: this.whNo
+						warehouseCode: this.warehouseCode
 					}
 				}
 				this.$http.get('/base/baseBin/list',data).then(res => {
@@ -134,7 +134,7 @@
 				let data = {
 					params:{
 						storageCode: this.value1,
-						whNo: this.whNo
+						warehouseCode: this.warehouseCode
 					}
 				}
 				this.$http.get('/busi/busiStock/getStockWvListPage',data).then(res => {
@@ -151,7 +151,7 @@
 			getWhConf(){
 				let data = {
 					params:{
-						whNo:this.whNo,
+						warehouseCode:this.warehouseCode,
 					}
 				}
 				this.$http.get('/wmsConfig/confChkUnit/list',data).then(res => {
@@ -187,7 +187,7 @@
 				let data = {
 					params:{
 						listType:"PD_kucunchaxun",
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.value2,
 					}
 				}
@@ -255,7 +255,7 @@
 					arr.push(item.query08)
 				})
 				this.CWKC.map(item=>{
-					arr2.push(item.goodsNo)
+					arr2.push(item.materialCode)
 				})
 				let notInB = arr2.filter(item => !arr.includes(item));
 				let that = this
@@ -364,7 +364,7 @@
 				let data = {
 					params:{
 						listType:'lihuochaxxuliehao',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:obj.query02,
 						query04:e.stackNo,
 						query07:obj.query01,

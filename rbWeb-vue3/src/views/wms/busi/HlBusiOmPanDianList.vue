@@ -42,7 +42,7 @@
 <!--          </a-col>-->
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库')">
-              <a-input v-model="queryParam.whNo" :placeholder="$t('请输入仓库')" />
+              <a-input v-model="queryParam.warehouseCode" :placeholder="$t('请输入仓库')" />
             </a-form-item>
           </a-col>
           <a-col :xl="9" :lg="14" :md="12" :sm="24">
@@ -313,7 +313,7 @@ export default {
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo',
+          dataIndex: 'warehouseCode',
         },
         {
           title: this.$t('盘点单号'),
@@ -525,8 +525,8 @@ export default {
           res.result.records.map((v, i) => {
             if (obj.expressNo == v.stackNo) {
               obj.list.push({
-                goodsName: '11508-02A',
-                goodsNo: '11508-02A',
+                materialName: '11508-02A',
+                materialCode: '11508-02A',
                 num: v.taskNum,
               })
             }

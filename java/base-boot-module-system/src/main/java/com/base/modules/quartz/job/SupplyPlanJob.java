@@ -87,14 +87,14 @@ public class SupplyPlanJob implements Job {
                 if (planNumSum1 != genNumSum1) {
                     for (BusiOmInfo busiOmInfo : omInfoList) {
                         //查询当前立库某物料库存
-                        List<BusiStock> stockList = busiStockService.getMergeStock1(StringUtil.isNotEmpty(om.getWhNo()) ? om.getWhNo() : "A0000001",
-                                busiOmInfo.getGoodsNo(), null, "K", "300", null, "O00000000001487", null);
+                        List<BusiStock> stockList = busiStockService.getMergeStock1(StringUtil.isNotEmpty(om.getWarehouseCode()) ? om.getWarehouseCode() : "A0000001",
+                                busiOmInfo.getMaterialCode(), null, "K", "300", null, "O00000000001487", null);
                         stockList = stockList.stream().filter(item -> item.getUseableNum().intValue() >= busiOmInfo.getPlanNum().intValue()).collect(Collectors.toList());
                         if (CollectionUtil.isNotEmpty(stockList)) {
                             boolean generateFaliaobyOmBol = wmsGenerateTaskUtil.generateFaliaobyOm(om.getOmNo());
                             log.info("移库补货单 生成发料任务结果：" + generateFaliaobyOmBol);
                         } else {
-                            log.info(om.getLinkNo() + ":" + busiOmInfo.getGoodsNo() + "立库暂无库存:" + LocalDateTime.now());
+                            log.info(om.getLinkNo() + ":" + busiOmInfo.getMaterialCode() + "立库暂无库存:" + LocalDateTime.now());
                         }
                     }
                 }

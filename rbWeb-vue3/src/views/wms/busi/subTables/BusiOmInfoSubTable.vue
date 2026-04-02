@@ -106,22 +106,22 @@ export default {
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode',
+          dataIndex: 'supplierCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName',
+          dataIndex: 'supplierName',
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo',
+          dataIndex: 'materialCode',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName',
+          dataIndex: 'materialName',
         },
         {
           title: this.$t('计划数量'),
@@ -239,7 +239,7 @@ export default {
           if (res.success) {
             let newResults = res.result.records.filter((item) => item.planNum !== 0)
             if (this.initPrams.attr1) {
-              newResults = newResults.filter((ite) => ite.goodsNo === this.initPrams.attr1)
+              newResults = newResults.filter((ite) => ite.materialCode === this.initPrams.attr1)
             }
             this.dataSource = newResults
           }

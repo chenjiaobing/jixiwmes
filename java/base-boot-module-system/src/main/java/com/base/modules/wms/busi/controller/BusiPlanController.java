@@ -192,8 +192,8 @@ public class BusiPlanController extends BaseController<BusiPlan, IBusiPlanServic
 	public Result<?> edit(@RequestBody BusiPlan busiPlan) {
 		String status = busiPlan.getStatus();
 
-		String whNo = busiPlan.getWhNo();
-		ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(whNo);
+		String warehouseCode = busiPlan.getWarehouseCode();
+		ConfWhControl whControl = wmsRedisUtil.queryConfWhControl(warehouseCode);
 
 		String msg = "";
 

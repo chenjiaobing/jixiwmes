@@ -262,7 +262,7 @@ public class OmsSaleOrders implements Serializable {
     private java.util.Date expectTime;
     @Excel(name = "仓库编号", width = 15)
     @ApiModelProperty(value = "仓库编号")
-    private String whNo;
+    private String warehouseCode;
 
     /**邮编*/
     @Excel(name = "邮编", width = 15)

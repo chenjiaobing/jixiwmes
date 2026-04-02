@@ -45,12 +45,12 @@ public interface IBusiImService extends IService<BusiIm> {
 	 */
     void delBatchMain(Collection<? extends Serializable> idList);
 
-	String getOperUser(Date expectTime, String bc, String operType, String imNo, String goodsNo, String priority, BigDecimal bzgs, String whNo, String binNo, String suplyCode);
-	BigDecimal getWorkTime(BigDecimal planNum, String goodsNo, String whNo, String operType);
-	String getWhStrategy(String whNo, String operType, String goodsType, String stockType, String priority, String orderType);
-	ConfStrategyWh getWhStrategy1(String whNo, String operType, String goodsType, String stockType, String priority, String orderType);
-	String getBinNo(String whNo, String storType);
-	String getOmBinNo(String whNo, String storType);
+	String getOperUser(Date expectTime, String bc, String operType, String imNo, String materialCode, String priority, BigDecimal bzgs, String warehouseCode, String binNo, String supplierCode);
+	BigDecimal getWorkTime(BigDecimal planNum, String materialCode, String warehouseCode, String operType);
+	String getWhStrategy(String warehouseCode, String operType, String goodsType, String stockType, String priority, String orderType);
+	ConfStrategyWh getWhStrategy1(String warehouseCode, String operType, String goodsType, String stockType, String priority, String orderType);
+	String getBinNo(String warehouseCode, String storType);
+	String getOmBinNo(String warehouseCode, String storType);
 	String generateTaskLineItemNo(String imNo, String linkType);
 	void genall(String imNo);
 
@@ -73,10 +73,10 @@ public interface IBusiImService extends IService<BusiIm> {
 	//bdt到货审核
     void check(String ids);
 
-	BigDecimal getWorkTimeSj(String stackNo, String whNo, String taskType);
+	BigDecimal getWorkTimeSj(String stackNo, String warehouseCode, String taskType);
 
 
-	List<String> getUserName(String whNo);
+	List<String> getUserName(String warehouseCode);
 
 	List<BusiImInfo> getImInfoList(Integer pageSize,String shPlace,String isSync,String isSync1);
 

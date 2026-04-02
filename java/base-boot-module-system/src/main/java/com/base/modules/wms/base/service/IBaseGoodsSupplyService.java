@@ -14,7 +14,7 @@ public interface IBaseGoodsSupplyService extends IService<BaseGoodsSupply> {
 
 	List<BaseGoodsSupply> selectByMainId(String mainId);
 
-    BaseGoodsSupply getByWhNoGoods(String whNo, String goodsNo, String suplyCode);
+    BaseGoodsSupply getByWhNoGoods(String warehouseCode, String materialCode, String supplierCode);
 
-    BaseGoodsSupply getUniqueGoodsSupply(String whNo, String supplyNo, String goodsNo);
+    BaseGoodsSupply getUniqueGoodsSupply(String warehouseCode, String supplyNo, String materialCode);
 }

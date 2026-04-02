@@ -12,7 +12,7 @@ switchFullscreen
       <h2>提货通知书</h2>
       <div class="headerContent">
         <div class="orderID">NO：{{ mainData.omNo }}</div>
-        <div>{{ mainData.whNo}}:</div>
+        <div>{{ mainData.warehouseCode}}:</div>
         <div class="supplyZhName">我公司现委派<span>{{ mainData.baseSupplyTwo ? mainData.baseSupplyTwo.supplyZhName : '' }}</span>
           前去办理提货，提运如下表所
           列: <span>\ </span>件、重量 <span>{{ totalNum }}</span> 吨，请贵司给予出站放行手续为盼</div>
@@ -32,8 +32,8 @@ switchFullscreen
           <td>重量（吨）</td>
         </tr>
         <tr v-for="(item, v) in mainData.infos" :key="v">
-          <td width="60px">{{ item.goodsName }}</td>
-          <td>{{ item.goodsNo }}</td>
+          <td width="60px">{{ item.materialName }}</td>
+          <td>{{ item.materialCode }}</td>
           <td></td>
           <td></td>
           <td></td>

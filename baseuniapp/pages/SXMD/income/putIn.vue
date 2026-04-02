@@ -43,7 +43,7 @@
 	export default {
 		data() {
 			return {
-				whNo:"",
+				warehouseCode:"",
 				inputIndex:-1,
 				params: {
 					pageNo: 1,
@@ -92,7 +92,7 @@
 			};
 		},
 		onShow() {
-			this.whNo = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).whNo
+			this.warehouseCode = JSON.parse(uni.getStorageSync("SelectWhNo" + uni.getStorageSync('login_user_info').username)).warehouseCode
 			// this.loadData(1)
 			this.loadData2(1)
 		},
@@ -109,7 +109,7 @@
 				let data = {
 					params:{
 						listType:'SXruku',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						pageNo: 1,
 						pageSize: 1000000
 					}
@@ -127,7 +127,7 @@
 				let data = {
 					params:{
 						listType:'SXruku',
-						query02:this.whNo,
+						query02:this.warehouseCode,
 						query03:this.value,
 						...this.params
 					}
@@ -193,7 +193,7 @@
 			}
 			// this.$http.get('/base/lwpdaGapi/getList',data).then(res => {
 			// 	let item = res.data.result.records[0]
-			// 	if(this.whNo == 'PMP' && item.query06 == '日产'){
+			// 	if(this.warehouseCode == 'PMP' && item.query06 == '日产'){
 			// 		this.FocusObj = {
 			// 			Focu100:false,
 			// 			Focu101:false
@@ -214,7 +214,7 @@
 			  let data = {
 			  	listType:"SXshouHuoFuHe",// 操作类型
 			  	query01:"SXshouHuoFuHe", // 操作类型
-			  	query02:this.whNo,
+			  	query02:this.warehouseCode,
 			  	query03:e.query05,
 			  	query04:e.query02,
 			  	query05:e.query01,

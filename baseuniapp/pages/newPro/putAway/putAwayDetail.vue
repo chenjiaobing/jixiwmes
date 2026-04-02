@@ -83,10 +83,10 @@
 			this.allNum = this.data.length
 		},
 		methods:{
-			getWhControl(whNo){
+			getWhControl(warehouseCode){
 				let data = {
 					params:{
-						whNo: whNo, 
+						warehouseCode: warehouseCode, 
 					}
 				}
 				this.$http.get('/wmsConfig/confWhControl/list', data).then(res => {

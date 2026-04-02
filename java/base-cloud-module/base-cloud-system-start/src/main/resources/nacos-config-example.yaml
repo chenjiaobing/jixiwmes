@@ -1,0 +1,274 @@
+
+server:
+  port: 9001
+  servlet:
+    context-path: /
+
+# ==================== Spring 应用配置 ====================
+spring:
+  application:
+    name: base-system
+  
+  # ==================== JPA 配置 ====================
+  jpa:
+    open-in-view: false
+    database-platform: org.hibernate.dialect.SQLServerDialect
+  
+  # ==================== Quartz 定时任务配置 ====================
+  quartz:
+    properties:
+      org:
+        quartz:
+          jobStore:
+            selectWithLockSQL: SELECT* FROM {0}LOCKS UPDLOCK WHERE LOCK_NAME = ?
+  
+  # ==================== 数据源配置 ====================
+  datasource:
+    druid:
+      stat-view-servlet:
+        enabled: true
+        loginUsername: admin
+        loginPassword: 123456
+        allow:
+      web-stat-filter:
+        enabled: false
+    dynamic:
+      druid:
+        # 全局 druid 参数
+        initial-size: 5
+        min-idle: 5
+        maxActive: 20
+        maxWait: 60000
+        timeBetweenEvictionRunsMillis: 60000
+        minEvictableIdleTimeMillis: 300000
+        validationQuery: SELECT 1
+        testWhileIdle: true
+        testOnBorrow: false
+        testOnReturn: false
+        poolPreparedStatements: true
+        maxPoolPreparedStatementPerConnectionSize: 20
+        filters: stat,slf4j
+      
+      datasource:
+        master:
+          # SQL Server 数据库连接（请根据实际情况修改）
+          url: jdbc:sqlserver://127.0.0.1:1433;SelectMethod=cursor;DatabaseName=rbwms
+          username: sa
+          password: Cjb@860920
+          driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  
+  # ==================== Redis 配置 ====================
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    password:
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        max-wait: -1ms
+        min-idle: 0
+      shutdown-timeout: 100ms
+  
+  # ==================== Activiti 工作流配置（MES 模块必需） ====================
+  activiti:
+    enabled: true
+    database-schema-update: true
+    history-level: full
+    db-history-used: true
+    process-definition-location-prefix: classpath:/process/
+    check-process-definitions: true
+  
+  # ==================== RabbitMQ 配置 ====================
+  rabbitmq:
+    host: base-boot-rabbitmq
+    username: guest
+    password: guest
+    port: 5672
+    publisher-confirms: true
+    publisher-returns: true
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: manual
+        concurrency: 1
+        max-concurrency: 1
+        retry:
+          enabled: true
+
+# ==================== Minidao 配置 ====================
+minidao:
+  base-package: org.jeecg.modules.jmreport.*,org.jeecg.modules.drag.*
+
+# ==================== Base 专用配置 ====================
+base:
+  signatureSecret: dd05f1c54d63749eda95f9fa6d49v442a
+  uploadType: local
+  path:
+    upload: D://opt//upFiles
+    webapp: D://opt//webapp
+  shiro:
+    excludeUrls: /test/baseDemo/demo3,/test/baseDemo/redisDemo/**,/category/**,/map/**,/bigscreen/category/**,/bigscreen/visual/**,/bigscreen/map/**,/jmreport/bigscreen2/**
+  oss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    accessKey: ??
+    secretKey: ??
+    bucketName: basedev
+    staticDomain: ??
+  elasticsearch:
+    cluster-name: base-ES
+    cluster-nodes: 127.0.0.1:9200
+    check-enabled: false
+  desform:
+    theme-color: "#1890ff"
+    upload-type: system
+    map:
+      baidu: ??
+  file-view-domain: 127.0.0.1:8012
+  minio:
+    minio_url: http://minio.base.com
+    minio_name: ??
+    minio_pass: ??
+    bucketName: otatest
+  wps:
+    domain: https://wwo.wps.cn/office/
+    appid: ??
+    appsecret: ??
+  xxljob:
+    enabled: false
+    adminAddresses: http://base-boot-xxljob:9080/xxl-job-admin
+    appname: ${spring.application.name}
+    accessToken: ''
+    logPath: logs/base/job/jobhandler/
+    logRetentionDays: 30
+  route:
+    config:
+      data-id: base-gateway-router
+      group: DEFAULT_GROUP
+      data-type: nacos
+  redisson:
+    address: 127.0.0.1:6379
+    password:
+    type: STANDALONE
+    enabled: true
+
+# ==================== MyBatis Plus 配置 ====================
+mybatis-plus:
+  # Mapper XML 文件路径（包含 MES 模块）
+  mapper-locations: |
+    classpath*:org/jeecg/modules/**/xml/*Mapper.xml
+    classpath*:com/base/modules/**/xml/*Mapper.xml
+    classpath*:com/base/modules/mes/mapper/**/*.xml
+  # 类型别名包（包含 MES 模块）
+  type-aliases-package: com.base.modules.mes.domain,com.base.modules.**.domain
+  # MyBatis 原生配置
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    call-setters-on-nulls: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: ASSIGN_ID
+      table-underline: true
+
+# ==================== MES 模块特定配置（新增） ====================
+mes:
+  production:
+    default-factory-code: FACTORY001
+    default-workshop-code: WORKSHOP001
+    workorder-timeout: 120
+  quality:
+    default-inspection-plan: PLAN001
+    nc-process-flow: NC_FLOW001
+  equipment:
+    default-maintenance-plan: MAINT_PLAN001
+    monitoring-interval: 60
+  route:
+    default-route: ROUTE001
+    default-operation-qty: 1
+
+# ==================== 日志配置 ====================
+logging:
+  level:
+    root: INFO
+    org.jeecg.modules.system.mapper: INFO
+    org.base.modules.system.mapper: INFO
+    com.base.modules.mes: DEBUG
+    com.base.modules.mes.mapper: DEBUG
+
+# ==================== Knife4j/Swagger 配置 ====================
+knife4j:
+  production: true
+  basic:
+    enable: true
+    username: base
+    password: base1314
+
+swagger:
+  enable: false
+
+# ==================== CAS 单点登录 ====================
+cas:
+  prefixUrl: http://localhost:8888/cas
+
+# ==================== 第三方登录 ====================
+justauth:
+  enabled: true
+  type:
+    GITHUB:
+      client-id: ??
+      client-secret: ??
+      redirect-uri: http://sso.test.com:8080/base-boot/thirdLogin/github/callback
+    WECHAT_ENTERPRISE:
+      client-id: ??
+      client-secret: ??
+      redirect-uri: http://sso.test.com:8080/base-boot/thirdLogin/wechat_enterprise/callback
+      agent-id: 1000002
+    DINGTALK:
+      client-id: ??
+      client-secret: ??
+      redirect-uri: http://sso.test.com:8080/base-boot/thirdLogin/dingtalk/callback
+  cache:
+    type: default
+    prefix: 'demo::'
+    timeout: 1h
+
+# ==================== 第三方 APP 对接 ====================
+third-app:
+  enabled: false
+  type:
+    WECHAT_ENTERPRISE:
+      enabled: false
+      client-id: ??
+      client-secret: ??
+      agent-id: ??
+    DINGTALK:
+      enabled: false
+      client-id: ??
+      client-secret: ??
+      agent-id: ??
+
+# ==================== Jeecg 配置 ====================
+jeecg:
+  jmreport:
+    col: 100
+    pageSize:
+      - 10
+      - 20
+      - 30
+      - 40
+    mode: dev
+    is_verify_token: false
+    verify_methods: remove,delete,save,add,update
+
+# ==================== AGV 配置（可选） ====================
+sps:
+  agv:
+    agvUrl: ??
+    bindingProd: ??
+    releaseAGV: ??
+    agvTask: ??
+    mesToAGVTask: ??

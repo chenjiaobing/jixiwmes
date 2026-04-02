@@ -71,7 +71,7 @@ public class LwGoodsTaskJob implements Job {
             req.setBeginTime("000000");
             req.setEndTime("235959");
             if (StringUtil.isNotEmpty(parameterin)) {
-                req.setWerks(parameterin);
+                req.setFactory(parameterin);
             }
             req.setZtab3("X");
         } else {
@@ -85,7 +85,7 @@ public class LwGoodsTaskJob implements Job {
             req.setBeginTime("000000");
             req.setEndTime("235959");
             if (StringUtil.isNotEmpty(parameter)) {
-                req.setWerks(parameter);
+                req.setFactory(parameter);
             }
             req.setZtab3("X");
             String begindate = sysDictService.getTextByCode("SYS_DATA_UPDATE_DATE", "begindate");
@@ -128,21 +128,21 @@ public class LwGoodsTaskJob implements Job {
 
                 String bstrf = "";
                 String matgr = "";
-                String werks = "";
+                String factory = "";
                 String lgpro = "";
                 String lgfsb = "";
                 try {
                     ArrayList<ResMI002Ztab3> ztab3 = resMI002.getZtab3();//获取ztab3
                     bstrf = ztab3.get(0).getBstrf();//获取最小包装数
                     matgr = ztab3.get(0).getMatgr();//获取物料需求
-                    werks = ztab3.get(0).getWerks();
+                    factory = ztab3.get(0).getFactory();
                     lgpro = ztab3.get(0).getLgpro();
                     lgfsb = ztab3.get(0).getLgfsb();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
-                goods.setGoodsNo(matnr);
-                goods.setGoodsName(maktx);
+                goods.setMaterialCode(matnr);
+                goods.setMaterialName(maktx);
                 goods.setMbrsh(mbrsh);
                 goods.setLcBinNo(matgr);
                 if(StringUtil.isEmpty(goods.getLcBinNo())){
@@ -159,9 +159,9 @@ public class LwGoodsTaskJob implements Job {
                 goods.setNormt(normt);
 //                list.add(goods);
                 goods.setActDay(mhdhb);//保质期
-                String goodsNo = goods.getGoodsNo();
+                String materialCode = goods.getMaterialCode();
                 QueryWrapper<BaseGoods> queryWrapper = new QueryWrapper<>();
-                queryWrapper.eq("goods_no", goodsNo);
+                queryWrapper.eq("material_code", materialCode);
                 List<BaseGoods> list1 = baseGoodsService.list(queryWrapper);
                 if (!CollectionUtils.isEmpty(list1)) {
                     String id = list1.get(0).getId();
@@ -169,29 +169,29 @@ public class LwGoodsTaskJob implements Job {
                 }
                 baseGoodsService.saveOrUpdate(goods);
                 QueryWrapper<BaseGoodsSupply> qw = new QueryWrapper<BaseGoodsSupply>();
-                qw.eq("goods_no", goods.getGoodsNo());
+                qw.eq("material_code", goods.getMaterialCode());
                 List<BaseGoodsSupply> baseGoodsSupplies = baseGoodsSupplyMapper.selectList(qw);
                 for (BaseGoodsSupply baseGoodsSupply : baseGoodsSupplies) {
                     baseGoodsSupply.setEachDBoxNum(bstrf);
                     baseGoodsSupplyMapper.updateById(baseGoodsSupply);
                 }
                 if (CollectionUtils.isEmpty(baseGoodsSupplies)) {
-                    String whNo = "";
-                    if (StringUtil.isNotEmpty(werks) && StringUtil.isNotEmpty(lgpro)) {
+                    String warehouseCode = "";
+                    if (StringUtil.isNotEmpty(factory) && StringUtil.isNotEmpty(lgpro)) {
                         try {
                             LambdaQueryWrapper<ConfWhPick> confWhPickLambdaQueryWrapper = new LambdaQueryWrapper<>();
-                            confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactoryNo, werks);
+                            confWhPickLambdaQueryWrapper.eq(ConfWhPick::getFactory, factory);
                             confWhPickLambdaQueryWrapper.eq(ConfWhPick::getAddrNo, lgpro);
                             ConfWhPick one = confWhPickService.getOne(confWhPickLambdaQueryWrapper);
-                            whNo = one.getWhNo();
+                            warehouseCode = one.getWarehouseCode();
                         } catch (Exception e) {
                         }
                     }else{
                         continue;
                     }
                     BaseGoodsSupply baseGoodsSupply = new BaseGoodsSupply();
-                    baseGoodsSupply.setGoodsNo(goods.getGoodsNo());
-                    baseGoodsSupply.setWhNo(whNo);
+                    baseGoodsSupply.setMaterialCode(goods.getMaterialCode());
+                    baseGoodsSupply.setWarehouseCode(warehouseCode);
                     baseGoodsSupply.setEachDBoxNum(bstrf);
                 }
             }

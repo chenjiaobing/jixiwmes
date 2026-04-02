@@ -19,7 +19,7 @@
 		bsbi.*
 		FROM
 		base_bin bb
-		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.wh_no = bb.wh_no
+		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.warehouse_code = bb.warehouse_code
 		LEFT JOIN (
 		SELECT
 		bru.status,
@@ -42,7 +42,7 @@
 		LEFT JOIN busi_resourse_use bru ON bs.STORAGE_CODE = bru.RESOURSE_NO
 		AND bru.status = 'occupy'
 		WHERE
-		bS.wh_no = #{whNo}
+		bS.warehouse_code = #{warehouseCode}
 		<if test="storeType != null and storeType != ''">
 			AND bS.STOR_TYPE_NO = #{storeType}
 		</if>
@@ -52,9 +52,9 @@
 		bS.STORAGE_CODE
 		) b ON bb.BIN_NO = b.bin_no
 		WHERE
-		bsbi.wh_no = #{whNo}
-		<if test="suplyCode != null and suplyCode != ''">
-			and bsbi.supply_no = #{suplyCode}
+		bsbi.warehouse_code = #{warehouseCode}
+		<if test="supplierCode != null and supplierCode != ''">
+			and bsbi.supply_no = #{supplierCode}
 		</if>
 		<if test="storeType != null and storeType != ''">
 			and bsbi.store_type_no = #{storeType}
@@ -67,7 +67,7 @@
 		bsbi.*
 		FROM
 		base_bin bb
-		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.wh_no = bb.wh_no
+		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.warehouse_code = bb.warehouse_code
 		LEFT JOIN (
 		SELECT
 		bru.status,
@@ -90,7 +90,7 @@
 		LEFT JOIN busi_resourse_use bru ON bs.STORAGE_CODE = bru.RESOURSE_NO
 		AND bru.status = 'occupy'
 		WHERE
-		bs.wh_no = #{whNo}
+		bs.warehouse_code = #{warehouseCode}
 		<if test="storeType != null and storeType != ''">
 			AND bs.STOR_TYPE_NO = #{storeType}
 		</if>
@@ -100,9 +100,9 @@
 		bs.STORAGE_CODE
 		) b ON bb.BIN_NO = b.bin_no
 		WHERE
-		bsbi.wh_no = #{whNo}
-		<if test="suplyCode != null and suplyCode != ''">
-			and bsbi.supply_no = #{suplyCode}
+		bsbi.warehouse_code = #{warehouseCode}
+		<if test="supplierCode != null and supplierCode != ''">
+			and bsbi.supply_no = #{supplierCode}
 		</if>
 		<if test="storeType != null and storeType != ''">
 			and bsbi.store_type_no = #{storeType}
@@ -114,7 +114,7 @@
 		bsbi.*
 		FROM
 		base_bin bb
-		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.wh_no = bb.wh_no
+		LEFT JOIN base_sup_bin_item bsbi ON bsbi.bin_no = bb.BIN_NO and bsbi.warehouse_code = bb.warehouse_code
 		LEFT JOIN (
 		SELECT
 		bru.status,
@@ -137,7 +137,7 @@
 		LEFT JOIN busi_resourse_use bru ON bs.STORAGE_CODE = bru.RESOURSE_NO
 		AND bru.status = 'occupy'
 		WHERE
-		bs.wh_no = #{whNo}
+		bs.warehouse_code = #{warehouseCode}
 		<if test="storeType != null and storeType != ''">
 			AND bs.STOR_TYPE_NO = #{storeType}
 		</if>
@@ -147,9 +147,9 @@
 		bs.STORAGE_CODE
 		) b ON bb.BIN_NO = b.bin_no
 		WHERE
-		bsbi.wh_no = #{whNo}
-		<if test="suplyCode != null and suplyCode != ''">
-			and bsbi.supply_no = #{suplyCode}
+		bsbi.warehouse_code = #{warehouseCode}
+		<if test="supplierCode != null and supplierCode != ''">
+			and bsbi.supply_no = #{supplierCode}
 		</if>
 		<if test="storeType != null and storeType != ''">
 			and bsbi.store_type_no = #{storeType}

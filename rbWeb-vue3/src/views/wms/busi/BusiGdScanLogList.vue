@@ -22,7 +22,7 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="工厂">
-                <a-input placeholder="请输入工厂" v-model="queryParam.werks"></a-input>
+                <a-input placeholder="请输入工厂" v-model="queryParam.factory"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -200,7 +200,7 @@
           {
             title:'工厂',
             align:"center",
-            dataIndex: 'werks'
+            dataIndex: 'factory'
           },
           {
             title:'发出库位',
@@ -294,7 +294,7 @@
         fieldList.push({type:'string',value:'docnr',text:'外部UUID',dictCode:''})
         fieldList.push({type:'string',value:'dtype',text:'扫描点',dictCode:''})
         fieldList.push({type:'string',value:'aufnr',text:'订单号',dictCode:''})
-        fieldList.push({type:'string',value:'werks',text:'工厂',dictCode:''})
+        fieldList.push({type:'string',value:'factory',text:'工厂',dictCode:''})
         fieldList.push({type:'string',value:'lgofr',text:'发出库位',dictCode:''})
         fieldList.push({type:'string',value:'lgoto',text:'接收库位',dictCode:''})
         fieldList.push({type:'string',value:'matnr',text:'物料编码',dictCode:''})

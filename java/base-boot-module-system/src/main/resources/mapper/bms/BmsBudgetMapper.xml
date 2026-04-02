@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.base.modules.wms.bms.mapper.BmsBudgetMapper">
+
+    <!-- 查询部门预算执行率 -->
+    <select id="selectExecutionRate" resultType="java.math.BigDecimal">
+        SELECT 
+            CASE WHEN budget_amount > 0 THEN actual_amount / budget_amount * 100 ELSE 0 END AS execution_rate
+        FROM bms_budget
+        WHERE dept_code = #{deptCode}
+        AND budget_year = #{year}
+        AND budget_month = #{month}
+        AND status = 'ACTIVE'
+    </select>
+
+    <!-- 更新实际发生金额（累加） -->
+    <update id="updateActualAmountAdd">
+        UPDATE bms_budget SET
+            actual_amount = ISNULL(actual_amount, 0) + #{amount},
+            update_time = GETDATE()
+        WHERE budget_id = #{budgetId}
+    </update>
+
+    <!-- 查询预警预算列表 -->
+    <select id="selectWarningBudgets" resultType="com.base.modules.wms.bms.entity.BmsBudget">
+        SELECT * FROM bms_budget
+        WHERE status = 'ACTIVE'
+        AND actual_amount / budget_amount * 100 >= #{warningThreshold}
+        ORDER BY actual_amount / budget_amount DESC
+    </select>
+
+    <!-- 查询超预算列表 -->
+    <select id="selectOverBudgets" resultType="com.base.modules.wms.bms.entity.BmsBudget">
+        SELECT * FROM bms_budget
+        WHERE status = 'ACTIVE'
+        AND actual_amount > budget_amount
+        ORDER BY actual_amount - budget_amount DESC
+    </select>
+
+</mapper>

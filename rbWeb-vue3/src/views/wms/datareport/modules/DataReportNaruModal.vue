@@ -203,7 +203,7 @@ export default {
         imlist: '/busi/busiIm/list',
         exportXlsUrl:'/busi/busiIm/exportXls2'
       },
-      goodsNo:'',
+      materialCode:'',
       supplyNo:'',
       startTime:'',
       endTime:'',
@@ -234,7 +234,7 @@ export default {
         }
       },
     list(record) {
-      this.goodsNo = record.query03
+      this.materialCode = record.query03
       this.supplyNo = record.query01
       this.visible = true;
       this.loadData()
@@ -251,7 +251,7 @@ export default {
       }
       var params = this.getQueryParams();//查询条件
       params.type = 'naruLpDesc'
-      params.goods = this.goodsNo
+      params.goods = this.materialCode
       params.suply = this.supplyNo
       params.startTime = this.startTime
       params.endTime = this.endTime

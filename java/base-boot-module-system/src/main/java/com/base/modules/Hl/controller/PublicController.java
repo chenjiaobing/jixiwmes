@@ -150,7 +150,7 @@ public class PublicController {
                         queryWrapper.eq(BusiTaskIm::getTaskType,TASK_TYPE_SHANGJIA);
                         queryWrapper.eq(BusiTaskIm::getTaskStatus,TASK_TALLYTYPE_WWC);
                         queryWrapper.isNotNull(BusiTaskIm::getStackNo);
-                        queryWrapper.eq(BusiTaskIm::getGoodsNo,info.getGoodsNo());
+                        queryWrapper.eq(BusiTaskIm::getMaterialCode,info.getMaterialCode());
                         List<BusiTaskIm> taskImList = busiTaskImService.list(queryWrapper);
                         System.out.println(JSON.toJSONString(taskImList));
                         if (CollectionUtil.isNotEmpty(taskImList)){
@@ -160,7 +160,7 @@ public class PublicController {
                                 log.info("上架响应结果 shangjia ： "+JSON.toJSONString(result));
                             }
                         }else {
-                            return Result.error("C013(08):%s无上架任务",busiImPage.getImNo()+":"+info.getGoodsNo());
+                            return Result.error("C013(08):%s无上架任务",busiImPage.getImNo()+":"+info.getMaterialCode());
                         }
                     }
                 }else {
@@ -190,10 +190,10 @@ public class PublicController {
     @ApiOperation(value = "货位库存", notes = "货位库存")
     @PostMapping(value = "/getStorage")
     public Result<?> getStorage(@RequestBody JSONObject jsonObject, HttpServletRequest req) {
-        String whNo = jsonObject.getString("WHSE_ID"); // 仓库编码
+        String warehouseCode = jsonObject.getString("WHSE_ID"); // 仓库编码
         String storageCode = jsonObject.getString("CELL_ID"); // 货位编码（可选）
         String areaId = jsonObject.getString("AREA_ID"); // 库区编码（可选）
-        String goodsNo = jsonObject.getString("ITEM_ID"); // 卷烟编码（可选）
+        String materialCode = jsonObject.getString("ITEM_ID"); // 卷烟编码（可选）
         VHlGoodsGroup group = new VHlGoodsGroup();
         if (StringUtils.isNotEmpty(storageCode)){
             group.setStorageCode(storageCode);
@@ -201,8 +201,8 @@ public class PublicController {
         if (StringUtils.isNotEmpty(areaId)){
             group.setKuqu(areaId);
         }
-        if (StringUtils.isNotEmpty(goodsNo)){
-            group.setProductcode(goodsNo);
+        if (StringUtils.isNotEmpty(materialCode)){
+            group.setProductcode(materialCode);
         }
         Result<?> result = busiStockController.getGoodsListPage(group, 1, 9999999, req);
         log.info("汇总查询结果：---"+JSON.toJSONString(result));

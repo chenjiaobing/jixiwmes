@@ -127,7 +127,7 @@ public class PushSapRestUtil {
                 "                {\n" +
                 "                    \"DOCNR\": \"UU2DBG008NU070567T\",\n" +
                 "                    \"GCODE\": \"05\",\n" +
-                "                    \"WERKS\": \"1000\",\n" +
+                "                    \"factory\": \"1000\",\n" +
                 "                    \"LGORT\": \"9120\",\n" +
                 "                    \"MATNR\": \"11508-02A\",\n" +
                 "                    \"BDMNG\": \"1\",\n" +
@@ -137,7 +137,7 @@ public class PushSapRestUtil {
                 "                {\n" +
                 "                    \"DOCNR\": \"UU2DBG008NU070568T\",\n" +
                 "                    \"GCODE\": \"05\",\n" +
-                "                    \"WERKS\": \"1000\",\n" +
+                "                    \"factory\": \"1000\",\n" +
                 "                    \"LGORT\": \"2041\",\n" +
                 "                    \"MATNR\": \"801128948R\",\n" +
                 "                    \"BDMNG\": \"2\",\n" +

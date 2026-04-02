@@ -155,43 +155,43 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         newTaskIm.setUpdateBy(null);
         newTaskIm.setUpdateTime(null);
         newTaskIm.setTaskStatus(null);
-        String goodsNo = taskIm.getGoodsNo();
+        String materialCode = taskIm.getMaterialCode();
         // 获取基础物料信息
         LambdaQueryWrapper<BaseGoods> qw1 = new LambdaQueryWrapper<>();
-        qw1.eq(BaseGoods::getGoodsNo,goodsNo);
+        qw1.eq(BaseGoods::getMaterialCode,materialCode);
         BaseGoods goods = goodsService.getOne(qw1);
         // 获取入库信息
         LambdaQueryWrapper<BusiIm> qw2 = new LambdaQueryWrapper<>();
         qw2.eq(BusiIm::getImNo,taskIm.getLinkNo());
         BusiIm im = imService.getOne(qw2);
         String goodsType = goods.getGoodsType();
-        String whNo = taskIm.getWhNo();
+        String warehouseCode = taskIm.getWarehouseCode();
         // 获取下一任务存储类型
         String storeType ="";
         if(StringUtils.isNotEmpty(taskIm.getBdtKctype())){
             if(STOCK_STATUS_BLP.equals(taskIm.getBdtKctype())){
                 //storeType = "1700";
-                storeType = imService.getWhStrategy(whNo, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),"blprk");
+                storeType = imService.getWhStrategy(warehouseCode, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),"blprk");
                 if (StringUtils.isBlank(storeType)){
-                    log.info(whNo+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":blprk:未找到对应存储类型！");
+                    log.info(warehouseCode+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":blprk:未找到对应存储类型！");
                 }
             }else {
-                storeType = imService.getWhStrategy(whNo, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),im.getOrderType());
+                storeType = imService.getWhStrategy(warehouseCode, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),im.getOrderType());
                 if (StringUtils.isBlank(storeType)){
-                    log.info(whNo+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":"+im.getOrderType()+":未找到对应存储类型！");
+                    log.info(warehouseCode+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":"+im.getOrderType()+":未找到对应存储类型！");
                 }
             }
         }else {
-            storeType = imService.getWhStrategy(whNo, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),im.getOrderType());
+            storeType = imService.getWhStrategy(warehouseCode, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),im.getOrderType());
             if (StringUtils.isBlank(storeType)){
-                log.info(whNo+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":"+im.getOrderType()+":未找到对应存储类型！");
+                log.info(warehouseCode+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":"+im.getOrderType()+":未找到对应存储类型！");
             }
         }
         if (StringUtils.isBlank(storeType)){
             storeType = "300";
         }
 
-        ConfStorType confStorType = wmsRedisUtil.queryStorType(storeType,whNo);
+        ConfStorType confStorType = wmsRedisUtil.queryStorType(storeType,warehouseCode);
         if (confStorType != null && !TASK_TYPE_JIANYAN.equals(taskType)) {
             String actType = confStorType.getActType();
             if (TASK_TYPE_NARU.equals(actType)){
@@ -204,8 +204,8 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         BaseWorkTime baseWorkTime = null;
         BigDecimal standardHour = BigDecimal.ONE;
         try {
-            workTime = imService.getWorkTime(taskIm.getTaskNum(), taskIm.getGoodsNo(), im.getWhNo(),taskType);
-            baseWorkTime = wmsRedisUtil.queryWorkTime(goodsNo, goodsType, taskType);
+            workTime = imService.getWorkTime(taskIm.getTaskNum(), taskIm.getMaterialCode(), im.getWarehouseCode(),taskType);
+            baseWorkTime = wmsRedisUtil.queryWorkTime(materialCode, goodsType, taskType);
             if (baseWorkTime != null) {
                 standardHour = baseWorkTime.getStandardHour();
             }
@@ -222,13 +222,13 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
             List<BusiTaskIm> taskImList = new ArrayList<>();
             //Oracle：TOP
             if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)){
-                List<BusiTaskIm> taskImO = busiTaskImMapper.getTaskImO(taskIm.getGoodsNo(), taskIm.getWhNo(), taskType, TASK_STATUS_YWC);
+                List<BusiTaskIm> taskImO = busiTaskImMapper.getTaskImO(taskIm.getMaterialCode(), taskIm.getWarehouseCode(), taskType, TASK_STATUS_YWC);
                 taskImList.addAll(taskImO);
             }else {
                 QueryWrapper<BusiTaskIm> qwTaskIm = new QueryWrapper<>();
                 qwTaskIm.select(" TOP 1 * ");
-                qwTaskIm.eq("goods_no",taskIm.getGoodsNo());
-                qwTaskIm.eq("wh_no",taskIm.getWhNo());
+                qwTaskIm.eq("material_code",taskIm.getMaterialCode());
+                qwTaskIm.eq("warehouse_code",taskIm.getWarehouseCode());
                 qwTaskIm.eq("task_type",taskType);
                 qwTaskIm.eq("task_status",TASK_STATUS_YWC);
                 qwTaskIm.ne("tar_storage","");
@@ -248,7 +248,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                 //下一任务类型是上架才填充（shangjia）
                 if (taskType.equals(TASK_TYPE_SHANGJIA)){
                     List<BusiImInfo> list = busiImInfoService.lambdaQuery().eq(BusiImInfo::getImNo, im.getImNo()).list();
-                    list = list.stream().filter(item->item.getGoodsNo().equals(taskIm.getGoodsNo())).collect(Collectors.toList());
+                    list = list.stream().filter(item->item.getMaterialCode().equals(taskIm.getMaterialCode())).collect(Collectors.toList());
                     String baseBinType = list !=null && list.size() > 0 && list.get(0).getImBinType()!=null && list.get(0).getImBinType() !="" ? list.get(0).getImBinType() : "H";
                     //请求任务号：1：正常分配库位，2：只分配二巷道库位
                     String reqCode = im.getAttr3();
@@ -257,7 +257,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                     }
                     long startBinNo = System.currentTimeMillis();
                     //TODO 如果没找到仓位
-                    binNo = wmsGoodsUtil.getFixedBinNoSup(whNo, storeType,goodsNo,taskIm.getSuplyCode(),null,baseBinType,reqCode,goods.getAbc(),String.valueOf(newTaskIm.getTaskNum()));
+                    binNo = wmsGoodsUtil.getFixedBinNoSup(warehouseCode, storeType,materialCode,taskIm.getSupplierCode(),null,baseBinType,reqCode,goods.getAbc(),String.valueOf(newTaskIm.getTaskNum()));
                     if (StringUtil.isEmpty(binNo)){
                         log.info("--------------未找到储位--------------");
                         return null;
@@ -299,7 +299,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                     }
                 }
             }else {
-                binNo = wmsGoodsUtil.getFixedBinNoSup(whNo, storeType,goodsNo,taskIm.getSuplyCode(),null,null,null,null,null);
+                binNo = wmsGoodsUtil.getFixedBinNoSup(warehouseCode, storeType,materialCode,taskIm.getSupplierCode(),null,null,null,null,null);
             }
         }
         long end = System.currentTimeMillis();
@@ -323,7 +323,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
 
         String operUser = null;
         try {
-            operUser = imService.getOperUser(new Date(), taskIm.getWorkClass(), taskType, taskIm.getLinkNo(), goodsNo, taskIm.getPriority(),workTime,newTaskIm.getWhNo(),newTaskIm.getTarStorage(),newTaskIm.getSuplyCode());
+            operUser = imService.getOperUser(new Date(), taskIm.getWorkClass(), taskType, taskIm.getLinkNo(), materialCode, taskIm.getPriority(),workTime,newTaskIm.getWarehouseCode(),newTaskIm.getTarStorage(),newTaskIm.getSupplierCode());
         } catch (Exception e) {
             operUser = USER_DATA_AUTH_ADMIN;
             log.info("未找到操作人！");
@@ -360,37 +360,37 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         newTaskIm.setUpdateBy(null);
         newTaskIm.setUpdateTime(null);
         newTaskIm.setTaskStatus(null);
-        String goodsNo = taskIm.getGoodsNo();
+        String materialCode = taskIm.getMaterialCode();
         // 获取基础物料信息
         // 获取入库信息
         String goodsType = goods.getGoodsType();
-        String whNo = taskIm.getWhNo();
+        String warehouseCode = taskIm.getWarehouseCode();
         // 获取下一任务存储类型
         String storeType ="";
         if(StringUtils.isNotEmpty(taskIm.getBdtKctype())){
             if(STOCK_STATUS_BLP.equals(taskIm.getBdtKctype())){
                 //storeType = "1700";
-                storeType = imService.getWhStrategy(whNo, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),"blprk");
+                storeType = imService.getWhStrategy(warehouseCode, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),"blprk");
                 if (StringUtils.isBlank(storeType)){
-                    log.info(whNo+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":blprk:未找到对应存储类型！");
+                    log.info(warehouseCode+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":blprk:未找到对应存储类型！");
                 }
             }else {
-                storeType = imService.getWhStrategy(whNo, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),im.getOrderType());
+                storeType = imService.getWhStrategy(warehouseCode, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),im.getOrderType());
                 if (StringUtils.isBlank(storeType)){
-                    log.info(whNo+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":"+im.getOrderType()+":未找到对应存储类型！");
+                    log.info(warehouseCode+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":"+im.getOrderType()+":未找到对应存储类型！");
                 }
             }
         }else {
-            storeType = imService.getWhStrategy(whNo, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),im.getOrderType());
+            storeType = imService.getWhStrategy(warehouseCode, taskIm.getTaskType(), goodsType,stockType,taskIm.getPriority(),im.getOrderType());
             if (StringUtils.isBlank(storeType)){
-                log.info(whNo+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":"+im.getOrderType()+":未找到对应存储类型！");
+                log.info(warehouseCode+":"+taskIm.getTaskType()+":"+goodsType+":"+stockType+":"+taskIm.getPriority()+":"+im.getOrderType()+":未找到对应存储类型！");
             }
         }
         if (StringUtils.isBlank(storeType)){
             storeType = "300";
         }
 
-        ConfStorType confStorType = wmsRedisUtil.queryStorType(storeType,whNo);
+        ConfStorType confStorType = wmsRedisUtil.queryStorType(storeType,warehouseCode);
         if (confStorType != null && !TASK_TYPE_JIANYAN.equals(taskType)) {
             String actType = confStorType.getActType();
             if (TASK_TYPE_NARU.equals(actType)){
@@ -409,13 +409,13 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
             List<BusiTaskIm> taskImList = new ArrayList<>();
             //Oracle：TOP
             if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)){
-                List<BusiTaskIm> taskImO = busiTaskImMapper.getTaskImO(taskIm.getGoodsNo(), taskIm.getWhNo(), taskType, TASK_STATUS_YWC);
+                List<BusiTaskIm> taskImO = busiTaskImMapper.getTaskImO(taskIm.getMaterialCode(), taskIm.getWarehouseCode(), taskType, TASK_STATUS_YWC);
                 taskImList.addAll(taskImO);
             }else {
                 QueryWrapper<BusiTaskIm> qwTaskIm = new QueryWrapper<>();
                 qwTaskIm.select(" TOP 1 * ");
-                qwTaskIm.eq("goods_no",taskIm.getGoodsNo());
-                qwTaskIm.eq("wh_no",taskIm.getWhNo());
+                qwTaskIm.eq("material_code",taskIm.getMaterialCode());
+                qwTaskIm.eq("warehouse_code",taskIm.getWarehouseCode());
                 qwTaskIm.eq("task_type",taskType);
                 qwTaskIm.eq("task_status",TASK_STATUS_YWC);
                 qwTaskIm.ne("tar_storage","");
@@ -435,7 +435,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                 //下一任务类型是上架才填充（shangjia）
                 if (taskType.equals(TASK_TYPE_SHANGJIA)){
                     List<BusiImInfo> list = busiImInfoService.lambdaQuery().eq(BusiImInfo::getImNo, im.getImNo()).list();
-                    list = list.stream().filter(item->item.getGoodsNo().equals(taskIm.getGoodsNo())).collect(Collectors.toList());
+                    list = list.stream().filter(item->item.getMaterialCode().equals(taskIm.getMaterialCode())).collect(Collectors.toList());
                     String baseBinType = list !=null && list.size() > 0 && list.get(0).getImBinType()!=null && list.get(0).getImBinType() !="" ? list.get(0).getImBinType() : "H";
                     //请求任务号：1：正常分配库位，2：只分配二巷道库位
                     String reqCode = im.getAttr3();
@@ -443,7 +443,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                         reqCode = "2";
                     }
                     //TODO 如果没找到仓位
-                    binNo = wmsGoodsUtil.getFixedBinNoSup(whNo, storeType,goodsNo,taskIm.getSuplyCode(),null,baseBinType,reqCode,goods.getAbc(),String.valueOf(newTaskIm.getTaskNum()));
+                    binNo = wmsGoodsUtil.getFixedBinNoSup(warehouseCode, storeType,materialCode,taskIm.getSupplierCode(),null,baseBinType,reqCode,goods.getAbc(),String.valueOf(newTaskIm.getTaskNum()));
                     if (StringUtil.isEmpty(binNo)){
                         log.info("--------------未找到储位--------------");
                         return null;
@@ -483,7 +483,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                     }
                 }
             }else {
-                binNo = wmsGoodsUtil.getFixedBinNoSup(whNo, storeType,goodsNo,taskIm.getSuplyCode(),null,null,null,null,null);
+                binNo = wmsGoodsUtil.getFixedBinNoSup(warehouseCode, storeType,materialCode,taskIm.getSupplierCode(),null,null,null,null,null);
             }
         }
         String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_TASK_IM,taskType);
@@ -536,11 +536,11 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         newTaskIm.setUpdateTime(null);
         newTaskIm.setTaskStatus(null);
 
-        String goodsNo = taskIm.getGoodsNo();
+        String materialCode = taskIm.getMaterialCode();
 
         // 获取基础物料信息
         LambdaQueryWrapper<BaseGoods> qw1 = new LambdaQueryWrapper<>();
-        qw1.eq(BaseGoods::getGoodsNo,goodsNo);
+        qw1.eq(BaseGoods::getMaterialCode,materialCode);
         BaseGoods goods = goodsService.getOne(qw1);
 
         // 获取入库信息
@@ -551,9 +551,9 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         String goodsType = goods.getGoodsType();
 
         // 获取工时
-        BigDecimal workTime = imService.getWorkTime(taskIm.getTaskNum(), taskIm.getGoodsNo(), im.getWhNo(),taskType);
+        BigDecimal workTime = imService.getWorkTime(taskIm.getTaskNum(), taskIm.getMaterialCode(), im.getWarehouseCode(),taskType);
 
-        BaseWorkTime baseWorkTime = wmsRedisUtil.queryWorkTime(goodsNo, goodsType, taskType);
+        BaseWorkTime baseWorkTime = wmsRedisUtil.queryWorkTime(materialCode, goodsType, taskType);
         String lineItemNo = imService.generateTaskLineItemNo(im.getImNo(),taskIm.getLinkType());
 
         String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_TASK_IM,taskType);
@@ -569,7 +569,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         newTaskIm.setReqTime(new Date());
         newTaskIm.setAttr2(taskIm.getCompleteNum().intValue()+"");
 
-        String operUser = imService.getOperUser(new Date(), taskIm.getWorkClass(), taskType, taskIm.getLinkNo(), goodsNo, taskIm.getPriority(),workTime,newTaskIm.getWhNo(),newTaskIm.getTarStorage(),newTaskIm.getSuplyCode());
+        String operUser = imService.getOperUser(new Date(), taskIm.getWorkClass(), taskType, taskIm.getLinkNo(), materialCode, taskIm.getPriority(),workTime,newTaskIm.getWarehouseCode(),newTaskIm.getTarStorage(),newTaskIm.getSupplierCode());
 
         newTaskIm.setOperUser(operUser);
         newTaskIm.setStandardHour(baseWorkTime.getStandardHour());
@@ -606,16 +606,16 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         }else{
             om = omService.getByOmNo(taskIm.getLinkNo());
         }
-        String whNo = om.getWhNo();
+        String warehouseCode = om.getWarehouseCode();
 
         // 获取入库详细信息
-        String goodsNo = taskIm.getGoodsNo();
+        String materialCode = taskIm.getMaterialCode();
 
         // 获取基础物料信息
         LambdaQueryWrapper<BaseGoods> qw1 = new LambdaQueryWrapper<>();
-        qw1.eq(BaseGoods::getGoodsNo,goodsNo);
+        qw1.eq(BaseGoods::getMaterialCode,materialCode);
         BaseGoods goods = goodsService.getOne(qw1);
-        ConfStorType sourceConfStockTye = wmsRedisUtil.queryStorType(taskIm.getTarType(), whNo);
+        ConfStorType sourceConfStockTye = wmsRedisUtil.queryStorType(taskIm.getTarType(), warehouseCode);
         String sourceStock = sourceConfStockTye.getStockType();
 
         // 查询出库信息中的上线时间判断优先级
@@ -630,9 +630,9 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
             priority = yukuConf.getPriority();
         }
         // 获取存储类型方法
-        String tarStorType = imService.getWhStrategy(taskIm.getWhNo(), taskIm.getTaskType(), goods.getGoodsType(),sourceStock,priority,taskIm.getLinkType());
+        String tarStorType = imService.getWhStrategy(taskIm.getWarehouseCode(), taskIm.getTaskType(), goods.getGoodsType(),sourceStock,priority,taskIm.getLinkType());
 
-        ConfStorType tarConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", whNo, tarStorType, null, null, null, null, null, null, null, null);
+        ConfStorType tarConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", warehouseCode, tarStorType, null, null, null, null, null, null, null, null);
 
         // 下一个库存类
         String omTaskType = null;
@@ -647,13 +647,13 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         }
 
         // 获取工时
-        BigDecimal workTime = imService.getWorkTime(taskIm.getTaskNum(), goodsNo, whNo,omTaskType);
+        BigDecimal workTime = imService.getWorkTime(taskIm.getTaskNum(), materialCode, warehouseCode,omTaskType);
 
-        BaseWorkTime baseWorkTime = wmsRedisUtil.queryWorkTime(goodsNo, goods.getGoodsType(), omTaskType);
-        String binNo = wmsGoodsUtil.getFixedBinNogiSup(whNo, tarStorType,goodsNo,taskIm.getSuplyCode(),null,null,null);
+        BaseWorkTime baseWorkTime = wmsRedisUtil.queryWorkTime(materialCode, goods.getGoodsType(), omTaskType);
+        String binNo = wmsGoodsUtil.getFixedBinNogiSup(warehouseCode, tarStorType,materialCode,taskIm.getSupplierCode(),null,null,null);
         if (StringUtils.isBlank(binNo)) {
             // 获取仓位方法
-            binNo = imService.getOmBinNo(whNo, tarStorType);
+            binNo = imService.getOmBinNo(warehouseCode, tarStorType);
 
             if (StringUtils.isBlank(binNo)){
                 binNo = "";
@@ -685,7 +685,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         newTaskIm.setCompleteNum(BigDecimal.ZERO);
         newTaskIm.setReqUser(taskIm.getOperUser());
         newTaskIm.setReqTime(new Date());
-        newTaskIm.setOperUser(imService.getOperUser(new Date(),taskIm.getWorkClass(),omTaskType,taskIm.getLinkNo(),goodsNo,taskIm.getPriority(),workTime,newTaskIm.getWhNo(),newTaskIm.getTarStorage(),newTaskIm.getSuplyCode()));
+        newTaskIm.setOperUser(imService.getOperUser(new Date(),taskIm.getWorkClass(),omTaskType,taskIm.getLinkNo(),materialCode,taskIm.getPriority(),workTime,newTaskIm.getWarehouseCode(),newTaskIm.getTarStorage(),newTaskIm.getSupplierCode()));
         newTaskIm.setStandardHour(baseWorkTime.getStandardHour());
         newTaskIm.setLimitHour(workTime);
         if (TASK_TYPE_SHANGXIAN.equals(omTaskType)) {
@@ -713,7 +713,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         LoginUser login = (LoginUser) SecurityUtils.getSubject().getPrincipal();
 
         BusiOm om = omService.getByOmNo(yueku.getLinkNo());
-        String whNo = om.getWhNo();
+        String warehouseCode = om.getWarehouseCode();
         BaseYukuConf conf = yukuConfService.getYukuConf(yueku.getLinkNo());
         if (conf != null) {
             yueku.setPriority(conf.getPriority());
@@ -731,37 +731,37 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         newTaskIm.setTaskStatus(null);
         newTaskIm.setAttr3(null);
         // 获取入库详细信息
-        String goodsNo = stock.getGoodsNo();
+        String materialCode = stock.getMaterialCode();
 
         // 获取基础物料信息
         LambdaQueryWrapper<BaseGoods> qw1 = new LambdaQueryWrapper<>();
-        qw1.eq(BaseGoods::getGoodsNo,goodsNo);
+        qw1.eq(BaseGoods::getMaterialCode,materialCode);
         BaseGoods goods = goodsService.getOne(qw1);
 
 
         String sourceType = stock.getStorTypeNo(); // 源
-        ConfStorType sourceConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", whNo, sourceType, null, null, null, null, null, null, null, null);
+        ConfStorType sourceConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", warehouseCode, sourceType, null, null, null, null, null, null, null, null);
         String sourceStock = stock.getStorageType();
         String omTaskType1 = sourceConfStockTye.getOmTaskType();
 
         // 获取存储类型方法
-        String tarStorType = imService.getWhStrategy(whNo, omTaskType1, goods.getGoodsType(),sourceStock,yueku.getPriority(),om.getOmType());
+        String tarStorType = imService.getWhStrategy(warehouseCode, omTaskType1, goods.getGoodsType(),sourceStock,yueku.getPriority(),om.getOmType());
 
-        ConfStorType tarConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", whNo, tarStorType, null, null, null, null, null, null, null, null);
+        ConfStorType tarConfStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", warehouseCode, tarStorType, null, null, null, null, null, null, null, null);
         if (tarConfStockTye == null){
-            throw new JeecgBootException(String.format("S017(01):%s:%s:%s:%s:%s:%s:未找到标识点存储类型",whNo,omTaskType1,goods.getGoodsType(),sourceStock,yueku.getPriority(),om.getOmType()));
+            throw new JeecgBootException(String.format("S017(01):%s:%s:%s:%s:%s:%s:未找到标识点存储类型",warehouseCode,omTaskType1,goods.getGoodsType(),sourceStock,yueku.getPriority(),om.getOmType()));
         }
         // 下一个库存类
         String omTaskType = tarConfStockTye.getOmTaskType();
 
         // 获取工时
-        BigDecimal workTime = imService.getWorkTime(stock.getStockNum(), goodsNo, whNo,omTaskType);
+        BigDecimal workTime = imService.getWorkTime(stock.getStockNum(), materialCode, warehouseCode,omTaskType);
 
-        BaseWorkTime baseWorkTime = wmsRedisUtil.queryWorkTime(goodsNo, goods.getGoodsType(), omTaskType);
-        String binNo = wmsGoodsUtil.getFixedBinNogiSup(whNo, tarStorType,goodsNo,stock.getSuplyCode(),null,null,null);
+        BaseWorkTime baseWorkTime = wmsRedisUtil.queryWorkTime(materialCode, goods.getGoodsType(), omTaskType);
+        String binNo = wmsGoodsUtil.getFixedBinNogiSup(warehouseCode, tarStorType,materialCode,stock.getSupplierCode(),null,null,null);
         if (StringUtils.isBlank(binNo)) {
             // 获取仓位方法
-            binNo = imService.getOmBinNo(whNo, tarStorType);
+            binNo = imService.getOmBinNo(warehouseCode, tarStorType);
 
             if (StringUtils.isBlank(binNo)){
                 binNo = "";
@@ -780,9 +780,9 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         String code = generateCodeUtil.generateCode(CommonConstant.TABLE_NAME_BUSI_TASK_IM,omTaskType);
         newTaskIm.setTaskNo(code);
         newTaskIm.setTaskType(omTaskType);
-        newTaskIm.setGoodsNo(stock.getGoodsNo());
-        newTaskIm.setSuplyCode(stock.getSuplyCode());
-        newTaskIm.setSuplyName(stock.getSuplyName());
+        newTaskIm.setMaterialCode(stock.getMaterialCode());
+        newTaskIm.setSupplierCode(stock.getSupplierCode());
+        newTaskIm.setSupplierName(stock.getSupplierName());
         newTaskIm.setSourceType(stock.getStorTypeNo());
         newTaskIm.setSourceStorage(stock.getStorageCode());
         newTaskIm.setTarType(tarStorType);
@@ -796,7 +796,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         newTaskIm.setCompleteNum(BigDecimal.ZERO);
         newTaskIm.setReqUser(login.getWorkNo());
         newTaskIm.setReqTime(new Date());
-        newTaskIm.setOperUser(imService.getOperUser(new Date(),WmsUtil.getBc(new Date()),omTaskType,stock.getUniqueNo(),goodsNo,yueku.getPriority(),workTime,newTaskIm.getWhNo(),newTaskIm.getTarStorage(),newTaskIm.getSuplyCode()));
+        newTaskIm.setOperUser(imService.getOperUser(new Date(),WmsUtil.getBc(new Date()),omTaskType,stock.getUniqueNo(),materialCode,yueku.getPriority(),workTime,newTaskIm.getWarehouseCode(),newTaskIm.getTarStorage(),newTaskIm.getSupplierCode()));
         newTaskIm.setStandardHour(baseWorkTime.getStandardHour());
         newTaskIm.setLimitHour(workTime);
         newTaskIm.setTaskStatus(CommonConstant.TASK_STATUS_WWC);
@@ -827,16 +827,16 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         // 插入历史任务
         String hisId = taskImHisService.saveTaskImHis(taskIm1, taskIm.getCompleteNum());
         taskIm.setAttr5(hisId);
-        String whNo = taskIm1.getWhNo();
+        String warehouseCode = taskIm1.getWarehouseCode();
 
         // 生成工时资源使用表
-        resourseUseService.generateResourse(whNo,taskIm1.getTaskNo(),taskIm1.getOperUser());
+        resourseUseService.generateResourse(warehouseCode,taskIm1.getTaskNo(),taskIm1.getOperUser());
 
         // 插入正负库存
         String currentType = taskIm1.getTarType();
 
         // 当前
-        ConfStorType currentConfStockTye = wmsRedisUtil.queryStorType(currentType, whNo);
+        ConfStorType currentConfStockTye = wmsRedisUtil.queryStorType(currentType, warehouseCode);
 
         String currentStockType = currentConfStockTye.getStockType();
 
@@ -870,7 +870,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
             // 满足条件才生成下一个集配任务
 
             // 通过物料件号，目标存储类型去找盛具可装数量
-            BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWhNo(), taskIm.getGoodsNo(),taskIm.getSuplyCode(),BASE_STORETYPE_JIPEI);
+            BaseGoodsTransportStor transportStor = wmsGoodsUtil.getGoodsTrans(taskIm.getWarehouseCode(), taskIm.getMaterialCode(),taskIm.getSupplierCode(),BASE_STORETYPE_JIPEI);
 
             // 剩余可装数量
             BigDecimal transportNum1 = new BigDecimal(transportStor.getTransportNum1());
@@ -891,7 +891,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                 // 查询当前是否还有未完成的发料和翻包任务
                 LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
                 qwTaskIm.eq(BusiTaskIm::getLinkNo,taskIm.getLinkNo());
-                qwTaskIm.eq(BusiTaskIm::getGoodsNo,taskIm.getGoodsNo());
+                qwTaskIm.eq(BusiTaskIm::getMaterialCode,taskIm.getMaterialCode());
                 qwTaskIm.in(BusiTaskIm::getTaskType, TASK_TYPE_FANBAO);
                 qwTaskIm.eq(BusiTaskIm::getImBatchNo,taskIm.getImBatchNo());
                 qwTaskIm.eq(BusiTaskIm::getProduceBatchNo,taskIm.getProduceBatchNo());
@@ -940,9 +940,9 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
     }
 
     @Override
-    public ConfStorType getNextStoreType(String whNo, String storeType){
+    public ConfStorType getNextStoreType(String warehouseCode, String storeType){
 
-        ConfStorType confStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", whNo, storeType, null, null, null, null, null, null, null, null);
+        ConfStorType confStockTye = (ConfStorType) wmsRedisUtil.queryConfTableType("conf_store_type", warehouseCode, storeType, null, null, null, null, null, null, null, null);
         if (confStockTye == null){
             throw new JeecgBootException("S017(02):未找到当前任务存储类型");
         }
@@ -962,29 +962,29 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
     }
 
     @Override
-    public int getCountJyTaskNum(String linkNo, String goodsNo) {
-        return taskImMapper.getCountJyTaskNum(linkNo,goodsNo);
+    public int getCountJyTaskNum(String linkNo, String materialCode) {
+        return taskImMapper.getCountJyTaskNum(linkNo,materialCode);
     }
 
     @Override
-    public List<BusiTaskIm> getCountJyTasks(String linkNo, String goodsNo) {
-        return taskImMapper.getCountJyTasks(linkNo,goodsNo);
+    public List<BusiTaskIm> getCountJyTasks(String linkNo, String materialCode) {
+        return taskImMapper.getCountJyTasks(linkNo,materialCode);
     }
 
     @Override
     public void ngGenerateJyTask(BusiTaskIm taskIm) {
         // 先拿到所有的检验任务
-        List<BusiTaskIm> jyTaskIms = getCountJyTasks(taskIm.getLinkNo(),taskIm.getGoodsNo());
+        List<BusiTaskIm> jyTaskIms = getCountJyTasks(taskIm.getLinkNo(),taskIm.getMaterialCode());
         String stackNos = jyTaskIms.stream().map(BusiTaskIm::getStackNo).collect(Collectors.joining(","));
 
         LambdaQueryWrapper<BusiTaskIm> qwTaskIm = new LambdaQueryWrapper<>();
         qwTaskIm.eq(BusiTaskIm::getLinkNo,taskIm.getLinkNo());
-        qwTaskIm.eq(BusiTaskIm::getGoodsNo,taskIm.getGoodsNo());
+        qwTaskIm.eq(BusiTaskIm::getMaterialCode,taskIm.getMaterialCode());
         qwTaskIm.in(BusiTaskIm::getTaskType,CommonConstant.TASK_TYPE_PEISONG,CommonConstant.TASK_TYPE_SHANGJIA);
         qwTaskIm.ne(BusiTaskIm::getTaskStatus, CommonConstant.TASK_STATUS_YWC);
         List<BusiTaskIm> list = list(qwTaskIm);
         // 拿到除了检验任务的所有的已收库存
-//        List<BusiStock> stocks = stockService.getMergeJyStockByImNoGoodsNo 1(taskIm.getLinkNo(),taskIm.getGoodsNo());
+//        List<BusiStock> stocks = stockService.getMergeJyStockByImNoGoodsNo 1(taskIm.getLinkNo(),taskIm.getMaterialCode());
         for (BusiTaskIm task : list) {
             if (stackNos.contains(task.getStackNo())){
                 continue;
@@ -1128,7 +1128,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                     qwStockWv1.eq(BusiStockWv::getUniqueNo,taskIm.getAttr4());
                     BusiStockWv stockWv = stockWvService.getOne(qwStockWv1);
 
-                    BusiStock stock = stockService.getStockCountByBinNo(stockWv.getWhNo(),stockWv.getStorageCode(),taskIm.getStackNo());
+                    BusiStock stock = stockService.getStockCountByBinNo(stockWv.getWarehouseCode(),stockWv.getStorageCode(),taskIm.getStackNo());
                     stockWv.setStockNum(stock.getStockNum());
                     stockWv.setUseableNum(stock.getUseableNum());
 
@@ -1250,7 +1250,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         }else if (CommonConstant.UNNORMAL_LOGIC_WKSJ.equals(taskTypeCheck)){
             BigDecimal boxNum = new BigDecimal(taskIm.getBoxNum() != null ? taskIm.getBoxNum() : 0);
             if (boxNum.compareTo(BigDecimal.ZERO) == 0){
-                BaseGoodsSupply goodsSup = wmsGoodsUtil.getGoodsSup(taskIm.getWhNo(), taskIm.getGoodsNo(), taskIm.getSuplyCode());
+                BaseGoodsSupply goodsSup = wmsGoodsUtil.getGoodsSup(taskIm.getWarehouseCode(), taskIm.getMaterialCode(), taskIm.getSupplierCode());
                 if (goodsSup != null){
                     boxNum = new BigDecimal(StringUtils.isNotBlank(goodsSup.getEachDBoxNum()) ? goodsSup.getEachDBoxNum() : "0");
                 }
@@ -1279,7 +1279,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                     busiImBox.setStackNum(boxNum);
                     busiImBox.setBoxNum(boxNum);
                 }
-                busiImBox.setWhNo(taskIm.getWhNo());
+                busiImBox.setWarehouseCode(taskIm.getWarehouseCode());
                 busiImBox.setStackNo(code);
                 busiImBox.setBoxNo(code);
                 busiImBox.setLinkNo(taskIm.getLinkNo());
@@ -1288,10 +1288,10 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                 busiImBox.setLineLinkItemNo(taskIm.getLineItemNo());
                 busiImBox.setInfoId(taskIm.getId());
                 busiImBox.setType(taskIm.getTaskType());
-                busiImBox.setSuplyCode(taskIm.getSuplyCode());
-                busiImBox.setSuplyName(taskIm.getSuplyName());
-                busiImBox.setGoodsNo(taskIm.getGoodsNo());
-                busiImBox.setGoodsName(taskIm.getGoodsName());
+                busiImBox.setSupplierCode(taskIm.getSupplierCode());
+                busiImBox.setSupplierName(taskIm.getSupplierName());
+                busiImBox.setMaterialCode(taskIm.getMaterialCode());
+                busiImBox.setMaterialName(taskIm.getMaterialName());
                 busiImBox.setUnit(taskIm.getTaskUnit());
                 busiImBox.setProcharg(taskIm.getProduceBatchNo());
                 busiImBox.setCharg(taskIm.getImBatchNo());
@@ -1330,7 +1330,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                 if (!TASK_TYPE_FALIAO.equals(taskIm.getTaskType())) {
                     s = busiTaskImHisServeic.saveTaskImHis(taskIm, box.getBoxNum());
                 }
-                List<BusiStockWv> list = stockWvService.getByStackNo(box.getWhNo(), box.getStackNo(),"");
+                List<BusiStockWv> list = stockWvService.getByStackNo(box.getWarehouseCode(), box.getStackNo(),"");
                 if (list == null || list.isEmpty()){
                     box.setAttr1("库存不存在！");
                     busiImBoxService.updateById(box);
@@ -1472,13 +1472,13 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
 
 
         LambdaQueryWrapper<BaseGoods> qwGoods = new LambdaQueryWrapper<>();
-        qwGoods.eq(BaseGoods::getGoodsNo,stockWv.getGoodsNo());
+        qwGoods.eq(BaseGoods::getMaterialCode,stockWv.getMaterialCode());
         BaseGoods goods = goodsService.getOne(qwGoods);
         if (goods == null) {
-            log.info("{}:物料不存在",stockWv.getGoodsNo());
+            log.info("{}:物料不存在",stockWv.getMaterialCode());
             return;
         }
-        String whNo = stockWv.getWhNo();
+        String warehouseCode = stockWv.getWarehouseCode();
 
         yiku.setSourceType(stockWv.getStorTypeNo());
         yiku.setSourceStorage(stockWv.getStorageCode());
@@ -1498,7 +1498,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
 
         yiku.setStandardHour(BigDecimal.ZERO);
 
-        BigDecimal workTime = imService.getWorkTime(stockWv.getStockNum(), stockWv.getGoodsNo(), whNo,yiku.getTaskType());
+        BigDecimal workTime = imService.getWorkTime(stockWv.getStockNum(), stockWv.getMaterialCode(), warehouseCode,yiku.getTaskType());
 
         yiku.setLimitHour(workTime);
         yiku.setPriority(PRIORITY_0);
@@ -1514,10 +1514,10 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         yiku.setTaskStatus(CommonConstant.TASK_STATUS_WWC);
 
 
-        String binNo = wmsGoodsUtil.getFixedBinNoSup(whNo, stockWv.getStorTypeNo(),stockWv.getGoodsNo(),stockWv.getSuplyCode(),null,null,null,null,null);
+        String binNo = wmsGoodsUtil.getFixedBinNoSup(warehouseCode, stockWv.getStorTypeNo(),stockWv.getMaterialCode(),stockWv.getSupplierCode(),null,null,null,null,null);
 //        if (StringUtils.isBlank(binNo)) {
 //            // 获取仓位方法
-//            binNo = imService.getFixedBinNo(whNo, stockWv.getStorTypeNo(),stockWv.getGoodsNo(),stockWv.getSuplyCode());
+//            binNo = imService.getFixedBinNo(warehouseCode, stockWv.getStorTypeNo(),stockWv.getMaterialCode(),stockWv.getSupplierCode());
 //
 //            if (StringUtils.isBlank(binNo)){
 //                binNo = "";
@@ -1529,14 +1529,14 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         yiku.setTarType(stockWv.getStorTypeNo());
         yiku.setTarStorage(binNo);
 
-        yiku.setGoodsNo(stockWv.getGoodsNo());
-        yiku.setGoodsName(stockWv.getGoodsName());
+        yiku.setMaterialCode(stockWv.getMaterialCode());
+        yiku.setMaterialName(stockWv.getMaterialName());
 
 
-        yiku.setWhNo(whNo);
-        yiku.setSuplyCode(stockWv.getSuplyCode());
-        yiku.setSuplyName(stockWv.getSuplyName());
-        yiku.setOperUser(imService.getOperUser(new Date(),bc,yiku.getTaskType(),yiku.getTaskNo(),goods.getGoodsNo(),CommonConstant.PRIORITY_0,workTime,yiku.getWhNo(),yiku.getTarStorage(),yiku.getSuplyCode()));
+        yiku.setWarehouseCode(warehouseCode);
+        yiku.setSupplierCode(stockWv.getSupplierCode());
+        yiku.setSupplierName(stockWv.getSupplierName());
+        yiku.setOperUser(imService.getOperUser(new Date(),bc,yiku.getTaskType(),yiku.getTaskNo(),goods.getMaterialCode(),CommonConstant.PRIORITY_0,workTime,yiku.getWarehouseCode(),yiku.getTarStorage(),yiku.getSupplierCode()));
 
         baseMapper.insert(yiku);
         // 生成仓位资源使用表
@@ -1623,7 +1623,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
 
                     long time1=System.currentTimeMillis();
 
-                    List<BusiTaskIm> records = getYuekuListByGoodsNo(taskIm.getGoodsNo(),taskIm.getSuplyCode(),im.getWhNo(),pageSize,taskIm.getImGoodsType());
+                    List<BusiTaskIm> records = getYuekuListByGoodsNo(taskIm.getMaterialCode(),taskIm.getSupplierCode(),im.getWarehouseCode(),pageSize,taskIm.getImGoodsType());
 
                     long time2=System.currentTimeMillis();
                     log.info("获取JSON数据 耗时："+(time2-time1)+"ms");
@@ -1651,8 +1651,8 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         QueryWrapper<BusiTaskIm> qw1 = new QueryWrapper<>();
         qw1.eq("Is_Yueku",1);
         qw1.eq("Task_Type",CommonConstant.TASK_TYPE_YUEKU);
-        qw1.eq("Goods_No",taskIm.getGoodsNo());
-        qw1.eq("wh_no",taskIm.getWhNo());
+        qw1.eq("Goods_No",taskIm.getMaterialCode());
+        qw1.eq("warehouse_code",taskIm.getWarehouseCode());
 
         qw1.eq("task_status", TASK_STATUS_WWC);
         qw1.apply("TASK_NUM > COMPLETE_NUM and TASK_NUM > CONFIRM_NUM");
@@ -1691,7 +1691,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         jianyan.setReqUser(login.getWorkNo());
         jianyan.setReqTime(new Date());
         String bc = WmsUtil.getBc(now());
-        String operuser = imService.getOperUser(now(), bc, TASK_TYPE_JIANYAN, im.getImNo(), imInfo.getGoodsNo(), im.getPriority(), BigDecimal.ONE, im.getWhNo(), null, imInfo.getSuplyCode());
+        String operuser = imService.getOperUser(now(), bc, TASK_TYPE_JIANYAN, im.getImNo(), imInfo.getMaterialCode(), im.getPriority(), BigDecimal.ONE, im.getWarehouseCode(), null, imInfo.getSupplierCode());
         jianyan.setOperUser(operuser);
         jianyan.setStandardHour(new BigDecimal("0"));
         jianyan.setLimitHour(new BigDecimal("0"));
@@ -1710,11 +1710,11 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         jianyan.setSourceStackNo("");
         jianyan.setStackNo("");
         jianyan.setIsYueku("");
-        jianyan.setGoodsNo("");
-        jianyan.setGoodsName("");
-        jianyan.setWhNo(im.getWhNo());
-        jianyan.setSuplyCode(im.getSuplyCode());
-        jianyan.setSuplyName(im.getSuplyName());
+        jianyan.setMaterialCode("");
+        jianyan.setMaterialName("");
+        jianyan.setWarehouseCode(im.getWarehouseCode());
+        jianyan.setSupplierCode(im.getSupplierCode());
+        jianyan.setSupplierName(im.getSupplierName());
         jianyan.setConfirmNum(new BigDecimal("0"));
         jianyan.setLinkId("");
         jianyan.setSongjianFlag("");
@@ -1772,8 +1772,8 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         String binNo = null;
         QueryWrapper<BusiTaskIm> qwTaskIm = new QueryWrapper<>();
         qwTaskIm.select(" TOP 1 * ");
-        qwTaskIm.eq("goods_no",taskIm.getGoodsNo());
-        qwTaskIm.eq("wh_no",taskIm.getWhNo());
+        qwTaskIm.eq("material_code",taskIm.getMaterialCode());
+        qwTaskIm.eq("warehouse_code",taskIm.getWarehouseCode());
         qwTaskIm.eq("task_type",TASK_TYPE_SHANGJIA);
         qwTaskIm.eq("task_status",TASK_STATUS_YWC);
         qwTaskIm.ne("tar_storage","");
@@ -1813,11 +1813,11 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         taskIm.setSourceStackNo(stock.getAttr2());
         taskIm.setStackNo(stock.getStackNo());
         taskIm.setIsYueku("");
-        taskIm.setGoodsNo(stock.getGoodsNo());
-        taskIm.setGoodsName(stock.getGoodsName());
-        taskIm.setWhNo(stock.getWhNo());
-        taskIm.setSuplyCode(stock.getSuplyCode());
-        taskIm.setSuplyName(stock.getSuplyName());
+        taskIm.setMaterialCode(stock.getMaterialCode());
+        taskIm.setMaterialName(stock.getMaterialName());
+        taskIm.setWarehouseCode(stock.getWarehouseCode());
+        taskIm.setSupplierCode(stock.getSupplierCode());
+        taskIm.setSupplierName(stock.getSupplierName());
         taskIm.setConfirmNum(new BigDecimal("0"));
         taskIm.setLinkId("");
         taskIm.setSongjianFlag("");
@@ -1883,9 +1883,9 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         if(StringUtil.isNotEmpty(stock.getStorageCode())) {
             taskIm.setSourceStorage(stock.getStorageCode());
         }
-        BaseGoods goods = goodsService.getByGoodsNo(stock.getGoodsNo());
+        BaseGoods goods = goodsService.getByGoodsNo(stock.getMaterialCode());
         if(goods==null){
-            throw new JeecgBootException(String.format("S017(05):%s-物料主数据不存在",goods.getGoodsNo()));
+            throw new JeecgBootException(String.format("S017(05):%s-物料主数据不存在",goods.getMaterialCode()));
 
         }
         String storeType = null;
@@ -1893,12 +1893,12 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         List<BusiTaskIm> list = new ArrayList<>();
         //Oracle：TOP
         if (CommonUtils.getDatabaseTypeEnum().getDb().equalsIgnoreCase(DataBaseConstant.DB_TYPE_ORACLE)){
-            list = busiTaskImMapper.getTaskImO(taskIm.getGoodsNo(), taskIm.getWhNo(), TASK_TYPE_JIPEI, TASK_STATUS_YWC);
+            list = busiTaskImMapper.getTaskImO(taskIm.getMaterialCode(), taskIm.getWarehouseCode(), TASK_TYPE_JIPEI, TASK_STATUS_YWC);
         }else {
             QueryWrapper<BusiTaskIm> qwTaskIm = new QueryWrapper<>();
             qwTaskIm.select(" TOP 1 * ");
-            qwTaskIm.eq("goods_no",taskIm.getGoodsNo());
-            qwTaskIm.eq("wh_no",taskIm.getWhNo());
+            qwTaskIm.eq("material_code",taskIm.getMaterialCode());
+            qwTaskIm.eq("warehouse_code",taskIm.getWarehouseCode());
             qwTaskIm.eq("task_type",TASK_TYPE_JIPEI);
             qwTaskIm.eq("task_status",TASK_STATUS_YWC);
             qwTaskIm.ne("tar_storage","");
@@ -1920,7 +1920,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
                 if (one.getOmType().equals(TASK_OM_HPD)){
                     taskIm.setSourceStorage(taskIm1.getTarStorage());
                     taskIm.setTarType(TASK_300);
-                    binNo = wmsGoodsUtil.getFixedBinNoSup(stock.getWhNo(), TASK_300,stock.getGoodsNo(),stock.getSuplyCode(),null,TASK_BIN_H,"1",null,null);
+                    binNo = wmsGoodsUtil.getFixedBinNoSup(stock.getWarehouseCode(), TASK_300,stock.getMaterialCode(),stock.getSupplierCode(),null,TASK_BIN_H,"1",null,null);
                     taskIm.setTarStorage(binNo);
                     //HL 设备
                     if (StringUtils.isNotEmpty(binNo)){
@@ -1977,11 +1977,11 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         taskIm.setSourceStackNo(stock.getStackNo());
         taskIm.setStackNo(stock.getStackNo());
         taskIm.setIsYueku("");
-        taskIm.setGoodsNo(stock.getGoodsNo());
-        taskIm.setGoodsName(stock.getGoodsName());
-        taskIm.setWhNo(stock.getWhNo());
-        taskIm.setSuplyCode(stock.getSuplyCode());
-        taskIm.setSuplyName(stock.getSuplyName());
+        taskIm.setMaterialCode(stock.getMaterialCode());
+        taskIm.setMaterialName(stock.getMaterialName());
+        taskIm.setWarehouseCode(stock.getWarehouseCode());
+        taskIm.setSupplierCode(stock.getSupplierCode());
+        taskIm.setSupplierName(stock.getSupplierName());
         taskIm.setConfirmNum(new BigDecimal("0"));
         taskIm.setLinkId(taskIm1.getId());
         taskIm.setSongjianFlag("");
@@ -1997,21 +1997,21 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
     }
 
     @Override
-    public List<BusiTaskIm> getYuekuListByGoodsNo(String goodsNo,String suplyCode,String whNo) {
-        List<BusiTaskIm> yuekus = getYuekuListByGoodsNo(goodsNo,suplyCode,whNo, 9999,null);
+    public List<BusiTaskIm> getYuekuListByGoodsNo(String materialCode,String supplierCode,String warehouseCode) {
+        List<BusiTaskIm> yuekus = getYuekuListByGoodsNo(materialCode,supplierCode,warehouseCode, 9999,null);
         return yuekus;
     }
 
-    public List<BusiTaskIm> getYuekuListByGoodsNo(String goodsNo,String suplyCode,String whNo,Integer pageSize,String imGoodsType) {
+    public List<BusiTaskIm> getYuekuListByGoodsNo(String materialCode,String supplierCode,String warehouseCode,Integer pageSize,String imGoodsType) {
         BusiTaskIm yueku = null;
         QueryWrapper<BusiTaskIm> qw1 = new QueryWrapper<>();
         qw1.eq("Is_Yueku",1);
         qw1.eq("Task_Type",CommonConstant.TASK_TYPE_YUEKU);
-        qw1.eq("Goods_No",goodsNo);
-        if (StringUtils.isNotBlank(suplyCode)) {
-            qw1.eq("suply_code",suplyCode);
+        qw1.eq("Goods_No",materialCode);
+        if (StringUtils.isNotBlank(supplierCode)) {
+            qw1.eq("suply_code",supplierCode);
         }
-        qw1.eq("wh_no",whNo);
+        qw1.eq("warehouse_code",warehouseCode);
         if (StringUtils.isNotBlank(imGoodsType)) {
             qw1.eq("im_goods_type",imGoodsType);
         }
@@ -2062,7 +2062,7 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         }
         String taskType = taskIm.getTaskType();
 
-        BaseGoods goods = baseGoodsService.getByGoodsNo(taskIm.getGoodsNo());
+        BaseGoods goods = baseGoodsService.getByGoodsNo(taskIm.getMaterialCode());
 
         if (goods == null) {
             return;
@@ -2123,10 +2123,10 @@ public class BusiTaskImServiceImpl extends ServiceImpl<BusiTaskImMapper, BusiTas
         apiEntity.setListType(busiTaskIm.getTaskType());
         apiEntity.setUserNO(userName);
         apiEntity.setQuery01(busiTaskIm.getLinkNo());
-        apiEntity.setQuery02(busiTaskIm.getSuplyCode());
-        apiEntity.setQuery03(busiTaskIm.getSuplyName());
-        apiEntity.setQuery04(busiTaskIm.getGoodsNo());
-        apiEntity.setQuery05(busiTaskIm.getGoodsName());
+        apiEntity.setQuery02(busiTaskIm.getSupplierCode());
+        apiEntity.setQuery03(busiTaskIm.getSupplierName());
+        apiEntity.setQuery04(busiTaskIm.getMaterialCode());
+        apiEntity.setQuery05(busiTaskIm.getMaterialName());
         apiEntity.setQuery06(busiTaskIm.getSourceStorage());
         apiEntity.setQuery07(busiTaskIm.getTaskNum().toString());
         apiEntity.setQuery08(busiTaskIm.getTaskUnit());

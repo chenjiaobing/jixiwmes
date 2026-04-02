@@ -168,12 +168,12 @@ public class GenerateCodeUtil {
 
     /**
      *
-     * @param goodsNo 物料号
+     * @param materialCode 物料号
      * @param pre 拼接前缀
      * @param maxlen 补零长度
      * @return 202404080001
      */
-    public  String generateGoodsNoSeq(String goodsNo,String pre,int maxlen) {
+    public  String generateGoodsNoSeq(String materialCode,String pre,int maxlen) {
         String timeForm = "yyyyMMdd";
         if (StringUtils.isBlank(pre)) {
             pre = new SimpleDateFormat(timeForm).format(Calendar.getInstance().getTime());
@@ -182,12 +182,12 @@ public class GenerateCodeUtil {
             maxlen = 2;
         }
         String seq = null;
-        String key = "wms:seqcode:"+goodsNo+":"+pre;
+        String key = "wms:seqcode:"+materialCode+":"+pre;
         RLock lock = redissonClient.getLock(key);
         try {
             boolean b = lock.tryLock(60, 60, TimeUnit.SECONDS);
             if (b){
-                seq = getTableSequenceSqlServe(goodsNo,pre,maxlen);
+                seq = getTableSequenceSqlServe(materialCode,pre,maxlen);
             }
         } catch (Exception e) {
             log.info("错误堆栈信息",e);

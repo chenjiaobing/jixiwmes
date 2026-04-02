@@ -123,8 +123,8 @@ public interface DataBaseConstant {
 	 * 租户ID 数据库字段名
 	 */
 	String TENANT_ID_TABLE = "tenant_id";
-	String SUPLY_CODE = "suplyCode";
-	String SUPLY_CODE_TABLE = "suply_code";
-	String WH_NO_TABLE = "wh_no";
-	String WH_NO = "whNo";
+	String supplier_code = "supplierCode";
+	String supplier_code_TABLE = "suply_code";
+	String warehouse_code_TABLE = "warehouse_code";
+	String warehouse_code = "warehouseCode";
 }
