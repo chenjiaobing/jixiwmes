@@ -45,34 +45,34 @@ public class GatewayRoutersConfiguration {
      */
     public static String DATA_TYPE;
 
-    @Value("${spring.cloud.nacos.discovery.server-addr}")
+    @Value("${spring.cloud.nacos.discovery.server-addr:127.0.0.1:8848}")
     public void setServerAddr(String serverAddr) {
         SERVER_ADDR = serverAddr;
     }
 
-    @Value("${spring.cloud.nacos.discovery.namespace}")
+    @Value("${spring.cloud.nacos.discovery.namespace:public}")
     public void setNamespace(String namespace) {
         NAMESPACE = namespace;
     }
 
-    @Value("${base.route.config.data-id:#{null}}")
+    @Value("${base.route.config.data-id:base-gateway-router}")
     public void setRouteDataId(String dataId) {
-        DATA_ID = dataId + ".json";
+        DATA_ID = dataId;
     }
 
-    @Value("${base.route.config.group:DEFAULT_GROUP:#{null}}")
+    @Value("${base.route.config.group:DEFAULT_GROUP}")
     public void setRouteGroup(String routeGroup) {
         ROUTE_GROUP = routeGroup;
     }
 
-    @Value("${base.route.config.data-type}")
+    @Value("${base.route.config.data-type:yml}")
     public void setDataType(String dataType) { DATA_TYPE = dataType; }
 
-    @Value("${spring.cloud.nacos.config.username}")
+    @Value("${spring.cloud.nacos.config.username:}")
     public void setUsername(String username) {
         USERNAME = username;
     }
-    @Value("${spring.cloud.nacos.config.password}")
+    @Value("${spring.cloud.nacos.config.password:}")
     public void setPassword(String password) {
         PASSWORD = password;
     }

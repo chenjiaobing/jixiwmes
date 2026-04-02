@@ -6,21 +6,21 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料名称')">
-              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.materialName"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
 <!--               <j-popup-->
 <!--                :placeholder="$t('请选择物料件号')"-->
-<!--                v-model="queryParam.goodsNo"-->
+<!--                v-model="queryParam.materialCode"-->
 <!--                code="base_goods"-->
-<!--                org-fields="goods_no,goods_name"-->
-<!--                dest-fields="goodsNo,goodsName"-->
-<!--                :field="getPopupField('goodsNo,goodsName')"-->
+<!--                org-fields="material_code,material_name"-->
+<!--                dest-fields="materialCode,materialName"-->
+<!--                :field="getPopupField('materialCode,materialName')"-->
 <!--                :multi="true"-->
 <!--              />-->
-              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsNo"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -31,7 +31,7 @@
             <template v-if="toggleSearchStatus">
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('供应商名称')">
-                <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplyName"></a-input>
+                <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplierName"></a-input>
               </a-form-item>
             </a-col>
           </template>
@@ -189,12 +189,12 @@ export default {
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('供应商代码'),
@@ -204,7 +204,7 @@ export default {
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'supplyName'
+          dataIndex: 'supplierName'
         },
         {
           title: this.$t('供应商物料编码'),
@@ -293,15 +293,15 @@ export default {
     initDictConfig() {},
     getSuperFieldList() {
       let fieldList = []
-      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
       fieldList.push({
         type: 'popup',
-        value: 'goodsNo',
+        value: 'materialCode',
         text: '物料件号',
-        popup: { code: 'base_goods', field: 'goods_no', orgFields: 'goods_no', destFields: 'goodsNo' }
+        popup: { code: 'base_goods', field: 'material_code', orgFields: 'material_code', destFields: 'materialCode' }
       })
       fieldList.push({ type: 'string', value: 'supplyNo', text: '供应商代码', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'supplyName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierName', text: '供应商名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'supplyGoodsNo', text: '供应商物料编码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'dmNum', text: '堆码层数', dictCode: '' })
       fieldList.push({ type: 'string', value: 'dmBoxNum', text: '堆码每层箱数', dictCode: '' })

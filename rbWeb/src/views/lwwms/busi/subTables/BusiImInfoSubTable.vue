@@ -72,12 +72,12 @@
           {
             title: this.$t('物料件号'),
             align: 'center',
-            dataIndex: 'goodsNo',
+            dataIndex: 'materialCode',
           },
           {
             title: this.$t('物料名称'),
             align: 'center',
-            dataIndex: 'goodsName',
+            dataIndex: 'materialName',
           },
           {
             title: this.$t('生产批次'),

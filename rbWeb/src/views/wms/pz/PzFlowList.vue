@@ -223,12 +223,12 @@
           // {
           //   title: '物料件号',
           //   align: 'center',
-          //   dataIndex: 'goodsNo_dictText'
+          //   dataIndex: 'materialCode_dictText'
           // },
           // {
           //   title: '物料名称',
           //   align: 'center',
-          //   dataIndex: 'goodsName',
+          //   dataIndex: 'materialName',
           // },
           // {
           //   title: '仓库代码',
@@ -253,12 +253,12 @@
           // {
           //   title: '供应商代码',
           //   align: 'center',
-          //   dataIndex: 'suplyCode_dictText'
+          //   dataIndex: 'supplierCode_dictText'
           // },
           // {
           //   title: '供应商名称',
           //   align: 'center',
-          //   dataIndex: 'suplyName',
+          //   dataIndex: 'supplierName',
           // },
         ],
         // 字典选项
@@ -300,13 +300,13 @@
         fieldList.push({type:'string',value:'flowDesc',text:'流程描述',dictCode:''})
         // fieldList.push({type:'sel_search',value:'gtypeCode',text:'物料分类',dictTable:'conf_mat_stor_type_marked', dictText:'mat_stor_type_desc', dictCode:'mat_stor_type_no'})
         // fieldList.push({type:'string',value:'gtypeName',text:'物料分类',dictCode:''})
-        // fieldList.push({type:'sel_search',value:'goodsNo',text:'物料件号',dictTable:'base_goods', dictText:'goods_name', dictCode:'goods_no'})
-        // fieldList.push({type:'string',value:'goodsName',text:'物料名称',dictCode:''})
-        // fieldList.push({type:'sel_search',value:'wareCode',text:'仓库代码',dictTable:'conf_wh', dictText:'wh_name', dictCode:'wh_no'})
+        // fieldList.push({type:'sel_search',value:'materialCode',text:'物料件号',dictTable:'base_goods', dictText:'material_name', dictCode:'material_code'})
+        // fieldList.push({type:'string',value:'materialName',text:'物料名称',dictCode:''})
+        // fieldList.push({type:'sel_search',value:'wareCode',text:'仓库代码',dictTable:'conf_wh', dictText:'wh_name', dictCode:'warehouse_code'})
         // fieldList.push({type:'string',value:'wareName',text:'仓库名称',dictCode:''})
         // fieldList.push({type:'string',value:'areaCode',text:'库区编码',dictCode:''})
         // fieldList.push({type:'string',value:'areaName',text:'库区名称',dictCode:''})
-        // fieldList.push({type:'sel_search',value:'suplyCode',text:'供应商代码',dictTable:'base_supply', dictText:'supply_zh_name', dictCode:'supply_no'})
+        // fieldList.push({type:'sel_search',value:'supplierCode',text:'供应商代码',dictTable:'base_supply', dictText:'supply_zh_name', dictCode:'supply_no'})
         // fieldList.push({type:'string',value:'supplyZhName',text:'供应商名称',dictCode:''})
         this.superFieldList = fieldList
       }

@@ -17,12 +17,12 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsNo"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料名称')">
-              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+              <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.materialName"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="10" :lg="14" :md="12" :sm="24">
@@ -239,22 +239,22 @@ export default {
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'supplierCode'
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'supplierName'
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('载具码'),
@@ -571,11 +571,11 @@ export default {
     getSuperFieldList() {
       let fieldList = []
       fieldList.push({ type: 'string', value: 'taskNo', text: '入库单号', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialCode', text: '物料件号', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'stackNo', text: '载具码', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'suplyCode', text: '供应商代码', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierCode', text: '供应商代码', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierName', text: '供应商名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'taskType', text: '任务类型', dictCode: '' })
       fieldList.push({ type: 'string', value: 'linkName', text: '关联单号名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'sourceType', text: this.$t('源类型'), dictCode: '' })

@@ -5,12 +5,12 @@
       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
         <a-row>
           <a-col :span="span">
-            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
+            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
+                v-model="model.materialCode"
+                field="materialCode"
                 org-fields="mother_no1,whole_zh_name,unit,seq"
-                dest-fields="goodsNo,goodsName,unit,seq"
+                dest-fields="materialCode,materialName,unit,seq"
                 code="base_bom_all"
                 :multi="false"
                 @input="popupCallback"
@@ -18,8 +18,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')"></a-input>
+            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" :placeholder="$t('请输入物料名称')"></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -163,7 +163,7 @@ export default {
           },
           {
             title: this.$t('物料件号'),
-            key: 'goodsNo',
+            key: 'materialCode',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -171,7 +171,7 @@ export default {
           },
           {
             title: this.$t('物料名称'),
-            key: 'goodsName',
+            key: 'materialName',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -179,7 +179,7 @@ export default {
           },
           {
             title: this.$t('供应商'),
-            key: 'suplyCode',
+            key: 'supplierCode',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -187,7 +187,7 @@ export default {
           },
           {
             title: this.$t('供应商名称'),
-            key: 'suplyName',
+            key: 'supplierName',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -268,7 +268,7 @@ export default {
           },
           {
             title: this.$t('物料件号'),
-            key: 'goodsNo',
+            key: 'materialCode',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -276,7 +276,7 @@ export default {
           },
           {
             title: this.$t('物料名称'),
-            key: 'goodsName',
+            key: 'materialName',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -324,7 +324,7 @@ export default {
           },
           {
             title: this.$t('供应商'),
-            key: 'suplyCode',
+            key: 'supplierCode',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -332,7 +332,7 @@ export default {
           },
           {
             title: this.$t('供应商名称'),
-            key: 'suplyName',
+            key: 'supplierName',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),
@@ -340,7 +340,7 @@ export default {
           },
           {
             title: this.$t('仓库代码'),
-            key: 'whNo',
+            key: 'warehouseCode',
             type: FormTypes.input,
             width: '200px',
             placeholder: this.$t('请输入'),

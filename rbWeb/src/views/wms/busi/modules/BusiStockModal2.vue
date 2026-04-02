@@ -48,7 +48,7 @@ export default {
         {
           title:this.$t('SKU'),
           align:"center",
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title:this.$t('原数'),
@@ -113,9 +113,9 @@ export default {
     },
     open(e) {
       console.log(e);
-      this.title = '库存流水-' + e.barCode + '-' + e.suplyCode
+      this.title = '库存流水-' + e.barCode + '-' + e.supplierCode
       this.visible = true
-      this.queryParam.goodsNo = e.goodsNo
+      this.queryParam.materialCode = e.materialCode
       this.loadData();
     },
     close() {

@@ -205,7 +205,7 @@
         fieldList.push({type:'string',value:'stationType',text:'站点类型',dictCode:'station_type'})
         fieldList.push({type:'string',value:'status',text:'状态',dictCode:'device_status'})
         fieldList.push({type:'string',value:'stationDesc',text:'站点说明',dictCode:''})
-        fieldList.push({type:'popup',value:'stationArea',text:'站点区域', popup:{code:'base_bin_pop',field:'wh_no',orgFields:'wh_no',destFields:'whNo'}})
+        fieldList.push({type:'popup',value:'stationArea',text:'站点区域', popup:{code:'base_bin_pop',field:'warehouse_code',orgFields:'warehouse_code',destFields:'warehouseCode'}})
         this.superFieldList = fieldList
       }
     }

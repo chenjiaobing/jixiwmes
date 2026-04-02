@@ -1,0 +1,17 @@
+# Gateway 启动配置
+# 此配置确保 Gateway 在加载 Nacos 配置之前使用正确的端口
+
+server:
+  port: 9999  # Gateway 端口，强制使用 9999，不受 Nacos 配置影响
+
+spring:
+  application:
+    name: base-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        namespace: public
+        enabled: false  # 禁用 Nacos 服务发现
+      config:
+        enabled: false  # 禁用 Nacos 配置中心

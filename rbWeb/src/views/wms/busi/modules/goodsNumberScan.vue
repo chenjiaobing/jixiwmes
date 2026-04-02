@@ -49,17 +49,17 @@ export default {
        {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('物料件号外部'),
           align: 'center',
-          dataIndex: 'goodsNoOut'
+          dataIndex: 'materialCodeOut'
         },
         {
           title: this.$t('物料层次'),
@@ -99,7 +99,7 @@ export default {
       this.selectionRows = [];
     },
     handleOk() {
-      this.$emit("goodsNumberCallBack",this.selectionRows[0].goodsNo)
+      this.$emit("goodsNumberCallBack",this.selectionRows[0].materialCode)
       this.handleCancel()
     },
     handleCancel() {

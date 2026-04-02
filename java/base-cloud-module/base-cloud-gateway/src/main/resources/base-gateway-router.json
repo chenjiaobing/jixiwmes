@@ -1,0 +1,74 @@
+[
+  {
+    "id": "base-system",
+    "routerId": "base-system",
+    "name": "base-system",
+    "uri": "lb://base-system",
+    "predicates": "[{\"name\":\"Path\",\"args\":[\"/sys/**,/eoa/**,/v1/**,/joa/**,/online/**,/bigscreen/**,/jmreport/**,/desform/**,/act/**,/plug-in/**,/generic/**\"]}]",
+    "filters": "[]",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "base-system-websocket",
+    "routerId": "base-system-websocket",
+    "name": "base-system-websocket",
+    "uri": "lb:ws://base-system",
+    "predicates": "[{\"name\":\"Path\",\"args\":[\"/websocket/**,/eoaSocket/**,/newsWebsocket/**\"]}]",
+    "filters": "[]",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "wms-inbound",
+    "routerId": "wms-inbound",
+    "name": "wms-inbound",
+    "uri": "lb://wms-inbound",
+    "predicates": "[{\"name\":\"Path\",\"args\":[\"/inbound/**,/receiving/**,/putaway/**\"]}]",
+    "filters": "[]",
+    "status": 1,
+    "stripPrefix": 1,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "wms-outbound",
+    "routerId": "wms-outbound",
+    "name": "wms-outbound",
+    "uri": "lb://wms-outbound",
+    "predicates": "[{\"name\":\"Path\",\"args\":[\"/outbound/**,/picking/**,/shipping/**\"]}]",
+    "filters": "[]",
+    "status": 1,
+    "stripPrefix": 1,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "wms-inventory",
+    "routerId": "wms-inventory",
+    "name": "wms-inventory",
+    "uri": "lb://wms-inventory",
+    "predicates": "[{\"name\":\"Path\",\"args\":[\"/inventory/**,/stock/**,/count/**\"]}]",
+    "filters": "[]",
+    "status": 1,
+    "stripPrefix": 1,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "mes-production",
+    "routerId": "mes-production",
+    "name": "mes-production",
+    "uri": "lb://mes-production",
+    "predicates": "[{\"name\":\"Path\",\"args\":[\"/production/**,/workorder/**,/schedule/**\"]}]",
+    "filters": "[]",
+    "status": 1,
+    "stripPrefix": 1,
+    "retryable": 0,
+    "persist": 0
+  }
+]

@@ -132,7 +132,7 @@ export default {
       },
       validatorRules: {
         omsShipmentsTrackingName: [{ required: true, message: '请选择发货账号' }],
-        whNo: [{ required: true, message: '请选择区域' }],
+        warehouseCode: [{ required: true, message: '请选择区域' }],
         omsExpressWeight: [{ required: true, message: '请输入重量' }]
       },
       OMSobj: {

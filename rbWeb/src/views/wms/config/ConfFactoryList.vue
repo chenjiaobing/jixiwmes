@@ -12,8 +12,8 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('工厂编号')">
-              <!-- <j-search-select-tag placeholder="请选择工厂编号" v-model="queryParam.factoryNo" dict="conf_factory,factory_no,factory_no"/> -->
-              <a-input v-model="queryParam.factoryNo" :placeholder="$t('请输入工厂编号')"></a-input>
+              <!-- <j-search-select-tag placeholder="请选择工厂编号" v-model="queryParam.factory" dict="conf_factory,factory,factory"/> -->
+              <a-input v-model="queryParam.factory" :placeholder="$t('请输入工厂编号')"></a-input>
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus"></template>
@@ -182,7 +182,7 @@ export default {
           title: this.$t('工厂编号'),
           align: 'center',
           
-          dataIndex: 'factoryNo',
+          dataIndex: 'factory',
           isTotalize:true
         },
         {
@@ -234,7 +234,7 @@ export default {
       fieldList.push({ type: 'string', value: 'attr4', text: '备用4', dictCode: '' })
       fieldList.push({ type: 'string', value: 'attr5', text: '备用5', dictCode: '' })
       fieldList.push({ type: 'string', value: 'tenantId', text: '租户字段', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'factoryNo', text: '工厂编号', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'factory', text: '工厂编号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'factoryName', text: '工厂名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'factoryCal', text: '工厂日历', dictCode: '' })
       fieldList.push({ type: 'string', value: 'factoryAddr', text: '工厂地址', dictCode: '' })

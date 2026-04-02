@@ -14,7 +14,7 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-              <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
+              <a-input placeholder="请输入物料件号" v-model="queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -30,7 +30,7 @@
           <template v-if="toggleSearchStatus">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商名称')">
-              <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplyName"></a-input>
+              <a-input :placeholder="$t('请输入供应商名称')" v-model="queryParam.supplierName"></a-input>
             </a-form-item>
           </a-col>
           </template>
@@ -147,12 +147,12 @@ export default {
          {
           title: '物料件号',
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: '物料名称',
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: '未清数量',
@@ -174,7 +174,7 @@ export default {
         {
           title: '供应商名称',
           align: 'center',
-          dataIndex: 'supplyName'
+          dataIndex: 'supplierName'
         },
         {
           title: '批次',

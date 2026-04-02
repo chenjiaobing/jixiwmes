@@ -1,68 +1,45 @@
-server:
-  port: 9999
-#  ssl:
-#    key-store: D:\zhaodui\workplace\ruibo-wl\java\base-cloud-module\base-cloud-gateway\src\main\resources\zhaodui.com.jks
-#    key-store-password: edi76yy4
-#    key-store-type: JKS
+# Gateway 应用配置
+# 注意：server.port 在 bootstrap.yml 中配置，确保优先加载
+
 spring:
   application:
     name: base-gateway
+  profiles:
+    active: dev
   cloud:
-    #Sentinel配置
+    # Sentinel 配置
     sentinel:
       web-context-unify: false
       transport:
         dashboard: localhost:8087
-      # 懒加载Sentinel Dashboard菜单
       eager: false
     gateway:
       discovery:
         locator:
           enabled: true
-      globalcors:
-        cors-configurations:
-          '[/**]':
-            allow-credentials: true
-            allowed-origins: "*"
-            allowed-headers: "*"
-            allowed-methods: "*"
-#      #如果启用nacos或者数据库配置请删除一下配置
-#      routes:
-#        - id: base-demo
-#          uri: lb://base-demo
-#          predicates:
-#            - Path=/mock/**,/test/**,/bigscreen/template1/**,/bigscreen/template2/**
-#        - id: base-system
-#          uri: lb://base-system
-#          predicates:
-#            - Path=/sys/**,/eoa/**,/v1/**,/joa/**,/online/**,/bigscreen/**,/jmreport/**,/desform/**,/act/**,/plug-in/**,/generic/**
-#        - id: base-system-websocket
-#          uri: lb:ws://base-system
-#          predicates:
-#            - Path=/websocket/**,/eoaSocket/**,/newsWebsocket/**
-#        - id: base-demo-websocket
-#          uri: lb:ws://base-demo
-#          predicates:
-#            - Path=/vxeSocket/**
+          lower-case-service-id: true
       # 全局熔断降级配置
       default-filters:
         - name: Hystrix
           args:
             name: default
-            #转发地址
             fallbackUri: 'forward:/fallback'
         - name: Retry
           args:
-            #重试次数，默认值是 3 次
-            retries: 3
-            #HTTP 的状态返回码
-            statuses: BAD_GATEWAY,BAD_REQUEST
-            #指定哪些方法的请求需要进行重试逻辑，默认值是 GET 方法
-            methods: GET,POST
+            retries: 2
+            statuses: BAD_GATEWAY,SERVICE_UNAVAILABLE
+            methods: GET
+            backoff:
+              firstBackoff: 10ms
+              maxBackoff: 50ms
+              factor: 2
       httpclient:
         ssl:
           use-insecure-trust-manager: true
-# hystrix 信号量隔离，3秒后自动超时
+        connect-timeout: 5000
+        response-timeout: 15s
+
+# Hystrix 配置
 hystrix:
   enabled: true
   shareSecurityContext: true
@@ -72,8 +49,39 @@ hystrix:
         isolation:
           strategy: SEMAPHORE
           thread:
-            timeoutInMilliseconds: 300000
+            timeoutInMilliseconds: 15000
+
+# 动态路由配置
 base:
   route:
     config:
       data-type: nacos
+      data-id: base-gateway-router
+      group: DEFAULT_GROUP
+      timeout: 30000
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: INFO
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+
+# Knife4j 配置
+knife4j:
+  production: false
+  basic:
+    enable: false

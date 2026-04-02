@@ -166,8 +166,8 @@
               </a-col>
 
               <a-col :xs="24" :sm="24">
-                <a-form-model-item :label="$t('所属仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-                  <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')" />
+                <a-form-model-item :label="$t('所属仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+                  <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择')" />
                 </a-form-model-item>
               </a-col>
 

@@ -28,7 +28,7 @@
         </div>
         <div>
           <div>单号：{{ mainData.omNo }}</div>
-          <div>库存地点：{{ mainData.whNo }}</div>
+          <div>库存地点：{{ mainData.warehouseCode }}</div>
           <div>收货公司：{{ mainData.attr1 }}</div>
           <div>联系方式:{{ mainData.contAct }}</div>
         </div>
@@ -58,8 +58,8 @@
         </tr>
         <tr v-for="(item, v) in infoDatas" :key="v">
           <td width="60px">{{ v + 1 }}</td>
-          <td>{{ item.goodsNo }}</td>
-          <td>{{ item.goodsName }}</td>
+          <td>{{ item.materialCode }}</td>
+          <td>{{ item.materialName }}</td>
           <td>{{ item.attr5 }}</td>
           <td>{{ item.specs }}</td>
           <td>{{ item.batchNo }}</td>

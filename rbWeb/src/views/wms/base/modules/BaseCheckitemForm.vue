@@ -51,12 +51,12 @@
                 </a-form-model-item>
               </a-col>
               <!-- <a-col :xs="24" :sm="12">
-            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
+            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
-                org-fields="goods_no,goods_name,basic_unit"
-                dest-fields="goodsNo,goodsName,taskUnit"
+                v-model="model.materialCode"
+                field="materialCode"
+                org-fields="material_code,material_name,basic_unit"
+                dest-fields="materialCode,materialName,taskUnit"
                 code="base_goods"
                 :multi="true"
                 @input="popupCallback"
@@ -150,7 +150,7 @@ export default {
         checkName: [{ required: true, message: '请输入检验名称!' }],
         checkType: [{ required: true, message: '请输入检验类型!' }],
         gtypeName: [{ required: true, message: '请输入物料分类!' }],
-        goodsNo: [{ required: true, message: '请输入物料件号!' }],
+        materialCode: [{ required: true, message: '请输入物料件号!' }],
         isAll: [{ required: true, message: '请输入是否通用!' }],
         isActive: [{ required: true, message: '请输入是否有效!' }],
       },

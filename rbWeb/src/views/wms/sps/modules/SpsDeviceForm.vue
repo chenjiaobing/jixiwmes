@@ -5,7 +5,7 @@
         <a-row>
           <a-col :span="8">
             <a-form-model-item label="仓库代码" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="wareCode">
-              <j-search-select-tag v-model="model.attr1" dict="conf_wh,wh_name,wh_no" placeholder="请选择仓库代码"/>
+              <j-search-select-tag v-model="model.attr1" dict="conf_wh,wh_name,warehouse_code" placeholder="请选择仓库代码"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="8">
@@ -71,8 +71,8 @@
               <j-popup
                 v-model="model.devicePosition"
                 field="devicePosition"
-                org-fields="wh_no,bin_no,bin_bar_code,rfid,gps_id"
-                dest-fields="whNo,devicePosition,binBarCode,rfid,gpsId"
+                org-fields="warehouse_code,bin_no,bin_bar_code,rfid,gps_id"
+                dest-fields="warehouseCode,devicePosition,binBarCode,rfid,gpsId"
                 code="base_bin_pop"
                 :multi="true"
                 @input="popupCallback"

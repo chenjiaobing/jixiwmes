@@ -62,17 +62,17 @@
           {
             title: this.$t('物料件号'),
             align: 'center',
-            dataIndex: 'goodsNo',
+            dataIndex: 'materialCode',
           },
           {
             title: this.$t('物料名称'),
             align: 'center',
-            dataIndex: 'goodsName',
+            dataIndex: 'materialName',
           },
           {
             title: this.$t('工厂'),
             align:"center",
-            dataIndex: 'werks'
+            dataIndex: 'factory'
           },
           {
             title: this.$t('库存地点'),
@@ -82,12 +82,12 @@
           {
             title: this.$t('供应商代码'),
             align:"center",
-            dataIndex: 'suplyCode'
+            dataIndex: 'supplierCode'
           },
           {
             title: this.$t('供应商名称'),
             align:"center",
-            dataIndex: 'suplyName'
+            dataIndex: 'supplierName'
           },
           {
             title: this.$t('计划数量'),

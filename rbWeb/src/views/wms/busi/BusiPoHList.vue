@@ -16,9 +16,9 @@
                 :placeholder="$t('请选择供应商代码')"
                 v-model="queryParam.supplyNo"
                 code="base_supply_pop"
-                org-fields="supply_no,supply_name,contacts1,phone_num1,addr"
-                dest-fields="supply_no,supply_name,contacts,phone_num,addr"
-                :field="getPopupField('supply_no,supply_name,contacts,phone_num,addr')"
+                org-fields="supply_no,supplier_name,contacts1,phone_num1,addr"
+                dest-fields="supply_no,supplier_name,contacts,phone_num,addr"
+                :field="getPopupField('supply_no,supplier_name,contacts,phone_num,addr')"
                 :multi="true"
               /> -->
               <a-input v-model="queryParam.supplyNo" :placeholder="$t('请输入供应商代码')" />
@@ -26,7 +26,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商名称')">
-              <a-input v-model="queryParam.supplyName" :placeholder="$t('请输入供应商名称')" />
+              <a-input v-model="queryParam.supplierName" :placeholder="$t('请输入供应商名称')" />
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
@@ -396,7 +396,7 @@ export default {
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'supplyName',
+          dataIndex: 'supplierName',
         },
         {
           title: this.$t('联系人'),
@@ -580,7 +580,7 @@ export default {
         text: '供应商代码',
         popup: { code: 'base_supply_pop', field: 'supply_no', orgFields: 'supply_no', destFields: 'supply_no' },
       })
-      fieldList.push({ type: 'string', value: 'supplyName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'supplierName', text: '供应商名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'contacts', text: '联系人', dictCode: '' })
       fieldList.push({ type: 'string', value: 'phoneNum', text: '手机', dictCode: '' })
       fieldList.push({ type: 'string', value: 'addr', text: '地址', dictCode: '' })

@@ -15,7 +15,7 @@
   <a-form-item :label="$t('仓库代码')">
      <j-search-select-tag
 v-model="queryParam.query01"
-dict="conf_wh,wh_name,wh_no"
+dict="conf_wh,wh_name,warehouse_code"
 :placeholder="$t('请选择仓库代码')"
   >
   </j-search-select-tag>

@@ -66,7 +66,7 @@
             size="middle"
             :scroll="{ x: true }"
             bordered
-            rowKey="goodsNo"
+            rowKey="materialCode"
             :pagination="false"
             :columns="columns1"
             :dataSource="dataSource1"
@@ -203,7 +203,7 @@ export default {
         {
           title: this.$t('物料编码'),
           align: 'center',
-          dataIndex: 'goodsNo',
+          dataIndex: 'materialCode',
         },
         {
           title: this.$t('物料条码'),
@@ -213,7 +213,7 @@ export default {
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName',
+          dataIndex: 'materialName',
         },
         {
           title: this.$t('数量'),
@@ -352,7 +352,7 @@ export default {
       getAction('/base/baseGoods/list', {barCode:this.value,pageNo: 1,pageSize: 10}).then((res) => {
         if (res.success  && res.result.records.length > 0) {
           if(res.result.records.length == 1){
-            this.goodsNumberCallBack(res.result.records[0].goodsNo)
+            this.goodsNumberCallBack(res.result.records[0].materialCode)
           }else{
             this.$refs.goodsNumberScan.open(res.result.records)
           }
@@ -366,7 +366,7 @@ export default {
       // 物料
         let itemIn = -1
         this.dataSource1.map((item, index) => {
-          if (item.goodsNo == this.value) {
+          if (item.materialCode == this.value) {
             itemIn = index
           }
         })
@@ -510,7 +510,7 @@ export default {
             item.taskNum2 = '0'
           })
           res.result.map(item=>{
-            item.goodsNo = item.goodsNo.trim()
+            item.materialCode = item.materialCode.trim()
           })
           this.dataSource1 = res.result
         })

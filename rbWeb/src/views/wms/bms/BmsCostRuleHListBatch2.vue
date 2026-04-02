@@ -285,7 +285,7 @@ export default {
         {
           title: this.$t('所属仓库'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'warehouseCode'
         },
         {
           title: this.$t('计费对象名称'),

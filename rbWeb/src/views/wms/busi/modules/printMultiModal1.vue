@@ -17,10 +17,10 @@
           <div class="table-list">
                     <div class="table-item" style="width: 200px;font-size:20px" v-if="type == 'xh'">箱标</div>
                     <div class="table-item" style="width: 200px;font-size:20px" v-else>托盘标</div>
-                    <div  class="table-item" style="width: 200px;">供应商代码:&nbsp;&nbsp;{{v.suplyCode}}</div>
-                    <div  class="table-item" style="width: 270px;">产品件号:&nbsp;&nbsp; {{v.goodsNo}}</div>
-                    <div  class="table-item" style="width: 200px;">供应商名称:&nbsp;&nbsp;{{v.suplyName}}</div>
-                    <div  class="table-item" style="width: 260px;">产品名称:&nbsp;&nbsp;{{v.goodsName}}</div>
+                    <div  class="table-item" style="width: 200px;">供应商代码:&nbsp;&nbsp;{{v.supplierCode}}</div>
+                    <div  class="table-item" style="width: 270px;">产品件号:&nbsp;&nbsp; {{v.materialCode}}</div>
+                    <div  class="table-item" style="width: 200px;">供应商名称:&nbsp;&nbsp;{{v.supplierName}}</div>
+                    <div  class="table-item" style="width: 260px;">产品名称:&nbsp;&nbsp;{{v.materialName}}</div>
                     <div  class="table-item" style="width: 260px;" v-if="type == 'xh'">数量:&nbsp;&nbsp;{{v.boxNum}}({{v.unit}})</div>
                     <div  class="table-item" style="width: 260px;" v-else>数量:&nbsp;&nbsp;{{v.stackNum}}({{v.unit}})</div>
                   <div class="right-info">

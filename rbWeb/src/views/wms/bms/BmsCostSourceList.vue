@@ -11,7 +11,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库')">
-              <a-input :placeholder="$t('请输入仓库')" v-model="queryParam.whNo"></a-input>
+              <a-input :placeholder="$t('请输入仓库')" v-model="queryParam.warehouseCode"></a-input>
             </a-form-item>
           </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -199,7 +199,7 @@ export default {
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'warehouseCode'
         },
         {
           title: this.$t('来源类型编号'),
@@ -230,12 +230,12 @@ export default {
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('来源数量'),

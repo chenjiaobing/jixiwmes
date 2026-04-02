@@ -212,7 +212,7 @@ export default {
         {
           title: '工厂',
           align: 'center',
-          dataIndex: 'werks'
+          dataIndex: 'factory'
         },
         {
           title: '库存地点',
@@ -416,7 +416,7 @@ export default {
       let fieldList = []
       fieldList.push({ type: 'string', value: 'ordercode', text: '单号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'line', text: '行项目', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'werks', text: '工厂', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'factory', text: '工厂', dictCode: '' })
       fieldList.push({ type: 'string', value: 'lgort', text: '库存地点', dictCode: '' })
       fieldList.push({ type: 'string', value: 'deliverydate', text: '交货日期', dictCode: '' })
       fieldList.push({ type: 'string', value: 'shopcal', text: '工厂日历', dictCode: '' })

@@ -32,12 +32,12 @@
           </a-col>
             <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('物料件号')">
-                <a-input v-model="queryParam.goodsNo" :placeholder="$t('请输入物料件号')" />
+                <a-input v-model="queryParam.materialCode" :placeholder="$t('请输入物料件号')" />
               </a-form-item>
             </a-col> -->
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('物料名称')">
-                <a-input v-model="queryParam.goodsName" :placeholder="$t('请输入物料名称')" />
+                <a-input v-model="queryParam.materialName" :placeholder="$t('请输入物料名称')" />
               </a-form-item>
             </a-col>
           </template>
@@ -219,12 +219,12 @@ export default {
         // {
         //   title: this.$t('物料件号'),
         //   align: 'center',
-        //   dataIndex: 'goodsNo'
+        //   dataIndex: 'materialCode'
         // },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('检验编码'),
@@ -341,11 +341,11 @@ export default {
       })
       fieldList.push({
         type: 'popup',
-        value: 'goodsNo',
+        value: 'materialCode',
         text: '物料件号',
-        popup: { code: 'base_goods', field: 'goods_no', orgFields: 'goods_no', destFields: 'goodsNo' }
+        popup: { code: 'base_goods', field: 'material_code', orgFields: 'material_code', destFields: 'materialCode' }
       })
-      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'int', value: 'isAll', text: '是否通用', dictCode: 'is_select' })
       fieldList.push({ type: 'BigDecimal', value: 'checkHour', text: '检验时效(时)', dictCode: '' })
       fieldList.push({ type: 'int', value: 'isActive', text: '是否有效', dictCode: 'is_select' })

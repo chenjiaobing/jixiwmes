@@ -71,7 +71,7 @@ export default {
         {
           title: this.$t('SKU'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('物料条码'),
@@ -81,7 +81,7 @@ export default {
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('占用数量'),
@@ -91,12 +91,12 @@ export default {
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'supplierCode'
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName'
+          dataIndex: 'supplierName'
         },
 
       ],
@@ -122,11 +122,11 @@ export default {
   methods: {
     searchReset(){
       this.queryParam = {
-        goodsNo:this.queryParam.goodsNo,
-        suplyCode:this.queryParam.suplyCode,
+        materialCode:this.queryParam.materialCode,
+        supplierCode:this.queryParam.supplierCode,
         imBatchNo:this.queryParam.imBatchNo,
         produceBatchNo:this.queryParam.produceBatchNo,
-        whNo:this.queryParam.whNo
+        warehouseCode:this.queryParam.warehouseCode
       }
     },
     handleTableChange(pagination, filters, sorter) {
@@ -140,12 +140,12 @@ export default {
       this.loadData();
     },
     open(e) {
-      this.title = '占用库存明细-' + e.barCode + '-' + e.suplyCode
-      this.queryParam.goodsNo = e.goodsNo
-      this.queryParam.suplyCode = e.suplyCode
+      this.title = '占用库存明细-' + e.barCode + '-' + e.supplierCode
+      this.queryParam.materialCode = e.materialCode
+      this.queryParam.supplierCode = e.supplierCode
       this.queryParam.imBatchNo = e.imBatchNo
       this.queryParam.produceBatchNo = e.produceBatchNo
-      this.queryParam.whNo = e.whNo
+      this.queryParam.warehouseCode = e.warehouseCode
       this.visible = true
       this.loadData();
     },

@@ -34,7 +34,7 @@
           </a-col>
             <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="工厂">
-                <a-input placeholder="请输入工厂" v-model="queryParam.werks"></a-input>
+                <a-input placeholder="请输入工厂" v-model="queryParam.factory"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -189,7 +189,7 @@
           {
             title:'工厂',
             align:"center",
-            dataIndex: 'werks'
+            dataIndex: 'factory'
           },
           // {
           //   title:'成本中心',
@@ -389,7 +389,7 @@
         let fieldList=[];
         fieldList.push({type:'string',value:'ordercode',text:'单号',dictCode:''})
         fieldList.push({type:'string',value:'line',text:'行项目',dictCode:''})
-        fieldList.push({type:'string',value:'werks',text:'工厂',dictCode:''})
+        fieldList.push({type:'string',value:'factory',text:'工厂',dictCode:''})
         fieldList.push({type:'string',value:'lgort',text:'库存地点',dictCode:''})
         fieldList.push({type:'string',value:'deliverydate',text:'交货日期',dictCode:''})
         fieldList.push({type:'string',value:'shopcal',text:'工厂日历',dictCode:''})

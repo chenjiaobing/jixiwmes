@@ -1,0 +1,136 @@
+# ===================================================================
+# Gateway 网关开发环境配置
+# Data ID: base-gateway-dev.yaml
+# Group: DEFAULT_GROUP
+# 说明：此配置文件在 Nacos 配置中心管理，优先级高于本地 application.yml
+# ===================================================================
+
+# 服务器配置
+server:
+  port: 9999  # Gateway 端口
+  servlet:
+    context-path: /
+
+# Spring Cloud Gateway 路由配置
+spring:
+  cloud:
+    gateway:
+      # 启用服务发现路由
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      
+      # 全局 CORS 跨域配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allow-credentials: true
+            allowed-origins: "*"
+            allowed-headers: "*"
+            allowed-methods: "*"
+      
+      # 默认过滤器配置
+      default-filters:
+        # Hystrix 熔断降级配置
+        - name: Hystrix
+          args:
+            name: default
+            fallbackUri: 'forward:/fallback'
+        # 重试配置
+        - name: Retry
+          args:
+            retries: 3
+            statuses: BAD_GATEWAY,BAD_REQUEST,SERVICE_UNAVAILABLE
+            methods: GET,POST
+            backoff:
+              firstBackoff: 10ms
+              maxBackoff: 50ms
+              factor: 2
+              basedOnPreviousValue: false
+      
+      # HTTP 客户端配置
+      httpclient:
+        ssl:
+          use-insecure-trust-manager: true
+        connect-timeout: 5000
+        response-timeout: 30s
+
+# Hystrix 熔断配置
+hystrix:
+  enabled: true
+  shareSecurityContext: true
+  command:
+    default:
+      execution:
+        isolation:
+          strategy: SEMAPHORE  # 信号量隔离
+          thread:
+            timeoutInMilliseconds: 300000  # 超时时间 5 分钟
+
+# Sentinel 限流降级配置
+sentinel:
+  web-context-unify: false
+  transport:
+    dashboard: localhost:8087  # Sentinel Dashboard 地址
+  eager: true  # 立即加载规则
+  
+  # 熔断降级规则
+  degrade:
+    rules:
+      - resource: /*
+        count: 5.0  # 异常次数阈值
+        timeWindow: 30  # 熔断时间窗口（秒）
+        grade: 2  # 异常比例策略
+        limitApp: default
+    
+  # 流控规则
+  flow:
+    rules:
+      - resource: /*
+        count: 1000.0  # QPS 阈值
+        grade: 1  # QPS 模式
+        limitApp: default
+        controlBehavior: 0  # 直接拒绝
+        strategy: 0  # 单机模式
+
+# Gateway 路由配置（二级路由）
+base:
+  route:
+    config:
+      # 路由数据来源：nacos（从 base-gateway-router.json 读取）
+      data-type: nacos
+      # Nacos 路由配置 Data ID
+      data-id: base-gateway-router
+      # Nacos 配置分组
+      group: DEFAULT_GROUP
+      # Nacos 超时时间（毫秒）
+      timeout: 30000
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG
+    com.alibaba.cloud.nacos: DEBUG
+    org.springframework.cloud.bootstrap: DEBUG
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+
+# Actuator 健康检查配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+
+# Knife4j 文档配置
+knife4j:
+  production: false  # 非生产环境
+  basic:
+    enable: false  # 禁用基础认证

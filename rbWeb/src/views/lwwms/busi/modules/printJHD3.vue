@@ -15,7 +15,7 @@
       <h2>数字仓单（货权）转移指令</h2>
       <div class="headerContent">
         <div class="orderID">NO：{{ mainData.omNo }}</div>
-        <div>致：{{ mainData.whNo}}:</div>
+        <div>致：{{ mainData.warehouseCode}}:</div>
         <div class="supplyZhName">我公司（数字仓单（货权）出让方）现将以下数字仓单（货权），转让给<span>{{ mainData.baseSupplyTwo ? mainData.baseSupplyTwo.supplyZhName : '' }}</span>
           请贵司办理相关的数字仓单（货权）转移手续；</div>
         <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;需转移数字仓单（货权）明细如下：</div>
@@ -29,7 +29,7 @@
         <tr>
           <!-- <td :rowspan="6" :colspan="2" width="150px">物料信息</td> -->
           <td :colspan="2">物料名称：</td>
-          <td :colspan="2">{{ mainData.infos != null ? mainData.infos[0].goodsName : '' }}</td>
+          <td :colspan="2">{{ mainData.infos != null ? mainData.infos[0].materialName : '' }}</td>
         </tr>
         <tr>
           <td :colspan="2">物料数量：</td>
@@ -62,7 +62,7 @@
         </tr>
         <tr>
           <td :colspan="2">仓库：</td>
-          <td :colspan="2">{{ mainData.whNo }}</td>
+          <td :colspan="2">{{ mainData.warehouseCode }}</td>
         </tr>
         <tr>
           <td :colspan="2" style="border-right: none">堆放卡号：</td>

@@ -85,12 +85,12 @@ export default {
         {
           title: this.$t('物料条码'),
           align: 'center',
-          dataIndex: 'goodsNo',
+          dataIndex: 'materialCode',
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName',
+          dataIndex: 'materialName',
         },
         {
           title: this.$t('数量'),
@@ -133,10 +133,10 @@ export default {
       this.getGoods(2)
     },
     goodsNumberScan() {
-      getAction('/base/baseGoods/list', { omo: this.orderMumber, goodsNo: this.goodsNumber, pageNo: 1, pageSize: 10 }).then((res) => {
+      getAction('/base/baseGoods/list', { omo: this.orderMumber, materialCode: this.goodsNumber, pageNo: 1, pageSize: 10 }).then((res) => {
         if (res.success && res.result.records.length > 0) {
           if (res.result.records.length == 1) {
-            this.goodsNumber = res.result.records[0].goodsNo
+            this.goodsNumber = res.result.records[0].materialCode
             this.getGoods(2)
           } else {
             this.$refs.goodsNumberScan.open(res.result.records)
@@ -184,7 +184,7 @@ export default {
     getOrder() {
       let param = {
         linkNo: this.orderNumber,
-        goodsNo: this.goodsNumber,
+        materialCode: this.goodsNumber,
         taskType: 'ecfj',
       }
       this.loading = true
@@ -205,7 +205,7 @@ export default {
         if (!this.orderNumber) return
         let param = {
           linkNo: this.orderNumber,
-          goodsNo: this.goodsNumber,
+          materialCode: this.goodsNumber,
           taskType: 'ecfj',
         }
         this.loading = true

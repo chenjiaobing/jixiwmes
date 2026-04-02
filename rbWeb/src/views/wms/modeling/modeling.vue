@@ -9,7 +9,7 @@
           <p>数量</p>
         </div>
         <div v-for="(item,index) in ShowData" :key="index" class="label_item">
-          <p>{{item.goodsName}}</p>
+          <p>{{item.materialName}}</p>
           <p>{{item.goodsID}}</p>
           <p>{{item.qty}}</p>
         </div>
@@ -259,7 +259,7 @@ export default {
     // 获取仓库信息
     getConfWhList() {
       return new Promise((resolve, reject) => {
-        getAction('/wmsConfig/confWh/list', { pageNo: 1, pageSize: 1000, whNo: this.cangku }).then(res => {
+        getAction('/wmsConfig/confWh/list', { pageNo: 1, pageSize: 1000, warehouseCode: this.cangku }).then(res => {
           if (res.result.records.length > 0) {
             resolve(res.result.records[0])
           }
@@ -269,7 +269,7 @@ export default {
     // 获取库区信息
     getConfStorTypeList() {
       return new Promise((resolve, reject) => {
-        getAction('/wmsConfig/confStorType/list', { pageNo: 1, pageSize: 10000, whNo: this.cangku }).then(res => {
+        getAction('/wmsConfig/confStorType/list', { pageNo: 1, pageSize: 10000, warehouseCode: this.cangku }).then(res => {
           resolve(res.result.records)
         })
       })
@@ -277,7 +277,7 @@ export default {
     // 获取库位信息
     getBaseBinList() {
       return new Promise((resolve, reject) => {
-        getAction('/base/baseBin/list', { pageNo: 1, pageSize: 10000, whNo: this.cangku }).then(res => {
+        getAction('/base/baseBin/list', { pageNo: 1, pageSize: 10000, warehouseCode: this.cangku }).then(res => {
           resolve(res.result.records)
         })
       })
@@ -285,7 +285,7 @@ export default {
     // 获取库存信息
     getBusiStockList() {
       return new Promise((resolve, reject) => {
-        getAction('/busi/busiStock/getStockWvListPage', { pageNo: 1, pageSize: 10000, whNo: this.cangku }).then(res => {
+        getAction('/busi/busiStock/getStockWvListPage', { pageNo: 1, pageSize: 10000, warehouseCode: this.cangku }).then(res => {
           resolve(CONFIG.SP())
         })
       })

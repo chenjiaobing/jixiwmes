@@ -1,0 +1,175 @@
+[
+  {
+    "id": "base-system",
+    "order": 0,
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/sys/**",
+          "_genkey_1": "/eoa/**",
+          "_genkey_2": "/joa/**",
+          "_genkey_3": "/jmreport/**",
+          "_genkey_4": "/bigscreen/**",
+          "_genkey_5": "/desform/**",
+          "_genkey_6": "/online/**",
+          "_genkey_7": "/act/**",
+          "_genkey_8": "/plug-in/**",
+          "_genkey_9": "/generic/**",
+          "_genkey_10": "/v1/**",
+          "_genkey_11": "/actBusiness/**",
+          "_genkey_12": "/activiti/**",
+          "_genkey_13": "/activiti_process/**",
+          "_genkey_14": "/actProcessIns/**",
+          "_genkey_15": "/actTask/**",
+          "_genkey_16": "/wmsConfig/**",
+          "_genkey_17": "/base/**",
+          "_genkey_18": "/busi/**",
+          "_genkey_19": "/v2/**",
+          "_genkey_20": "/pz/**",
+          "_genkey_21": "/ot/**",
+          "_genkey_22": "/print/**",
+          "_genkey_23": "/di/**",
+          "_genkey_24": "/cont/**",
+          "_genkey_25": "/bms/**",
+          "_genkey_26": "/aps/**",
+          "_genkey_27": "/comconf/**",
+          "_genkey_28": "/wmsapp/**",
+          "_genkey_29": "/wmsapi/**",
+          "_genkey_30": "/sps/**",
+          "_genkey_31": "/api/**",
+          "_genkey_32": "/data/**",
+          "_genkey_33": "/push/**",
+          "_genkey_34": "/pda/**",
+          "_genkey_35": "/Gm/**",
+          "_genkey_36": "/mes/**",
+          "_genkey_37": "/pro/**",
+          "_genkey_38": "/qm/**"
+        }
+      }
+    ],
+    "filters": [],
+    "uri": "lb://base-system",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "base-demo",
+    "order": 1,
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/mock/**",
+          "_genkey_1": "/test/**",
+          "_genkey_2": "/bigscreen/template1/**",
+          "_genkey_3": "/bigscreen/template2/**"
+        }
+      }
+    ],
+    "filters": [],
+    "uri": "lb://base-demo",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "base-system-websocket",
+    "order": 2,
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/websocket/**",
+          "_genkey_1": "/eoaSocket/**",
+          "_genkey_2": "/newsWebsocket/**"
+        }
+      }
+    ],
+    "filters": [],
+    "uri": "lb:ws://base-system",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "base-demo-websocket",
+    "order": 3,
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/vxeSocket/**"
+        }
+      }
+    ],
+    "filters": [],
+    "uri": "lb:ws://base-demo",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "base-bi",
+    "order": 4,
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/bigscreen/**",
+          "_genkey_1": "/basebi/**",
+          "_genkey_2": "/bi-visual/**"
+        }
+      }
+    ],
+    "filters": [],
+    "uri": "lb://base-bi",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "base-lw",
+    "order": 5,
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/wms/**",
+          "_genkey_1": "/document/**",
+          "_genkey_2": "/push/**"
+        }
+      }
+    ],
+    "filters": [],
+    "uri": "lb://base-lw",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  },
+  {
+    "id": "base-cfca",
+    "order": 6,
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/wms/**"
+        }
+      }
+    ],
+    "filters": [],
+    "uri": "lb://base-cfca",
+    "status": 1,
+    "stripPrefix": 0,
+    "retryable": 0,
+    "persist": 0
+  }
+]

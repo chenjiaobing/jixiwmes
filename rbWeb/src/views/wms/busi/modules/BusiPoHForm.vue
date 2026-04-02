@@ -12,8 +12,8 @@
                 </a-form-model-item>
               </a-col>
               <a-col :xs="24" :sm="12">
-                <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-                  <j-search-select-tag v-model="model.whNo" @change="whNoChange" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择仓库')" />
+                <a-form-model-item :label="$t('仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+                  <j-search-select-tag v-model="model.warehouseCode" @change="warehouseCodeChange" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择仓库')" />
                 </a-form-model-item>
               </a-col>
               <a-col :xs="24" :sm="12">
@@ -27,7 +27,7 @@
                     v-model="model.supplyNo"
                     field="supplyNo"
                     org-fields="supply_no,supply_zh_name,contacts1,phone_num1,addr"
-                    dest-fields="supplyNo,supplyName,contacts,phoneNum,addr"
+                    dest-fields="supplyNo,supplierName,contacts,phoneNum,addr"
                     code="base_supply_pop"
                     :multi="false"
                     :param="param1"
@@ -41,9 +41,9 @@
                   :label="$t('供应商名称')"
                   :labelCol="labelCol"
                   :wrapperCol="wrapperCol"
-                  prop="supplyName"
+                  prop="supplierName"
                 >
-                  <a-input v-model="model.supplyName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
+                  <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
                 </a-form-model-item>
               </a-col>
               <a-col :xs="24" :sm="12">
@@ -147,8 +147,8 @@ export default {
       model: {},
       validatorRules: {
         supplyNo: [{ required: true, message: '请选择供应商代码!' }],
-        whNo: [{ required: true, message: '请选择仓库!' }],
-        supplyName: [{ required: true, message: '请输入供应商名称!' }],
+        warehouseCode: [{ required: true, message: '请选择仓库!' }],
+        supplierName: [{ required: true, message: '请输入供应商名称!' }],
         planTime: [{ required: true, message: '请选择计划到货时间!' }],
         poOrg: [{ required: true, message: '请选择采购组织!' }],
         poGroup: [{ required: true, message: '请选择采购组!' }],
@@ -166,11 +166,11 @@ export default {
         columns: [
           {
             title: this.$t('物料件号'),
-            key: 'goodsNo',
+            key: 'materialCode',
             type: FormTypes.popup,
             popupCode: 'base_goods_join_supply',
-            destFields: 'goodsNo,goodsName,unit,mianjianType',
-            orgFields: 'goods_no,goods_name,basic_unit,mianjian_type',
+            destFields: 'materialCode,materialName,unit,mianjianType',
+            orgFields: 'material_code,material_name,basic_unit,mianjian_type',
             width: '200px',
             placeholder: this.$t('请输入'),
             // defaultValue:"base_goods",
@@ -178,7 +178,7 @@ export default {
           },
           {
             title: this.$t('物料名称'),
-            key: 'goodsName',
+            key: 'materialName',
             type: FormTypes.input,
             disabled: true,
             width: '200px',
@@ -238,14 +238,14 @@ export default {
           },
 
           {
-            title: this.$t('goods_no'),
-            key: 'goods_no',
+            title: this.$t('material_code'),
+            key: 'material_code',
             type: 'hidden',
           },
 
           {
-            title: this.$t('goods_name'),
-            key: 'goods_name',
+            title: this.$t('material_name'),
+            key: 'material_name',
             type: 'hidden',
           },
         ],
@@ -340,18 +340,18 @@ export default {
     },
     popupCallback(value, row) {
       if (row.supplyNo) {
-        this.goodsNoChange(row.supplyNo)
+        this.materialCodeChange(row.supplyNo)
       }
       this.model = Object.assign(this.model, row)
     },
-    whNoChange(val){
+    warehouseCodeChange(val){
       this.param2 = {
-        supply_no1: " and bgs.wh_no = '" + val + "' " + " and supply_no = '" + this.model.supplyNo + "' ",
+        supply_no1: " and bgs.warehouse_code = '" + val + "' " + " and supply_no = '" + this.model.supplyNo + "' ",
       }
     },
-    goodsNoChange(suplyCode) {
+    materialCodeChange(supplierCode) {
       this.param2 = {
-        supply_no1: " and bgs.wh_no = '" + this.model.whNo + "' " + " and supply_no = '" + suplyCode + "' ",
+        supply_no1: " and bgs.warehouse_code = '" + this.model.warehouseCode + "' " + " and supply_no = '" + supplierCode + "' ",
       }
     },
   },

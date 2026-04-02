@@ -4,12 +4,12 @@
       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
         <a-row>
           <a-col :span="span">
-            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
+            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
-                org-fields="goods_no,goods_name"
-                dest-fields="goodsNo,goodsName"
+                v-model="model.materialCode"
+                field="materialCode"
+                org-fields="material_code,material_name"
+                dest-fields="materialCode,materialName"
                 code="base_goods"
                 :multi="true"
                 @input="popupCallback"
@@ -17,18 +17,18 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')"  ></a-input>
+            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" :placeholder="$t('请输入物料名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
-              <a-input v-model="model.suplyCode" :placeholder="$t('请输入供应商代码')"  ></a-input>
+            <a-form-model-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
+              <a-input v-model="model.supplierCode" :placeholder="$t('请输入供应商代码')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
-            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')"  ></a-input>
+            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">

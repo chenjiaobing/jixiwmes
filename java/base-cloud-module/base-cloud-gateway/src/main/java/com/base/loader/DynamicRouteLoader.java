@@ -64,6 +64,9 @@ public class DynamicRouteLoader implements ApplicationEventPublisherAware {
         this.redisUtil = redisUtil;
     }
 
+    private volatile String lastConfigInfo = "";
+    private volatile boolean listenerAdded = false;
+
     @PostConstruct
     public void init() {
         String dataType = GatewayRoutersConfiguration.DATA_TYPE;
@@ -99,26 +102,56 @@ public class DynamicRouteLoader implements ApplicationEventPublisherAware {
      */
     private void loadRoutesByNacos() {
         List<RouteDefinition> routes = Lists.newArrayList();
-        configService = createConfigService();
+        if (configService == null) {
+            configService = createConfigService();
+        }
         if (configService == null) {
             log.warn("initConfigService fail");
+            return;
         }
         try {
             String configInfo = configService.getConfig(GatewayRoutersConfiguration.DATA_ID, GatewayRoutersConfiguration.ROUTE_GROUP, GatewayRoutersConfiguration.DEFAULT_TIMEOUT);
             if (StringUtils.isNotBlank(configInfo)) {
                 log.info("获取网关当前配置:\r\n{}", configInfo);
+                lastConfigInfo = configInfo;
                 routes = JSON.parseArray(configInfo, RouteDefinition.class);
             }
         } catch (NacosException e) {
             log.error("初始化网关路由时发生错误", e);
             e.printStackTrace();
         }
+        // 清空现有路由
+        clearRoutes();
+        // 添加新路由
         for (RouteDefinition definition : routes) {
-            log.info("update route : {}", definition.toString());
+            log.info("add route : {}", definition.toString());
             dynamicRouteService.add(definition);
         }
         this.publisher.publishEvent(new RefreshRoutesEvent(this));
-        dynamicRouteByNacosListener(GatewayRoutersConfiguration.DATA_ID, GatewayRoutersConfiguration.ROUTE_GROUP);
+        if (!listenerAdded) {
+            dynamicRouteByNacosListener(GatewayRoutersConfiguration.DATA_ID, GatewayRoutersConfiguration.ROUTE_GROUP);
+            listenerAdded = true;
+        }
+    }
+    
+    /**
+     * 清空所有路由
+     */
+    private void clearRoutes() {
+        try {
+            // 遍历所有路由并删除
+            repository.getRouteDefinitions().subscribe(routeDefinition -> {
+                try {
+                    repository.delete(Mono.just(routeDefinition.getId())).subscribe();
+                    log.info("删除路由: {}", routeDefinition.getId());
+                } catch (Exception e) {
+                    log.error("删除路由失败: {}", routeDefinition.getId(), e);
+                }
+            });
+            log.info("清空现有路由完成");
+        } catch (Exception e) {
+            log.error("清空路由失败", e);
+        }
     }
 
 
@@ -267,20 +300,52 @@ public class DynamicRouteLoader implements ApplicationEventPublisherAware {
      */
     public void dynamicRouteByNacosListener(String dataId, String group) {
         try {
+            final String initialConfigInfo = lastConfigInfo;
             configService.addListener(dataId, group, new Listener() {
+                private String localLastConfigInfo = initialConfigInfo;
+                private long lastUpdateTime = System.currentTimeMillis();
+                
                 @Override
                 public void receiveConfigInfo(String configInfo) {
+                    // 检查配置是否真的发生了变化
+                    if (configInfo.equals(localLastConfigInfo)) {
+                        log.info("配置未发生变化，跳过更新");
+                        return;
+                    }
+                    
+                    // 检查更新频率，避免频繁更新
+                    long currentTime = System.currentTimeMillis();
+                    if (currentTime - lastUpdateTime < 5000) {
+                        log.info("更新频率过高，跳过更新");
+                        return;
+                    }
+                    
                     log.info("进行网关更新:\n\r{}", configInfo);
-                    List<RouteDefinition> definitionList = JSON.parseArray(configInfo, RouteDefinition.class);
-                    for (RouteDefinition definition : definitionList) {
-                        log.info("update route : {}", definition.toString());
-                        dynamicRouteService.update(definition);
+                    localLastConfigInfo = configInfo;
+                    lastConfigInfo = configInfo;
+                    lastUpdateTime = currentTime;
+                    
+                    try {
+                        // 清空现有路由
+                        clearRoutes();
+                        
+                        // 添加新路由
+                        List<RouteDefinition> definitionList = JSON.parseArray(configInfo, RouteDefinition.class);
+                        for (RouteDefinition definition : definitionList) {
+                            log.info("add route : {}", definition.toString());
+                            dynamicRouteService.add(definition);
+                        }
+                        
+                        // 发布路由刷新事件
+                        publisher.publishEvent(new RefreshRoutesEvent(this));
+                        log.info("路由更新完成");
+                    } catch (Exception e) {
+                        log.error("更新路由失败", e);
                     }
                 }
 
                 @Override
                 public Executor getExecutor() {
-                    log.info("getExecutor\n\r");
                     return null;
                 }
             });

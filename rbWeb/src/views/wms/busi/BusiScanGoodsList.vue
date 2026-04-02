@@ -27,12 +27,12 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="物料件号">
-                <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
+                <a-input placeholder="请输入物料件号" v-model="queryParam.materialCode"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="供应商代码">
-                <a-input placeholder="请输入供应商代码" v-model="queryParam.suplyCode"></a-input>
+                <a-input placeholder="请输入供应商代码" v-model="queryParam.supplierCode"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -231,22 +231,22 @@
           {
             title:'物料件号',
             align:"center",
-            dataIndex: 'goodsNo'
+            dataIndex: 'materialCode'
           },
           {
             title:'物料名称',
             align:"center",
-            dataIndex: 'goodsName'
+            dataIndex: 'materialName'
           },
           {
             title:'供应商代码',
             align:"center",
-            dataIndex: 'suplyCode'
+            dataIndex: 'supplierCode'
           },
           {
             title:'供应商名称',
             align:"center",
-            dataIndex: 'suplyName'
+            dataIndex: 'supplierName'
           },
           {
             title:'生产批次',
@@ -314,10 +314,10 @@
         fieldList.push({type:'string',value:'markType',text:'标签类型',dictCode:''})
         fieldList.push({type:'string',value:'markNo',text:'标签编码',dictCode:''})
         fieldList.push({type:'string',value:'macId',text:'硬件ID',dictCode:''})
-        fieldList.push({type:'string',value:'goodsNo',text:'物料件号',dictCode:''})
-        fieldList.push({type:'string',value:'goodsName',text:'物料名称',dictCode:''})
-        fieldList.push({type:'string',value:'suplyCode',text:'供应商代码',dictCode:''})
-        fieldList.push({type:'string',value:'suplyName',text:'供应商名称',dictCode:''})
+        fieldList.push({type:'string',value:'materialCode',text:'物料件号',dictCode:''})
+        fieldList.push({type:'string',value:'materialName',text:'物料名称',dictCode:''})
+        fieldList.push({type:'string',value:'supplierCode',text:'供应商代码',dictCode:''})
+        fieldList.push({type:'string',value:'supplierName',text:'供应商名称',dictCode:''})
         fieldList.push({type:'string',value:'produceBatchNo',text:'生产批次',dictCode:''})
         fieldList.push({type:'string',value:'imGoodsType',text:'物料类型',dictCode:''})
         fieldList.push({type:'string',value:'linkNo',text:'关联单号',dictCode:''})

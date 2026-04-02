@@ -5,7 +5,7 @@
         <a-row>
           <a-col :span="12">
             <a-form-model-item label="仓库" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="vtweg">
-              <j-search-select-tag v-model="model.vtweg" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择仓库')" />
+              <j-search-select-tag v-model="model.vtweg" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择仓库')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -13,9 +13,9 @@
               <j-popup
                 v-model="model.matnr"
                 code="sxchaxunjizong"
-                org-fields="goods_no"
-                dest-fields="goods_no"
-                field="goods_no"/>
+                org-fields="material_code"
+                dest-fields="material_code"
+                field="material_code"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -23,9 +23,9 @@
               <j-popup
                 v-model="model.kdmat"
                 code="sxchaxunbaocai"
-                org-fields="goods_no"
-                dest-fields="goods_no"
-                field="goods_no"/>
+                org-fields="material_code"
+                dest-fields="material_code"
+                field="material_code"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -33,9 +33,9 @@
               <j-popup
                 v-model="model.query03"
                 code="sxchaxunbaocai"
-                org-fields="goods_no"
-                dest-fields="goods_no"
-                field="goods_no"/>
+                org-fields="material_code"
+                dest-fields="material_code"
+                field="material_code"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">

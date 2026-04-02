@@ -4,8 +4,8 @@
       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
         <a-row>
           <a-col :xs="24" :sm="12">
-            <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
-              <a-input v-model="model.whNo" :placeholder="$t('请输入仓库代码')"  ></a-input>
+            <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
+              <a-input v-model="model.warehouseCode" :placeholder="$t('请输入仓库代码')"  ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :xs="24" :sm="12">
@@ -121,9 +121,9 @@
         },
         confirmLoading: false,
         validatorRules: {
-           whNo: [
+           warehouseCode: [
               { required: true, message: '请输入仓库代码!'},
-             { validator: (rule, value, callback) => validateDuplicateValue('conf_wh', 'WH_NO', value, this.model.id, callback)},
+             { validator: (rule, value, callback) => validateDuplicateValue('conf_wh', 'warehouse_code', value, this.model.id, callback)},
 
            ],
            whName: [

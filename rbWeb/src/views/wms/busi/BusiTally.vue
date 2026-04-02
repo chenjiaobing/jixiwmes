@@ -415,8 +415,8 @@ export default {
     getSuperFieldList() {
       let fieldList = []
       fieldList.push({ type: 'string', value: 'checkNo', text: '检验单号', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialCode', text: '物料件号', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'checkResult', text: '检验结果', dictCode: '' })
       fieldList.push({ type: 'string', value: 'checkType', text: '检验类型', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'checkNum', text: '检验数量', dictCode: '' })

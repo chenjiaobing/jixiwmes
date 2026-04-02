@@ -4,10 +4,10 @@
       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
         <a-row>
           <a-col :span="span">
-            <a-form-model-item :label="$t('默认仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whNo">
+            <a-form-model-item :label="$t('默认仓库')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="warehouseCode">
               <j-multi-select-tag
-                v-model="model.whNo"
-                dictCode="conf_wh,wh_name,wh_no"
+                v-model="model.warehouseCode"
+                dictCode="conf_wh,wh_name,warehouse_code"
                 :placeholder="$t('请选择默认仓库')">
              </j-multi-select-tag>
             </a-form-model-item>
@@ -216,13 +216,13 @@
         span:12,
         confirmLoading: false,
         validatorRules: {
-           whNo: [
+           warehouseCode: [
               { required: true, message: '请输入仓库代码!'},
-              // { validator: (rule, value, callback) => validateDuplicateValue('conf_wave', 'wh_no', value, this.model.id, callback)},
+              // { validator: (rule, value, callback) => validateDuplicateValue('conf_wave', 'warehouse_code', value, this.model.id, callback)},
            ],
            bcName: [
               { required: true, message: '请输入波次名称!'},
-              // { validator: (rule, value, callback) => validateDuplicateValue('conf_wave', 'wh_no', value, this.model.id, callback)},
+              // { validator: (rule, value, callback) => validateDuplicateValue('conf_wave', 'warehouse_code', value, this.model.id, callback)},
            ],
            isSeckill:[{ required: true, message: ' '},]
         },

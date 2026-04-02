@@ -1,0 +1,137 @@
+# ===================================================================
+# Gateway 网关生产环境配置
+# Data ID: base-gateway-prod.yaml
+# Group: DEFAULT_GROUP
+# 说明：生产环境配置，基于开发环境配置调整关键参数
+# ===================================================================
+
+# 服务器配置
+server:
+  port: 9999  # Gateway 端口（保持不变）
+  servlet:
+    context-path: /
+
+# Spring Cloud Gateway 路由配置
+spring:
+  cloud:
+    gateway:
+      # 启用服务发现路由
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      
+      # 全局 CORS 跨域配置（生产环境建议限制域名）
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allow-credentials: true
+            allowed-origins: 
+              - https://your-domain.com
+              - https://www.your-domain.com
+            allowed-headers: "*"
+            allowed-methods: "*"
+      
+      # 默认过滤器配置
+      default-filters:
+        # Hystrix 熔断降级配置
+        - name: Hystrix
+          args:
+            name: default
+            fallbackUri: 'forward:/fallback'
+        # 重试配置（生产环境减少重试次数）
+        - name: Retry
+          args:
+            retries: 2
+            statuses: BAD_GATEWAY,SERVICE_UNAVAILABLE
+            methods: GET
+            backoff:
+              firstBackoff: 50ms
+              maxBackoff: 200ms
+              factor: 2
+              basedOnPreviousValue: false
+      
+      # HTTP 客户端配置
+      httpclient:
+        ssl:
+          use-insecure-trust-manager: true
+        connect-timeout: 3000
+        response-timeout: 10s
+
+# Hystrix 熔断配置
+hystrix:
+  enabled: true
+  shareSecurityContext: true
+  command:
+    default:
+      execution:
+        isolation:
+          strategy: SEMAPHORE
+          thread:
+            timeoutInMilliseconds: 60000  # 生产环境超时时间缩短为 1 分钟
+
+# Sentinel 限流降级配置（生产环境严格限制）
+sentinel:
+  web-context-unify: false
+  transport:
+    dashboard: sentinel-dashboard.internal:8087  # 生产环境 Dashboard
+  eager: true
+  
+  # 熔断降级规则（更严格）
+  degrade:
+    rules:
+      - resource: /*
+        count: 3.0  # 异常次数阈值降低
+        timeWindow: 60  # 熔断时间窗口延长
+        grade: 2
+        limitApp: default
+    
+  # 流控规则（更严格的 QPS 限制）
+  flow:
+    rules:
+      - resource: /*
+        count: 500.0  # QPS 阈值根据实际调整
+        grade: 1
+        limitApp: default
+        controlBehavior: 2  # 排队等待
+        maxQueueingTimeoutMs: 500
+        strategy: 0
+
+# Gateway 路由配置（二级路由）
+base:
+  route:
+    config:
+      data-type: nacos
+      data-id: base-gateway-router
+      group: DEFAULT_GROUP
+      timeout: 30000
+
+# 日志配置（生产环境降低日志级别）
+logging:
+  level:
+    root: WARN
+    org.springframework.cloud.gateway: WARN
+    com.alibaba.cloud.nacos: WARN
+    org.springframework.cloud.bootstrap: WARN
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+
+# Actuator 健康检查配置（生产环境限制访问）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+    gateway:
+      enabled: false
+
+# Knife4j 文档配置（生产环境禁用）
+knife4j:
+  production: true
+  basic:
+    enable: true
+    username: admin
+    password: ${KNIFE4J_PASSWORD:admin123}

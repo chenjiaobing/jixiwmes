@@ -783,8 +783,8 @@ export default {
     },
     getFlInfo(record) {
       this.$refs.modalForm1.planId = record.id
-      this.$refs.modalForm1.suplyCode = record.supCusCode
-      this.$refs.modalForm1.goodsNo = record.partCode
+      this.$refs.modalForm1.supplierCode = record.supCusCode
+      this.$refs.modalForm1.materialCode = record.partCode
       this.$refs.modalForm1.list()
       this.$refs.modalForm1.title = this.$t('库存信息')
       this.$refs.modalForm1.disableSubmit = false

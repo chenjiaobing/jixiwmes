@@ -176,7 +176,7 @@ export default {
         // {
         //   title: this.$t('仓库'),
         //   align:"center",
-        //   dataIndex: 'whNo'
+        //   dataIndex: 'warehouseCode'
         // },
         {
           title: this.$t('物料名称'),

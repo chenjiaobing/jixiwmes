@@ -19,9 +19,9 @@
               :label="$t('仓库')"
               :labelCol="labelCol"
               :wrapperCol="wrapperCol"
-              prop="whNo"
+              prop="warehouseCode"
             >
-              <j-search-select-tag v-model="model.whNo" dict="conf_wh,wh_name,wh_no" :placeholder="$t('请选择')" />
+              <j-search-select-tag v-model="model.warehouseCode" dict="conf_wh,wh_name,warehouse_code" :placeholder="$t('请选择')" />
             </a-form-model-item>
           </a-col>
           <a-col :span="8">

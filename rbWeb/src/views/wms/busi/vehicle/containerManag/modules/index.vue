@@ -186,7 +186,7 @@ export default {
     },
     popupCallback(value, row) {
       if (row.storeType) {
-        this.goodsNoChange(row.storeType)
+        this.materialCodeChange(row.storeType)
       }
       this.model = Object.assign(this.model, row)
     },

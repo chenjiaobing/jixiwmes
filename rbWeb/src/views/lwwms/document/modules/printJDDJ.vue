@@ -17,7 +17,7 @@
           <div>单号：{{dataArray[0].ordercode}}</div>
           <div>订单状态：{{dataArray[0].statusorder}}</div>
           <div>类型：{{dataArray[0].type}}</div>
-          <div>工厂：{{dataArray[0].werks}}</div>
+          <div>工厂：{{dataArray[0].factory}}</div>
         </div>
         <div>
           <div>原因：{{dataArray[0].reason}}</div>

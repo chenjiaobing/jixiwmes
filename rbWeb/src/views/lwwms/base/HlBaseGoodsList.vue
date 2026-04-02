@@ -7,12 +7,12 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('卷烟名称')">
-              <a-input v-model="queryParam.goodsName" :placeholder="$t('请输入卷烟名称')" />
+              <a-input v-model="queryParam.materialName" :placeholder="$t('请输入卷烟名称')" />
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('卷烟编码')">
-              <a-input v-model="queryParam.goodsNo" :placeholder="$t('请输入卷烟编码')" />
+              <a-input v-model="queryParam.materialCode" :placeholder="$t('请输入卷烟编码')" />
             </a-form-item>
           </a-col>
 
@@ -279,12 +279,12 @@ export default {
         {
           title: this.$t('卷烟名称'),
           align: 'center',
-          dataIndex: 'goodsName',
+          dataIndex: 'materialName',
         },
         {
           title: this.$t('卷烟编码'),
           align: 'center',
-          dataIndex: 'goodsNo',
+          dataIndex: 'materialCode',
         },
         {
           title: this.$t('件条形码'),
@@ -428,8 +428,8 @@ export default {
     },
     getSuperFieldList() {
       let fieldList = []
-      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsNo', text: '物料件号', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialCode', text: '物料件号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'gw', text: '物料件号外部', dictCode: '' })
       fieldList.push({ type: 'string', value: 'jbar', text: '物料层次', dictCode: '' })
       fieldList.push({ type: 'string', value: 'jsize', text: '件支比率', dictCode: '' })

@@ -14,12 +14,12 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goodsNo"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
   <a-col :xl="6" :lg="7" :md="8" :sm="24">
   <a-form-item :label="$t('物料名称')">
-  <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.goodsName"></a-input>
+  <a-input :placeholder="$t('请输入物料名称')" v-model="queryParam.materialName"></a-input>
   </a-form-item>
   </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -29,13 +29,13 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商代码')">
-              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.suplyCode"></a-input>
+              <a-input :placeholder="$t('请输入供应商代码')" v-model="queryParam.supplierCode"></a-input>
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库代码')">
-              <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.whNo"></a-input>
+              <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.warehouseCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -136,22 +136,22 @@ export default {
          {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode'
+          dataIndex: 'supplierCode'
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName',
+          dataIndex: 'supplierName',
         },
          {
           title: this.$t('备注'),
@@ -183,7 +183,7 @@ export default {
         {
           title: this.$t('仓库代码'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'warehouseCode'
         },
         {
           title: this.$t('库位编码'),
@@ -289,9 +289,9 @@ export default {
           var params = this.getQueryParams();//查询条件
           console.log(params);
 
-            if(params.goodsNo==''&&params.imNo==''
-              &&params.suplyCode==''
-              &&params.whNo==''
+            if(params.materialCode==''&&params.imNo==''
+              &&params.supplierCode==''
+              &&params.warehouseCode==''
               &&params.storageCode==''
               &&params.storTypeNo==''&&(!this.selectionRows || this.selectionRows.length == 0)
             ){
@@ -307,10 +307,10 @@ export default {
             postAction(`/base/webPapi/postpddata`,{
             list01:that.selectionRows,
             pdType:type,
-              query01:params.goodsNo,
+              query01:params.materialCode,
               query02:params.imNo,
-              query03:params.suplyCode,
-              query04:params.whNo,
+              query03:params.supplierCode,
+              query04:params.warehouseCode,
               query05:params.storageCode,
               query06:params.storTypeNo
 

@@ -95,8 +95,8 @@ export default {
         total: 0
       },
       disableMixinCreated:true,
-      suplyCode:'',
-      goodsNo:'',
+      supplierCode:'',
+      materialCode:'',
       form: this.$form.createForm(this),
       title:"库存信息",
       width:1080,
@@ -116,22 +116,22 @@ export default {
          {
            title: this.$t('供应商代码'),
            align: 'center',
-           dataIndex: 'suplyCode'
+           dataIndex: 'supplierCode'
          },
          {
            title: this.$t('供应商名称'),
            align: 'center',
-           dataIndex: 'suplyName'
+           dataIndex: 'supplierName'
          },
          {
           title: this.$t('物料件号'),
           align: 'center',
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: this.$t('物料名称'),
           align: 'center',
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: this.$t('库存数量'),
@@ -146,7 +146,7 @@ export default {
         {
           title: this.$t('仓库代码'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'warehouseCode'
         },
       ],
       planId:'',
@@ -160,8 +160,8 @@ export default {
   methods: {
     list(){
       this.visible = true;
-      this.queryParam.goodsNo = this.goodsNo
-      this.queryParam.suplyCode = this.suplyCode
+      this.queryParam.materialCode = this.materialCode
+      this.queryParam.supplierCode = this.supplierCode
       this.loadData();
     },
     onSelectChange(selectedRowKeys, selectionRows) {

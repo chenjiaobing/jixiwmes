@@ -30,13 +30,13 @@
                 <j-dict-select-tag
                   placeholder="请选择仓库代码"
                   v-model="queryParam.whno"
-                  dictCode="conf_wh,wh_name,wh_no"
+                  dictCode="conf_wh,wh_name,warehouse_code"
                 />
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('供应商代码')">
-                <a-input v-model="queryParam.suplyCode" :placeholder="$t('请输入供应商代码')" />
+                <a-input v-model="queryParam.supplierCode" :placeholder="$t('请输入供应商代码')" />
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -404,7 +404,7 @@ export default {
       //   attr1: '',
       //   isGenerate: '',
       //   whno: '',
-      //   suplyCode: '',
+      //   supplierCode: '',
       // },
       description: '出库主表列表管理页面',
       imgUrl: '',
@@ -436,17 +436,17 @@ export default {
         {
           title: this.$t('供应商代码'),
           align: 'center',
-          dataIndex: 'suplyCode',
+          dataIndex: 'supplierCode',
         },
         {
           title: this.$t('供应商名称'),
           align: 'center',
-          dataIndex: 'suplyName',
+          dataIndex: 'supplierName',
         },
         {
           title: this.$t('仓库'),
           align: 'center',
-          dataIndex: 'whNo_dictText',
+          dataIndex: 'warehouseCode_dictText',
         },
         {
           title: this.$t('出库单号'),
@@ -626,8 +626,8 @@ export default {
           res.result.records.map((v, i) => {
             if (obj.expressNo == v.stackNo) {
               obj.list.push({
-                goodsName: '11508-02A',
-                goodsNo: '11508-02A',
+                materialName: '11508-02A',
+                materialCode: '11508-02A',
                 num: v.taskNum,
               })
             }

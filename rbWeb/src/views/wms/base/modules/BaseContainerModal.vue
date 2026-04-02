@@ -248,14 +248,14 @@
         this.close()
       },
 
-      goodsNoChange(storeType){
+      materialCodeChange(storeType){
         this.param1 = {
           stor_type_no : " and goods_stor_type_no = '" + storeType + "' "
         }
       },
       popupCallback(value,row){
         if(row.storeType){
-          this.goodsNoChange(row.storeType)
+          this.materialCodeChange(row.storeType)
         }
         this.model = Object.assign(this.model, row);
      },

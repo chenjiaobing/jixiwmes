@@ -6,7 +6,7 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库代码')">
-              <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.whNo"></a-input>
+              <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.warehouseCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -199,7 +199,7 @@ export default {
         {
           title: this.$t('仓库代码'),
           align: 'center',
-          dataIndex: 'whNo'
+          dataIndex: 'warehouseCode'
         },
         {
           title: this.$t('仓库名称'),
@@ -305,7 +305,7 @@ export default {
       fieldList.push({ type: 'string', value: 'attr4', text: '备用4', dictCode: '' })
       fieldList.push({ type: 'string', value: 'attr5', text: '备用5', dictCode: '' })
       fieldList.push({ type: 'string', value: 'tenantId', text: '租户字段', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'whNo', text: '仓库代码', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'warehouseCode', text: '仓库代码', dictCode: '' })
       fieldList.push({ type: 'string', value: 'whName', text: '仓库名称', dictCode: '' })
       this.superFieldList = fieldList
     }

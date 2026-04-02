@@ -16,10 +16,10 @@
       <div v-for="(v,i) in dataList" :key="i" style="page-break-after:always">
           <div class="table-list">
                   <div style="width: 200px; margin-left:40px">{{v.attr1}}</div>
-                  <div style="width: 160px;">供应商代码:&nbsp;&nbsp;{{v.suplyCode}}</div>
-                  <div style="width: 160px;">供应商名称:&nbsp;&nbsp;{{v.suplyName}}</div>
-                  <div style="width: 160px;">产品名称:&nbsp;&nbsp;{{v.goodsName}}</div>
-                  <div style="width: 160px;">产品件号:&nbsp;&nbsp; {{v.goodsNo}}</div>
+                  <div style="width: 160px;">供应商代码:&nbsp;&nbsp;{{v.supplierCode}}</div>
+                  <div style="width: 160px;">供应商名称:&nbsp;&nbsp;{{v.supplierName}}</div>
+                  <div style="width: 160px;">产品名称:&nbsp;&nbsp;{{v.materialName}}</div>
+                  <div style="width: 160px;">产品件号:&nbsp;&nbsp; {{v.materialCode}}</div>
                   <div style="width: 160px;">生产日期:&nbsp;&nbsp;{{v.imBatchNo}}</div>
                   <div style="width: 160px;">生产批次:&nbsp;&nbsp;{{v.produceBatchNo}}</div>
                   <div class="right-info">

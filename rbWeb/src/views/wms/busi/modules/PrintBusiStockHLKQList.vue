@@ -25,8 +25,8 @@
         </tr>
         <tr v-for='(item,v) in infoDatas' :key='v'>
           <td width='60px'>{{ v + 1 }}</td>
-          <td>{{ item.goodsNo }}</td>
-          <td>{{ item.goodsName }}</td>
+          <td>{{ item.materialCode }}</td>
+          <td>{{ item.materialName }}</td>
           <td>{{ item.storageType }}</td>
           <td>{{ item.stockNum }}</td>
           <td>{{ item.jstockNum }}</td>

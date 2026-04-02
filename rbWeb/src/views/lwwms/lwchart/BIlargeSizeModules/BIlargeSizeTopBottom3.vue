@@ -15,7 +15,7 @@
           <div  class="content_body_item_body_zaiku">
             <AutoScroll :list="dataList" :speed="0.3" :waitTime="100" :singleHeight="100">
               <div  v-for="item in dataList" :key="item" class="content_body_item_body_zaiku_item">
-                <p style="width: 50%;">{{ item.goodsNo }}</p>
+                <p style="width: 50%;">{{ item.materialCode }}</p>
                 <p style="width: 30%;">{{ item.stockNum }}</p>
                 <p style="width: 20%;">{{ item.attr2 }}</p>
               </div>
@@ -34,7 +34,7 @@
           <div  class="content_body_item_body_zaiku">
             <AutoScroll :list="dataList2" :speed="0.1" :waitTime="0.1" :singleHeight="5">
               <div  v-for="item in dataList2" :key="item" class="content_body_item_body_zaiku_item">
-                <p style="width: 50%;">{{ item.goodsNo }}</p>
+                <p style="width: 50%;">{{ item.materialCode }}</p>
                 <p style="width: 30%;">{{ item.stockNum }}</p>
                 <p style="width: 20%;">{{ item.attr2 }}</p>
               </div>
@@ -53,7 +53,7 @@
           <div  class="content_body_item_body_zaiku">
             <AutoScroll :list="dataList3" :speed="0.1" :waitTime="0.1" :singleHeight="5">
               <div  v-for="item in dataList3" :key="item" class="content_body_item_body_zaiku_item">
-                <p style="width: 50%;">{{ item.goodsNo }}</p>
+                <p style="width: 50%;">{{ item.materialCode }}</p>
                 <p style="width: 30%;">{{ item.stockNum }}</p>
                 <p style="width: 20%;">{{ item.attr2 }}</p>
               </div>
@@ -99,11 +99,11 @@ export default {
           let arr2 = []
           let arr3 = []
           res.result.map(item=>{
-            if(item.whNo == 'PMZ'){
+            if(item.warehouseCode == 'PMZ'){
               arr1.push(item)
-            }else if(item.whNo == 'PMC'){
+            }else if(item.warehouseCode == 'PMC'){
               arr2.push(item)
-            }else if(item.whNo == 'PMP'){
+            }else if(item.warehouseCode == 'PMP'){
               arr3.push(item)
             }
           })

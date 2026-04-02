@@ -246,7 +246,7 @@
       /** 调用完edit()方法之后会自动调用此方法 */
       editAfter() {
         if (this.model.storeType) {
-          this.goodsNoChange(this.model.storeType)
+          this.materialCodeChange(this.model.storeType)
         }
         this.$nextTick(() => {
         })
@@ -319,7 +319,7 @@
           this.$message.error(`${info.file.response.message}`);
         }
       },
-      goodsNoChange(storeType){
+      materialCodeChange(storeType){
         this.param1 = {
           stor_type_no : " and goods_stor_type_no = '" + storeType + "' "
         }
@@ -329,7 +329,7 @@
          this.model = Object.assign(this.model, row);
 
         if(row.storeType){
-          this.goodsNoChange(row.storeType)
+          this.materialCodeChange(row.storeType)
         }
         this.model = Object.assign(this.model, row);
       },

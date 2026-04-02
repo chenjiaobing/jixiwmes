@@ -140,10 +140,10 @@ export default {
       dictOptions: {},
       // listData: [
       //   {
-      //     goodsNo:'',
-      //     goodsName:'',
-      //     suplyCode: '',
-      //     suplyName: '',
+      //     materialCode:'',
+      //     materialName:'',
+      //     supplierCode: '',
+      //     supplierName: '',
       //     createBy:'',
       //     createTime:'',
       //     imNo:'',

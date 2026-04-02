@@ -14,12 +14,12 @@
             </a-form-model-item>
           </a-col> -->
           <a-col :span="12">
-            <a-form-model-item label="物料件号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
+            <a-form-model-item label="物料件号" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
               <j-popup
-                v-model="model.goodsNo"
+                v-model="model.materialCode"
                 field="partCode"
-                org-fields="goods_no,goods_name,id"
-                dest-fields="goodsNo,goodsName,goodsId"
+                org-fields="material_code,material_name,id"
+                dest-fields="materialCode,materialName,goodsId"
                 code="base_goods"
                 :multi="false"
                 @input="popupCallback"
@@ -27,8 +27,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
-            <a-form-model-item label="物料名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" placeholder="请输入物料名称" :disabled="true" ></a-input>
+            <a-form-model-item label="物料名称" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" placeholder="请输入物料名称" :disabled="true" ></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">

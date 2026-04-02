@@ -15,7 +15,7 @@
                 v-model="model.supplyNo"
                 field="supplyNo"
                 org-fields="supply_no,supply_zh_name"
-                dest-fields="supplyNo,supplyName"
+                dest-fields="supplyNo,supplierName"
                 code="base_supply"
                 :placeholder="$t('请选择')"
                 :multi="false"
@@ -24,9 +24,9 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
-            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplyName">
-              <!-- <j-search-select-tag v-model="model.supplyName" dict="base_supply,supply_no,supply_no"  /> -->
-               <a-input v-model="model.supplyName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
+            <a-form-model-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <!-- <j-search-select-tag v-model="model.supplierName" dict="base_supply,supply_no,supply_no"  /> -->
+               <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')" disabled></a-input>
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
@@ -125,7 +125,7 @@
            supplyNo: [
               { required: true, message: '请选择供应商代码!'},
            ],
-           supplyName: [
+           supplierName: [
               { required: true, message: '请输入供应商名称!'},
            ],
            driver: [

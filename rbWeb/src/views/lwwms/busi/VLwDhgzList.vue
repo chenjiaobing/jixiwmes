@@ -6,12 +6,12 @@
         <a-row :gutter="24">
              <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="物料编码">
-                <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
+                <a-input placeholder="请输入物料件号" v-model="queryParam.materialCode"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="物料名称">
-                <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
+                <a-input placeholder="请输入物料名称" v-model="queryParam.materialName"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -144,12 +144,12 @@
           {
             title:'物料编码',
             align:"center",
-            dataIndex: 'goodsNo'
+            dataIndex: 'materialCode'
           },
           {
             title:'物料名称',
             align:"center",
-            dataIndex: 'goodsName'
+            dataIndex: 'materialName'
           },
           {
             title:'到货单数量',
@@ -203,15 +203,15 @@
         let fieldList=[];
         // fieldList.push({type:'string',value:'storageType',text:'类型'})
         // fieldList.push({type:'string',value:'storageCode',text:'储位'})
-        // fieldList.push({type:'string',value:'goodsNo',text:'物料编码'})
-        // fieldList.push({type:'string',value:'goodsName',text:'物料名称'})
+        // fieldList.push({type:'string',value:'materialCode',text:'物料编码'})
+        // fieldList.push({type:'string',value:'materialName',text:'物料名称'})
         // fieldList.push({type:'string',value:'useType',text:'特殊库存'})
         // fieldList.push({type:'string',value:'unit',text:'单位'})
         // fieldList.push({type:'string',value:'imBatchNo',text:'生产日期'})
-        // fieldList.push({type:'string',value:'suplyCode',text:'供应商代码'})
+        // fieldList.push({type:'string',value:'supplierCode',text:'供应商代码'})
         fieldList.push({type:'string',value:'daohuoDn',text:'到货单号'})
-        fieldList.push({type:'string',value:'goodsNo',text:'物料编码'})
-        fieldList.push({type:'string',value:'goodsName',text:'物料名称'})
+        fieldList.push({type:'string',value:'materialCode',text:'物料编码'})
+        fieldList.push({type:'string',value:'materialName',text:'物料名称'})
         fieldList.push({type:'string',value:'dhSum',text:'到货单数量'})
         fieldList.push({type:'number',value:'xmSum',text:'箱码数量'})
         fieldList.push({type:'number',value:'shSum',text:'收货数量'})

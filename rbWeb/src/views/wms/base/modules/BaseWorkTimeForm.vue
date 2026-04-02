@@ -4,13 +4,13 @@
       <a-form-model ref="form" :model="model" :rules="validatorRules" slot="detail">
         <a-row>
           <a-col :span="12">
-            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
-              <!-- <j-search-select-tag v-model="model.goodsNo" dict="base_goods,goods_name,goods_no" :placeholder="$t('请选择物料件号')" /> -->
+            <a-form-model-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
+              <!-- <j-search-select-tag v-model="model.materialCode" dict="base_goods,material_name,material_code" :placeholder="$t('请选择物料件号')" /> -->
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
-                org-fields="goods_no,goods_name,basic_unit"
-                dest-fields="goodsNo,goodsName,taskUnit"
+                v-model="model.materialCode"
+                field="materialCode"
+                org-fields="material_code,material_name,basic_unit"
+                dest-fields="materialCode,materialName,taskUnit"
                 code="base_goods"
                 :multi="false"
                 @input="popupCallback"
@@ -18,8 +18,8 @@
             </a-form-model-item>
           </a-col>
           <a-col :span="12">
-            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" :placeholder="$t('请输入物料名称')" disabled ></a-input>
+            <a-form-model-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" :placeholder="$t('请输入物料名称')" disabled ></a-input>
             </a-form-model-item>
           </a-col>
           <!-- <a-col :span="12">
@@ -90,12 +90,12 @@
         },
         confirmLoading: false,
         validatorRules: {
-          // goodsNo: [
+          // materialCode: [
           //     { required: true, message: '请选择物料件号!'},
           //   { validator: (rule, value, callback) => validateDuplicateValue('base_work_time', 'goods_No', value, this.model.id, callback)},
 
           // ],
-          //  goodsName: [
+          //  materialName: [
           //     { required: true, message: '请选择物料名称!'},
           //  ],
            gtypeCode: [

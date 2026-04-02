@@ -17,15 +17,15 @@
 
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="供应商代码">
-              <j-popup placeholder="请选择供应商代码" v-model="queryParam.suplyCode" code="base_supply_by_code"
-                org-fields="supply_no,supply_zh_name" dest-fields="suplyCode,suplyName"
-                :field="getPopupField('suplyCode,suplyName')" :multi="true" />
+              <j-popup placeholder="请选择供应商代码" v-model="queryParam.supplierCode" code="base_supply_by_code"
+                org-fields="supply_no,supply_zh_name" dest-fields="supplierCode,supplierName"
+                :field="getPopupField('supplierCode,supplierName')" :multi="true" />
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="供应商名称">
-                <a-input placeholder="请输入供应商名称" v-model="queryParam.suplyName"></a-input>
+                <a-input placeholder="请输入供应商名称" v-model="queryParam.supplierName"></a-input>
               </a-form-item>
             </a-col>
             <!--            <a-col :xl="6" :lg="7" :md="8" :sm="24">-->
@@ -50,20 +50,20 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="仓库代码">
-                <j-dict-select-tag placeholder="请选择仓库代码" v-model="queryParam.whno" dictCode="conf_wh,wh_name,wh_no" />
+                <j-dict-select-tag placeholder="请选择仓库代码" v-model="queryParam.whno" dictCode="conf_wh,wh_name,warehouse_code" />
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="物料件号">
-                <j-popup placeholder="请选择物料件号" v-model="queryParam.goodsNo" code="base_goods_join_supply"
-                  org-fields="goods_no,goods_name,basic_unit,mianjian_type"
-                  dest-fields="goodsNo,goodsName,unit,mianjianType"
-                  :field="getPopupField('goodsNo,goodsName,unit,mianjianType')" :multi="true" />
+                <j-popup placeholder="请选择物料件号" v-model="queryParam.materialCode" code="base_goods_join_supply"
+                  org-fields="material_code,material_name,basic_unit,mianjian_type"
+                  dest-fields="materialCode,materialName,unit,mianjianType"
+                  :field="getPopupField('materialCode,materialName,unit,mianjianType')" :multi="true" />
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="物料名称">
-                <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
+                <a-input placeholder="请输入物料名称" v-model="queryParam.materialName"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -236,12 +236,12 @@ export default {
         {
           title: '供应商代码',
           align: "center",
-          dataIndex: 'suplyCode'
+          dataIndex: 'supplierCode'
         },
         {
           title: '供应商名称',
           align: "center",
-          dataIndex: 'suplyName'
+          dataIndex: 'supplierName'
         },
         // {
         //   title:'客户编号',
@@ -281,12 +281,12 @@ export default {
         {
           title: '物料件号',
           align: "center",
-          dataIndex: 'goodsNo'
+          dataIndex: 'materialCode'
         },
         {
           title: '物料名称',
           align: "center",
-          dataIndex: 'goodsName'
+          dataIndex: 'materialName'
         },
         {
           title: '计划数量',
@@ -371,17 +371,17 @@ export default {
       fieldList.push({ type: 'string', value: 'stype', text: '出入库类型', dictCode: 'stype' })
       fieldList.push({ type: 'string', value: 'orderType', text: '单据类型', dictCode: 'order_type_all' })
       fieldList.push({ type: 'string', value: 'orderNo', text: '单据编号', dictCode: '' })
-      fieldList.push({ type: 'popup', value: 'suplyCode', text: '供应商代码', popup: { code: 'base_supply_by_code', field: 'supply_no', orgFields: 'supply_no', destFields: 'suplyCode' } })
-      fieldList.push({ type: 'string', value: 'suplyName', text: '供应商名称', dictCode: '' })
+      fieldList.push({ type: 'popup', value: 'supplierCode', text: '供应商代码', popup: { code: 'base_supply_by_code', field: 'supply_no', orgFields: 'supply_no', destFields: 'supplierCode' } })
+      fieldList.push({ type: 'string', value: 'supplierName', text: '供应商名称', dictCode: '' })
       fieldList.push({ type: 'string', value: 'cusNo', text: '客户号', dictCode: '' })
       fieldList.push({ type: 'datetime', value: 'dateTime', text: '记录时间' })
       fieldList.push({ type: 'string', value: 'carNo', text: '车牌号', dictCode: '' })
       fieldList.push({ type: 'string', value: 'shPlace', text: '货物来源', dictCode: 'sh_place' })
       fieldList.push({ type: 'string', value: 'needDept', text: '需求部门', dictCode: 'need_dept' })
       fieldList.push({ type: 'string', value: 'outmType', text: '出库类型', dictCode: 'out_type' })
-      fieldList.push({ type: 'string', value: 'whno', text: '仓库代码', dictCode: 'conf_wh,wh_name,wh_no' })
-      fieldList.push({ type: 'popup', value: 'goodsNo', text: '物料件号', popup: { code: 'base_goods_join_supply', field: 'goods_no', orgFields: 'goods_no', destFields: 'goodsNo' } })
-      fieldList.push({ type: 'string', value: 'goodsName', text: '物料名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'whno', text: '仓库代码', dictCode: 'conf_wh,wh_name,warehouse_code' })
+      fieldList.push({ type: 'popup', value: 'materialCode', text: '物料件号', popup: { code: 'base_goods_join_supply', field: 'material_code', orgFields: 'material_code', destFields: 'materialCode' } })
+      fieldList.push({ type: 'string', value: 'materialName', text: '物料名称', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'planNum', text: '计划数量', dictCode: '' })
       fieldList.push({ type: 'string', value: 'storTypeNo', text: '存储类型代码', dictCode: '' })
       fieldList.push({ type: 'popup', value: 'binNo', text: '仓位编码', popup: { code: 'base_bin_by_store_type_pop', field: 'bin_no', orgFields: 'bin_no', destFields: 'binNo' } })

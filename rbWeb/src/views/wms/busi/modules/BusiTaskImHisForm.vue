@@ -15,12 +15,12 @@
             </a-form-item>
           </a-col>
           <a-col :span="span">
-            <a-form-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsNo">
+            <a-form-item :label="$t('物料件号')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialCode">
               <j-popup
-                v-model="model.goodsNo"
-                field="goodsNo"
-                org-fields="goods_no,goods_name,basic_unit"
-                dest-fields="goodsNo,goodsName,taskUnit"
+                v-model="model.materialCode"
+                field="materialCode"
+                org-fields="material_code,material_name,basic_unit"
+                dest-fields="materialCode,materialName,taskUnit"
                 code="base_goods"
                 :multi="true"
                 :disabled="formDisabled"
@@ -29,8 +29,8 @@
             </a-form-item>
           </a-col>
           <a-col :span="span">
-            <a-form-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="goodsName">
-              <a-input v-model="model.goodsName" :placeholder="$t('请输入')"  :disabled="formDisabled"></a-input>
+            <a-form-item :label="$t('物料名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="materialName">
+              <a-input v-model="model.materialName" :placeholder="$t('请输入')"  :disabled="formDisabled"></a-input>
             </a-form-item>
           </a-col>
           <a-col :span="span">
@@ -39,12 +39,12 @@
             </a-form-item>
           </a-col>
            <a-col :span="span">
-            <a-form-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyCode">
+            <a-form-item :label="$t('供应商代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierCode">
               <j-popup
-                v-model="model.suplyCode"
-                field="suplyCode"
+                v-model="model.supplierCode"
+                field="supplierCode"
                 org-fields="supply_no,supply_zh_name"
-                dest-fields="suplyCode,suplyName"
+                dest-fields="supplierCode,supplierName"
                 code="base_supply"
                 :multi="false"
                 :disabled="formDisabled"
@@ -53,8 +53,8 @@
             </a-form-item>
           </a-col>
           <a-col :span="span">
-            <a-form-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="suplyName">
-              <a-input v-model="model.suplyName" :placeholder="$t('请输入供应商名称')" :disabled="formDisabled" ></a-input>
+            <a-form-item :label="$t('供应商名称')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="supplierName">
+              <a-input v-model="model.supplierName" :placeholder="$t('请输入供应商名称')" :disabled="formDisabled" ></a-input>
             </a-form-item>
           </a-col>
           <a-col :span="span">

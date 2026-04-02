@@ -37,14 +37,14 @@
             </div>
 
             <!-- <tr>
-              <td colspan="2">物料描述:{{item.goodsName}}</td>
+              <td colspan="2">物料描述:{{item.materialName}}</td>
             </tr>
             <tr>
-              <td>物料号:{{item.goodsNo}}</td>
+              <td>物料号:{{item.materialCode}}</td>
               <td>状态:{{item.statusitem}}<span v-show="item.binv"> bin:{{item.binv}}</span></td>
             </tr>
             <tr>
-              <td>供应商名称:{{item.suplyName}}</td>
+              <td>供应商名称:{{item.supplierName}}</td>
               <td>批次号/生产批次号:</br>{{item.charg}}/{{item.procharg}}</td>
             </tr>
             <tr>

@@ -28,7 +28,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库')">
-              <a-input :placeholder="$t('请输入仓库')" v-model="queryParam.wh_no"></a-input>
+              <a-input :placeholder="$t('请输入仓库')" v-model="queryParam.warehouse_code"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -38,7 +38,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.goods_no"></a-input>
+              <a-input :placeholder="$t('请输入物料件号')" v-model="queryParam.material_code"></a-input>
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
@@ -168,7 +168,7 @@ import Pagination from '@/components/page/Pagination.vue'
           {
             title: this.$t('仓库'),
             align:"center",
-            dataIndex: 'wh_no'
+            dataIndex: 'warehouse_code'
           },
           {
             title: this.$t('完成时间'),
@@ -188,12 +188,12 @@ import Pagination from '@/components/page/Pagination.vue'
           {
             title: this.$t('物料件号'),
             align:"center",
-            dataIndex: 'goods_no'
+            dataIndex: 'material_code'
           },
           {
             title: this.$t('物料名称'),
             align:"center",
-            dataIndex: 'goods_name'
+            dataIndex: 'material_name'
           },
           {
             title: this.$t('完成数量'),

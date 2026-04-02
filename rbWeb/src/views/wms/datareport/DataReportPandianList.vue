@@ -30,13 +30,13 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('物料件号')">
-            <a-input v-model="queryParam.goodsNo" :placeholder="$t('请输入物料件号')"/>
+            <a-input v-model="queryParam.materialCode" :placeholder="$t('请输入物料件号')"/>
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
           <!-- <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('供应商名称')">
-            <a-input v-model="queryParam.supplyName" :placeholder="$t('请输入供应商名称')"/>
+            <a-input v-model="queryParam.supplierName" :placeholder="$t('请输入供应商名称')"/>
             </a-form-item>
             filterChainDefinitionMap.put("/base/bi/getdata", "anon");
           </a-col> -->

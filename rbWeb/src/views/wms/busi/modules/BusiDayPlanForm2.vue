@@ -7,12 +7,12 @@
         <a-row>
           <a-col :span="span">
             <a-form-model-item :label="$t('仓库代码')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="whCusCode">
-              <j-search-select-tag v-model="model.whCusCode" dict="conf_wh,wh_name,wh_no"  />
+              <j-search-select-tag v-model="model.whCusCode" dict="conf_wh,wh_name,warehouse_code"  />
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
             <a-form-model-item :label="$t('工厂')" :labelCol="labelCol" :wrapperCol="wrapperCol" prop="facName">
-              <j-search-select-tag v-model="model.facName" dict="conf_factory,factory_name,factory_no" :placeholder="$t('请选择工厂')"/>
+              <j-search-select-tag v-model="model.facName" dict="conf_factory,factory_name,factory" :placeholder="$t('请选择工厂')"/>
             </a-form-model-item>
           </a-col>
           <a-col :span="span">
@@ -30,7 +30,7 @@
               <j-popup
                 v-model="model.partCode"
                 field="partCode"
-                org-fields="goods_no,goods_name,goods_no_out,basic_unit,supply_no,supply_name"
+                org-fields="material_code,material_name,material_code_out,basic_unit,supply_no,supplier_name"
                 dest-fields="partCode,partName,xkGoodsNo,meaUnit,supCusCode,supCusName"
                 code="base_goods_join_supply"
                 :multi="false"
@@ -188,8 +188,8 @@
               key: 'partCode',
               type: FormTypes.popup,
               popupCode:"base_goods_join_supply",
-              destFields:"partCode,goodsName,unit,mianjianType",
-              orgFields:"goods_no,goods_name,basic_unit,mianjian_type",
+              destFields:"partCode,materialName,unit,mianjianType",
+              orgFields:"material_code,material_name,basic_unit,mianjian_type",
               width:"200px",
               placeholder: this.$t('请输入物料件号'),
               defaultValue:'',

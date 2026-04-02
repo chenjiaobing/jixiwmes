@@ -6,12 +6,12 @@
         <a-row :gutter="24">
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="物料编码">
-              <a-input placeholder="请输入物料件号" v-model="queryParam.goodsNo"></a-input>
+              <a-input placeholder="请输入物料件号" v-model="queryParam.materialCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item label="物料名称">
-              <a-input placeholder="请输入物料名称" v-model="queryParam.goodsName"></a-input>
+              <a-input placeholder="请输入物料名称" v-model="queryParam.materialName"></a-input>
             </a-form-item>
           </a-col>
              <a-col :xl="6" :lg="7" :md="8" :sm="24">
@@ -26,17 +26,17 @@
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="供应商代码">
-                <a-input placeholder="请输入供应商代码" v-model="queryParam.suplyCode"></a-input>
+                <a-input placeholder="请输入供应商代码" v-model="queryParam.supplierCode"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="供应商名称">
-                <a-input placeholder="请输入供应商名称" v-model="queryParam.suplyName"></a-input>
+                <a-input placeholder="请输入供应商名称" v-model="queryParam.supplierName"></a-input>
               </a-form-item>
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item label="仓库">
-                <a-input placeholder="请输入仓库" v-model="queryParam.whNo"></a-input>
+                <a-input placeholder="请输入仓库" v-model="queryParam.warehouseCode"></a-input>
               </a-form-item>
             </a-col>
 
@@ -164,12 +164,12 @@
           {
             title:'物料编码',
             align:"center",
-            dataIndex: 'goodsNo'
+            dataIndex: 'materialCode'
           },
           {
             title:'物料名称',
             align:"center",
-            dataIndex: 'goodsName'
+            dataIndex: 'materialName'
           },
           {
             title:'特殊库存',
@@ -184,17 +184,17 @@
           {
             title:'供应商代码',
             align:"center",
-            dataIndex: 'suplyCode'
+            dataIndex: 'supplierCode'
           },
           {
             title:'供应商名称',
             align:"center",
-            dataIndex: 'suplyName'
+            dataIndex: 'supplierName'
           },
           {
             title:'仓库',
             align:"center",
-            dataIndex: 'whNo'
+            dataIndex: 'warehouseCode'
           },
           {
             title:'库存',
@@ -232,13 +232,13 @@
       },
       getSuperFieldList(){
         let fieldList=[];
-        fieldList.push({type:'string',value:'goodsNo',text:'物料编码'})
-        fieldList.push({type:'string',value:'goodsName',text:'物料名称'})
+        fieldList.push({type:'string',value:'materialCode',text:'物料编码'})
+        fieldList.push({type:'string',value:'materialName',text:'物料名称'})
         fieldList.push({type:'string',value:'useType',text:'特殊库存'})
         fieldList.push({type:'string',value:'unit',text:'单位'})
-        fieldList.push({type:'string',value:'suplyCode',text:'供应商代码'})
-        fieldList.push({type:'string',value:'suplyName',text:'供应商名称'})
-        fieldList.push({type:'string',value:'whNo',text:'仓库'})
+        fieldList.push({type:'string',value:'supplierCode',text:'供应商代码'})
+        fieldList.push({type:'string',value:'supplierName',text:'供应商名称'})
+        fieldList.push({type:'string',value:'warehouseCode',text:'仓库'})
         fieldList.push({type:'number',value:'stockNum',text:'库存'})
         fieldList.push({type:'number',value:'useableNum',text:'可用数量'})
         this.superFieldList = fieldList

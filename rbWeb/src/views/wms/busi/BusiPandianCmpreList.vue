@@ -12,7 +12,7 @@
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('仓库代码')">
-              <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.whNo"></a-input>
+              <a-input :placeholder="$t('请输入仓库代码')" v-model="queryParam.warehouseCode"></a-input>
             </a-form-item>
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">

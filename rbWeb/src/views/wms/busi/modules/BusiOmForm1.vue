@@ -61,7 +61,7 @@ export default {
         },
         {
           title: this.$t('货品名称'),
-          dataIndex: 'goodsName',
+          dataIndex: 'materialName',
           align: 'center',
           ellipsis: true,
         },

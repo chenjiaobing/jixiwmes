@@ -19,7 +19,7 @@ import LicenseKeyboard from "*.vue";
           </a-col>
           <a-col :xl="6" :lg="7" :md="8" :sm="24">
             <a-form-item :label="$t('投料仓库')">
-              <a-input v-model="queryParam.whNo" :placeholder="$t('请输入投料仓库')" />
+              <a-input v-model="queryParam.warehouseCode" :placeholder="$t('请输入投料仓库')" />
             </a-form-item>
           </a-col>
           <template v-if="toggleSearchStatus">
@@ -35,7 +35,7 @@ import LicenseKeyboard from "*.vue";
             </a-col>
             <a-col :xl="6" :lg="7" :md="8" :sm="24">
               <a-form-item :label="$t('件号名称')">
-                <a-input v-model="queryParam.goodsName" :placeholder="$t('请输入件号名称')" />
+                <a-input v-model="queryParam.materialName" :placeholder="$t('请输入件号名称')" />
               </a-form-item>
             </a-col>
             <a-col :xl="10" :lg="14" :md="12" :sm="24">
@@ -145,7 +145,7 @@ import LicenseKeyboard from "*.vue";
             </a-col>
             <a-col :span="12">
               <a-form-item label="物料描述">
-                <a-input v-model="formCJHT.goodsName" disabled />
+                <a-input v-model="formCJHT.materialName" disabled />
               </a-form-item>
             </a-col>
           </a-row>
@@ -177,7 +177,7 @@ import LicenseKeyboard from "*.vue";
           <a-row type="flex" justify="space-between" :gutter="16">
             <a-col :span="12">
               <a-form-item label="工厂">
-                <a-input v-model="formCJHT.werks" placeholder="请输入工厂" />
+                <a-input v-model="formCJHT.factory" placeholder="请输入工厂" />
               </a-form-item>
             </a-col>
             <a-col :span="12">
@@ -510,7 +510,7 @@ export default {
         {
           title: this.$t('投料仓库'),
           align: 'center',
-          dataIndex: 'whNo',
+          dataIndex: 'warehouseCode',
         },
         {
           title: this.$t('加工编号'),
@@ -556,17 +556,17 @@ export default {
         {
           title: this.$t('件号名称'),
           align: 'center',
-          dataIndex: 'goodsName',
+          dataIndex: 'materialName',
         },
         {
           title: this.$t('供应商代码'),
           align: "center",
-          dataIndex: 'suplyCode'
+          dataIndex: 'supplierCode'
         },
         {
           title: this.$t('供应商名称'),
           align: "center",
-          dataIndex: 'suplyName'
+          dataIndex: 'supplierName'
         },
         {
           title: this.$t('加工数量'),
@@ -931,7 +931,7 @@ export default {
       fieldList.push({ type: 'string', value: 'workLine', text: '生产线', dictCode: '' })
       fieldList.push({ type: 'string', value: 'workClass', text: '班次', dictCode: '' })
       fieldList.push({ type: 'string', value: 'workGoodsNo', text: '加工件号', dictCode: '' })
-      fieldList.push({ type: 'string', value: 'goodsName', text: '件号名称', dictCode: '' })
+      fieldList.push({ type: 'string', value: 'materialName', text: '件号名称', dictCode: '' })
 
       fieldList.push({ type: 'BigDecimal', value: 'planNum', text: '加工数量', dictCode: '' })
       fieldList.push({ type: 'BigDecimal', value: 'conpleteNum', text: '完成数量', dictCode: '' })

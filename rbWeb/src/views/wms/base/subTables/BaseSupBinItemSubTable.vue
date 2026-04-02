@@ -65,7 +65,7 @@
           {
             title: this.$t('仓库编码'),
             align: 'center',
-            dataIndex: 'whNo',
+            dataIndex: 'warehouseCode',
           },
           {
             title: this.$t('库位编码'),
